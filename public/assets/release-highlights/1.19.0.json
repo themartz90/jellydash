@@ -1,0 +1,17 @@
+{
+  "version": "1.19.0",
+  "auto_show": true,
+  "title": "Daily History and recap images",
+  "summary": "Pick a day in Monthly recap to see what played, or save the month as a PNG.",
+  "highlights": [
+    "Select a day on the activity chart to see its plays, newest first. On a phone, use the day picker below the chart.",
+    "The recap shows Jellyfin avatars when available. Choose a viewer to see their month on its own.",
+    "Export PNG saves a 1080 × 1350 image with watch time, plays, active days and the most watched movies and series. If some watch time was estimated, the image shows how much."
+  ],
+  "links": [
+    {
+      "label": "Full release notes",
+      "url": "https://github.com/themartz90/jellydash/releases/tag/v1.19.0"
+    }
+  ]
+}
