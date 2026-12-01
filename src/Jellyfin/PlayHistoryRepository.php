@@ -24,6 +24,7 @@ final class PlayHistoryRepository implements LibraryHistorySource
         'item_type',
         'item_name',
         'series_name',
+        'season_ep',
         'library',
         'library_resolved_at',
         'user_id',

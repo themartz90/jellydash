@@ -133,3 +133,21 @@
  .recap-cover-poster:nth-child(3) { transform: translateX(49px) rotate(9deg); }
 }
 .recap-avatar.watcher-avatar { flex: 0 0 32px; width: 32px; height: 32px; box-shadow: none; font-size: 11px; }
+.recap-day-history { margin-top: 14px; border-top: 1px solid var(--color-border); padding-top: 14px; }
+.recap-day-history-head { display: flex; align-items: baseline; gap: 10px; font-size: 12px; }
+.recap-day-history-head > span { color: var(--color-muted); font-size: 11px; }
+.recap-day-history-close { margin-left: auto; appearance: none; border: 0; background: none; color: var(--color-muted); font-size: 18px; line-height: 1; cursor: pointer; padding: 2px 6px; border-radius: 6px; }
+.recap-day-history-close:hover { color: var(--color-text); background: rgba(255,255,255,.05); }
+.recap-day-plays { list-style: none; margin: 10px 0 0; padding: 0 4px 0 0; display: grid; gap: 2px; max-height: 360px; overflow-y: auto; scrollbar-width: thin; scrollbar-color: rgba(255,255,255,.14) transparent; }
+.recap-day-play { display: grid; grid-template-columns: 38px 30px 28px minmax(0,1fr) auto; align-items: center; gap: 10px; padding: 7px 4px; border-radius: 8px; }
+.recap-day-play:hover { background: rgba(255,255,255,.025); }
+.recap-day-play-time { font: 11px var(--font-mono); color: var(--color-muted); }
+.recap-day-play-poster { width: 28px; height: 42px; border-radius: 4px; overflow: hidden; background: rgba(255,255,255,.04); }
+.recap-day-play-poster img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.recap-day-play-copy { min-width: 0; display: grid; gap: 2px; }
+.recap-day-play-copy strong, .recap-day-play-copy small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.recap-day-play-copy strong { font-size: 12px; }
+.recap-day-play-copy small { font-size: 10px; color: var(--color-low); }
+.recap-day-play-duration { font-size: 11px; text-align: right; color: var(--color-text); }
+.recap-day-play-duration small { display: block; font-size: 9px; color: var(--color-low); }
+@media (max-width: 760px) { .recap-day-play { grid-template-columns: 34px 30px minmax(0,1fr) auto; } .recap-day-play-poster { display: none; } }

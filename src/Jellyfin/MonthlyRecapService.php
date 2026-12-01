@@ -121,11 +121,13 @@ final class MonthlyRecapService
         for ($day = 1; $day <= $dayCount; ++$day) {
             $days[$day] = [
                 'day' => $day,
+                'label' => $start->setDate((int) $start->format('Y'), (int) $start->format('m'), $day)->format('l j F'),
                 'minutes' => 0,
                 'seconds' => 0,
                 'height' => 0.0,
                 'duration' => 'No recorded viewing',
                 'known' => false,
+                'entries' => [],
             ];
         }
 
@@ -150,6 +152,7 @@ final class MonthlyRecapService
             if (isset($days[$day])) {
                 $days[$day]['seconds'] += $seconds;
                 $days[$day]['known'] = true;
+                $days[$day]['entries'][] = $this->dayEntry($row, $displayName, $userId, $seconds);
             }
 
             $viewerKey = $missingName ? "missing\0" : "named\0" . $rawName;
@@ -183,6 +186,12 @@ final class MonthlyRecapService
                     ? round(((int) $day['seconds'] / $peakSeconds) * 100, 2)
                     : 0.0;
             }
+            // Newest first, matching History.
+            usort($day['entries'], static fn (array $left, array $right): int => strcmp($right['_startedAt'], $left['_startedAt']));
+            foreach ($day['entries'] as &$entry) {
+                unset($entry['_startedAt']);
+            }
+            unset($entry);
         }
         unset($day);
 
@@ -254,6 +263,38 @@ final class MonthlyRecapService
             'otherWatch' => $this->duration($otherSeconds),
             'otherPlays' => $otherPlays,
             'hasOtherMedia' => $otherPlays > 0,
+        ];
+    }
+
+    /** @return array<string, mixed> */
+    private function dayEntry(\Dibi\Row $row, string $user, string $userId, int $seconds): array
+    {
+        $startedAt = (string) ($row['started_at'] ?? '');
+        $type = (string) ($row['item_type'] ?? '');
+        $isEpisode = strcasecmp($type, 'Episode') === 0;
+        $itemName = trim((string) ($row['item_name'] ?? ''));
+        $seriesName = trim((string) ($row['series_name'] ?? ''));
+        $itemId = trim((string) ($row['resolved_item_id'] ?? $row['item_id'] ?? ''));
+        $detail = match (true) {
+            $isEpisode => trim(trim((string) ($row['season_ep'] ?? '')) . ' · ' . $itemName, ' ·'),
+            strcasecmp($type, 'Movie') === 0 => 'Movie',
+            $type === 'Audio' => 'Audio',
+            $type === 'MusicVideo' => 'Music video',
+            $type === 'TvChannel' => 'Live TV',
+            default => $type !== '' ? $type : 'Video',
+        };
+
+        return [
+            'time' => strlen($startedAt) >= 16 ? substr($startedAt, 11, 5) : '',
+            'user' => $user,
+            'initials' => $this->initials($user),
+            'avatarUrl' => $this->avatars()->url($userId) ?? '',
+            'title' => $isEpisode && $seriesName !== '' ? $seriesName : ($itemName !== '' ? $itemName : 'Unknown title'),
+            'detail' => $detail,
+            'duration' => $this->duration($seconds),
+            'estimated' => $row['watch_duration_sec'] === null,
+            'poster' => $this->isMovieOrEpisode($type) ? $this->poster($itemId, $isEpisode) : null,
+            '_startedAt' => $startedAt,
         ];
     }
 

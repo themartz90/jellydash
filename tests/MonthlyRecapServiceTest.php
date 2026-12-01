@@ -287,7 +287,8 @@ final class MonthlyRecapServiceTest extends TestCase
         $html = $twig->render('statistics/recap.twig', $single);
         self::assertStringContainsString('Movies<span>1 title</span>', $html);
         self::assertStringContainsString('Series<span>0 titles</span>', $html);
-        self::assertSame(3, preg_match_all('/\b1 play\b/', $html));
+        // Cover, title row, viewer row and the day's History panel.
+        self::assertSame(4, preg_match_all('/\b1 play\b/', $html));
         self::assertStringNotContainsString('1 plays', $html);
         self::assertStringContainsString('Viewing by &lt;b&gt;Viewer &amp; Co&lt;/b&gt;', $html);
         self::assertStringNotContainsString('Viewing by <b>', $html);
@@ -314,11 +315,30 @@ final class MonthlyRecapServiceTest extends TestCase
         self::assertStringContainsString('src="/api/image.php?user=user-alex&amp;maxWidth=80"', $html);
     }
 
+    public function testSelectedDayListsItsPlaysNewestFirst(): void
+    {
+        [$service, $now] = $this->avatarRecap();
+        $recap = $service->data('2026-08', '', $now)['recap'];
+        $day = $recap['days'][4];
+        self::assertSame('Wednesday 5 August', $day['label']);
+        self::assertSame(['21:40', '09:15'], array_column($day['entries'], 'time'));
+        self::assertSame(['Dune', 'Example Show'], array_column($day['entries'], 'title'));
+        self::assertSame(['Movie', 'S01E01 · Pilot'], array_column($day['entries'], 'detail'));
+        self::assertSame([true, false], array_column($day['entries'], 'estimated'));
+        self::assertSame('/api/image.php?user=user-sam&maxWidth=80', $day['entries'][0]['avatarUrl']);
+        self::assertArrayNotHasKey('_startedAt', $day['entries'][0]);
+        self::assertSame([], $recap['days'][0]['entries']);
+
+        $html = $this->twig()->render('statistics/recap.twig', $service->data('2026-08', '', $now));
+        self::assertStringContainsString('data-day-history="4" hidden', $html);
+        self::assertStringNotContainsString('data-day-history="0"', $html);
+    }
+
     /** @return array{MonthlyRecapService, DateTimeImmutable} */
     private function avatarRecap(): array
     {
         [$database, $repository] = $this->repository();
-        $this->insert($database, '2026-08-05 09:15:00', 'Alex Smith', 'Episode', 'Pilot', 'Example Show', 'ep-1', 1200, 1200, 'TV', true, 'user-alex');
+        $this->insert($database, '2026-08-05 09:15:00', 'Alex Smith', 'Episode', 'Pilot', 'Example Show', 'ep-1', 1200, 1200, 'TV', true, 'user-alex', 'S01E01');
         $this->insert($database, '2026-08-05 21:40:00', 'Sam', 'Movie', 'Dune', '', 'movie-1', 3600, null, 'Movies', true, 'user-sam');
         $this->insert($database, '2026-08-06 10:00:00', 'Alex Smith', 'Movie', 'Arrival', '', 'movie-2', 600, 600, 'Movies', true, 'user-alex');
         $this->insert($database, '2026-08-07 10:00:00', 'No Id', 'Movie', 'Heat', '', 'movie-3', 60, 60, 'Movies', true);
@@ -355,6 +375,7 @@ final class MonthlyRecapServiceTest extends TestCase
         string $library,
         bool $libraryConfirmed,
         ?string $userId = null,
+        ?string $seasonEp = null,
     ): void {
         static $sequence = 0;
         ++$sequence;
@@ -362,6 +383,7 @@ final class MonthlyRecapServiceTest extends TestCase
             'session_key' => 'recap-' . $sequence,
             'user_name' => $user,
             'user_id' => $userId,
+            'season_ep' => $seasonEp,
             'item_id' => $itemId,
             'item_type' => $type,
             'series_name' => $series !== '' ? $series : null,
