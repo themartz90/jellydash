@@ -151,3 +151,15 @@
 .recap-day-play-duration { font-size: 11px; text-align: right; color: var(--color-text); }
 .recap-day-play-duration small { display: block; font-size: 9px; color: var(--color-low); }
 @media (max-width: 760px) { .recap-day-play { grid-template-columns: 34px 30px minmax(0,1fr) auto; } .recap-day-play-poster { display: none; } }
+.recap-export { margin: 0 0 1px; white-space: nowrap; }
+.recap-export-dialog { width: min(540px, calc(100vw - 36px)); }
+.recap-export-dialog .release-dialog-card { padding: 26px; }
+.recap-export-dialog h2 { padding-right: 44px; }
+.recap-export-preview { display: grid; place-items: center; margin-top: 18px; aspect-ratio: 4 / 5; max-height: min(60dvh, 600px); border: 1px solid rgba(255,255,255,.08); border-radius: 14px; overflow: hidden; background: #0b0a11; }
+.recap-export-canvas { width: 100%; height: 100%; display: grid; place-items: center; }
+.recap-export-canvas canvas { display: block; max-width: 100%; max-height: 100%; width: auto; height: 100%; aspect-ratio: 4 / 5; }
+.recap-export-canvas[hidden], .recap-export-status[hidden] { display: none; }
+.recap-export-status { margin: 0; padding: 20px; color: var(--color-muted); font-size: 12px; text-align: center; }
+.recap-export-preview[aria-busy="true"] .recap-export-status::before { content: ""; display: block; width: 22px; height: 22px; margin: 0 auto 10px; border: 2px solid rgba(124,92,255,.25); border-top-color: #9274ed; border-radius: 50%; animation: recap-export-spin .8s linear infinite; }
+@keyframes recap-export-spin { to { transform: rotate(360deg); } }
+@media (max-width: 760px) { .recap-export-dialog .release-dialog-card { padding: 20px; } .recap-export-dialog .release-dialog-actions { flex-wrap: wrap; } }

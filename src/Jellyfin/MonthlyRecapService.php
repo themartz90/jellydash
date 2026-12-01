@@ -250,6 +250,31 @@ final class MonthlyRecapService
             'movies' => $movies,
             'series' => $series,
             'featured' => array_slice($groups, 0, 3),
+            'export' => [
+                'file' => 'jellydash-recap-' . $start->format('Y-m') . ($viewer !== '' ? '-' . $this->fileSlug($viewer) : '') . '.png',
+                'monthName' => $start->format('F'),
+                'year' => $start->format('Y'),
+                'scope' => $viewer !== '' ? $viewer : 'All viewers',
+                'watch' => $this->duration($totalSeconds),
+                'plays' => count($rows),
+                'titleCount' => count($groups),
+                'activeDays' => $activeDays,
+                'viewers' => array_map(static fn (array $person): array => [
+                    'name' => $person['name'],
+                    'initials' => $person['initials'],
+                    'avatarUrl' => $person['avatarUrl'],
+                    'duration' => $person['duration'],
+                    'plays' => $person['plays'],
+                    'percent' => $person['percent'],
+                ], array_slice($viewerRows, 0, 3)),
+                'titles' => array_map(static fn (array $title): array => [
+                    'title' => $title['title'],
+                    'type' => $title['type'],
+                    'duration' => $title['duration'],
+                    'plays' => $title['plays'],
+                    'poster' => $title['poster'],
+                ], array_slice($groups, 0, 3)),
+            ],
             'viewers' => $viewerRows,
             'bestDay' => $bestDay,
             'bestDuration' => $this->duration($peakSeconds),
@@ -296,6 +321,13 @@ final class MonthlyRecapService
             'poster' => $this->isMovieOrEpisode($type) ? $this->poster($itemId, $isEpisode) : null,
             '_startedAt' => $startedAt,
         ];
+    }
+
+    private function fileSlug(string $value): string
+    {
+        $slug = strtolower(trim((string) preg_replace('/[^A-Za-z0-9]+/', '-', $value), '-'));
+
+        return $slug !== '' ? substr($slug, 0, 40) : 'viewer';
     }
 
     private function avatars(): JellyfinUserAvatars

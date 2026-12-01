@@ -334,6 +334,24 @@ final class MonthlyRecapServiceTest extends TestCase
         self::assertStringNotContainsString('data-day-history="0"', $html);
     }
 
+    public function testExportCoversTheTopViewersAndTitles(): void
+    {
+        [$service, $now] = $this->avatarRecap();
+        $export = $service->data('2026-08', '', $now)['recap']['export'];
+        self::assertSame('jellydash-recap-2026-08.png', $export['file']);
+        self::assertSame(['August', '2026', 'All viewers', 4], [$export['monthName'], $export['year'], $export['scope'], $export['plays']]);
+        self::assertSame(['Sam', 'Alex Smith', 'No Id'], array_column($export['viewers'], 'name'));
+        self::assertSame(['Dune', 'Example Show', 'Arrival'], array_column($export['titles'], 'title'));
+        self::assertSame('jellydash-recap-2026-08-alex-smith.png', $service->data('2026-08', 'Alex Smith', $now)['recap']['export']['file']);
+
+        $twig = $this->twig();
+        $html = $twig->render('statistics/recap.twig', $service->data('2026-08', '', $now));
+        self::assertStringContainsString('data-recap-export="{&quot;file&quot;:&quot;jellydash-recap-2026-08.png&quot;', $html);
+        self::assertStringContainsString('data-recap-export-dialog', $html);
+        self::assertStringContainsString('August 2026 · All viewers. Top 3 viewers', $html);
+        self::assertStringNotContainsString('data-recap-export', $twig->render('statistics/recap.twig', $service->data('2026-07', '', $now)));
+    }
+
     /** @return array{MonthlyRecapService, DateTimeImmutable} */
     private function avatarRecap(): array
     {
