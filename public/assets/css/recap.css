@@ -1,4 +1,4 @@
-.recap-page { max-width: 1360px; margin: 0 auto; padding-bottom: 24px; }
+.recap-page { container-type: inline-size; max-width: 1360px; margin: 0 auto; padding-bottom: 24px; }
 .statistics-view-nav {
     display: flex;
     align-items: stretch;
@@ -26,12 +26,20 @@
     border-bottom-color: var(--color-purple-soft);
 }
 .recap-page h2, .recap-page h3, .recap-page h4, .recap-page p { margin: 0; }
-.recap-controls { display: flex; align-items: end; gap: 12px; margin-bottom: 24px; }
-.recap-controls label { display: grid; gap: 8px; font-size: 11px; color: var(--color-muted); }
-.recap-controls select { min-width: 180px; padding: 11px 36px 11px 13px; border: 1px solid var(--color-border); background: var(--color-card); color: var(--color-text); border-radius: 9px; font: 500 13px var(--font-ui); cursor: pointer; }
-.recap-apply { padding: 11px 18px; border: 1px solid rgba(124,92,255,.32); border-radius: 9px; background: rgba(124,92,255,.13); color: var(--color-purple-soft); font: 600 13px var(--font-ui); cursor: pointer; min-height: 42px; }
+.recap-controls {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: end;
+    gap: 12px;
+    margin-bottom: 24px;
+}
+.recap-controls label { display: grid; min-width: 0; gap: 8px; font-size: 11px; color: var(--color-muted); }
+.recap-controls select { width: 100%; min-width: 0; min-height: 44px; padding: 11px 16px 11px 13px; border: 1px solid var(--color-border); background: var(--color-card); color: var(--color-text); border-radius: 9px; font: 500 13px var(--font-ui); cursor: pointer; }
+.recap-apply { min-height: 44px; padding: 11px 18px; border: 1px solid rgba(124,92,255,.32); border-radius: 9px; background: rgba(124,92,255,.13); color: var(--color-purple-soft); font: 600 13px var(--font-ui); white-space: nowrap; cursor: pointer; }
 .recap-apply:hover { background: rgba(124,92,255,.24); }
-.recap-completed { color: var(--color-low); font-size: 11px; margin: 0 0 13px auto; }
+@container (min-width: 620px) {
+    .recap-controls { grid-template-columns: repeat(2, minmax(0, 180px)) repeat(2, max-content); }
+}
 .recap-cover { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; padding: 42px 46px 34px; background: linear-gradient(115deg,#171224 0%,#100f18 65%); border: 1px solid rgba(195,178,255,.13); border-radius: 20px; overflow: hidden; }
 .recap-cover-copy { min-width: 0; }
 .recap-cover-text-only { grid-template-columns: 1fr; }
@@ -114,13 +122,10 @@
  .recap-cover { padding: 30px; gap: 18px; }.recap-cover-poster:nth-child(1) { width: 145px; }.recap-cover-poster { width: 125px; }.recap-cover-poster:nth-child(2) { transform: translateX(-85px) rotate(-9deg); }.recap-cover-poster:nth-child(3) { transform: translateX(85px) rotate(9deg); }.recap-poster-stack { height: 220px; }.recap-title-row { gap: 9px; }.recap-bottom-grid { grid-template-columns: 1fr; }
 }
 @media (max-width: 760px) {
- .recap-controls { flex-wrap: wrap; }.recap-controls label { flex: 1; }.recap-controls select { min-width: 0; width: 100%; }.recap-completed { margin-left: auto; }.recap-cover { grid-template-columns: 1fr; padding: 27px 23px; gap: 32px; }.recap-cover h2 { font-size: 50px; }.recap-cover h2 > span { display: inline; margin-left: 10px; }.recap-title-groups { grid-template-columns: 1fr; gap: 16px; }.recap-cover-media { margin-top: 5px; }.recap-numbers { gap: 27px; }.recap-headline { margin-top: 23px; }.recap-bottom-grid { gap: 16px; }.recap-title-duration { font-size: 11px; }.recap-activity,.recap-viewers { padding: 20px; }.recap-chart { gap: 3px; }.recap-section-heading > span { font-size: 10px; }.recap-empty { padding: 25px; }.recap-empty h2 { font-size: 44px; }
+ .recap-cover { grid-template-columns: 1fr; padding: 27px 23px; gap: 32px; }.recap-cover h2 { font-size: 50px; }.recap-cover h2 > span { display: inline; margin-left: 10px; }.recap-title-groups { grid-template-columns: 1fr; gap: 16px; }.recap-cover-media { margin-top: 5px; }.recap-numbers { gap: 27px; }.recap-headline { margin-top: 23px; }.recap-bottom-grid { gap: 16px; }.recap-title-duration { font-size: 11px; }.recap-activity,.recap-viewers { padding: 20px; }.recap-chart { gap: 3px; }.recap-section-heading > span { font-size: 10px; }.recap-empty { padding: 25px; }.recap-empty h2 { font-size: 44px; }
 }
 @media (prefers-reduced-motion: no-preference) { .recap-apply { transition: background .15s, border-color .15s; } }
 @media (max-width: 760px) {
- .recap-controls { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); align-items: end; gap: 12px; }
- .recap-controls label { min-width: 0; }.recap-controls select { min-height: 44px; padding-right: 16px; }
- .recap-completed { margin: 0 0 13px; text-align: right; }
  .recap-cover h2 > span { display: block; margin-left: 0; }
  .recap-footnote a { color: var(--color-purple-soft); }
 }
@@ -141,6 +146,7 @@
 .recap-day-history-status { margin: 10px 0 0; font-size: 11px; color: var(--color-muted); }
 .recap-day-more { display: block; margin: 10px auto 0; appearance: none; border: 1px solid var(--color-border); background: none; color: var(--color-text); font: inherit; font-size: 11px; padding: 6px 14px; border-radius: 999px; cursor: pointer; }
 .recap-day-more:hover { background: rgba(255,255,255,.05); }
+.recap-day-more[hidden] { display: none; }
 .recap-day-plays { list-style: none; margin: 10px 0 0; padding: 0 4px 0 0; display: grid; gap: 2px; max-height: 360px; overflow-y: auto; scrollbar-width: thin; scrollbar-color: rgba(255,255,255,.14) transparent; }
 .recap-day-play { display: grid; grid-template-columns: 38px 30px 28px minmax(0,1fr) auto; align-items: center; gap: 10px; padding: 7px 4px; border-radius: 8px; }
 .recap-day-play:hover { background: rgba(255,255,255,.025); }
@@ -154,7 +160,6 @@
 .recap-day-play-duration { font-size: 11px; text-align: right; color: var(--color-text); }
 .recap-day-play-duration small { display: block; font-size: 9px; color: var(--color-low); }
 @media (max-width: 760px) { .recap-day-play { grid-template-columns: 34px 30px minmax(0,1fr) auto; } .recap-day-play-poster { display: none; } }
-.recap-export { margin: 0 0 1px; white-space: nowrap; }
 .recap-export-dialog { width: min(540px, calc(100vw - 36px)); }
 .recap-export-dialog .release-dialog-card { padding: 26px; }
 .recap-export-dialog h2 { padding-right: 44px; }

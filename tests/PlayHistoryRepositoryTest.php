@@ -4,6 +4,7 @@ use Mk\Framework\AppSettings;
 use Mk\Framework\Container;
 use Mk\Framework\Jellyfin\HistoryFilters;
 use Mk\Framework\Jellyfin\MonitoringExclusions;
+use Mk\Framework\Jellyfin\MonthlyRecapService;
 use Mk\Framework\Jellyfin\PlaybackReportingImporter;
 use Mk\Framework\Jellyfin\PlaybackReportingParser;
 use Mk\Framework\Jellyfin\PlayHistoryRepository;
@@ -31,6 +32,31 @@ final class PlayHistoryRepositoryTest extends TestCase
         if (isset($this->dibi)) {
             $this->cleanup();
         }
+    }
+
+    public function testRecapPagesTiedPlaysInHistoryOrderForAnExactViewer(): void
+    {
+        for ($number = 1; $number <= 51; ++$number) {
+            $this->insertPlay([
+                'item_name' => 'Play ' . $number,
+                'watched_sec' => $number === 1 ? -60 : 60,
+            ]);
+        }
+        $this->insertPlay(['user_name' => 'phpunit viewer']);
+        $this->insertPlay(['started_at' => '2099-06-20 00:00:00']);
+        $service = new MonthlyRecapService($this->repository);
+        $now = new DateTimeImmutable('2099-07-01');
+
+        $first = $service->dayHistory('2099-06', '19', 'PHPUnit Viewer', '1', $now);
+        $last = $service->dayHistory('2099-06', '19', 'PHPUnit Viewer', '2', $now);
+        self::assertSame(51, $first['plays']);
+        self::assertSame('50m', $last['duration']);
+        self::assertTrue($first['hasMore']);
+        self::assertFalse($last['hasMore']);
+        self::assertCount(50, $first['entries']);
+        self::assertSame('Play 51', $first['entries'][0]['title']);
+        self::assertSame('Play 2', $first['entries'][49]['title']);
+        self::assertSame(['Play 1'], array_column($last['entries'], 'title'));
     }
 
     public function testMinimumViewingTimeFiltersAllHistorySummariesWithoutDeletingRecords(): void

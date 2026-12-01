@@ -58,6 +58,7 @@ final class MonthlyRecapServiceTest extends TestCase
         self::assertSame('2h 30m', $recap['watch']);
         self::assertSame('1h 0m', $recap['estimated']);
         self::assertTrue($recap['hasEstimates']);
+        self::assertSame('1h 0m', $recap['export']['estimated']);
         self::assertSame(5, $recap['plays']);
         self::assertSame(3, $recap['activeDays']);
         self::assertSame(3, $recap['titleCount']);
@@ -332,6 +333,18 @@ final class MonthlyRecapServiceTest extends TestCase
         self::assertSame(['Example Show'], array_column($service->dayHistory('2026-08', '5', 'Alex Smith', null, $now)['entries'], 'title'));
     }
 
+    public function testDayHistoryCanEncodeUnicodeEpisodeTitlesAndMissingLabels(): void
+    {
+        [$database, $repository] = $this->repository();
+        $episodes = [['S01E01', 'Алмаз'], [null, 'Δίκη'], ['S01E03', ''], [null, '0']];
+        foreach ($episodes as $index => [$season, $title]) {
+            $this->insert($database, '2026-08-05 10:0' . $index . ':00', 'Sam', 'Episode', $title, 'Series', 'ep-' . $index, 60, 60, 'TV', true, null, $season);
+        }
+        $day = (new MonthlyRecapService($repository))->dayHistory('2026-08', '5', '', null, new DateTimeImmutable('2026-09-14'));
+        $json = json_encode($day, JSON_THROW_ON_ERROR);
+        self::assertSame(['0', 'S01E03', 'Δίκη', 'S01E01 · Алмаз'], array_column(json_decode($json, true, flags: JSON_THROW_ON_ERROR)['entries'], 'detail'));
+    }
+
     public function testRecapPageLeavesDayHistoryToTheDayRequest(): void
     {
         [$service, $now] = $this->avatarRecap();
@@ -402,12 +415,13 @@ final class MonthlyRecapServiceTest extends TestCase
         self::assertSame(['Sam', 'Alex Smith', 'No Id'], array_column($export['viewers'], 'name'));
         self::assertSame(['Dune', 'Example Show', 'Arrival'], array_column($export['titles'], 'title'));
         self::assertSame('jellydash-recap-2026-08-alex-smith.png', $service->data('2026-08', 'Alex Smith', $now)['recap']['export']['file']);
+        self::assertNull($service->data('2026-08', 'Alex Smith', $now)['recap']['export']['estimated']);
 
         $twig = $this->twig();
         $html = $twig->render('statistics/recap.twig', $service->data('2026-08', '', $now));
         self::assertStringContainsString('data-recap-export="{&quot;file&quot;:&quot;jellydash-recap-2026-08.png&quot;', $html);
         self::assertStringContainsString('data-recap-export-dialog', $html);
-        self::assertStringContainsString('August 2026 · All viewers. Top 3 viewers', $html);
+        self::assertStringContainsString('August 2026 · All viewers. Up to 3 viewers and 3 movies or series', $html);
         self::assertStringNotContainsString('data-recap-export', $twig->render('statistics/recap.twig', $service->data('2026-07', '', $now)));
     }
 

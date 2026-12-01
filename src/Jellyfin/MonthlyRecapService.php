@@ -93,27 +93,21 @@ final class MonthlyRecapService
 
         $repository = $this->repository ?? new PlayHistoryRepository();
         $viewer = $viewer ?? '';
-        if ($viewer !== '' && !in_array($viewer, $repository->users(), true)) {
+        $dayStart = $start->setDate((int) $start->format('Y'), (int) $start->format('m'), $dayNumber);
+        $filters = new HistoryFilters(
+            user: $viewer,
+            range: 'custom',
+            start: $dayStart,
+            end: $dayStart->modify('+1 day'),
+            limit: self::DAY_PAGE_SIZE,
+            offset: ($pageNumber - 1) * self::DAY_PAGE_SIZE,
+        );
+        $totals = $repository->recapDayTotals($filters);
+        if ($totals['plays'] === 0 && $viewer !== '' && !in_array($viewer, $repository->users(), true)) {
             throw new \InvalidArgumentException('Choose a valid viewer.');
         }
-
-        $dayStart = $start->setDate((int) $start->format('Y'), (int) $start->format('m'), $dayNumber);
-        $rows = $repository->statisticsRowsForPeriod($dayStart, $dayStart->modify('+1 day'));
-        if ($viewer !== '') {
-            $rows = array_values(array_filter(
-                $rows,
-                static fn (\Dibi\Row $row): bool => (string) ($row['user_name'] ?? '') === $viewer,
-            ));
-        }
-        // Newest first, matching History.
-        $rows = array_reverse($rows);
-
-        $seconds = 0;
-        foreach ($rows as $row) {
-            $seconds += $this->viewingSeconds($row);
-        }
         $entries = [];
-        foreach (array_slice($rows, ($pageNumber - 1) * self::DAY_PAGE_SIZE, self::DAY_PAGE_SIZE) as $row) {
+        foreach ($repository->historyRows($filters) as $row) {
             $rawName = (string) ($row['user_name'] ?? '');
             $entries[] = $this->dayEntry(
                 $row,
@@ -126,11 +120,11 @@ final class MonthlyRecapService
         return [
             'day' => $dayNumber,
             'label' => $dayStart->format('l j F'),
-            'plays' => count($rows),
-            'duration' => $this->duration($seconds),
+            'plays' => $totals['plays'],
+            'duration' => $this->duration($totals['watch_sec']),
             'entries' => $entries,
             'page' => $pageNumber,
-            'hasMore' => count($rows) > $pageNumber * self::DAY_PAGE_SIZE,
+            'hasMore' => $totals['plays'] > $pageNumber * self::DAY_PAGE_SIZE,
         ];
     }
 
@@ -323,6 +317,7 @@ final class MonthlyRecapService
                 'year' => $start->format('Y'),
                 'scope' => $viewer !== '' ? $viewer : 'All viewers',
                 'watch' => $this->duration($totalSeconds),
+                'estimated' => $estimatedSeconds > 0 ? $this->duration($estimatedSeconds) : null,
                 'plays' => count($rows),
                 'titleCount' => count($groups),
                 'activeDays' => $activeDays,
@@ -368,7 +363,10 @@ final class MonthlyRecapService
         $seriesName = trim((string) ($row['series_name'] ?? ''));
         $itemId = trim((string) ($row['resolved_item_id'] ?? $row['item_id'] ?? ''));
         $detail = match (true) {
-            $isEpisode => trim(trim((string) ($row['season_ep'] ?? '')) . ' · ' . $itemName, ' ·'),
+            $isEpisode => implode(' · ', array_filter(
+                [trim((string) ($row['season_ep'] ?? '')), $itemName],
+                static fn (string $part): bool => $part !== '',
+            )),
             strcasecmp($type, 'Movie') === 0 => 'Movie',
             $type === 'Audio' => 'Audio',
             $type === 'MusicVideo' => 'Music video',

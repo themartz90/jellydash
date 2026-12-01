@@ -190,7 +190,7 @@
         const stats = [
             ['Watch time', data.watch],
             ['Plays', String(data.plays)],
-            ['Titles', String(data.titleCount)],
+            ['Movies & series', String(data.titleCount)],
             ['Active days', String(data.activeDays)],
         ];
         const statWidth = (W - PAD * 2) / stats.length;
@@ -203,6 +203,11 @@
             ctx.font = font(800, 42);
             ctx.fillText(fit(ctx, value, statWidth - 16), x, y + 52);
         });
+        if (data.estimated) {
+            ctx.fillStyle = MUTED;
+            ctx.font = font(500, 20);
+            ctx.fillText(`${data.estimated} estimated`, PAD, y + 84);
+        }
 
         // Top viewers
         y += 120;
@@ -250,7 +255,13 @@
         y += Math.max(1, data.viewers.length) * rowHeight + 26;
         divider(ctx, y);
         y += 58;
-        heading(ctx, 'Most watched', y);
+        if (data.titles.length) {
+            heading(ctx, 'Most watched', y);
+        } else {
+            ctx.fillStyle = MUTED;
+            ctx.font = font(500, 26);
+            ctx.fillText('No movies or series to rank this month.', PAD, y);
+        }
         y += 30;
         const gap = 36;
         const posterWidth = (W - PAD * 2 - gap * 2) / 3;

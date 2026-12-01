@@ -1,5 +1,6 @@
 {% extends "_shell.twig" %}
-{% block page_styles %}<link rel="stylesheet" href="/assets/css/recap.css?v={{ asset_revision }}">{% endblock %}
+{% set recap_asset_revision = asset_revision ~ '-20261201-recap-2' %}
+{% block page_styles %}<link rel="stylesheet" href="/assets/css/recap.css?v={{ recap_asset_revision }}">{% endblock %}
 {% block dashboard_header %}
     <div class="header-copy">
         <h1>Monthly recap</h1><p>Your viewing, one month at a time.</p>
@@ -10,11 +11,10 @@
 {% include '_poster_review_notice.twig' %}
 <div class="recap-page">
     <form class="recap-controls" action="/statistics/recap" method="get">
-        <label><span>Month</span><select name="month">{% for value, label in months %}<option value="{{ value }}"{{ recap.month == value ? ' selected' : '' }}>{{ label }}</option>{% endfor %}</select></label>
+        <label><span>Completed month</span><select name="month">{% for value, label in months %}<option value="{{ value }}"{{ recap.month == value ? ' selected' : '' }}>{{ label }}</option>{% endfor %}</select></label>
         <label><span>Viewing activity</span><select name="viewer">{% for value, label in viewerOptions %}<option value="{{ value }}"{{ viewer == value ? ' selected' : '' }}>{{ label }}</option>{% endfor %}</select></label>
         <button class="recap-apply" type="submit">Show recap</button>
-        <span class="recap-completed">Completed month</span>
-        {% if not recap.empty %}<button class="recap-apply recap-export" type="button" data-recap-export="{{ recap.export|json_encode }}">Export PNG</button>{% endif %}
+        {% if not recap.empty %}<button class="recap-apply" type="button" data-recap-export="{{ recap.export|json_encode }}">Export PNG</button>{% endif %}
     </form>
     {% if recap.empty %}
     <section class="recap-empty">
@@ -99,7 +99,7 @@
             </button>
             <span class="release-dialog-kicker">Monthly recap</span>
             <h2 id="recap-export-title">Recap image</h2>
-            <p id="recap-export-summary" class="release-dialog-summary">{{ recap.label }} · {{ recap.scopeLabel }}. Top 3 viewers and the 3 most watched titles, as a 1080 × 1350 PNG.</p>
+            <p id="recap-export-summary" class="release-dialog-summary">{{ recap.label }} · {{ recap.scopeLabel }}. Up to 3 viewers{% if recap.featured %} and 3 movies or series{% endif %}, ranked by watch time. 1080 × 1350 PNG.</p>
             <div class="recap-export-preview" data-recap-export-preview aria-busy="true">
                 <p class="recap-export-status" data-recap-export-status aria-live="polite">Preparing preview…</p>
                 <div class="recap-export-canvas" data-recap-export-image role="img" aria-label="Preview of the {{ recap.label }} recap image" hidden></div>
@@ -115,4 +115,4 @@
     <footer class="recap-footnote"><p>Dates use {{ recap.timezone }}. Plays count towards the day they started, including repeat plays.</p>{% if recap.rankingNote %}<p>{{ recap.rankingNote }}</p>{% endif %}</footer>
 </div>
 {% endblock %}
-{% block page_scripts %}<script src="/assets/js/recap.js?v={{ asset_revision }}"></script><script src="/assets/js/recap-export.js?v={{ asset_revision }}"></script>{% endblock %}
+{% block page_scripts %}<script src="/assets/js/recap.js?v={{ recap_asset_revision }}"></script><script src="/assets/js/recap-export.js?v={{ recap_asset_revision }}"></script>{% endblock %}
