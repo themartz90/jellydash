@@ -70,27 +70,17 @@
         <div class="recap-section-heading"><h2 id="recap-activity-title">Viewing through the month</h2><span>Daily watch time</span></div>
         <div class="recap-chart" role="group" aria-label="Daily viewing in {{ recap.label }}">
         {% for day in recap.days %}
-            <button type="button" class="recap-day{{ not day.known ? ' is-unknown' : '' }}" aria-label="{{ day.day }} {{ recap.monthName }}: {{ day.known ? day.duration : 'no recorded viewing' }}" data-day-detail="{{ day.day }} {{ recap.monthName }} · {{ day.known ? day.duration : 'No recorded viewing' }}"><span class="recap-day-track"><i style="height:{{ day.height }}%"></i></span><span class="recap-day-label">{{ day.day in [1, 5, 10, 15, 20, 25, recap.days|length] ? day.day : '' }}</span></button>
+            <button type="button" class="recap-day{{ not day.known ? ' is-unknown' : '' }}" tabindex="{{ loop.first ? '0' : '-1' }}"{% if day.known %} data-day="{{ day.day }}" data-day-label="{{ day.label }}" data-day-summary="{{ day.plays }} {{ day.plays == 1 ? 'play' : 'plays' }} · {{ day.duration }}"{% endif %} aria-label="{{ day.day }} {{ recap.monthName }}: {{ day.known ? day.duration : 'no recorded viewing' }}" data-day-detail="{{ day.day }} {{ recap.monthName }} · {{ day.known ? day.duration : 'No recorded viewing' }}"><span class="recap-day-track"><i style="height:{{ day.height }}%"></i></span><span class="recap-day-label">{{ day.day in [1, 5, 10, 15, 20, 25, recap.days|length] ? day.day : '' }}</span></button>
         {% endfor %}
         </div>
         <label class="recap-day-picker">Day details<select data-day-picker><option value="">Choose a day</option>{% for day in recap.days %}<option value="{{ loop.index0 }}">{{ day.day }} {{ recap.monthName }} · {{ day.known ? day.duration : 'No recorded viewing' }}</option>{% endfor %}</select></label>
         <p class="recap-chart-detail" data-chart-detail aria-live="polite">Select a day to see its watch time and History.</p>
-        {% for day in recap.days %}{% if day.known %}
-        <div class="recap-day-history" data-day-history="{{ loop.index0 }}" hidden>
-            <div class="recap-day-history-head"><strong>{{ day.label }}</strong><span>{{ day.entries|length }} {{ day.entries|length == 1 ? 'play' : 'plays' }} · {{ day.duration }}</span><button type="button" class="recap-day-history-close" data-day-history-close aria-label="Close {{ day.label }} History">&times;</button></div>
-            <ol class="recap-day-plays">
-            {% for entry in day.entries %}
-                <li class="recap-day-play">
-                    <span class="recap-day-play-time">{{ entry.time }}</span>
-                    {% include "_avatar.twig" with { initials: entry.initials, url: entry.avatarUrl } only %}
-                    <span class="recap-day-play-poster">{% if entry.poster %}<img src="{{ entry.poster }}" alt="" width="28" height="42" loading="lazy">{% endif %}</span>
-                    <span class="recap-day-play-copy"><strong>{{ entry.title }}</strong><small>{{ entry.user }} · {{ entry.detail }}</small></span>
-                    <span class="recap-day-play-duration">{{ entry.duration }}{% if entry.estimated %}<small>estimated</small>{% endif %}</span>
-                </li>
-            {% endfor %}
-            </ol>
+        <div class="recap-day-history" data-day-history data-month="{{ recap.month }}" data-viewer="{{ viewer }}" hidden>
+            <div class="recap-day-history-head"><strong data-day-history-label></strong><span data-day-history-summary></span><button type="button" class="recap-day-history-close" data-day-history-close aria-label="Close this day's History">&times;</button></div>
+            <p class="recap-day-history-status" data-day-history-status aria-live="polite" hidden></p>
+            <ol class="recap-day-plays" data-day-plays></ol>
+            <button type="button" class="recap-day-more" data-day-more hidden>Load more</button>
         </div>
-        {% endif %}{% endfor %}
         {% if recap.bestDay %}<div class="recap-busiest"><span>Busiest day</span><strong>{{ recap.bestDay }}</strong><span>{{ recap.bestDuration }} of viewing</span></div>{% endif %}
     </section>
     <section class="recap-viewers" aria-labelledby="recap-viewers-title">

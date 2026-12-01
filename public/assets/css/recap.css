@@ -138,6 +138,9 @@
 .recap-day-history-head > span { color: var(--color-muted); font-size: 11px; }
 .recap-day-history-close { margin-left: auto; appearance: none; border: 0; background: none; color: var(--color-muted); font-size: 18px; line-height: 1; cursor: pointer; padding: 2px 6px; border-radius: 6px; }
 .recap-day-history-close:hover { color: var(--color-text); background: rgba(255,255,255,.05); }
+.recap-day-history-status { margin: 10px 0 0; font-size: 11px; color: var(--color-muted); }
+.recap-day-more { display: block; margin: 10px auto 0; appearance: none; border: 1px solid var(--color-border); background: none; color: var(--color-text); font: inherit; font-size: 11px; padding: 6px 14px; border-radius: 999px; cursor: pointer; }
+.recap-day-more:hover { background: rgba(255,255,255,.05); }
 .recap-day-plays { list-style: none; margin: 10px 0 0; padding: 0 4px 0 0; display: grid; gap: 2px; max-height: 360px; overflow-y: auto; scrollbar-width: thin; scrollbar-color: rgba(255,255,255,.14) transparent; }
 .recap-day-play { display: grid; grid-template-columns: 38px 30px 28px minmax(0,1fr) auto; align-items: center; gap: 10px; padding: 7px 4px; border-radius: 8px; }
 .recap-day-play:hover { background: rgba(255,255,255,.025); }

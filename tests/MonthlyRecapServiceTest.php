@@ -287,7 +287,7 @@ final class MonthlyRecapServiceTest extends TestCase
         $html = $twig->render('statistics/recap.twig', $single);
         self::assertStringContainsString('Movies<span>1 title</span>', $html);
         self::assertStringContainsString('Series<span>0 titles</span>', $html);
-        // Cover, title row, viewer row and the day's History panel.
+        // Cover, title row, viewer row and the day button's History summary.
         self::assertSame(4, preg_match_all('/\b1 play\b/', $html));
         self::assertStringNotContainsString('1 plays', $html);
         self::assertStringContainsString('Viewing by &lt;b&gt;Viewer &amp; Co&lt;/b&gt;', $html);
@@ -318,20 +318,79 @@ final class MonthlyRecapServiceTest extends TestCase
     public function testSelectedDayListsItsPlaysNewestFirst(): void
     {
         [$service, $now] = $this->avatarRecap();
-        $recap = $service->data('2026-08', '', $now)['recap'];
-        $day = $recap['days'][4];
+        $day = $service->dayHistory('2026-08', '5', '', null, $now);
         self::assertSame('Wednesday 5 August', $day['label']);
+        self::assertSame(2, $day['plays']);
+        self::assertSame('1h 20m', $day['duration']);
         self::assertSame(['21:40', '09:15'], array_column($day['entries'], 'time'));
         self::assertSame(['Dune', 'Example Show'], array_column($day['entries'], 'title'));
         self::assertSame(['Movie', 'S01E01 · Pilot'], array_column($day['entries'], 'detail'));
         self::assertSame([true, false], array_column($day['entries'], 'estimated'));
         self::assertSame('/api/image.php?user=user-sam&maxWidth=80', $day['entries'][0]['avatarUrl']);
-        self::assertArrayNotHasKey('_startedAt', $day['entries'][0]);
-        self::assertSame([], $recap['days'][0]['entries']);
+        self::assertFalse($day['hasMore']);
+        self::assertSame([], $service->dayHistory('2026-08', '1', '', null, $now)['entries']);
+        self::assertSame(['Example Show'], array_column($service->dayHistory('2026-08', '5', 'Alex Smith', null, $now)['entries'], 'title'));
+    }
 
-        $html = $this->twig()->render('statistics/recap.twig', $service->data('2026-08', '', $now));
-        self::assertStringContainsString('data-day-history="4" hidden', $html);
-        self::assertStringNotContainsString('data-day-history="0"', $html);
+    public function testRecapPageLeavesDayHistoryToTheDayRequest(): void
+    {
+        [$service, $now] = $this->avatarRecap();
+        $recap = $service->data('2026-08', '', $now)['recap'];
+        self::assertArrayNotHasKey('entries', $recap['days'][4]);
+        self::assertSame(2, $recap['days'][4]['plays']);
+
+        $html = $this->twig()->render('statistics/recap.twig', $service->data('2026-08', 'Alex Smith', $now));
+        self::assertSame(1, substr_count($html, 'data-day-history '));
+        self::assertStringContainsString('data-month="2026-08" data-viewer="Alex Smith"', $html);
+        self::assertStringContainsString('data-day="5" data-day-label="Wednesday 5 August" data-day-summary="1 play · 20m"', $html);
+        self::assertStringNotContainsString('data-day="1"', $html);
+        self::assertStringNotContainsString('recap-day-play"', $html);
+        self::assertSame(1, substr_count($html, 'tabindex="0"'));
+    }
+
+    public function testDayHistoryIsPaginated(): void
+    {
+        [$database, $repository] = $this->repository();
+        $total = MonthlyRecapService::DAY_PAGE_SIZE + 5;
+        for ($index = 0; $index < $total; ++$index) {
+            $time = sprintf('2026-08-12 %02d:%02d:00', intdiv($index, 60), $index % 60);
+            $this->insert($database, $time, 'Sam', 'Audio', 'Song ' . $index, '', 'audio-' . $index, 60, 60, 'Music', true, 'user-sam');
+        }
+        $service = new MonthlyRecapService($repository);
+        $now = new DateTimeImmutable('2026-09-14');
+
+        $first = $service->dayHistory('2026-08', '12', '', '1', $now);
+        self::assertSame($total, $first['plays']);
+        self::assertCount(MonthlyRecapService::DAY_PAGE_SIZE, $first['entries']);
+        self::assertTrue($first['hasMore']);
+        self::assertSame('Song ' . ($total - 1), $first['entries'][0]['title']);
+
+        $second = $service->dayHistory('2026-08', '12', '', '2', $now);
+        self::assertSame(2, $second['page']);
+        self::assertCount(5, $second['entries']);
+        self::assertFalse($second['hasMore']);
+        self::assertSame('Song 0', $second['entries'][4]['title']);
+    }
+
+    public function testDayHistoryRejectsInvalidRequests(): void
+    {
+        [$service, $now] = $this->avatarRecap();
+        foreach ([
+            ['2026-09', '1', '', null],
+            ['2026-08', '32', '', null],
+            ['2026-08', '0', '', null],
+            ['2026-08', 'x', '', null],
+            ['2026-08', '5', 'Nobody', null],
+            ['2026-08', '5', '', '0'],
+            [null, '5', '', null],
+        ] as [$month, $day, $viewer, $page]) {
+            try {
+                $service->dayHistory($month, $day, $viewer, $page, $now);
+                self::fail('Expected an invalid request for ' . json_encode([$month, $day, $viewer, $page]));
+            } catch (InvalidArgumentException) {
+                self::addToAssertionCount(1);
+            }
+        }
     }
 
     public function testExportCoversTheTopViewersAndTitles(): void

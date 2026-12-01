@@ -10,6 +10,7 @@ use Mk\Framework\Config;
 final class MonthlyRecapService
 {
     private const MAX_MONTH_OPTIONS = 240;
+    public const DAY_PAGE_SIZE = 50;
 
     public function __construct(
         private ?PlayHistoryRepository $repository = null,
@@ -58,6 +59,78 @@ final class MonthlyRecapService
             'months' => $this->months($repository, $start, $defaultMonth),
             'viewer' => $viewer,
             'viewerOptions' => $viewerOptions,
+        ];
+    }
+
+    /**
+     * One page of a single day's plays for the Monthly recap, loaded only when
+     * that day is selected so the recap page itself stays small.
+     *
+     * @return array{day: int, label: string, plays: int, duration: string, entries: list<array<string, mixed>>, page: int, hasMore: bool}
+     */
+    public function dayHistory(
+        ?string $month,
+        ?string $day,
+        ?string $viewer,
+        ?string $page = null,
+        ?\DateTimeImmutable $now = null,
+    ): array {
+        $timezone = new \DateTimeZone(date_default_timezone_get());
+        $now = ($now ?? new \DateTimeImmutable('now', $timezone))->setTimezone($timezone);
+        $currentMonth = $now->modify('first day of this month')->setTime(0, 0);
+        $start = $this->validCompletedMonth($month, $currentMonth);
+        if ($start === null) {
+            throw new \InvalidArgumentException('Choose a completed month.');
+        }
+        $dayNumber = $day !== null && preg_match('/^\d{1,2}$/D', $day) ? (int) $day : 0;
+        if ($dayNumber < 1 || $dayNumber > (int) $start->format('t')) {
+            throw new \InvalidArgumentException('Choose a day in the selected month.');
+        }
+        $pageNumber = $page === null || $page === '' ? 1 : (preg_match('/^\d{1,6}$/D', $page) ? (int) $page : 0);
+        if ($pageNumber < 1) {
+            throw new \InvalidArgumentException('Choose a valid page.');
+        }
+
+        $repository = $this->repository ?? new PlayHistoryRepository();
+        $viewer = $viewer ?? '';
+        if ($viewer !== '' && !in_array($viewer, $repository->users(), true)) {
+            throw new \InvalidArgumentException('Choose a valid viewer.');
+        }
+
+        $dayStart = $start->setDate((int) $start->format('Y'), (int) $start->format('m'), $dayNumber);
+        $rows = $repository->statisticsRowsForPeriod($dayStart, $dayStart->modify('+1 day'));
+        if ($viewer !== '') {
+            $rows = array_values(array_filter(
+                $rows,
+                static fn (\Dibi\Row $row): bool => (string) ($row['user_name'] ?? '') === $viewer,
+            ));
+        }
+        // Newest first, matching History.
+        $rows = array_reverse($rows);
+
+        $seconds = 0;
+        foreach ($rows as $row) {
+            $seconds += $this->viewingSeconds($row);
+        }
+        $entries = [];
+        foreach (array_slice($rows, ($pageNumber - 1) * self::DAY_PAGE_SIZE, self::DAY_PAGE_SIZE) as $row) {
+            $rawName = (string) ($row['user_name'] ?? '');
+            $entries[] = $this->dayEntry(
+                $row,
+                trim($rawName) === '' ? 'Unknown viewer' : $rawName,
+                trim((string) ($row['user_id'] ?? '')),
+                $this->viewingSeconds($row),
+            );
+        }
+
+        return [
+            'day' => $dayNumber,
+            'label' => $dayStart->format('l j F'),
+            'plays' => count($rows),
+            'duration' => $this->duration($seconds),
+            'entries' => $entries,
+            'page' => $pageNumber,
+            'hasMore' => count($rows) > $pageNumber * self::DAY_PAGE_SIZE,
         ];
     }
 
@@ -127,7 +200,7 @@ final class MonthlyRecapService
                 'height' => 0.0,
                 'duration' => 'No recorded viewing',
                 'known' => false,
-                'entries' => [],
+                'plays' => 0,
             ];
         }
 
@@ -152,7 +225,7 @@ final class MonthlyRecapService
             if (isset($days[$day])) {
                 $days[$day]['seconds'] += $seconds;
                 $days[$day]['known'] = true;
-                $days[$day]['entries'][] = $this->dayEntry($row, $displayName, $userId, $seconds);
+                ++$days[$day]['plays'];
             }
 
             $viewerKey = $missingName ? "missing\0" : "named\0" . $rawName;
@@ -186,12 +259,6 @@ final class MonthlyRecapService
                     ? round(((int) $day['seconds'] / $peakSeconds) * 100, 2)
                     : 0.0;
             }
-            // Newest first, matching History.
-            usort($day['entries'], static fn (array $left, array $right): int => strcmp($right['_startedAt'], $left['_startedAt']));
-            foreach ($day['entries'] as &$entry) {
-                unset($entry['_startedAt']);
-            }
-            unset($entry);
         }
         unset($day);
 
@@ -319,7 +386,6 @@ final class MonthlyRecapService
             'duration' => $this->duration($seconds),
             'estimated' => $row['watch_duration_sec'] === null,
             'poster' => $this->isMovieOrEpisode($type) ? $this->poster($itemId, $isEpisode) : null,
-            '_startedAt' => $startedAt,
         ];
     }
 
