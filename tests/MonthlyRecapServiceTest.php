@@ -300,6 +300,40 @@ final class MonthlyRecapServiceTest extends TestCase
         self::assertStringContainsString('Who was watching', $html);
     }
 
+    public function testViewersShowTheirJellyfinProfilePictures(): void
+    {
+        [$service, $now] = $this->avatarRecap();
+        $recap = $service->data('2026-08', '', $now)['recap'];
+        $viewers = array_column($recap['viewers'], null, 'name');
+        self::assertSame('AS', $viewers['Alex Smith']['initials']);
+        self::assertSame('/api/image.php?user=user-alex&maxWidth=80', $viewers['Alex Smith']['avatarUrl']);
+        self::assertSame('/api/image.php?user=user-sam&maxWidth=80', $viewers['Sam']['avatarUrl']);
+        self::assertSame('', $viewers['No Id']['avatarUrl']);
+
+        $html = $this->twig()->render('statistics/recap.twig', $service->data('2026-08', '', $now));
+        self::assertStringContainsString('src="/api/image.php?user=user-alex&amp;maxWidth=80"', $html);
+    }
+
+    /** @return array{MonthlyRecapService, DateTimeImmutable} */
+    private function avatarRecap(): array
+    {
+        [$database, $repository] = $this->repository();
+        $this->insert($database, '2026-08-05 09:15:00', 'Alex Smith', 'Episode', 'Pilot', 'Example Show', 'ep-1', 1200, 1200, 'TV', true, 'user-alex');
+        $this->insert($database, '2026-08-05 21:40:00', 'Sam', 'Movie', 'Dune', '', 'movie-1', 3600, null, 'Movies', true, 'user-sam');
+        $this->insert($database, '2026-08-06 10:00:00', 'Alex Smith', 'Movie', 'Arrival', '', 'movie-2', 600, 600, 'Movies', true, 'user-alex');
+        $this->insert($database, '2026-08-07 10:00:00', 'No Id', 'Movie', 'Heat', '', 'movie-3', 60, 60, 'Movies', true);
+
+        return [new MonthlyRecapService($repository), new DateTimeImmutable('2026-09-14')];
+    }
+
+    private function twig(): \Twig\Environment
+    {
+        return new \Twig\Environment(new \Twig\Loader\ChainLoader([
+            new \Twig\Loader\ArrayLoader(['_shell.twig' => '{% block dashboard_content %}{% endblock %}']),
+            new \Twig\Loader\FilesystemLoader(TEMPLATES_DIR),
+        ]));
+    }
+
     /** @return array{Database, PlayHistoryRepository} */
     private function repository(): array
     {
@@ -320,12 +354,14 @@ final class MonthlyRecapServiceTest extends TestCase
         ?int $sampledSeconds,
         string $library,
         bool $libraryConfirmed,
+        ?string $userId = null,
     ): void {
         static $sequence = 0;
         ++$sequence;
         $database->getDibi()->insert('play_history', [
             'session_key' => 'recap-' . $sequence,
             'user_name' => $user,
+            'user_id' => $userId,
             'item_id' => $itemId,
             'item_type' => $type,
             'series_name' => $series !== '' ? $series : null,

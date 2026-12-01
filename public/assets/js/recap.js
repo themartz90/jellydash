@@ -9,7 +9,7 @@ document.querySelectorAll('[data-day-detail]').forEach((day, index) => {
     day.addEventListener('click', show);
     day.addEventListener('focus', show);
 });
-document.querySelectorAll('.recap-page img').forEach((poster) => {
+document.querySelectorAll('.recap-page img:not([data-avatar-img])').forEach((poster) => {
     poster.addEventListener('error', () => { poster.hidden = true; });
     if (poster.complete && poster.naturalWidth === 0) poster.hidden = true;
 });

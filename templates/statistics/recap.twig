@@ -79,7 +79,7 @@
     <section class="recap-viewers" aria-labelledby="recap-viewers-title">
         <div class="recap-section-heading"><h2 id="recap-viewers-title">{{ viewer == '' ? 'Who was watching' : 'Viewing by ' ~ viewer }}</h2></div>
         {% for person in recap.viewers %}
-        <div class="recap-viewer"><span class="recap-avatar" aria-hidden="true">{{ person.name|slice(0,1) }}</span><div><div class="recap-viewer-line"><strong>{{ person.name }}</strong><span>{{ person.duration }}</span></div><span class="recap-viewer-track"><i style="width:{{ person.percent }}%"></i></span><small>{{ person.plays }} {{ person.plays == 1 ? 'play' : 'plays' }} · {{ person.percent }}% of watch time</small></div></div>
+        <div class="recap-viewer"><span class="recap-avatar watcher-avatar" aria-hidden="true">{{ person.initials }}{% if person.avatarUrl %}<img class="watcher-avatar-image" data-avatar-img src="{{ person.avatarUrl }}" alt="">{% endif %}</span><div><div class="recap-viewer-line"><strong>{{ person.name }}</strong><span>{{ person.duration }}</span></div><span class="recap-viewer-track"><i style="width:{{ person.percent }}%"></i></span><small>{{ person.plays }} {{ person.plays == 1 ? 'play' : 'plays' }} · {{ person.percent }}% of watch time</small></div></div>
         {% endfor %}
     </section>
     </div>

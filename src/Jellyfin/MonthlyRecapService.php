@@ -14,6 +14,7 @@ final class MonthlyRecapService
     public function __construct(
         private ?PlayHistoryRepository $repository = null,
         private ?JellyfinClient $client = null,
+        private ?JellyfinUserAvatars $avatars = null,
     ) {
     }
 
@@ -142,19 +143,26 @@ final class MonthlyRecapService
 
             $startedAt = (string) ($row['started_at'] ?? '');
             $day = (int) substr($startedAt, 8, 2);
+            $rawName = (string) ($row['user_name'] ?? '');
+            $missingName = trim($rawName) === '';
+            $displayName = $missingName ? 'Unknown viewer' : $rawName;
+            $userId = trim((string) ($row['user_id'] ?? ''));
             if (isset($days[$day])) {
                 $days[$day]['seconds'] += $seconds;
                 $days[$day]['known'] = true;
             }
 
-            $rawName = (string) ($row['user_name'] ?? '');
-            $missingName = trim($rawName) === '';
             $viewerKey = $missingName ? "missing\0" : "named\0" . $rawName;
             $viewers[$viewerKey] ??= [
-                'name' => $missingName ? 'Unknown viewer' : $rawName,
+                'name' => $displayName,
+                'initials' => $this->initials($displayName),
+                'avatarUrl' => '',
                 'seconds' => 0,
                 'plays' => 0,
             ];
+            if ($viewers[$viewerKey]['avatarUrl'] === '' && $userId !== '') {
+                $viewers[$viewerKey]['avatarUrl'] = $this->avatars()->url($userId) ?? '';
+            }
             $viewers[$viewerKey]['seconds'] += $seconds;
             ++$viewers[$viewerKey]['plays'];
 
@@ -247,6 +255,23 @@ final class MonthlyRecapService
             'otherPlays' => $otherPlays,
             'hasOtherMedia' => $otherPlays > 0,
         ];
+    }
+
+    private function avatars(): JellyfinUserAvatars
+    {
+        return $this->avatars ??= new JellyfinUserAvatars();
+    }
+
+    private function initials(string $name): string
+    {
+        $letters = '';
+        foreach (preg_split('/\s+/', trim($name)) ?: [] as $part) {
+            if ($part !== '') {
+                $letters .= mb_strtoupper(mb_substr($part, 0, 1));
+            }
+        }
+
+        return mb_substr($letters !== '' ? $letters : 'U', 0, 2);
     }
 
     private function viewingSeconds(\Dibi\Row $row): int

@@ -132,3 +132,4 @@
  .recap-cover-poster:nth-child(2) { transform: translateX(-49px) rotate(-9deg); }
  .recap-cover-poster:nth-child(3) { transform: translateX(49px) rotate(9deg); }
 }
+.recap-avatar.watcher-avatar { flex: 0 0 32px; width: 32px; height: 32px; box-shadow: none; font-size: 11px; }
