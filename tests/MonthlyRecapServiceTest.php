@@ -287,7 +287,8 @@ final class MonthlyRecapServiceTest extends TestCase
         $html = $twig->render('statistics/recap.twig', $single);
         self::assertStringContainsString('Movies<span>1 title</span>', $html);
         self::assertStringContainsString('Series<span>0 titles</span>', $html);
-        self::assertSame(3, preg_match_all('/\b1 play\b/', $html));
+        // Cover, title row, viewer row and the day button's History summary.
+        self::assertSame(4, preg_match_all('/\b1 play\b/', $html));
         self::assertStringNotContainsString('1 plays', $html);
         self::assertStringContainsString('Viewing by &lt;b&gt;Viewer &amp; Co&lt;/b&gt;', $html);
         self::assertStringNotContainsString('Viewing by <b>', $html);
@@ -298,6 +299,136 @@ final class MonthlyRecapServiceTest extends TestCase
         self::assertStringContainsString('Movies<span>2 titles</span>', $html);
         self::assertSame(3, preg_match_all('/\b2 plays\b/', $html));
         self::assertStringContainsString('Who was watching', $html);
+    }
+
+    public function testViewersShowTheirJellyfinProfilePictures(): void
+    {
+        [$service, $now] = $this->avatarRecap();
+        $recap = $service->data('2026-08', '', $now)['recap'];
+        $viewers = array_column($recap['viewers'], null, 'name');
+        self::assertSame('AS', $viewers['Alex Smith']['initials']);
+        self::assertSame('/api/image.php?user=user-alex&maxWidth=80', $viewers['Alex Smith']['avatarUrl']);
+        self::assertSame('/api/image.php?user=user-sam&maxWidth=80', $viewers['Sam']['avatarUrl']);
+        self::assertSame('', $viewers['No Id']['avatarUrl']);
+
+        $html = $this->twig()->render('statistics/recap.twig', $service->data('2026-08', '', $now));
+        self::assertStringContainsString('src="/api/image.php?user=user-alex&amp;maxWidth=80"', $html);
+    }
+
+    public function testSelectedDayListsItsPlaysNewestFirst(): void
+    {
+        [$service, $now] = $this->avatarRecap();
+        $day = $service->dayHistory('2026-08', '5', '', null, $now);
+        self::assertSame('Wednesday 5 August', $day['label']);
+        self::assertSame(2, $day['plays']);
+        self::assertSame('1h 20m', $day['duration']);
+        self::assertSame(['21:40', '09:15'], array_column($day['entries'], 'time'));
+        self::assertSame(['Dune', 'Example Show'], array_column($day['entries'], 'title'));
+        self::assertSame(['Movie', 'S01E01 · Pilot'], array_column($day['entries'], 'detail'));
+        self::assertSame([true, false], array_column($day['entries'], 'estimated'));
+        self::assertSame('/api/image.php?user=user-sam&maxWidth=80', $day['entries'][0]['avatarUrl']);
+        self::assertFalse($day['hasMore']);
+        self::assertSame([], $service->dayHistory('2026-08', '1', '', null, $now)['entries']);
+        self::assertSame(['Example Show'], array_column($service->dayHistory('2026-08', '5', 'Alex Smith', null, $now)['entries'], 'title'));
+    }
+
+    public function testRecapPageLeavesDayHistoryToTheDayRequest(): void
+    {
+        [$service, $now] = $this->avatarRecap();
+        $recap = $service->data('2026-08', '', $now)['recap'];
+        self::assertArrayNotHasKey('entries', $recap['days'][4]);
+        self::assertSame(2, $recap['days'][4]['plays']);
+
+        $html = $this->twig()->render('statistics/recap.twig', $service->data('2026-08', 'Alex Smith', $now));
+        self::assertSame(1, substr_count($html, 'data-day-history '));
+        self::assertStringContainsString('data-month="2026-08" data-viewer="Alex Smith"', $html);
+        self::assertStringContainsString('data-day="5" data-day-label="Wednesday 5 August" data-day-summary="1 play · 20m"', $html);
+        self::assertStringNotContainsString('data-day="1"', $html);
+        self::assertStringNotContainsString('recap-day-play"', $html);
+        self::assertSame(1, substr_count($html, 'tabindex="0"'));
+    }
+
+    public function testDayHistoryIsPaginated(): void
+    {
+        [$database, $repository] = $this->repository();
+        $total = MonthlyRecapService::DAY_PAGE_SIZE + 5;
+        for ($index = 0; $index < $total; ++$index) {
+            $time = sprintf('2026-08-12 %02d:%02d:00', intdiv($index, 60), $index % 60);
+            $this->insert($database, $time, 'Sam', 'Audio', 'Song ' . $index, '', 'audio-' . $index, 60, 60, 'Music', true, 'user-sam');
+        }
+        $service = new MonthlyRecapService($repository);
+        $now = new DateTimeImmutable('2026-09-14');
+
+        $first = $service->dayHistory('2026-08', '12', '', '1', $now);
+        self::assertSame($total, $first['plays']);
+        self::assertCount(MonthlyRecapService::DAY_PAGE_SIZE, $first['entries']);
+        self::assertTrue($first['hasMore']);
+        self::assertSame('Song ' . ($total - 1), $first['entries'][0]['title']);
+
+        $second = $service->dayHistory('2026-08', '12', '', '2', $now);
+        self::assertSame(2, $second['page']);
+        self::assertCount(5, $second['entries']);
+        self::assertFalse($second['hasMore']);
+        self::assertSame('Song 0', $second['entries'][4]['title']);
+    }
+
+    public function testDayHistoryRejectsInvalidRequests(): void
+    {
+        [$service, $now] = $this->avatarRecap();
+        foreach ([
+            ['2026-09', '1', '', null],
+            ['2026-08', '32', '', null],
+            ['2026-08', '0', '', null],
+            ['2026-08', 'x', '', null],
+            ['2026-08', '5', 'Nobody', null],
+            ['2026-08', '5', '', '0'],
+            [null, '5', '', null],
+        ] as [$month, $day, $viewer, $page]) {
+            try {
+                $service->dayHistory($month, $day, $viewer, $page, $now);
+                self::fail('Expected an invalid request for ' . json_encode([$month, $day, $viewer, $page]));
+            } catch (InvalidArgumentException) {
+                self::addToAssertionCount(1);
+            }
+        }
+    }
+
+    public function testExportCoversTheTopViewersAndTitles(): void
+    {
+        [$service, $now] = $this->avatarRecap();
+        $export = $service->data('2026-08', '', $now)['recap']['export'];
+        self::assertSame('jellydash-recap-2026-08.png', $export['file']);
+        self::assertSame(['August', '2026', 'All viewers', 4], [$export['monthName'], $export['year'], $export['scope'], $export['plays']]);
+        self::assertSame(['Sam', 'Alex Smith', 'No Id'], array_column($export['viewers'], 'name'));
+        self::assertSame(['Dune', 'Example Show', 'Arrival'], array_column($export['titles'], 'title'));
+        self::assertSame('jellydash-recap-2026-08-alex-smith.png', $service->data('2026-08', 'Alex Smith', $now)['recap']['export']['file']);
+
+        $twig = $this->twig();
+        $html = $twig->render('statistics/recap.twig', $service->data('2026-08', '', $now));
+        self::assertStringContainsString('data-recap-export="{&quot;file&quot;:&quot;jellydash-recap-2026-08.png&quot;', $html);
+        self::assertStringContainsString('data-recap-export-dialog', $html);
+        self::assertStringContainsString('August 2026 · All viewers. Top 3 viewers', $html);
+        self::assertStringNotContainsString('data-recap-export', $twig->render('statistics/recap.twig', $service->data('2026-07', '', $now)));
+    }
+
+    /** @return array{MonthlyRecapService, DateTimeImmutable} */
+    private function avatarRecap(): array
+    {
+        [$database, $repository] = $this->repository();
+        $this->insert($database, '2026-08-05 09:15:00', 'Alex Smith', 'Episode', 'Pilot', 'Example Show', 'ep-1', 1200, 1200, 'TV', true, 'user-alex', 'S01E01');
+        $this->insert($database, '2026-08-05 21:40:00', 'Sam', 'Movie', 'Dune', '', 'movie-1', 3600, null, 'Movies', true, 'user-sam');
+        $this->insert($database, '2026-08-06 10:00:00', 'Alex Smith', 'Movie', 'Arrival', '', 'movie-2', 600, 600, 'Movies', true, 'user-alex');
+        $this->insert($database, '2026-08-07 10:00:00', 'No Id', 'Movie', 'Heat', '', 'movie-3', 60, 60, 'Movies', true);
+
+        return [new MonthlyRecapService($repository), new DateTimeImmutable('2026-09-14')];
+    }
+
+    private function twig(): \Twig\Environment
+    {
+        return new \Twig\Environment(new \Twig\Loader\ChainLoader([
+            new \Twig\Loader\ArrayLoader(['_shell.twig' => '{% block dashboard_content %}{% endblock %}']),
+            new \Twig\Loader\FilesystemLoader(TEMPLATES_DIR),
+        ]));
     }
 
     /** @return array{Database, PlayHistoryRepository} */
@@ -320,12 +451,16 @@ final class MonthlyRecapServiceTest extends TestCase
         ?int $sampledSeconds,
         string $library,
         bool $libraryConfirmed,
+        ?string $userId = null,
+        ?string $seasonEp = null,
     ): void {
         static $sequence = 0;
         ++$sequence;
         $database->getDibi()->insert('play_history', [
             'session_key' => 'recap-' . $sequence,
             'user_name' => $user,
+            'user_id' => $userId,
+            'season_ep' => $seasonEp,
             'item_id' => $itemId,
             'item_type' => $type,
             'series_name' => $series !== '' ? $series : null,

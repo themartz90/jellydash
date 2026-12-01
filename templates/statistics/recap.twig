@@ -14,6 +14,7 @@
         <label><span>Viewing activity</span><select name="viewer">{% for value, label in viewerOptions %}<option value="{{ value }}"{{ viewer == value ? ' selected' : '' }}>{{ label }}</option>{% endfor %}</select></label>
         <button class="recap-apply" type="submit">Show recap</button>
         <span class="recap-completed">Completed month</span>
+        {% if not recap.empty %}<button class="recap-apply recap-export" type="button" data-recap-export="{{ recap.export|json_encode }}">Export PNG</button>{% endif %}
     </form>
     {% if recap.empty %}
     <section class="recap-empty">
@@ -69,22 +70,49 @@
         <div class="recap-section-heading"><h2 id="recap-activity-title">Viewing through the month</h2><span>Daily watch time</span></div>
         <div class="recap-chart" role="group" aria-label="Daily viewing in {{ recap.label }}">
         {% for day in recap.days %}
-            <button type="button" class="recap-day{{ not day.known ? ' is-unknown' : '' }}" aria-label="{{ day.day }} {{ recap.monthName }}: {{ day.known ? day.duration : 'no recorded viewing' }}" data-day-detail="{{ day.day }} {{ recap.monthName }} · {{ day.known ? day.duration : 'No recorded viewing' }}"><span class="recap-day-track"><i style="height:{{ day.height }}%"></i></span><span class="recap-day-label">{{ day.day in [1, 5, 10, 15, 20, 25, recap.days|length] ? day.day : '' }}</span></button>
+            <button type="button" class="recap-day{{ not day.known ? ' is-unknown' : '' }}" tabindex="{{ loop.first ? '0' : '-1' }}"{% if day.known %} data-day="{{ day.day }}" data-day-label="{{ day.label }}" data-day-summary="{{ day.plays }} {{ day.plays == 1 ? 'play' : 'plays' }} · {{ day.duration }}"{% endif %} aria-label="{{ day.day }} {{ recap.monthName }}: {{ day.known ? day.duration : 'no recorded viewing' }}" data-day-detail="{{ day.day }} {{ recap.monthName }} · {{ day.known ? day.duration : 'No recorded viewing' }}"><span class="recap-day-track"><i style="height:{{ day.height }}%"></i></span><span class="recap-day-label">{{ day.day in [1, 5, 10, 15, 20, 25, recap.days|length] ? day.day : '' }}</span></button>
         {% endfor %}
         </div>
         <label class="recap-day-picker">Day details<select data-day-picker><option value="">Choose a day</option>{% for day in recap.days %}<option value="{{ loop.index0 }}">{{ day.day }} {{ recap.monthName }} · {{ day.known ? day.duration : 'No recorded viewing' }}</option>{% endfor %}</select></label>
-        <p class="recap-chart-detail" data-chart-detail aria-live="polite">Select a day to see its watch time.</p>
+        <p class="recap-chart-detail" data-chart-detail aria-live="polite">Select a day to see its watch time and History.</p>
+        <div class="recap-day-history" data-day-history data-month="{{ recap.month }}" data-viewer="{{ viewer }}" hidden>
+            <div class="recap-day-history-head"><strong data-day-history-label></strong><span data-day-history-summary></span><button type="button" class="recap-day-history-close" data-day-history-close aria-label="Close this day's History">&times;</button></div>
+            <p class="recap-day-history-status" data-day-history-status aria-live="polite" hidden></p>
+            <ol class="recap-day-plays" data-day-plays></ol>
+            <button type="button" class="recap-day-more" data-day-more hidden>Load more</button>
+        </div>
         {% if recap.bestDay %}<div class="recap-busiest"><span>Busiest day</span><strong>{{ recap.bestDay }}</strong><span>{{ recap.bestDuration }} of viewing</span></div>{% endif %}
     </section>
     <section class="recap-viewers" aria-labelledby="recap-viewers-title">
         <div class="recap-section-heading"><h2 id="recap-viewers-title">{{ viewer == '' ? 'Who was watching' : 'Viewing by ' ~ viewer }}</h2></div>
         {% for person in recap.viewers %}
-        <div class="recap-viewer"><span class="recap-avatar" aria-hidden="true">{{ person.name|slice(0,1) }}</span><div><div class="recap-viewer-line"><strong>{{ person.name }}</strong><span>{{ person.duration }}</span></div><span class="recap-viewer-track"><i style="width:{{ person.percent }}%"></i></span><small>{{ person.plays }} {{ person.plays == 1 ? 'play' : 'plays' }} · {{ person.percent }}% of watch time</small></div></div>
+        <div class="recap-viewer"><span class="recap-avatar watcher-avatar" aria-hidden="true">{{ person.initials }}{% if person.avatarUrl %}<img class="watcher-avatar-image" data-avatar-img src="{{ person.avatarUrl }}" alt="">{% endif %}</span><div><div class="recap-viewer-line"><strong>{{ person.name }}</strong><span>{{ person.duration }}</span></div><span class="recap-viewer-track"><i style="width:{{ person.percent }}%"></i></span><small>{{ person.plays }} {{ person.plays == 1 ? 'play' : 'plays' }} · {{ person.percent }}% of watch time</small></div></div>
         {% endfor %}
     </section>
     </div>
     {% endif %}
+    {% if not recap.empty %}
+    <dialog class="release-dialog recap-export-dialog" data-recap-export-dialog aria-labelledby="recap-export-title" aria-describedby="recap-export-summary">
+        <section class="release-dialog-card">
+            <button class="release-dialog-close" type="button" data-recap-export-close aria-label="Close recap image preview">
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18 6l-12 12"></path><path d="M6 6l12 12"></path></svg>
+            </button>
+            <span class="release-dialog-kicker">Monthly recap</span>
+            <h2 id="recap-export-title">Recap image</h2>
+            <p id="recap-export-summary" class="release-dialog-summary">{{ recap.label }} · {{ recap.scopeLabel }}. Top 3 viewers and the 3 most watched titles, as a 1080 × 1350 PNG.</p>
+            <div class="recap-export-preview" data-recap-export-preview aria-busy="true">
+                <p class="recap-export-status" data-recap-export-status aria-live="polite">Preparing preview…</p>
+                <div class="recap-export-canvas" data-recap-export-image role="img" aria-label="Preview of the {{ recap.label }} recap image" hidden></div>
+            </div>
+            <div class="release-dialog-actions">
+                <button class="release-dialog-import" type="button" data-recap-export-download disabled>Download PNG</button>
+                <button class="release-dialog-dismiss" type="button" data-recap-export-share hidden>Share</button>
+                <button class="release-dialog-dismiss" type="button" data-recap-export-close>Close</button>
+            </div>
+        </section>
+    </dialog>
+    {% endif %}
     <footer class="recap-footnote"><p>Dates use {{ recap.timezone }}. Plays count towards the day they started, including repeat plays.</p>{% if recap.rankingNote %}<p>{{ recap.rankingNote }}</p>{% endif %}</footer>
 </div>
 {% endblock %}
-{% block page_scripts %}<script src="/assets/js/recap.js?v={{ asset_revision }}"></script>{% endblock %}
+{% block page_scripts %}<script src="/assets/js/recap.js?v={{ asset_revision }}"></script><script src="/assets/js/recap-export.js?v={{ asset_revision }}"></script>{% endblock %}

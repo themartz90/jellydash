@@ -10,10 +10,12 @@ use Mk\Framework\Config;
 final class MonthlyRecapService
 {
     private const MAX_MONTH_OPTIONS = 240;
+    public const DAY_PAGE_SIZE = 50;
 
     public function __construct(
         private ?PlayHistoryRepository $repository = null,
         private ?JellyfinClient $client = null,
+        private ?JellyfinUserAvatars $avatars = null,
     ) {
     }
 
@@ -57,6 +59,78 @@ final class MonthlyRecapService
             'months' => $this->months($repository, $start, $defaultMonth),
             'viewer' => $viewer,
             'viewerOptions' => $viewerOptions,
+        ];
+    }
+
+    /**
+     * One page of a single day's plays for the Monthly recap, loaded only when
+     * that day is selected so the recap page itself stays small.
+     *
+     * @return array{day: int, label: string, plays: int, duration: string, entries: list<array<string, mixed>>, page: int, hasMore: bool}
+     */
+    public function dayHistory(
+        ?string $month,
+        ?string $day,
+        ?string $viewer,
+        ?string $page = null,
+        ?\DateTimeImmutable $now = null,
+    ): array {
+        $timezone = new \DateTimeZone(date_default_timezone_get());
+        $now = ($now ?? new \DateTimeImmutable('now', $timezone))->setTimezone($timezone);
+        $currentMonth = $now->modify('first day of this month')->setTime(0, 0);
+        $start = $this->validCompletedMonth($month, $currentMonth);
+        if ($start === null) {
+            throw new \InvalidArgumentException('Choose a completed month.');
+        }
+        $dayNumber = $day !== null && preg_match('/^\d{1,2}$/D', $day) ? (int) $day : 0;
+        if ($dayNumber < 1 || $dayNumber > (int) $start->format('t')) {
+            throw new \InvalidArgumentException('Choose a day in the selected month.');
+        }
+        $pageNumber = $page === null || $page === '' ? 1 : (preg_match('/^\d{1,6}$/D', $page) ? (int) $page : 0);
+        if ($pageNumber < 1) {
+            throw new \InvalidArgumentException('Choose a valid page.');
+        }
+
+        $repository = $this->repository ?? new PlayHistoryRepository();
+        $viewer = $viewer ?? '';
+        if ($viewer !== '' && !in_array($viewer, $repository->users(), true)) {
+            throw new \InvalidArgumentException('Choose a valid viewer.');
+        }
+
+        $dayStart = $start->setDate((int) $start->format('Y'), (int) $start->format('m'), $dayNumber);
+        $rows = $repository->statisticsRowsForPeriod($dayStart, $dayStart->modify('+1 day'));
+        if ($viewer !== '') {
+            $rows = array_values(array_filter(
+                $rows,
+                static fn (\Dibi\Row $row): bool => (string) ($row['user_name'] ?? '') === $viewer,
+            ));
+        }
+        // Newest first, matching History.
+        $rows = array_reverse($rows);
+
+        $seconds = 0;
+        foreach ($rows as $row) {
+            $seconds += $this->viewingSeconds($row);
+        }
+        $entries = [];
+        foreach (array_slice($rows, ($pageNumber - 1) * self::DAY_PAGE_SIZE, self::DAY_PAGE_SIZE) as $row) {
+            $rawName = (string) ($row['user_name'] ?? '');
+            $entries[] = $this->dayEntry(
+                $row,
+                trim($rawName) === '' ? 'Unknown viewer' : $rawName,
+                trim((string) ($row['user_id'] ?? '')),
+                $this->viewingSeconds($row),
+            );
+        }
+
+        return [
+            'day' => $dayNumber,
+            'label' => $dayStart->format('l j F'),
+            'plays' => count($rows),
+            'duration' => $this->duration($seconds),
+            'entries' => $entries,
+            'page' => $pageNumber,
+            'hasMore' => count($rows) > $pageNumber * self::DAY_PAGE_SIZE,
         ];
     }
 
@@ -120,11 +194,13 @@ final class MonthlyRecapService
         for ($day = 1; $day <= $dayCount; ++$day) {
             $days[$day] = [
                 'day' => $day,
+                'label' => $start->setDate((int) $start->format('Y'), (int) $start->format('m'), $day)->format('l j F'),
                 'minutes' => 0,
                 'seconds' => 0,
                 'height' => 0.0,
                 'duration' => 'No recorded viewing',
                 'known' => false,
+                'plays' => 0,
             ];
         }
 
@@ -142,19 +218,27 @@ final class MonthlyRecapService
 
             $startedAt = (string) ($row['started_at'] ?? '');
             $day = (int) substr($startedAt, 8, 2);
+            $rawName = (string) ($row['user_name'] ?? '');
+            $missingName = trim($rawName) === '';
+            $displayName = $missingName ? 'Unknown viewer' : $rawName;
+            $userId = trim((string) ($row['user_id'] ?? ''));
             if (isset($days[$day])) {
                 $days[$day]['seconds'] += $seconds;
                 $days[$day]['known'] = true;
+                ++$days[$day]['plays'];
             }
 
-            $rawName = (string) ($row['user_name'] ?? '');
-            $missingName = trim($rawName) === '';
             $viewerKey = $missingName ? "missing\0" : "named\0" . $rawName;
             $viewers[$viewerKey] ??= [
-                'name' => $missingName ? 'Unknown viewer' : $rawName,
+                'name' => $displayName,
+                'initials' => $this->initials($displayName),
+                'avatarUrl' => '',
                 'seconds' => 0,
                 'plays' => 0,
             ];
+            if ($viewers[$viewerKey]['avatarUrl'] === '' && $userId !== '') {
+                $viewers[$viewerKey]['avatarUrl'] = $this->avatars()->url($userId) ?? '';
+            }
             $viewers[$viewerKey]['seconds'] += $seconds;
             ++$viewers[$viewerKey]['plays'];
 
@@ -233,6 +317,31 @@ final class MonthlyRecapService
             'movies' => $movies,
             'series' => $series,
             'featured' => array_slice($groups, 0, 3),
+            'export' => [
+                'file' => 'jellydash-recap-' . $start->format('Y-m') . ($viewer !== '' ? '-' . $this->fileSlug($viewer) : '') . '.png',
+                'monthName' => $start->format('F'),
+                'year' => $start->format('Y'),
+                'scope' => $viewer !== '' ? $viewer : 'All viewers',
+                'watch' => $this->duration($totalSeconds),
+                'plays' => count($rows),
+                'titleCount' => count($groups),
+                'activeDays' => $activeDays,
+                'viewers' => array_map(static fn (array $person): array => [
+                    'name' => $person['name'],
+                    'initials' => $person['initials'],
+                    'avatarUrl' => $person['avatarUrl'],
+                    'duration' => $person['duration'],
+                    'plays' => $person['plays'],
+                    'percent' => $person['percent'],
+                ], array_slice($viewerRows, 0, 3)),
+                'titles' => array_map(static fn (array $title): array => [
+                    'title' => $title['title'],
+                    'type' => $title['type'],
+                    'duration' => $title['duration'],
+                    'plays' => $title['plays'],
+                    'poster' => $title['poster'],
+                ], array_slice($groups, 0, 3)),
+            ],
             'viewers' => $viewerRows,
             'bestDay' => $bestDay,
             'bestDuration' => $this->duration($peakSeconds),
@@ -247,6 +356,61 @@ final class MonthlyRecapService
             'otherPlays' => $otherPlays,
             'hasOtherMedia' => $otherPlays > 0,
         ];
+    }
+
+    /** @return array<string, mixed> */
+    private function dayEntry(\Dibi\Row $row, string $user, string $userId, int $seconds): array
+    {
+        $startedAt = (string) ($row['started_at'] ?? '');
+        $type = (string) ($row['item_type'] ?? '');
+        $isEpisode = strcasecmp($type, 'Episode') === 0;
+        $itemName = trim((string) ($row['item_name'] ?? ''));
+        $seriesName = trim((string) ($row['series_name'] ?? ''));
+        $itemId = trim((string) ($row['resolved_item_id'] ?? $row['item_id'] ?? ''));
+        $detail = match (true) {
+            $isEpisode => trim(trim((string) ($row['season_ep'] ?? '')) . ' · ' . $itemName, ' ·'),
+            strcasecmp($type, 'Movie') === 0 => 'Movie',
+            $type === 'Audio' => 'Audio',
+            $type === 'MusicVideo' => 'Music video',
+            $type === 'TvChannel' => 'Live TV',
+            default => $type !== '' ? $type : 'Video',
+        };
+
+        return [
+            'time' => strlen($startedAt) >= 16 ? substr($startedAt, 11, 5) : '',
+            'user' => $user,
+            'initials' => $this->initials($user),
+            'avatarUrl' => $this->avatars()->url($userId) ?? '',
+            'title' => $isEpisode && $seriesName !== '' ? $seriesName : ($itemName !== '' ? $itemName : 'Unknown title'),
+            'detail' => $detail,
+            'duration' => $this->duration($seconds),
+            'estimated' => $row['watch_duration_sec'] === null,
+            'poster' => $this->isMovieOrEpisode($type) ? $this->poster($itemId, $isEpisode) : null,
+        ];
+    }
+
+    private function fileSlug(string $value): string
+    {
+        $slug = strtolower(trim((string) preg_replace('/[^A-Za-z0-9]+/', '-', $value), '-'));
+
+        return $slug !== '' ? substr($slug, 0, 40) : 'viewer';
+    }
+
+    private function avatars(): JellyfinUserAvatars
+    {
+        return $this->avatars ??= new JellyfinUserAvatars();
+    }
+
+    private function initials(string $name): string
+    {
+        $letters = '';
+        foreach (preg_split('/\s+/', trim($name)) ?: [] as $part) {
+            if ($part !== '') {
+                $letters .= mb_strtoupper(mb_substr($part, 0, 1));
+            }
+        }
+
+        return mb_substr($letters !== '' ? $letters : 'U', 0, 2);
     }
 
     private function viewingSeconds(\Dibi\Row $row): int
