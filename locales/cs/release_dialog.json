@@ -46,5 +46,47 @@
       "status": "draft",
       "text": "Úplné poznámky k vydání",
       "source": "sha256:95d968475ae5e485f2e831fb14d448451cdd2265b60b0ba1c6af0077a30e527e"
+  },
+  {
+      "key": "release_dialog.v2_0_0_title",
+      "status": "draft",
+      "text": "Nové jazyky a nová medúza",
+      "source": "sha256:778efbdd8c199e0e4d0dc94acfd1294f4575efbd94140094bfa0eb3d2d23dd34"
+  },
+  {
+      "key": "release_dialog.v2_0_0_summary",
+      "status": "draft",
+      "text": "Jellydash je nyní dostupný v angličtině, češtině, francouzštině a němčině.",
+      "source": "sha256:a6898ac0f1deffcf2d88adbd1bc1217f2383e5dd33e1b1436feaab4034ef0091"
+  },
+  {
+      "key": "release_dialog.v2_0_0_highlight_1",
+      "status": "draft",
+      "text": "Jazyk vyberete na přihlašovací stránce nebo v Nastavení → Obecné. Jellydash si jej v tomto prohlížeči zapamatuje.",
+      "source": "sha256:dc582b78d0a11ba09b0cae450cd8ba47a53646fdd53654e048fc17b09cfe2fd0"
+  },
+  {
+      "key": "release_dialog.v2_0_0_highlight_2",
+      "status": "draft",
+      "text": "Data, počty a obrázky měsíčního souhrnu odpovídají zvolenému jazyku. Exporty historie do CSV zachovávají stejné sloupce a hodnoty.",
+      "source": "sha256:fd6446c8095af7b05b21fdf59aa14c9624f4d144d61cafd9fffaeb13859ec0eb"
+  },
+  {
+      "key": "release_dialog.v2_0_0_highlight_3",
+      "status": "draft",
+      "text": "Nová medúza se objevuje v přehledu, na kartě prohlížeče a v ikoně na domovské obrazovce.",
+      "source": "sha256:128ca9abad6d12fccc70c9453eb5297fa019561fc867f16ae85420a46906954a"
+  },
+  {
+      "key": "release_dialog.v2_0_0_link_1",
+      "status": "draft",
+      "text": "Úplné poznámky k vydání",
+      "source": "sha256:429e81987a64865a9028d0eb0f9c6fae2c5e8dd20c0f465f10f30fe8515d0e91"
+  },
+  {
+      "key": "release_dialog.v2_0_0_link_2",
+      "status": "draft",
+      "text": "Pomozte s překlady",
+      "source": "sha256:0382d1fede55701bace4d17eb1afeab3d14261ae20788d527510f30bc0bbbc45"
   }
 ]

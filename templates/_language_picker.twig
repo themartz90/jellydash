@@ -8,18 +8,21 @@
     {% set flags = {en: 'us', cs: 'cz', de: 'de', fr: 'fr'} %}
     <div class="settings-language-row">
         <span class="settings-language-label" id="settings-language-label">{{ t('navigation.language') }}</span>
-        <details class="settings-language-disclosure">
-            <summary aria-labelledby="settings-language-label settings-language-current">
-                <span class="settings-language-current" id="settings-language-current">{{ _self.language_name(ui_locale, ui_language_choices[ui_locale], flags[ui_locale]|default(null)) }}</span>
-            </summary>
-            <div class="settings-language-options">
-                {% for id, label in ui_language_choices %}
-                    <button class="settings-language-option" type="submit" form="settings-language-form" name="language" value="{{ id }}"{% if id == ui_locale %} aria-current="true"{% endif %}>
-                        {{ _self.language_name(id, label, flags[id]|default(null)) }}
-                    </button>
-                {% endfor %}
-            </div>
-        </details>
+        <div class="settings-language-controls">
+            <details class="settings-language-disclosure">
+                <summary aria-labelledby="settings-language-label settings-language-current">
+                    <span class="settings-language-current" id="settings-language-current">{{ _self.language_name(ui_locale, ui_language_choices[ui_locale], flags[ui_locale]|default(null)) }}</span>
+                </summary>
+                <div class="settings-language-options">
+                    {% for id, label in ui_language_choices %}
+                        <button class="settings-language-option" type="submit" form="settings-language-form" name="language" value="{{ id }}"{% if id == ui_locale %} aria-current="true"{% endif %}>
+                            {{ _self.language_name(id, label, flags[id]|default(null)) }}
+                        </button>
+                    {% endfor %}
+                </div>
+            </details>
+            <a class="settings-language-help" href="https://github.com/themartz90/jellydash/blob/main/docs/TRANSLATIONS.md" target="_blank" rel="noopener noreferrer">{{ t('settings.help_with_translations') }}</a>
+        </div>
     </div>
 {% else %}
     <form class="language-picker" action="?req=language" method="post">

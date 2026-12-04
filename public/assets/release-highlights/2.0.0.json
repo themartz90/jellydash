@@ -1,0 +1,21 @@
+{
+  "version": "2.0.0",
+  "auto_show": true,
+  "title": "New languages and a new jellyfish",
+  "summary": "Jellydash is now available in English, Czech, French and German.",
+  "highlights": [
+    "Choose your language on the sign-in screen or under Settings → General. Jellydash remembers it in this browser.",
+    "Dates, counts and monthly recap images follow your language. History CSV exports keep the same columns and values.",
+    "The new jellyfish appears in the dashboard, browser tab and home screen icon."
+  ],
+  "links": [
+    {
+      "label": "Full release notes",
+      "url": "https://github.com/themartz90/jellydash/releases/tag/v2.0.0"
+    },
+    {
+      "label": "Help with translations",
+      "url": "https://github.com/themartz90/jellydash/blob/main/docs/TRANSLATIONS.md"
+    }
+  ]
+}

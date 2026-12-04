@@ -46,5 +46,47 @@
     "params": {},
     "text": "Full release notes",
     "note": "Release highlights for Jellydash 1.19.0; this text must match the corresponding release highlights asset."
+  },
+  {
+    "key": "release_dialog.v2_0_0_title",
+    "params": {},
+    "text": "New languages and a new jellyfish",
+    "note": "Jellydash 2.0.0 release dialog, dialog title."
+  },
+  {
+    "key": "release_dialog.v2_0_0_summary",
+    "params": {},
+    "text": "Jellydash is now available in English, Czech, French and German.",
+    "note": "Jellydash 2.0.0 release dialog, introductory sentence."
+  },
+  {
+    "key": "release_dialog.v2_0_0_highlight_1",
+    "params": {},
+    "text": "Choose your language on the sign-in screen or under Settings → General. Jellydash remembers it in this browser.",
+    "note": "Jellydash 2.0.0 release dialog, first bullet, browser language preference."
+  },
+  {
+    "key": "release_dialog.v2_0_0_highlight_2",
+    "params": {},
+    "text": "Dates, counts and monthly recap images follow your language. History CSV exports keep the same columns and values.",
+    "note": "Jellydash 2.0.0 release dialog, second bullet, display formats and CSV exports."
+  },
+  {
+    "key": "release_dialog.v2_0_0_highlight_3",
+    "params": {},
+    "text": "The new jellyfish appears in the dashboard, browser tab and home screen icon.",
+    "note": "Jellydash 2.0.0 release dialog, third bullet, the new mascot."
+  },
+  {
+    "key": "release_dialog.v2_0_0_link_1",
+    "params": {},
+    "text": "Full release notes",
+    "note": "Jellydash 2.0.0 release dialog, link to the GitHub release."
+  },
+  {
+    "key": "release_dialog.v2_0_0_link_2",
+    "params": {},
+    "text": "Help with translations",
+    "note": "Jellydash 2.0.0 release dialog, link to the translation contributor guide."
   }
 ]

@@ -24,6 +24,8 @@ final class SettingsLocaleTemplateTest extends TestCase
             'qad' => ['tag' => 'nl-NL', 'label' => 'Elan', 'cardinals' => ['one', 'other']],
         ]));
         $translator = new Translator($catalog, 'fr', 'UTC');
+        $guideLabel = $translator->text('settings.help_with_translations');
+        self::assertNotSame('settings.help_with_translations', $guideLabel);
         $loader = new \Twig\Loader\ChainLoader([
             new \Twig\Loader\ArrayLoader(['_shell.twig' => <<<'TWIG'
                 {% include '_sidebar.twig' %}
@@ -59,12 +61,19 @@ final class SettingsLocaleTemplateTest extends TestCase
             self::assertSame(0, (int) $xpath->evaluate('count(//form[@id="settings-form"]//*[@name="language" and not(@form="settings-language-form")])'));
             self::assertSame('fr', $xpath->evaluate('string(' . $row . '//button[@name="language" and @aria-current="true"]/@value)'));
             self::assertSame($translator->text('navigation.language'), $xpath->evaluate('string(' . $row . '/span[@id="settings-language-label"])'));
-            self::assertSame('settings-language-label settings-language-current', $xpath->evaluate('string(' . $row . '/details/summary/@aria-labelledby)'));
-            self::assertSame('Français', $xpath->evaluate('string(' . $row . '/details/summary//*[@id="settings-language-current"]/span[@lang="fr"])'));
-            self::assertSame('/assets/img/languages/fr.svg', $xpath->evaluate('string(' . $row . '/details/summary//img[@alt=""]/@src)'));
-            self::assertSame(0, (int) $xpath->evaluate('count(' . $row . '/details[@open])'));
+            $guide = $row . '//a[@class="settings-language-help" and not(ancestor::details)]';
+            self::assertSame(1, (int) $xpath->evaluate('count(' . $guide . ')'));
+            self::assertSame('https://github.com/themartz90/jellydash/blob/main/docs/TRANSLATIONS.md', $xpath->evaluate('string(' . $guide . '/@href)'));
+            self::assertSame($guideLabel, $xpath->evaluate('string(' . $guide . ')'));
+            self::assertSame('_blank', $xpath->evaluate('string(' . $guide . '/@target)'));
+            self::assertSame('noopener noreferrer', $xpath->evaluate('string(' . $guide . '/@rel)'));
+            $picker = $row . '//details[@class="settings-language-disclosure"]';
+            self::assertSame('settings-language-label settings-language-current', $xpath->evaluate('string(' . $picker . '/summary/@aria-labelledby)'));
+            self::assertSame('Français', $xpath->evaluate('string(' . $picker . '/summary//*[@id="settings-language-current"]/span[@lang="fr"])'));
+            self::assertSame('/assets/img/languages/fr.svg', $xpath->evaluate('string(' . $picker . '/summary//img[@alt=""]/@src)'));
+            self::assertSame(0, (int) $xpath->evaluate('count(' . $picker . '[@open])'));
             $choices = [];
-            foreach ($xpath->query($row . '/details/div/button[@type="submit" and @name="language" and @form="settings-language-form"]') as $button) {
+            foreach ($xpath->query($picker . '/div/button[@type="submit" and @name="language" and @form="settings-language-form"]') as $button) {
                 $choices[] = $button->getAttribute('value');
             }
             self::assertSame(array_keys($translator->selectableLocales()), $choices);

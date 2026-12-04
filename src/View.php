@@ -19,7 +19,7 @@ use Twig\TwigFunction;
  */
 class View
 {
-    public const ASSET_REVISION = '20261204-i18n';
+    public const ASSET_REVISION = '20261204-translation-guide';
 
     private Environment $twig;
     private Translator $translator;

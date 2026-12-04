@@ -674,5 +674,11 @@
     "key": "settings.browser_device",
     "params": {},
     "text": "Browser notification device"
+  },
+  {
+    "key": "settings.help_with_translations",
+    "params": {},
+    "text": "Help with translations",
+    "note": "Settings link for requesting a language, suggesting wording or volunteering to check a translation."
   }
 ]

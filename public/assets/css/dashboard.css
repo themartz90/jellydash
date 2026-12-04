@@ -897,6 +897,28 @@ svg.icon-filled {
     overflow-wrap: anywhere;
 }
 
+.settings-language-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 4px 16px;
+}
+
+.settings-language-help {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    max-width: 100%;
+    padding-block: 4px;
+    color: var(--color-purple-soft);
+    font-size: 13px;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    overflow-wrap: anywhere;
+}
+
+.settings-language-help:focus-visible { outline: 2px solid var(--color-purple); outline-offset: 2px; }
+
 .settings-language-disclosure {
     width: min(100%, 16rem);
     border: 1px solid var(--color-border);

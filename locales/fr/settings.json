@@ -802,5 +802,11 @@
         "status": "draft",
         "text": "Appareil de notification du navigateur",
         "source": "sha256:35d0ad21a1bc87cdd5851075980a1df6f6ce0d7d73ce4b4a4f473f347a95fb44"
+    },
+    {
+        "key": "settings.help_with_translations",
+        "status": "draft",
+        "text": "Aider à traduire",
+        "source": "sha256:d2a4dda2b422202fcc2a149531767e95faba545c82112e289275de630d44a052"
     }
 ]
