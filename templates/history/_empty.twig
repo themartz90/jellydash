@@ -6,12 +6,12 @@
         </svg>
     </div>
     {% if summary.total == 0 %}
-        <h2>No plays yet</h2>
-        <p>Jellydash records new plays automatically. If you already used Playback Reporting, you can bring that history with you.</p>
-        <a class="empty-state-action" href="/settings#import-history">Import existing history</a>
+        <h2>{{ t('history.no_plays') }}</h2>
+        <p>{{ t('history.empty_description') }}</p>
+        <a class="empty-state-action" href="/settings#import-history">{{ t('history.import_existing') }}</a>
     {% else %}
-        <h2>No plays match your filters</h2>
-        <p>No plays were found for this date range and the selected filters.</p>
-        <a class="empty-state-action" href="/history?range=all">Clear filters</a>
+        <h2>{{ t('history.no_matches') }}</h2>
+        <p>{{ t('history.no_matches_description') }}</p>
+        <a class="empty-state-action" href="/history?range=all">{{ t('history.clear_filters') }}</a>
     {% endif %}
 </div>

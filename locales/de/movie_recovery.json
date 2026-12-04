@@ -1,0 +1,257 @@
+[
+    {
+        "key": "movie_recovery.go_to_page_1",
+        "status": "draft",
+        "text": "Zu Seite 1",
+        "source": "sha256:2dfbb257f72530c63c3a605718133480a91330d8967504fae0e0a01c4f7e9f66"
+    },
+    {
+        "key": "movie_recovery.movie_replacements_could_not_be_checked",
+        "status": "draft",
+        "text": "Filmersetzungen konnten nicht geprüft werden.",
+        "source": "sha256:8c65a81a3351d4daabcbdc81e01b84554891adba99f7ceb73ff32a34806b85f8"
+    },
+    {
+        "key": "movie_recovery.movie_replacements_returned_an_incomplete_response",
+        "status": "draft",
+        "text": "Die Filmersetzungen lieferten eine unvollständige Antwort.",
+        "source": "sha256:aa9e729f57de42e4b4182f7eaa68f5a86bf12ccbc83e1742bee7b35c47ccdd22"
+    },
+    {
+        "key": "movie_recovery.movie_replacement_checks_run_automatically",
+        "status": "draft",
+        "text": "Filmersetzungen werden automatisch geprüft.",
+        "source": "sha256:42324176f2ec093421c983a2bd61a2844b0840de1bc40846db20711d47a2b94e"
+    },
+    {
+        "key": "movie_recovery.removed_movie",
+        "status": "draft",
+        "text": "Entfernter Film",
+        "source": "sha256:26cec7dda068e9a97f80b83b8c7ce13657aa0d9c7acbf65d5c06090d0a4c8247"
+    },
+    {
+        "key": "movie_recovery.use_this_movie",
+        "status": "draft",
+        "text": "Diesen Film verwenden",
+        "source": "sha256:9c198b0c213b6c27a8a742c79332d6e9771072b77e1bbe4c885926c014ba15cc"
+    },
+    {
+        "key": "movie_recovery.keep_separate",
+        "status": "draft",
+        "text": "Getrennt lassen",
+        "source": "sha256:621318b90fdb896e14449e07a04db11df639cbaadc58419b0d372a44827336d5"
+    },
+    {
+        "key": "movie_recovery.reconnected_automatically_undo_keeps_these_entries_separate",
+        "status": "draft",
+        "text": "Automatisch erneut verknüpft. „Rückgängig“ hält diese Einträge getrennt, bis du sie erneut prüfen lässt.",
+        "source": "sha256:3efdd3fefabb4a0c65506f6caffaf04cc60dd5f6845ab1a0994be4475cbe31bf"
+    },
+    {
+        "key": "movie_recovery.reconnected_after_confirmation_every_original_play_is",
+        "status": "draft",
+        "text": "Nach Bestätigung erneut verknüpft. Alle ursprünglichen Wiedergaben bleiben gespeichert.",
+        "source": "sha256:46a1757ca2678c970366df3a563917a0030b0df64806c927a448ff459ef712f3"
+    },
+    {
+        "key": "movie_recovery.new_history_conflicts_with_this_movie_group",
+        "status": "draft",
+        "text": "Neuer Verlauf steht mit dieser Filmgruppe in Konflikt. Prüfe die Zuordnung vor einer erneuten Prüfung.",
+        "source": "sha256:84cb94b584c1891fe5ebc203780f213f27615fe1606e346e7df2e587f1c7f808"
+    },
+    {
+        "key": "movie_recovery.the_previous_group_was_not_recorded_removing",
+        "status": "draft",
+        "text": "Die vorherige Gruppe wurde nicht aufgezeichnet. Das Entfernen dieser Zuordnung lässt andere Zuordnungen unverändert.",
+        "source": "sha256:781f557493a084af4a3e4866852db9d4a3f9858b58d40d44589b71bb946ac3e7"
+    },
+    {
+        "key": "movie_recovery.remove_mapping",
+        "status": "draft",
+        "text": "Zuordnung entfernen",
+        "source": "sha256:b00ad4dd69f9455329c88992b4206808abc472ed9f09cde329f5f9356e71b412"
+    },
+    {
+        "key": "movie_recovery.undo",
+        "status": "draft",
+        "text": "Rückgängig",
+        "source": "sha256:ce61738ffab3ae9388c34e02efe5bea9924c949242495bd889e31122d5118a08"
+    },
+    {
+        "key": "movie_recovery.check_again",
+        "status": "draft",
+        "text": "Erneut prüfen",
+        "source": "sha256:e8e2d39eec6f89ce2f4bbf8dd7ea604444cebe62b2f7aa075ee414a39ee9e39e"
+    },
+    {
+        "key": "movie_recovery.the_check_took_too_long_it_will",
+        "status": "draft",
+        "text": "Die Prüfung hat zu lange gedauert. Sie wird automatisch wiederholt.",
+        "source": "sha256:a4cf4451f856ca279d28f4023853567ac384f6d7b500f106c2a108c9c860e1cb"
+    },
+    {
+        "key": "movie_recovery.api_method",
+        "status": "draft",
+        "text": "Methode nicht erlaubt.",
+        "source": "sha256:c91078e6b389dfedeff780e2e4f551a46b116b31c9f1f242c0c2ef3b725e08c8"
+    },
+    {
+        "key": "movie_recovery.api_permission",
+        "status": "draft",
+        "text": "Nur ein Verwalter kann Filmersetzungen prüfen.",
+        "source": "sha256:68d5cd0f01ede1d872899440dd672a84cd37efb436bd2bd9688d31c1e169d54c"
+    },
+    {
+        "key": "movie_recovery.api_csrf",
+        "status": "draft",
+        "text": "Lade die Seite neu und versuche es erneut.",
+        "source": "sha256:d502f731ed4a3ff1234919978d1d96a91082c5c687510d8def44732a966c010e"
+    },
+    {
+        "key": "movie_recovery.api_large",
+        "status": "draft",
+        "text": "Die Anfrage ist zu groß.",
+        "source": "sha256:5c3b1ed6d72dd2f58e26d3019613b2bac6049de528b8ff170709bf65369b24d7"
+    },
+    {
+        "key": "movie_recovery.api_action",
+        "status": "draft",
+        "text": "Wähle eine Aktion für die Filmersetzung.",
+        "source": "sha256:c4662eda224f0f29993486397a3a2bca635d563950b137a2a32641871e2b90fb"
+    },
+    {
+        "key": "movie_recovery.api_unknown_action",
+        "status": "draft",
+        "text": "Unbekannte Aktion für die Filmersetzung.",
+        "source": "sha256:beccab892d361c33b891edc51aa0d6b3e8098b3a8c3be6b2a9bdbec2176977a7"
+    },
+    {
+        "key": "movie_recovery.api_invalid_selection",
+        "status": "draft",
+        "text": "Diese Filmauswahl ist ungültig. Lade die Seite neu und versuche es erneut.",
+        "source": "sha256:a824ab2cf876a9b298d260fdfb820e2c52f7aae79b9578a6bbf3b5aea259484d"
+    },
+    {
+        "key": "movie_recovery.api_invalid",
+        "status": "draft",
+        "text": "Diese Filmauswahl konnte nicht gelesen werden. Lade die Seite neu und versuche es erneut.",
+        "source": "sha256:07b434422f96a28525acf5520ea631b0436549e98c372afb6b87a1f59defa966"
+    },
+    {
+        "key": "movie_recovery.api_conflict",
+        "status": "draft",
+        "text": "Der Film konnte nicht aktualisiert werden. Er wurde möglicherweise in Jellyfin geändert oder eine andere Prüfung läuft. Lade die Seite neu und versuche es erneut.",
+        "source": "sha256:2898edd4524991409fcdfb3a9593a791c202afe3d3efeebaff4e7387e37e82e3"
+    },
+    {
+        "key": "movie_recovery.status_ready",
+        "status": "draft",
+        "text": "Die Filmwiederherstellung ist aktuell.",
+        "source": "sha256:af8d4f6c17a964361ed5bc6d6929c18b2cc69fea3a059674ad55899f2258c836"
+    },
+    {
+        "key": "movie_recovery.status_checking",
+        "status": "draft",
+        "text": "Filmmetadaten werden geprüft.",
+        "source": "sha256:16b9af0a49a771e76ae253f75ddc52ef6c1c908f01a8f439bb578d120222ed76"
+    },
+    {
+        "key": "movie_recovery.status_unavailable",
+        "status": "draft",
+        "text": "Filmmetadaten sind nicht verfügbar. Die Wiederherstellung wird erneut versucht.",
+        "source": "sha256:f8d6fb88c92d3829ea7e318f28b6aa9c94c97de2541f9a3a43be4437771ac210"
+    },
+    {
+        "key": "movie_recovery.status_blocked",
+        "status": "draft",
+        "text": "Der konfigurierte Jellyfin-Server hat sich geändert. Die Filmwiederherstellung ist pausiert.",
+        "source": "sha256:1a968df808eaa6626c2f215411f68eaca80a50b065e72a8c3c0353cea19a4270"
+    },
+    {
+        "key": "movie_recovery.empty_page",
+        "status": "draft",
+        "text": "Keine Einträge auf dieser Seite: {list}.",
+        "source": "sha256:6b81e6bd7c84401479368456c9860ccd97f30413a48d6ce8fb022347472b4165"
+    },
+    {
+        "key": "movie_recovery.list_suggestions",
+        "status": "draft",
+        "text": "Vorschläge",
+        "source": "sha256:69461c3f86737494c531d5c3c7a606dd84406bc4c2f7ec22f95617398701e041"
+    },
+    {
+        "key": "movie_recovery.list_repairs",
+        "status": "draft",
+        "text": "erneut verknüpfte Filme",
+        "source": "sha256:433a7c5c4aab32b91b239837759eb2d070afa4fc742abaed13506b8b1890ff72"
+    },
+    {
+        "key": "movie_recovery.list_dismissed",
+        "status": "draft",
+        "text": "getrennte Filme",
+        "source": "sha256:1e033b11b14332713dae4a4131befa57e210107986771c58c3a9b0965be2ca07"
+    },
+    {
+        "key": "movie_recovery.goto_first",
+        "status": "draft",
+        "text": "Zu Seite 1: {list}",
+        "source": "sha256:0f740b9bef9e2cdaa301b75b052a563fa510b47a133937bb0be66947e058af1e"
+    },
+    {
+        "key": "movie_recovery.reconnect_label",
+        "status": "draft",
+        "text": "{source} erneut mit {target} verknüpfen",
+        "source": "sha256:5221d7db0c9d8c8cf37b065d7395d141e86dbb4bb5acf8e8f530cf7e0d94fb46"
+    },
+    {
+        "key": "movie_recovery.removed_movie_lower",
+        "status": "draft",
+        "text": "entfernter Film",
+        "source": "sha256:93bd12459aa477f902262223547d3d1d8dcd0447702d93ff598f15c89d6982d2"
+    },
+    {
+        "key": "movie_recovery.reconnected_count",
+        "status": "draft",
+        "text": "Erneut verknüpfte Filme ({count})",
+        "source": "sha256:9587a061a97a28e7a1693089e31e5d59d1c2f17f9f8d847d2001f679ce91936e"
+    },
+    {
+        "key": "movie_recovery.kept_separate_count",
+        "status": "draft",
+        "text": "Getrennt gelassen ({count})",
+        "source": "sha256:272e35184c887b0754c062f7ddbb8c5659788b0d6fabcbfa17bb4fda68e96f48"
+    },
+    {
+        "key": "movie_recovery.page",
+        "status": "draft",
+        "text": "Seite {page} von {pages}",
+        "source": "sha256:8d546f8ccc23c09b4b4a6a766cbd5f280d61ea7024854a68c1d8d48f5c1b151d"
+    },
+    {
+        "key": "movie_recovery.response_invalid",
+        "status": "draft",
+        "text": "Filmersetzungen lieferten eine unlesbare Antwort. Versuche es erneut.",
+        "source": "sha256:2ff9ae955c3c2b90e1bb11a7a2a9454b328910c8a11feaa75517a371cadf25e0"
+    },
+    {
+        "key": "movie_recovery.removed_movie_id",
+        "status": "draft",
+        "text": "Entfernter Film #{id}",
+        "source": "sha256:0840477d8d9e1753bde79ee1aff86636bfd0bff07d7d44d1a3175f74d5fc3e1d"
+    },
+    {
+        "key": "movie_recovery.movie_id",
+        "status": "draft",
+        "text": "Film #{id}",
+        "source": "sha256:c1dd0a6100d88196cf9fd01a88e0240f55de00af86c61dc40e6cb4609ea45504"
+    },
+    {
+        "key": "movie_recovery.saved_plays",
+        "status": "draft",
+        "forms": {
+            "one": "{count} gespeicherte Wiedergabe. Wähle denselben Film, um sie erneut zu verknüpfen.",
+            "other": "{count} gespeicherte Wiedergaben. Wähle denselben Film, um sie erneut zu verknüpfen."
+        },
+        "source": "sha256:e938118c83cfa98f8f9a44645f89b9ee4ecf6dc8916ff446d56a02f25b682801"
+    }
+]

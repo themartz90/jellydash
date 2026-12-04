@@ -1,9 +1,9 @@
 {% extends "_shell.twig" %}
-{% set recap_asset_revision = asset_revision ~ '-20261201-recap-2' %}
+{% set recap_asset_revision = asset_revision ~ '-20261201-recap-i18n-1' %}
 {% block page_styles %}<link rel="stylesheet" href="/assets/css/recap.css?v={{ recap_asset_revision }}">{% endblock %}
 {% block dashboard_header %}
     <div class="header-copy">
-        <h1>Monthly recap</h1><p>Your viewing, one month at a time.</p>
+        <h1>{{ t('recap.title') }}</h1><p>{{ t('recap.subtitle') }}</p>
         {% include 'statistics/_navigation.twig' with {current_view: 'recap'} only %}
     </div>
 {% endblock %}
@@ -11,55 +11,56 @@
 {% include '_poster_review_notice.twig' %}
 <div class="recap-page">
     <form class="recap-controls" action="/statistics/recap" method="get">
-        <label><span>Completed month</span><select name="month">{% for value, label in months %}<option value="{{ value }}"{{ recap.month == value ? ' selected' : '' }}>{{ label }}</option>{% endfor %}</select></label>
-        <label><span>Viewing activity</span><select name="viewer">{% for value, label in viewerOptions %}<option value="{{ value }}"{{ viewer == value ? ' selected' : '' }}>{{ label }}</option>{% endfor %}</select></label>
-        <button class="recap-apply" type="submit">Show recap</button>
-        {% if not recap.empty %}<button class="recap-apply" type="button" data-recap-export="{{ recap.export|json_encode }}">Export PNG</button>{% endif %}
+        <label><span>{{ t('recap.completed_month') }}</span><select name="month">{% for value, label in months %}<option value="{{ value }}"{{ recap.month == value ? ' selected' : '' }}>{{ label }}</option>{% endfor %}</select></label>
+        <label><span>{{ t('recap.viewing_activity') }}</span><select name="viewer">{% for value, label in viewerOptions %}<option value="{{ value }}"{{ (value ~ '') is same as(viewer) ? ' selected' : '' }}>{{ label }}</option>{% endfor %}</select></label>
+        <button class="recap-apply" type="submit">{{ t('recap.show_recap') }}</button>
+        {% if not recap.empty %}<button class="recap-apply" type="button" data-recap-export="{{ recap.export|json_encode }}">{{ t('recap.export_png') }}</button>{% endif %}
     </form>
     {% if recap.empty %}
     <section class="recap-empty">
-        <span class="recap-kicker">{{ recap.year }} / Monthly recap</span>
+        <span class="recap-kicker">{{ recap.year }} / {{ t('recap.title') }}</span>
         <h2>{{ recap.monthName }}</h2>
-        <h3>No viewing history for this month</h3>
-        <p>There are no recorded plays{% if viewer != '' %} for {{ viewer }}{% endif %} in {{ recap.label }}. Choose another month to see a recap.</p>
-        <p class="recap-muted">An empty history does not tell us whether anything was watched.</p>
+        <h3>{{ t('recap.empty_title') }}</h3>
+        <p>{{ viewer != '' ? t('recap.empty_viewer', {viewer: viewer, month: recap.label}) : t('recap.empty_month', {month: recap.label}) }}</p>
+        <p class="recap-muted">{{ t('recap.empty_qualifier') }}</p>
     </section>
     {% else %}
     <section class="recap-cover{{ recap.featured is empty ? ' recap-cover-text-only' : '' }}" aria-labelledby="recap-month-title">
         <div class="recap-cover-copy">
-            <span class="recap-kicker">{{ recap.year }} / Monthly recap</span>
-            <h2 id="recap-month-title">{{ recap.monthName }}<span>on screen.</span></h2>
-            <p class="recap-scope">{{ recap.scopeLabel }} · Recorded History</p>
-            <div class="recap-headline"><strong>{{ recap.watch }}</strong><span>watch time{% if recap.hasEstimates %}, including estimates{% endif %}</span></div>
-            <dl class="recap-numbers"><div><dt>Plays</dt><dd>{{ recap.plays }}</dd></div><div><dt>Movies &amp; series</dt><dd>{{ recap.titleCount }}</dd></div><div><dt>Active days</dt><dd>{{ recap.activeDays }}</dd></div></dl>
+            <span class="recap-kicker">{{ recap.year }} / {{ t('recap.title') }}</span>
+            {% set cover_parts = t('recap.cover_title', {month: '__MONTH__'})|split('__MONTH__') %}
+            <h2 id="recap-month-title">{% if cover_parts|length == 2 %}<span>{{ cover_parts[0] }}</span>{{ recap.monthName|capitalize }}<span>{{ cover_parts[1] }}</span>{% else %}{{ t('recap.cover_title', {month: recap.monthName|capitalize}) }}{% endif %}</h2>
+            <p class="recap-scope">{{ recap.scopeLabel }} · {{ t('recap.recorded_history') }}</p>
+            <div class="recap-headline"><strong>{{ recap.watch }}</strong><span>{{ t(recap.hasEstimates ? 'recap.watch_with_estimates' : 'recap.watch_time') }}</span></div>
+            <dl class="recap-numbers"><div><dt>{{ t('recap.plays') }}</dt><dd>{{ locale_number(recap.plays) }}</dd></div><div><dt>{{ t('recap.movies_series') }}</dt><dd>{{ locale_number(recap.titleCount) }}</dd></div><div><dt>{{ t('recap.active_days') }}</dt><dd>{{ locale_number(recap.activeDays) }}</dd></div></dl>
         </div>
         {% if recap.featured is not empty %}
         <div class="recap-cover-media">
-            <div class="recap-poster-stack" aria-label="Most watched titles by viewing time">
+            <div class="recap-poster-stack" aria-label="{{ t('recap.most_watched_titles') }}">
             {% for title in recap.featured %}
-                <div class="recap-cover-poster"><span class="recap-poster-fallback">{{ title.title }}</span>{% if title.poster %}<img src="{{ title.poster }}" alt="{{ title.title }} poster" width="220" height="330">{% endif %}</div>
+                <div class="recap-cover-poster"><span class="recap-poster-fallback">{{ title.title }}</span>{% if title.poster %}<img src="{{ locale_image_url(title.poster) }}" alt="{{ t('recap.poster_alt', {title: title.title}) }}" width="220" height="330">{% endif %}</div>
             {% endfor %}
             </div>
-            <p><span class="recap-kicker">Most watched</span><strong>{{ recap.featured[0].title }}</strong><span>{{ recap.featured[0].duration }} · {{ recap.featured[0].plays }} {{ recap.featured[0].plays == 1 ? 'play' : 'plays' }}</span></p>
+            <p><span class="recap-kicker">{{ t('recap.most_watched') }}</span><strong>{{ recap.featured[0].title }}</strong><span>{{ recap.featured[0].duration }} · {{ t('recap.play_count', {count: recap.featured[0].plays}) }}</span></p>
         </div>
         {% endif %}
     </section>
-    <p class="recap-coverage">{{ recap.coverageNote }}{% if recap.hasEstimates %} {{ recap.estimated }} of the total comes from estimated viewing time.{% endif %}</p>
+    <p class="recap-coverage">{{ recap.coverageNote }}{% if recap.hasEstimates %} {{ t('recap.estimated_part', {duration: recap.estimated}) }}{% endif %}</p>
 
     <section class="recap-favourites" aria-labelledby="recap-favourites-title">
-        <div class="recap-section-heading"><h2 id="recap-favourites-title">Movies and series watched</h2><span>Ranked by watch time</span></div>
+        <div class="recap-section-heading"><h2 id="recap-favourites-title">{{ t('recap.movies_series_watched') }}</h2><span>{{ t('recap.ranked_watch_time') }}</span></div>
         <div class="recap-title-groups">
-        {% for group in [{label: 'Movies', titles: recap.movies}, {label: 'Series', titles: recap.series}] %}
+        {% for group in [{label: t('recap.movies'), titles: recap.movies, empty: t('recap.no_movies')}, {label: t('recap.series'), titles: recap.series, empty: t('recap.no_series')}] %}
             <section class="recap-title-group" aria-label="{{ group.label }}">
-                <h3>{{ group.label }}<span>{{ group.titles|length }} {{ group.titles|length == 1 ? 'title' : 'titles' }}</span></h3>
+                <h3>{{ group.label }}<span>{{ t('recap.title_count', {count: group.titles|length}) }}</span></h3>
                 {% for title in group.titles|slice(0, 3) %}
                 <article class="recap-title-row">
                     <span class="recap-rank">{{ loop.index }}</span>
-                    <div class="recap-small-poster"><span class="recap-poster-fallback">{{ title.title }}</span>{% if title.poster %}<img src="{{ title.poster }}" alt="" width="58" height="87" loading="lazy">{% endif %}</div>
-                    <div class="recap-title-copy"><h4>{{ title.title }}</h4><span>{% if title.year %}{{ title.year }} · {% endif %}{{ title.plays }} {{ title.plays == 1 ? 'play' : 'plays' }}</span></div>
+                    <div class="recap-small-poster"><span class="recap-poster-fallback">{{ title.title }}</span>{% if title.poster %}<img src="{{ locale_image_url(title.poster) }}" alt="" width="58" height="87" loading="lazy">{% endif %}</div>
+                    <div class="recap-title-copy"><h4>{{ title.title }}</h4><span>{% if title.year %}{{ title.year }} · {% endif %}{{ t('recap.play_count', {count: title.plays}) }}</span></div>
                     <strong class="recap-title-duration">{{ title.duration }}</strong>
                 </article>
-                {% else %}<p class="recap-muted">No {{ group.label|lower }} to show for this month.</p>{% endfor %}
+                {% else %}<p class="recap-muted">{{ group.empty }}</p>{% endfor %}
             </section>
         {% endfor %}
         </div>
@@ -67,26 +68,26 @@
 
     <div class="recap-bottom-grid">
     <section class="recap-activity" aria-labelledby="recap-activity-title">
-        <div class="recap-section-heading"><h2 id="recap-activity-title">Viewing through the month</h2><span>Daily watch time</span></div>
-        <div class="recap-chart" role="group" aria-label="Daily viewing in {{ recap.label }}">
+        <div class="recap-section-heading"><h2 id="recap-activity-title">{{ t('recap.activity_month') }}</h2><span>{{ t('recap.daily_watch_time') }}</span></div>
+        <div class="recap-chart" role="group" aria-label="{{ t('recap.daily_viewing', {month: recap.label}) }}">
         {% for day in recap.days %}
-            <button type="button" class="recap-day{{ not day.known ? ' is-unknown' : '' }}" tabindex="{{ loop.first ? '0' : '-1' }}"{% if day.known %} data-day="{{ day.day }}" data-day-label="{{ day.label }}" data-day-summary="{{ day.plays }} {{ day.plays == 1 ? 'play' : 'plays' }} · {{ day.duration }}"{% endif %} aria-label="{{ day.day }} {{ recap.monthName }}: {{ day.known ? day.duration : 'no recorded viewing' }}" data-day-detail="{{ day.day }} {{ recap.monthName }} · {{ day.known ? day.duration : 'No recorded viewing' }}"><span class="recap-day-track"><i style="height:{{ day.height }}%"></i></span><span class="recap-day-label">{{ day.day in [1, 5, 10, 15, 20, 25, recap.days|length] ? day.day : '' }}</span></button>
+            <button type="button" class="recap-day{{ not day.known ? ' is-unknown' : '' }}" tabindex="{{ loop.first ? '0' : '-1' }}"{% if day.known %} data-day="{{ day.day }}" data-day-label="{{ day.label }}" data-day-summary="{{ t('recap.play_count', {count: day.plays}) }} · {{ day.duration }}"{% endif %} aria-label="{{ day.label }}: {{ day.known ? day.duration : t('recap.no_recorded_viewing') }}" data-day-detail="{{ day.label }} · {{ day.known ? day.duration : t('recap.no_recorded_viewing') }}"><span class="recap-day-track"><i style="height:{{ day.height }}%"></i></span><span class="recap-day-label">{{ day.day in [1, 5, 10, 15, 20, 25, recap.days|length] ? day.day : '' }}</span></button>
         {% endfor %}
         </div>
-        <label class="recap-day-picker">Day details<select data-day-picker><option value="">Choose a day</option>{% for day in recap.days %}<option value="{{ loop.index0 }}">{{ day.day }} {{ recap.monthName }} · {{ day.known ? day.duration : 'No recorded viewing' }}</option>{% endfor %}</select></label>
-        <p class="recap-chart-detail" data-chart-detail aria-live="polite">Select a day to see its watch time and History.</p>
+        <label class="recap-day-picker">{{ t('recap.day_details') }}<select data-day-picker><option value="">{{ t('recap.choose_day') }}</option>{% for day in recap.days %}<option value="{{ loop.index0 }}">{{ day.label }} · {{ day.known ? day.duration : t('recap.no_recorded_viewing') }}</option>{% endfor %}</select></label>
+        <p class="recap-chart-detail" data-chart-detail aria-live="polite">{{ t('recap.select_day_help') }}</p>
         <div class="recap-day-history" data-day-history data-month="{{ recap.month }}" data-viewer="{{ viewer }}" hidden>
-            <div class="recap-day-history-head"><strong data-day-history-label></strong><span data-day-history-summary></span><button type="button" class="recap-day-history-close" data-day-history-close aria-label="Close this day's History">&times;</button></div>
+            <div class="recap-day-history-head"><strong data-day-history-label></strong><span data-day-history-summary></span><button type="button" class="recap-day-history-close" data-day-history-close aria-label="{{ t('recap.close_day_history') }}">&times;</button></div>
             <p class="recap-day-history-status" data-day-history-status aria-live="polite" hidden></p>
             <ol class="recap-day-plays" data-day-plays></ol>
-            <button type="button" class="recap-day-more" data-day-more hidden>Load more</button>
+            <button type="button" class="recap-day-more" data-day-more hidden>{{ t('recap.load_more') }}</button>
         </div>
-        {% if recap.bestDay %}<div class="recap-busiest"><span>Busiest day</span><strong>{{ recap.bestDay }}</strong><span>{{ recap.bestDuration }} of viewing</span></div>{% endif %}
+        {% if recap.bestDay %}<div class="recap-busiest"><span>{{ t('recap.busiest_day') }}</span><strong>{{ recap.bestDay }}</strong><span>{{ t('recap.duration_viewing', {duration: recap.bestDuration}) }}</span></div>{% endif %}
     </section>
     <section class="recap-viewers" aria-labelledby="recap-viewers-title">
-        <div class="recap-section-heading"><h2 id="recap-viewers-title">{{ viewer == '' ? 'Who was watching' : 'Viewing by ' ~ viewer }}</h2></div>
+        <div class="recap-section-heading"><h2 id="recap-viewers-title">{{ viewer == '' ? t('recap.who_watching') : t('recap.viewing_by', {viewer: viewer}) }}</h2></div>
         {% for person in recap.viewers %}
-        <div class="recap-viewer"><span class="recap-avatar watcher-avatar" aria-hidden="true">{{ person.initials }}{% if person.avatarUrl %}<img class="watcher-avatar-image" data-avatar-img src="{{ person.avatarUrl }}" alt="">{% endif %}</span><div><div class="recap-viewer-line"><strong>{{ person.name }}</strong><span>{{ person.duration }}</span></div><span class="recap-viewer-track"><i style="width:{{ person.percent }}%"></i></span><small>{{ person.plays }} {{ person.plays == 1 ? 'play' : 'plays' }} · {{ person.percent }}% of watch time</small></div></div>
+        <div class="recap-viewer"><span class="recap-avatar watcher-avatar" aria-hidden="true">{{ person.initials }}{% if person.avatarUrl %}<img class="watcher-avatar-image" data-avatar-img src="{{ person.avatarUrl }}" alt="">{% endif %}</span><div><div class="recap-viewer-line"><strong>{{ person.name }}</strong><span>{{ person.duration }}</span></div><span class="recap-viewer-track"><i style="width:{{ person.percent }}%"></i></span><small>{{ t('recap.watch_share', {plays: t('recap.play_count', {count: person.plays}), percent: person.percent}) }}</small></div></div>
         {% endfor %}
     </section>
     </div>
@@ -94,25 +95,36 @@
     {% if not recap.empty %}
     <dialog class="release-dialog recap-export-dialog" data-recap-export-dialog aria-labelledby="recap-export-title" aria-describedby="recap-export-summary">
         <section class="release-dialog-card">
-            <button class="release-dialog-close" type="button" data-recap-export-close aria-label="Close recap image preview">
+            <button class="release-dialog-close" type="button" data-recap-export-close aria-label="{{ t('recap.close_preview') }}">
                 <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18 6l-12 12"></path><path d="M6 6l12 12"></path></svg>
             </button>
-            <span class="release-dialog-kicker">Monthly recap</span>
-            <h2 id="recap-export-title">Recap image</h2>
-            <p id="recap-export-summary" class="release-dialog-summary">{{ recap.label }} · {{ recap.scopeLabel }}. Up to 3 viewers{% if recap.featured %} and 3 movies or series{% endif %}, ranked by watch time. 1080 × 1350 PNG.</p>
+            <span class="release-dialog-kicker">{{ t('recap.title') }}</span>
+            <h2 id="recap-export-title">{{ t('recap.image') }}</h2>
+            <p id="recap-export-summary" class="release-dialog-summary">{{ t(recap.featured ? 'recap.export_summary_titles' : 'recap.export_summary_viewers', {month: recap.label, scope: recap.scopeLabel}) }}</p>
             <div class="recap-export-preview" data-recap-export-preview aria-busy="true">
-                <p class="recap-export-status" data-recap-export-status aria-live="polite">Preparing preview…</p>
-                <div class="recap-export-canvas" data-recap-export-image role="img" aria-label="Preview of the {{ recap.label }} recap image" hidden></div>
+                <p class="recap-export-status" data-recap-export-status aria-live="polite">{{ t('recap.preparing_preview') }}</p>
+                <div class="recap-export-canvas" data-recap-export-image role="img" aria-label="{{ t('recap.preview_alt', {month: recap.label}) }}" hidden></div>
             </div>
             <div class="release-dialog-actions">
-                <button class="release-dialog-import" type="button" data-recap-export-download disabled>Download PNG</button>
-                <button class="release-dialog-dismiss" type="button" data-recap-export-share hidden>Share</button>
-                <button class="release-dialog-dismiss" type="button" data-recap-export-close>Close</button>
+                <button class="release-dialog-import" type="button" data-recap-export-download disabled>{{ t('recap.download_png') }}</button>
+                <button class="release-dialog-dismiss" type="button" data-recap-export-share hidden>{{ t('recap.share') }}</button>
+                <button class="release-dialog-dismiss" type="button" data-recap-export-close>{{ t('recap.close') }}</button>
             </div>
         </section>
     </dialog>
     {% endif %}
-    <footer class="recap-footnote"><p>Dates use {{ recap.timezone }}. Plays count towards the day they started, including repeat plays.</p>{% if recap.rankingNote %}<p>{{ recap.rankingNote }}</p>{% endif %}</footer>
+    <footer class="recap-footnote"><p>{{ t('recap.dates_timezone', {timezone: recap.timezone}) }}</p>{% if recap.rankingNote %}<p>{{ recap.rankingNote }}</p>{% endif %}</footer>
 </div>
 {% endblock %}
-{% block page_scripts %}<script src="/assets/js/recap.js?v={{ recap_asset_revision }}"></script><script src="/assets/js/recap-export.js?v={{ recap_asset_revision }}"></script>{% endblock %}
+{% block browser_i18n %}
+    {% set keys = shell_i18n_keys|merge([
+        'recap.select_day_help', 'recap.estimated_short', 'recap.no_day_plays', 'recap.day_load_error',
+        'recap.loading_history', 'recap.loading_more', 'recap.try_again', 'recap.load_more',
+        'recap.png_kicker', 'recap.cover_title', 'recap.watch_time', 'recap.plays', 'recap.movies_series',
+        'recap.active_days', 'recap.estimated_label', 'recap.top_viewers', 'recap.watch_share',
+        'recap.play_count', 'recap.most_watched', 'recap.no_ranked_titles', 'recap.png_footer',
+        'recap.preparing_preview', 'recap.image_error', 'recap.share_title', 'recap.auth_expired', 'recap.offline'
+    ]) %}
+    {% include "_i18n_bootstrap.twig" with {i18n_keys: keys} only %}
+{% endblock %}
+{% block page_scripts %}<script src="/assets/js/recap.js?v={{ recap_asset_revision }}"></script><script src="/assets/js/recap-export.js?v={{ recap_asset_revision }}-compact-stats-1"></script>{% endblock %}

@@ -1,8 +1,13 @@
 'use strict';
 
 (() => {
+    const i18n = window.JellydashI18n;
+    const t = (key, fallback, params) => i18n?.tOr?.('downloads.' + key, fallback, params) ?? fallback;
+    const number = (value, digits) => i18n?.number?.(value, digits) ?? (digits === undefined ? String(value) : value.toFixed(digits));
+    const locale = document.documentElement?.lang;
+    const localeHeaders = locale ? { 'X-Jellydash-Locale': locale } : {};
     const OVERVIEW_URL = '/api/downloads/overview.php';
-    const OVERVIEW_READ_ERROR = 'The latest download update could not be read.';
+    const OVERVIEW_READ_ERROR = t("read_error", 'The latest download update could not be read.');
     const CLIENTS_URL = '/api/downloads/clients.php';
     const PROVIDERS = {
         qbittorrent: { name: 'qBittorrent', mark: 'qB', icon: 'qbittorrent.svg' },
@@ -23,6 +28,24 @@
         ? Math.min(maximum, Math.max(minimum, value))
         : null;
 
+    function requestError(message, status) {
+        return Object.assign(new Error(message), { userMessage: message, status });
+    }
+
+    function managerErrorText(error) {
+        return error?.userMessage || t('client_request_failed', 'Could not load or update download clients. Try again.');
+    }
+
+    function invalidClientResponse() {
+        return requestError(t('client_response_invalid', 'The download client response could not be read. Try again.'));
+    }
+
+    function validClient(client) {
+        return client && typeof client.id === 'string' && client.id !== ''
+            && typeof client.provider === 'string' && client.provider !== ''
+            && typeof client.enabled === 'boolean' && Number.isSafeInteger(client.revision);
+    }
+
     function node(tag, className, text) {
         const element = document.createElement(tag);
         if (className) element.className = className;
@@ -31,11 +54,11 @@
     }
 
     function providerInfo(provider) {
-        return PROVIDERS[provider] || { name: 'Download client', mark: '?' };
+        return PROVIDERS[provider] || { name: t("download_client", 'Download client'), mark: '?' };
     }
 
     function categoryLabel(provider, value) {
-        if (value === '') return ['transmission', 'deluge'].includes(provider) ? 'Unlabelled' : 'Uncategorized';
+        if (value === '') return ['transmission', 'deluge'].includes(provider) ? t("unlabelled", 'Unlabelled') : t("uncategorized", 'Uncategorized');
         return value;
     }
 
@@ -52,8 +75,8 @@
         const failed = item.status === 'failed';
         return {
             className: `downloads-completed${warning ? ' downloads-warning' : failed ? ' downloads-failed' : ''}`,
-            label: warning ? '⚠ Needs attention' : failed ? '× Failed' : '✓ Completed',
-            help: warning || failed ? `Check ${providerInfo(item.provider).name} for details.` : null,
+            label: warning ? t("outcome_warning", '⚠ Needs attention') : failed ? t("outcome_failed", '× Failed') : t("outcome_completed", '✓ Completed'),
+            help: warning || failed ? t('provider_details', `Check ${providerInfo(item.provider).name} for details.`, { provider: providerInfo(item.provider).name }) : null,
         };
     }
 
@@ -138,7 +161,7 @@
     }
 
     function formatBytes(value) {
-        if (!isFiniteNumber(value) || value < 0) return 'Unknown size';
+        if (!isFiniteNumber(value) || value < 0) return t("unknown_size", 'Unknown size');
         const units = ['B', 'KB', 'MB', 'GB', 'TB', 'PB'];
         let amount = value;
         let unit = 0;
@@ -147,7 +170,7 @@
             unit += 1;
         }
         const digits = unit === 0 ? 0 : amount >= 100 ? 0 : amount >= 10 ? 1 : 2;
-        return `${amount.toFixed(digits)} ${units[unit]}`;
+        return `${number(amount, digits)} ${units[unit]}`;
     }
 
     function formatSpeed(value) {
@@ -160,46 +183,46 @@
             unit += 1;
         }
         const digits = unit === 0 ? 0 : amount >= 100 ? 0 : amount >= 10 ? 1 : 2;
-        return `${amount.toFixed(digits)} ${units[unit]}/s`;
+        return `${number(amount, digits)} ${units[unit]}/s`;
     }
 
     function formatEta(value) {
         if (!isFiniteNumber(value) || value < 0) return '';
         const seconds = Math.round(value);
-        if (seconds < 60) return `${seconds}s`;
+        if (seconds < 60) return t('duration_s', `${seconds}s`, { seconds });
         const minutes = Math.floor(seconds / 60);
-        if (minutes < 60) return `${minutes}m ${seconds % 60}s`;
+        if (minutes < 60) return t('duration_ms', `${minutes}m ${seconds % 60}s`, { minutes, seconds: seconds % 60 });
         const hours = Math.floor(minutes / 60);
-        return `${hours}h ${minutes % 60}m`;
+        return t('duration_hm', `${hours}h ${minutes % 60}m`, { hours, minutes: minutes % 60 });
     }
 
     function formatRelativeTime(epoch, now, recorded) {
-        if (!Number.isInteger(epoch) || !Number.isInteger(now)) return recorded ? 'Recorded time unknown' : 'Time unknown';
+        if (!Number.isInteger(epoch) || !Number.isInteger(now)) return recorded ? t("recorded_time_unknown", 'Recorded time unknown') : t("time_unknown", 'Time unknown');
         const delta = Math.max(0, now - epoch);
         let value;
-        if (delta < 60) value = 'Just now';
-        else if (delta < 3600) value = `${Math.floor(delta / 60)}m ago`;
-        else if (delta < 86400) value = `${Math.floor(delta / 3600)}h ago`;
-        else value = `${Math.floor(delta / 86400)}d ago`;
-        return recorded ? `Recorded ${value.toLowerCase()}` : value;
+        if (delta < 60) value = t("just_now", 'Just now');
+        else if (delta < 3600) value = t('elapsed_minutes', `${Math.floor(delta / 60)}m ago`, { count: Math.floor(delta / 60) });
+        else if (delta < 86400) value = t('elapsed_hours', `${Math.floor(delta / 3600)}h ago`, { count: Math.floor(delta / 3600) });
+        else value = t('elapsed_days', `${Math.floor(delta / 86400)}d ago`, { count: Math.floor(delta / 86400) });
+        return recorded ? t('recorded_age', `Recorded ${value.toLowerCase()}`, { age: value.toLowerCase() }) : value;
     }
 
     function stateLabel(state) {
         return ({
-            downloading: 'Downloading', processing: 'Processing', queued: 'Queued', paused: 'Paused',
-            stalled: 'Stalled', checking: 'Checking', metadata: 'Fetching metadata', error: 'Error', unknown: 'Checking activity',
-        })[state] || 'Waiting';
+            downloading: t("downloading", 'Downloading'), processing: t("processing", 'Processing'), queued: t("queued", 'Queued'), paused: t("paused", 'Paused'),
+            stalled: t("stalled", 'Stalled'), checking: t("checking", 'Checking'), metadata: t("fetching_metadata", 'Fetching metadata'), error: t("error", 'Error'), unknown: t("checking_activity", 'Checking activity'),
+        })[state] || t("waiting", 'Waiting');
     }
 
     function filterLabel(connection) {
-        return connection.filter_mode === 'selected' ? 'Selected downloads' : 'All downloads';
+        return connection.filter_mode === 'selected' ? t("selected_downloads", 'Selected downloads') : t("all_downloads", 'All downloads');
     }
 
     function connectionStatusLabel(status) {
         return ({
-            connected: 'Connected', stale: 'Update delayed', offline: 'Unavailable', waiting: 'Waiting for first sync',
-            disabled: 'Disabled',
-        })[status] || 'Status unknown';
+            connected: t("connected", 'Connected'), stale: t("update_delayed", 'Update delayed'), offline: t("unavailable", 'Unavailable'), waiting: t("waiting_for_first_sync", 'Waiting for first sync'),
+            disabled: t("disabled", 'Disabled'),
+        })[status] || t("status_unknown", 'Status unknown');
     }
 
     function overviewSignature(data) {
@@ -311,20 +334,20 @@
         const panel = node('section', 'downloads-empty');
         panel.append(node('div', 'downloads-empty-mark', '↓'));
         panel.lastChild.setAttribute('aria-hidden', 'true');
-        panel.append(node('h2', '', 'Connect your download client'));
-        panel.append(node('p', '', 'Follow active downloads, see what is queued, and keep recent completions in one place.'));
+        panel.append(node('h2', '', t("connect_your_download_client", 'Connect your download client')));
+        panel.append(node('p', '', t("follow_active_downloads_see_what_is_queued", 'Follow active downloads, see what is queued, and keep recent completions in one place.')));
         const canManage = root?.dataset.canManage === 'true';
         if (canManage) {
-            const button = node('button', 'downloads-button downloads-button-primary', '+ Add client');
+            const button = node('button', 'downloads-button downloads-button-primary', t("add_client_button", '+ Add client'));
             button.type = 'button';
             button.setAttribute('data-downloads-manage', '');
             button.setAttribute('data-downloads-add-on-open', 'true');
             panel.append(button);
         } else {
-            const signIn = node('a', 'downloads-button downloads-button-primary', 'Owner or admin sign-in');
+            const signIn = node('a', 'downloads-button downloads-button-primary', t("owner_or_admin_sign_in", 'Owner or admin sign-in'));
             signIn.href = '/login';
             panel.append(signIn);
-            panel.append(node('p', 'downloads-queue-note', 'A verified owner or administrator account is required to add download clients.'));
+            panel.append(node('p', 'downloads-queue-note', t('owner_help', 'A verified owner or administrator account is required to add download clients.')));
         }
         const supported = node('div', 'downloads-supported');
         ['qbittorrent', 'sabnzbd', 'transmission', 'deluge', 'nzbget'].forEach((provider) => {
@@ -339,7 +362,7 @@
     function renderConnections(data) {
         const strip = node('div', 'downloads-client-filters');
         strip.setAttribute('role', 'group');
-        strip.setAttribute('aria-label', 'Filter downloads by client');
+        strip.setAttribute('aria-label', t("filter_downloads_by_client", 'Filter downloads by client'));
         function filterButton(id, label) {
             const button = node('button', 'downloads-client-filter');
             button.type = 'button';
@@ -349,15 +372,15 @@
             button.setAttribute('aria-label', label);
             return button;
         }
-        const all = filterButton('', 'All clients');
+        const all = filterButton('', t("all_clients", 'All clients'));
         all.classList.add('downloads-all-filter');
-        all.append(node('span', '', 'All clients'));
+        all.append(node('span', '', t("all_clients", 'All clients')));
         strip.append(all);
         data.all_connections.forEach((connection) => {
             const name = connection.name || providerInfo(connection.provider).name;
-            const chip = filterButton(connection.id, `Show ${name} downloads`);
+            const chip = filterButton(connection.id, t('show_client', `Show ${name} downloads`, { name }));
             chip.append(providerMark(connection.provider), node('span', 'downloads-filter-name', name));
-            const status = !monitoringEnabled(data) ? 'Monitoring off' : connection.status === 'connected' && isFiniteNumber(connection.speed)
+            const status = !monitoringEnabled(data) ? t("monitoring_off", 'Monitoring off') : connection.status === 'connected' && isFiniteNumber(connection.speed)
                 ? formatSpeed(connection.speed) : connectionStatusLabel(connection.status);
             chip.append(node('span', 'downloads-filter-speed', status));
             chip.title = `${connectionStatusLabel(connection.status)} · ${filterLabel(connection)}`;
@@ -369,30 +392,30 @@
     function transferSpeedState(data) {
         const enabled = data.connections.filter((client) => client.enabled !== false);
         if (!monitoringEnabled(data) || enabled.length === 0) {
-            return { label: 'Monitoring off', caption: 'Saved download activity is still shown.' };
+            return { label: t("monitoring_off", 'Monitoring off'), caption: t("saved_download_activity_is_still_shown", 'Saved download activity is still shown.') };
         }
         if (!isFiniteNumber(data.speed)) {
             if (enabled.some((client) => client.status === 'offline')) {
-                return { label: 'Speed unavailable', caption: 'Waiting for your clients to reconnect.' };
+                return { label: t("speed_unavailable", 'Speed unavailable'), caption: t("waiting_for_your_clients_to_reconnect", 'Waiting for your clients to reconnect.') };
             }
             if (enabled.some((client) => client.status === 'stale')) {
-                return { label: 'Updates delayed', caption: 'Showing the last saved download state.' };
+                return { label: t("updates_delayed", 'Updates delayed'), caption: t("showing_the_last_saved_download_state", 'Showing the last saved download state.') };
             }
             if (enabled.some((client) => client.status === 'waiting')) {
-                return { label: 'Waiting for update', caption: 'Download speed will appear after the first update.' };
+                return { label: t("waiting_for_update", 'Waiting for update'), caption: t("download_speed_will_appear_after_the_first", 'Download speed will appear after the first update.') };
             }
-            return { label: 'Speed unavailable', caption: 'Waiting for speed data.' };
+            return { label: t("speed_unavailable", 'Speed unavailable'), caption: t("waiting_for_speed_data", 'Waiting for speed data.') };
         }
         const current = data.items.filter((item) => !item.stale);
         const complete = enabled.every((client) => client.status === 'connected' && client.partial !== true)
             && data.partial !== true;
         if (data.speed === 0 && complete && !current.some((item) => item.state === 'downloading')) {
             if (current.some((item) => item.state === 'error')) {
-                return { label: 'Needs attention', caption: 'Check the downloads below for details.' };
+                return { label: t("needs_attention", 'Needs attention'), caption: t("check_the_downloads_below_for_details", 'Check the downloads below for details.') };
             }
             return current.some((item) => ['processing', 'checking'].includes(item.state))
-                ? { label: 'Processing', caption: 'Your clients are processing downloads.' }
-                : { label: 'Idle', caption: 'No downloads are running right now.' };
+                ? { label: t("processing", 'Processing'), caption: t("your_clients_are_processing_downloads", 'Your clients are processing downloads.') }
+                : { label: t("idle", 'Idle'), caption: t("no_downloads_are_running_right_now", 'No downloads are running right now.') };
         }
         return null;
     }
@@ -403,8 +426,8 @@
         const heading = node('div', 'downloads-transfer-heading');
         const title = node('div', 'downloads-panel-title');
         const copy = node('div');
-        copy.append(node('h2', '', 'Transfers'), node('p', '', pageState.selectedClient
-            ? data.connections[0]?.name || 'Download client' : 'Your download clients, together'));
+        copy.append(node('h2', '', t("transfers", 'Transfers')), node('p', '', pageState.selectedClient
+            ? data.connections[0]?.name || t("download_client", 'Download client') : t("your_download_clients_together", 'Your download clients, together')));
         title.append(sectionMark('download'), copy);
         const enabled = data.connections.filter((client) => client.enabled !== false);
         const fresh = enabled.filter((client) => client.status === 'connected');
@@ -414,8 +437,8 @@
         const status = !monitored || !enabled.length ? 'disabled' : interrupted ? 'stale' : fresh.length ? 'connected' : 'waiting';
         const light = node('i', `downloads-status-light is-${status}`);
         light.setAttribute('aria-hidden', 'true');
-        const freshnessText = status === 'disabled' ? 'Monitoring disabled' : interrupted ? 'Connection interrupted'
-            : newest ? `Updated ${formatRelativeTime(newest, data.now, false).toLowerCase()}` : 'Waiting for update';
+        const freshnessText = status === 'disabled' ? t("monitoring_disabled", 'Monitoring disabled') : interrupted ? t("connection_interrupted", 'Connection interrupted')
+            : newest ? t('updated_time', `Updated ${formatRelativeTime(newest, data.now, false).toLowerCase()}`, { age: formatRelativeTime(newest, data.now, false).toLowerCase() }) : t("waiting_for_update", 'Waiting for update');
         freshness.append(light, document.createTextNode(freshnessText));
         heading.append(title, freshness);
         fragment.append(heading);
@@ -424,8 +447,8 @@
         const speed = node('div', 'downloads-speed-readout');
         const filtered = data.connections.some((client) => client.enabled !== false && client.filter_mode === 'selected');
         const speedState = transferSpeedState(data);
-        const speedLabel = speedState ? (filtered ? 'Selected downloads' : 'Download activity')
-            : filtered ? 'Selected download speed' : pageState.selectedClient ? 'Client download speed' : 'Combined download speed';
+        const speedLabel = speedState ? (filtered ? t("selected_downloads", 'Selected downloads') : t("download_activity", 'Download activity'))
+            : filtered ? t("selected_download_speed", 'Selected download speed') : pageState.selectedClient ? t("client_download_speed", 'Client download speed') : t("combined_download_speed", 'Combined download speed');
         speed.append(node('span', 'downloads-speed-label', speedLabel));
         const reading = speedState ? node('div', 'downloads-speed-state') : speedReading(data.speed, 'downloads-speed-value');
         if (speedState) {
@@ -438,27 +461,30 @@
         speed.append(reading);
         const unknownSplit = enabled.filter((client) => client.status === 'connected' && client.filter_mode === 'selected'
             && ['sabnzbd', 'nzbget'].includes(client.provider) && !isFiniteNumber(client.speed));
-        const caption = monitored && unknownSplit.length ? 'Client-wide speed cannot be split by category'
+        const caption = monitored && unknownSplit.length ? t("client_wide_speed_cannot_be_split_by", 'Client-wide speed cannot be split by category')
             : speedState ? speedState.caption
-                : filtered ? 'Downloads matching your connection filters' : 'Client-wide download speed';
+                : filtered ? t("downloads_matching_your_connection_filters", 'Downloads matching your connection filters') : t("client_wide_download_speed", 'Client-wide download speed');
         speed.append(node('span', 'downloads-speed-caption', caption));
         if (monitored && isFiniteNumber(data.outside_speed) && data.outside_speed > 0) {
-            speed.append(node('span', 'downloads-speed-secondary', `Outside filters: ${formatSpeed(data.outside_speed)}`));
+            speed.append(node('span', 'downloads-speed-secondary', t('outside_filters', `Outside filters: ${formatSpeed(data.outside_speed)}`, { speed: formatSpeed(data.outside_speed) })));
         }
         if (monitored) unknownSplit.forEach((client) => {
-            if (isFiniteNumber(client.client_speed)) speed.append(node('span', 'downloads-speed-secondary', `${client.name || providerInfo(client.provider).name} total: ${formatSpeed(client.client_speed)}`));
+            if (!isFiniteNumber(client.client_speed)) return;
+            const name = client.name || providerInfo(client.provider).name;
+            const totalSpeed = formatSpeed(client.client_speed);
+            speed.append(node('span', 'downloads-speed-secondary', t('client_speed_total', `${name} total: ${totalSpeed}`, { name, speed: totalSpeed })));
         });
         overview.append(speed);
         const counts = node('div', 'downloads-transfer-counts');
         const known = fresh.length > 0 && monitored;
         const current = data.items.filter((item) => !item.stale);
         [
-            ['Downloading', current.filter((item) => item.state === 'downloading').length],
-            ['Processing', current.filter((item) => item.state === 'processing').length],
-            ['Waiting', current.filter((item) => !ACTIVE_STATES.has(item.state)).length],
+            [t("downloading", 'Downloading'), current.filter((item) => item.state === 'downloading').length],
+            [t("processing", 'Processing'), current.filter((item) => item.state === 'processing').length],
+            [t("waiting", 'Waiting'), current.filter((item) => !ACTIVE_STATES.has(item.state)).length],
         ].forEach(([label, value]) => {
             const count = node('div');
-            count.append(node('strong', '', known ? value : '–'), node('span', '', label));
+            count.append(node('strong', '', known ? number(value) : '–'), node('span', '', label));
             counts.append(count);
         });
         overview.append(counts);
@@ -478,14 +504,14 @@
         const top = node('div', 'downloads-card-top');
         top.append(providerMark(item.provider));
         const copy = node('div');
-        copy.append(node('h3', '', item.title || 'Untitled download'));
+        copy.append(node('h3', '', item.title || t("untitled_download", 'Untitled download')));
         const meta = node('div', 'downloads-file-meta');
         meta.append(node('span', '', item.connection_name || providerInfo(item.provider).name));
         const category = categoryText(item);
         if (category !== null) {
             meta.append(node('span', '', '·'), node('span', 'downloads-category', category));
         }
-        if (item.stale) meta.append(node('span', '', '· Last known update'));
+        if (item.stale) meta.append(node('span', '', t("last_known_prefix", '· Last known update')));
         copy.append(meta);
         top.append(copy);
         card.append(top);
@@ -493,20 +519,20 @@
         if (state !== 'downloading') top.append(node('span', `downloads-state-badge is-${state}`, stateLabel(state)));
         const transfer = node('div', 'downloads-transfer');
         if (state === 'processing') {
-            transfer.append(node('span', 'downloads-transfer-note', item.stale ? 'Last known processing state' : 'Processing files.'));
+            transfer.append(node('span', 'downloads-transfer-note', item.stale ? t("last_known_processing_state", 'Last known processing state') : t("processing_files", 'Processing files.')));
         } else {
             const speed = cardSpeed(item);
             if (speed.value === null) {
-                transfer.append(node('span', 'downloads-transfer-note', item.stale ? 'Current speed unavailable' : stateLabel(state)));
+                transfer.append(node('span', 'downloads-transfer-note', item.stale ? t("current_speed_unavailable", 'Current speed unavailable') : stateLabel(state)));
             } else {
                 const reading = node('div');
                 reading.append(speedReading(speed.value, 'downloads-item-speed'));
-                reading.append(node('span', 'downloads-transfer-speed-label', 'Download speed'));
+                reading.append(node('span', 'downloads-transfer-speed-label', t("download_speed", 'Download speed')));
                 transfer.append(reading);
             }
             if (!item.stale && isFiniteNumber(item.eta)) {
                 const eta = node('span', 'downloads-eta', formatEta(item.eta));
-                eta.append(node('small', '', item.provider === 'sabnzbd' ? 'including queue' : 'remaining'));
+                eta.append(node('small', '', item.provider === 'sabnzbd' ? t("including_queue", 'including queue') : t("remaining", 'remaining')));
                 transfer.append(eta);
             }
         }
@@ -514,11 +540,11 @@
 
         const bar = node('div', 'downloads-progress');
         bar.setAttribute('role', 'progressbar');
-        bar.setAttribute('aria-label', `${item.title || 'Download'} progress`);
+        bar.setAttribute('aria-label', t('progress_label', `${item.title || t("download", 'Download')} progress`, { title: item.title || t('download', 'Download') }));
         bar.setAttribute('aria-valuemin', '0');
         bar.setAttribute('aria-valuemax', '100');
         if (progress !== null) bar.setAttribute('aria-valuenow', String(progress));
-        else bar.setAttribute('aria-valuetext', 'Progress unknown');
+        else bar.setAttribute('aria-valuetext', t("progress_unknown", 'Progress unknown'));
         const fill = node('span');
         fill.style.width = `${progress === null ? 0 : progress}%`;
         bar.append(fill);
@@ -527,10 +553,10 @@
         const detail = node('div', 'downloads-progress-detail');
         const downloaded = isFiniteNumber(item.downloaded) ? formatBytes(item.downloaded) : null;
         const size = isFiniteNumber(item.size) ? formatBytes(item.size) : null;
-        detail.append(node('span', '', downloaded && size ? `${downloaded} / ${size}` : size || downloaded || 'Size unknown'));
+        detail.append(node('span', '', downloaded && size ? `${downloaded} / ${size}` : size || downloaded || t("size_unknown", 'Size unknown')));
         const progressCopy = [];
-        if (progress !== null) progressCopy.push(`${Math.round(progress * 10) / 10}%`);
-        detail.append(node('strong', '', progressCopy.join(' · ') || 'Progress unknown'));
+        if (progress !== null) progressCopy.push(t('percent', `${Math.round(progress * 10) / 10}%`, { percent: Math.round(progress * 10) / 10 }));
+        detail.append(node('strong', '', progressCopy.join(' · ') || t("progress_unknown", 'Progress unknown')));
         card.append(detail);
         return card;
     }
@@ -540,13 +566,13 @@
         row.setAttribute('data-download-key', itemIdentity(item, index));
         row.append(providerMark(item.provider));
         const copy = node('div');
-        copy.append(node('strong', '', item.title || 'Untitled download'));
+        copy.append(node('strong', '', item.title || t("untitled_download", 'Untitled download')));
         const details = [];
         if (isFiniteNumber(item.size)) details.push(formatBytes(item.size));
         const category = categoryText(item);
         if (category !== null) details.push(category);
         if (details.length) copy.append(node('small', '', details.join(' · ')));
-        const state = `${stateLabel(item.state)}${item.stale ? ' · Last known update' : ''}`;
+        const state = `${stateLabel(item.state)}${item.stale ? ' · ' + t('last_known', 'Last known update') : ''}`;
         copy.append(node('div', 'downloads-queue-state', state));
         row.append(copy);
         return row;
@@ -559,26 +585,27 @@
         if (!history.length && !failedClients.length) return null;
         const section = node('section', 'downloads-history-section');
         const heading = node('div', 'downloads-section-heading');
-        const title = node('h2', '', 'Recent activity');
-        title.append(node('span', '', String(history.length)));
+        const title = node('h2', '', t("recent_activity", 'Recent activity'));
+        title.append(node('span', '', number(history.length)));
         heading.append(sectionMark('clock'), title, node('p', '', history.length
-            ? `Last ${history.length} recorded result${history.length === 1 ? '' : 's'}` : 'No recorded results yet'));
+            ? t('last_recorded', `Last ${history.length} recorded result${history.length === 1 ? '' : 's'}`, { count: history.length }) : t("no_recorded_results_yet", 'No recorded results yet')));
         section.append(heading);
         if (failedClients.length) {
             const names = failedClients.map((client) => client.name || providerInfo(client.provider).name).join(', ');
             section.append(node('p', 'downloads-queue-note downloads-history-update-note',
-                `Recent activity couldn't update for ${names}.${history.length ? ' Saved results are still shown.' : ''}`));
+                history.length ? t('history_refresh_saved', `Recent activity couldn't update for ${names}. Saved results are still shown.`, { names })
+                    : t('history_refresh_failed', `Recent activity couldn't update for ${names}.`, { names })));
         }
         if (!history.length) return section;
         const head = node('div', 'downloads-history-head');
-        ['Download', 'Category / label', 'Size', 'Finished'].forEach((label) => head.append(node('span', '', label)));
+        [t("download", 'Download'), t("category_label", 'Category / label'), t("size", 'Size'), t("finished", 'Finished')].forEach((label) => head.append(node('span', '', label)));
         section.append(head);
         history.forEach((item) => {
             const row = node('div', 'downloads-history-row');
             const file = node('div', 'downloads-history-file');
             file.append(providerMark(item.provider));
             const copy = node('div');
-            copy.append(node('strong', '', item.title || 'Untitled download'));
+            copy.append(node('strong', '', item.title || t("untitled_download", 'Untitled download')));
             const source = node('small', '', item.connection_name || providerInfo(item.provider).name);
             const mobile = node('span', 'downloads-history-mobile-meta');
             const mobileParts = [];
@@ -591,7 +618,7 @@
             file.append(copy);
             row.append(file);
             const category = node('span', 'downloads-history-category');
-            category.append(node('span', 'downloads-category', categoryText(item) || 'Unknown'));
+            category.append(node('span', 'downloads-category', categoryText(item) || t("unknown", 'Unknown')));
             row.append(category, node('span', 'downloads-history-size', formatBytes(item.size)));
             const outcome = historyStatus(item);
             const finished = node('span', outcome.className, outcome.label);
@@ -601,7 +628,7 @@
             row.append(finished);
             section.append(row);
         });
-        section.append(node('p', 'downloads-queue-note', 'Recent results can remain here after the client removes them. Completed does not mean imported into Jellyfin.'));
+        section.append(node('p', 'downloads-queue-note', t("recent_results_can_remain_here_after_the", 'Recent results can remain here after the client removes them. Completed does not mean imported into Jellyfin.')));
         return section;
     }
 
@@ -613,14 +640,14 @@
         const focusKey = rememberFocus();
         const fragment = document.createDocumentFragment();
         if (pageState.warning && (data?.feature_enabled === false || data?.configured !== true)) {
-            fragment.append(renderNotice('Updates are paused.', pageState.warning, true));
+            fragment.append(renderNotice(t("updates_are_paused", 'Updates are paused.'), pageState.warning, true));
         }
         if (data?.feature_enabled === false) {
             const panel = node('section', 'downloads-empty');
-            panel.append(node('h2', '', 'Downloads are turned off'));
-            panel.append(node('p', '', 'Your saved clients and recent activity are still here.'));
+            panel.append(node('h2', '', t("downloads_are_turned_off", 'Downloads are turned off')));
+            panel.append(node('p', '', t("your_saved_clients_and_recent_activity_are", 'Your saved clients and recent activity are still here.')));
             if (root.dataset.canManage === 'true') {
-                const settings = node('a', 'downloads-button downloads-button-primary', 'Open Settings');
+                const settings = node('a', 'downloads-button downloads-button-primary', t("open_settings", 'Open Settings'));
                 settings.href = '/settings';
                 panel.append(settings);
             }
@@ -643,9 +670,9 @@
         const panel = node('section', 'downloads-transfer-panel');
         panel.append(renderTransferHeader(data));
         fragment.append(panel);
-        if (pageState.warning) panel.append(renderNotice('Updates are paused.', pageState.warning, true));
+        if (pageState.warning) panel.append(renderNotice(t("updates_are_paused", 'Updates are paused.'), pageState.warning, true));
         if (!monitoringEnabled(data)) {
-            panel.append(renderNotice('Download monitoring is disabled.', 'Enable the download collector to refresh speed, queue and completion data. Saved information is still shown.'));
+            panel.append(renderNotice(t("download_monitoring_is_disabled", 'Download monitoring is disabled.'), t("enable_the_download_collector_to_refresh_speed", 'Enable the download collector to refresh speed, queue and completion data. Saved information is still shown.')));
         }
         const problemConnections = connections.filter((item) => ['offline', 'stale'].includes(item.status));
         if (problemConnections.length) {
@@ -655,12 +682,12 @@
                 return typeof item.error === 'string' && item.error ? `${name}: ${item.error}` : name;
             }).join(' ');
             panel.append(renderNotice(
-                allUnavailable ? 'Download clients are unavailable.' : 'Some download clients need attention.',
-                `${names}. Live speed may be incomplete. Recorded completions remain available.`,
+                allUnavailable ? t("download_clients_are_unavailable", 'Download clients are unavailable.') : t("some_download_clients_need_attention", 'Some download clients need attention.'),
+                t('client_errors', `${names}. Live speed may be incomplete. Recorded completions remain available.`, { names }),
             ));
         }
         if (data.partial === true && connections.some((item) => item.status === 'connected' && item.partial === true)) {
-            panel.append(renderNotice('Some current downloads may be missing.', 'Open the download client to see its full list.'));
+            panel.append(renderNotice(t("some_current_downloads_may_be_missing", 'Some current downloads may be missing.'), t("open_the_download_client_to_see_its", 'Open the download client to see its full list.')));
         }
 
         const items = Array.isArray(data.items) ? data.items : [];
@@ -672,8 +699,8 @@
             const work = node('div', 'downloads-work-grid');
             const activeSection = node('section');
             const activeHeading = node('div', 'downloads-section-heading visually-hidden');
-            const activeTitle = node('h2', '', 'In progress');
-            activeTitle.append(node('span', '', String(active.length)));
+            const activeTitle = node('h2', '', t("in_progress", 'In progress'));
+            activeTitle.append(node('span', '', number(active.length)));
             activeHeading.append(activeTitle);
             activeSection.append(activeHeading);
             const activeList = node('div', 'downloads-active-list');
@@ -681,25 +708,25 @@
             if (!active.length) {
                 const checkingActivity = monitoringEnabled(data) && (items.some((item) => !item.stale && item.state === 'unknown')
                     || (isFiniteNumber(data.speed) && data.speed > 0));
-                activeList.append(node('p', 'downloads-idle-note', checkingActivity ? 'Checking download activity.' : 'Nothing downloading right now.'));
+                activeList.append(node('p', 'downloads-idle-note', checkingActivity ? t("checking_download_activity", 'Checking download activity.') : t("nothing_downloading_right_now", 'Nothing downloading right now.')));
             }
             activeSection.append(activeList);
             if (active.length > 6) {
-                const more = node('button', 'downloads-text-button', pageState.activeLimit >= Math.min(active.length, 30) ? 'Show fewer' : `Show ${Math.min(6, active.length - pageState.activeLimit)} more`);
+                const more = node('button', 'downloads-text-button', pageState.activeLimit >= Math.min(active.length, 30) ? t("show_fewer", 'Show fewer') : t('show_more', `Show ${Math.min(6, active.length - pageState.activeLimit)} more`, { count: Math.min(6, active.length - pageState.activeLimit) }));
                 more.type = 'button';
                 more.setAttribute('data-downloads-active-more', '');
                 more.setAttribute('data-downloads-focus-key', 'active-more');
                 activeSection.append(more);
-                if (active.length > 30) activeSection.append(node('p', 'downloads-queue-note', `Showing up to 30 of ${active.length} active items.`));
+                if (active.length > 30) activeSection.append(node('p', 'downloads-queue-note', t('active_limit', `Showing up to 30 of ${active.length} active items.`, { total: active.length })));
             }
             work.append(activeSection);
 
             const queue = node('section', 'downloads-queue-panel');
             const queueHeading = node('div', 'downloads-section-heading');
-            const queueTitle = node('h2', '', 'Waiting');
+            const queueTitle = node('h2', '', t("waiting", 'Waiting'));
             queueTitle.setAttribute('data-downloads-focus-key', 'queue-heading');
             queueTitle.setAttribute('tabindex', '-1');
-            queueTitle.append(node('span', '', String(waiting.length)));
+            queueTitle.append(node('span', '', number(waiting.length)));
             const queueTitleGroup = node('div', 'downloads-waiting-title');
             queueTitleGroup.append(icon('clock'), queueTitle);
             queueHeading.append(queueTitleGroup);
@@ -708,12 +735,12 @@
             if (pageState.queueOffset >= waiting.length) pageState.queueOffset = 0;
             waiting.slice(pageState.queueOffset, pageState.queueOffset + pageState.queueLimit)
                 .forEach((item, index) => queueList.append(renderQueueItem(item, pageState.queueOffset + index)));
-            if (!waiting.length) queueList.append(node('p', 'downloads-queue-note', 'Nothing is waiting.'));
+            if (!waiting.length) queueList.append(node('p', 'downloads-queue-note', t("nothing_is_waiting", 'Nothing is waiting.')));
             queue.append(queueList);
             if (waiting.length > 3) {
                 const pager = node('div', 'downloads-list-pager');
                 if (pageState.queueOffset > 0) {
-                    const previous = node('button', 'downloads-text-button', 'Previous 30');
+                    const previous = node('button', 'downloads-text-button', t("previous_30", 'Previous 30'));
                     previous.type = 'button';
                     previous.setAttribute('data-downloads-queue-previous', '');
                     previous.setAttribute('data-downloads-focus-key', 'queue-previous');
@@ -723,21 +750,21 @@
                     const moreCount = pageState.queueOffset === 0 && pageState.queueLimit < 30
                         ? Math.min(10, Math.min(30, waiting.length) - pageState.queueLimit)
                         : Math.min(30, waiting.length - pageState.queueOffset - pageState.queueLimit);
-                    const more = node('button', 'downloads-text-button', pageState.queueOffset === 0 && pageState.queueLimit < 30 ? `Show ${moreCount} more` : `Next ${moreCount}`);
+                    const more = node('button', 'downloads-text-button', pageState.queueOffset === 0 && pageState.queueLimit < 30 ? t('show_more', `Show ${moreCount} more`, { count: moreCount }) : t('next_more', `Next ${moreCount}`, { count: moreCount }));
                     more.type = 'button';
                     more.setAttribute(pageState.queueOffset === 0 && pageState.queueLimit < 30 ? 'data-downloads-queue-more' : 'data-downloads-queue-next', '');
                     more.setAttribute('data-downloads-focus-key', pageState.queueOffset === 0 && pageState.queueLimit < 30 ? 'queue-more' : 'queue-next');
                     pager.append(more);
                 }
                 if (pageState.queueOffset === 0 && pageState.queueLimit > 3) {
-                    const fewer = node('button', 'downloads-text-button', 'Show fewer');
+                    const fewer = node('button', 'downloads-text-button', t("show_fewer", 'Show fewer'));
                     fewer.type = 'button';
                     fewer.setAttribute('data-downloads-queue-fewer', '');
                     fewer.setAttribute('data-downloads-focus-key', 'queue-fewer');
                     pager.append(fewer);
                 }
                 queueHeading.append(pager);
-                if (waiting.length > 30) queue.append(node('p', 'downloads-queue-note', `Showing ${pageState.queueOffset + 1}-${Math.min(waiting.length, pageState.queueOffset + pageState.queueLimit)} of ${waiting.length}.`));
+                if (waiting.length > 30) queue.append(node('p', 'downloads-queue-note', t('queue_range', `Showing ${pageState.queueOffset + 1}-${Math.min(waiting.length, pageState.queueOffset + pageState.queueLimit)} of ${waiting.length}.`, { start: pageState.queueOffset + 1, end: Math.min(waiting.length, pageState.queueOffset + pageState.queueLimit), total: waiting.length })));
             }
             if (waiting.length) work.append(queue);
             panel.append(work);
@@ -746,8 +773,8 @@
             loading.append(node('span', 'downloads-loading-mark'));
             loading.lastChild.setAttribute('aria-hidden', 'true');
             const copy = node('div');
-            copy.append(node('strong', '', 'Waiting for the first update'));
-            copy.append(node('p', '', 'Your clients are saved. Checking for downloads.'));
+            copy.append(node('strong', '', t("waiting_for_the_first_update", 'Waiting for the first update')));
+            copy.append(node('p', '', t("your_clients_are_saved_checking_for_downloads", 'Your clients are saved. Checking for downloads.')));
             loading.append(copy);
             panel.append(loading);
         } else if (emptyOverviewMode(connections) === 'unavailable') {
@@ -755,8 +782,8 @@
             unavailable.append(node('span', '', '!'));
             unavailable.lastChild.setAttribute('aria-hidden', 'true');
             const copy = node('div');
-            copy.append(node('h2', '', 'No current download status'));
-            copy.append(node('p', '', 'Jellydash will check again automatically. Recorded completions remain available below.'));
+            copy.append(node('h2', '', t("no_current_download_status", 'No current download status')));
+            copy.append(node('p', '', t("jellydash_will_check_again_automatically_recorded_completions", 'Jellydash will check again automatically. Recorded completions remain available below.')));
             unavailable.append(copy);
             panel.append(unavailable);
         } else {
@@ -766,10 +793,10 @@
             const copy = node('div');
             const disabled = connections.length && connections.every((item) => item.status === 'disabled');
             const filtered = connections.some((item) => item.filter_mode === 'selected');
-            copy.append(node('h2', '', disabled ? 'Monitoring is disabled' : 'No downloads to show'));
+            copy.append(node('h2', '', disabled ? t("monitoring_is_disabled", 'Monitoring is disabled') : t("no_downloads_to_show", 'No downloads to show')));
             copy.append(node('p', '', disabled
-                ? 'Enable a client in Manage clients to resume monitoring.'
-                : filtered ? 'No current downloads are available to display with the selected filters.' : 'No current downloads are available to display.'));
+                ? t("enable_a_client_in_manage_clients_to", 'Enable a client in Manage clients to resume monitoring.')
+                : filtered ? t("no_current_downloads_are_available_to_display", 'No current downloads are available to display with the selected filters.') : t("no_current_downloads_are_available_to_display_772", 'No current downloads are available to display.')));
             idle.append(copy);
             panel.append(idle);
         }
@@ -782,7 +809,11 @@
         const signature = overviewSignature(data);
         if (announcer && signature !== pageState.lastAnnouncement) {
             const offline = connections.filter((item) => item.status === 'offline').length;
-            announcer.textContent = `${data.active_count || 0} downloading${offline ? `, ${offline} client${offline === 1 ? '' : 's'} offline` : ''}.`;
+            const count = data.active_count || 0;
+            const downloadingText = t('announce_downloading', `${count} downloading`, { count });
+            const offlineText = t('announce_offline', `${offline} client${offline === 1 ? '' : 's'} offline`, { count: offline });
+            announcer.textContent = offline ? t('announce_with_offline', `${downloadingText}, ${offlineText}.`, { downloading: downloadingText, offline: offlineText })
+                : t('announce', `${downloadingText}.`, { downloading: downloadingText });
             pageState.lastAnnouncement = signature;
         }
     }
@@ -845,22 +876,24 @@
         let timedOut = false;
         const timeout = window.setTimeout(() => { timedOut = true; controller.abort(); }, 8000);
         try {
-            const response = await fetch(OVERVIEW_URL, { cache: 'no-store', credentials: 'same-origin', signal: controller.signal });
+            const response = await fetch(OVERVIEW_URL, { cache: 'no-store', credentials: 'same-origin', headers: localeHeaders, signal: controller.signal });
             if (!response.ok) {
-                const error = new Error('The latest download update could not be loaded.');
-                error.status = response.status;
-                throw error;
+                let payload = null;
+                try { payload = await response.json(); } catch (_) { /* Keep the HTTP status when the error has no readable body. */ }
+                const message = typeof payload?.error === 'string' && payload.error
+                    ? payload.error : t('the_latest_download_update_could_not_be', 'The latest download update could not be loaded.');
+                throw requestError(message, response.status);
             }
             const data = await response.json().catch((error) => {
                 if (error?.name === 'AbortError') throw error;
-                throw new Error(OVERVIEW_READ_ERROR);
+                throw requestError(OVERVIEW_READ_ERROR);
             });
             if (sequence !== polling.sequence) return;
-            if (!validOverview(data)) throw new Error(OVERVIEW_READ_ERROR);
+            if (!validOverview(data)) throw requestError(OVERVIEW_READ_ERROR);
             try {
                 renderOverview(data, null);
             } catch (error) {
-                throw new Error(OVERVIEW_READ_ERROR, { cause: error });
+                throw requestError(OVERVIEW_READ_ERROR);
             }
             pageState.overview = data;
             polling.failures = 0;
@@ -871,22 +904,23 @@
                 polling.authExpired = true;
                 window.clearTimeout(polling.timer);
                 polling.timer = null;
-                const notice = renderNotice('Session expired.', null, true);
-                const link = node('a', '', 'Sign in again');
+                const notice = renderNotice(t("session_expired", 'Session expired.'), null, true);
+                const link = node('a', '', t("sign_in_again", 'Sign in again'));
                 link.href = '/login';
                 notice.append(link);
                 root.replaceChildren(notice);
                 return;
             }
             polling.failures += 1;
-            const message = timedOut ? 'The latest download update timed out.' : error instanceof Error ? error.message : 'The latest download update could not be loaded.';
+            const message = timedOut ? t('the_latest_download_update_timed_out', 'The latest download update timed out.')
+                : error?.userMessage || t('the_latest_download_update_could_not_be', 'The latest download update could not be loaded.');
             scheduleOverview(Math.min(60000, 5000 * (2 ** Math.min(polling.failures, 4))));
             if (pageState.overview) {
                 const stale = staleOverview(pageState.overview);
                 renderOverview(stale, message);
                 pageState.overview = stale;
             } else {
-                root.replaceChildren(renderNotice('Downloads could not be loaded.', message, true));
+                root.replaceChildren(renderNotice(t("downloads_could_not_be_loaded", 'Downloads could not be loaded.'), message, true));
             }
         } finally {
             window.clearTimeout(timeout);
@@ -935,13 +969,21 @@
     }
 
     async function requestJson(url, options = {}) {
-        const response = await fetch(url, { cache: 'no-store', credentials: 'same-origin', ...options });
+        let response;
+        try {
+            response = await fetch(url, { cache: 'no-store', credentials: 'same-origin', ...options, headers: { ...localeHeaders, ...options.headers } });
+        } catch {
+            throw requestError(t('client_request_failed', 'Could not load or update download clients. Try again.'));
+        }
         let payload = null;
         try { payload = await response.json(); } catch (_) { /* A safe generic error is shown below. */ }
         if (!response.ok) {
-            const error = new Error(typeof payload?.error === 'string' ? payload.error : `Request failed (HTTP ${response.status}).`);
-            error.status = response.status;
-            throw error;
+            const message = typeof payload?.error === 'string' && payload.error
+                ? payload.error : t('http_error', `Request failed (HTTP ${response.status}).`, { status: String(response.status) });
+            throw requestError(message, response.status);
+        }
+        if (!payload || typeof payload !== 'object' || Array.isArray(payload)) {
+            throw invalidClientResponse();
         }
         return payload;
     }
@@ -977,7 +1019,8 @@
 
     async function loadClients() {
         const payload = await requestJson(CLIENTS_URL);
-        management.clients = Array.isArray(payload?.clients) ? payload.clients : [];
+        if (!Array.isArray(payload.clients) || !payload.clients.every(validClient)) throw invalidClientResponse();
+        management.clients = payload.clients;
         return management.clients;
     }
 
@@ -986,7 +1029,7 @@
         const list = manager.querySelector('[data-downloads-client-list]');
         list.replaceChildren();
         if (!management.clients.length) {
-            list.append(node('p', 'downloads-queue-note', 'No download clients have been added.'));
+            list.append(node('p', 'downloads-queue-note', t("no_download_clients_have_been_added", 'No download clients have been added.')));
             return;
         }
         management.clients.forEach((client) => {
@@ -995,26 +1038,26 @@
             head.append(providerMark(client.provider));
             const copy = node('div');
             const name = node('strong', '', client.name || providerInfo(client.provider).name);
-            if (client.source === 'environment') name.append(node('span', 'downloads-client-source', 'From configuration'));
+            if (client.source === 'environment') name.append(node('span', 'downloads-client-source', t("from_configuration", 'From configuration')));
             copy.append(name);
             const values = client.filter_mode === 'selected'
                 ? [...(Array.isArray(client.categories) ? client.categories : []), ...(Array.isArray(client.tags) ? client.tags : [])]
                 : [];
-            copy.append(node('small', '', `${client.enabled ? 'Enabled' : 'Disabled'} · ${client.filter_mode === 'selected' ? values.map((value) => categoryLabel(client.provider, value)).join(', ') || 'Selected downloads' : 'All downloads'}`));
+            copy.append(node('small', '', `${client.enabled ? t("enabled", 'Enabled') : t("disabled", 'Disabled')} · ${client.filter_mode === 'selected' ? values.map((value) => categoryLabel(client.provider, value)).join(', ') || t("selected_downloads", 'Selected downloads') : t("all_downloads", 'All downloads')}`));
             head.append(copy);
             card.append(head);
             const actions = node('div', 'downloads-managed-client-actions');
-            const edit = node('button', 'downloads-text-button', 'Edit');
+            const edit = node('button', 'downloads-text-button', t("edit", 'Edit'));
             edit.type = 'button';
             edit.addEventListener('click', () => openEditor(client, edit));
             actions.append(edit);
-            const toggle = node('button', 'downloads-text-button', client.enabled ? 'Disable' : 'Enable');
+            const toggle = node('button', 'downloads-text-button', client.enabled ? t("disable", 'Disable') : t("enable", 'Enable'));
             toggle.type = 'button';
             toggle.addEventListener('click', () => toggleClient(client, toggle));
             actions.append(toggle);
             if (client.source !== 'environment') {
                 const fallback = client.id === 'legacy-sabnzbd-env';
-                const remove = node('button', 'downloads-text-button is-remove', fallback ? 'Use environment settings' : 'Remove');
+                const remove = node('button', 'downloads-text-button is-remove', fallback ? t("use_environment_settings", 'Use environment settings') : t("remove", 'Remove'));
                 remove.type = 'button';
                 remove.addEventListener('click', () => confirmRemove(client, remove));
                 actions.append(remove);
@@ -1029,19 +1072,24 @@
         management.lastTrigger = trigger || document.activeElement;
         setMessage(managerError(), '');
         const list = manager.querySelector('[data-downloads-client-list]');
-        list.replaceChildren(node('div', 'downloads-loading', 'Loading clients...'));
+        list.replaceChildren(node('div', 'downloads-loading', t("loading_clients", 'Loading clients...')));
         if (!manager.open) manager.showModal();
         try {
             await loadClients();
             renderManager();
             if (addAfterOpen) openEditor(null, trigger);
         } catch (error) {
-            setMessage(managerError(), error.message, true);
+            setMessage(managerError(), managerErrorText(error), true);
             list.replaceChildren();
             if (error.status === 401 || error.status === 403) {
-                const link = node('a', 'downloads-button', 'Sign in');
+                const link = node('a', 'downloads-button', t("sign_in", 'Sign in'));
                 link.href = '/login';
                 list.append(link);
+            } else {
+                const retry = node('button', 'downloads-button', t('retry_clients', 'Try again'));
+                retry.type = 'button';
+                retry.addEventListener('click', () => openManager(trigger, addAfterOpen));
+                list.append(retry);
             }
         }
     }
@@ -1112,7 +1160,7 @@
         const button = editor?.querySelector('[data-downloads-test]');
         if (button) {
             button.disabled = false;
-            button.textContent = 'Test connection';
+            button.textContent = t("test_connection", 'Test connection');
         }
     }
 
@@ -1124,34 +1172,37 @@
         const editing = management.editing;
         editor.querySelector('[data-downloads-provider-choice]').hidden = true;
         editor.querySelector('[data-downloads-editor-fields]').hidden = false;
-        editor.querySelector('[data-downloads-editor-title]').textContent = `${editing ? 'Edit' : 'Add'} ${providerInfo(provider).name}`;
+        const providerName = providerInfo(provider).name;
+        editor.querySelector('[data-downloads-editor-title]').textContent = editing
+            ? t('edit_provider', `Edit ${providerName}`, { provider: providerName })
+            : t('add_provider', `Add ${providerName}`, { provider: providerName });
         editor.querySelector('[data-downloads-editor-description]').textContent = editing
-            ? 'Update this connection without changing anything in the download client.'
-            : 'Connect a client to start watching its downloads.';
+            ? t("update_this_connection_without_changing_anything_in", 'Update this connection without changing anything in the download client.')
+            : t("connect_a_client_to_start_watching_its", 'Connect a client to start watching its downloads.');
         const usernameField = editor.querySelector('[data-downloads-username-field]');
         usernameField.hidden = !['qbittorrent', 'transmission', 'nzbget'].includes(provider);
         form.elements.username.required = ['qbittorrent', 'transmission'].includes(provider);
         editor.querySelector('[data-downloads-username-label]').textContent = provider === 'nzbget'
-            ? 'Control username (optional)' : 'Username';
-        editor.querySelector('[data-downloads-secret-label]').textContent = provider === 'sabnzbd' ? 'API key' : 'Password';
+            ? t("control_username_optional", 'Control username (optional)') : t("username", 'Username');
+        editor.querySelector('[data-downloads-secret-label]').textContent = provider === 'sabnzbd' ? t("api_key", 'API key') : t("password", 'Password');
         editor.querySelector('[data-downloads-tags-field]').hidden = provider !== 'qbittorrent';
         editor.querySelector('[data-downloads-selected-label]').textContent = provider === 'qbittorrent'
-            ? 'Only selected categories or tags' : provider === 'transmission' || provider === 'deluge'
-                ? 'Only selected labels' : 'Only selected categories';
+            ? t("only_selected_categories_or_tags", 'Only selected categories or tags') : provider === 'transmission' || provider === 'deluge'
+                ? t("only_selected_labels", 'Only selected labels') : t("only_selected_categories", 'Only selected categories');
         editor.querySelector('[data-downloads-category-label]').textContent = provider === 'transmission' || provider === 'deluge'
-            ? 'Labels' : 'Categories';
+            ? t("labels", 'Labels') : t("categories", 'Categories');
         editor.querySelector('[data-downloads-category-help]').textContent = provider === 'deluge'
-            ? 'Enter one label exactly as it appears in Deluge.'
-            : 'Separate names with commas. Names must match the client exactly.';
+            ? t("enter_one_label_exactly_as_it_appears", 'Enter one label exactly as it appears in Deluge.')
+            : t("separate_names_with_commas_names_must_match", 'Separate names with commas. Names must match the client exactly.');
         editor.querySelector('[data-downloads-deluge-label-note]').hidden = provider !== 'deluge';
         form.elements.categories.placeholder = provider === 'deluge' ? 'sonarr' : 'sonarr, radarr';
-        editor.querySelector('[data-downloads-save]').textContent = editing ? 'Save changes' : 'Add client';
+        editor.querySelector('[data-downloads-save]').textContent = editing ? t("save_changes", 'Save changes') : t("add_client", 'Add client');
         form.elements.secret.required = !editing;
         editor.querySelector('[data-downloads-secret-help]').textContent = editing
             ? editing.credential_source === 'environment'
-                ? 'Leave blank to keep using the environment credential.'
-                : 'Leave blank to keep the saved credential.'
-            : 'Saved credentials stay on your Jellydash server.';
+                ? t("leave_blank_to_keep_using_the_environment", 'Leave blank to keep using the environment credential.')
+                : t("leave_blank_to_keep_the_saved_credential", 'Leave blank to keep the saved credential.')
+            : t("saved_credentials_stay_on_your_jellydash_server", 'Saved credentials stay on your Jellydash server.');
         if (!editing && !form.elements.name.value) form.elements.name.value = providerInfo(provider).name;
         form.elements.name.focus();
     }
@@ -1214,8 +1265,8 @@
         clearSuggestions();
         editor.querySelector('[data-downloads-provider-choice]').hidden = Boolean(client);
         editor.querySelector('[data-downloads-editor-fields]').hidden = !client;
-        editor.querySelector('[data-downloads-editor-title]').textContent = 'Add a download client';
-        editor.querySelector('[data-downloads-editor-description]').textContent = 'Connect a client to start watching its downloads.';
+        editor.querySelector('[data-downloads-editor-title]').textContent = t("add_a_download_client", 'Add a download client');
+        editor.querySelector('[data-downloads-editor-description]').textContent = t("connect_a_client_to_start_watching_its", 'Connect a client to start watching its downloads.');
         if (!editor.open) editor.showModal();
         if (client) {
             chooseProvider(client.provider);
@@ -1248,11 +1299,11 @@
         if (!form.reportValidity()) return;
         const payload = formPayload('test');
         if (management.editing && payload.url !== management.editing.url && !payload.secret) {
-            setMessage(editorError(), 'Enter the credential again when changing the client URL.', true);
+            setMessage(editorError(), t("enter_the_credential_again_when_changing_the", 'Enter the credential again when changing the client URL.'), true);
             return;
         }
         if (management.editing && payload.username !== management.editing.username && !payload.secret) {
-            setMessage(editorError(), 'Enter the credential again when changing the username.', true);
+            setMessage(editorError(), t("enter_the_credential_again_when_changing_the_1255", 'Enter the credential again when changing the username.'), true);
             return;
         }
         const generation = ++management.testGeneration;
@@ -1263,24 +1314,27 @@
                 .every((field) => current[field] === payload[field]);
         };
         button.disabled = true;
-        button.textContent = 'Testing...';
-        setMessage(editor.querySelector('[data-downloads-test-result]'), 'Testing the connection...');
+        button.textContent = t("testing", 'Testing...');
+        setMessage(editor.querySelector('[data-downloads-test-result]'), t("testing_the_connection", 'Testing the connection...'));
         try {
             const result = await managementPost(payload);
             if (!stillTestingSameConnection()) return;
+            if (result.ok !== true || typeof result.receipt !== 'string' || result.receipt.trim() === '') {
+                throw invalidClientResponse();
+            }
             management.receipt = result.receipt;
             const version = typeof result.version === 'string' && result.version ? ` ${result.version}` : '';
-            setMessage(editor.querySelector('[data-downloads-test-result]'), `Connected to ${providerInfo(management.provider).name}${version}.`);
+            setMessage(editor.querySelector('[data-downloads-test-result]'), t('connected_provider', `Connected to ${providerInfo(management.provider).name}${version}.`, { provider: providerInfo(management.provider).name, version }));
             renderSuggestions('category', result.categories);
             renderSuggestions('tag', management.provider === 'qbittorrent' ? result.tags : []);
         } catch (error) {
             if (!stillTestingSameConnection()) return;
             management.receipt = null;
-            setMessage(editor.querySelector('[data-downloads-test-result]'), error.message, true);
+            setMessage(editor.querySelector('[data-downloads-test-result]'), managerErrorText(error), true);
         } finally {
             if (generation === management.testGeneration) {
                 button.disabled = false;
-                button.textContent = 'Test connection';
+                button.textContent = t("test_connection", 'Test connection');
             }
         }
     }
@@ -1293,16 +1347,18 @@
         const payload = formPayload('save');
         if (payload.filter_mode === 'selected' && payload.categories.length === 0 && payload.tags.length === 0) {
             setMessage(editorError(), management.provider === 'qbittorrent'
-                ? 'Add a category or tag, or choose All downloads.'
-                : `Add a ${['transmission', 'deluge'].includes(management.provider) ? 'label' : 'category'}, or choose All downloads.`, true);
+                ? t("add_a_category_or_tag_or_choose", 'Add a category or tag, or choose All downloads.')
+                : (['transmission', 'deluge'].includes(management.provider)
+                    ? t('need_label', 'Add a label, or choose All downloads.')
+                    : t('need_category', 'Add a category, or choose All downloads.')), true);
             return;
         }
         if (management.provider === 'deluge' && payload.categories.length > 1) {
-            setMessage(editorError(), 'Choose one Deluge label.', true);
+            setMessage(editorError(), t("choose_one_deluge_label", 'Choose one Deluge label.'), true);
             return;
         }
         if (management.editing && payload.url !== management.editing.url && !form.elements.confirm_relocation.checked) {
-            setMessage(editorError(), 'Confirm that this is the same client at its new URL, or add it as a separate client.', true);
+            setMessage(editorError(), t("confirm_that_this_is_the_same_client", 'Confirm that this is the same client at its new URL, or add it as a separate client.'), true);
             form.elements.confirm_relocation.focus();
             return;
         }
@@ -1310,19 +1366,22 @@
         save.disabled = true;
         try {
             const result = await managementPost(payload);
+            if (result.ok !== true || !validClient(result.client)) throw invalidClientResponse();
             const existingIndex = management.clients.findIndex((item) => item.id === result.client.id);
             if (existingIndex >= 0) management.clients[existingIndex] = result.client;
             else management.clients.push(result.client);
             form.elements.secret.value = '';
-            showToast(management.editing ? 'Client changes saved.' : 'Download client added.');
+            showToast(management.editing ? t("client_changes_saved", 'Client changes saved.') : t("download_client_added", 'Download client added.'));
             pageState.activeLimit = 6;
             pageState.queueLimit = 3;
             pageState.queueOffset = 0;
             if (root) requestFreshOverview();
             closeEditor();
         } catch (error) {
-            setMessage(editorError(), error.message, true);
-            if (error.status === 419) setMessage(editorError(), `${error.message} Your form values are still here.`, true);
+            const message = managerErrorText(error);
+            setMessage(editorError(), error.status === 419
+                ? t('values_preserved', `${message} Your form values are still here.`, { error: message })
+                : message, true);
         } finally {
             save.disabled = false;
         }
@@ -1333,13 +1392,14 @@
         button.disabled = true;
         try {
             const result = await managementPost({ action: 'toggle', id: client.id, revision: client.revision, enabled: !client.enabled });
+            if (result.ok !== true || !validClient(result.client)) throw invalidClientResponse();
             const index = management.clients.findIndex((item) => item.id === client.id);
             if (index >= 0) management.clients[index] = result.client;
             renderManager();
-            showToast(result.client.enabled ? 'Client monitoring enabled.' : 'Client monitoring disabled.');
+            showToast(result.client.enabled ? t("client_monitoring_enabled", 'Client monitoring enabled.') : t("client_monitoring_disabled", 'Client monitoring disabled.'));
             if (root) requestFreshOverview();
         } catch (error) {
-            setMessage(managerError(), error.message, true);
+            setMessage(managerError(), managerErrorText(error), true);
             button.disabled = false;
         }
     }
@@ -1349,11 +1409,11 @@
         management.removing = client;
         management.lastTrigger = trigger;
         const fallback = client.id === 'legacy-sabnzbd-env';
-        removeDialog.querySelector('[data-downloads-remove-title]').textContent = fallback ? 'Use environment settings?' : 'Remove this client?';
+        removeDialog.querySelector('[data-downloads-remove-title]').textContent = fallback ? t("use_environment_settings_1352", 'Use environment settings?') : t("remove_this_client", 'Remove this client?');
         removeDialog.querySelector('[data-downloads-remove-copy]').textContent = fallback
-            ? 'The saved override and its recorded history will be removed. Jellydash will return to the SABnzbd connection from the environment. Remote downloads are untouched.'
-            : 'Its saved connection and recorded download history will be removed from Jellydash. Downloads in the client are untouched.';
-        removeDialog.querySelector('[data-downloads-confirm-remove]').textContent = fallback ? 'Use environment settings' : 'Remove client';
+            ? t("the_saved_override_and_its_recorded_history", 'The saved override and its recorded history will be removed. Jellydash will return to the SABnzbd connection from the environment. Remote downloads are untouched.')
+            : t("its_saved_connection_and_recorded_download_history", 'Its saved connection and recorded download history will be removed from Jellydash. Downloads in the client are untouched.');
+        removeDialog.querySelector('[data-downloads-confirm-remove]').textContent = fallback ? t("use_environment_settings", 'Use environment settings') : t("remove_client", 'Remove client');
         setMessage(removeDialog.querySelector('[data-downloads-remove-error]'), '');
         if (manager?.open) manager.close();
         removeDialog.showModal();
@@ -1364,13 +1424,14 @@
         if (!client) return;
         button.disabled = true;
         try {
-            await managementPost({ action: 'remove', id: client.id, revision: client.revision });
+            const result = await managementPost({ action: 'remove', id: client.id, revision: client.revision });
+            if (result.ok !== true) throw invalidClientResponse();
             management.clients = management.clients.filter((item) => item.id !== client.id);
             removeDialog.close();
-            showToast(client.id === 'legacy-sabnzbd-env' ? 'Environment settings restored.' : 'Download client removed.');
+            showToast(client.id === 'legacy-sabnzbd-env' ? t("environment_settings_restored", 'Environment settings restored.') : t("download_client_removed", 'Download client removed.'));
             if (root) requestFreshOverview();
         } catch (error) {
-            setMessage(removeDialog.querySelector('[data-downloads-remove-error]'), error.message, true);
+            setMessage(removeDialog.querySelector('[data-downloads-remove-error]'), managerErrorText(error), true);
         } finally {
             button.disabled = false;
         }

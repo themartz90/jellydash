@@ -47,3 +47,9 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+## flag-icons
+
+The language choices in Settings use the original 4:3 US, CZ, DE and FR SVGs
+from [flag-icons v7.3.2](https://github.com/lipis/flag-icons/tree/fe15c16e7463d0c66d6c5730e9d0e832438d98e1/flags/4x3).
+Copyright (c) 2013 Panayiotis Lipiridis. See the [MIT license](public/assets/img/languages/LICENSE).

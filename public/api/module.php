@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use Dotenv\Dotenv;
+use Mk\Framework\I18n\LocalePreference;
 use Mk\Framework\Modules;
 
 /**
@@ -32,7 +33,8 @@ $handler = Modules::apiHandler((string) ($_GET['m'] ?? ''));
 if ($handler === null) {
     header('Content-Type: application/json; charset=utf-8');
     http_response_code(404);
-    echo json_encode(['error' => 'Unknown module.']);
+    $translator = LocalePreference::apiTranslator();
+    echo json_encode(['error' => $translator->textOr('shell.unknown_module', 'Unknown module.')]);
     exit;
 }
 

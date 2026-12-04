@@ -5,6 +5,7 @@ declare(strict_types=1);
 use Dotenv\Dotenv;
 use Mk\Framework\Authorization;
 use Mk\Framework\Csrf;
+use Mk\Framework\I18n\LocalePreference;
 use Mk\Framework\Jellyfin\ArtworkManager;
 use Mk\Framework\Jellyfin\ArtworkRepository;
 
@@ -16,6 +17,8 @@ include_once ROOT_DIR . '/utils/@settings.php';
 include_once ROOT_DIR . '/utils/@api-guard.php';
 header('Content-Type: application/json; charset=utf-8');
 header('Cache-Control: no-store');
+$translator = LocalePreference::apiTranslator();
+$text = static fn (string $key, string $fallback): string => $translator->textOr('artwork.' . $key, $fallback);
 $respond = static function (int $status, array $body): never {
     http_response_code($status);
     echo json_encode($body, JSON_THROW_ON_ERROR);
@@ -24,13 +27,13 @@ $respond = static function (int $status, array $body): never {
 $method = (string) ($_SERVER['REQUEST_METHOD'] ?? 'GET');
 if (!in_array($method, ['GET', 'POST'], true)) {
     header('Allow: GET, POST');
-    $respond(405, ['error' => 'Method not allowed.']);
+    $respond(405, ['error' => $text('api_method', 'Method not allowed.')]);
 }
 if (!(new Authorization())->can(Authorization::CAPABILITY_MANAGE_GLOBAL)) {
-    $respond(403, ['error' => 'Only a manager can review saved posters.']);
+    $respond(403, ['error' => $text('api_permission', 'Only a manager can review saved posters.')]);
 }
 if ($method === 'POST' && !Csrf::validateHeader()) {
-    $respond(419, ['error' => 'Refresh the page and try again.']);
+    $respond(419, ['error' => $text('api_csrf', 'Refresh the page and try again.')]);
 }
 if (session_status() === PHP_SESSION_ACTIVE) {
     session_write_close();
@@ -46,7 +49,7 @@ try {
     if ($method === 'POST') {
         $raw = file_get_contents('php://input', length: 16385);
         if ($raw === false || strlen($raw) > 16384) {
-            $respond(413, ['error' => 'The request is too large.']);
+            $respond(413, ['error' => $text('api_large', 'The request is too large.')]);
         }
         $input = json_decode($raw, true, flags: JSON_THROW_ON_ERROR);
         if (!is_array($input) || !is_string($input['action'] ?? null)
@@ -92,7 +95,7 @@ try {
     }
     $respond(200, $manager->status($page));
 } catch (JsonException | InvalidArgumentException) {
-    $respond(400, ['error' => 'The poster selection could not be read. Refresh and try again.']);
+    $respond(400, ['error' => $text('api_invalid', 'The poster selection could not be read. Refresh and try again.')]);
 } catch (Throwable) {
-    $respond(409, ['error' => 'The poster could not be updated. Jellyfin may be unavailable or the selection may have changed. Refresh and try again.']);
+    $respond(409, ['error' => $text('api_conflict', 'The poster could not be updated. Jellyfin may be unavailable or the selection may have changed. Refresh and try again.')]);
 }

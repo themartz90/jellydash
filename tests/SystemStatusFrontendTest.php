@@ -15,7 +15,7 @@ final class SystemStatusFrontendTest extends TestCase
         $this->assertStringContainsString('id="system-status" data-system-status', $settings);
         $this->assertLessThan(strpos($settings, 'id="system-status"'), strpos($settings, '</form>'));
         $this->assertStringContainsString('type="button" data-system-status-copy disabled', $settings);
-        $this->assertStringContainsString('aria-label="System status, checking"', $sidebar);
+        $this->assertStringContainsString('aria-label="{{ t(\'shell.system_checking\') }}"', $sidebar);
         $shell = (string) file_get_contents(TEMPLATES_DIR . '/_shell.twig');
         $this->assertStringContainsString('system-status.js?v={{ asset_revision }}', $shell);
         $this->assertStringNotContainsString('system-status.js', $settings);

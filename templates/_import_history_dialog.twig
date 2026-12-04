@@ -1,30 +1,30 @@
 <dialog class="release-dialog" data-import-history-dialog aria-labelledby="import-history-title" aria-describedby="import-history-summary">
     <section class="release-dialog-card">
-        <button class="release-dialog-close" type="button" data-import-history-close aria-label="Close import history">
+        <button class="release-dialog-close" type="button" data-import-history-close aria-label="{{ t('history.import_close') }}">
             <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
                 <path d="M18 6l-12 12"></path>
                 <path d="M6 6l12 12"></path>
             </svg>
         </button>
 
-        <span class="release-dialog-kicker" data-import-history-kicker>History import</span>
-        <h2 id="import-history-title" data-import-history-title>Import existing playback history?</h2>
-        <p id="import-history-summary" class="release-dialog-summary" data-import-history-summary>The Playback Reporting plugin is still installed. Jellydash can copy that history so History and Statistics are not empty. Imported plays never trigger notifications.</p>
+        <span class="release-dialog-kicker" data-import-history-kicker>{{ t('history.import_heading') }}</span>
+        <h2 id="import-history-title" data-import-history-title>{{ t('history.import_existing_question') }}</h2>
+        <p id="import-history-summary" class="release-dialog-summary" data-import-history-summary>{{ t('history.import_plugin_description') }}</p>
 
         <div class="import-progress" data-import-history-progress role="status" aria-live="polite" aria-atomic="true" hidden>
             <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-import-history-progress-track>
                 <span data-import-history-progress-bar style="width: 0%"></span>
             </div>
-            <p class="import-progress-label" data-import-history-progress-label>Preparing…</p>
+            <p class="import-progress-label" data-import-history-progress-label>{{ t('history.import_preparing') }}</p>
         </div>
 
         <form class="release-dialog-actions" action="/api/playback-reporting.php" method="post" data-import-history-form>
             <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
             <input type="hidden" name="import_source" value="plugin">
             <input type="hidden" name="commit" value="1">
-            <button type="submit" class="release-dialog-import" data-import-history-confirm>Import history</button>
-            <button class="release-dialog-dismiss" type="button" data-import-history-close>Not now</button>
+            <button type="submit" class="release-dialog-import" data-import-history-confirm>{{ t('history.import') }}</button>
+            <button class="release-dialog-dismiss" type="button" data-import-history-close>{{ t('history.import_not_now') }}</button>
         </form>
     </section>
 </dialog>
-<button class="settings-secondary-btn import-progress-reopen" type="button" data-import-history-reopen hidden>Show import progress</button>
+<button class="settings-secondary-btn import-progress-reopen" type="button" data-import-history-reopen hidden>{{ t('history.import_show_progress') }}</button>

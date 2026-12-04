@@ -72,6 +72,9 @@ vm.runInNewContext(fs.readFileSync(path.resolve(__dirname, '../../public/assets/
     hooks.systemStatus.render(await response.json());
     assert.equal(components.children[0], firstRow, 'An unchanged status must retain live-region rows.');
     assert.equal(anchorScrolls, 1, 'Polling must not move the reader.');
+    const yesterday = Math.floor(Date.now() / 1000) - 25 * 3600;
+    hooks.systemStatus.render({ state: 'healthy', components: [{ label: 'History collector', state: 'healthy', message: 'Running.', last_success_at: yesterday }], diagnostics: { version: 'test', database: 'sqlite' } });
+    assert.match(components.children[0].children[1].children[1].textContent, /Last successful check 1 day ago/);
     await hooks.systemStatus.copyDiagnostics();
     assert.deepEqual(JSON.parse(copied), { version: 'test', database: 'sqlite' });
 

@@ -37,7 +37,8 @@ final class SeerrReadContractTest extends TestCase
             self::assertSame([
                 'requestId' => 16, 'mediaId' => 401, 'tmdbId' => 801, 'mediaType' => 'movie', 'is4k' => false,
                 'requestStatus' => 2, 'mediaStatus' => 5, 'seasonNumbers' => [], 'requestedAt' => '2026-11-22T10:00:00.000Z',
-                'requester' => 'Fixture Viewer', 'title' => 'Fixture Movie', 'year' => '2024',
+                'requester' => 'Fixture Viewer', 'requesterMissing' => false,
+                'title' => 'Fixture Movie', 'titleMissing' => false, 'year' => '2024',
                 'posterUrl' => 'https://image.tmdb.org/t/p/w342/movie.jpg', 'statusLabel' => 'Available', 'statusKind' => 'available',
             ], $standard);
             $fourK = RequestMapper::display($client->requestDetail(15), $metadata);
@@ -58,6 +59,7 @@ final class SeerrReadContractTest extends TestCase
             self::assertSame(4, $series['mediaStatus']);
             self::assertSame('Partially available', $series['statusLabel']);
             self::assertSame('Unknown title', $series['title']);
+            self::assertTrue($series['titleMissing']);
             self::assertNull($series['posterUrl']);
 
             $older = $client->requestPageWithMetadata(3, pageSize: 2);
@@ -98,6 +100,7 @@ final class SeerrReadContractTest extends TestCase
         self::assertNull($display['seasonNumbers']);
         self::assertNull($display['mediaId']);
         self::assertSame('Unknown', $display['requester']);
+        self::assertTrue($display['requesterMissing']);
         self::assertSame('Requested', $display['statusLabel']);
     }
 }

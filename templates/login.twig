@@ -1,15 +1,15 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="{{ ui_locale }}">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Sign in | Jellydash</title>
+    <title>{{ t('login.title') }}</title>
 
     <link rel="icon" type="image/x-icon" sizes="32x32" href="/favicon_32.ico">
     <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
     <meta name="theme-color" content="#0a0910">
 
-    <link rel="stylesheet" href="/assets/css/dashboard.css?v={{ asset_revision }}-seerr-notifications">
+    <link rel="stylesheet" href="/assets/css/dashboard.css?v={{ asset_revision }}-seerr-notifications-cs-pilot-1">
 </head>
 <body class="login-body">
 <main class="login-card">
@@ -20,39 +20,37 @@
         <strong>Jellydash</strong>
     </div>
 
-    <p class="login-hint">Sign in to your dashboard</p>
+    <p class="login-hint">{{ t('login.heading') }}</p>
 
     {% if no_users %}
         <div class="login-notice" role="alert">
-            No user account has been created yet. Set AUTH_ADMIN_USER and
-            AUTH_ADMIN_PASSWORD in .env, using a password of at least 8 characters,
-            then recreate the container. If the account still isn't created,
-            check the container logs.
+            {{ t('login.no_users') }}
         </div>
     {% elseif error_msg %}
-        <div class="login-error" role="alert">{{ error_msg }}</div>
+        <div class="login-error" role="alert">{{ error_msg == 'Invalid username or password.' ? t('login.invalid_credentials') : error_msg }}</div>
     {% endif %}
 
     <form action="?auth=login" method="post">
         <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
         {% if seerr_request is not null %}<input type="hidden" name="seerr_request" value="{{ seerr_request }}">{% endif %}
         <label class="settings-field">
-            <span>Username</span>
+            <span>{{ t('login.username') }}</span>
             <input type="text" name="username" autocomplete="username" autofocus required>
         </label>
         <label class="settings-field">
-            <span>Password</span>
+            <span>{{ t('login.password') }}</span>
             <input type="password" name="pwd" autocomplete="current-password" required>
         </label>
         <label class="login-remember">
             <input type="checkbox" name="remember_me" value="1">
             <span>
-                <strong>Keep me signed in</strong>
-                <small>Stay signed in on this device for up to 90 days.</small>
+                <strong>{{ t('login.remember') }}</strong>
+                <small>{{ t('login.remember_help') }}</small>
             </span>
         </label>
-        <button type="submit" class="settings-save-btn login-submit">Sign in</button>
+        <button type="submit" class="settings-save-btn login-submit">{{ t('login.submit') }}</button>
     </form>
+    {% include '_language_picker.twig' with {language_return_page: 'login'} %}
 </main>
 {% include "_seerr_notification.twig" %}
 <script src="/assets/js/pwa.js?v={{ asset_revision }}-seerr-notifications"></script>

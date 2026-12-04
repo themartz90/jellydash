@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use Dotenv\Dotenv;
+use Mk\Framework\I18n\LocalePreference;
 use Mk\Framework\Log;
 use Mk\Framework\Updates\UpdateChecker;
 use Mk\Framework\View;
@@ -32,5 +33,6 @@ try {
     Log::logException($e);
 
     http_response_code(502);
-    echo json_encode(['error' => 'Could not check for updates.'], JSON_THROW_ON_ERROR);
+    $translator = LocalePreference::apiTranslator();
+    echo json_encode(['error' => $translator->textOr('shell.update_check_error', 'Could not check for updates.')], JSON_THROW_ON_ERROR);
 }

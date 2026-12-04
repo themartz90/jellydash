@@ -6,6 +6,7 @@ use Mk\Framework\AppSettings;
 use Mk\Framework\Authorization;
 use Mk\Framework\Config;
 use Mk\Framework\Csrf;
+use Mk\Framework\I18n\LocalePreference;
 use Mk\Framework\Jellyseerr\JellyseerrClient;
 use Mk\Framework\Jellyseerr\RequestLink;
 use Mk\Framework\Main;
@@ -19,13 +20,42 @@ use Mk\Framework\View;
 {
     // Init Requests Class
     $requests = new Requests();
+    $translator ??= LocalePreference::translator();
+    $reject = static function (int $status, string $key, string $fallback) use ($translator): never {
+        http_response_code($status);
+        header('Content-Type: text/plain; charset=utf-8');
+        exit($translator->textOr($key, $fallback));
+    };
 
     // State-changing actions must be POST + carry a valid CSRF token.
     $isPost = ($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST';
 
+    if ($requests->requestIs('language')) {
+        if (!$isPost) {
+            header('Allow: POST');
+            $reject(405, 'shell.language_method', 'Use POST to change the language.');
+        }
+        Csrf::check($translator);
+        $language = $_POST['language'] ?? null;
+        if (!is_string($language) || !$localeRegistry->accepts($language)) {
+            $reject(400, 'shell.language_invalid', 'Choose an available language.');
+        }
+
+        $destination = LocalePreference::returnPath(
+            $_POST['return_page'] ?? null,
+            $_POST['return_query'] ?? null,
+            $_POST['seerr_request'] ?? null,
+        );
+        if (!setcookie(LocalePreference::COOKIE, $language, LocalePreference::cookieOptions($requestContext->secureCookies($_SERVER), time()))) {
+            $reject(500, 'shell.language_save_error', 'Could not save your language preference.');
+        }
+        header('Location: ' . $destination, true, 303);
+        exit;
+    }
+
     // LOGIN -----------------------------------------------------------------------------------------------------------
     if ($requests->authIs('login') && $isPost) {
-        Csrf::check();
+        Csrf::check($translator);
 
         $auth_class = new Authorization();
 
@@ -39,18 +69,17 @@ use Mk\Framework\View;
         }
 
         // Bad credentials -> generic message (DB errors propagate to ErrorHandler).
-        (new LoginController(new View()))->withError('Invalid username or password.')->handle();
+        (new LoginController(new View($translator)))->withError('Invalid username or password.')->handle();
         exit;
     }
 
     // UPLOAD ----------------------------------------------------------------------------------------------------------
     if ($requests->requestIs('upload') && $isPost) {
-        Csrf::check();
+        Csrf::check($translator);
 
         $auth_class = new Authorization();
         if (!$auth_class->can(Authorization::CAPABILITY_MANAGE_GLOBAL)) {
-            http_response_code(403);
-            exit('Forbidden');
+            $reject(403, 'shell.forbidden', 'Forbidden');
         }
 
         $upload = new Upload();
@@ -67,11 +96,10 @@ use Mk\Framework\View;
 
     // SETTINGS --------------------------------------------------------------------------------------------------------
     if ($requests->requestIs('settings') && $isPost) {
-        Csrf::check();
+        Csrf::check($translator);
 
         if (!(new Authorization())->can(Authorization::CAPABILITY_MANAGE_GLOBAL)) {
-            http_response_code(403);
-            exit('Forbidden');
+            $reject(403, 'shell.forbidden', 'Forbidden');
         }
 
         $seerrManagement = null;
@@ -80,27 +108,22 @@ use Mk\Framework\View;
         if (array_key_exists('seerr_management_mode', $_POST)) {
             $mode = $authEnabled ? 'authenticated' : 'open';
             if ($_POST['seerr_management_mode'] !== $mode || !(new JellyseerrClient())->isConfigured()) {
-                http_response_code(409);
-                exit('Seerr settings changed. Reload Settings and try again.');
+                $reject(409, 'settings.seerr_changed', 'Seerr settings changed. Reload Settings and try again.');
             }
             if (AppSettings::seerrRequestManagement($authEnabled) === null) {
-                http_response_code(503);
-                exit('Seerr settings are unavailable. Try again later.');
+                $reject(503, 'settings.seerr_unavailable', 'Seerr settings are unavailable. Try again later.');
             }
             if (array_key_exists('seerr_management_enabled', $_POST) && $_POST['seerr_management_enabled'] !== '1') {
-                http_response_code(400);
-                exit('Invalid Seerr management setting.');
+                $reject(400, 'settings.seerr_management_invalid', 'Invalid Seerr management setting.');
             }
             $seerrManagement = isset($_POST['seerr_management_enabled']) ? '1' : '0';
             if (array_key_exists('seerr_file_removal_present', $_POST)) {
                 if ($_POST['seerr_file_removal_present'] !== '1'
                     || (array_key_exists('seerr_file_removal_enabled', $_POST) && $_POST['seerr_file_removal_enabled'] !== '1')) {
-                    http_response_code(400);
-                    exit('Invalid Seerr file removal setting.');
+                    $reject(400, 'settings.seerr_removal_invalid', 'Invalid Seerr file removal setting.');
                 }
                 if (AppSettings::seerrFileRemoval($authEnabled) === null) {
-                    http_response_code(503);
-                    exit('Seerr settings are unavailable. Try again later.');
+                    $reject(503, 'settings.seerr_unavailable', 'Seerr settings are unavailable. Try again later.');
                 }
                 $seerrFileRemoval = isset($_POST['seerr_file_removal_enabled']) ? '1' : '0';
             }
@@ -110,8 +133,7 @@ use Mk\Framework\View;
         if (array_key_exists('minimum_viewing_seconds', $_POST)) {
             $minimumViewingSeconds = \Mk\Framework\Jellyfin\MinimumViewingTime::parse($_POST['minimum_viewing_seconds']);
             if ($minimumViewingSeconds === null) {
-                http_response_code(400);
-                exit('Minimum viewing time must be a whole number from 0 to 2147483647 seconds.');
+                $reject(400, 'settings.minimum_viewing_invalid', 'Minimum viewing time must be a whole number from 0 to 2147483647 seconds.');
             }
         }
 
@@ -165,17 +187,15 @@ use Mk\Framework\View;
 
     // STATISTICS DEFAULT ---------------------------------------------------------------------------------------------
     if ($requests->requestIs('statistics-default') && $isPost) {
-        Csrf::check();
+        Csrf::check($translator);
 
         if (!(new Authorization())->can(Authorization::CAPABILITY_MANAGE_GLOBAL)) {
-            http_response_code(403);
-            exit('Forbidden');
+            $reject(403, 'shell.forbidden', 'Forbidden');
         }
 
         $range = Main::capturePostString('range');
         if (!\Mk\Framework\Jellyfin\StatisticsPeriod::isValidRange($range)) {
-            http_response_code(400);
-            exit('Invalid statistics range.');
+            $reject(400, 'settings.statistics_range_invalid', 'Invalid statistics range.');
         }
 
         \Mk\Framework\AppSettings::set('statistics_default_range', $range);
@@ -186,12 +206,11 @@ use Mk\Framework\View;
 
     // NOTIFICATION DEVICE REVOCATION --------------------------------------------------------------------------------
     if ($requests->requestIs('push-revoke') && $isPost) {
-        Csrf::check();
+        Csrf::check($translator);
 
         $auth_class = new Authorization();
         if (!$auth_class->can(Authorization::CAPABILITY_MANAGE_OWN_PUSH)) {
-            http_response_code(403);
-            exit('Forbidden');
+            $reject(403, 'shell.forbidden', 'Forbidden');
         }
         $authEnabled = \Mk\Framework\Config::bool('AUTH_ENABLED', false);
         $verifiedUser = $authEnabled ? $auth_class->verifiedUser() : null;
@@ -207,7 +226,7 @@ use Mk\Framework\View;
 
     // LOGOUT ----------------------------------------------------------------------------------------------------------
     if ($requests->authIs('logout') && $isPost) {
-        Csrf::check();
+        Csrf::check($translator);
 
         try {
             $auth_class = new Authorization();

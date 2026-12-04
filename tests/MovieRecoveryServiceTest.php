@@ -1054,6 +1054,24 @@ final class MovieRecoveryServiceTest extends TestCase
         self::assertEqualsCanonicalizing(['old-A', 'OLD-A'], array_column($this->service->status()['suggestions'], 'sourceId'));
     }
 
+    public function testRecoveryStatusUsesOriginalTitleForUnnamedMatchesAndRepairs(): void
+    {
+        $this->seed('old');
+        $this->put('old', ['title' => '', 'originalTitle' => 'Recorded original', 'year' => 2020,
+            'candidateIds' => ['new'], 'sourcePlays' => 1]);
+        $this->put('new', ['title' => '', 'originalTitle' => 'Available original', 'year' => 2020]);
+
+        $suggestion = $this->service->status()['suggestions'][0];
+        self::assertSame('Recorded original', $suggestion['sourceTitle']);
+        self::assertSame(2020, $suggestion['sourceYear']);
+        self::assertSame(['id' => 'new', 'title' => 'Available original', 'year' => 2020], $suggestion['candidates'][0]);
+
+        $this->replacements->link('old', 'new');
+        $repair = $this->service->status()['repairs'][0];
+        self::assertSame('Available original', $repair['targetTitle']);
+        self::assertSame(2020, $repair['targetYear']);
+    }
+
     public function testExistingManualAliasesAreVisibleAndCanBeUndoneWithoutIdentityCapture(): void
     {
         $this->seed('old');

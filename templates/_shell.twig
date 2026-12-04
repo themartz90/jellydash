@@ -1,10 +1,11 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="{{ ui_locale }}">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta http-equiv="content-language" content="en">
-    <title>{{ layout.title ? layout.title ~ ' | Jellydash' : 'Jellydash' }}</title>
+    <meta http-equiv="content-language" content="{{ ui_locale }}">
+    {% set document_title = layout.title_key is defined ? t(layout.title_key) : layout.title %}
+    <title>{{ document_title ? document_title ~ ' | Jellydash' : 'Jellydash' }}</title>
 
     {# Favicons + installable web-app icons #}
     <link rel="icon" type="image/x-icon" sizes="16x16" href="/favicon_16.ico">
@@ -24,7 +25,7 @@
 
     <link rel="preload" href="/assets/fonts/barlow/Barlow-Regular.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/assets/fonts/barlow/Barlow-Bold.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="/assets/css/dashboard.css?v={{ asset_revision }}-seerr-notifications">
+    <link rel="stylesheet" href="/assets/css/dashboard.css?v={{ asset_revision }}-general-language-1">
     {% if movie_recovery_allowed|default(false) and layout.page in ['settings', 'history', 'statistics', 'now-playing'] %}
         <link rel="stylesheet" href="/assets/css/movie-recovery.css?v={{ asset_revision }}">
     {% endif %}
@@ -36,7 +37,7 @@
 <body>
 <div class="app-shell">
     <header class="mobile-topbar">
-        <button class="nav-toggle" type="button" aria-label="Open menu" aria-controls="dashboard-sidebar" aria-expanded="false" data-nav-toggle>
+        <button class="nav-toggle" type="button" aria-label="{{ t('navigation.open_menu') }}" aria-controls="dashboard-sidebar" aria-expanded="false" data-nav-toggle>
             <svg viewBox="0 0 24 24" role="img" focusable="false" aria-hidden="true">
                 <path d="M4 6l16 0"></path>
                 <path d="M4 12l16 0"></path>
@@ -50,7 +51,7 @@
             <strong>Jellydash</strong>
         </a>
         {% if push_enabled and vapid_public_key and push_enrollment_allowed %}
-            <button class="topbar-bell" type="button" data-push-toggle aria-label="Playback notifications" aria-pressed="false" hidden>
+            <button class="topbar-bell" type="button" data-push-toggle aria-label="{{ t('navigation.playback_notifications') }}" aria-pressed="false" hidden>
                 <svg class="bell-off" viewBox="0 0 24 24" role="img" focusable="false" aria-hidden="true">
                     <path d="M9.346 5.353c.21 -.129 .428 -.246 .654 -.353a2 2 0 1 1 4 0a7 7 0 0 1 4 6v3m-1 3h-13a4 4 0 0 0 2 -3v-3a6.996 6.996 0 0 1 1.273 -3.707"></path>
                     <path d="M9 17v1a3 3 0 0 0 6 0v-1"></path>
@@ -93,21 +94,53 @@
 {% include "_release_dialog.twig" %}
 {% include "_seerr_notification.twig" %}
 
-{% block page_scripts %}{% endblock %}
-<script src="/assets/js/pwa.js?v={{ asset_revision }}-seerr-notifications"></script>
-<script src="/assets/js/push.js?v={{ asset_revision }}"></script>
-<script src="/assets/js/nav.js?v={{ asset_revision }}"></script>
-<script src="/assets/js/dashboard-scroll.js?v=20260910-scroll-restore"></script>
-<script src="/assets/js/server-stats.js?v={{ asset_revision }}"></script>
-<script src="/assets/js/nav-count.js?v={{ asset_revision }}"></script>
-<script src="/assets/js/update-status.js?v={{ asset_revision }}"></script>
-<script src="/assets/js/system-status.js?v={{ asset_revision }}"></script>
-<script src="/assets/js/avatars.js?v={{ asset_revision }}"></script>
-<script src="/assets/js/history-library-upgrade.js?v={{ asset_revision }}"></script>
+{% set shell_i18n_keys = [
+    'navigation.settings', 'shell.settings_poster_warning', 'shell.poster_review_count',
+    'shell.healthy', 'shell.needs_attention', 'shell.status_unknown', 'shell.status_unavailable',
+    'shell.system_healthy', 'shell.system_attention', 'shell.system_unknown',
+    'shell.see_version_changes', 'shell.server_session_expired', 'shell.nav_count_unavailable', 'shell.nav_count_failed',
+    'history_upgrade.preparing', 'history_upgrade.progress', 'history_upgrade.failed_title',
+    'history_upgrade.complete_title', 'history_upgrade.complete_summary', 'history_upgrade.checked',
+    'history_upgrade.complete_note', 'history_upgrade.updating_title', 'history_upgrade.updating_summary',
+    'history_upgrade.saved_note', 'history_upgrade.generic_error', 'history_upgrade.timeout_error',
+    'history_upgrade.safe_error', 'history_upgrade.forbidden_error', 'history_upgrade.csrf_error', 'history_upgrade.auth_error',
+] %}
+{% set shell_i18n_keys = shell_i18n_keys|merge(['seerr.notification_ready', 'shell.update_check_error']) %}
 {% if movie_recovery_allowed|default(false) and layout.page in ['settings', 'history', 'statistics', 'now-playing'] %}
-    <script src="/assets/js/movie-recovery.js?v={{ asset_revision }}"></script>
+    {% set shell_i18n_keys = shell_i18n_keys|merge(i18n_domain_keys('movie_recovery')) %}
 {% endif %}
-<script src="/assets/js/release-highlights.js?v=20260822-history-upgrade"></script>
+{% if movie_recovery_allowed|default(false) and layout.page in ['history', 'statistics'] %}
+    {% set shell_i18n_keys = shell_i18n_keys|merge(['statistics.movie_recovery_notice']) %}
+{% endif %}
+{% if show_server_stats %}
+    {% set shell_i18n_keys = shell_i18n_keys|merge(['shell.unavailable', 'shell.server_online', 'shell.server_na']) %}
+{% endif %}
+{% if push_enabled and vapid_public_key and push_enrollment_allowed %}
+    {% set shell_i18n_keys = shell_i18n_keys|merge([
+        'shell.on', 'shell.off', 'shell.working', 'shell.blocked', 'shell.unsupported',
+        'shell.push_timeout', 'shell.push_error', 'shell.push_blocked_help',
+        'shell.push_csrf', 'shell.push_account_limit', 'shell.push_install_limit',
+        'shell.push_ownership', 'shell.push_key_unverified', 'shell.push_replace_failed', 'shell.push_browser_remove_failed',
+    ]) %}
+{% endif %}
+{% block browser_i18n %}
+    {% include "_i18n_bootstrap.twig" with {i18n_keys: shell_i18n_keys} only %}
+{% endblock %}
+{% block page_scripts %}{% endblock %}
+<script src="/assets/js/pwa.js?v={{ asset_revision }}-cs-step4"></script>
+<script src="/assets/js/push.js?v={{ asset_revision }}-cs-step4"></script>
+<script src="/assets/js/nav.js?v={{ asset_revision }}-cs-pilot-1"></script>
+<script src="/assets/js/dashboard-scroll.js?v=20260910-scroll-restore"></script>
+<script src="/assets/js/server-stats.js?v={{ asset_revision }}-cs-pilot-1"></script>
+<script src="/assets/js/nav-count.js?v={{ asset_revision }}-cs-pilot-1"></script>
+<script src="/assets/js/update-status.js?v={{ asset_revision }}-cs-step4"></script>
+<script src="/assets/js/system-status.js?v={{ asset_revision }}-cs-step4"></script>
+<script src="/assets/js/avatars.js?v={{ asset_revision }}"></script>
+<script src="/assets/js/history-library-upgrade.js?v={{ asset_revision }}-cs-2"></script>
+{% if movie_recovery_allowed|default(false) and layout.page in ['settings', 'history', 'statistics', 'now-playing'] %}
+    <script src="/assets/js/movie-recovery.js?v={{ asset_revision }}-cs-step4"></script>
+{% endif %}
+<script src="/assets/js/release-highlights.js?v=20260822-history-upgrade-cs-pilot-1"></script>
 {% for src in module_scripts %}
     <script src="{{ src }}"></script>
 {% endfor %}

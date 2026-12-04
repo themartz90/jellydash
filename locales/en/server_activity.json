@@ -1,0 +1,686 @@
+[
+  {
+    "key": "server_activity.title",
+    "params": {},
+    "text": "Server Activity"
+  },
+  {
+    "key": "server_activity.subtitle",
+    "params": {},
+    "text": "Maintenance tasks and recent events from Jellyfin"
+  },
+  {
+    "key": "server_activity.loading_details",
+    "params": {},
+    "text": "Loading server details..."
+  },
+  {
+    "key": "server_activity.refresh",
+    "params": {},
+    "text": "Refresh"
+  },
+  {
+    "key": "server_activity.javascript",
+    "params": {},
+    "text": "Enable JavaScript to load Server Activity."
+  },
+  {
+    "key": "server_activity.server",
+    "params": {},
+    "text": "Jellyfin server"
+  },
+  {
+    "key": "server_activity.loading_server",
+    "params": {},
+    "text": "Loading server..."
+  },
+  {
+    "key": "server_activity.server_help",
+    "params": {},
+    "text": "Server details will appear here."
+  },
+  {
+    "key": "server_activity.checking",
+    "params": {},
+    "text": "Checking"
+  },
+  {
+    "key": "server_activity.open_jellyfin",
+    "params": {},
+    "text": "Open Jellyfin"
+  },
+  {
+    "key": "server_activity.scheduled_tasks",
+    "params": {},
+    "text": "Scheduled tasks"
+  },
+  {
+    "key": "server_activity.tasks_help",
+    "params": {},
+    "text": "Current work and the latest result of each task"
+  },
+  {
+    "key": "server_activity.loading_tasks",
+    "params": {},
+    "text": "Loading scheduled tasks..."
+  },
+  {
+    "key": "server_activity.recent_results",
+    "params": {},
+    "text": "Recent results"
+  },
+  {
+    "key": "server_activity.results_help",
+    "params": {},
+    "text": "Successful results stay here for an hour; other results for 24 hours."
+  },
+  {
+    "key": "server_activity.recent_activity",
+    "params": {},
+    "text": "Recent activity"
+  },
+  {
+    "key": "server_activity.loading_events",
+    "params": {},
+    "text": "Loading events from the last 24 hours..."
+  },
+  {
+    "key": "server_activity.period",
+    "params": {},
+    "text": "Period"
+  },
+  {
+    "key": "server_activity.last_day",
+    "params": {},
+    "text": "Last 24 hours"
+  },
+  {
+    "key": "server_activity.last_week",
+    "params": {},
+    "text": "Last 7 days"
+  },
+  {
+    "key": "server_activity.last_month",
+    "params": {},
+    "text": "Last 30 days"
+  },
+  {
+    "key": "server_activity.all_available",
+    "params": {},
+    "text": "All available"
+  },
+  {
+    "key": "server_activity.custom_dates",
+    "params": {},
+    "text": "Custom dates"
+  },
+  {
+    "key": "server_activity.event_type",
+    "params": {},
+    "text": "Event type"
+  },
+  {
+    "key": "server_activity.all_types",
+    "params": {},
+    "text": "All types"
+  },
+  {
+    "key": "server_activity.severity",
+    "params": {},
+    "text": "Severity"
+  },
+  {
+    "key": "server_activity.all_levels",
+    "params": {},
+    "text": "All levels"
+  },
+  {
+    "key": "server_activity.information",
+    "params": {},
+    "text": "Information"
+  },
+  {
+    "key": "server_activity.warning",
+    "params": {},
+    "text": "Warning"
+  },
+  {
+    "key": "server_activity.error",
+    "params": {},
+    "text": "Error"
+  },
+  {
+    "key": "server_activity.critical",
+    "params": {},
+    "text": "Critical"
+  },
+  {
+    "key": "server_activity.debug",
+    "params": {},
+    "text": "Debug"
+  },
+  {
+    "key": "server_activity.trace",
+    "params": {},
+    "text": "Trace"
+  },
+  {
+    "key": "server_activity.none",
+    "params": {},
+    "text": "None"
+  },
+  {
+    "key": "server_activity.source",
+    "params": {},
+    "text": "Source"
+  },
+  {
+    "key": "server_activity.all_events",
+    "params": {},
+    "text": "All events"
+  },
+  {
+    "key": "server_activity.user_events",
+    "params": {},
+    "text": "User events"
+  },
+  {
+    "key": "server_activity.system_events",
+    "params": {},
+    "text": "System events"
+  },
+  {
+    "key": "server_activity.from",
+    "params": {},
+    "text": "From"
+  },
+  {
+    "key": "server_activity.through",
+    "params": {},
+    "text": "Through"
+  },
+  {
+    "key": "server_activity.apply",
+    "params": {},
+    "text": "Apply filters"
+  },
+  {
+    "key": "server_activity.clear",
+    "params": {},
+    "text": "Clear"
+  },
+  {
+    "key": "server_activity.loading_activity",
+    "params": {},
+    "text": "Loading recent activity..."
+  },
+  {
+    "key": "server_activity.pages",
+    "params": {},
+    "text": "Activity pages"
+  },
+  {
+    "key": "server_activity.newer",
+    "params": {},
+    "text": "Newer"
+  },
+  {
+    "key": "server_activity.older",
+    "params": {},
+    "text": "Older"
+  },
+  {
+    "key": "server_activity.jellyfin_help",
+    "params": {},
+    "text": "Activity is read from Jellyfin. Full event details and task controls are available there."
+  },
+  {
+    "key": "server_activity.restricted",
+    "params": {},
+    "text": "Server Activity is available to owners and admins."
+  },
+  {
+    "key": "server_activity.permission_required",
+    "params": {},
+    "text": "Server Activity is available to owners and admins."
+  },
+  {
+    "key": "server_activity.sign_in_required",
+    "params": {},
+    "text": "Sign in required"
+  },
+  {
+    "key": "server_activity.access_denied",
+    "params": {},
+    "text": "Access denied"
+  },
+  {
+    "key": "server_activity.sign_in_help",
+    "params": {},
+    "text": "Sign in to view Server Activity."
+  },
+  {
+    "key": "server_activity.no_permission",
+    "params": {},
+    "text": "Your account cannot view Server Activity."
+  },
+  {
+    "key": "server_activity.sign_in",
+    "params": {},
+    "text": "Sign in"
+  },
+  {
+    "key": "server_activity.load_error",
+    "params": {},
+    "text": "Server Activity could not be loaded. Try refreshing shortly."
+  },
+  {
+    "key": "server_activity.not_configured",
+    "params": {},
+    "text": "Jellyfin is not configured"
+  },
+  {
+    "key": "server_activity.server_unavailable",
+    "params": {},
+    "text": "Server details unavailable"
+  },
+  {
+    "key": "server_activity.other_sections",
+    "params": {},
+    "text": "Other sections can still load when available."
+  },
+  {
+    "key": "server_activity.limited_access",
+    "params": {},
+    "text": "Limited access"
+  },
+  {
+    "key": "server_activity.unavailable",
+    "params": {},
+    "text": "Unavailable"
+  },
+  {
+    "key": "server_activity.last_details",
+    "params": {},
+    "text": "Last known details"
+  },
+  {
+    "key": "server_activity.restart_pending",
+    "params": {},
+    "text": "Restart pending"
+  },
+  {
+    "key": "server_activity.connected",
+    "params": {},
+    "text": "Connected"
+  },
+  {
+    "key": "server_activity.tasks_unavailable",
+    "params": {},
+    "text": "Tasks unavailable"
+  },
+  {
+    "key": "server_activity.tasks_permission",
+    "params": {},
+    "text": "Check that your Jellyfin credential can read scheduled tasks."
+  },
+  {
+    "key": "server_activity.refresh_help",
+    "params": {},
+    "text": "Try refreshing shortly."
+  },
+  {
+    "key": "server_activity.refreshing",
+    "params": {},
+    "text": "Refreshing"
+  },
+  {
+    "key": "server_activity.last_known",
+    "params": {},
+    "text": "Last known"
+  },
+  {
+    "key": "server_activity.idle",
+    "params": {},
+    "text": "Idle"
+  },
+  {
+    "key": "server_activity.no_tasks_previous",
+    "params": {},
+    "text": "No tasks were running"
+  },
+  {
+    "key": "server_activity.no_tasks_current",
+    "params": {},
+    "text": "No tasks are running"
+  },
+  {
+    "key": "server_activity.last_update_help",
+    "params": {},
+    "text": "At the last successful update. Current task activity is unavailable."
+  },
+  {
+    "key": "server_activity.no_tasks_help",
+    "params": {},
+    "text": "Jellyfin has no maintenance work in progress."
+  },
+  {
+    "key": "server_activity.last_seen_running",
+    "params": {},
+    "text": "Last seen running"
+  },
+  {
+    "key": "server_activity.progress_unknown",
+    "params": {},
+    "text": "Progress is not reported"
+  },
+  {
+    "key": "server_activity.refresh_view",
+    "params": {},
+    "text": "Refresh this activity view"
+  },
+  {
+    "key": "server_activity.activity_unavailable",
+    "params": {},
+    "text": "Activity unavailable"
+  },
+  {
+    "key": "server_activity.log_permission",
+    "params": {},
+    "text": "Check that your Jellyfin credential can read the activity log."
+  },
+  {
+    "key": "server_activity.use_refresh",
+    "params": {},
+    "text": "Use Refresh to try again."
+  },
+  {
+    "key": "server_activity.events_unreadable",
+    "params": {},
+    "text": "Events could not be read."
+  },
+  {
+    "key": "server_activity.no_read_matches",
+    "params": {},
+    "text": "No matches in the events read"
+  },
+  {
+    "key": "server_activity.no_matches",
+    "params": {},
+    "text": "No events match these filters"
+  },
+  {
+    "key": "server_activity.clear_filter_help",
+    "params": {},
+    "text": "Choose another period or clear a filter."
+  },
+  {
+    "key": "server_activity.user_event",
+    "params": {},
+    "text": "User event"
+  },
+  {
+    "key": "server_activity.system_event",
+    "params": {},
+    "text": "System event"
+  },
+  {
+    "key": "server_activity.server_load_error",
+    "params": {},
+    "text": "Server details could not be loaded. Try refreshing shortly."
+  },
+  {
+    "key": "server_activity.refresh_failed",
+    "params": {},
+    "text": "Could not refresh"
+  },
+  {
+    "key": "server_activity.activity_timeout",
+    "params": {},
+    "text": "Activity took too long to load. Try refreshing shortly."
+  },
+  {
+    "key": "server_activity.other_event",
+    "params": {},
+    "text": "Other event"
+  },
+  {
+    "key": "server_activity.last_update_unknown",
+    "params": {},
+    "text": "Last successful update time is unavailable."
+  },
+  {
+    "key": "server_activity.duration_s",
+    "params": {
+      "seconds": "number"
+    },
+    "text": "{seconds}s"
+  },
+  {
+    "key": "server_activity.duration_ms",
+    "params": {
+      "minutes": "number",
+      "seconds": "number"
+    },
+    "text": "{minutes}m {seconds}s"
+  },
+  {
+    "key": "server_activity.duration_hm",
+    "params": {
+      "hours": "number",
+      "minutes": "number"
+    },
+    "text": "{hours}h {minutes}m"
+  },
+  {
+    "key": "server_activity.last_update",
+    "params": {
+      "time": "text",
+      "zone": "text"
+    },
+    "text": "Last successful update: {time} ({zone})."
+  },
+  {
+    "key": "server_activity.checked",
+    "params": {
+      "time": "text"
+    },
+    "text": "Checked {time}"
+  },
+  {
+    "key": "server_activity.refresh_attempted",
+    "params": {
+      "time": "text"
+    },
+    "text": "Refresh attempted {time}"
+  },
+  {
+    "key": "server_activity.running_count",
+    "params": {
+      "count": "number"
+    },
+    "text": "{count} running"
+  },
+  {
+    "key": "server_activity.task_progress",
+    "params": {
+      "name": "text"
+    },
+    "text": "{name} progress"
+  },
+  {
+    "key": "server_activity.snapshot",
+    "params": {
+      "time": "text",
+      "zone": "text"
+    },
+    "text": "Snapshot at {time} · {zone}"
+  },
+  {
+    "key": "server_activity.stale_snapshot",
+    "params": {
+      "time": "text",
+      "zone": "text"
+    },
+    "text": "Snapshot at {time} · {zone} · Last known activity"
+  },
+  {
+    "key": "server_activity.coverage",
+    "params": {
+      "read": "number",
+      "total": "number"
+    },
+    "text": "Filters apply to {read} read events out of {total} returned by Jellyfin for this snapshot. Older events may be missing; narrow the dates or check Jellyfin for the full log."
+  },
+  {
+    "key": "server_activity.page",
+    "params": {
+      "page": "number",
+      "pages": "number"
+    },
+    "text": "Page {page} of {pages}"
+  },
+  {
+    "key": "server_activity.percent",
+    "params": {
+      "percent": "number"
+    },
+    "text": "{percent}%"
+  },
+  {
+    "key": "server_activity.get_required",
+    "params": {},
+    "text": "Use GET to read Server Activity."
+  },
+  {
+    "key": "server_activity.section_forbidden",
+    "params": {},
+    "text": "The Jellyfin credential cannot read this section. Check its access in Jellyfin."
+  },
+  {
+    "key": "server_activity.section_unconfigured",
+    "params": {},
+    "text": "Jellyfin is not configured."
+  },
+  {
+    "key": "server_activity.section_expired",
+    "params": {},
+    "text": "This activity view has expired. Refresh activity to continue."
+  },
+  {
+    "key": "server_activity.section_checking",
+    "params": {},
+    "text": "Jellyfin details are refreshing. Try again shortly."
+  },
+  {
+    "key": "server_activity.section_unavailable",
+    "params": {},
+    "text": "Jellyfin could not supply this section. Try refreshing shortly."
+  },
+  {
+    "key": "server_activity.invalid_section",
+    "params": {},
+    "text": "Choose a valid Server Activity section."
+  },
+  {
+    "key": "server_activity.invalid_dates",
+    "params": {},
+    "text": "Choose valid start and end dates."
+  },
+  {
+    "key": "server_activity.end_before_start",
+    "params": {},
+    "text": "The end date must be on or after the start date."
+  },
+  {
+    "key": "server_activity.filter_too_long",
+    "params": {},
+    "text": "An activity filter is too long."
+  },
+  {
+    "key": "server_activity.invalid_filters",
+    "params": {},
+    "text": "Invalid activity filters."
+  },
+  {
+    "key": "server_activity.state_running",
+    "params": {},
+    "text": "Running"
+  },
+  {
+    "key": "server_activity.state_cancelling",
+    "params": {},
+    "text": "Cancelling"
+  },
+  {
+    "key": "server_activity.state_completed",
+    "params": {},
+    "text": "Completed"
+  },
+  {
+    "key": "server_activity.state_failed",
+    "params": {},
+    "text": "Failed"
+  },
+  {
+    "key": "server_activity.state_cancelled",
+    "params": {},
+    "text": "Cancelled"
+  },
+  {
+    "key": "server_activity.state_aborted",
+    "params": {},
+    "text": "Aborted"
+  },
+  {
+    "key": "server_activity.state_unknown",
+    "params": {},
+    "text": "Unknown"
+  },
+  {
+    "key": "server_activity.state_trace",
+    "params": {},
+    "text": "Trace"
+  },
+  {
+    "key": "server_activity.state_debug",
+    "params": {},
+    "text": "Debug"
+  },
+  {
+    "key": "server_activity.state_information",
+    "params": {},
+    "text": "Information"
+  },
+  {
+    "key": "server_activity.state_warning",
+    "params": {},
+    "text": "Warning"
+  },
+  {
+    "key": "server_activity.state_error",
+    "params": {},
+    "text": "Error"
+  },
+  {
+    "key": "server_activity.state_critical",
+    "params": {},
+    "text": "Critical"
+  },
+  {
+    "key": "server_activity.state_none",
+    "params": {},
+    "text": "None"
+  },
+  {
+    "key": "server_activity.count_events",
+    "params": {
+      "count": "number"
+    },
+    "plural": "count",
+    "forms": {
+      "one": "{count} event",
+      "other": "{count} events"
+    }
+  }
+]

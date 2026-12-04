@@ -1,38 +1,46 @@
+{% set title = play.titleMissing|default(false) ? t('playback.unknown_title') : play.title %}
+{% set user = play.userMissing|default(false) ? t('playback.unknown_user') : play.user %}
+{% set item_keys = {Movie: 'playback.kind_movie', TvChannel: 'playback.live_tv', MusicVideo: 'history.music_video', Audio: 'playback.audio'} %}
+{% set item_key = item_keys[play.itemType|default('')] ?? null %}
+{% set item_detail = item_key ? t(item_key) : play.sub %}
+{% set method = play.itemType is defined ? t(play.isTranscode ? 'playback.transcoding' : 'history.direct_short') : play.methodLabel %}
+{% set watched = play.watchSeconds is defined ? t(play.watchEstimated ? 'history.duration_estimated' : 'history.duration_recorded', {duration: locale_duration(play.watchSeconds)}) : play.watchedLabel %}
+{% set finished = play.positionFinished is defined ? t(play.positionFinished ? 'history.position_95' : 'history.marked_complete') : play.finishedLabel|default(t('history.marked_complete')) %}
 <article class="history-row">
     <div class="history-time">{{ play.time }}</div>
     <div class="history-user">
         {% include "_avatar.twig" with { initials: play.initials, bg: play.avatarBg, url: play.avatarUrl } only %}
-        <strong>{{ play.user }}</strong>
+        <strong>{{ user }}</strong>
     </div>
     <div class="history-item">
         <span class="history-poster" style="background-image: {{ play.poster }}"></span>
         <span class="history-item-copy">
-            <strong>{{ play.title }}</strong>
+            <strong>{{ title }}</strong>
             <span class="history-item-meta">
-                <small>{{ play.sub }}</small>
+                <small>{{ item_detail }}</small>
                 {% if play.library %}<span class="history-library-pill" title="{{ play.library }}">{{ play.library }}</span>{% endif %}
             </span>
         </span>
     </div>
-    <div class="history-method">{% include "_badge.twig" with { item: play } %}</div>
+    <div class="history-method">{% include "_badge.twig" with { item: play|merge({methodLabel: method}) } %}</div>
     <div class="history-mono">{{ play.client }}</div>
     <div class="history-mono is-muted">{{ play.device }}</div>
     <div class="history-watched">
-        <strong>{{ play.watchedLabel }}{% if play.finished %}<span aria-label="{{ play.finishedLabel|default('Marked complete') }}" title="Completion is separate from recorded viewing time.">&#10003;</span>{% endif %}</strong>
+        <strong>{{ watched }}{% if play.finished %}<span aria-label="{{ finished }}" title="{{ t('history.completion_help') }}">&#10003;</span>{% endif %}</strong>
         {% if play.positionKnown ?? true %}
-            <div class="mini-track" role="progressbar" aria-label="Furthest playback position" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ play.completionPct }}"><span style="width: {{ play.completionPct }}%"></span></div>
-            <small class="history-position-label">Position {{ play.completionPct }}%</small>
+            <div class="mini-track" role="progressbar" aria-label="{{ t('history.position_accessible') }}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ play.completionPct }}"><span style="width: {{ play.completionPct }}%"></span></div>
+            <small class="history-position-label">{{ t('history.position', {percent: play.completionPct}) }}</small>
         {% else %}
-            <small class="history-position-label">Position unavailable</small>
+            <small class="history-position-label">{{ t('history.position_unavailable') }}</small>
         {% endif %}
     </div>
     <details class="history-playback-details">
-        <summary>Playback details <span class="visually-hidden">for {{ play.title }}, {{ play.user }} at {{ play.time }}</span><span aria-hidden="true">+</span></summary>
+        <summary><span aria-hidden="true">{{ t('history.playback_details') }}</span><span class="visually-hidden">{{ t('history.details_for', {title: title, user: user, time: play.time}) }}</span><span aria-hidden="true">+</span></summary>
         <dl>
-            <div><dt>Playback</dt><dd>{{ play.methodLabel }}</dd></div>
-            <div><dt>Client</dt><dd>{{ play.client }}</dd></div>
-            <div><dt>Device</dt><dd>{{ play.device }}</dd></div>
-            {% if play.library %}<div><dt>Library</dt><dd>{{ play.library }}</dd></div>{% endif %}
+            <div><dt>{{ t('history.playback') }}</dt><dd>{{ method }}</dd></div>
+            <div><dt>{{ t('history.client') }}</dt><dd>{{ play.client }}</dd></div>
+            <div><dt>{{ t('history.device') }}</dt><dd>{{ play.device }}</dd></div>
+            {% if play.library %}<div><dt>{{ t('history.library') }}</dt><dd>{{ play.library }}</dd></div>{% endif %}
         </dl>
     </details>
 </article>

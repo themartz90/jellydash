@@ -106,6 +106,9 @@ foreach ([
     $_SERVER[$key] = '';
 }
 
+// Test UI output starts in English unless a test selects another language.
+putenv('APP_DEFAULT_LANGUAGE=en');
+
 define('DATABASE_NAME', Config::get('DB_NAME', 'framework'));
 define('DATABASE_HOST', Config::get('DB_HOST', 'localhost'));
 define('DATABASE_PORT', Config::get('DB_PORT'));

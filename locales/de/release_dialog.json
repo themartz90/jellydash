@@ -1,0 +1,50 @@
+[
+    {
+        "key": "release_dialog.close_accessible",
+        "status": "draft",
+        "text": "„Neuigkeiten“ schließen",
+        "source": "sha256:99070f98df0991aca031276e2dbb14e71ff8acfc6e1082f0bff363b6c7f2c7e5"
+    },
+    {
+        "key": "release_dialog.close",
+        "status": "draft",
+        "text": "Schließen",
+        "source": "sha256:f9a05a6ab0c3b967594682009dc91dec6c38e3a9136d7ce1d4ece75bf050ef77"
+    },
+    {
+        "key": "release_dialog.v1_19_0_title",
+        "status": "draft",
+        "text": "Tagesverlauf und Rückblickbilder",
+        "source": "sha256:a5fb676280622133e2f1c663b430a8a4a847f3bcfcce1c80cde01e7abdfb45d4"
+    },
+    {
+        "key": "release_dialog.v1_19_0_summary",
+        "status": "draft",
+        "text": "Wähle im Monatsrückblick einen Tag aus, um die Wiedergaben zu sehen, oder speichere den Monat als PNG.",
+        "source": "sha256:00b456290eb8c6b8aed5eb4d53f83232faccebad9bda7c2c8d57d40ced7f93d7"
+    },
+    {
+        "key": "release_dialog.v1_19_0_highlight_1",
+        "status": "draft",
+        "text": "Wähle im Aktivitätsdiagramm einen Tag aus, um die Wiedergaben zu sehen, die neueste zuerst. Auf dem Smartphone kannst du die Tagesauswahl unter dem Diagramm verwenden.",
+        "source": "sha256:baa348357e78430beb971601d32e023ddcbc37d7bf5ca9d1ae051992f246aab2"
+    },
+    {
+        "key": "release_dialog.v1_19_0_highlight_2",
+        "status": "draft",
+        "text": "Der Rückblick zeigt Jellyfin-Avatare an, wenn sie verfügbar sind. Wähle eine Person aus, um nur ihren Monat zu sehen.",
+        "source": "sha256:c43e88d4bb54219d15f4ee5c268f5dde1db7da2aa5a3139aee88048462bfd940"
+    },
+    {
+        "key": "release_dialog.v1_19_0_highlight_3",
+        "status": "draft",
+        "text": "„PNG exportieren“ speichert ein Bild mit 1080 × 1350 Pixeln, Wiedergabezeit, Wiedergaben, aktiven Tagen sowie den meistgesehenen Filmen und Serien. Wenn ein Teil der Wiedergabezeit geschätzt wurde, zeigt das Bild den Anteil.",
+        "source": "sha256:8e0c99e5fc446f969528db81d906af495cfb97b0e205af3cb7a545974f915a13"
+    },
+    {
+        "key": "release_dialog.v1_19_0_link_1",
+        "status": "draft",
+        "text": "Vollständige Versionshinweise",
+        "source": "sha256:95d968475ae5e485f2e831fb14d448451cdd2265b60b0ba1c6af0077a30e527e"
+    }
+]

@@ -13,6 +13,15 @@
     const manualText = root && root.querySelector('[data-system-status-text]');
     const navLabel = document.querySelector('[data-system-status-nav-label]');
     const navDot = document.querySelector('[data-system-status-nav-dot]');
+    const i18n = window.JellydashI18n;
+    const t = (key, fallback, params) => {
+        const id = 'shell.' + key;
+        const translated = i18n?.t?.(id, params);
+        return translated && translated !== id ? translated : fallback;
+    };
+    const locale = document.documentElement?.lang;
+    const headers = { Accept: 'application/json' };
+    if (locale) headers['X-Jellydash-Locale'] = locale;
     const allowedStates = ['healthy', 'checking', 'delayed', 'failed', 'disabled', 'unknown'];
     let diagnostics = null;
     let requestSequence = 0;
@@ -32,26 +41,32 @@
         firstResult = false;
     }
 
-    function age(epoch) {
-        if (!Number.isFinite(epoch) || epoch <= 0) return 'No successful check yet';
+    function shortAge(epoch) {
         const seconds = Math.max(0, Math.floor(Date.now() / 1000) - epoch);
-        if (seconds < 60) return 'Last successful check just now';
-        if (seconds < 3600) return 'Last successful check ' + Math.floor(seconds / 60) + ' min ago';
-        if (seconds < 86400) return 'Last successful check ' + Math.floor(seconds / 3600) + ' hr ago';
-        return 'Last successful check ' + Math.floor(seconds / 86400) + ' days ago';
+        if (seconds < 60) return t('system_age_now', 'just now');
+        const units = seconds < 3600 ? ['minutes', 60, 'min'] : seconds < 86400 ? ['hours', 3600, 'hr'] : ['days', 86400, 'day'];
+        const count = Math.floor(seconds / units[1]);
+        const unit = units[0] === 'days' && count !== 1 ? 'days' : units[2];
+        return t('system_age_' + units[0], count + ' ' + unit + ' ago', { count });
     }
 
-    function shortAge(epoch) {
-        if (!Number.isFinite(epoch) || epoch <= 0) return '';
-        return age(epoch).replace('Last successful check', '').trim();
+    function age(epoch) {
+        if (!Number.isFinite(epoch) || epoch <= 0) return t('system_no_success', 'No successful check yet');
+        const label = shortAge(epoch);
+        return t('system_last_check', 'Last successful check ' + label, { age: label });
     }
 
     function renderNav(state) {
         const known = state === 'healthy' || state === 'attention' ? state : 'unknown';
-        const label = known === 'healthy' ? 'Healthy' : known === 'attention' ? 'Needs attention' : 'Status unknown';
+        const labels = {
+            healthy: [t('healthy', 'Healthy'), t('system_healthy', 'System status, healthy')],
+            attention: [t('needs_attention', 'Needs attention'), t('system_attention', 'System status, needs attention')],
+            unknown: [t('status_unknown', 'Status unknown'), t('system_unknown', 'System status, status unknown')],
+        };
+        const [label, accessible] = labels[known];
         if (navLabel && navLabel.textContent !== label) navLabel.textContent = label;
         if (navDot && navDot.className !== 'is-' + known) navDot.className = 'is-' + known;
-        if (nav) nav.setAttribute('aria-label', 'System status, ' + label.toLowerCase());
+        if (nav) nav.setAttribute('aria-label', accessible);
     }
 
     function clearRows() {
@@ -77,12 +92,12 @@
             if (row.className !== 'system-status-row is-' + state) row.className = 'system-status-row is-' + state;
             const stateNode = previous ? previous.stateNode : document.createElement('span');
             if (stateNode.className !== 'system-status-state') stateNode.className = 'system-status-state';
-            const stateText = state.charAt(0).toUpperCase() + state.slice(1);
+            const stateText = t('system_state_' + state, state.charAt(0).toUpperCase() + state.slice(1));
             if (stateNode.textContent !== stateText) stateNode.textContent = stateText;
             const copy = previous ? previous.copy : document.createElement('span');
             const label = previous ? previous.label : document.createElement('strong');
             const detail = previous ? previous.detail : document.createElement('small');
-            const labelText = String(component.label || 'Unknown component');
+            const labelText = String(component.label || t('system_component_unknown', 'Unknown component'));
             if (label.textContent !== labelText) label.textContent = labelText;
             const lastSuccess = Number(component.last_success_at);
             const details = [String(component.message || '')];
@@ -90,10 +105,11 @@
                 details.push(age(lastSuccess));
             }
             if (String(component.id || '').endsWith('_notifications') && Number(component.last_delivery_at) > 0) {
-                details.push('Last delivery attempt ' + shortAge(Number(component.last_delivery_at)));
+                const last = shortAge(Number(component.last_delivery_at));
+                details.push(t('system_last_delivery', 'Last delivery attempt ' + last, { age: last }));
             }
             const pending = Number(component.pending_retries || 0);
-            if (pending > 0) details.push(pending + ' pending ' + (pending === 1 ? 'retry' : 'retries'));
+            if (pending > 0) details.push(t('system_retries', pending + ' pending ' + (pending === 1 ? 'retry' : 'retries'), { count: pending }));
             const detailText = details.filter(Boolean).join(' · ');
             if (detail.textContent !== detailText) detail.textContent = detailText;
             if (!previous) {
@@ -109,7 +125,7 @@
             nextRows.forEach((entry) => components.appendChild(entry.row));
         }
         renderedRows = nextRows;
-        const summaryText = payload.state === 'healthy' ? 'Background checks are healthy' : payload.state === 'attention' ? 'Some checks need attention' : 'System status is unknown';
+        const summaryText = payload.state === 'healthy' ? t('system_summary_healthy', 'Background checks are healthy') : payload.state === 'attention' ? t('system_summary_attention', 'Some checks need attention') : t('system_summary_unknown', 'System status is unknown');
         if (summary.textContent !== summaryText) summary.textContent = summaryText;
         copyButton.disabled = false;
         settleInitialAnchor();
@@ -132,21 +148,21 @@
         row.className = 'system-status-row is-unknown';
         const status = document.createElement('span');
         status.className = 'system-status-state';
-        status.textContent = 'Unavailable';
+        status.textContent = t('unavailable', 'Unavailable');
         const message = document.createElement('span');
         const title = document.createElement('strong');
-        title.textContent = error && (error.status === 401 || error.status === 403) ? 'Session expired' : 'Status unavailable';
+        title.textContent = error && (error.status === 401 || error.status === 403) ? t('system_auth_expired', 'Session expired') : t('status_unavailable', 'Status unavailable');
         message.appendChild(title);
         if (error && (error.status === 401 || error.status === 403)) {
             const link = document.createElement('a');
             link.href = '/login';
-            link.textContent = 'Sign in again';
+            link.textContent = t('system_sign_in_again', 'Sign in again');
             message.appendChild(link);
         }
         row.appendChild(status);
         row.appendChild(message);
         components.appendChild(row);
-        summary.textContent = 'Status unavailable';
+        summary.textContent = t('status_unavailable', 'Status unavailable');
         settleInitialAnchor();
     }
 
@@ -164,7 +180,7 @@
         activeController = controller;
         const timeout = window.setTimeout(() => controller && controller.abort(), 8000);
         try {
-            const response = await fetch('/api/system-status.php', { headers: { Accept: 'application/json' }, cache: 'no-store', signal: controller ? controller.signal : undefined });
+            const response = await fetch('/api/system-status.php', { headers, cache: 'no-store', signal: controller ? controller.signal : undefined });
             if (!response.ok) {
                 const error = new Error('System status request failed.');
                 error.status = response.status;
@@ -191,14 +207,14 @@
         try {
             if (!navigator.clipboard || typeof navigator.clipboard.writeText !== 'function') throw new Error('Clipboard unavailable.');
             await navigator.clipboard.writeText(text);
-            feedback.textContent = 'Diagnostics copied.';
+            feedback.textContent = t('system_copied', 'Diagnostics copied.');
             manual.hidden = true;
         } catch (error) {
             manualText.value = text;
             manual.hidden = false;
             manualText.focus();
             manualText.select();
-            feedback.textContent = 'Copy was not available. Select the diagnostics below and copy them manually.';
+            feedback.textContent = t('system_copy_manual', 'Copy was not available. Select the diagnostics below and copy them manually.');
         }
     }
 

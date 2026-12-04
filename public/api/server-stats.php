@@ -26,6 +26,8 @@ $stats = [
     'cpu_label' => 'N/A',
     'ram_pct' => null,
     'ram_label' => 'N/A',
+    'ram_used_gb' => null,
+    'ram_total_gb' => null,
 ];
 
 $load = function_exists('sys_getloadavg') ? sys_getloadavg() : false;
@@ -58,6 +60,8 @@ if (is_readable('/proc/meminfo')) {
         $stats['available'] = true;
         $stats['status'] = 'Online';
         $stats['ram_pct'] = $ramPct;
+        $stats['ram_used_gb'] = $usedKb / 1048576;
+        $stats['ram_total_gb'] = $totalKb / 1048576;
         $stats['ram_label'] = number_format($usedKb / 1048576, 1) . ' / ' . number_format($totalKb / 1048576, 1) . ' GB';
     }
 }

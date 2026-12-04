@@ -7,6 +7,7 @@ services:
     environment:
       APP_ENV: "${APP_ENV:-production}"
       APP_DEBUG: "${APP_DEBUG:-false}"
+      APP_DEFAULT_LANGUAGE: "${APP_DEFAULT_LANGUAGE:-en}"
       APP_TIMEZONE: "${APP_TIMEZONE:-}"
       TZ: "${TZ:-}"
       # Bundled MariaDB below. Using your own database server instead? Point

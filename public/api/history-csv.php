@@ -5,6 +5,8 @@ declare(strict_types=1);
 use Dotenv\Dotenv;
 use Mk\Framework\Authorization;
 use Mk\Framework\Csrf;
+use Mk\Framework\I18n\LocalePreference;
+use Mk\Framework\I18n\Translator;
 use Mk\Framework\Jellyfin\ImportFailure;
 use Mk\Framework\Jellyfin\ImportValidationException;
 use Mk\Framework\Jellyfin\HistoryCsvImporter;
@@ -45,6 +47,9 @@ if (session_status() === PHP_SESSION_ACTIVE) {
 
 $commit = isset($_POST['commit']) && (string) $_POST['commit'] === '1';
 $wantsStream = str_contains((string) ($_SERVER['HTTP_ACCEPT'] ?? ''), 'ndjson');
+$translator = LocalePreference::translator($_SERVER['HTTP_X_JELLYDASH_LOCALE'] ?? null);
+header('Content-Language: ' . $translator->locale);
+header('Vary: X-Jellydash-Locale, Cookie');
 
 try {
     if (!$commit) {
@@ -57,13 +62,13 @@ try {
     }
 
     if ($wantsStream) {
-        streamImport();
+        streamImport($translator);
         return;
     }
 
     redirectImport((new HistoryCsvImporter())->importFile(HistoryCsvUpload::path()));
 } catch (\Throwable $e) {
-    $message = ImportFailure::message($e);
+    $message = ImportFailure::message($e, $translator);
     if ($commit && !$wantsStream) {
         redirectImportError($message);
     }
@@ -72,7 +77,7 @@ try {
     echo json_encode(['error' => $message]);
 }
 
-function streamImport(): void
+function streamImport(Translator $translator): void
 {
     set_time_limit(300);
     header('Content-Type: application/x-ndjson; charset=utf-8');
@@ -91,7 +96,7 @@ function streamImport(): void
     } catch (\Throwable $e) {
         $emit([
             'phase' => 'error',
-            'error' => ImportFailure::message($e),
+            'error' => ImportFailure::message($e, $translator),
             'processed' => 0,
             'total' => 0,
             'inserted' => 0,

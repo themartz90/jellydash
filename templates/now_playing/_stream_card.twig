@@ -1,3 +1,4 @@
+{% set display = playback_stream(stream) %}
 <article class="stream-card" data-stream-id="{{ stream.id }}">
     <div class="stream-backdrop" style="background-image: {{ stream.backdrop }}"></div>
     <div class="stream-card-overlay"></div>
@@ -5,81 +6,81 @@
 
     <div class="stream-card-content">
         <div class="stream-card-top">
-            <span class="now-pill {{ stream.isPaused|default(false) ? 'is-paused' : (stream.isLive|default(false) ? 'is-live-tv' : '') }}" data-stream-status><i></i>{{ stream.statusLabel|default('Now Playing') }}</span>
+            <span class="now-pill {{ stream.isPaused|default(false) ? 'is-paused' : (stream.isLive|default(false) ? 'is-live-tv' : '') }}" data-stream-status><i></i>{{ display.statusLabel }}</span>
             <div class="playback-stack">
-                {% include "_badge.twig" with { item: stream } %}
-                <span class="quality-chip">{{ stream.quality }}</span>
+                {% include "_badge.twig" with { item: stream|merge({methodLabel: display.methodLabel}) } %}
+                <span class="quality-chip">{{ display.quality }}</span>
             </div>
         </div>
 
         <div class="stream-card-spacer"></div>
 
         <div>
-            <div class="kind-label">{{ stream.kindLabel }}</div>
-            <h3>{{ stream.title }}</h3>
-            <p>{{ stream.subtitle }}</p>
+            <div class="kind-label">{{ display.kindLabel }}</div>
+            <h3>{{ display.title }}</h3>
+            <p>{{ display.subtitle }}</p>
         </div>
 
         <div class="watcher-row">
             {% include "_avatar.twig" with { initials: stream.initials, bg: stream.avatarBg, url: stream.avatarUrl } only %}
             <span>
-                <strong>{{ stream.user }}</strong>
-                <small>{{ stream.deviceLine }}</small>
+                <strong>{{ display.user }}</strong>
+                <small>{{ display.deviceLine }}</small>
             </span>
         </div>
 
         {% if stream.isTranscode %}
-            <div class="stream-details stream-overlay-summary" aria-label="Transcode summary">
-                {% if stream.bitrateLabel %}<strong class="stream-detail-rate">{{ stream.bitrateLabel }}</strong>{% endif %}
-                <span class="stream-overlay-output"><small>Output</small>{{ stream.outputMediaLabel }}</span>
+            <div class="stream-details stream-overlay-summary" aria-label="{{ t('playback.transcode_summary') }}">
+                {% if display.bitrateLabel %}<strong class="stream-detail-rate">{{ display.bitrateLabel }}</strong>{% endif %}
+                <span class="stream-overlay-output"><small>{{ t('playback.output') }}</small>{{ display.outputMediaLabel }}</span>
                 <button class="stream-diagnostics-open" type="button" data-diagnostics-open aria-expanded="false" aria-controls="{{ stream.diagnosticsId }}">
-                    {{ stream.transcodeReasons|length }} {{ stream.transcodeReasons|length == 1 ? 'reason' : 'reasons' }}
+                    {{ t('playback.reason_count', {count: display.transcodeReasons|length}) }}
                     <svg class="icon-filled" viewBox="0 0 24 24" focusable="false" aria-hidden="true"><path d="M7 6l-.112 .006a1 1 0 0 0-.669 1.619l3.501 4.375l-3.5 4.375a1 1 0 0 0 .78 1.625h6a1 1 0 0 0 .78-.375l4-5a1 1 0 0 0 0-1.25l-4-5a1 1 0 0 0-.78-.375h-6z"></path></svg>
                 </button>
             </div>
-        {% elseif stream.bitrateLabel or stream.videoPath or stream.audioPath or stream.containerPath %}
-            <div class="stream-details" aria-label="Playback details">
-                {% if stream.bitrateLabel %}<strong class="stream-detail-rate">{{ stream.bitrateLabel }}</strong>{% endif %}
-                {% if stream.videoPath %}<span class="stream-detail"><small>Video</small>{{ stream.videoPath }}</span>{% endif %}
-                {% if stream.audioPath %}<span class="stream-detail"><small>Audio</small>{{ stream.audioPath }}</span>{% endif %}
-                {% if stream.containerPath %}<span class="stream-detail"><small>Output</small>{{ stream.containerPath }}</span>{% endif %}
+        {% elseif display.bitrateLabel or stream.videoPath or stream.audioPath or stream.containerPath %}
+            <div class="stream-details" aria-label="{{ t('playback.playback_details') }}">
+                {% if display.bitrateLabel %}<strong class="stream-detail-rate">{{ display.bitrateLabel }}</strong>{% endif %}
+                {% if stream.videoPath %}<span class="stream-detail"><small>{{ t('playback.video') }}</small>{{ stream.videoPath }}</span>{% endif %}
+                {% if stream.audioPath %}<span class="stream-detail"><small>{{ t('playback.audio') }}</small>{{ stream.audioPath }}</span>{% endif %}
+                {% if stream.containerPath %}<span class="stream-detail"><small>{{ t('playback.output') }}</small>{{ stream.containerPath }}</span>{% endif %}
             </div>
         {% endif %}
 
         <div class="progress-block">
             <div class="progress-track"><span data-progress-fill style="width: {{ stream.progressPct }}"></span></div>
             <div class="progress-labels">
-                <span data-progress-time>{{ stream.timeLabel }}</span>
-                <span data-progress-remaining>{{ stream.remaining }}</span>
+                <span data-progress-time>{{ display.timeLabel }}</span>
+                <span data-progress-remaining>{{ display.remaining }}</span>
             </div>
         </div>
 
         {% if stream.isTranscode %}
-            <section class="stream-diagnostics-overlay" id="{{ stream.diagnosticsId }}" data-diagnostics-overlay aria-hidden="true" aria-label="Transcode details for {{ stream.title }}" inert>
+            <section class="stream-diagnostics-overlay" id="{{ stream.diagnosticsId }}" data-diagnostics-overlay aria-hidden="true" aria-label="{{ t('playback.transcode_details_for', {title: display.title}) }}" inert>
                 <header class="stream-diagnostics-header">
-                    <span class="stream-diagnostics-heading"><small>Video transcode</small><strong>{{ stream.title }}</strong></span>
-                    <button class="stream-diagnostics-close" type="button" data-diagnostics-close aria-label="Close transcode details">
+                    <span class="stream-diagnostics-heading"><small>{{ display.methodLabel }}</small><strong>{{ display.title }}</strong></span>
+                    <button class="stream-diagnostics-close" type="button" data-diagnostics-close aria-label="{{ t('playback.close_transcode') }}">
                         <svg viewBox="0 0 24 24" focusable="false" aria-hidden="true"><path d="M6 6l12 12M18 6l-12 12"></path></svg>
                     </button>
                 </header>
                 <div class="stream-diagnostics-route">
-                    <span class="stream-diagnostics-endpoint"><small>Source</small><strong>{{ stream.sourceMediaLabel }}</strong></span>
+                    <span class="stream-diagnostics-endpoint"><small>{{ t('playback.source') }}</small><strong>{{ display.sourceMediaLabel }}</strong></span>
                     <span class="stream-transcode-marker" aria-hidden="true">
                         <svg class="stream-transcode-icon icon-filled" viewBox="0 0 24 24" focusable="false"><path d="M7 6l-.112 .006a1 1 0 0 0-.669 1.619l3.501 4.375l-3.5 4.375a1 1 0 0 0 .78 1.625h6a1 1 0 0 0 .78-.375l4-5a1 1 0 0 0 0-1.25l-4-5a1 1 0 0 0-.78-.375h-6z"></path></svg>
                     </span>
-                    <span class="stream-diagnostics-endpoint is-output"><small>Output</small><strong>{{ stream.outputMediaLabel }}</strong></span>
+                    <span class="stream-diagnostics-endpoint is-output"><small>{{ t('playback.output') }}</small><strong>{{ display.outputMediaLabel }}</strong></span>
                 </div>
-                {% if stream.transcodeReasons is not empty %}
+                {% if display.transcodeReasons is not empty %}
                     <div class="stream-diagnostics-reasons">
-                        <span class="stream-diagnostics-section-label">Why Jellyfin converted it</span>
+                        <span class="stream-diagnostics-section-label">{{ t('playback.why_converted') }}</span>
                         <div class="stream-diagnostics-reason-list">
-                            {% for reason in stream.transcodeReasons %}<span class="stream-diagnostics-reason"><i></i>{{ reason }}</span>{% endfor %}
+                            {% for reason in display.transcodeReasons %}<span class="stream-diagnostics-reason"><i></i>{{ reason }}</span>{% endfor %}
                         </div>
                     </div>
                 {% endif %}
                 <footer class="stream-diagnostics-footer">
-                    {% if stream.bitrateLabel %}<span>Output bitrate <strong>{{ stream.bitrateLabel }}</strong></span>{% endif %}
-                    <span>{{ stream.user }}{% if stream.device %} · {{ stream.device }}{% endif %}</span>
+                    {% if display.bitrateLabel %}<span>{{ t('playback.output_bitrate') }} <strong>{{ display.bitrateLabel }}</strong></span>{% endif %}
+                    <span>{{ display.user }}{% if display.device %} · {{ display.device }}{% endif %}</span>
                 </footer>
             </section>
         {% endif %}

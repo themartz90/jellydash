@@ -172,6 +172,37 @@ final class SeerrRequestManagerTest extends TestCase
         self::assertSame([['mediaType' => 'tv', 'seasons' => [1, 2], 'serverId' => 4, 'profileId' => 3]], $this->client->editBodies);
         self::assertSame([], $this->client->item['tags']);
     }
+
+    public function testEditorLocalizesSyntheticChoicesWithTheSameVersionAndPayload(): void
+    {
+        if (!\Mk\Framework\I18n\LocaleRegistry::localizationAvailable()) {
+            self::markTestSkipped('Czech formatting requires native ICU.');
+        }
+        $catalog = new \Mk\Framework\I18n\Catalog(ROOT_DIR . '/locales');
+        $czech = new \Mk\Framework\I18n\Translator($catalog, 'cs', 'UTC');
+        $source = new RequestEditor($this->client);
+        $localized = new RequestEditor($this->client, $czech);
+        $this->client->item += ['requestedBy' => ['id' => 7], 'serverId' => null, 'profileId' => null,
+            'rootFolder' => null, 'tags' => [], 'languageProfileId' => null];
+        foreach ([null, 999] as $profile) {
+            $this->client->item['profileId'] = $profile;
+            $plain = $source->options($this->client->item);
+            $translated = $localized->options($this->client->item);
+            self::assertNotNull($plain);
+            self::assertNotNull($translated);
+            self::assertSame($plain['version'], $translated['version']);
+            self::assertSame($plain['baseVersion'], $translated['baseVersion']);
+            self::assertSame($plain['currentRoute'], $translated['currentRoute']);
+            self::assertSame($plain['currentProfile'], $translated['currentProfile']);
+            self::assertSame($czech->text('seerr.default_destination', ['name' => 'Fixture Sonarr 0']), $translated['routes']['default']['label']);
+            self::assertSame('4K', $translated['routes']['default']['profiles']['id:2']);
+            $slot = $profile === null ? 'default' : 'id:999';
+            $key = $profile === null ? 'seerr.default_profile' : 'seerr.keep_override';
+            self::assertSame($czech->text($key), $translated['routes']['default']['profiles'][$slot]);
+            $choice = ['seasons' => [1, 3], 'destination' => 'default', 'profile' => 'id:2'];
+            self::assertSame(RequestEditor::payload($plain, $choice), RequestEditor::payload($translated, $choice));
+        }
+    }
 }
 
 final class SeerrActionFixtureClient extends JellyseerrClient

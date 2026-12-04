@@ -255,13 +255,16 @@ final class RequestBrowser
             $key = $card['mediaType'] . ':' . $card['tmdbId'];
             $cached = $this->read('media', $key, self::MEDIA_TTL);
             $card['metadataPending'] = false;
+            $card['titleMissing'] ??= true;
             if ($row !== null && (int) $row['tmdb_id'] === $card['tmdbId'] && $row['media_type'] === $card['mediaType']
                 && (int) $row['metadata_pending'] === 0 && !in_array($row['title'], ['Unknown title', 'Unknown series'], true)) {
                 $card['title'] = (string) $row['title'];
+                $card['titleMissing'] = false;
                 $card['year'] = $row['year'] !== null ? (string) $row['year'] : null;
                 $card['posterUrl'] = RequestMapper::posterUrl($row['poster_path'] !== null ? (string) $row['poster_path'] : null);
             } elseif ($cached !== null && $cached['value'] !== []) {
                 $card['title'] = $cached['value']['title'];
+                $card['titleMissing'] = ($cached['value']['titleMissing'] ?? true) === true;
                 $card['year'] = $cached['value']['year'];
                 $card['posterUrl'] = RequestMapper::posterUrl($cached['value']['posterPath']);
             } else {
@@ -335,7 +338,12 @@ final class RequestBrowser
     /** @return array{AtomicJsonFile, string} */
     private function slot(string $kind, string $key): array
     {
-        $version = $kind === 'media' ? 'v2' : 'v3:' . $this->generation;
+        // Older title and requester snapshots cannot distinguish placeholders from real names.
+        $version = match ($kind) {
+            'media' => 'v3',
+            'page', 'detail' => 'v4:' . $this->generation,
+            default => 'v3:' . $this->generation,
+        };
         $digest = hash('sha256', $version . ':' . $this->client->cacheIdentity() . ':' . $kind . ':' . $key);
         // Fixed-size slots limit disk use even when clients visit arbitrary pages.
         $slot = substr($digest, 0, 2);

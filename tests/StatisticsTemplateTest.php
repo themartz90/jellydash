@@ -12,13 +12,13 @@ final class StatisticsTemplateTest extends TestCase
         $url = static fn (array $filter = []): string => '/history?' . http_build_query($scope + $filter);
         $user = [
             'user' => 'Mártin & Jane', 'watch' => '2h 30m', 'plays' => '3', 'avg' => '50m',
-            'share' => '60%', 'initials' => 'MJ', 'avatarBg' => '#6547d6', 'avatarUrl' => '',
+            'share' => '60%', 'shareLabel' => '60 percent', 'initials' => 'MJ', 'avatarBg' => '#6547d6', 'avatarUrl' => '',
             'w' => '100%', 'color' => '#6547d6', 'href' => $url(['user' => 'Mártin & Jane']),
         ];
         $client = [
             'name' => 'Living room & TV', 'pct' => '75%', 'rank' => 1, 'sessions' => '3',
             'watch' => '2h 30m', 'w' => '100%', 'color' => '#6547d6', 'transcodeVal' => '1',
-            'directPct' => '67%', 'transcodePctStr' => '33%',
+            'directPct' => '67%', 'directPctLabel' => '67 percent', 'transcodePctStr' => '33%', 'transcodePctLabel' => '33 percent',
             'href' => $url(['client' => 'Living room & TV']),
             'directHref' => $url(['client' => 'Living room & TV', 'method' => 'direct']),
             'transcodeHref' => $url(['client' => 'Living room & TV', 'method' => 'transcode']),
@@ -44,13 +44,13 @@ final class StatisticsTemplateTest extends TestCase
         $xpath = $this->render($stats);
 
         $this->assertLink($xpath, 'stats-user-link', $user['href'], ['Mártin & Jane', '2h 30m', 'watch time']);
-        $this->assertLink($xpath, 'stats-user-table-link', $user['href'], ['2h 30m', '3 plays', '50m average per play', '60%']);
+        $this->assertLink($xpath, 'stats-user-table-link', $user['href'], ['2h 30m', 'Plays: 3', '50m average per play', '60 percent']);
         $this->assertLink($xpath, 'stats-legend-row', $method['href'], ['Transcode', '25%', 'sessions']);
         $this->assertLink($xpath, 'stats-legend-row', $client['href'], ['Living room & TV', '75%']);
-        $this->assertLink($xpath, 'stats-ranked-row', $client['href'], ['Living room & TV', '3 sessions']);
+        $this->assertLink($xpath, 'stats-ranked-row', $client['href'], ['Living room & TV', 'Sessions: 3']);
         $this->assertLink($xpath, 'stats-bar-row', $client['href'], ['Living room & TV', '2h 30m']);
-        $this->assertLink($xpath, '', $client['directHref'], ['Living room & TV', 'Direct', '67%']);
-        $this->assertLink($xpath, '', $client['transcodeHref'], ['Living room & TV', 'Transcode', '33%']);
+        $this->assertLink($xpath, '', $client['directHref'], ['Living room & TV', 'Direct', '67 percent']);
+        $this->assertLink($xpath, '', $client['transcodeHref'], ['Living room & TV', 'Transcode', '33 percent']);
         $this->assertLink($xpath, 'stats-bar-row', $codec['href'], ['HEVC', '75%']);
         $this->assertLink($xpath, 'stats-bar-row', $reason['href'], ['Audio codec not supported', '100% of logged reasons']);
         $this->assertLink($xpath, '', $bar['href'], ['5 October 2026', '45m']);
@@ -70,7 +70,7 @@ final class StatisticsTemplateTest extends TestCase
     {
         $title = [
             'title' => 'Example film', 'poster' => 'none', 'meta' => '3 plays', 'multi' => false,
-            'users' => '1', 'href' => '/history?range=all&media_type=item&media_id=fixture-film',
+            'users' => 1, 'href' => '/history?range=all&media_type=item&media_id=fixture-film',
         ];
         $stats = array_replace($this->emptyStats(), [
             'hasTrending' => true, 'trending' => [$title], 'hasMostWatched' => true,
@@ -92,10 +92,56 @@ final class StatisticsTemplateTest extends TestCase
         self::assertSame(1, $xpath->query('//*[@data-most-watched]//*[@data-deferred-poster]')->length);
     }
 
+    public function testCzechOverviewKeepsClientNameAndHistoryLink(): void
+    {
+        $client = [
+            'name' => 'Living & Room', 'pct' => '75%', 'rank' => 1, 'sessions' => '3',
+            'watch' => '2h', 'w' => '100%', 'color' => '#6547d6', 'href' => '/history?client=Living+%26+Room',
+        ];
+        $stats = array_replace($this->emptyStats(), ['clientsRanked' => [$client]]);
+        $xpath = $this->render($stats, 'cs');
+        $translator = new \Mk\Framework\I18n\Translator(new \Mk\Framework\I18n\Catalog(ROOT_DIR . '/locales'), 'cs', 'UTC');
+        $links = $xpath->query('//a[contains(@class, "stats-ranked-row")]');
+        self::assertCount(1, $links);
+        self::assertSame($client['href'], $links[0]->getAttribute('href'));
+        self::assertStringContainsString('Living & Room', $links[0]->getAttribute('aria-label'));
+        self::assertStringContainsString($translator->text('statistics.sessions_label_value', ['count' => '3']), $links[0]->getAttribute('aria-label'));
+    }
+
+    public function testRangeHeaderKeepsCanonicalValuesAndTranslatesAccessibleName(): void
+    {
+        $translator = new \Mk\Framework\I18n\Translator(new \Mk\Framework\I18n\Catalog(ROOT_DIR . '/locales'), 'cs', 'UTC');
+        $twig = new \Twig\Environment(new \Twig\Loader\FilesystemLoader(TEMPLATES_DIR), ['autoescape' => 'html']);
+        $twig->addFunction(new \Twig\TwigFunction('t', $translator->text(...)));
+        $twig->addFunction(new \Twig\TwigFunction('locale_number', $translator->number(...)));
+        $stats = ['range' => 'month', 'rangeLabel' => '30 dní', 'subLabel' => 'fixture',
+            'ranges' => [['active' => true, 'href' => '/statistics?range=month', 'label' => '30 dní']]];
+        $html = $twig->load('statistics/index.twig')->renderBlock('dashboard_header', [
+            'stats' => $stats, 'default_range' => 'week', 'csrf_token' => 'fixture',
+        ]);
+        self::assertStringContainsString('name="range" value="month"', $html);
+        self::assertStringContainsString('href="/statistics?range=month"', $html);
+        self::assertStringContainsString($translator->text('statistics.set_default', ['range' => '30 dní']), $html);
+    }
+
+    public function testTrendingBadgeFormatsViewerCount(): void
+    {
+        $title = ['title' => 'Fixture', 'poster' => 'none', 'meta' => '', 'multi' => true,
+            'users' => 1234, 'href' => '/history?range=all'];
+        $stats = array_replace($this->emptyStats(), ['hasTrending' => true, 'trending' => [$title]]);
+        $xpath = $this->render($stats);
+        $badges = $xpath->query('//*[contains(@class, "trending-tag")]');
+        self::assertCount(1, $badges);
+        self::assertStringContainsString('1,234', $badges[0]->textContent);
+    }
+
     /** @param array<string, mixed> $stats */
-    private function render(array $stats): DOMXPath
+    private function render(array $stats, string $locale = 'en'): DOMXPath
     {
         $twig = new \Twig\Environment(new \Twig\Loader\FilesystemLoader(TEMPLATES_DIR), ['strict_variables' => true]);
+        $translator = new \Mk\Framework\I18n\Translator(new \Mk\Framework\I18n\Catalog(ROOT_DIR . '/locales'), $locale, 'UTC');
+        $twig->addFunction(new \Twig\TwigFunction('t', $translator->text(...)));
+        $twig->addFunction(new \Twig\TwigFunction('locale_number', $translator->number(...)));
         $html = $twig->load('statistics/index.twig')->renderBlock('dashboard_content', ['stats' => $stats]);
         $document = new DOMDocument();
         $previous = libxml_use_internal_errors(true);

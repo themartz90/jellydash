@@ -6,6 +6,7 @@ namespace Mk\Framework\Health;
 
 use Mk\Framework\Config;
 use Mk\Framework\Downloads\Feature;
+use Mk\Framework\I18n\Translator;
 use Mk\Framework\Jellyfin\HistoryPollDeferredException;
 use Mk\Framework\Notifications\DiscordChannel;
 use Mk\Framework\Notifications\GotifyChannel;
@@ -30,6 +31,7 @@ final class StatusService
         private ?\Closure $readQueue = null,
         private ?\Closure $countSubscriptions = null,
         private ?\Closure $readDownloads = null,
+        private ?Translator $translator = null,
     ) {
     }
 
@@ -47,22 +49,22 @@ final class StatusService
         );
         $jellyseerr = $this->configuration(Config::get('JELLYSEER_URL'), Config::get('JELLYSEER_API_TOKEN'));
         $components = [
-            $this->worker('history', 'Jellyfin collection', $rows, $jellyfin, $historyInterval, $workersEnabled, $now),
-            $this->worker('jellyseerr', 'Jellyseerr sync', $rows, $jellyseerr, $requestInterval, $workersEnabled, $now),
-            $this->worker('libraries', 'Library refresh', $rows, $jellyfin, Config::interval('LIBRARIES_CACHE_TTL', 300), $workersEnabled, $now),
+            $this->worker('history', $this->text('worker_label_history', 'Jellyfin collection'), $rows, $jellyfin, $historyInterval, $workersEnabled, $now),
+            $this->worker('jellyseerr', $this->text('worker_label_jellyseerr', 'Jellyseerr sync'), $rows, $jellyseerr, $requestInterval, $workersEnabled, $now),
+            $this->worker('libraries', $this->text('worker_label_libraries', 'Library refresh'), $rows, $jellyfin, Config::interval('LIBRARIES_CACHE_TTL', 300), $workersEnabled, $now),
         ];
         if ($historyInterval >= 120 && $jellyfin === 'configured' && $components[0]['state'] !== 'disabled') {
             if ($components[0]['state'] === 'healthy') {
                 $components[0]['state'] = 'delayed';
             }
-            $components[0]['message'] .= ' POLL_INTERVAL is 120 seconds or more, so measured watch time may miss playback between checks. Set it below 120 seconds.';
+            $components[0]['message'] .= ' ' . $this->text('worker_poll_interval', 'POLL_INTERVAL is 120 seconds or more, so measured watch time may miss playback between checks. Set it below 120 seconds.');
         }
 
         try {
             if (!Feature::enabled()) {
                 if ((new \Mk\Framework\Integrations\ConnectionRepository())->all() !== []) {
-                    $components[] = ['id' => 'downloads', 'label' => 'Downloads collection', 'state' => 'disabled',
-                        'message' => 'Downloads is turned off in Settings.',
+                    $components[] = ['id' => 'downloads', 'label' => $this->text('worker_label_downloads', 'Downloads collection'), 'state' => 'disabled',
+                        'message' => $this->text('worker_downloads_off', 'Downloads is turned off in Settings.'),
                         'last_attempt_at' => null, 'last_success_at' => null,
                         'interval_seconds' => \Mk\Framework\Downloads\Collector::INTERVAL];
                 }
@@ -73,31 +75,31 @@ final class StatusService
                 ))->snapshot($now, true))();
                 if ($downloads['configured'] ?? false) {
                     $enabledClients = array_values(array_filter($downloads['connections'], static fn (array $client): bool => $client['enabled']));
-                    $component = $this->worker('downloads', 'Downloads collection', $rows,
+                    $component = $this->worker('downloads', $this->text('worker_label_downloads', 'Downloads collection'), $rows,
                         $enabledClients === [] ? 'disabled' : 'configured',
                         \Mk\Framework\Downloads\Collector::INTERVAL, $workersEnabled, $now);
                     $healthy = count(array_filter($enabledClients, static fn (array $client): bool => $client['status'] === 'connected'));
                     if ($enabledClients === []) {
-                        $component['message'] = 'All download clients are disabled.';
+                        $component['message'] = $this->text('worker_downloads_disabled', 'All download clients are disabled.');
                     } elseif ($healthy > 0 && $healthy < count($enabledClients)) {
                         $component['state'] = 'delayed';
-                        $component['message'] = 'Some download clients have no current status. Open Downloads for details.';
+                        $component['message'] = $this->text('worker_downloads_some_outdated', 'Some download clients have no current status. Open Downloads for details.');
                     } elseif ($healthy === count($enabledClients)) {
                         $component['state'] = $downloads['partial'] ? 'delayed' : 'healthy';
-                        $component['message'] = $downloads['partial'] ? 'Some current downloads may be missing. Open Downloads for details.' : 'All enabled download clients have current status.';
+                        $component['message'] = $downloads['partial'] ? $this->text('worker_downloads_incomplete', 'Some current downloads may be missing. Open Downloads for details.') : $this->text('worker_downloads_healthy', 'All enabled download clients have current status.');
                     } elseif (array_intersect(array_column($enabledClients, 'status'), ['offline', 'stale']) !== []) {
                         $component['state'] = 'failed';
-                        $component['message'] = 'Download clients have no current status. Open Downloads for details.';
+                        $component['message'] = $this->text('worker_downloads_outdated', 'Download clients have no current status. Open Downloads for details.');
                     } else {
                         $component['state'] = $workersEnabled ? 'unknown' : 'disabled';
-                        $component['message'] = 'Waiting for the first download update. Check the collector schedule if this continues.';
+                        $component['message'] = $this->text('worker_downloads_waiting', 'Waiting for the first download update. Check the collector schedule if this continues.');
                     }
                     $components[] = $component;
                 }
             }
         } catch (\Throwable) {
-            $components[] = ['id' => 'downloads', 'label' => 'Downloads collection', 'state' => 'failed',
-                'message' => 'Download status could not be read from the database.',
+            $components[] = ['id' => 'downloads', 'label' => $this->text('worker_label_downloads', 'Downloads collection'), 'state' => 'failed',
+                'message' => $this->text('worker_downloads_read_failed', 'Download status could not be read from the database.'),
                 'last_attempt_at' => null, 'last_success_at' => null, 'interval_seconds' => \Mk\Framework\Downloads\Collector::INTERVAL];
         }
 
@@ -135,17 +137,17 @@ final class StatusService
             || ($this->countSubscriptions ?? static fn (): int => (new PushSubscriptionRepository())->count())() > 0;
 
         foreach ([
-            ['playback_notifications', 'Playback notifications', 'playback_delivery', $historyInterval, $jellyfin === 'configured'],
-            ['request_notifications', 'Request notifications', 'request_delivery', $requestInterval, $jellyseerr === 'configured' && Config::bool('SEERR_NOTIFY_ENABLED', true)],
+            ['playback_notifications', $this->text('worker_label_playback_notifications', 'Playback notifications'), 'playback_delivery', $historyInterval, $jellyfin === 'configured'],
+            ['request_notifications', $this->text('worker_label_request_notifications', 'Request notifications'), 'request_delivery', $requestInterval, $jellyseerr === 'configured' && Config::bool('SEERR_NOTIFY_ENABLED', true)],
         ] as [$id, $label, $deliveryId, $interval, $sourceEnabled]) {
             $enabled = $notificationsEnabled && $sourceEnabled && $notificationsConfigured;
             $component = $this->worker($id, $label, $rows, $enabled ? 'configured' : 'disabled', $interval, $workersEnabled, $now);
             if (!$enabled) {
                 $component['message'] = $notificationsEnabled && $sourceEnabled
-                    ? 'No notification channel is configured.' : 'Notifications are disabled for this source.';
+                    ? $this->text('worker_no_channel', 'No notification channel is configured.') : $this->text('worker_source_disabled', 'Notifications are disabled for this source.');
             } elseif (!$hasDevices) {
                 $component['state'] = 'unknown';
-                $component['message'] = 'Web Push is configured, but no devices are subscribed.';
+                $component['message'] = $this->text('worker_no_devices', 'Web Push is configured, but no devices are subscribed.');
             } else {
                 $queue = ($this->readQueue ?? static fn (bool $plays, bool $requests, int $epoch): array => (new NotificationQueueStatus())->snapshot($plays, $requests, $epoch))(
                     $id === 'playback_notifications',
@@ -155,18 +157,19 @@ final class StatusService
                 $delivery = $rows[$deliveryId] ?? [];
                 if (($delivery['status'] ?? null) === 'failed') {
                     $component['state'] = 'failed';
-                    $component['message'] = 'The last delivery attempt failed. Check the configured channels.';
+                    $component['message'] = $this->text('worker_delivery_failed', 'The last delivery attempt failed. Check the configured channels.');
                 } elseif ($queue['stalled'] > 0) {
                     $component['state'] = 'delayed';
-                    $component['message'] = 'A delivery attempt stopped before finishing. The next worker run can recover it.';
+                    $component['message'] = $this->text('worker_delivery_stalled', 'A delivery attempt stopped before finishing. The next worker run can recover it.');
                 } elseif ($component['state'] === 'checking' && $queue['pending_retries'] > 0) {
-                    $component['message'] = 'A delivery attempt is running. ' . $queue['pending_retries']
-                        . ' ' . ($queue['pending_retries'] === 1 ? 'retry is' : 'retries are') . ' queued.';
+                    $count = $queue['pending_retries'];
+                    $component['message'] = $this->text('worker_delivery_retry_count',
+                        'A delivery attempt is running. ' . $count . ($count === 1 ? ' retry is' : ' retries are') . ' queued.', ['count' => $count]);
                 } elseif ($queue['pending_retries'] > 0 && !in_array($component['state'], ['failed', 'delayed'], true)) {
                     $component['state'] = 'delayed';
-                    $component['message'] = 'Delivery retries are waiting for the next attempt.';
+                    $component['message'] = $this->text('worker_delivery_waiting', 'Delivery retries are waiting for the next attempt.');
                 } elseif ($component['state'] === 'healthy') {
-                    $component['message'] = 'The notification worker is running. No delivery retries are waiting.';
+                    $component['message'] = $this->text('worker_delivery_healthy', 'The notification worker is running. No delivery retries are waiting.');
                 }
                 $component['pending_retries'] = max(0, $queue['pending_retries']);
                 $component['in_flight'] = max(0, $queue['in_flight']);
@@ -175,9 +178,9 @@ final class StatusService
             }
             if ($notificationsEnabled && $sourceEnabled && $incompleteNotifications !== []) {
                 $component['state'] = 'failed';
-                $component['message'] = 'Incomplete or invalid notification settings: '
-                    . implode(', ', $incompleteNotifications)
-                    . '. Complete these settings or clear them if unused.';
+                $channels = implode(', ', $incompleteNotifications);
+                $component['message'] = $this->text('worker_incomplete_channels',
+                    'Incomplete or invalid notification settings: ' . $channels . '. Complete these settings or clear them if unused.', ['channels' => $channels]);
             }
             $components[] = $component;
         }
@@ -216,51 +219,57 @@ final class StatusService
         $finished = $this->epoch($row['last_finished_at'] ?? null);
         $success = $this->epoch($row['last_success_at'] ?? null);
         $state = 'unknown';
-        $message = 'No background check has been recorded yet. Check the worker schedule if this continues.';
+        $message = $this->text('worker_missing_check', 'No background check has been recorded yet. Check the worker schedule if this continues.');
         $delayAfter = max(90, $interval * 3);
 
         if ($configured !== 'configured') {
             $state = $configured === 'incomplete' ? 'failed' : 'disabled';
             $message = $configured === 'incomplete'
-                ? 'The service URL or API token is missing. Check the configuration.' : 'This service is not configured.';
+                ? $this->text('worker_missing_config', 'The service URL or API token is missing. Check the configuration.') : $this->text('worker_unconfigured', 'This service is not configured.');
         } elseif (!$enabled && $row === []) {
             $state = 'disabled';
-            $message = 'Built-in workers are disabled. An external schedule can still run this check.';
+            $message = $this->text('worker_disabled', 'Built-in workers are disabled. An external schedule can still run this check.');
         } elseif ($started !== null && $finished !== null && $finished < $started) {
-            $message = 'Recorded times are inconsistent. Check the worker and server clocks.';
+            $message = $this->text('worker_time_inconsistent', 'Recorded times are inconsistent. Check the worker and server clocks.');
         } elseif (max($started ?? 0, $finished ?? 0, $success ?? 0) > $now + 60) {
-            $message = 'The recorded time is ahead of this server. Check the worker and server clocks.';
+            $message = $this->text('worker_time_future', 'The recorded time is ahead of this server. Check the worker and server clocks.');
         } elseif (($row['status'] ?? null) === 'running' && $started !== null) {
             $state = $now - $started > $delayAfter ? 'delayed' : 'checking';
-            $message = $state === 'delayed' ? 'The last check has not finished. Check the background worker.' : 'A background check is running.';
+            $message = $state === 'delayed' ? $this->text('worker_check_delayed', 'The last check has not finished. Check the background worker.') : $this->text('worker_check_running', 'A background check is running.');
         } elseif (($row['status'] ?? null) === 'failed') {
             $state = 'failed';
             $message = match ($row['error_code'] ?? null) {
-                'authentication_failed' => 'The service rejected access. Check its API token and permissions.',
-                'timeout' => 'The service did not respond in time. Check its connection and worker logs.',
-                'database_failed' => 'The worker could not complete a database operation. Check the database and worker logs.',
-                default => 'The last check failed. Check the service connection and worker logs.',
+                'authentication_failed' => $this->text('worker_service_denied', 'The service rejected access. Check its API token and permissions.'),
+                'timeout' => $this->text('worker_service_timeout', 'The service did not respond in time. Check its connection and worker logs.'),
+                'database_failed' => $this->text('worker_database_failed', 'The worker could not complete a database operation. Check the database and worker logs.'),
+                default => $this->text('worker_service_failed', 'The last check failed. Check the service connection and worker logs.'),
             };
         } elseif ($finished !== null && $now - $finished > $delayAfter) {
             $state = 'delayed';
-            $message = 'No recent background check. Check that the worker is running on schedule.';
+            $message = $this->text('worker_no_recent_check', 'No recent background check. Check that the worker is running on schedule.');
         } elseif (($row['status'] ?? null) === 'deferred') {
             $state = 'delayed';
             $message = match ($row['error_code'] ?? null) {
-                HistoryPollDeferredException::CAPTURE => 'History was busy before this check could capture playback. The next check will try again.',
-                HistoryPollDeferredException::DRAIN => 'Playback was captured and is waiting to be recorded in History.',
-                HistoryPollDeferredException::CLASSIFICATION => 'Playback was recorded in History. Theme classification was deferred.',
-                default => 'History was busy during the last check. The next check will try again.',
+                HistoryPollDeferredException::CAPTURE => $this->text('worker_capture_deferred', 'History was busy before this check could capture playback. The next check will try again.'),
+                HistoryPollDeferredException::DRAIN => $this->text('worker_drain_deferred', 'Playback was captured and is waiting to be recorded in History.'),
+                HistoryPollDeferredException::CLASSIFICATION => $this->text('worker_classification_deferred', 'Playback was recorded in History. Theme classification was deferred.'),
+                default => $this->text('worker_history_busy', 'History was busy during the last check. The next check will try again.'),
             };
         } elseif (($row['status'] ?? null) === 'success' && $finished !== null && $success !== null) {
             $state = 'healthy';
-            $message = $id === 'history' ? 'Jellyfin was reached and collection completed, including when nothing was playing.' : 'The last background check completed successfully.';
+            $message = $id === 'history' ? $this->text('worker_collection_healthy', 'Jellyfin was reached and collection completed, including when nothing was playing.') : $this->text('worker_check_healthy', 'The last background check completed successfully.');
         }
 
         return [
             'id' => $id, 'label' => $label, 'state' => $state, 'message' => $message,
             'last_attempt_at' => $started, 'last_success_at' => $success, 'interval_seconds' => $interval,
         ];
+    }
+
+    /** @param array<string, mixed> $params */
+    private function text(string $key, string $fallback, array $params = []): string
+    {
+        return $this->translator?->textOr('shell.' . $key, $fallback, $params) ?? $fallback;
     }
 
     private function configuration(?string $url, ?string $token): string

@@ -1,0 +1,56 @@
+[
+    {
+        "key": "login.title",
+        "status": "draft",
+        "text": "Connexion | Jellydash",
+        "source": "sha256:ba6a05425f0b069ea8a86c374165b144cebf14dedfbf2fdb7d4e04671095c10c"
+    },
+    {
+        "key": "login.heading",
+        "status": "draft",
+        "text": "Connectez-vous à votre tableau de bord",
+        "source": "sha256:6f1a6bd732da99859203d518384f4f8eb0eb1eb0d3bf6226e3c4f35add36d9f9"
+    },
+    {
+        "key": "login.no_users",
+        "status": "draft",
+        "text": "Aucun compte utilisateur n’a encore été créé. Définissez AUTH_ADMIN_USER et AUTH_ADMIN_PASSWORD dans .env avec un mot de passe d’au moins 8 caractères, puis recréez le conteneur. Si le compte n’est toujours pas créé, consultez les journaux du conteneur.",
+        "source": "sha256:2c40ecb13f525a1e3bb3877d3e4738f4ca2eeac12ff4c57b12d7a59b62ab04bc"
+    },
+    {
+        "key": "login.username",
+        "status": "draft",
+        "text": "Nom d’utilisateur",
+        "source": "sha256:943a0d76338b7cf827d3d100a3a1b5162f9f520d0aad4895068f3748378d2f7e"
+    },
+    {
+        "key": "login.password",
+        "status": "draft",
+        "text": "Mot de passe",
+        "source": "sha256:146dbeec825a2f78be7644cc276ed90d10626c954f7f439aa2dbdf15447ebaef"
+    },
+    {
+        "key": "login.remember",
+        "status": "draft",
+        "text": "Rester connecté",
+        "source": "sha256:efbb4670888ff8dfac785d34970894dc2b0d4bb6db8a248bbf48ff8952877f6f"
+    },
+    {
+        "key": "login.remember_help",
+        "status": "draft",
+        "text": "Restez connecté sur cet appareil pendant 90 jours maximum.",
+        "source": "sha256:ca2d4a5330aa4c73d44cf1654d74852900cd9a3bf70c5b070e2949a62aba359a"
+    },
+    {
+        "key": "login.submit",
+        "status": "draft",
+        "text": "Se connecter",
+        "source": "sha256:756d58851843ec9d8b29d80422fe1f4fb8f29e3100ef24bc5fd59b7ec51bf9a5"
+    },
+    {
+        "key": "login.invalid_credentials",
+        "status": "draft",
+        "text": "Nom d’utilisateur ou mot de passe incorrect.",
+        "source": "sha256:ab68a4f31ab45561585ad1af2e802149dc9ec476e90c43d1a301f974a9dc9c1f"
+    }
+]

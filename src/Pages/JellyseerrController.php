@@ -64,6 +64,9 @@ final class JellyseerrController extends Controller
                     && LibraryFileRemoval::available($detail['request']) && $this->canRemoveFiles($client);
                 $detail['check_jellyfin_link'] = $detail['state'] === 'current' && isset($detail['request']['jellyfinBinding'])
                     && Config::get('JELLYFIN_URL', '') !== '';
+                if ($detail['request'] !== null) {
+                    $detail['request'] = $this->localizeCard($detail['request']);
+                }
                 $this->render('jellyseerr/_detail', $detail);
             } elseif ($fragment === 'counts') {
                 header('Content-Type: application/json; charset=utf-8');
@@ -73,8 +76,8 @@ final class JellyseerrController extends Controller
                 header('Content-Type: application/json; charset=utf-8');
                 echo json_encode([
                     'remaining' => $result['remaining'],
-                    'requests' => array_map(static fn (array $row): array => [
-                        'id' => $row['requestId'], 'title' => $row['title'],
+                    'requests' => array_map(fn (array $row): array => [
+                        'id' => $row['requestId'], 'title' => $this->localizeTitle($row),
                         'year' => $row['year'], 'poster' => $row['posterUrl'],
                     ], $result['requests']),
                 ], JSON_THROW_ON_ERROR | JSON_INVALID_UTF8_SUBSTITUTE);
@@ -84,11 +87,14 @@ final class JellyseerrController extends Controller
 
         $views = [];
         foreach (self::FILTERS as $key => $label) {
-            $views[$key] = ['label' => $label, 'url' => $this->url($key, 1)];
+            $views[$key] = ['label' => $this->view->translator()->textOr('seerr.filter_' . $key, $label), 'url' => $this->url($key, 1)];
         }
 
         $this->render('jellyseerr/index', [
-            'layout' => $this->layout(['title' => 'Seerr', 'page' => 'jellyseerr', 'hide_footer' => true, 'header_class' => 'seerr-header']),
+            'layout' => $this->layout([
+                'title' => 'Seerr', 'page' => 'jellyseerr', 'hide_footer' => true, 'header_class' => 'seerr-header',
+                'language_query' => (string) parse_url($this->url($filter, $page, RequestLink::id($_GET['request'] ?? null)), PHP_URL_QUERY),
+            ]),
             'configured' => $configured,
             'queue_url' => $this->url($filter, $page),
             'filter' => $filter,
@@ -173,7 +179,7 @@ final class JellyseerrController extends Controller
                 $version = RequestManager::version($request);
                 if (($request['status'] ?? null) === RequestMapper::REQUEST_PENDING && $version !== null
                     && $version === ($_GET['version'] ?? null)) {
-                    $editor = new RequestEditor($client);
+                    $editor = new RequestEditor($client, $this->view->translator());
                     $options = $editor->options($request, $destination);
                     if ($destination === null) {
                         $link = $editor->browserLink($request);
@@ -215,6 +221,7 @@ final class JellyseerrController extends Controller
         $url = $this->url($filter, $current);
         $cards = [];
         foreach ($result['requests'] as $row) {
+            $row = $this->localizeCard($row);
             $row['url'] = $this->url($filter, $current, $row['requestId']);
             $row['initials'] = RequestMapper::initials($row['requester']);
             $row['requestedAgo'] = $this->timeAgo($row['requestedAt']);
@@ -273,11 +280,40 @@ final class JellyseerrController extends Controller
             return '';
         }
 
+        $translator = $this->view->translator();
         return match (true) {
-            $seconds < 60 => 'just now',
-            $seconds < 3600 => intdiv($seconds, 60) . 'm ago',
-            $seconds < 86400 => intdiv($seconds, 3600) . 'h ago',
-            default => intdiv($seconds, 86400) . 'd ago',
+            $seconds < 60 => $translator->textOr('seerr.just_now', 'just now'),
+            $seconds < 3600 => $translator->text('statistics.relative_minutes', ['count' => intdiv($seconds, 60)]),
+            $seconds < 86400 => $translator->text('statistics.relative_hours', ['count' => intdiv($seconds, 3600)]),
+            default => $translator->text('statistics.relative_days', ['count' => intdiv($seconds, 86400)]),
         };
+    }
+
+    /** @param array<string, mixed> $row */
+    private function localizeTitle(array $row): string
+    {
+        return ($row['titleMissing'] ?? false) ? $this->view->translator()->text('playback.unknown_title') : $row['title'];
+    }
+
+    /** @param array<string, mixed> $row @return array<string, mixed> */
+    private function localizeCard(array $row): array
+    {
+        $translator = $this->view->translator();
+        $row['missingTitle'] = ($row['titleMissing'] ?? false) === true;
+        $row['title'] = $this->localizeTitle($row);
+        $row['statusLabel'] = $translator->textOr('seerr.status_' . $row['statusKind'], $row['statusLabel']);
+        if ($row['requesterMissing'] ?? false) {
+            $row['requester'] = $translator->textOr('seerr.unknown_requester', $row['requester']);
+        }
+        try {
+            $date = is_string($row['requestedAt']) ? new \DateTimeImmutable($row['requestedAt']) : null;
+        } catch (\Exception) {
+            $date = null;
+        }
+        if ($date !== null) {
+            $epoch = $date->getTimestamp();
+            $row['requestedAtLabel'] = $translator->date($epoch) . ', ' . $translator->time($epoch);
+        }
+        return $row;
     }
 }

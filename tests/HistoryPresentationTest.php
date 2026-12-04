@@ -5,6 +5,7 @@ declare(strict_types=1);
 use PHPUnit\Framework\TestCase;
 use Twig\Environment;
 use Twig\Loader\FilesystemLoader;
+use Twig\TwigFunction;
 
 final class HistoryPresentationTest extends TestCase
 {
@@ -28,6 +29,35 @@ final class HistoryPresentationTest extends TestCase
         self::assertSame(1, $xpath->query('//a[@href="/settings#import-history"]')->length);
         self::assertStringContainsString('No plays yet', $html);
         self::assertStringNotContainsString('Clear filters', $html);
+    }
+
+    public function testSearchAndExportSelectExactDisplayNames(): void
+    {
+        if (!\Mk\Framework\I18n\LocaleRegistry::localizationAvailable()) {
+            self::markTestSkipped('Czech formatting requires native ICU.');
+        }
+        $context = [
+            'filters' => ['user' => '01', 'library' => '01', 'client' => '01', 'range' => 'all'],
+            'users' => ['01', '1'],
+            'libraries' => ['01', '1'],
+            'clients' => ['01', '1', 'Unknown client'],
+            'summary' => ['total' => 1, 'filtered_total' => 1, 'shown' => 0],
+        ];
+        $twig = $this->twig('cs');
+        $catalog = new \Mk\Framework\I18n\Translator(new \Mk\Framework\I18n\Catalog(ROOT_DIR . '/locales'), 'cs', 'UTC');
+        foreach ([
+            $twig->load('history/index.twig')->renderBlock('dashboard_header', $context),
+            $twig->render('history/_export_dialog.twig', $context),
+        ] as $html) {
+            $xpath = $this->xpath($html);
+            foreach (['user', 'library', 'client'] as $name) {
+                $selected = $xpath->query('//select[@name="' . $name . '"]/option[@selected]');
+                self::assertSame(1, $selected->length);
+                self::assertSame('01', $selected->item(0)->getAttribute('value'));
+            }
+            $unknown = $xpath->query('//select[@name="client"]/option[@value="Unknown client"]');
+            self::assertSame($catalog->text('playback.unknown_client'), $unknown->item(0)->textContent);
+        }
     }
 
     public function testPhoneDisclosureRetainsEscapedPlaybackDetails(): void
@@ -105,9 +135,15 @@ final class HistoryPresentationTest extends TestCase
         self::assertSame('At least 95% position', $atThreshold['finishedLabel']);
     }
 
-    private function twig(): Environment
+    private function twig(string $locale = 'en'): Environment
     {
-        return new Environment(new FilesystemLoader(TEMPLATES_DIR), ['autoescape' => 'html']);
+        $translator = new \Mk\Framework\I18n\Translator(new \Mk\Framework\I18n\Catalog(ROOT_DIR . '/locales'), $locale, 'UTC');
+        $twig = new Environment(new FilesystemLoader(TEMPLATES_DIR), ['autoescape' => 'html']);
+        $twig->addFunction(new TwigFunction('t', $translator->text(...)));
+        $twig->addFunction(new TwigFunction('locale_duration', $translator->duration(...)));
+        $twig->addFunction(new TwigFunction('locale_number', $translator->number(...)));
+        $twig->addFunction(new TwigFunction('locale_calendar_date', $translator->calendarDate(...)));
+        return $twig;
     }
 
     private function xpath(string $html): DOMXPath

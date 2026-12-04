@@ -1,0 +1,1125 @@
+[
+  {
+    "key": "history.title",
+    "params": {},
+    "text": "History"
+  },
+  {
+    "key": "history.import",
+    "params": {},
+    "text": "Import history"
+  },
+  {
+    "key": "history.export_csv",
+    "params": {},
+    "text": "Export CSV"
+  },
+  {
+    "key": "history.series",
+    "params": {},
+    "text": "Series"
+  },
+  {
+    "key": "history.media_title",
+    "params": {},
+    "text": "Title"
+  },
+  {
+    "key": "history.clear",
+    "params": {},
+    "text": "Clear"
+  },
+  {
+    "key": "history.clear_exact_title",
+    "params": {},
+    "text": "Remove exact title filter"
+  },
+  {
+    "key": "history.search",
+    "params": {},
+    "text": "Search"
+  },
+  {
+    "key": "history.search_title_user",
+    "params": {},
+    "text": "Title or user"
+  },
+  {
+    "key": "history.user",
+    "params": {},
+    "text": "User"
+  },
+  {
+    "key": "history.all_users",
+    "params": {},
+    "text": "All users"
+  },
+  {
+    "key": "history.library",
+    "params": {},
+    "text": "Library"
+  },
+  {
+    "key": "history.all_libraries",
+    "params": {},
+    "text": "All libraries"
+  },
+  {
+    "key": "history.client",
+    "params": {},
+    "text": "Client"
+  },
+  {
+    "key": "history.all_clients",
+    "params": {},
+    "text": "All clients"
+  },
+  {
+    "key": "history.method",
+    "params": {},
+    "text": "Playback method"
+  },
+  {
+    "key": "history.all_methods",
+    "params": {},
+    "text": "All methods"
+  },
+  {
+    "key": "history.direct",
+    "params": {},
+    "text": "Direct (no transcode)"
+  },
+  {
+    "key": "history.direct_play",
+    "params": {},
+    "text": "Direct Play"
+  },
+  {
+    "key": "history.direct_stream",
+    "params": {},
+    "text": "Direct Stream"
+  },
+  {
+    "key": "history.transcode",
+    "params": {},
+    "text": "Transcode"
+  },
+  {
+    "key": "history.range",
+    "params": {},
+    "text": "Range"
+  },
+  {
+    "key": "history.last_7_days",
+    "params": {},
+    "text": "Last 7 days"
+  },
+  {
+    "key": "history.last_30_days",
+    "params": {},
+    "text": "Last 30 days"
+  },
+  {
+    "key": "history.all_time",
+    "params": {},
+    "text": "All time"
+  },
+  {
+    "key": "history.apply",
+    "params": {},
+    "text": "Apply"
+  },
+  {
+    "key": "history.clear_filters",
+    "params": {},
+    "text": "Clear filters"
+  },
+  {
+    "key": "history.no_plays",
+    "params": {},
+    "text": "No plays yet"
+  },
+  {
+    "key": "history.empty_description",
+    "params": {},
+    "text": "Jellydash records new plays automatically. If you already used Playback Reporting, you can bring that history with you."
+  },
+  {
+    "key": "history.import_existing",
+    "params": {},
+    "text": "Import existing history"
+  },
+  {
+    "key": "history.no_matches",
+    "params": {},
+    "text": "No plays match your filters"
+  },
+  {
+    "key": "history.no_matches_description",
+    "params": {},
+    "text": "No plays were found for this date range and the selected filters."
+  },
+  {
+    "key": "history.pages",
+    "params": {},
+    "text": "History pages"
+  },
+  {
+    "key": "history.previous",
+    "params": {},
+    "text": "Previous"
+  },
+  {
+    "key": "history.next",
+    "params": {},
+    "text": "Next"
+  },
+  {
+    "key": "history.plays_shown",
+    "params": {},
+    "text": "Plays shown"
+  },
+  {
+    "key": "history.unique_users",
+    "params": {},
+    "text": "Unique users"
+  },
+  {
+    "key": "history.watch_time",
+    "params": {},
+    "text": "Watch time"
+  },
+  {
+    "key": "history.estimated_watch_time",
+    "params": {},
+    "text": "Estimated watch time"
+  },
+  {
+    "key": "history.transcoded",
+    "params": {},
+    "text": "Transcoded"
+  },
+  {
+    "key": "history.time_help",
+    "params": {},
+    "text": "Viewing time is what Jellydash recorded or estimated. The bar shows the furthest playback position. A completion check doesn't mean the full runtime was recorded."
+  },
+  {
+    "key": "history.export_close",
+    "params": {},
+    "text": "Close History export"
+  },
+  {
+    "key": "history.export_heading",
+    "params": {},
+    "text": "History export"
+  },
+  {
+    "key": "history.export_choose",
+    "params": {},
+    "text": "Choose what to export"
+  },
+  {
+    "key": "history.export_description",
+    "params": {},
+    "text": "Pick the plays you want. The CSV includes every match, not only the page currently on screen."
+  },
+  {
+    "key": "history.export_search",
+    "params": {},
+    "text": "Title, user, client or device"
+  },
+  {
+    "key": "history.period",
+    "params": {},
+    "text": "Time period"
+  },
+  {
+    "key": "history.current_view",
+    "params": {},
+    "text": "Current view"
+  },
+  {
+    "key": "history.days_7",
+    "params": {},
+    "text": "7 days"
+  },
+  {
+    "key": "history.days_30",
+    "params": {},
+    "text": "30 days"
+  },
+  {
+    "key": "history.recent_plays",
+    "params": {},
+    "text": "Recent plays"
+  },
+  {
+    "key": "history.everything",
+    "params": {},
+    "text": "Everything"
+  },
+  {
+    "key": "history.checking_matches",
+    "params": {},
+    "text": "Checking matching plays…"
+  },
+  {
+    "key": "history.filters_complete",
+    "params": {},
+    "text": "Filters apply to the complete History."
+  },
+  {
+    "key": "history.choose_all",
+    "params": {},
+    "text": "Choose all History"
+  },
+  {
+    "key": "history.download_csv",
+    "params": {},
+    "text": "Download CSV"
+  },
+  {
+    "key": "history.cancel",
+    "params": {},
+    "text": "Cancel"
+  },
+  {
+    "key": "history.export_download",
+    "params": {},
+    "text": "History export download"
+  },
+  {
+    "key": "history.page_of",
+    "params": {
+      "page": "number",
+      "pages": "number"
+    },
+    "text": "Page {page} of {pages}",
+    "note": "Numbered History pager."
+  },
+  {
+    "key": "history.scope_filter_remove",
+    "params": {
+      "filter": "text"
+    },
+    "text": "Remove {filter} filter",
+    "note": "Accessible label; filter is a localized metadata filter name."
+  },
+  {
+    "key": "history.scope",
+    "params": {
+      "label": "text",
+      "value": "text"
+    },
+    "text": "{label}: {value}",
+    "note": "A localized scope label and its supplied title or filter value."
+  },
+  {
+    "key": "history.shown_range",
+    "params": {
+      "from": "number",
+      "to": "number",
+      "total": "number"
+    },
+    "text": "Showing {from}–{to} of {total} plays",
+    "note": "History result summary. The total is the filtered result count."
+  },
+  {
+    "key": "history.shown_zero",
+    "params": {
+      "total": "number"
+    },
+    "text": "Showing 0 of {total} plays",
+    "note": "History result summary when no rows are shown."
+  },
+  {
+    "key": "history.range_of",
+    "params": {
+      "from": "number",
+      "to": "number",
+      "total": "number"
+    },
+    "text": "{from}–{to} of {total}",
+    "note": "Compact footer showing current result range and filtered total."
+  },
+  {
+    "key": "history.zero_of",
+    "params": {
+      "total": "number"
+    },
+    "text": "0 of {total}",
+    "note": "Compact footer when no rows are shown."
+  },
+  {
+    "key": "history.time",
+    "params": {},
+    "text": "Time"
+  },
+  {
+    "key": "history.item",
+    "params": {},
+    "text": "Item"
+  },
+  {
+    "key": "history.device",
+    "params": {},
+    "text": "Device"
+  },
+  {
+    "key": "history.viewing_time",
+    "params": {},
+    "text": "Viewing time"
+  },
+  {
+    "key": "history.playback",
+    "params": {},
+    "text": "Playback"
+  },
+  {
+    "key": "history.playback_details",
+    "params": {},
+    "text": "Playback details"
+  },
+  {
+    "key": "history.position_accessible",
+    "params": {},
+    "text": "Furthest playback position"
+  },
+  {
+    "key": "history.position_unavailable",
+    "params": {},
+    "text": "Position unavailable"
+  },
+  {
+    "key": "history.marked_complete",
+    "params": {},
+    "text": "Marked complete"
+  },
+  {
+    "key": "history.completion_help",
+    "params": {},
+    "text": "Completion is separate from recorded viewing time."
+  },
+  {
+    "key": "history.export_none",
+    "params": {},
+    "text": "No plays match these choices"
+  },
+  {
+    "key": "history.export_count_error",
+    "params": {},
+    "text": "Could not count matching plays."
+  },
+  {
+    "key": "history.export_requested",
+    "params": {},
+    "text": "Download requested. Your browser will save the CSV when it is ready."
+  },
+  {
+    "key": "history.export_expired",
+    "params": {},
+    "text": "The export session expired or the download could not start."
+  },
+  {
+    "key": "history.export_failed",
+    "params": {},
+    "text": "Could not prepare the History export."
+  },
+  {
+    "key": "history.import_section",
+    "params": {},
+    "text": "Import play history"
+  },
+  {
+    "key": "history.import_section_help",
+    "params": {},
+    "text": "Restore a Jellydash backup or bring your old Playback Reporting history with you. Jellydash checks the file before anything is written."
+  },
+  {
+    "key": "history.import_native_help",
+    "params": {},
+    "text": "Restore or move History"
+  },
+  {
+    "key": "history.import_native",
+    "params": {},
+    "text": "Native"
+  },
+  {
+    "key": "history.import_choose_csv",
+    "params": {},
+    "text": "Choose History CSV"
+  },
+  {
+    "key": "history.import_drop_here",
+    "params": {},
+    "text": "or drop it here"
+  },
+  {
+    "key": "history.import_plugin_help",
+    "params": {},
+    "text": "Bring older Jellyfin or Emby history"
+  },
+  {
+    "key": "history.import_choose_plugin",
+    "params": {},
+    "text": "Choose plugin backup"
+  },
+  {
+    "key": "history.import_plugin_format",
+    "params": {},
+    "text": "TSV or SQLite database"
+  },
+  {
+    "key": "history.import_or",
+    "params": {},
+    "text": "or"
+  },
+  {
+    "key": "history.import_server_plugin",
+    "params": {},
+    "text": "Import from server plugin"
+  },
+  {
+    "key": "history.import_reimport_help",
+    "params": {},
+    "text": "Re-importing skips plays already in Jellydash. Imported plays never trigger notifications. Uploads must be 20 MB or smaller."
+  },
+  {
+    "key": "history.import_close",
+    "params": {},
+    "text": "Close import history"
+  },
+  {
+    "key": "history.import_heading",
+    "params": {},
+    "text": "History import"
+  },
+  {
+    "key": "history.import_existing_question",
+    "params": {},
+    "text": "Import existing playback history?"
+  },
+  {
+    "key": "history.import_plugin_description",
+    "params": {},
+    "text": "The Playback Reporting plugin is still installed. Jellydash can copy that history so History and Statistics are not empty. Imported plays never trigger notifications."
+  },
+  {
+    "key": "history.import_preparing",
+    "params": {},
+    "text": "Preparing…"
+  },
+  {
+    "key": "history.import_not_now",
+    "params": {},
+    "text": "Not now"
+  },
+  {
+    "key": "history.import_show_progress",
+    "params": {},
+    "text": "Show import progress"
+  },
+  {
+    "key": "history.import_show_result",
+    "params": {},
+    "text": "Show import result"
+  },
+  {
+    "key": "history.import_checking",
+    "params": {},
+    "text": "Checking the import…"
+  },
+  {
+    "key": "history.import_counting",
+    "params": {},
+    "text": "Jellydash is counting the plays before asking you to confirm."
+  },
+  {
+    "key": "history.import_running",
+    "params": {},
+    "text": "Importing history…"
+  },
+  {
+    "key": "history.import_running_help",
+    "params": {},
+    "text": "Jellydash is restoring the selected history. Keep this page open. You can hide this progress panel."
+  },
+  {
+    "key": "history.import_complete",
+    "params": {},
+    "text": "Import complete"
+  },
+  {
+    "key": "history.import_failed",
+    "params": {},
+    "text": "Could not import"
+  },
+  {
+    "key": "history.import_analysis_failed",
+    "params": {},
+    "text": "Could not analyze the import."
+  },
+  {
+    "key": "history.import_empty",
+    "params": {},
+    "text": "No plays to import"
+  },
+  {
+    "key": "history.import_empty_help",
+    "params": {},
+    "text": "Jellydash didn't find any plays to import."
+  },
+  {
+    "key": "history.import_up_to_date",
+    "params": {},
+    "text": "History is already up to date"
+  },
+  {
+    "key": "history.import_no_new",
+    "params": {},
+    "text": "No new plays to import"
+  },
+  {
+    "key": "history.import_no_duplicates",
+    "params": {},
+    "text": "Nothing already in History will be duplicated."
+  },
+  {
+    "key": "history.import_no_notifications",
+    "params": {},
+    "text": "Imported plays never trigger notifications."
+  },
+  {
+    "key": "history.import_choose_csv_first",
+    "params": {},
+    "text": "Choose a Jellydash History CSV first."
+  },
+  {
+    "key": "history.import_choose_backup_first",
+    "params": {},
+    "text": "Drop a Playback Reporting TSV backup or playback_reporting.db first."
+  },
+  {
+    "key": "history.import_failed_generic",
+    "params": {},
+    "text": "Could not import."
+  },
+  {
+    "key": "history.close",
+    "params": {},
+    "text": "Close"
+  },
+  {
+    "key": "history.hide_progress",
+    "params": {},
+    "text": "Hide progress"
+  },
+  {
+    "key": "history.position",
+    "params": {
+      "percent": "number"
+    },
+    "text": "Position {percent}%",
+    "note": "Furthest playback position, which is not the recorded viewing time."
+  },
+  {
+    "key": "history.details_for",
+    "params": {
+      "title": "text",
+      "user": "text",
+      "time": "text"
+    },
+    "text": "Playback details for {title}, {user} at {time}",
+    "note": "Accessible playback details label; title and user are supplied data."
+  },
+  {
+    "key": "history.import_http_error",
+    "params": {
+      "status": "number"
+    },
+    "text": "Could not import. The server returned HTTP {status}.",
+    "note": "HTTP response status for an import failure."
+  },
+  {
+    "key": "history.import_checked",
+    "params": {
+      "processed": "number",
+      "total": "number"
+    },
+    "text": "{processed} of {total} plays checked",
+    "note": "Progress of the import scan."
+  },
+  {
+    "key": "history.import_result",
+    "params": {
+      "count": "number"
+    },
+    "note": "Import result count.",
+    "plural": "count",
+    "forms": {
+      "one": "Imported {count} play.",
+      "other": "Imported {count} plays."
+    }
+  },
+  {
+    "key": "history.import_skipped",
+    "params": {
+      "count": "number"
+    },
+    "text": "{count} will be skipped (already present or excluded).",
+    "note": "Preview count of rows skipped."
+  },
+  {
+    "key": "history.import_conflicts",
+    "params": {
+      "count": "number"
+    },
+    "text": "{count} need review and will not be imported.",
+    "note": "Preview count of conflicting rows."
+  },
+  {
+    "key": "history.import_unresolved",
+    "params": {
+      "count": "number"
+    },
+    "text": "{count} without Jellyfin runtime.",
+    "note": "Count imported without a Jellyfin runtime."
+  },
+  {
+    "key": "history.import_backup_count",
+    "params": {
+      "count": "number"
+    },
+    "note": "Count in a Jellydash CSV backup.",
+    "plural": "count",
+    "forms": {
+      "one": "This Jellydash backup contains {count} play.",
+      "other": "This Jellydash backup contains {count} plays."
+    }
+  },
+  {
+    "key": "history.import_plugin_count",
+    "params": {
+      "count": "number"
+    },
+    "note": "Count in the server plugin.",
+    "plural": "count",
+    "forms": {
+      "one": "Jellydash found {count} play in Playback Reporting.",
+      "other": "Jellydash found {count} plays in Playback Reporting."
+    }
+  },
+  {
+    "key": "history.import_database_count",
+    "params": {
+      "count": "number"
+    },
+    "note": "Count in uploaded database.",
+    "plural": "count",
+    "forms": {
+      "one": "This database contains {count} play.",
+      "other": "This database contains {count} plays."
+    }
+  },
+  {
+    "key": "history.import_file_count",
+    "params": {
+      "count": "number"
+    },
+    "note": "Count in uploaded backup.",
+    "plural": "count",
+    "forms": {
+      "one": "This backup contains {count} play.",
+      "other": "This backup contains {count} plays."
+    }
+  },
+  {
+    "key": "history.import_already_present",
+    "params": {
+      "count": "number"
+    },
+    "note": "Native backup is already up to date.",
+    "plural": "count",
+    "forms": {
+      "one": "All {count} play in this backup are already present.",
+      "other": "All {count} plays in this backup are already present."
+    }
+  },
+  {
+    "key": "history.import_action",
+    "params": {
+      "count": "number"
+    },
+    "note": "Import confirmation button.",
+    "plural": "count",
+    "forms": {
+      "one": "Import {count} play",
+      "other": "Import {count} plays"
+    }
+  },
+  {
+    "key": "history.import_question",
+    "params": {
+      "count": "number"
+    },
+    "note": "Import confirmation heading.",
+    "plural": "count",
+    "forms": {
+      "one": "Import {count} play?",
+      "other": "Import {count} plays?"
+    }
+  },
+  {
+    "key": "history.export_ready",
+    "params": {
+      "count": "number"
+    },
+    "plural": "count",
+    "forms": {
+      "one": "{count} play is ready to export",
+      "other": "{count} plays are ready to export"
+    },
+    "note": "Count of matching plays ready to export."
+  },
+  {
+    "key": "history.csv_unreadable",
+    "params": {},
+    "text": "Could not read the Jellydash History CSV.",
+    "note": "Native History CSV import validation; column is the canonical CSV header."
+  },
+  {
+    "key": "history.csv_missing_header",
+    "params": {},
+    "text": "The CSV does not contain a header row.",
+    "note": "Native History CSV import validation; column is the canonical CSV header."
+  },
+  {
+    "key": "history.csv_unsupported_header",
+    "params": {},
+    "text": "This is not a supported Jellydash History CSV.",
+    "note": "Native History CSV import validation; column is the canonical CSV header."
+  },
+  {
+    "key": "history.csv_size",
+    "params": {},
+    "text": "The CSV is empty or larger than 20 MB.",
+    "note": "Native History CSV import validation; column is the canonical CSV header."
+  },
+  {
+    "key": "history.import_application_error",
+    "params": {},
+    "text": "History import failed. Check the application log for details.",
+    "note": "Native History CSV import validation; column is the canonical CSV header."
+  },
+  {
+    "key": "history.csv_columns",
+    "params": {
+      "row": "number"
+    },
+    "text": "CSV row {row} has the wrong number of columns.",
+    "note": "Native History CSV import validation; column is the canonical CSV header."
+  },
+  {
+    "key": "history.csv_duplicate",
+    "params": {
+      "row": "number"
+    },
+    "text": "CSV row {row} duplicates an earlier play.",
+    "note": "Native History CSV import validation; column is the canonical CSV header."
+  },
+  {
+    "key": "history.csv_version",
+    "params": {
+      "row": "number"
+    },
+    "text": "CSV row {row} uses an unsupported History format version.",
+    "note": "Native History CSV import validation; column is the canonical CSV header."
+  },
+  {
+    "key": "history.csv_timezone",
+    "params": {
+      "row": "number"
+    },
+    "text": "CSV row {row} has an invalid timezone.",
+    "note": "Native History CSV import validation; column is the canonical CSV header."
+  },
+  {
+    "key": "history.csv_overlong",
+    "params": {
+      "row": "number",
+      "column": "text"
+    },
+    "text": "CSV row {row} has an overlong {column} value.",
+    "note": "Native History CSV import validation; column is the canonical CSV header."
+  },
+  {
+    "key": "history.csv_identity",
+    "params": {
+      "row": "number"
+    },
+    "text": "CSV row {row} is missing its play identity.",
+    "note": "Native History CSV import validation; column is the canonical CSV header."
+  },
+  {
+    "key": "history.csv_epoch_without_column",
+    "params": {
+      "row": "number",
+      "column": "text"
+    },
+    "text": "CSV row {row} has an epoch without its {column} value.",
+    "note": "Native History CSV import validation; column is the canonical CSV header."
+  },
+  {
+    "key": "history.csv_value",
+    "params": {
+      "row": "number",
+      "column": "text"
+    },
+    "text": "CSV row {row} has an invalid {column} value.",
+    "note": "Native History CSV import validation; column is the canonical CSV header."
+  },
+  {
+    "key": "history.csv_epoch_mismatch",
+    "params": {
+      "row": "number",
+      "column": "text"
+    },
+    "text": "CSV row {row} has an epoch that does not match {column}.",
+    "note": "Native History CSV import validation; column is the canonical CSV header."
+  },
+  {
+    "key": "history.csv_ambiguous_time",
+    "params": {
+      "row": "number",
+      "column": "text"
+    },
+    "text": "CSV row {row} has an ambiguous {column} during a clock change. Restore using the source timezone; this older timestamp has no UTC offset.",
+    "note": "Native History CSV import validation; column is the canonical CSV header."
+  },
+  {
+    "key": "history.csv_reasons",
+    "params": {
+      "row": "number"
+    },
+    "text": "CSV row {row} has invalid transcode reasons.",
+    "note": "Native History CSV import validation; column is the canonical CSV header."
+  },
+  {
+    "key": "history.scope_codec",
+    "params": {},
+    "text": "Source video codec"
+  },
+  {
+    "key": "history.scope_reason",
+    "params": {},
+    "text": "Transcoding reason"
+  },
+  {
+    "key": "history.position_95",
+    "params": {},
+    "text": "At least 95% position"
+  },
+  {
+    "key": "history.direct_short",
+    "params": {},
+    "text": "Direct"
+  },
+  {
+    "key": "history.music_video",
+    "params": {},
+    "text": "Music video"
+  },
+  {
+    "key": "history.poster_review_action",
+    "params": {},
+    "text": "Review posters in Settings"
+  },
+  {
+    "key": "history.import_interrupted",
+    "params": {},
+    "text": "Import progress was interrupted. Check History before trying again."
+  },
+  {
+    "key": "history.import_plugin_broken_before",
+    "params": {},
+    "text": "Playback Reporting v17 crashes on Jellyfin 10.11.9+. Catalog v18 is still unpublished"
+  },
+  {
+    "key": "history.import_plugin_broken_after",
+    "params": {},
+    "text": "Drop a TSV backup instead."
+  },
+  {
+    "key": "history.duration_recorded",
+    "params": {
+      "duration": "text"
+    },
+    "text": "{duration} recorded",
+    "note": "Recorded viewing duration."
+  },
+  {
+    "key": "history.duration_estimated",
+    "params": {
+      "duration": "text"
+    },
+    "text": "{duration} estimated",
+    "note": "Estimated viewing duration."
+  },
+  {
+    "key": "history.day_summary",
+    "params": {
+      "plays": "text",
+      "duration": "text"
+    },
+    "text": "{plays} - {duration}",
+    "note": "Day heading combines formatted count and duration."
+  },
+  {
+    "key": "history.import_progress_conflicts",
+    "params": {
+      "count": "number"
+    },
+    "text": "{count} need review.",
+    "note": "Conflicts during import."
+  },
+  {
+    "key": "history.import_result_skipped",
+    "params": {
+      "count": "number"
+    },
+    "text": "Skipped {count}.",
+    "note": "Number skipped after import."
+  },
+  {
+    "key": "history.import_result_conflicts",
+    "params": {
+      "count": "number"
+    },
+    "text": "{count} need review and were not imported.",
+    "note": "Conflicts excluded from import."
+  },
+  {
+    "key": "history.import_csv_skipped",
+    "params": {
+      "count": "number"
+    },
+    "text": "{count} already present will be skipped.",
+    "note": "Existing plays in a native CSV preview."
+  },
+  {
+    "key": "history.play_count",
+    "params": {
+      "count": "number"
+    },
+    "plural": "count",
+    "forms": {
+      "one": "{count} play",
+      "other": "{count} plays"
+    },
+    "note": "Number of recorded plays in a History day group."
+  },
+  {
+    "key": "history.poster_notice",
+    "params": {
+      "count": "number"
+    },
+    "plural": "count",
+    "forms": {
+      "one": "{count} poster match needs your help.",
+      "other": "{count} poster matches need your help."
+    },
+    "note": "Poster matches requiring user review."
+  },
+  {
+    "key": "history.import_found",
+    "params": {
+      "count": "number"
+    },
+    "plural": "count",
+    "forms": {
+      "one": "Found {count} play.",
+      "other": "Found {count} plays."
+    },
+    "note": "Count found during import preview."
+  },
+  {
+    "key": "history.plugin_file_size",
+    "params": {},
+    "text": "The file is empty or larger than 20 MB.",
+    "note": "Playback Reporting import validation; identifiers such as table names remain unchanged."
+  },
+  {
+    "key": "history.plugin_file_unreadable",
+    "params": {},
+    "text": "Could not read the Playback Reporting file.",
+    "note": "Playback Reporting import validation; identifiers such as table names remain unchanged."
+  },
+  {
+    "key": "history.plugin_sqlite_required",
+    "params": {},
+    "text": "The PHP sqlite3 extension is required to import a Playback Reporting database.",
+    "note": "Playback Reporting import validation; identifiers such as table names remain unchanged."
+  },
+  {
+    "key": "history.plugin_database_unreadable",
+    "params": {},
+    "text": "Playback Reporting database file is not readable.",
+    "note": "Playback Reporting import validation; identifiers such as table names remain unchanged."
+  },
+  {
+    "key": "history.plugin_missing_table",
+    "params": {},
+    "text": "This SQLite file has no PlaybackActivity table.",
+    "note": "Playback Reporting import validation; identifiers such as table names remain unchanged."
+  },
+  {
+    "key": "history.plugin_no_rows",
+    "params": {},
+    "text": "No playback rows found. Use a Playback Reporting TSV backup or playback_reporting.db.",
+    "note": "Playback Reporting import validation; identifiers such as table names remain unchanged."
+  },
+  {
+    "key": "history.plugin_users_unresolved",
+    "params": {},
+    "text": "Playback Reporting import stopped: user names could not be resolved while ignored users are configured. Check the Jellyfin /Users connection and retry.",
+    "note": "Playback Reporting import validation; identifiers such as table names remain unchanged."
+  },
+  {
+    "key": "history.plugin_metadata_limit",
+    "params": {
+      "field": "text",
+      "limit": "number"
+    },
+    "text": "A Playback Reporting {field} exceeds the History limit of {limit} characters.",
+    "note": "Playback Reporting import validation; identifiers such as table names remain unchanged."
+  },
+  {
+    "key": "history.plugin_field_item_title",
+    "params": {},
+    "text": "item title",
+    "note": "Display label for an oversized Playback Reporting item title."
+  },
+  {
+    "key": "history.plugin_field_series_title",
+    "params": {},
+    "text": "series title",
+    "note": "Display label for an oversized Playback Reporting series title."
+  },
+  {
+    "key": "history.export_method",
+    "params": {},
+    "text": "Method not allowed."
+  },
+  {
+    "key": "history.export_count_failed",
+    "params": {},
+    "text": "Could not count matching History plays."
+  },
+  {
+    "key": "history.export_write_failed",
+    "params": {},
+    "text": "Could not export History."
+  }
+]

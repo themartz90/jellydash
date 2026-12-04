@@ -1,0 +1,56 @@
+[
+    {
+        "key": "login.title",
+        "status": "draft",
+        "text": "Anmelden | Jellydash",
+        "source": "sha256:ba6a05425f0b069ea8a86c374165b144cebf14dedfbf2fdb7d4e04671095c10c"
+    },
+    {
+        "key": "login.heading",
+        "status": "draft",
+        "text": "Bei deinem Dashboard anmelden",
+        "source": "sha256:6f1a6bd732da99859203d518384f4f8eb0eb1eb0d3bf6226e3c4f35add36d9f9"
+    },
+    {
+        "key": "login.no_users",
+        "status": "draft",
+        "text": "Es wurde noch kein Benutzerkonto erstellt. Setze AUTH_ADMIN_USER und AUTH_ADMIN_PASSWORD in .env und verwende ein Passwort mit mindestens 8 Zeichen. Erstelle anschließend den Container neu. Wenn das Konto weiterhin nicht erstellt wird, prüfe die Containerprotokolle.",
+        "source": "sha256:2c40ecb13f525a1e3bb3877d3e4738f4ca2eeac12ff4c57b12d7a59b62ab04bc"
+    },
+    {
+        "key": "login.username",
+        "status": "draft",
+        "text": "Benutzername",
+        "source": "sha256:943a0d76338b7cf827d3d100a3a1b5162f9f520d0aad4895068f3748378d2f7e"
+    },
+    {
+        "key": "login.password",
+        "status": "draft",
+        "text": "Passwort",
+        "source": "sha256:146dbeec825a2f78be7644cc276ed90d10626c954f7f439aa2dbdf15447ebaef"
+    },
+    {
+        "key": "login.remember",
+        "status": "draft",
+        "text": "Angemeldet bleiben",
+        "source": "sha256:efbb4670888ff8dfac785d34970894dc2b0d4bb6db8a248bbf48ff8952877f6f"
+    },
+    {
+        "key": "login.remember_help",
+        "status": "draft",
+        "text": "Auf diesem Gerät bis zu 90 Tage angemeldet bleiben.",
+        "source": "sha256:ca2d4a5330aa4c73d44cf1654d74852900cd9a3bf70c5b070e2949a62aba359a"
+    },
+    {
+        "key": "login.submit",
+        "status": "draft",
+        "text": "Anmelden",
+        "source": "sha256:756d58851843ec9d8b29d80422fe1f4fb8f29e3100ef24bc5fd59b7ec51bf9a5"
+    },
+    {
+        "key": "login.invalid_credentials",
+        "status": "draft",
+        "text": "Ungültiger Benutzername oder ungültiges Passwort.",
+        "source": "sha256:ab68a4f31ab45561585ad1af2e802149dc9ec476e90c43d1a301f974a9dc9c1f"
+    }
+]

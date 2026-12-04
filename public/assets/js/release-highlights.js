@@ -77,7 +77,34 @@
             && payload.links.every(validLink);
     }
 
+    function localized(key, fallback, params) {
+        if (dialog.dataset && dialog.dataset.localized === 'true' && window.JellydashI18n && typeof window.JellydashI18n.t === 'function') {
+            try {
+                const result = window.JellydashI18n.t(key, params || {});
+                if (typeof result === 'string' && result && result !== key) return result;
+            } catch (error) { /* Use canonical English when payloads are unavailable. */ }
+        }
+        return fallback;
+    }
+
+    function translatedCopy(payload) {
+        let source;
+        try { source = JSON.parse(dialog.dataset.releaseSource || 'null'); } catch (error) { return payload; }
+        if (!source || payload.title !== source.title || payload.summary !== source.summary
+            || JSON.stringify(payload.highlights) !== JSON.stringify(source.highlights)
+            || JSON.stringify(payload.links.map((item) => item.label)) !== JSON.stringify(source.labels)) return payload;
+        const prefix = 'release_dialog.v' + payload.version.replace(/\./g, '_') + '_';
+        const keys = ['title', 'summary', ...payload.highlights.map((_, i) => 'highlight_' + (i + 1)), ...payload.links.map((_, i) => 'link_' + (i + 1))];
+        const values = keys.map((key) => source.translations && source.translations[prefix + key]);
+        if (values.some((value) => typeof value !== 'string' || !value)) return payload;
+        let index = 0;
+        return { ...payload, title: values[index++], summary: values[index++],
+            highlights: payload.highlights.map(() => values[index++]),
+            links: payload.links.map((link) => ({ ...link, label: values[index++] })) };
+    }
+
     function render(payload) {
+        payload = translatedCopy(payload);
         versionLabel.textContent = 'Jellydash v' + payload.version;
         title.textContent = payload.title;
         summary.textContent = payload.summary;
@@ -99,7 +126,7 @@
             links.appendChild(link);
         });
 
-        openLabel.textContent = 'See v' + payload.version + ' changes';
+        openLabel.textContent = localized('shell.see_version_changes', 'See v' + payload.version + ' changes', { version: payload.version });
         openButton.hidden = false;
 
         openButton.addEventListener('click', () => {

@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Mk\Framework\Downloads;
 
 use Mk\Framework\Config;
+use Mk\Framework\I18n\Translator;
 use Mk\Framework\Integrations\ConnectionRepository;
 
 /** Builds the public monitor from local records only. */
@@ -17,7 +18,7 @@ final class OverviewService
     }
 
     /** @return array<string,mixed> */
-    public function snapshot(?int $now = null, bool $summary = false): array
+    public function snapshot(?int $now = null, bool $summary = false, ?Translator $translator = null): array
     {
         $now ??= time();
         if (!Feature::enabled()) {
@@ -101,7 +102,7 @@ final class OverviewService
                 'status' => $status, 'last_success_at' => $last, 'speed' => $scopedSpeed,
                 'client_speed' => $rawSpeed, 'outside_speed' => $clientOutside,
                 'speed_complete' => $clientSpeedComplete,
-                'error' => $failed ? (new ProviderException((string) $state['failure_code']))->getMessage() : null,
+                'error' => $failed ? (new ProviderException((string) $state['failure_code']))->messageFor($translator) : null,
                 'partial' => $clientPartial, 'history' => $historyHealth,
             ];
             if (!$connection->enabled) {

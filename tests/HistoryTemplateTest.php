@@ -13,21 +13,21 @@ final class HistoryTemplateTest extends TestCase
 
         $this->assertIsString($template);
         $this->assertStringContainsString(
-            'Showing {{ summary.from }}-{{ summary.to }} of {{ summary.filtered_total }} plays',
+            "t('history.shown_range', {from: summary.from, to: summary.to, total: summary.filtered_total})",
             $template
         );
         $this->assertStringContainsString(
-            '{{ summary.from }}-{{ summary.to }} <small>of {{ summary.filtered_total }}</small>',
+            "t('history.range_of', {from: summary.from, to: summary.to, total: summary.filtered_total})",
             $template
         );
         $this->assertStringContainsString(
-            '0 <small>of {{ summary.filtered_total }}</small>',
+            "t('history.zero_of', {total: summary.filtered_total})",
             $template
         );
         $this->assertStringContainsString('history/_pager.twig', $template);
         $this->assertStringContainsString('href="/settings#import-history"', $template);
-        $this->assertStringContainsString('Import history', $template);
-        $this->assertStringContainsString('Export CSV', $template);
+        $this->assertStringContainsString("t('history.import')", $template);
+        $this->assertStringContainsString("t('history.export_csv')", $template);
         $this->assertStringContainsString('data-history-export-open', $template);
         $this->assertStringContainsString('history/_export_dialog.twig', $template);
         $this->assertStringContainsString('summary.total > 0', $template);
@@ -37,12 +37,12 @@ final class HistoryTemplateTest extends TestCase
         $this->assertStringNotContainsString('history-import.js', $template);
         $this->assertStringContainsString('{% for library in libraries %}', $template);
         $this->assertStringContainsString('{% for client in clients %}', $template);
-        $this->assertStringContainsString('name="method" aria-label="Playback method"', $template);
+        $this->assertStringContainsString('name="method" aria-label="{{ t(\'history.method\') }}"', $template);
         $this->assertStringNotContainsString('option value="Movies"', $template);
-        $this->assertStringContainsString('Watch time', $template);
+        $this->assertStringContainsString("'history.watch_time'", $template);
         $this->assertStringNotContainsString('Watch time shown', $template);
         $this->assertStringContainsString('class="history-media-scope"', $template);
-        $this->assertStringContainsString('aria-label="Remove exact title filter"', $template);
+        $this->assertStringContainsString('aria-label="{{ t(\'history.clear_exact_title\') }}"', $template);
         foreach (['media_type', 'media_id', 'media_item_type', 'media_title', 'media_library'] as $name) {
             $this->assertStringContainsString('name="' . $name . '"', $template);
         }
@@ -50,7 +50,7 @@ final class HistoryTemplateTest extends TestCase
         $empty = file_get_contents(TEMPLATES_DIR . '/history/_empty.twig');
         $this->assertIsString($empty);
         $this->assertStringContainsString('{% if summary.total == 0 %}', $empty);
-        $this->assertStringContainsString('Import existing history', $empty);
+        $this->assertStringContainsString("t('history.import_existing')", $empty);
         $this->assertStringContainsString('href="/settings#import-history"', $empty);
     }
 
@@ -62,7 +62,7 @@ final class HistoryTemplateTest extends TestCase
         $stylesheet = (string) file_get_contents(ROOT_DIR . '/public/assets/css/dashboard.css');
 
         $this->assertStringContainsString('action="/api/history-export.php"', $dialog);
-        $this->assertStringContainsString('every match, not only the page currently on screen', $dialog);
+        $this->assertStringContainsString("t('history.export_description')", $dialog);
         $this->assertStringContainsString('name="search" value="{{ filters.search }}"', $dialog);
         $this->assertStringContainsString('name="user"', $dialog);
         $this->assertStringContainsString('name="library"', $dialog);

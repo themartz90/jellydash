@@ -1,7 +1,21 @@
 (function () {
     'use strict';
 
-    const defaultDetail = 'Select a day to see its watch time and History.';
+    function localImageUrl(value) {
+        if (typeof value !== 'string' || !value.startsWith('/api/image.php?')) return value;
+        try {
+            const url = new URL(value, window.location.href);
+            if (url.origin !== window.location.origin || url.pathname !== '/api/image.php') return value;
+            if (!url.searchParams.has('locale') && document.documentElement?.lang) url.searchParams.set('locale', document.documentElement.lang);
+            return url.pathname + url.search + url.hash;
+        } catch (_) { return value; }
+    }
+
+
+    const tr = (key, fallback, params = {}) => {
+        try { const value = window.JellydashI18n?.t('recap.' + key, params); return value && value !== 'recap.' + key ? value : fallback; } catch (_) { return fallback; }
+    };
+    const defaultDetail = tr('select_day_help', 'Select a day to see its watch time and History.');
     const days = Array.from(document.querySelectorAll('[data-day-detail]'));
     const detail = document.querySelector('[data-chart-detail]');
     const picker = document.querySelector('[data-day-picker]');
@@ -35,7 +49,7 @@
             image.className = 'watcher-avatar-image';
             image.setAttribute('data-avatar-img', '');
             image.alt = '';
-            image.src = entry.avatarUrl;
+            image.src = localImageUrl(entry.avatarUrl);
             avatar.append(image);
         }
 
@@ -48,7 +62,7 @@
             image.height = 42;
             image.loading = 'lazy';
             image.addEventListener('error', () => { image.hidden = true; });
-            image.src = entry.poster;
+            image.src = localImageUrl(entry.poster);
             poster.append(image);
         }
 
@@ -57,7 +71,7 @@
         copy.append(text('strong', '', entry.title), text('small', '', `${entry.user} · ${entry.detail}`));
 
         const duration = text('span', 'recap-day-play-duration', entry.duration);
-        if (entry.estimated) duration.append(text('small', '', 'estimated'));
+        if (entry.estimated) duration.append(text('small', '', tr('estimated_short', 'estimated')));
 
         item.append(text('span', 'recap-day-play-time', entry.time), avatar, poster, copy, duration);
         return item;
@@ -70,9 +84,9 @@
 
     const render = (state) => {
         list.replaceChildren(...state.entries.map(entryElement));
-        more.textContent = 'Load more';
+        more.textContent = tr('load_more', 'Load more');
         more.hidden = !state.hasMore;
-        showStatus(state.entries.length === 0 ? 'No plays to show for this day.' : '');
+        showStatus(state.entries.length === 0 ? tr('no_day_plays', 'No plays to show for this day.') : '');
     };
 
     const request = async (day, page) => {
@@ -80,15 +94,24 @@
         controller = new AbortController();
         const params = new URLSearchParams({ month: panel.dataset.month, day: String(day), page: String(page) });
         if (panel.dataset.viewer) params.set('viewer', panel.dataset.viewer);
-        const response = await fetch(`/api/recap-day.php?${params}`, { headers: { Accept: 'application/json' }, cache: 'no-store', signal: controller.signal });
+        const headers = { Accept: 'application/json' };
+        if (document.documentElement?.lang) headers['X-Jellydash-Locale'] = document.documentElement.lang;
+        let response;
+        try {
+            response = await fetch(`/api/recap-day.php?${params}`, { headers, cache: 'no-store', signal: controller.signal });
+        } catch (error) {
+            if (error?.name === 'AbortError') throw error;
+            throw new Error(tr('offline', 'History for this day could not be loaded. Check your connection and try again.'));
+        }
         const payload = await response.json().catch(() => ({}));
-        if (!response.ok) throw new Error(payload.error || 'History for this day could not be loaded.');
+        if (response.status === 401) throw new Error(tr('auth_expired', 'Session expired. Sign in again.'));
+        if (!response.ok) throw new Error(payload.error || tr('day_load_error', 'History for this day could not be loaded.'));
         return payload;
     };
 
     const load = async (day, page) => {
         more.hidden = true;
-        showStatus(page === 1 ? 'Loading History…' : 'Loading more…');
+        showStatus(page === 1 ? tr('loading_history', 'Loading History…') : tr('loading_more', 'Loading more…'));
         panel.setAttribute('aria-busy', 'true');
         try {
             const payload = await request(day, page);
@@ -104,7 +127,7 @@
         } catch (error) {
             if (error.name === 'AbortError' || selected !== day) return;
             showStatus(error.message);
-            more.textContent = 'Try again';
+            more.textContent = tr('try_again', 'Try again');
             more.hidden = false;
             more.dataset.retryPage = String(page);
         } finally {
@@ -135,7 +158,7 @@
         // Arrow keys can move through several days quickly; only fetch the one they stop on.
         if (delay > 0) {
             more.hidden = true;
-            showStatus('Loading History…');
+            showStatus(tr('loading_history', 'Loading History…'));
             pending = window.setTimeout(() => load(day, 1), delay);
         } else {
             load(day, 1);

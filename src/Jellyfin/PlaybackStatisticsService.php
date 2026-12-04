@@ -83,10 +83,10 @@ final class PlaybackStatisticsService
                 $periodEnd,
                 method: (string) $item['method'],
             );
-            unset($directness['legend'][$index]['method']);
         }
         $codecCounts = $this->counts($rows, 'source_video_codec');
         $reasonCounts = $this->reasonCounts($rows);
+        $reasonSessions = $this->reasonSessionCount($rows);
         $codecs = $this->bars($codecCounts, 'Other codecs', $this->codecMembers($rows));
         foreach ($codecs as &$codec) {
             $codec['href'] = $this->historyUrl($range, $periodStart, $periodEnd, codecs: $codec['members']);
@@ -115,6 +115,15 @@ final class PlaybackStatisticsService
 
         return [
             'range' => $range,
+            'periodStart' => $periodStart?->format('Y-m-d'),
+            'periodLastDay' => $now->format('Y-m-d'),
+            'watchSeconds' => $watchSeconds,
+            'playsRaw' => $plays,
+            'viewersRaw' => count($users),
+            'transcodeRateRaw' => $transcodeRate,
+            'codecCovered' => array_sum($codecCounts),
+            'reasonCovered' => $reasonSessions,
+            'transcodeCount' => $directness['transcode_count'],
             'rangeLabel' => self::RANGES[$range]['label'],
             'ranges' => $this->ranges($range),
             'subLabel' => ($periodStart === null
@@ -164,7 +173,7 @@ final class PlaybackStatisticsService
             'codecCoverage' => $this->codecCoverage(array_sum($codecCounts), $plays),
             'reasons' => $reasons,
             'hasReasonData' => $reasons !== [],
-            'reasonCoverage' => $this->reasonCoverage($this->reasonSessionCount($rows), $directness['transcode_count']),
+            'reasonCoverage' => $this->reasonCoverage($reasonSessions, $directness['transcode_count']),
             'clientsConic' => $clients['conic'],
             'totalSessionsVal' => $this->comma($plays),
             'clientBreakdown' => $clients['breakdown'],
@@ -293,6 +302,7 @@ final class PlaybackStatisticsService
             if (!isset($groups[$key])) {
                 $groups[$key] = [
                     'title' => $title,
+                    'missingTitle' => !$isEpisode && $name === '',
                     'isEpisode' => $isEpisode,
                     'type' => $type,
                     'plays' => 0,
@@ -351,6 +361,7 @@ final class PlaybackStatisticsService
 
             $item = [
                 'title' => (string) $group['title'],
+                'missingTitle' => (bool) $group['missingTitle'],
                 'itemId' => (string) $group['itemId'],
                 'plays' => $plays,
                 'users' => $userCount,
@@ -761,8 +772,12 @@ final class PlaybackStatisticsService
                 'avatarUrl' => $this->avatars()->url((string) $user['user_id']) ?? '',
                 'color' => $color,
                 'watch' => $this->duration($seconds),
+                'watchSeconds' => $seconds,
                 'plays' => $this->comma((int) $user['plays']),
+                'playsRaw' => (int) $user['plays'],
                 'avg' => $this->duration($avgMinutes * 60),
+                'avgSeconds' => $avgMinutes * 60,
+                'missingUser' => !$user['filterable'],
                 'w' => (int) round(($seconds / $max) * 100) . '%',
                 'share' => ($sharePercentages[$groupKey] ?? 0) . '%',
                 'filterable' => (bool) $user['filterable'],
@@ -781,9 +796,10 @@ final class PlaybackStatisticsService
         $clients = [];
 
         foreach ($rows as $row) {
-            $name = (string) ($row['client'] ?? 'Unknown client');
+            $name = (string) ($row['client'] ?? '');
             $key = $name !== '' ? $name : 'Unknown client';
-            $clients[$key] ??= ['name' => $key, 'sessions' => 0, 'transcodes' => 0, 'sec' => 0];
+            $clients[$key] ??= ['name' => $key, 'sessions' => 0, 'transcodes' => 0, 'sec' => 0, 'missingName' => true];
+            $clients[$key]['missingName'] = $clients[$key]['missingName'] && $name === '';
             $clients[$key]['sessions']++;
             $clients[$key]['sec'] += $this->viewingSeconds($row);
             if ((string) $row['play_method'] === 'Transcode') {
@@ -813,27 +829,25 @@ final class PlaybackStatisticsService
             $sharePct = $sessionPercentages[$clientKey] ?? 0;
             $conicSegments[] = ['pct' => $sharePct, 'color' => $color];
 
-            $breakdown[] = ['name' => $client['name'], 'color' => $color, 'pct' => $sharePct . '%', 'sessions' => $this->comma($sessions)];
+            $identity = ['name' => $client['name'], 'missingName' => $client['missingName'], 'color' => $color];
+            $breakdown[] = $identity + ['pct' => $sharePct . '%', 'sessions' => $this->comma($sessions), 'sessionsRaw' => $sessions];
             $ranked[] = [
                 'rank' => str_pad((string) ($index + 1), 2, '0', STR_PAD_LEFT),
-                'name' => $client['name'],
-                'color' => $color,
                 'sessions' => $this->comma($sessions),
+                'sessionsRaw' => $sessions,
                 'w' => (int) round(($sessions / $maxSessions) * 100) . '%',
-            ];
+            ] + $identity;
             $transcode[] = [
-                'name' => $client['name'],
-                'color' => $color,
                 'transcodeVal' => $transcodePct . '% transcoded',
+                'transcodePercent' => $transcodePct,
                 'directPct' => (100 - $transcodePct) . '%',
                 'transcodePctStr' => $transcodePct . '%',
-            ];
+            ] + $identity;
             $usage[] = [
-                'name' => $client['name'],
-                'color' => $color,
                 'watch' => $this->duration((int) $client['sec']),
+                'watchSeconds' => (int) $client['sec'],
                 'w' => (int) round(((int) $client['sec'] / $maxSeconds) * 100) . '%',
-            ];
+            ] + $identity;
             $index++;
         }
 
@@ -1023,7 +1037,7 @@ final class PlaybackStatisticsService
     /**
      * @param array<string, int> $counts
      * @param array<string, list<string>> $members
-     * @return array<int, array{name: string, color: string, pct: string, w: string, count: int, members: list<string>}>
+     * @return array<int, array{name: string, color: string, pct: string, w: string, count: int, members: list<string>, grouped: bool}>
      */
     private function bars(array $counts, string $otherLabel = 'Other', array $members = []): array
     {
@@ -1035,7 +1049,8 @@ final class PlaybackStatisticsService
             $members[$name] ??= [(string) $name];
         }
 
-        if (count($counts) > 7) {
+        $grouped = count($counts) > 7;
+        if ($grouped) {
             $visible = array_slice($counts, 0, 6, true);
             $other = array_sum(array_slice($counts, 6, null, true));
             $otherMembers = isset($visible[$otherLabel]) ? $members[$otherLabel] : [];
@@ -1055,6 +1070,7 @@ final class PlaybackStatisticsService
         foreach ($counts as $name => $count) {
             $bars[] = [
                 'name' => (string) $name,
+                'grouped' => $grouped && $name === $otherLabel,
                 'color' => self::COLORS[$index % count(self::COLORS)],
                 'pct' => ($percentages[$name] ?? 0) . '%',
                 'w' => (int) round(($count / $max) * 100) . '%',
@@ -1069,7 +1085,7 @@ final class PlaybackStatisticsService
 
     /**
      * @param array<int, \Dibi\Row> $rows
-     * @return array<int, array<string, string>>
+     * @return array<int, array<string, int|string>>
      */
     private function trend(array $rows, string $range, \DateTimeImmutable $now): array
     {
@@ -1086,7 +1102,7 @@ final class PlaybackStatisticsService
 
     /**
      * @param array<int, \Dibi\Row> $rows
-     * @return array<int, array<string, string>>
+     * @return array<int, array<string, int|string>>
      */
     private function dayTrend(array $rows, int $days, \DateTimeImmutable $now): array
     {
@@ -1114,7 +1130,7 @@ final class PlaybackStatisticsService
 
     /**
      * @param array<int, \Dibi\Row> $rows
-     * @return array<int, array<string, string>>
+     * @return array<int, array<string, int|string>>
      */
     private function monthTrend(array $rows, \DateTimeImmutable $now): array
     {
@@ -1144,7 +1160,7 @@ final class PlaybackStatisticsService
 
     /**
      * @param array<int, \Dibi\Row> $rows
-     * @return array<int, array<string, string>>
+     * @return array<int, array<string, int|string>>
      */
     private function yearTrend(array $rows): array
     {
@@ -1169,7 +1185,7 @@ final class PlaybackStatisticsService
 
     /**
      * @param array<int|string, array{label: string, periodLabel: string, start: string, end: string, sec: int}> $buckets
-     * @return array<int, array<string, string>>
+     * @return array<int, array<string, int|string>>
      */
     private function trendBars(array $buckets): array
     {
@@ -1177,6 +1193,8 @@ final class PlaybackStatisticsService
 
         return array_values(array_map(fn (array $bucket): array => [
             'label' => $bucket['label'],
+            'date' => $bucket['start'],
+            'seconds' => $bucket['sec'],
             'h' => $bucket['sec'] > 0
                 ? max(4, (int) round(($bucket['sec'] / $max) * 100)) . '%'
                 : '0%',
@@ -1289,53 +1307,53 @@ final class PlaybackStatisticsService
     }
 
     /**
-     * @return array{text: string, color: string}
+     * @return array{text: string, color: string, key: string, change?: int}
      */
     private function delta(int $current, int $previous, string $range, string $label): array
     {
         if ($range === 'all') {
-            return ['text' => $label === 'plays' ? 'lifetime sessions' : 'lifetime total', 'color' => 'rgba(255,255,255,0.42)'];
+            return ['text' => $label === 'plays' ? 'lifetime sessions' : 'lifetime total', 'key' => $label === 'plays' ? 'lifetime_sessions' : 'lifetime_total', 'color' => 'rgba(255,255,255,0.42)'];
         }
 
         if ($current <= 0 && $previous <= 0) {
-            return ['text' => 'no activity this period', 'color' => 'rgba(255,255,255,0.42)'];
+            return ['text' => 'no activity this period', 'key' => 'no_activity_period', 'color' => 'rgba(255,255,255,0.42)'];
         }
 
         if ($previous <= 0) {
-            return ['text' => 'new this period', 'color' => '#46e0b0'];
+            return ['text' => 'new this period', 'key' => 'new_period', 'color' => '#46e0b0'];
         }
 
         $pct = (int) round((($current - $previous) / $previous) * 100);
         $prefix = $pct >= 0 ? '+' : '';
         $period = self::RANGES[$range]['label'];
 
-        return ['text' => $prefix . $pct . '% vs previous ' . strtolower((string) $period), 'color' => $pct >= 0 ? '#46e0b0' : '#f7b955'];
+        return ['text' => $prefix . $pct . '% vs previous ' . strtolower((string) $period), 'key' => 'versus_previous', 'change' => $pct, 'color' => $pct >= 0 ? '#46e0b0' : '#f7b955'];
     }
 
     /**
-     * @return array{text: string, color: string}
+     * @return array{text: string, color: string, key: string, change?: int}
      */
     private function rateDelta(int $current, ?int $previous, string $range): array
     {
         if ($range === 'all') {
-            return ['text' => 'lifetime mix', 'color' => 'rgba(255,255,255,0.42)'];
+            return ['text' => 'lifetime mix', 'key' => 'lifetime_mix', 'color' => 'rgba(255,255,255,0.42)'];
         }
 
         if ($previous === null) {
-            return ['text' => 'no previous data', 'color' => 'rgba(255,255,255,0.42)'];
+            return ['text' => 'no previous data', 'key' => 'no_previous', 'color' => 'rgba(255,255,255,0.42)'];
         }
 
         $diff = $current - $previous;
         if ($diff === 0) {
-            return ['text' => 'unchanged', 'color' => 'rgba(255,255,255,0.42)'];
+            return ['text' => 'unchanged', 'key' => 'unchanged', 'color' => 'rgba(255,255,255,0.42)'];
         }
 
-        return ['text' => ($diff > 0 ? '+' : '') . $diff . ' pts vs previous', 'color' => $diff <= 0 ? '#46e0b0' : '#f7b955'];
+        return ['text' => ($diff > 0 ? '+' : '') . $diff . ' pts vs previous', 'key' => 'points_previous', 'change' => $diff, 'color' => $diff <= 0 ? '#46e0b0' : '#f7b955'];
     }
 
     /**
-     * @param array{text: string, color: string} $delta
-     * @return array<string, string>
+     * @param array{text: string, color: string, key?: string, change?: int} $delta
+     * @return array<string, mixed>
      */
     private function kpi(string $label, string $color, string $value, array $delta, ?string $href = null): array
     {
@@ -1345,6 +1363,9 @@ final class PlaybackStatisticsService
             'value' => $value,
             'delta' => $delta['text'],
             'deltaColor' => $delta['color'],
+            'deltaKey' => $delta['key'] ?? 'unique_viewers_count',
+            'deltaChange' => $delta['change'] ?? null,
+            'isTranscodeRate' => $label === 'Transcode Rate',
         ];
 
         if ($href !== null) {

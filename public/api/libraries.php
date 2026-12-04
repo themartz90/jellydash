@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use Dotenv\Dotenv;
 use Mk\Framework\Config;
+use Mk\Framework\I18n\LocalePreference;
 use Mk\Framework\Jellyfin\LibraryOverviewService;
 use Mk\Framework\Log;
 
@@ -37,8 +38,9 @@ try {
     Log::logException($e);
 
     http_response_code(502);
+    $translator = LocalePreference::apiTranslator();
     echo json_encode([
-        'error' => 'Could not load Jellyfin libraries.',
+        'error' => $translator->textOr('libraries.load_error_title', 'Could not load Jellyfin libraries.'),
         'detail' => Config::isDebug() ? $e->getMessage() : null,
     ], JSON_THROW_ON_ERROR);
 }

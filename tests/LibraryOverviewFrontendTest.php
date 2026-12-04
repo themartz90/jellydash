@@ -10,9 +10,9 @@ final class LibraryOverviewFrontendTest extends TestCase
     {
         $script = (string) file_get_contents(ROOT_DIR . '/public/assets/js/libraries.js');
 
-        $this->assertStringContainsString("stat(library.kind === 'mixed' ? 'Playable Items' : 'Total Items', library.totalFiles)", $script);
+        $this->assertStringContainsString("stat(library.kind === 'mixed' ? t('playable_items'", $script);
         $this->assertStringContainsString('library.playbackAvailable === false', $script);
-        $this->assertStringContainsString("playbackUnavailable ? 'Playback Unavailable'", $script);
+        $this->assertStringContainsString("playbackUnavailable ? t('playback_unavailable'", $script);
         $this->assertStringContainsString('Live item counts are unavailable.', $script);
         $this->assertStringContainsString("payload.partial || payload.stale ? 'warning' : 'ok'", $script);
         $this->assertStringNotContainsString("stat('Total Time', library.totalTime)", $script);
@@ -23,7 +23,7 @@ final class LibraryOverviewFrontendTest extends TestCase
     {
         $template = (string) file_get_contents(ROOT_DIR . '/templates/libraries/index.twig');
 
-        $this->assertStringContainsString("['Libraries', 'Total Items', 'Total Playback', 'Total Plays']", $template);
+        $this->assertStringContainsString("['title', 'total_items', 'total_playback', 'total_plays']", $template);
         $this->assertStringNotContainsString('Storage Used', $template);
     }
 

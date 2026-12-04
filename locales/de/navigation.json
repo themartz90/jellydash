@@ -1,0 +1,116 @@
+[
+    {
+        "key": "navigation.dashboard",
+        "status": "draft",
+        "text": "Dashboard",
+        "source": "sha256:05e8b314d3dcf96a605cafc3a029343f730139fe3a854931f49fec1780c1bffd"
+    },
+    {
+        "key": "navigation.monitor",
+        "status": "draft",
+        "text": "Überwachung",
+        "source": "sha256:b0557e89c18839e8b46184194256f46283592d93c6893f66ca3aed111762f49a"
+    },
+    {
+        "key": "navigation.now_playing",
+        "status": "draft",
+        "text": "Aktuelle Wiedergabe",
+        "source": "sha256:53f4a663ef6947a9238deab820252acca8040c5ea80fe3a6e45b731286c7c03a"
+    },
+    {
+        "key": "navigation.downloads",
+        "status": "draft",
+        "text": "Downloads",
+        "source": "sha256:f8497155c36607291f3a1512a079325015ae08346acab439265912644ea3a990"
+    },
+    {
+        "key": "navigation.history",
+        "status": "draft",
+        "text": "Verlauf",
+        "source": "sha256:9bc51033d0179d3f2c48128ce84a3a147f07c510181f1a629d393a1ad29dc392"
+    },
+    {
+        "key": "navigation.statistics",
+        "status": "draft",
+        "text": "Statistiken",
+        "source": "sha256:505ec4db1886fe8c475b68f097fa05088d71c2e5987dd9ab2a80456499c3d5c9"
+    },
+    {
+        "key": "navigation.libraries",
+        "status": "draft",
+        "text": "Bibliotheken",
+        "source": "sha256:833f676c974b752adb40ca05e5a717e5c8009b0377cc3a723cc95bd99e800214"
+    },
+    {
+        "key": "navigation.server_activity",
+        "status": "draft",
+        "text": "Serveraktivität",
+        "source": "sha256:f4a4171cae4fb8831eac476d5a2d708c84aee195c942a15689a2c90f97e94e7d"
+    },
+    {
+        "key": "navigation.settings",
+        "status": "draft",
+        "text": "Einstellungen",
+        "source": "sha256:055180ebf349a43462962452123f86b6dd5cea1fefca4aa63331b79633e11698"
+    },
+    {
+        "key": "navigation.sign_out",
+        "status": "draft",
+        "text": "Abmelden",
+        "source": "sha256:0b4bb81d6dcc9fb4ace03d51e2b048dd586cd27846071cfe5c9669d5d89ab263"
+    },
+    {
+        "key": "navigation.open_menu",
+        "status": "draft",
+        "text": "Menü öffnen",
+        "source": "sha256:74d302729f9884c99d855231540c0cab5dfc6f15fc9ca4f6a299430ea992d39f"
+    },
+    {
+        "key": "navigation.menu",
+        "status": "draft",
+        "text": "Navigationsmenü",
+        "source": "sha256:f59a5845ba576bab7bc47582ba20c4c85794508238cfe13052d79d836119f05e"
+    },
+    {
+        "key": "navigation.notifications",
+        "status": "draft",
+        "text": "Benachrichtigungen",
+        "source": "sha256:d8a85bb734300e8378bcb0b277baccdff002aa9184807c49557ec6c0ca8e31b9"
+    },
+    {
+        "key": "navigation.playback_notifications",
+        "status": "draft",
+        "text": "Wiedergabebenachrichtigungen",
+        "source": "sha256:4fb27d2f8a98d39387c03ec187583b7f4e71538c553acef344a1900503cc26ac"
+    },
+    {
+        "key": "navigation.system_status",
+        "status": "draft",
+        "text": "Systemstatus",
+        "source": "sha256:7d70196a1a3161626cb43e8033eebfc38c924fc02ad8dfc8a2aa3130d69c69f2"
+    },
+    {
+        "key": "navigation.server_status",
+        "status": "draft",
+        "text": "Serverstatus",
+        "source": "sha256:45daedb83f6d2a08b3b96ebc92e7f116c208114a57c3940eed9786571a4a5f6c"
+    },
+    {
+        "key": "navigation.server",
+        "status": "draft",
+        "text": "Server",
+        "source": "sha256:d66a38f88a6dd14ad00081765418ca5c091af6308bddfbd764f45ac80c01f3d0"
+    },
+    {
+        "key": "navigation.language",
+        "status": "draft",
+        "text": "Sprache",
+        "source": "sha256:ab48a4dd8bb2675e4eb7526616fb526c90c5eb1e9380ea2aa0660359dcebddc9"
+    },
+    {
+        "key": "navigation.apply_language",
+        "status": "draft",
+        "text": "Sprache ändern",
+        "source": "sha256:d4e8a276ca0feb4c2ea277724470cb1dc75a6f9ae71ae47a2da311c041da4977"
+    }
+]

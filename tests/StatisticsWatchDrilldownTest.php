@@ -3,6 +3,9 @@
 declare(strict_types=1);
 
 use Mk\Framework\Database;
+use Mk\Framework\I18n\Catalog;
+use Mk\Framework\I18n\StatisticsPresentation;
+use Mk\Framework\I18n\Translator;
 use Mk\Framework\Jellyfin\HistoryFilters;
 use Mk\Framework\Jellyfin\PlaybackStatisticsService;
 use Mk\Framework\Jellyfin\PlayHistoryRepository;
@@ -32,7 +35,11 @@ final class StatisticsWatchDrilldownTest extends TestCase
             $filters = HistoryFilters::fromQuery($query);
             self::assertSame(1, $repository->historyTotal($filters, $now));
             self::assertSame(120, $repository->historyAggregate($filters, $now)['watch_sec']);
+            $translator = new Translator(new Catalog(ROOT_DIR . '/locales'), 'en', 'UTC');
+            $stats = (new StatisticsPresentation($translator))->overview($stats);
             $twig = new \Twig\Environment(new \Twig\Loader\FilesystemLoader(TEMPLATES_DIR));
+            $twig->addFunction(new \Twig\TwigFunction('t', $translator->text(...)));
+            $twig->addFunction(new \Twig\TwigFunction('locale_number', $translator->number(...)));
             $html = $twig->load('statistics/index.twig')->renderBlock('dashboard_content', ['stats' => $stats]);
             $name = $stats['kpis'][0]['label'] . ': ' . $stats['kpis'][0]['value'];
             self::assertStringContainsString('aria-label="' . $name . '. View plays in History"', $html);

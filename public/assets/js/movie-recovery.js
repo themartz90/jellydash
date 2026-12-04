@@ -1,5 +1,9 @@
 (function () {
     'use strict';
+    var i18n = window.JellydashI18n;
+    var t = (key, fallback, params) => i18n?.tOr?.('movie_recovery.' + key, fallback, params) ?? fallback;
+    var locale = document.documentElement?.lang;
+    var localeHeaders = locale ? { 'X-Jellydash-Locale': locale } : {};
 
     var panel = document.querySelector('[data-movie-recovery]');
     var notice = document.querySelector('[data-movie-recovery-notice]');
@@ -22,6 +26,18 @@
         if (className) element.className = className;
         return element;
     }
+
+    function movieTitle(title, id, removed = false) {
+        if (typeof title === 'string' && title.trim() !== '') return title;
+        const identifier = String(id ?? '');
+        return removed
+            ? t('removed_movie_id', 'Removed movie #' + identifier, { id: identifier })
+            : t('movie_id', 'Movie #' + identifier, { id: identifier });
+    }
+
+    function titleWithYear(title, year) {
+        return year ? title + ' (' + year + ')' : title;
+    }
     function actionButton(label, action, sourceId, targetId) {
         var button = node('button', label, 'settings-secondary-btn');
         button.type = 'button';
@@ -32,32 +48,38 @@
     }
     function emptyPage(list, total, label) {
         if (!total || list.children.length) return;
-        list.appendChild(node('p', 'No ' + label + ' on this page.'));
-        var button = node('button', 'Go to page 1', 'settings-secondary-btn');
+        list.appendChild(node('p', t('empty_page', 'No ' + label + ' on this page.', { list: label })));
+        var button = node('button', t("go_to_page_1", 'Go to page 1'), 'settings-secondary-btn');
         button.type = 'button';
         button.dataset.recoveryPage = '1';
-        button.setAttribute('aria-label', 'Go to page 1 of ' + label);
+        button.setAttribute('aria-label', t('goto_first', 'Go to page 1 of ' + label, { list: label }));
         list.appendChild(button);
     }
+    function requestError(message, status) {
+        return Object.assign(new Error(message), { userMessage: message, status });
+    }
+
     function request(action, data) {
         var controller = new AbortController();
         var timeout = window.setTimeout(function () { controller.abort(); }, 25000);
-        var options = { credentials: 'same-origin', cache: 'no-store', signal: controller.signal };
+        var options = { credentials: 'same-origin', cache: 'no-store', signal: controller.signal, headers: localeHeaders };
         if (action) {
             options.method = 'POST';
-            options.headers = { 'Content-Type': 'application/json', 'X-CSRF-Token': csrf.content };
+            options.headers = { ...localeHeaders, 'Content-Type': 'application/json', 'X-CSRF-Token': csrf.content };
             options.body = JSON.stringify(Object.assign({ action: action }, data || {}));
         }
         return fetch('/api/movie-recovery.php?page=' + page, options).then(function (response) {
             if (response.status === 401 || response.status === 403 || response.status === 419) stopped = true;
-            return response.json().then(function (body) {
+            return response.json().catch(function () {
+                throw requestError(t('response_invalid', 'Movie replacements returned an unreadable response. Try again.'), response.status);
+            }).then(function (body) {
                 if (!response.ok) {
-                    var error = new Error(body.error || 'Movie replacements could not be checked.');
+                    var error = requestError(typeof body?.error === 'string' && body.error ? body.error : t('movie_replacements_could_not_be_checked', 'Movie replacements could not be checked.'));
                     error.status = response.status;
                     throw error;
                 }
                 if (!body || typeof body.state !== 'string' || !Array.isArray(body.suggestions)) {
-                    throw new Error('Movie replacements returned an incomplete response.');
+                    throw requestError(t("movie_replacements_returned_an_incomplete_response", 'Movie replacements returned an incomplete response.'));
                 }
                 return body;
             });
@@ -71,12 +93,15 @@
     function render(data, force) {
         if (notice) {
             notice.hidden = !data.suggestionCount;
-            notice.textContent = data.suggestionCount === 1
+            var count = Number(data.suggestionCount) || 0;
+            var key = 'statistics.movie_recovery_notice';
+            var wording = window.JellydashI18n?.t(key, { count: count });
+            notice.textContent = wording && wording !== key ? wording : count === 1
                 ? 'A removed movie has a possible replacement. Review it in Settings.'
-                : data.suggestionCount + ' removed movies have possible replacements. Review them in Settings.';
+                : count + ' removed movies have possible replacements. Review them in Settings.';
         }
         if (!panel) return;
-        find('status').textContent = data.message || 'Movie replacement checks run automatically.';
+        find('status').textContent = data.message || t("movie_replacement_checks_run_automatically", 'Movie replacement checks run automatically.');
         var signature = JSON.stringify([data.suggestions, data.repairs, data.dismissed, data.page, data.pages,
             data.suggestionCount, data.repairCount, data.dismissedCount]);
         var focusedList = ['suggestions', 'repairs', 'dismissed'].some(function (name) {
@@ -88,59 +113,63 @@
         suggestions.replaceChildren();
         data.suggestions.forEach(function (item) {
             var card = node('article', '', 'movie-recovery-item');
-            card.appendChild(node('h3', item.sourceTitle || 'Removed movie'));
-            card.appendChild(node('p', item.plays + (item.plays === 1 ? ' saved play. Choose the same movie to reconnect it.' : ' saved plays. Choose the same movie to reconnect them.')));
+            const source = titleWithYear(movieTitle(item.sourceTitle, item.sourceId, true), item.sourceYear);
+            card.appendChild(node('h3', source));
+            card.appendChild(node('p', t('saved_plays', item.plays + (item.plays === 1 ? ' saved play. Choose the same movie to reconnect it.' : ' saved plays. Choose the same movie to reconnect them.'), { count: item.plays })));
             item.candidates.forEach(function (candidate) {
                 var row = node('div', '', 'movie-recovery-candidate');
                 var poster = node('img');
                 poster.alt = '';
                 poster.loading = 'lazy';
-                poster.src = '/api/image.php?item=' + encodeURIComponent(candidate.id) + '&type=Primary&maxWidth=120';
+                poster.src = '/api/image.php?item=' + encodeURIComponent(candidate.id) + '&type=Primary&maxWidth=120' + (locale ? '&locale=' + encodeURIComponent(locale) : '');
                 row.appendChild(poster);
                 var copy = node('div');
-                copy.appendChild(node('strong', candidate.title));
+                const title = movieTitle(candidate.title, candidate.id);
+                copy.appendChild(node('strong', title));
                 if (candidate.year) copy.appendChild(node('small', String(candidate.year)));
-                var button = actionButton('Use this movie', 'confirm', item.sourceId, candidate.id);
-                button.setAttribute('aria-label', 'Reconnect ' + (item.sourceTitle || 'removed movie') + ' to ' + candidate.title + (candidate.year ? ' (' + candidate.year + ')' : ''));
+                var button = actionButton(t("use_this_movie", 'Use this movie'), 'confirm', item.sourceId, candidate.id);
+                var target = titleWithYear(title, candidate.year);
+                button.setAttribute('aria-label', t('reconnect_label', 'Reconnect ' + source + ' to ' + target, { source, target }));
                 copy.appendChild(button);
                 row.appendChild(copy);
                 card.appendChild(row);
             });
-            card.appendChild(actionButton('Keep separate', 'dismiss', item.sourceId));
+            card.appendChild(actionButton(t("keep_separate", 'Keep separate'), 'dismiss', item.sourceId));
             suggestions.appendChild(card);
         });
-        emptyPage(suggestions, data.suggestionCount, 'suggestions');
+        emptyPage(suggestions, data.suggestionCount, t('list_suggestions', 'suggestions'));
         var repairs = find('repairs');
         repairs.replaceChildren();
         (data.repairs || []).forEach(function (item) {
             var card = node('article', '', 'movie-recovery-item');
-            card.appendChild(node('h3', item.targetTitle || item.sourceTitle));
-            card.appendChild(node('p', item.automatic ? 'Reconnected automatically. Undo keeps these entries separate until you choose to check them again.' : 'Reconnected after confirmation. Every original play is still saved.'));
-            if (item.needsReview) card.appendChild(node('p', 'New history conflicts with this movie group. Review the mapping before checking again.'));
+            const title = movieTitle(item.targetTitle || item.sourceTitle, item.targetId || item.sourceId);
+            card.appendChild(node('h3', titleWithYear(title, item.targetYear || item.sourceYear)));
+            card.appendChild(node('p', item.automatic ? t("reconnected_automatically_undo_keeps_these_entries_separate", 'Reconnected automatically. Undo keeps these entries separate until you choose to check them again.') : t("reconnected_after_confirmation_every_original_play_is", 'Reconnected after confirmation. Every original play is still saved.')));
+            if (item.needsReview) card.appendChild(node('p', t("new_history_conflicts_with_this_movie_group", 'New history conflicts with this movie group. Review the mapping before checking again.')));
             if (item.undoMode === 'remove') {
-                card.appendChild(node('p', 'The previous group was not recorded. Removing this mapping keeps other mappings as they are.'));
+                card.appendChild(node('p', t("the_previous_group_was_not_recorded_removing", 'The previous group was not recorded. Removing this mapping keeps other mappings as they are.')));
             }
-            card.appendChild(actionButton(item.undoMode === 'remove' ? 'Remove mapping' : 'Undo', item.undoMode === 'remove' ? 'remove' : 'undo', item.sourceId, item.undoMode === 'remove' ? item.targetId : null));
+            card.appendChild(actionButton(item.undoMode === 'remove' ? t("remove_mapping", 'Remove mapping') : t("undo", 'Undo'), item.undoMode === 'remove' ? 'remove' : 'undo', item.sourceId, item.undoMode === 'remove' ? item.targetId : null));
             repairs.appendChild(card);
         });
-        emptyPage(repairs, data.repairCount, 'reconnected movies');
+        emptyPage(repairs, data.repairCount, t('list_repairs', 'reconnected movies'));
         find('repairs-wrap').hidden = !data.repairCount;
-        find('repairs-label').textContent = 'Reconnected movies (' + (data.repairCount || 0) + ')';
+        find('repairs-label').textContent = t('reconnected_count', 'Reconnected movies (' + (data.repairCount || 0) + ')', { count: data.repairCount || 0 });
         var dismissed = find('dismissed');
         dismissed.replaceChildren();
         (data.dismissed || []).forEach(function (item) {
             var card = node('article', '', 'movie-recovery-item');
-            card.appendChild(node('h3', item.sourceTitle || 'Removed movie'));
-            card.appendChild(actionButton('Check again', 'resume', item.sourceId));
+            card.appendChild(node('h3', titleWithYear(movieTitle(item.sourceTitle, item.sourceId, true), item.sourceYear)));
+            card.appendChild(actionButton(t("check_again", 'Check again'), 'resume', item.sourceId));
             dismissed.appendChild(card);
         });
-        emptyPage(dismissed, data.dismissedCount, 'kept-separate movies');
+        emptyPage(dismissed, data.dismissedCount, t('list_dismissed', 'kept-separate movies'));
         find('dismissed-wrap').hidden = !data.dismissedCount;
-        find('dismissed-label').textContent = 'Kept separate (' + (data.dismissedCount || 0) + ')';
+        find('dismissed-label').textContent = t('kept_separate_count', 'Kept separate (' + (data.dismissedCount || 0) + ')', { count: data.dismissedCount || 0 });
         page = data.page || 1;
         pages = data.pages || 1;
         find('pager').hidden = data.pages <= 1;
-        find('page').textContent = 'Page ' + page + ' of ' + (data.pages || 1);
+        find('page').textContent = t('page', 'Page ' + page + ' of ' + pages, { page, pages });
         find('prev').disabled = page <= 1;
         find('next').disabled = page >= data.pages;
     }
@@ -148,7 +177,7 @@
         if (!panel) return;
         var message = find('error');
         message.hidden = false;
-        message.textContent = error.name === 'AbortError' ? 'The check took too long. It will retry automatically.' : error.message;
+        message.textContent = error.name === 'AbortError' ? t("the_check_took_too_long_it_will", 'The check took too long. It will retry automatically.') : error.userMessage || t('movie_replacements_could_not_be_checked', 'Movie replacements could not be checked.');
     }
     function schedule(delay) {
         window.clearTimeout(timer);

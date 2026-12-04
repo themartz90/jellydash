@@ -1,0 +1,116 @@
+[
+  {
+    "key": "navigation.dashboard",
+    "params": {},
+    "text": "Dashboard",
+    "note": "Accessible name of the sidebar navigation."
+  },
+  {
+    "key": "navigation.monitor",
+    "params": {},
+    "text": "Monitor",
+    "note": "Sidebar section heading."
+  },
+  {
+    "key": "navigation.now_playing",
+    "params": {},
+    "text": "Now Playing",
+    "note": "Sidebar destination; counts server-wide playback."
+  },
+  {
+    "key": "navigation.downloads",
+    "params": {},
+    "text": "Downloads",
+    "note": "Conditional sidebar destination."
+  },
+  {
+    "key": "navigation.history",
+    "params": {},
+    "text": "History",
+    "note": "Sidebar destination."
+  },
+  {
+    "key": "navigation.statistics",
+    "params": {},
+    "text": "Statistics",
+    "note": "Sidebar destination."
+  },
+  {
+    "key": "navigation.libraries",
+    "params": {},
+    "text": "Libraries",
+    "note": "Sidebar destination."
+  },
+  {
+    "key": "navigation.server_activity",
+    "params": {},
+    "text": "Server Activity",
+    "note": "Conditional sidebar destination."
+  },
+  {
+    "key": "navigation.settings",
+    "params": {},
+    "text": "Settings",
+    "note": "Sidebar destination and accessible name without poster warning."
+  },
+  {
+    "key": "navigation.sign_out",
+    "params": {},
+    "text": "Sign out",
+    "note": "Sidebar logout button."
+  },
+  {
+    "key": "navigation.open_menu",
+    "params": {},
+    "text": "Open menu",
+    "note": "Accessible name of mobile navigation toggle."
+  },
+  {
+    "key": "navigation.menu",
+    "params": {},
+    "text": "Navigation menu",
+    "note": "Accessible name of mobile navigation drawer, currently set in JavaScript."
+  },
+  {
+    "key": "navigation.notifications",
+    "params": {},
+    "text": "Notifications",
+    "note": "Sidebar push control title; dynamic state is separate."
+  },
+  {
+    "key": "navigation.playback_notifications",
+    "params": {},
+    "text": "Playback notifications",
+    "note": "Accessible name of mobile push control; dynamic behavior is separate."
+  },
+  {
+    "key": "navigation.system_status",
+    "params": {},
+    "text": "System status",
+    "note": "Sidebar destination label; dynamic status is separate."
+  },
+  {
+    "key": "navigation.server_status",
+    "params": {},
+    "text": "Server status",
+    "note": "Accessible name of server status widget; dynamic state is separate."
+  },
+  {
+    "key": "navigation.server",
+    "params": {},
+    "text": "Server",
+    "note": "Server status widget heading."
+  },
+  {
+    "key": "navigation.language",
+    "params": {},
+    "text": "Language",
+    "note": "Proposed visible label for language selector in login and shell."
+  },
+  {
+    "key": "navigation.apply_language",
+    "params": {},
+    "text": "Change language",
+    "note": "Proposed submit button if the language control needs one."
+  }
+]

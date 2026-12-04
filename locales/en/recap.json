@@ -1,0 +1,489 @@
+[
+  {
+    "key": "recap.title",
+    "params": {},
+    "text": "Monthly recap"
+  },
+  {
+    "key": "recap.subtitle",
+    "params": {},
+    "text": "Your viewing, one month at a time."
+  },
+  {
+    "key": "recap.completed_month",
+    "params": {},
+    "text": "Completed month"
+  },
+  {
+    "key": "recap.viewing_activity",
+    "params": {},
+    "text": "Viewing activity"
+  },
+  {
+    "key": "recap.show_recap",
+    "params": {},
+    "text": "Show recap"
+  },
+  {
+    "key": "recap.export_png",
+    "params": {},
+    "text": "Export PNG"
+  },
+  {
+    "key": "recap.empty_title",
+    "params": {},
+    "text": "No viewing history for this month"
+  },
+  {
+    "key": "recap.empty_qualifier",
+    "params": {},
+    "text": "An empty history does not tell us whether anything was watched."
+  },
+  {
+    "key": "recap.recorded_history",
+    "params": {},
+    "text": "Recorded History"
+  },
+  {
+    "key": "recap.watch_time",
+    "params": {},
+    "text": "watch time"
+  },
+  {
+    "key": "recap.watch_with_estimates",
+    "params": {},
+    "text": "watch time, including estimates"
+  },
+  {
+    "key": "recap.plays",
+    "params": {},
+    "text": "Plays"
+  },
+  {
+    "key": "recap.movies_series",
+    "params": {},
+    "text": "Movies & series"
+  },
+  {
+    "key": "recap.active_days",
+    "params": {},
+    "text": "Active days"
+  },
+  {
+    "key": "recap.most_watched_titles",
+    "params": {},
+    "text": "Most watched titles by viewing time"
+  },
+  {
+    "key": "recap.most_watched",
+    "params": {},
+    "text": "Most watched"
+  },
+  {
+    "key": "recap.movies_series_watched",
+    "params": {},
+    "text": "Movies and series watched"
+  },
+  {
+    "key": "recap.ranked_watch_time",
+    "params": {},
+    "text": "Ranked by watch time"
+  },
+  {
+    "key": "recap.movies",
+    "params": {},
+    "text": "Movies"
+  },
+  {
+    "key": "recap.series",
+    "params": {},
+    "text": "Series"
+  },
+  {
+    "key": "recap.no_movies",
+    "params": {},
+    "text": "No movies to show for this month."
+  },
+  {
+    "key": "recap.no_series",
+    "params": {},
+    "text": "No series to show for this month."
+  },
+  {
+    "key": "recap.activity_month",
+    "params": {},
+    "text": "Viewing through the month"
+  },
+  {
+    "key": "recap.daily_watch_time",
+    "params": {},
+    "text": "Daily watch time"
+  },
+  {
+    "key": "recap.no_recorded_viewing",
+    "params": {},
+    "text": "No recorded viewing"
+  },
+  {
+    "key": "recap.day_details",
+    "params": {},
+    "text": "Day details"
+  },
+  {
+    "key": "recap.choose_day",
+    "params": {},
+    "text": "Choose a day"
+  },
+  {
+    "key": "recap.select_day_help",
+    "params": {},
+    "text": "Select a day to see its watch time and History."
+  },
+  {
+    "key": "recap.close_day_history",
+    "params": {},
+    "text": "Close this day's History"
+  },
+  {
+    "key": "recap.load_more",
+    "params": {},
+    "text": "Load more"
+  },
+  {
+    "key": "recap.try_again",
+    "params": {},
+    "text": "Try again"
+  },
+  {
+    "key": "recap.busiest_day",
+    "params": {},
+    "text": "Busiest day"
+  },
+  {
+    "key": "recap.who_watching",
+    "params": {},
+    "text": "Who was watching"
+  },
+  {
+    "key": "recap.close_preview",
+    "params": {},
+    "text": "Close recap image preview"
+  },
+  {
+    "key": "recap.image",
+    "params": {},
+    "text": "Recap image"
+  },
+  {
+    "key": "recap.preparing_preview",
+    "params": {},
+    "text": "Preparing preview…"
+  },
+  {
+    "key": "recap.download_png",
+    "params": {},
+    "text": "Download PNG"
+  },
+  {
+    "key": "recap.share",
+    "params": {},
+    "text": "Share"
+  },
+  {
+    "key": "recap.close",
+    "params": {},
+    "text": "Close"
+  },
+  {
+    "key": "recap.no_ranked_titles",
+    "params": {},
+    "text": "No movies or series to rank this month."
+  },
+  {
+    "key": "recap.png_footer",
+    "params": {},
+    "text": "Recorded History · Jellydash"
+  },
+  {
+    "key": "recap.cover_title",
+    "params": {
+      "month": "text"
+    },
+    "text": "{month} on screen.",
+    "note": "Complete month heading on the page and PNG. Word order may change."
+  },
+  {
+    "key": "recap.empty_month",
+    "params": {
+      "month": "text"
+    },
+    "text": "There are no recorded plays in {month}. Choose another month to see a recap.",
+    "note": "Empty recap for all viewers; month must be formatted for this context."
+  },
+  {
+    "key": "recap.empty_viewer",
+    "params": {
+      "viewer": "text",
+      "month": "text"
+    },
+    "text": "There are no recorded plays for {viewer} in {month}. Choose another month to see a recap.",
+    "note": "Empty recap for a single viewer. Viewer name is supplied."
+  },
+  {
+    "key": "recap.daily_viewing",
+    "params": {
+      "month": "text"
+    },
+    "text": "Daily viewing in {month}",
+    "note": "Accessible chart label; use month in a suitable grammatical form."
+  },
+  {
+    "key": "recap.poster_alt",
+    "params": {
+      "title": "text"
+    },
+    "text": "{title} poster",
+    "note": "Accessible label; title is supplied."
+  },
+  {
+    "key": "recap.viewing_by",
+    "params": {
+      "viewer": "text"
+    },
+    "text": "Viewing by {viewer}",
+    "note": "Recap for a selected viewer."
+  },
+  {
+    "key": "recap.estimated_part",
+    "params": {
+      "duration": "text"
+    },
+    "text": "{duration} of the total comes from estimated viewing time.",
+    "note": "Explain the amount estimated in a recap."
+  },
+  {
+    "key": "recap.preview_alt",
+    "params": {
+      "month": "text"
+    },
+    "text": "Preview of the {month} recap image",
+    "note": "Accessible name of the recap image preview."
+  },
+  {
+    "key": "recap.dates_timezone",
+    "params": {
+      "timezone": "text"
+    },
+    "text": "Dates use {timezone}. Plays count towards the day they started, including repeat plays.",
+    "note": "Recap footnote; timezone identifier stays unchanged."
+  },
+  {
+    "key": "recap.png_kicker",
+    "params": {
+      "year": "text"
+    },
+    "text": "JELLYDASH · {year} MONTHLY RECAP",
+    "note": "Heading drawn into the PNG; year is canonical."
+  },
+  {
+    "key": "recap.duration_viewing",
+    "params": {
+      "duration": "text"
+    },
+    "text": "{duration} of viewing",
+    "note": "Total on busiest day."
+  },
+  {
+    "key": "recap.watch_share",
+    "params": {
+      "plays": "text",
+      "percent": "number"
+    },
+    "text": "{plays} · {percent}% of watch time",
+    "note": "Viewer row in page and PNG; plays is an independently pluralized count."
+  },
+  {
+    "key": "recap.estimated_label",
+    "params": {
+      "duration": "text"
+    },
+    "text": "{duration} estimated",
+    "note": "Estimated duration drawn into PNG."
+  },
+  {
+    "key": "recap.play_count",
+    "params": {
+      "count": "number"
+    },
+    "plural": "count",
+    "forms": {
+      "one": "{count} play",
+      "other": "{count} plays"
+    },
+    "note": "Number of plays in the recap."
+  },
+  {
+    "key": "recap.title_count",
+    "params": {
+      "count": "number"
+    },
+    "plural": "count",
+    "forms": {
+      "one": "{count} title",
+      "other": "{count} titles"
+    },
+    "note": "Number of ranked titles."
+  },
+  {
+    "key": "recap.top_viewers",
+    "params": {},
+    "text": "Top viewers"
+  },
+  {
+    "key": "recap.no_day_plays",
+    "params": {},
+    "text": "No plays to show for this day."
+  },
+  {
+    "key": "recap.loading_history",
+    "params": {},
+    "text": "Loading History…"
+  },
+  {
+    "key": "recap.loading_more",
+    "params": {},
+    "text": "Loading more…"
+  },
+  {
+    "key": "recap.day_load_error",
+    "params": {},
+    "text": "History for this day could not be loaded."
+  },
+  {
+    "key": "recap.image_error",
+    "params": {},
+    "text": "The image could not be created. Close this window and try again."
+  },
+  {
+    "key": "recap.all_viewers",
+    "params": {},
+    "text": "All viewers"
+  },
+  {
+    "key": "recap.ranking_excluded",
+    "params": {},
+    "text": "Movie and series rankings leave out libraries excluded in Statistics."
+  },
+  {
+    "key": "recap.unknown_title",
+    "params": {},
+    "text": "Unknown title"
+  },
+  {
+    "key": "recap.unknown_series",
+    "params": {},
+    "text": "Unknown series"
+  },
+  {
+    "key": "recap.untitled_movie",
+    "params": {},
+    "text": "Untitled movie"
+  },
+  {
+    "key": "recap.coverage",
+    "params": {
+      "month": "text"
+    },
+    "text": "Based on recorded plays in {month}. Days without entries mean no recorded viewing; they do not prove that nothing was watched.",
+    "note": "Coverage note; month formatted for the sentence."
+  },
+  {
+    "key": "recap.ranking_other",
+    "params": {
+      "duration": "text"
+    },
+    "text": "{duration} from music and other media is included in the totals, but not in these rankings.",
+    "note": "Recap ranking excludes non-movie and non-series media."
+  },
+  {
+    "key": "recap.export_summary_viewers",
+    "params": {
+      "month": "text",
+      "scope": "text"
+    },
+    "text": "{month} · {scope}. Up to 3 viewers, ranked by watch time. 1080 × 1350 PNG.",
+    "note": "Image export summary with no ranked titles."
+  },
+  {
+    "key": "recap.export_summary_titles",
+    "params": {
+      "month": "text",
+      "scope": "text"
+    },
+    "text": "{month} · {scope}. Up to 3 viewers and 3 movies or series, ranked by watch time. 1080 × 1350 PNG.",
+    "note": "Image export summary with ranked titles."
+  },
+  {
+    "key": "recap.share_title",
+    "params": {
+      "month": "text",
+      "year": "text"
+    },
+    "text": "{month} {year} recap",
+    "note": "Title passed to the native sharing interface."
+  },
+  {
+    "key": "recap.estimated_short",
+    "params": {},
+    "text": "estimated",
+    "note": "Estimated viewing time on a day-history entry."
+  },
+  {
+    "key": "recap.invalid_month",
+    "params": {},
+    "text": "Choose a completed month.",
+    "note": "Monthly recap day-history request validation or recovery."
+  },
+  {
+    "key": "recap.invalid_day",
+    "params": {},
+    "text": "Choose a day in the selected month.",
+    "note": "Monthly recap day-history request validation or recovery."
+  },
+  {
+    "key": "recap.invalid_page",
+    "params": {},
+    "text": "Choose a valid page.",
+    "note": "Monthly recap day-history request validation or recovery."
+  },
+  {
+    "key": "recap.invalid_viewer",
+    "params": {},
+    "text": "Choose a valid viewer.",
+    "note": "Monthly recap day-history request validation or recovery."
+  },
+  {
+    "key": "recap.invalid_method",
+    "params": {},
+    "text": "Use GET to read a day of the Monthly recap.",
+    "note": "Monthly recap day-history request validation or recovery."
+  },
+  {
+    "key": "recap.auth_expired",
+    "params": {},
+    "text": "Session expired. Sign in again.",
+    "note": "Monthly recap day-history request validation or recovery."
+  },
+  {
+    "key": "recap.offline",
+    "params": {},
+    "text": "History for this day could not be loaded. Check your connection and try again.",
+    "note": "Monthly recap day-history request validation or recovery."
+  },
+  {
+    "key": "recap.unknown_viewer",
+    "params": {},
+    "text": "Unknown viewer",
+    "note": "Fallback for an unavailable viewer name in the monthly recap."
+  }
+]

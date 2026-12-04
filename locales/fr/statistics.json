@@ -1,0 +1,896 @@
+[
+  {
+    "key": "statistics.title",
+    "status": "draft",
+    "text": "Statistiques",
+    "source": "sha256:e717b0e5fe964d6a2876f44402c4be9348b06f27f23a3ee3528e181cb68395fd"
+  },
+  {
+    "key": "statistics.monthly_recap",
+    "status": "draft",
+    "text": "Bilan mensuel",
+    "source": "sha256:b272cec3b3db86529062b33bc13952c4c72d632f8527cefefe8b4a5f20d8dff4"
+  },
+  {
+    "key": "statistics.movies",
+    "status": "draft",
+    "text": "Films",
+    "source": "sha256:88c42675b498ca23fd09931ad9c0995f971f69d2cac1dd071c4af3c830e5d57b"
+  },
+  {
+    "key": "statistics.viewing_activity",
+    "status": "draft",
+    "text": "Activité de visionnage",
+    "source": "sha256:ff751a22cc8860720ccb8ba19366bf65a99fbc10892da7bedc0510fadf021059"
+  },
+  {
+    "key": "statistics.transcoding",
+    "status": "draft",
+    "text": "Transcodage",
+    "source": "sha256:4f2e645101048d1c23cf7b9430018001eab6a2a165983deabe0f339e5a060cee"
+  },
+  {
+    "key": "statistics.plays",
+    "status": "draft",
+    "text": "Lectures",
+    "source": "sha256:17785c23940c7456d3166350bfd9aa8656605503b9accc5218e06c6ace30446e"
+  },
+  {
+    "key": "statistics.unknown_device",
+    "status": "draft",
+    "text": "Appareil inconnu",
+    "source": "sha256:a38e11d0847299136b940cd1f3bc68f2e4bbd6565482d31de781d650c431ceac"
+  },
+  {
+    "key": "statistics.unknown_client",
+    "status": "draft",
+    "text": "Client inconnu",
+    "source": "sha256:f20d5184e5049258a196c6bb5564a3f14d1b87e5881a1d7da3184f47d0706550"
+  },
+  {
+    "key": "statistics.unknown_user",
+    "status": "draft",
+    "text": "Utilisateur inconnu",
+    "source": "sha256:899fd4c46754feac770942d826f7bacb93c6866c04cc3267f718f13f7d27fcac"
+  },
+  {
+    "key": "statistics.device_yesterday",
+    "status": "draft",
+    "text": "Hier",
+    "source": "sha256:4f5c40c20163c0b7adba7c759c0854da289f1163e304c22afa2fc9761ff64372"
+  },
+  {
+    "key": "statistics.estimated",
+    "status": "draft",
+    "text": "estimé",
+    "source": "sha256:f84c3e3d4e7ffee584ec7c98cb5104d4bc86b36160adce9a03924b6d37daee83"
+  },
+  {
+    "key": "statistics.views",
+    "status": "draft",
+    "text": "Vues des statistiques",
+    "source": "sha256:f26a6cbffc7c31f9d01766f489c42cad01c3ba16fb213a564ad64f37c19df5da"
+  },
+  {
+    "key": "statistics.overview",
+    "status": "draft",
+    "text": "Vue d’ensemble",
+    "source": "sha256:a8fdbd3bf1f5c4f1821afb0ce2f86384ed49d435f87cafe8fe6fc5bc52b92177"
+  },
+  {
+    "key": "statistics.range",
+    "status": "draft",
+    "text": "Période des statistiques",
+    "source": "sha256:1951224c7a7fc9ab8cecf4a755119759b34175d0622df578849261269825669a"
+  },
+  {
+    "key": "statistics.drilldown_help",
+    "status": "draft",
+    "text": "Sélectionnez un chiffre lié, une barre du graphique ou une répartition pour voir les lectures correspondantes dans l’historique.",
+    "source": "sha256:9de62383101bb1fd91a6a1e90e8c6deb0847b99d366fa0a8b696b156ddd01d34"
+  },
+  {
+    "key": "statistics.trending_media",
+    "status": "draft",
+    "text": "Médias tendance",
+    "source": "sha256:0c70efcaf33728df6b584c1ed87face7103785634dd23f598841bf46fce6bbb4"
+  },
+  {
+    "key": "statistics.trending",
+    "status": "draft",
+    "text": "Tendances",
+    "source": "sha256:7b49cf6da9d73f3355517632ff8aeeea97704b5386dd91dc63518aeeb907e7b1"
+  },
+  {
+    "key": "statistics.most_viewers",
+    "status": "draft",
+    "text": "Plus de spectateurs sur cette période",
+    "source": "sha256:9ae1dabe0312d017af85f24aa0801a70476afeaefb074378df3241d231c575c2"
+  },
+  {
+    "key": "statistics.most_watched",
+    "status": "draft",
+    "text": "Les plus regardés",
+    "source": "sha256:d31be0d806c0e9204965fd7a2f9b73df36a102b954b28987b3cc6479cfef61e7"
+  },
+  {
+    "key": "statistics.ranked_plays",
+    "status": "draft",
+    "text": "Classés par nombre total de lectures",
+    "source": "sha256:12f28bcafa53ec21a06f84415bb4d2412b520621ef9cddf67804e9626c621028"
+  },
+  {
+    "key": "statistics.tv_shows",
+    "status": "draft",
+    "text": "Séries",
+    "source": "sha256:ed865039a4559168d3260a34e1da7b55c070f4851cc0fc9b61d657a0d852a550"
+  },
+  {
+    "key": "statistics.key_metrics",
+    "status": "draft",
+    "text": "Indicateurs de lecture",
+    "source": "sha256:5c593d78575ad39142f8e572c9f674df7f5c2e09ec91e9a6cc3cc824cca6ea7f"
+  },
+  {
+    "key": "statistics.watch_and_viewers",
+    "status": "draft",
+    "text": "Durée de visionnage et spectateurs",
+    "source": "sha256:6eac321c31bc24598c02dee0851c73f4977805957299f25a68a001b7987e5895"
+  },
+  {
+    "key": "statistics.watch_over_time",
+    "status": "draft",
+    "text": "Évolution du temps de visionnage",
+    "source": "sha256:e895bde35a1646512b33e5937bc5ee8cfd101d714da8cad90dc12aceadd07b59"
+  },
+  {
+    "key": "statistics.watch_trend",
+    "status": "draft",
+    "text": "Tendance du temps de visionnage",
+    "source": "sha256:ffe39fdc4f0f5fca91e9827b4da15e23cef9844f13b61b12abc237906aca10a4"
+  },
+  {
+    "key": "statistics.top_users",
+    "status": "draft",
+    "text": "Principaux utilisateurs",
+    "source": "sha256:c4c1f23e5f1eb284f3a7db64c8c706288876d83dc4c2c916a10cf5e8ff52580b"
+  },
+  {
+    "key": "statistics.by_watch_time",
+    "status": "draft",
+    "text": "par durée de visionnage",
+    "source": "sha256:fea92699da5156b399f67b2a88d353f43067051bd74df10005b4e165566a1065"
+  },
+  {
+    "key": "statistics.no_user_history",
+    "status": "draft",
+    "text": "Aucun historique utilisateur sur cette période.",
+    "source": "sha256:c827ca1076e0177ec1e8916e04429cf678ea4f6b6eb24cb812d7174811cb2c11"
+  },
+  {
+    "key": "statistics.transcoding_subtitle",
+    "status": "draft",
+    "text": "Lecture directe - codecs - motifs",
+    "source": "sha256:dfcc79153b4ddcab72ef1a053df94cbeee1b9515b70acd9f261767d9542b8d15"
+  },
+  {
+    "key": "statistics.playback_methods",
+    "status": "draft",
+    "text": "Méthodes de lecture",
+    "source": "sha256:f68b087ca48ae9c9cb336f4df747d5019739d6b32f8dd8a4eceafc66c9ae149b"
+  },
+  {
+    "key": "statistics.session_share",
+    "status": "draft",
+    "text": "Part des sessions",
+    "source": "sha256:386b3e0f73c351f9bcb9c4663747c8003090e39ee7561248ffff89593f62967b"
+  },
+  {
+    "key": "statistics.direct",
+    "status": "draft",
+    "text": "Directe",
+    "source": "sha256:bf00d6acd2dd57e1b9dabbca5fa1e9bc1e4b943db87d5e9d5df9655fb048d39b"
+  },
+  {
+    "key": "statistics.codec_usage",
+    "status": "draft",
+    "text": "Utilisation des codecs",
+    "source": "sha256:729b9c7ac5791aa10dcceabe9706efc92c1d8b455803637d4bdf474378b2cd33"
+  },
+  {
+    "key": "statistics.source_video",
+    "status": "draft",
+    "text": "vidéo source",
+    "source": "sha256:57fb2651d66078179bb0fa5c536a5430ab04f67773985ab6d18b2c479bf18f6c"
+  },
+  {
+    "key": "statistics.codec_empty",
+    "status": "draft",
+    "text": "Les données de codec apparaîtront lorsque de nouvelles sessions seront enregistrées.",
+    "source": "sha256:32cf640a0f9232bcf40e38b9f192e1675d5366a0983ae0dcfd6eb3faf85fe92b"
+  },
+  {
+    "key": "statistics.transcode_reasons",
+    "status": "draft",
+    "text": "Motifs de transcodage",
+    "source": "sha256:5ab7b9b415b4b9489ef37ff474cf77600d364778641518c5c117f56b5e494d42"
+  },
+  {
+    "key": "statistics.reason_share",
+    "status": "draft",
+    "text": "part des motifs enregistrés",
+    "source": "sha256:4bf14f0a2f1c6c554369effe9997bb20101c49bf9fa52a33848b5db2ab849a65"
+  },
+  {
+    "key": "statistics.reason_empty",
+    "status": "draft",
+    "text": "Les motifs apparaîtront pour les nouveaux transcodages enregistrés.",
+    "source": "sha256:b488d5523d692f56272465e62d405112eacf89be737179c1cd83ad0287c306f4"
+  },
+  {
+    "key": "statistics.clients",
+    "status": "draft",
+    "text": "Clients",
+    "source": "sha256:60c74c492ffe0ce8a0bbecdf90ea09dd6768fad8004d7a8dd7ff15734e9c4543"
+  },
+  {
+    "key": "statistics.client_subtitle",
+    "status": "draft",
+    "text": "Sessions, transcodage et durée de visionnage par client",
+    "source": "sha256:dff46fce04ef6223287526c49767797e49aa1ed5766751d68c43def535e3899f"
+  },
+  {
+    "key": "statistics.client_breakdown",
+    "status": "draft",
+    "text": "Répartition par client",
+    "source": "sha256:2a0b0e9db7deab76200afa5f9739f4a79cca0289546b9e5262344a26cacde5c9"
+  },
+  {
+    "key": "statistics.sessions_by_client",
+    "status": "draft",
+    "text": "sessions par client",
+    "source": "sha256:9ba98c7aca129fbebee0b2746ddb56fc148c6c98368c797106f91232332ad0b9"
+  },
+  {
+    "key": "statistics.sessions",
+    "status": "draft",
+    "text": "Sessions",
+    "source": "sha256:1ac59f4514096c4d681a05f44541483af1fad67894959853480f7e677f936ed3"
+  },
+  {
+    "key": "statistics.no_clients",
+    "status": "draft",
+    "text": "Aucun client sur cette période.",
+    "source": "sha256:81b8daa4afe38db94ea48d6ab82b4461baccb14a37bfd54eaaa20d4ded7c553e"
+  },
+  {
+    "key": "statistics.popular_clients",
+    "status": "draft",
+    "text": "Clients les plus utilisés",
+    "source": "sha256:b1eb45a0485b8d7536f385e2a21b1010911254740461fa84b0593718c208b493"
+  },
+  {
+    "key": "statistics.ranked_sessions",
+    "status": "draft",
+    "text": "classés par sessions",
+    "source": "sha256:c4a159743bec5ba03d8a1a964b3319473a9ccca6a6072295c8485912d1aef495"
+  },
+  {
+    "key": "statistics.no_client_sessions",
+    "status": "draft",
+    "text": "Aucune session client sur cette période.",
+    "source": "sha256:093fbfc0a3976ce332ea68c79a7e9e891b103e8829390f7b799a47909caad982"
+  },
+  {
+    "key": "statistics.transcode_by_client",
+    "status": "draft",
+    "text": "Transcodage par client",
+    "source": "sha256:15c195f4b7dfefdc04f90433d02031cdef97d43eb571d2ca29cb26f4b95a36ae"
+  },
+  {
+    "key": "statistics.direct_vs_transcode",
+    "status": "draft",
+    "text": "lecture directe ou transcodée",
+    "source": "sha256:d73347892ea18a8ac99034e4850c8b8121042d464b28462d9ed0b28aec076f42"
+  },
+  {
+    "key": "statistics.transcode",
+    "status": "draft",
+    "text": "Transcodage",
+    "source": "sha256:df597bfc68d9225540b9bfb5ea7e606fc77666953d63e2cc150b387a3d397cec"
+  },
+  {
+    "key": "statistics.client_usage",
+    "status": "draft",
+    "text": "Utilisation des clients",
+    "source": "sha256:38b74b03c425e632256938be766ea171e3426971da7d2309222b39acaf03c68f"
+  },
+  {
+    "key": "statistics.watch_per_client",
+    "status": "draft",
+    "text": "durée de visionnage par client",
+    "source": "sha256:1266dc4ce109262a5424be73111f4fa9d8ec7b56d74585319a3028722576fd7a"
+  },
+  {
+    "key": "statistics.no_client_usage",
+    "status": "draft",
+    "text": "Aucune utilisation de client sur cette période.",
+    "source": "sha256:4e1e427edb9022f4417a8774f3b9682532235228a8606fff9cc0f24d37a71849"
+  },
+  {
+    "key": "statistics.devices",
+    "status": "draft",
+    "text": "Appareils",
+    "source": "sha256:ab2f024b44fd3bb045ab6522ef0169e5a5b9a184f7896e8fd8ad55e79c809177"
+  },
+  {
+    "key": "statistics.devices_subtitle",
+    "status": "draft",
+    "text": "Clients Jellyfin enregistrés - dernière activité",
+    "source": "sha256:f7ef99802e6c09a5287b7083e9957c5804a9d391a7ac8b32e18762e01d2506fb"
+  },
+  {
+    "key": "statistics.manage_devices",
+    "status": "draft",
+    "text": "Gérer les appareils dans Jellyfin",
+    "source": "sha256:4b1be1b7e158ad283fe5770e0dde2dedee800d8c2f6b51fc402754796046dba7"
+  },
+  {
+    "key": "statistics.manage_jellyfin",
+    "status": "draft",
+    "text": "Gérer dans Jellyfin",
+    "source": "sha256:e1a23715b13abed5399aafecda1826522a4e5949d7cab0a701159a788ad4897e"
+  },
+  {
+    "key": "statistics.device_activity",
+    "status": "draft",
+    "text": "Activité des appareils Jellyfin",
+    "source": "sha256:acd33be0fb55fa4d44c0734cb9ec6c4888216849157c44854000618b8f847e15"
+  },
+  {
+    "key": "statistics.registered_clients",
+    "status": "draft",
+    "text": "Clients enregistrés",
+    "source": "sha256:4b2b34b4f89350bd543d48de678323baea14a2c7dd56b2776207e58ad0856f6d"
+  },
+  {
+    "key": "statistics.seen_period",
+    "status": "draft",
+    "text": "Vus sur cette période",
+    "source": "sha256:cbfae8a330f19ed25e5169b5ed7baa5f59dee40f5d42d2dd2a8dbcc689615c89"
+  },
+  {
+    "key": "statistics.active_now",
+    "status": "draft",
+    "text": "Actifs maintenant",
+    "source": "sha256:67716d12fb58481da463f14669e5d455776ec2dc0df0a14e39996aa3d0357294"
+  },
+  {
+    "key": "statistics.recent_six",
+    "status": "draft",
+    "text": "Affichage des 6 appareils actifs les plus récents.",
+    "source": "sha256:9e2572fd025ca4c89bf93cea7296b31291c6c5b4ccb31e4063a325dd4b0b6e65"
+  },
+  {
+    "key": "statistics.users",
+    "status": "draft",
+    "text": "Utilisateurs",
+    "source": "sha256:9b9f9ece4832151578447ffdb01abd2db38000c631a2380e44c763c1000a4bcd"
+  },
+  {
+    "key": "statistics.users_subtitle",
+    "status": "draft",
+    "text": "Durée de visionnage - lectures - moyenne par lecture",
+    "source": "sha256:f044fd713f115a9fe6890af79cb857d54774ad01ed721a535b5f378b047ab547"
+  },
+  {
+    "key": "statistics.user_statistics",
+    "status": "draft",
+    "text": "Statistiques des utilisateurs",
+    "source": "sha256:8715b9d5e76715c8d6d389b121a940bb5045cf7c40a993b6db5ce1d6d1e35d35"
+  },
+  {
+    "key": "statistics.user",
+    "status": "draft",
+    "text": "Utilisateur",
+    "source": "sha256:2f6751ce06e76ff35dcdcaf3657282b71c6b7ef98fc7ae306b32873f1c20e277"
+  },
+  {
+    "key": "statistics.watch_time",
+    "status": "draft",
+    "text": "Durée de visionnage",
+    "source": "sha256:e91a6bcf6d8ec2b32e63197c418be8aca8dbdf255c573c4b3a4c72abaf28a326"
+  },
+  {
+    "key": "statistics.average_play",
+    "status": "draft",
+    "text": "Moy. / lecture",
+    "source": "sha256:bead665d7476f8caa804ee03d446ae881d8c6e3800e0e58a64417ff5ca82bd09"
+  },
+  {
+    "key": "statistics.share",
+    "status": "draft",
+    "text": "Part",
+    "source": "sha256:f17b24d1efdbbbe4b1806d40d87b31a5751213149df27863a8bee39a70fe07e0"
+  },
+  {
+    "key": "statistics.no_user_statistics",
+    "status": "draft",
+    "text": "Aucune statistique utilisateur sur cette période.",
+    "source": "sha256:d94858989b8648618ccb2cd2c5f1671745f27f6334a0abacd30ce219985efbb2"
+  },
+  {
+    "key": "statistics.set_default",
+    "status": "draft",
+    "text": "Utiliser {range} comme vue par défaut des statistiques",
+    "source": "sha256:05a59480e3fdfa85c23c13260a74b3b42157b195d95d0cb1eeefd8fe7a124382"
+  },
+  {
+    "key": "statistics.value_history",
+    "status": "draft",
+    "text": "{label} : {value}. Voir les lectures dans l’historique",
+    "source": "sha256:cfe97b6d5c42d66dfebf05f118fd7508e87267576d273d8e61b3b81640c70df2"
+  },
+  {
+    "key": "statistics.transcoded_history",
+    "status": "draft",
+    "text": "{label} : {value}. Voir les lectures transcodées dans l’historique",
+    "source": "sha256:4ca42da2e86a2a82af781ad563d80b81c2e05f5426d18cb9ae0ab5e6d1b589ae"
+  },
+  {
+    "key": "statistics.watch_history",
+    "status": "draft",
+    "text": "{name} : {watch} de visionnage. Voir les lectures dans l’historique",
+    "source": "sha256:ec65665c5f184e8f39a7190369598d80f7dd52f74772ea31fb82acc2d766fc31"
+  },
+  {
+    "key": "statistics.share_history",
+    "status": "draft",
+    "text": "{label} : {percent} des sessions. Voir les lectures dans l’historique",
+    "source": "sha256:93bb65512dc42bc86996d7b2aa7427b952264f6262bb3eb1d1b30c0e2f370313"
+  },
+  {
+    "key": "statistics.codec_history",
+    "status": "draft",
+    "text": "Codec vidéo source {codec} : {percent}. Voir les lectures correspondantes dans l’historique",
+    "source": "sha256:3ecde58d3ce302c55b707055bff1a457ad75b309602b588541707e648285e47e"
+  },
+  {
+    "key": "statistics.reason_history",
+    "status": "draft",
+    "text": "Motif de transcodage {reason} : {percent} des motifs enregistrés. Voir les lectures correspondantes dans l’historique",
+    "source": "sha256:fe09041ed3e8c055a019bee4a3467d0a222f36ad779c769e70f9983c1199aaf8"
+  },
+  {
+    "key": "statistics.all_client_history",
+    "status": "draft",
+    "text": "Voir toutes les sessions {client} dans l’historique",
+    "source": "sha256:35c1276c7aea5b7b016e8018e91348d09b279c0304bbbc81904cf2f5d8518fa2"
+  },
+  {
+    "key": "statistics.last_seen_unknown",
+    "status": "draft",
+    "text": "Dernière activité inconnue",
+    "source": "sha256:2cc775ebe91b19baf2ac20588f6e8f7e8a27661b5b3514a697e5f34a42ba7a89"
+  },
+  {
+    "key": "statistics.no_devices_period",
+    "status": "draft",
+    "text": "Aucun appareil vu sur cette période.",
+    "source": "sha256:ce67571a94c861a1b69ea84bd35f39e4dbd3d32e0899772dbc0f2904dc3c91ba"
+  },
+  {
+    "key": "statistics.no_devices_registered",
+    "status": "draft",
+    "text": "Jellyfin n’a encore signalé aucun appareil enregistré.",
+    "source": "sha256:9eab720005bd9a77e71565cab17ce72999f343209ab885941be34e654a1cfd14"
+  },
+  {
+    "key": "statistics.range_week",
+    "status": "draft",
+    "text": "7 jours",
+    "source": "sha256:22198645a92f41e1553af5e37ff3b32b3ac57fec81f544f3f5ce0668f45fc2b0"
+  },
+  {
+    "key": "statistics.range_month",
+    "status": "draft",
+    "text": "30 jours",
+    "source": "sha256:0dae2304b891849199306d2d1a0fdca7aea5a7e77c5fb216b94d26c478e513d5"
+  },
+  {
+    "key": "statistics.range_year",
+    "status": "draft",
+    "text": "12 mois",
+    "source": "sha256:1afc6cfddd7446ef22894b3d7b7e579b42ab6530e76b64cba5ffd72978665751"
+  },
+  {
+    "key": "statistics.range_all",
+    "status": "draft",
+    "text": "Depuis le début",
+    "source": "sha256:53e085a63fc78c32fc53a126ccd5de2d0236b6d158a967f291cd595681e729ce"
+  },
+  {
+    "key": "statistics.range_week_sub",
+    "status": "draft",
+    "text": "7 derniers jours",
+    "source": "sha256:ef0f3ccce8c6a5699e73b3e15a0ae801ae62e83e453b1e8315bd0e8235b96c2b"
+  },
+  {
+    "key": "statistics.range_month_sub",
+    "status": "draft",
+    "text": "30 derniers jours",
+    "source": "sha256:a010a2c35ab758653e8b312195c8ba30303d82ab4c8627c7792cb6aef335c2eb"
+  },
+  {
+    "key": "statistics.range_year_sub",
+    "status": "draft",
+    "text": "12 derniers mois",
+    "source": "sha256:134328e1b6616a713e0bd51ea80e03c94674e84439cebc39894a6be47eb03d26"
+  },
+  {
+    "key": "statistics.range_all_sub",
+    "status": "draft",
+    "text": "Tout l’historique enregistré",
+    "source": "sha256:9ab38d83dafd2c886099bd26144d98d425b791919d3c8496c72aed5f9d033463"
+  },
+  {
+    "key": "statistics.lifetime_sessions",
+    "status": "draft",
+    "text": "sessions depuis le début",
+    "source": "sha256:11b2da2f252259ed92139103f3fa416ef52d5f035b5023d5e01582ef6eea284d"
+  },
+  {
+    "key": "statistics.lifetime_total",
+    "status": "draft",
+    "text": "total depuis le début",
+    "source": "sha256:130774a659b631d60a7afd042cfd72186b33fffab7f250142682c884db8bf08b"
+  },
+  {
+    "key": "statistics.no_activity_period",
+    "status": "draft",
+    "text": "aucune activité sur cette période",
+    "source": "sha256:528b4ac1f3394fbc6d9d7854f777838f0ef3208fccdbe93391e3cc4d10185d86"
+  },
+  {
+    "key": "statistics.new_period",
+    "status": "draft",
+    "text": "nouveau sur cette période",
+    "source": "sha256:82712922d5cfb18f48956180873f68ef42ff0d3eb66381381d09cc2c685837c6"
+  },
+  {
+    "key": "statistics.lifetime_mix",
+    "status": "draft",
+    "text": "répartition depuis le début",
+    "source": "sha256:71d1cd4ff4695ec053becbf64d1488060126fdaeebaf725014e1877d432a3cb6"
+  },
+  {
+    "key": "statistics.no_previous",
+    "status": "draft",
+    "text": "aucune donnée précédente",
+    "source": "sha256:df231d7ab099d4ae5941fb6fa1a1448e638db99ee500aa54ceee3580725193ed"
+  },
+  {
+    "key": "statistics.unchanged",
+    "status": "draft",
+    "text": "inchangé",
+    "source": "sha256:8cf8d24ff71e731965d4c3f09b9d0921b1c9ce31cef8d2580db3151c397b0c51"
+  },
+  {
+    "key": "statistics.relative_minutes",
+    "status": "draft",
+    "text": "il y a {count} min",
+    "source": "sha256:975c6600f92f3e841bfb4fa8c6b82c2b5a89540bce466c526dbe8b7b04897782"
+  },
+  {
+    "key": "statistics.relative_hours",
+    "status": "draft",
+    "text": "il y a {count} h",
+    "source": "sha256:37e24250bccb87640e97d2837f673eeaa837d7b6d065b378cec2c91362a8cb6f"
+  },
+  {
+    "key": "statistics.relative_days",
+    "status": "draft",
+    "text": "il y a {count} j",
+    "source": "sha256:56fd7954647d3345a37306d86a39ce1cf746d796f07150156053f3d1aca6e04d"
+  },
+  {
+    "key": "statistics.versus_previous",
+    "status": "draft",
+    "text": "{change} % par rapport à la période précédente ({period})",
+    "source": "sha256:0d8cea8d417371f696318c3ce1d5d027007f222ad55494a3fb07a45a2b8acfc4"
+  },
+  {
+    "key": "statistics.points_previous",
+    "status": "draft",
+    "text": "{change} pts par rapport à la période précédente",
+    "source": "sha256:38d11dbff0b8a0631a287381034651c40c9f248f7d9612023de5bbbba135f976"
+  },
+  {
+    "key": "statistics.total_watch_time",
+    "status": "draft",
+    "text": "Durée totale de visionnage",
+    "source": "sha256:0c6e6f4583b93e9ceff6b58013af9e19a7182930e121c0fb428e2a3be4f39b03"
+  },
+  {
+    "key": "statistics.estimated_watch_time",
+    "status": "draft",
+    "text": "Durée de visionnage estimée",
+    "source": "sha256:132f7ed0410f2aebfc9ead42b6f52e0ee8714bc17d4be2b935894628e06a535c"
+  },
+  {
+    "key": "statistics.total_plays",
+    "status": "draft",
+    "text": "Lectures totales",
+    "source": "sha256:d0cb903f4bb03fdf0fd639843a50f14573b15529e87274acf72ae1cd32b3443e"
+  },
+  {
+    "key": "statistics.viewers",
+    "status": "draft",
+    "text": "Spectateurs",
+    "source": "sha256:56a3b0ae62f82f9207478b998c736537c3cb1ad537a5ed9f885b766776a620c4"
+  },
+  {
+    "key": "statistics.transcode_rate",
+    "status": "draft",
+    "text": "Taux de transcodage",
+    "source": "sha256:05a4622c2cf0706a8d614cfb4c3f6b7dd4b92c8cc4a6986cc75c14ff3c46f2e8"
+  },
+  {
+    "key": "statistics.other_codecs",
+    "status": "draft",
+    "text": "Autres codecs",
+    "source": "sha256:252dac7848fa35a077fd41e8c8d46f294c72ec69ef9a652cb6f8affea54aba2b"
+  },
+  {
+    "key": "statistics.other_reasons",
+    "status": "draft",
+    "text": "Autres motifs",
+    "source": "sha256:b457c98d2e97d7aa31b484b2cde2ce7c78a6e812ee77c83702552e3b3eed936c"
+  },
+  {
+    "key": "statistics.other",
+    "status": "draft",
+    "text": "Autre",
+    "source": "sha256:3ceeb16da8906b9320cca5705f414f834a2a29a7ce0b941bb8c99ce78374f523"
+  },
+  {
+    "key": "statistics.no_session_data",
+    "status": "draft",
+    "text": "aucune donnée de session",
+    "source": "sha256:08be34e83bf5e67d7453eb68049edc6f1ddd4445da59fcded69bd594dc0e2f76"
+  },
+  {
+    "key": "statistics.no_transcodes",
+    "status": "draft",
+    "text": "aucun transcodage",
+    "source": "sha256:4129deba38f399b76ac2c62be8526cac02132b6efbcb715f70558e35f9c963ba"
+  },
+  {
+    "key": "statistics.trend_week",
+    "status": "draft",
+    "text": "par jour - 7 derniers jours",
+    "source": "sha256:75fb74485fd947566eff96a339f598c4221bc02d045fb9477e5f02e2b8478de8"
+  },
+  {
+    "key": "statistics.trend_month",
+    "status": "draft",
+    "text": "par jour - 30 derniers jours",
+    "source": "sha256:2ff8acc80f28d1360a1339be508f8a36eac8ce34846b14cb9f4674d15616c636"
+  },
+  {
+    "key": "statistics.trend_year",
+    "status": "draft",
+    "text": "par mois - 12 derniers mois",
+    "source": "sha256:c8845711eaa57be1c49b41e56571f73afb0c8a91d0520a8649cb7b6052ee7886"
+  },
+  {
+    "key": "statistics.trend_all",
+    "status": "draft",
+    "text": "par année - depuis le début",
+    "source": "sha256:41c0aaddd13166a809f9cb183109457a27db810be2af79f2812ed23c0de5b531"
+  },
+  {
+    "key": "statistics.device_just_now",
+    "status": "draft",
+    "text": "À l’instant",
+    "source": "sha256:fc9c1450e30e37bb41c246160ac7a651cf2d6d4656b4f14a36722714ed639666"
+  },
+  {
+    "key": "statistics.last_activity_unavailable",
+    "status": "draft",
+    "text": "Dernière activité indisponible",
+    "source": "sha256:639df6b5e00f0d264263b9cb871f01e0065b8536f1828f4e03ca52795bf808dc"
+  },
+  {
+    "key": "statistics.range_all_libraries",
+    "status": "draft",
+    "text": "{range} - toutes les bibliothèques",
+    "source": "sha256:21f0aee9682ea941782cedd08fb7dec09a3c8b0c987989e28f50f821cdd7467d"
+  },
+  {
+    "key": "statistics.transcoded_percent",
+    "status": "draft",
+    "text": "Part transcodée : {percent} %",
+    "source": "sha256:d94b2257fd329618f24f9bf3ca1e3138e3d4635901e2b81539d6c9b2ad10d3d6"
+  },
+  {
+    "key": "statistics.rank_counts",
+    "status": "draft",
+    "text": "{plays} · {viewers}",
+    "source": "sha256:6c75267d77e873b93937a80faa993209eecf9da063320564b5c53de9d48cf35c"
+  },
+  {
+    "key": "statistics.viewing_period",
+    "status": "draft",
+    "text": "Période de visionnage",
+    "source": "sha256:829574165c20d09fb55deccba157521116399e5a7594b2e8721f1a8402fc4e41"
+  },
+  {
+    "key": "statistics.default_view",
+    "status": "draft",
+    "text": "Vue par défaut",
+    "source": "sha256:854c9672e12803c3d05e4914097d05ead64a983481cc18216a795d53fef2ca01"
+  },
+  {
+    "key": "statistics.make_default",
+    "status": "draft",
+    "text": "Définir par défaut",
+    "source": "sha256:2454dc3586d3a7a4e6eafa194dcf1b432705bbb39034a347d46907bc55d98802"
+  },
+  {
+    "key": "statistics.view_plays",
+    "status": "draft",
+    "text": "Voir les lectures",
+    "source": "sha256:f91d2fb9bb70a9e5f647f568f50943ace0f46765edd3eae784cd437bdba4998b"
+  },
+  {
+    "key": "statistics.live_playback",
+    "status": "draft",
+    "text": "Lecture en direct",
+    "source": "sha256:829528d67c133b5019688c2ba07ae0469e01fcff9b54334658d899fc100d54e0"
+  },
+  {
+    "key": "statistics.watch_total_link",
+    "status": "draft",
+    "text": "{label} : {value}. Voir les lectures correspondantes dans l’historique",
+    "source": "sha256:9efb140df8402d28424175922472a33aa53ce1d3c9ae1b01013bea74c5b8c4b9"
+  },
+  {
+    "key": "statistics.trend_link",
+    "status": "draft",
+    "text": "{period} : {value}. Voir les lectures dans l’historique",
+    "source": "sha256:46b41bb42f11f3c1b8f096bb0d5fc0b89c85cd95858b18e86694b6629d78637c"
+  },
+  {
+    "key": "statistics.client_sessions_link",
+    "status": "draft",
+    "text": "{name} : {sessions}. Voir les lectures dans l’historique",
+    "source": "sha256:2f078537edd17e651a8c225205d31a4c5645f30df178c852f700fc674e284e3d"
+  },
+  {
+    "key": "statistics.method_percent_link",
+    "status": "draft",
+    "text": "{name} : {method} {percent}. Voir les lectures dans l’historique",
+    "source": "sha256:a55a38007a59f54df1147da74d1dca818ac5e2ddbceac87dc1acc6a5dea4f13e"
+  },
+  {
+    "key": "statistics.method_percent",
+    "status": "draft",
+    "text": "{method} {percent}",
+    "source": "sha256:eb1b6ebed30739df27637778a1e91787b3a3c6527e7b13e68b7dd88832d7e3d7"
+  },
+  {
+    "key": "statistics.user_table_link",
+    "status": "draft",
+    "text": "{user} : {watch} de visionnage, {plays}, {average} en moyenne par lecture, {share} du temps de visionnage. Voir les lectures dans l’historique",
+    "source": "sha256:b5630150bddefe3988e780e51aa035b1cd6cd976ea968950cb08b1ae7234085d"
+  },
+  {
+    "key": "statistics.total_watch_share",
+    "status": "draft",
+    "text": "{share} du temps de visionnage total",
+    "source": "sha256:57d546d6b5da426346f5423fa395a909b0501ae189ae1105cda378dfc0d4d06c"
+  },
+  {
+    "key": "statistics.source_coverage",
+    "status": "draft",
+    "text": "vidéo source · {coverage}",
+    "source": "sha256:73a10672514435cec53e77229b905f1cbf752aaa916ff64cf5f8bec1147d34b0"
+  },
+  {
+    "key": "statistics.reason_coverage_label",
+    "status": "draft",
+    "text": "part des motifs enregistrés · {coverage}",
+    "source": "sha256:0ac2835f87b9cd9cc9bdf3b4327c5af0bbe3db26b4ea9b35ec33b1c3eb034dba"
+  },
+  {
+    "key": "statistics.watch_total_text",
+    "status": "draft",
+    "text": "{duration} · Voir les lectures",
+    "source": "sha256:0dd8a892d005cb4050d12048fe2ceea49e110b476c65fd0ecfcd151116938676"
+  },
+  {
+    "key": "statistics.watch_total_estimated_text",
+    "status": "draft",
+    "text": "Estimation : {duration} · Voir les lectures",
+    "source": "sha256:a840262fb4556192d33d18f6b7c52e8f0e6c1fe7bf14e54c10a47a606a397e54"
+  },
+  {
+    "key": "statistics.sessions_label_value",
+    "status": "draft",
+    "text": "Sessions : {count}",
+    "source": "sha256:1073d23b6d71e0b7a6f7b5456769c8b741fe3e2818e9066a9aa2eb5357528eea"
+  },
+  {
+    "key": "statistics.plays_label_value",
+    "status": "draft",
+    "text": "Lectures : {count}",
+    "source": "sha256:f6174f7c5a466db01474c37a96d413cf0689f054245a1f5879b7bfabcb823881"
+  },
+  {
+    "key": "statistics.devices_load_error",
+    "status": "draft",
+    "text": "Impossible de charger les appareils Jellyfin.",
+    "source": "sha256:33240cf3515d16c866ab4f3b4fe8aebd8fe2871c469c7b2d308648200ce850ca"
+  },
+  {
+    "key": "statistics.codec_coverage",
+    "status": "draft",
+    "forms": {
+      "one": "{covered} session sur {total} avec des données de codec",
+      "many": "{covered} sessions sur {total} avec des données de codec",
+      "other": "{covered} sessions sur {total} avec des données de codec"
+    },
+    "source": "sha256:b8ecf8f21fe185e5f304b1d8eff4e00c50e36a2646723c5f23b68c28f5f3b29d"
+  },
+  {
+    "key": "statistics.reason_coverage",
+    "status": "draft",
+    "forms": {
+      "one": "{covered} transcodage sur {total} avec un motif",
+      "many": "{covered} transcodages sur {total} avec un motif",
+      "other": "{covered} transcodages sur {total} avec un motif"
+    },
+    "source": "sha256:5ed61ec7d2a42d2ecc7d79b97338fe312f221cf45d9525ca8deece2d5cd7bb3a"
+  },
+  {
+    "key": "statistics.viewer_count",
+    "status": "draft",
+    "forms": {
+      "one": "{count} spectateur",
+      "many": "{count} spectateurs",
+      "other": "{count} spectateurs"
+    },
+    "source": "sha256:f3cac9244597e6c95ab0cd5cd0ec1e889c1a6f9e0779120ba8366496c5cfa384"
+  },
+  {
+    "key": "statistics.session_count",
+    "status": "draft",
+    "forms": {
+      "one": "{count} session",
+      "many": "{count} sessions",
+      "other": "{count} sessions"
+    },
+    "source": "sha256:c5ce0739ddbd42d4bf4cd7c9ebc2f33572af1ea4e1245595835783eac1df04cb"
+  },
+  {
+    "key": "statistics.unique_viewers_count",
+    "status": "draft",
+    "forms": {
+      "one": "{count} spectateur distinct",
+      "many": "{count} spectateurs distincts",
+      "other": "{count} spectateurs distincts"
+    },
+    "source": "sha256:36b50c277cda2c949c976d024d9aa3586bde2d47cddad5d02796b955f700ecd8"
+  },
+  {
+    "key": "statistics.movie_recovery_notice",
+    "status": "draft",
+    "forms": {
+      "one": "Un remplacement est possible pour {count} film supprimé. Vérifiez-le dans les paramètres.",
+      "many": "Des remplacements sont possibles pour {count} films supprimés. Vérifiez-les dans les paramètres.",
+      "other": "Des remplacements sont possibles pour {count} films supprimés. Vérifiez-les dans les paramètres."
+    },
+    "source": "sha256:3790b6e610159f543669da8bd4d3e2248677bb204fe183526c98d2ba3891fd12"
+  }
+]

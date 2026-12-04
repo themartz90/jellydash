@@ -23,7 +23,7 @@ const ready = (data) => ({ state: 'ready', stale: false, updated_at: NOW / 1000,
 const overview = { timezone: 'UTC', server: ready({ name: 'Studio', version: '10.11.0', url: 'http://jellyfin.test/web/' }), tasks: ready({ running: [], recent: [] }) };
 const events = (overrides = {}) => ready({ anchor: NOW / 1000, page: 1, pages: 3, items: [{ timestamp: NOW / 1000 - 30, name: '<img src=x onerror=alert(1)>', type: 'TaskCompleted', severity: 'Information', has_user: false }], types: ['TaskCompleted', 'PluginUpdated'], total: 70, timezone: 'UTC', ...overrides });
 
-function harness() {
+function harness({ locale, i18n, formats = Intl } = {}) {
     const nodes = {};
     for (const name of ['filters', 'refresh', 'type', 'server-name', 'server-meta', 'open-jellyfin', 'server-state', 'running', 'recent-tasks', 'events', 'pagination', 'coverage', 'tasks-message', 'events-message', 'task-count', 'event-count', 'event-summary', 'server', 'server-message', 'task-results', 'page-label', 'prev', 'next', 'updated', 'range', 'custom-dates']) nodes[name] = node();
     for (const name of ['server', 'running', 'events']) nodes[name].attrs['aria-busy'] = 'true';
@@ -33,10 +33,10 @@ function harness() {
     const requests = [];
     const timers = [];
     let now = NOW;
-    const document = { hidden: false, listeners: {}, querySelector(selector) { return selector === '[data-server-activity-root]' ? node() : nodes[selector.slice(15, -1)]; }, createElement: node, createElementNS: (_, tag) => node(tag), createTextNode: (text) => node('#text', text), addEventListener(name, callback) { this.listeners[name] = callback; } };
-    const window = { location: { href: 'http://dashboard.test/server-activity', search: '' }, listeners: {}, setTimeout: () => 1, clearTimeout() {}, setInterval: (callback) => timers.push(callback), addEventListener(name, callback) { this.listeners[name] = callback; }, history: { pushState() {}, replaceState() {} } };
+    const document = { ...(locale ? { documentElement: { lang: locale } } : {}), hidden: false, listeners: {}, querySelector(selector) { return selector === '[data-server-activity-root]' ? node() : nodes[selector.slice(15, -1)]; }, createElement: node, createElementNS: (_, tag) => node(tag), createTextNode: (text) => node('#text', text), addEventListener(name, callback) { this.listeners[name] = callback; } };
+    const window = { JellydashI18n: i18n, location: { href: 'http://dashboard.test/server-activity', search: '' }, listeners: {}, setTimeout: () => 1, clearTimeout() {}, setInterval: (callback) => timers.push(callback), addEventListener(name, callback) { this.listeners[name] = callback; }, history: { pushState() {}, replaceState() {} } };
     class TestDate extends Date { static now() { return now; } }
-    const context = { document, window, Date: TestDate, Intl, URL, URLSearchParams, AbortController, Error, Number, JSON, Option: function (text, value) { return Object.assign(node('option', text), { value }); }, FormData: function () { return Object.entries(controls).filter(([, control]) => !control.disabled).map(([name, control]) => [name, control.value]); }, fetch(url, options) { return new Promise((resolve, reject) => { const request = { url, options, resolve: (payload, status = 200) => resolve({ status, ok: status === 200, json: async () => payload }) }; requests.push(request); options.signal.addEventListener('abort', () => reject(Object.assign(new Error('Aborted'), { name: 'AbortError' }))); }); } };
+    const context = { document, window, Date: TestDate, Intl: formats, URL, URLSearchParams, AbortController, Error, Number, JSON, Option: function (text, value) { return Object.assign(node('option', text), { value }); }, FormData: function () { return Object.entries(controls).filter(([, control]) => !control.disabled).map(([name, control]) => [name, control.value]); }, fetch(url, options) { return new Promise((resolve, reject) => { const request = { url, options, reject, resolve: (payload, status = 200) => resolve({ status, ok: status === 200, json: async () => payload }) }; requests.push(request); options.signal.addEventListener('abort', () => reject(Object.assign(new Error('Aborted'), { name: 'AbortError' }))); }); } };
     vm.runInNewContext(source, context);
     return { nodes, requests, document, window, tick(ms) { now += ms; timers.forEach((callback) => callback()); } };
 }
@@ -136,5 +136,30 @@ function harness() {
     assert.equal(expired.nodes.updated.textContent, 'Sign in required');
     assert.equal(expired.nodes.events.children[1].href, '/login');
     for (const name of ['server', 'running', 'events']) assert.equal(expired.nodes[name].attrs['aria-busy'], 'false');
+
+    const fallback = harness({
+        locale: 'cs',
+        i18n: { formatTag: 'cs-CZ', tOr: (key, text) => key === 'server_activity.load_error' ? 'Aktivitu se nepodařilo načíst. Zkuste to znovu.' : text },
+        formats: {
+            DateTimeFormat: function (language, options) {
+                if (options.timeZone === 'Factory') throw new RangeError('Unsupported timezone');
+                return new Intl.DateTimeFormat(language, options);
+            },
+        },
+    });
+    const factoryEvent = events({ timezone: 'Factory' });
+    const eventTimestamp = factoryEvent.data.items[0].timestamp;
+    const offset = 5400;
+    assert.equal(fallback.requests[1].options.headers['X-Jellydash-Locale'], 'cs');
+    fallback.requests[0].resolve({ ...overview, timezone: 'Factory', timezone_offset: 3600 });
+    fallback.requests[1].resolve({ ...factoryEvent, timezone: 'Factory', timezone_offset: 3600, timezone_offsets: { [eventTimestamp]: offset } });
+    await flush();
+    const expected = new Intl.DateTimeFormat('cs-CZ', { timeZone: 'UTC', hour: '2-digit', minute: '2-digit', hour12: false }).format(new Date((eventTimestamp + offset) * 1000));
+    assert.equal(fallback.nodes.events.children[1].children[0].textContent, expected);
+    assert.equal(fallback.nodes.events.children[1].children[0].dateTime, new Date(eventTimestamp * 1000).toISOString());
+    fallback.nodes.refresh.listeners.click();
+    fallback.requests.at(-1).reject(new TypeError('Failed to fetch'));
+    await flush();
+    assert.equal(fallback.nodes['events-message'].textContent, 'Aktivitu se nepodařilo načíst. Zkuste to znovu.');
     console.log('Server Activity frontend tests passed.');
 })().catch((error) => { console.error(error); process.exitCode = 1; });

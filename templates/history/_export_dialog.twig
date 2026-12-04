@@ -1,6 +1,6 @@
 <dialog class="release-dialog history-export-dialog" data-history-export-dialog aria-labelledby="history-export-title" aria-describedby="history-export-summary">
     <section class="release-dialog-card history-export-card">
-        <button class="release-dialog-close" type="button" data-history-export-close aria-label="Close History export">
+        <button class="release-dialog-close" type="button" data-history-export-close aria-label="{{ t('history.export_close') }}">
             <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18 6l-12 12"></path><path d="M6 6l12 12"></path></svg>
         </button>
 
@@ -9,14 +9,14 @@
                 <path d="M14 2a1 1 0 0 1 .707 .293l5 5a1 1 0 0 1 .293 .707v11a3 3 0 0 1 -3 3h-10a3 3 0 0 1 -3 -3v-14a3 3 0 0 1 3 -3zm-2 8a1 1 0 0 0 -1 1v3.585l-1.293 -1.292a1 1 0 0 0 -1.414 1.414l3 3a1 1 0 0 0 1.414 0l3 -3a1 1 0 0 0 -1.414 -1.414l-1.293 1.292v-3.585a1 1 0 0 0 -1 -1"></path>
             </svg>
         </span>
-        <span class="release-dialog-kicker">History export</span>
-        <h2 id="history-export-title">Choose what to export</h2>
-        <p id="history-export-summary" class="release-dialog-summary">Pick the plays you want. The CSV includes every match, not only the page currently on screen.</p>
+        <span class="release-dialog-kicker">{{ t('history.export_heading') }}</span>
+        <h2 id="history-export-title">{{ t('history.export_choose') }}</h2>
+        <p id="history-export-summary" class="release-dialog-summary">{{ t('history.export_description') }}</p>
 
         <form class="history-export-form" action="/api/history-export.php" method="get" target="history-export-download-frame" data-history-export-form>
             {% include 'history/_metadata_fields.twig' %}
             {% for scope in filters.metadata_scopes %}
-                <p class="history-export-scope" data-history-export-metadata-scope>{{ scope.label }}: <strong>{{ scope.values|join(', ') }}</strong></p>
+                <p class="history-export-scope" data-history-export-metadata-scope><strong>{{ t('history.scope', {label: t(scope.label_key), value: scope.values|join(', ')}) }}</strong></p>
             {% endfor %}
             {% if filters.is_exact %}
                 <input type="hidden" name="start" value="{{ filters.start }}">
@@ -28,71 +28,71 @@
                 <input type="hidden" name="media_item_type" value="{{ filters.media_item_type }}" data-history-media-field>
                 <input type="hidden" name="media_title" value="{{ filters.media_title }}" data-history-media-field>
                 <input type="hidden" name="media_library" value="{{ filters.media_library }}" data-history-media-field>
-                <p class="history-export-scope" data-history-export-media-scope>{{ filters.media_type == 'series' ? 'Series' : 'Title' }}: <strong>{{ filters.media_title }}</strong>{% if filters.media_library != '' %}<small>{{ filters.media_library }}</small>{% endif %}</p>
+                <p class="history-export-scope" data-history-export-media-scope><strong>{{ t('history.scope', {label: t(filters.media_type == 'series' ? 'history.series' : 'history.media_title'), value: filters.media_title}) }}</strong>{% if filters.media_library != '' %}<small>{{ filters.media_library }}</small>{% endif %}</p>
             {% endif %}
             <label class="history-export-field">
-                <span>Search</span>
-                <input type="search" name="search" value="{{ filters.search }}" placeholder="Title, user, client or device" autocomplete="off">
+                <span>{{ t('history.search') }}</span>
+                <input type="search" name="search" value="{{ filters.search }}" placeholder="{{ t('history.export_search') }}" autocomplete="off">
             </label>
 
             <div class="history-export-fields">
                 <label class="history-export-field">
-                    <span>User</span>
+                    <span>{{ t('history.user') }}</span>
                     <select name="user">
-                        <option value="" {{ filters.user == '' ? 'selected' : '' }}>All users</option>
-                        {% for user in users %}<option value="{{ user }}" {{ filters.user == user ? 'selected' : '' }}>{{ user }}</option>{% endfor %}
+                        <option value="" {{ filters.user is same as('') ? 'selected' : '' }}>{{ t('history.all_users') }}</option>
+                        {% for user in users %}<option value="{{ user }}" {{ filters.user is same as(user) ? 'selected' : '' }}>{{ user }}</option>{% endfor %}
                     </select>
                 </label>
                 <label class="history-export-field">
-                    <span>Library</span>
+                    <span>{{ t('history.library') }}</span>
                     <select name="library">
-                        <option value="" {{ filters.library == '' ? 'selected' : '' }}>All libraries</option>
-                        {% for library in libraries %}<option value="{{ library }}" {{ filters.library == library ? 'selected' : '' }}>{{ library }}</option>{% endfor %}
+                        <option value="" {{ filters.library is same as('') ? 'selected' : '' }}>{{ t('history.all_libraries') }}</option>
+                        {% for library in libraries %}<option value="{{ library }}" {{ filters.library is same as(library) ? 'selected' : '' }}>{{ library }}</option>{% endfor %}
                     </select>
                 </label>
                 <label class="history-export-field">
-                    <span>Client</span>
+                    <span>{{ t('history.client') }}</span>
                     <select name="client">
-                        <option value="" {{ filters.client == '' ? 'selected' : '' }}>All clients</option>
-                        {% for client in clients %}<option value="{{ client }}" {{ filters.client == client ? 'selected' : '' }}>{{ client }}</option>{% endfor %}
+                        <option value="" {{ filters.client is same as('') ? 'selected' : '' }}>{{ t('history.all_clients') }}</option>
+                        {% for client in clients %}<option value="{{ client }}" {{ filters.client is same as(client) ? 'selected' : '' }}>{{ client is same as('Unknown client') ? t('playback.unknown_client') : client }}</option>{% endfor %}
                     </select>
                 </label>
                 <label class="history-export-field">
-                    <span>Playback method</span>
+                    <span>{{ t('history.method') }}</span>
                     <select name="method">
-                        <option value="" {{ filters.method == '' ? 'selected' : '' }}>All methods</option>
-                        <option value="direct" {{ filters.method == 'direct' ? 'selected' : '' }}>Direct (no transcode)</option>
-                        <option value="direct-play" {{ filters.method == 'direct-play' ? 'selected' : '' }}>Direct Play</option>
-                        <option value="direct-stream" {{ filters.method == 'direct-stream' ? 'selected' : '' }}>Direct Stream</option>
-                        <option value="transcode" {{ filters.method == 'transcode' ? 'selected' : '' }}>Transcode</option>
+                        <option value="" {{ filters.method == '' ? 'selected' : '' }}>{{ t('history.all_methods') }}</option>
+                        <option value="direct" {{ filters.method == 'direct' ? 'selected' : '' }}>{{ t('history.direct') }}</option>
+                        <option value="direct-play" {{ filters.method == 'direct-play' ? 'selected' : '' }}>{{ t('history.direct_play') }}</option>
+                        <option value="direct-stream" {{ filters.method == 'direct-stream' ? 'selected' : '' }}>{{ t('history.direct_stream') }}</option>
+                        <option value="transcode" {{ filters.method == 'transcode' ? 'selected' : '' }}>{{ t('history.transcode') }}</option>
                     </select>
                 </label>
             </div>
 
             <fieldset class="history-export-period">
-                <legend>Time period</legend>
+                <legend>{{ t('history.period') }}</legend>
                 <div class="history-export-period-options">
-                    {% if filters.is_exact %}<label><input type="radio" name="range" value="custom" checked><span><strong>{{ filters.period_label }}</strong><small>Current view</small></span></label>{% endif %}
-                    <label><input type="radio" name="range" value="7" {{ not filters.is_exact and filters.range == '7' ? 'checked' : '' }}><span><strong>7 days</strong><small>Recent plays</small></span></label>
-                    <label><input type="radio" name="range" value="30" {{ not filters.is_exact and filters.range == '30' ? 'checked' : '' }}><span><strong>30 days</strong><small>Last 30 days</small></span></label>
-                    <label><input type="radio" name="range" value="all" {{ not filters.is_exact and filters.range == 'all' ? 'checked' : '' }}><span><strong>All time</strong><small>Everything</small></span></label>
+                    {% if filters.is_exact %}<label><input type="radio" name="range" value="custom" checked><span><strong>{{ filters.period_label }}</strong><small>{{ t('history.current_view') }}</small></span></label>{% endif %}
+                    <label><input type="radio" name="range" value="7" {{ not filters.is_exact and filters.range == '7' ? 'checked' : '' }}><span><strong>{{ t('history.days_7') }}</strong><small>{{ t('history.recent_plays') }}</small></span></label>
+                    <label><input type="radio" name="range" value="30" {{ not filters.is_exact and filters.range == '30' ? 'checked' : '' }}><span><strong>{{ t('history.days_30') }}</strong><small>{{ t('history.last_30_days') }}</small></span></label>
+                    <label><input type="radio" name="range" value="all" {{ not filters.is_exact and filters.range == 'all' ? 'checked' : '' }}><span><strong>{{ t('history.all_time') }}</strong><small>{{ t('history.everything') }}</small></span></label>
                 </div>
             </fieldset>
 
             <div class="history-export-count is-loading" data-history-export-count aria-live="polite">
                 <i aria-hidden="true"></i>
-                <span><strong data-history-export-count-label>Checking matching plays…</strong><small>Filters apply to the complete History.</small></span>
+                <span><strong data-history-export-count-label>{{ t('history.checking_matches') }}</strong><small>{{ t('history.filters_complete') }}</small></span>
             </div>
 
             <div class="history-export-options-row">
-                <button class="history-export-all" type="button" data-history-export-all>Choose all History</button>
+                <button class="history-export-all" type="button" data-history-export-all>{{ t('history.choose_all') }}</button>
             </div>
 
             <div class="release-dialog-actions history-export-actions">
-                <button class="release-dialog-import" type="submit" data-history-export-download disabled>Download CSV</button>
-                <button class="release-dialog-dismiss" type="button" data-history-export-close>Cancel</button>
+                <button class="release-dialog-import" type="submit" data-history-export-download disabled>{{ t('history.download_csv') }}</button>
+                <button class="release-dialog-dismiss" type="button" data-history-export-close>{{ t('history.cancel') }}</button>
             </div>
         </form>
-        <iframe name="history-export-download-frame" title="History export download" data-history-export-frame hidden></iframe>
+        <iframe name="history-export-download-frame" title="{{ t('history.export_download') }}" data-history-export-frame hidden></iframe>
     </section>
 </dialog>

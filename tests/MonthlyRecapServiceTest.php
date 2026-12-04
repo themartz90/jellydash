@@ -272,10 +272,7 @@ final class MonthlyRecapServiceTest extends TestCase
         [$database, $repository] = $this->repository();
         $service = new MonthlyRecapService($repository);
         $now = new DateTimeImmutable('2026-09-14');
-        $twig = new \Twig\Environment(new \Twig\Loader\ChainLoader([
-            new \Twig\Loader\ArrayLoader(['_shell.twig' => '{% block dashboard_content %}{% endblock %}']),
-            new \Twig\Loader\FilesystemLoader(TEMPLATES_DIR),
-        ]));
+        $twig = $this->twig();
         $viewer = '<b>Viewer & Co</b>';
 
         $empty = $service->data('2026-08', '', $now);
@@ -439,10 +436,15 @@ final class MonthlyRecapServiceTest extends TestCase
 
     private function twig(): \Twig\Environment
     {
-        return new \Twig\Environment(new \Twig\Loader\ChainLoader([
+        $twig = new \Twig\Environment(new \Twig\Loader\ChainLoader([
             new \Twig\Loader\ArrayLoader(['_shell.twig' => '{% block dashboard_content %}{% endblock %}']),
             new \Twig\Loader\FilesystemLoader(TEMPLATES_DIR),
         ]));
+        $translator = new \Mk\Framework\I18n\Translator(new \Mk\Framework\I18n\Catalog(ROOT_DIR . '/locales'), 'en', 'UTC');
+        $twig->addFunction(new \Twig\TwigFunction('t', $translator->text(...)));
+        $twig->addFunction(new \Twig\TwigFunction('locale_number', $translator->number(...)));
+        $twig->addFunction(new \Twig\TwigFunction('locale_image_url', static fn (string $url): string => $url));
+        return $twig;
     }
 
     /** @return array{Database, PlayHistoryRepository} */

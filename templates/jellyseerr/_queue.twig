@@ -2,20 +2,20 @@
     data-first="{{ first }}" data-last="{{ last }}" data-available="{{ available }}" data-partial="{{ partial }}" data-requested="{{ requested }}"
     data-page="{{ pager.page }}" data-pages="{{ pager.pages }}" data-enrich="{{ state == 'current' and (requests|filter(r => r.metadataPending)|length > 0) ? '1' : '0' }}">
     {% if state == 'cached' %}
-        <p class="seerr-notice" role="status">Seerr is unavailable. Showing a saved copy of this page. <button type="button" class="history-pager-btn" data-seerr-retry>Try again</button></p>
+        <p class="seerr-notice" role="status">{{ t('seerr.queue_cached') }} <button type="button" class="history-pager-btn" data-seerr-retry>{{ t('seerr.try_again') }}</button></p>
     {% endif %}
     {% if can_manage and filter == 'all' %}
-        <p class="seerr-manage-hint">Select a request to view details and manage it.</p>
+        <p class="seerr-manage-hint">{{ t('seerr.manage_hint') }}</p>
     {% endif %}
     {% if state == 'unavailable' %}
         <div class="empty-state">
-            <h2>Could not load requests</h2>
-            <p>Seerr is unavailable or refused the request.</p>
-            <button type="button" class="history-pager-btn" data-seerr-retry>Try again</button>
+            <h2>{{ t('seerr.load_error') }}</h2>
+            <p>{{ t('seerr.unavailable_or_refused') }}</p>
+            <button type="button" class="history-pager-btn" data-seerr-retry>{{ t('seerr.try_again') }}</button>
         </div>
     {% elseif requests is empty %}
         <div class="empty-state">
-            <h2>{{ filter == 'pending' ? 'No requests pending approval' : (filter == 'failed' ? 'No failed requests' : 'No requests yet') }}</h2>
+            <h2>{{ t(filter == 'pending' ? 'seerr.empty_pending' : (filter == 'failed' ? 'seerr.empty_failed' : 'seerr.empty_all')) }}</h2>
         </div>
     {% else %}
         <div class="seerr-grid{{ can_manage and filter != 'all' ? ' seerr-grid-managed' : '' }}">
@@ -34,9 +34,9 @@
                         <div class="seerr-body">
                             <strong class="seerr-title" id="seerr-title-{{ request.requestId }}" title="{{ request.title }}" data-seerr-title>{{ request.title }}</strong>
                             <span class="seerr-meta">
-                                {{ request.mediaType == 'tv' ? 'Series' : (request.mediaType == 'movie' ? 'Movie' : 'Media') }}<span data-seerr-year>{% if request.year %} · {{ request.year }}{% endif %}</span>
+                                {{ t(request.mediaType == 'tv' ? 'seerr.series' : (request.mediaType == 'movie' ? 'seerr.movie' : 'seerr.media')) }}<span data-seerr-year>{% if request.year %} · {{ request.year }}{% endif %}</span>
                             </span>
-                            {% if request.seasonNumbers %}<span class="seerr-meta seerr-card-seasons">{{ request.seasonNumbers|length == 1 ? 'Season ' : 'Seasons ' }}{{ request.seasonNumbers|join(', ') }}</span>{% endif %}
+                            {% if request.seasonNumbers %}<span class="seerr-meta seerr-card-seasons">{{ t(request.seasonNumbers|length == 1 ? 'seerr.season_list' : 'seerr.season_list_many', {seasons: request.seasonNumbers|join(', ')}) }}</span>{% endif %}
                             <div class="seerr-foot">
                                 <span class="seerr-avatar" aria-hidden="true">{{ request.initials }}</span>
                                 <span class="seerr-user" title="{{ request.requester }}">{{ request.requester }}</span>
@@ -47,10 +47,10 @@
                     {% if quick_action %}
                         <div class="seerr-primary-actions">
                             {% if request.statusKind == 'pending' %}
-                                <button class="downloads-button downloads-button-primary" type="button" data-seerr-action="approve" aria-describedby="seerr-title-{{ request.requestId }}">Approve</button>
-                                <button class="downloads-button" type="button" data-seerr-action="decline" aria-describedby="seerr-title-{{ request.requestId }}">Decline</button>
+                                <button class="downloads-button downloads-button-primary" type="button" data-seerr-action="approve" aria-describedby="seerr-title-{{ request.requestId }}">{{ t('seerr.approve') }}</button>
+                                <button class="downloads-button" type="button" data-seerr-action="decline" aria-describedby="seerr-title-{{ request.requestId }}">{{ t('seerr.decline') }}</button>
                             {% else %}
-                                <button class="downloads-button" type="button" data-seerr-action="retry" aria-describedby="seerr-title-{{ request.requestId }}">Retry</button>
+                                <button class="downloads-button" type="button" data-seerr-action="retry" aria-describedby="seerr-title-{{ request.requestId }}">{{ t('seerr.retry') }}</button>
                             {% endif %}
                         </div>
                     {% endif %}
@@ -58,5 +58,5 @@
             {% endfor %}
         </div>
     {% endif %}
-    {% if state != 'unavailable' %}{% include "history/_pager.twig" with { pager: pager, pager_label: 'Request pages' } %}{% endif %}
+    {% if state != 'unavailable' %}{% include "history/_pager.twig" with { pager: pager, pager_label: t('seerr.request_pages') } %}{% endif %}
 </div>

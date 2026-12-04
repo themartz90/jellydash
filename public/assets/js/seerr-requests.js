@@ -2,6 +2,11 @@
     const workspace = document.querySelector('[data-seerr-workspace]');
     const dialog = document.querySelector('[data-seerr-dialog]');
     if (!workspace || !dialog) return;
+    const i18n = window.JellydashI18n;
+    const t = (key, fallback, params) => i18n?.tOr?.('seerr.' + key, fallback, params) ?? fallback;
+    const displayNumber = value => i18n?.number?.(value) ?? value.toLocaleString();
+    const locale = document.documentElement?.lang;
+    const localeHeaders = locale ? { 'X-Jellydash-Locale': locale } : {};
 
     const queue = workspace.querySelector('[data-seerr-queue]');
     const announcement = workspace.querySelector('[data-seerr-announcement]');
@@ -40,7 +45,7 @@
     async function fragment(url, kind, signal) {
         const endpoint = new URL(url);
         endpoint.searchParams.set('fragment', kind);
-        const response = await fetch(endpoint, { signal, cache: 'no-store' });
+        const response = await fetch(endpoint, { signal, cache: 'no-store', headers: localeHeaders });
         if (!response.ok || response.redirected) throw new Error('Request unavailable');
         return response;
     }
@@ -52,7 +57,7 @@
         button.type = 'button';
         button.className = 'history-pager-btn';
         button.setAttribute(buttonAttribute, '');
-        button.textContent = 'Try again';
+        button.textContent = t('try_again', 'Try again');
         target.replaceChildren(note, button);
     }
 
@@ -102,7 +107,7 @@
         const badge = counts.get(filter);
         if (!badge) return;
         const known = Number.isSafeInteger(total) && total >= 0;
-        badge.textContent = known ? total.toLocaleString() : '';
+        badge.textContent = known ? displayNumber(total) : '';
         badge.hidden = !known || (total === 0 && filter !== 'all');
     }
 
@@ -125,23 +130,25 @@
         stats.hidden = !known || activeFilter !== 'all' || page.dataset.last === '0';
         scopeGroup.hidden = stats.hidden;
         if (!known) {
-            announcement.textContent = 'Could not load requests.';
+            announcement.textContent = t('queue_error_short', 'Could not load requests.');
             return;
         }
 
-        const number = (field) => Number(page.dataset[field]).toLocaleString();
+        const number = (field) => displayNumber(Number(page.dataset[field]));
         const start = number('first');
         const end = number('last');
         const total = number('total');
         const visible = start === end ? start : `${start}–${end}`;
-        range.textContent = `Showing ${visible} of ${total}`;
-        scope.textContent = page.dataset.state === 'cached' ? 'On this saved page' : 'On this page';
+        range.textContent = t('showing', `Showing ${visible} of ${total}`, { range: visible, total });
+        scope.textContent = page.dataset.state === 'cached' ? t('on_saved_page', 'On this saved page') : t('on_this_page', 'On this page');
         available.textContent = number('available');
         partial.hidden = page.dataset.partial === '0';
-        partial.textContent = ` · ${number('partial')} partial`;
+        partial.textContent = ' · ' + t('partial_count', `${number('partial')} partial`, { count: Number(page.dataset.partial) });
         requested.textContent = number('requested');
         updateCount(activeFilter, Number(page.dataset.total));
-        announcement.textContent = `${range.textContent}. Page ${page.dataset.page} of ${page.dataset.pages}.`;
+        announcement.textContent = t('page_announcement', `${range.textContent}. Page ${page.dataset.page} of ${page.dataset.pages}.`, {
+            range: range.textContent, page: Number(page.dataset.page), pages: Number(page.dataset.pages),
+        });
     }
 
     async function loadQueue() {
@@ -168,7 +175,7 @@
             if (page.dataset.enrich === '1') void enrich(queueUrl, signal);
         } catch (error) {
             if (!signal.aborted) {
-                showMessage(queue, 'Could not load requests. If your session expired, reload to sign in.', 'data-seerr-retry');
+                showMessage(queue, t('queue_reload', 'Could not load requests. If your session expired, reload to sign in.'), 'data-seerr-retry');
                 updatePageContext(null);
             }
         } finally {
@@ -187,14 +194,14 @@
             detailFeedback.hidden = true;
         }
         openId = id;
-        detail.textContent = 'Loading request…';
+        detail.textContent = t('detail_loading', 'Loading request…');
         if (!dialog.open) {
             detailScroll = scrollArea.scrollTop;
             dialog.showModal();
         }
         try {
             if (!validId(id)) {
-                detail.textContent = 'This request could not be found.';
+                detail.textContent = t('missing_request', 'This request could not be found.');
                 return;
             }
             const url = new URL(queueUrl);
@@ -208,7 +215,7 @@
             const library = detail.querySelector('[data-seerr-jellyfin]');
             if (library) void loadJellyfinLink(library, url, signal);
         } catch (error) {
-            if (!signal.aborted) showMessage(detail, 'Could not load this request from Seerr.', 'data-seerr-retry-detail');
+            if (!signal.aborted) showMessage(detail, t('detail_load_error', 'Could not load this request from Seerr.'), 'data-seerr-retry-detail');
         }
     }
 
@@ -280,7 +287,7 @@
         panel.hidden = false;
         confirm.hidden = true;
         delete confirm.dataset.fileToken;
-        content.textContent = 'Checking the library target…';
+        content.textContent = t('file_checking', 'Checking the library target…');
         cancel.focus();
         try {
             const url = new URL(queueUrl);
@@ -299,7 +306,7 @@
             }
             if (document.activeElement === cancel) result.querySelector('h4').focus();
         } catch (error) {
-            if (!signal.aborted) content.textContent = 'Could not verify the library target. Close this review and try again.';
+            if (!signal.aborted) content.textContent = t('file_check_failed', 'Could not verify the library target. Close this review and try again.');
         }
     }
 
@@ -356,7 +363,7 @@
 
         const { signal } = (profileLoad = new AbortController());
         status.hidden = false;
-        status.textContent = 'Loading quality profiles…';
+        status.textContent = t('profile_loading', 'Loading quality profiles…');
         const url = new URL(queueUrl);
         url.searchParams.set('request', form.closest('[data-seerr-action-request]').dataset.seerrActionRequest);
         url.searchParams.set('version', form.dataset.version);
@@ -377,7 +384,7 @@
             status.hidden = true;
             updateEditor(form);
         } catch (error) {
-            if (!signal.aborted) status.textContent = 'Could not verify this destination. Choose another or reopen the editor.';
+            if (!signal.aborted) status.textContent = t('profile_check_failed', 'Could not verify this destination. Choose another or reopen the editor.');
         }
     }
 
@@ -391,7 +398,7 @@
         hideDetailActions(source, true);
         editor.hidden = false;
         save.hidden = true;
-        content.textContent = 'Loading editing options…';
+        content.textContent = t('edit_loading', 'Loading editing options…');
         const cancel = editor.querySelector('[data-seerr-edit-cancel]');
         cancel.focus();
         try {
@@ -412,7 +419,7 @@
             }
             if (document.activeElement === cancel) content.querySelector('h4').focus();
         } catch (error) {
-            if (!signal.aborted) content.textContent = 'Could not load editing options. Close the editor and try again.';
+            if (!signal.aborted) content.textContent = t('edit_load_error', 'Could not load editing options. Close the editor and try again.');
         }
     }
 
@@ -462,12 +469,12 @@
         source.setAttribute('aria-busy', 'true');
         controls.forEach((control) => { control.disabled = true; });
         if (fromDetail) closeButton.focus({ preventScroll: true });
-        showActionStatus(id, 'Sending the action to Seerr…');
+        showActionStatus(id, t('sending_action', 'Sending the action to Seerr…'));
         let refresh = true;
         try {
             const response = await fetch('/api/seerr-request.php', {
                 method: 'POST', cache: 'no-store',
-                headers: { 'Content-Type': 'application/json', 'X-CSRF-Token': csrfToken },
+                headers: { ...localeHeaders, 'Content-Type': 'application/json', 'X-CSRF-Token': csrfToken },
                 body: JSON.stringify({
                     id: Number(id), action, version, edit, fileToken,
                     confirmed: fromDetail && (action === 'delete' || action === 'remove-files'),
@@ -483,9 +490,9 @@
                 closeDetail();
                 if (navigation) await navigation;
             }
-            showActionStatus(id, result.message ?? result.error ?? 'Could not complete the action.', !response.ok, response.ok ? 8000 : 18000);
+            showActionStatus(id, result.message ?? result.error ?? t('action_failed', 'Could not complete the action.'), !response.ok, response.ok ? 8000 : 18000);
         } catch (error) {
-            showActionStatus(id, 'The outcome is unknown. Check the current request before trying again.', true, 18000);
+            showActionStatus(id, t('action_unknown', 'The outcome is unknown. Check the current request before trying again.'), true, 18000);
         } finally {
             if (refresh) {
                 if (dialog.open && openId === id) {

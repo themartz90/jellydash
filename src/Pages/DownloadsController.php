@@ -18,7 +18,7 @@ final class DownloadsController extends Controller
         }
 
         $this->render('downloads/index', [
-            'layout' => $this->layout(['title' => 'Downloads', 'page' => 'downloads']),
+            'layout' => $this->layout(['title' => 'Downloads', 'title_key' => 'downloads.title', 'page' => 'downloads']),
             'downloads_error' => null,
         ]);
     }

@@ -49,7 +49,7 @@ final class LibraryOverviewService
     }
 
     /**
-     * @return array{summary: array<int, array<string, string>>, libraries: array<int, array<string, mixed>>, refreshedLabel: string, complete: bool, historyAvailable: bool}
+     * @return array{summary: array<int, array<string, mixed>>, libraries: array<int, array<string, mixed>>, refreshedLabel: string, refreshStatus: string, complete: bool, historyAvailable: bool}
      */
     public function data(): array
     {
@@ -61,6 +61,7 @@ final class LibraryOverviewService
                 'summary' => $this->summary([]),
                 'libraries' => [],
                 'refreshedLabel' => 'Jellyfin unavailable',
+                'refreshStatus' => 'jellyfin_unavailable',
                 'complete' => false,
                 'historyAvailable' => false,
             ];
@@ -99,6 +100,7 @@ final class LibraryOverviewService
             'summary' => $this->summary($libraries),
             'libraries' => $libraries,
             'refreshedLabel' => $refreshedLabel,
+            'refreshStatus' => !$historyAvailable ? 'history_unavailable_short' : ($complete ? 'live' : 'partial'),
             'complete' => $complete,
             'historyAvailable' => $historyAvailable,
         ];
@@ -155,7 +157,7 @@ final class LibraryOverviewService
     private function rebuildCachedPayload(?array $cached): array
     {
         $data = $this->data();
-        if ($data['refreshedLabel'] === 'Jellyfin unavailable') {
+        if ($data['refreshStatus'] === 'jellyfin_unavailable') {
             $this->rememberFailure(null, 'Jellyfin unavailable; no library cache is available.');
             if ($cached === null) {
                 throw new \RuntimeException('Jellyfin unavailable; no library cache is available.');
@@ -169,7 +171,7 @@ final class LibraryOverviewService
             if ($cached !== null && $this->cacheCoversLibraries($cached, $data)) {
                 $this->rememberFailure(null, 'The library refresh was incomplete.');
 
-                return $this->retryingPayload($this->stalePayload($cached, 'Showing cached stats after an incomplete refresh'));
+                return $this->retryingPayload($this->stalePayload($cached, 'cached_incomplete'));
             }
 
             $this->rememberFailure($partial, 'The library refresh was incomplete.');
@@ -202,7 +204,7 @@ final class LibraryOverviewService
     {
         $data = $this->data();
 
-        if ($data['refreshedLabel'] === 'Jellyfin unavailable' || !$data['complete']) {
+        if ($data['refreshStatus'] === 'jellyfin_unavailable' || !$data['complete']) {
             $this->rememberFailure(null, 'One or more library details are unavailable.');
             throw new \RuntimeException('One or more Jellyfin libraries are unavailable; keeping the existing library cache.');
         }
@@ -216,7 +218,7 @@ final class LibraryOverviewService
     }
 
     /**
-     * @param array{summary: array<int, array<string, string>>, libraries: array<int, array<string, mixed>>, refreshedLabel: string, complete: bool} $data
+     * @param array{summary: array<int, array<string, mixed>>, libraries: array<int, array<string, mixed>>, refreshedLabel: string, refreshStatus: string, complete: bool} $data
      * @return array<string, mixed>
      */
     private function payload(array $data): array
@@ -225,6 +227,7 @@ final class LibraryOverviewService
             'summary' => $data['summary'],
             'libraries' => $data['libraries'],
             'refreshedLabel' => $data['refreshedLabel'],
+            'refreshStatus' => $data['refreshStatus'],
             'generated_at' => $this->now(),
             'cached' => false,
             'partial' => !$data['complete'],
@@ -238,11 +241,16 @@ final class LibraryOverviewService
      * @param array<string, mixed> $cached
      * @return array<string, mixed>
      */
-    private function stalePayload(array $cached, string $label = 'Showing cached library stats'): array
+    private function stalePayload(array $cached, string $status = 'showing_cached'): array
     {
         $cached['cached'] = true;
         $cached['stale'] = true;
-        $cached['refreshedLabel'] = $label;
+        $cached['refreshedLabel'] = match ($status) {
+            'cached_incomplete' => 'Showing cached stats after an incomplete refresh',
+            'cached_retrying' => 'Showing cached stats while refresh waits to retry',
+            default => 'Showing cached library stats',
+        };
+        $cached['refreshStatus'] = $status;
 
         return $cached;
     }
@@ -256,7 +264,7 @@ final class LibraryOverviewService
         }
 
         if ($cached !== null) {
-            return $this->retryingPayload($this->stalePayload($cached, 'Showing cached stats while refresh waits to retry'));
+            return $this->retryingPayload($this->stalePayload($cached, 'cached_retrying'));
         }
 
         if (is_array($failure['payload'] ?? null)) {
@@ -339,7 +347,7 @@ final class LibraryOverviewService
      * library Jellyfin returned during the current refresh.
      *
      * @param array<string, mixed> $cached
-     * @param array{summary: array<int, array<string, string>>, libraries: array<int, array<string, mixed>>, refreshedLabel: string, complete: bool} $data
+     * @param array{libraries: array<int, array<string, mixed>>} $data
      */
     private function cacheCoversLibraries(array $cached, array $data): bool
     {
@@ -529,6 +537,7 @@ final class LibraryOverviewService
 
         return [
             'name' => $name,
+            'originalName' => $actualName,
             'type' => $this->typeLabel($kind),
             'kind' => $kind,
             'glyph' => (string) $meta['glyph'],
@@ -545,6 +554,9 @@ final class LibraryOverviewService
             'playbackEstimated' => $libraryHistory['estimated'],
             'playbackAvailable' => $historyAvailable,
             'lastActivity' => (string) $libraryHistory['last_activity'],
+            'lastPlayedAt' => $libraryHistory['last_played_at'],
+            'lastTitleDefault' => $libraryHistory['last_title_default'],
+            'lastUserDefault' => $libraryHistory['last_user_default'],
             'lastPlayed' => (string) $libraryHistory['last_played'],
             'lastUser' => (string) $libraryHistory['last_user'],
             'breakdown' => $counts['breakdown'] ?? [],
@@ -579,6 +591,7 @@ final class LibraryOverviewService
 
         return [
             'name' => $name,
+            'originalName' => $actualName,
             'type' => $this->typeLabel($kind),
             'kind' => $kind,
             'glyph' => (string) ($meta['glyph'] ?? $this->glyphFor($name)),
@@ -595,6 +608,9 @@ final class LibraryOverviewService
             'playbackEstimated' => $libraryHistory['estimated'],
             'playbackAvailable' => $historyAvailable,
             'lastActivity' => (string) $libraryHistory['last_activity'],
+            'lastPlayedAt' => $libraryHistory['last_played_at'],
+            'lastTitleDefault' => $libraryHistory['last_title_default'],
+            'lastUserDefault' => $libraryHistory['last_user_default'],
             'lastPlayed' => (string) $libraryHistory['last_played'],
             'lastUser' => (string) $libraryHistory['last_user'],
             'breakdown' => [],
@@ -607,7 +623,7 @@ final class LibraryOverviewService
     }
 
     /**
-     * @return array{total: int, breakdown: array<int, array<string, string>>}
+     * @return array{total: int, breakdown: list<array{key: string, raw: int, value: string, label: string, color: string}>}
      */
     private function countSnapshot(LibraryOverviewClient $client, string $parentId, string $kind, string $accent): array
     {
@@ -619,9 +635,9 @@ final class LibraryOverviewService
             return [
                 'total' => $episodes,
                 'breakdown' => [
-                    ['value' => $this->comma($series), 'label' => 'Series', 'color' => $accent],
-                    ['value' => $this->comma($seasons), 'label' => 'Seasons', 'color' => '#f0c46b'],
-                    ['value' => $this->comma($episodes), 'label' => 'Episodes', 'color' => '#3b9eff'],
+                    $this->breakdown($series, 'series', 'Series', $accent),
+                    $this->breakdown($seasons, 'seasons', 'Seasons', '#f0c46b'),
+                    $this->breakdown($episodes, 'episodes', 'Episodes', '#3b9eff'),
                 ],
             ];
         }
@@ -634,9 +650,9 @@ final class LibraryOverviewService
             return [
                 'total' => $songs,
                 'breakdown' => [
-                    ['value' => $this->comma($artists), 'label' => 'Artists', 'color' => $accent],
-                    ['value' => $this->comma($albums), 'label' => 'Albums', 'color' => '#f0c46b'],
-                    ['value' => $this->comma($songs), 'label' => 'Songs', 'color' => '#3b9eff'],
+                    $this->breakdown($artists, 'artists', 'Artists', $accent),
+                    $this->breakdown($albums, 'albums', 'Albums', '#f0c46b'),
+                    $this->breakdown($songs, 'songs', 'Songs', '#3b9eff'),
                 ],
             ];
         }
@@ -647,7 +663,7 @@ final class LibraryOverviewService
             return [
                 'total' => $videos,
                 'breakdown' => [
-                    ['value' => $this->comma($videos), 'label' => 'Videos', 'color' => $accent],
+                    $this->breakdown($videos, 'videos', 'Videos', $accent),
                 ],
             ];
         }
@@ -661,10 +677,10 @@ final class LibraryOverviewService
             return [
                 'total' => $movies + $videos + $episodes,
                 'breakdown' => [
-                    ['value' => $this->comma($movies), 'label' => 'Movies', 'color' => $accent],
-                    ['value' => $this->comma($series), 'label' => 'Series', 'color' => '#f0c46b'],
-                    ['value' => $this->comma($videos), 'label' => 'Videos', 'color' => '#6fb6ff'],
-                    ['value' => $this->comma($episodes), 'label' => 'Episodes', 'color' => '#3b9eff'],
+                    $this->breakdown($movies, 'movies', 'Movies', $accent),
+                    $this->breakdown($series, 'series', 'Series', '#f0c46b'),
+                    $this->breakdown($videos, 'videos', 'Videos', '#6fb6ff'),
+                    $this->breakdown($episodes, 'episodes', 'Episodes', '#3b9eff'),
                 ],
             ];
         }
@@ -681,10 +697,16 @@ final class LibraryOverviewService
         return [
             'total' => $movies + $videos,
             'breakdown' => [
-                ['value' => $this->comma($movies), 'label' => $label, 'color' => $accent],
-                ['value' => $this->comma($videos), 'label' => 'Videos', 'color' => '#6fb6ff'],
+                $this->breakdown($movies, strtolower($label), $label, $accent),
+                $this->breakdown($videos, 'videos', 'Videos', '#6fb6ff'),
             ],
         ];
+    }
+
+    /** @return array{key: string, raw: int, value: string, label: string, color: string} */
+    private function breakdown(int $count, string $key, string $label, string $color): array
+    {
+        return ['key' => $key, 'raw' => $count, 'value' => $this->comma($count), 'label' => $label, 'color' => $color];
     }
 
     private function countItems(LibraryOverviewClient $client, string $parentId, string $types): int
@@ -706,7 +728,7 @@ final class LibraryOverviewService
      * $rows are per-item summaries (plays / watch_sec) from itemPlaySummaries().
      *
      * @param array<int, \Dibi\Row|array<string, mixed>> $rows
-     * @return array{plays: int, watch_sec: int, estimated: bool, last_activity: string, last_played: string, last_user: string}
+     * @return array{plays: int, watch_sec: int, estimated: bool, last_activity: string, last_played: string, last_user: string, last_played_at: int|null, last_title_default: bool, last_user_default: bool}
      */
     private function libraryHistory(array $rows, string $displayName, string $actualName): array
     {
@@ -741,23 +763,33 @@ final class LibraryOverviewService
                 'last_activity' => 'No plays yet',
                 'last_played' => 'No playback recorded',
                 'last_user' => 'Unknown user',
+                'last_played_at' => null,
+                'last_title_default' => true,
+                'last_user_default' => true,
             ];
         }
 
-        $title = (string) ($last['series_name'] ?: $last['item_name'] ?: 'Unknown title');
-        $episode = (string) ($last['series_name'] ? ($last['season_ep'] ? $last['season_ep'] . ' - ' : '') . $last['item_name'] : '');
+        $series = (string) ($last['series_name'] ?? '');
+        $item = (string) ($last['item_name'] ?? '');
+        $season = (string) ($last['season_ep'] ?? '');
+        $lastDate = new \DateTimeImmutable((string) $last['started_at']);
+        $title = $series !== '' ? $series : ($item !== '' ? $item : 'Unknown title');
+        $episode = $series !== '' ? ($season !== '' ? $season . ' - ' : '') . $item : '';
 
         return [
             'plays' => $plays,
             'watch_sec' => $watchSec,
             'estimated' => $estimated,
-            'last_activity' => $this->relativeTime(new \DateTimeImmutable((string) $last['started_at'])),
+            'last_activity' => $this->relativeTime($lastDate),
             'last_played' => $episode !== '' ? $title . ' - ' . $episode : $title,
             'last_user' => (string) ($last['user_name'] ?? 'Unknown user'),
+            'last_played_at' => $lastDate->getTimestamp(),
+            'last_title_default' => $series === '' && $item === '',
+            'last_user_default' => !isset($last['user_name']),
         ];
     }
 
-    /** @return array{plays: int, watch_sec: int, estimated: bool, last_activity: string, last_played: string, last_user: string} */
+    /** @return array{plays: int, watch_sec: int, estimated: bool, last_activity: string, last_played: string, last_user: string, last_played_at: null, last_title_default: bool, last_user_default: bool} */
     private function unavailableHistory(): array
     {
         return [
@@ -767,12 +799,15 @@ final class LibraryOverviewService
             'last_activity' => 'History unavailable',
             'last_played' => 'Playback history could not be read',
             'last_user' => 'Unavailable',
+            'last_played_at' => null,
+            'last_title_default' => false,
+            'last_user_default' => false,
         ];
     }
 
     /**
      * @param array<int, array<string, mixed>> $libraries
-     * @return array<int, array<string, string>>
+     * @return array<int, array<string, mixed>>
      */
     private function summary(array $libraries): array
     {
@@ -793,10 +828,15 @@ final class LibraryOverviewService
         }
 
         return [
-            ['label' => 'Libraries', 'color' => '#7c5cff', 'value' => $this->comma(count($libraries)), 'sub' => 'selected media libraries'],
-            ['label' => 'Total Items', 'color' => '#3b9eff', 'value' => $complete ? $this->comma($items) : 'Unavailable', 'sub' => $complete ? 'movies - episodes - songs - videos' : 'one or more libraries could not be counted'],
-            ['label' => $estimated ? 'Estimated Playback' : 'Total Playback', 'color' => '#f7b955', 'value' => $historyAvailable ? $this->longDuration($playback) : 'Unavailable', 'sub' => $historyAvailable ? 'recorded by dashboard' : 'playback history could not be read'],
-            ['label' => 'Total Plays', 'color' => '#34d8a6', 'value' => $historyAvailable ? $this->comma($plays) : 'Unavailable', 'sub' => $historyAvailable ? 'recorded by dashboard' : 'playback history could not be read'],
+            ['key' => 'title', 'subKey' => 'selected_libraries', 'raw' => count($libraries),
+                'label' => 'Libraries', 'color' => '#7c5cff', 'value' => $this->comma(count($libraries)), 'sub' => 'selected media libraries'],
+            ['key' => 'total_items', 'subKey' => $complete ? 'item_types' : 'counts_partial', 'raw' => $complete ? $items : null,
+                'label' => 'Total Items', 'color' => '#3b9eff', 'value' => $complete ? $this->comma($items) : 'Unavailable', 'sub' => $complete ? 'movies - episodes - songs - videos' : 'one or more libraries could not be counted'],
+            ['key' => $estimated ? 'estimated_playback' : 'total_playback', 'subKey' => $historyAvailable ? 'recorded_by_dashboard' : 'history_read_error',
+                'raw' => $historyAvailable ? $playback : null, 'duration' => true,
+                'label' => $estimated ? 'Estimated Playback' : 'Total Playback', 'color' => '#f7b955', 'value' => $historyAvailable ? $this->longDuration($playback) : 'Unavailable', 'sub' => $historyAvailable ? 'recorded by dashboard' : 'playback history could not be read'],
+            ['key' => 'total_plays', 'subKey' => $historyAvailable ? 'recorded_by_dashboard' : 'history_read_error', 'raw' => $historyAvailable ? $plays : null,
+                'label' => 'Total Plays', 'color' => '#34d8a6', 'value' => $historyAvailable ? $this->comma($plays) : 'Unavailable', 'sub' => $historyAvailable ? 'recorded by dashboard' : 'playback history could not be read'],
         ];
     }
 

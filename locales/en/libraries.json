@@ -1,0 +1,520 @@
+[
+  {
+    "key": "libraries.title",
+    "params": {},
+    "text": "Libraries"
+  },
+  {
+    "key": "libraries.subtitle",
+    "params": {},
+    "text": "At-a-glance stats for selected media libraries"
+  },
+  {
+    "key": "libraries.summary",
+    "params": {},
+    "text": "Library summary"
+  },
+  {
+    "key": "libraries.total_items",
+    "params": {},
+    "text": "Total Items"
+  },
+  {
+    "key": "libraries.total_playback",
+    "params": {},
+    "text": "Total Playback"
+  },
+  {
+    "key": "libraries.total_plays",
+    "params": {},
+    "text": "Total Plays"
+  },
+  {
+    "key": "libraries.loading",
+    "params": {},
+    "text": "Loading"
+  },
+  {
+    "key": "libraries.media_libraries",
+    "params": {},
+    "text": "Media libraries"
+  },
+  {
+    "key": "libraries.loading_stats",
+    "params": {},
+    "text": "Loading library stats..."
+  },
+  {
+    "key": "libraries.loading_help",
+    "params": {},
+    "text": "You can use the rest of Jellydash while library details load."
+  },
+  {
+    "key": "libraries.not_available",
+    "params": {},
+    "text": "N/A"
+  },
+  {
+    "key": "libraries.could_not_load",
+    "params": {},
+    "text": "Could not load"
+  },
+  {
+    "key": "libraries.item_counts_unavailable",
+    "params": {},
+    "text": "Item counts unavailable"
+  },
+  {
+    "key": "libraries.live_counts_unavailable",
+    "params": {},
+    "text": "Live item counts are unavailable."
+  },
+  {
+    "key": "libraries.history_unavailable",
+    "params": {},
+    "text": "Playback history is unavailable."
+  },
+  {
+    "key": "libraries.history_also_unavailable",
+    "params": {},
+    "text": "Playback history is also unavailable."
+  },
+  {
+    "key": "libraries.counts_still_shown",
+    "params": {},
+    "text": "Live item counts are still shown below."
+  },
+  {
+    "key": "libraries.recorded_stats_shown",
+    "params": {},
+    "text": "Recorded playback stats are shown below."
+  },
+  {
+    "key": "libraries.playable_items",
+    "params": {},
+    "text": "Playable Items"
+  },
+  {
+    "key": "libraries.plays_unavailable",
+    "params": {},
+    "text": "Total Plays Unavailable"
+  },
+  {
+    "key": "libraries.playback_unavailable",
+    "params": {},
+    "text": "Playback Unavailable"
+  },
+  {
+    "key": "libraries.estimated_playback",
+    "params": {},
+    "text": "Estimated Playback"
+  },
+  {
+    "key": "libraries.last_activity",
+    "params": {},
+    "text": "Last Activity"
+  },
+  {
+    "key": "libraries.last_played",
+    "params": {},
+    "text": "Last Played"
+  },
+  {
+    "key": "libraries.empty_title",
+    "params": {},
+    "text": "No matching Jellyfin libraries found."
+  },
+  {
+    "key": "libraries.empty_help",
+    "params": {},
+    "text": "Jellyfin did not return any media libraries for this connection."
+  },
+  {
+    "key": "libraries.cached",
+    "params": {},
+    "text": "Cached library stats"
+  },
+  {
+    "key": "libraries.live",
+    "params": {},
+    "text": "Live from Jellyfin"
+  },
+  {
+    "key": "libraries.load_error",
+    "params": {},
+    "text": "Could not load library stats"
+  },
+  {
+    "key": "libraries.load_error_title",
+    "params": {},
+    "text": "Could not load Jellyfin libraries."
+  },
+  {
+    "key": "libraries.load_error_help",
+    "params": {},
+    "text": "Try refreshing once Jellyfin responds again."
+  },
+  {
+    "key": "libraries.no_plays",
+    "params": {},
+    "text": "No plays yet"
+  },
+  {
+    "key": "libraries.no_recorded_playback",
+    "params": {},
+    "text": "No playback recorded"
+  },
+  {
+    "key": "libraries.unknown_user",
+    "params": {},
+    "text": "Unknown user"
+  },
+  {
+    "key": "libraries.history_read_error",
+    "params": {},
+    "text": "Playback history could not be read"
+  },
+  {
+    "key": "libraries.history_unavailable_short",
+    "params": {},
+    "text": "History unavailable"
+  },
+  {
+    "key": "libraries.selected_libraries",
+    "params": {},
+    "text": "selected media libraries"
+  },
+  {
+    "key": "libraries.item_types",
+    "params": {},
+    "text": "movies - episodes - songs - videos"
+  },
+  {
+    "key": "libraries.counts_partial",
+    "params": {},
+    "text": "one or more libraries could not be counted"
+  },
+  {
+    "key": "libraries.recorded_by_dashboard",
+    "params": {},
+    "text": "recorded by dashboard"
+  },
+  {
+    "key": "libraries.artists",
+    "params": {},
+    "text": "Artists"
+  },
+  {
+    "key": "libraries.albums",
+    "params": {},
+    "text": "Albums"
+  },
+  {
+    "key": "libraries.songs",
+    "params": {},
+    "text": "Songs"
+  },
+  {
+    "key": "libraries.episodes",
+    "params": {},
+    "text": "Episodes"
+  },
+  {
+    "key": "libraries.series",
+    "params": {},
+    "text": "Series"
+  },
+  {
+    "key": "libraries.movies",
+    "params": {},
+    "text": "Movies"
+  },
+  {
+    "key": "libraries.videos",
+    "params": {},
+    "text": "Videos"
+  },
+  {
+    "key": "libraries.specials",
+    "params": {},
+    "text": "Specials"
+  },
+  {
+    "key": "libraries.events",
+    "params": {},
+    "text": "Events"
+  },
+  {
+    "key": "libraries.music",
+    "params": {},
+    "text": "Music"
+  },
+  {
+    "key": "libraries.library",
+    "params": {},
+    "text": "Library"
+  },
+  {
+    "key": "libraries.count_episodes",
+    "params": {
+      "count": "number"
+    },
+    "plural": "count",
+    "forms": {
+      "one": "{count} episode",
+      "other": "{count} episodes"
+    },
+    "note": "Number of items in a media library."
+  },
+  {
+    "key": "libraries.count_songs",
+    "params": {
+      "count": "number"
+    },
+    "plural": "count",
+    "forms": {
+      "one": "{count} song",
+      "other": "{count} songs"
+    },
+    "note": "Number of items in a media library."
+  },
+  {
+    "key": "libraries.count_videos",
+    "params": {
+      "count": "number"
+    },
+    "plural": "count",
+    "forms": {
+      "one": "{count} video",
+      "other": "{count} videos"
+    },
+    "note": "Number of items in a media library."
+  },
+  {
+    "key": "libraries.count_items",
+    "params": {
+      "count": "number"
+    },
+    "plural": "count",
+    "forms": {
+      "one": "{count} item",
+      "other": "{count} items"
+    },
+    "note": "Number of items in a media library."
+  },
+  {
+    "key": "libraries.count_playable",
+    "params": {
+      "count": "number"
+    },
+    "plural": "count",
+    "forms": {
+      "one": "{count} playable item",
+      "other": "{count} playable items"
+    },
+    "note": "Number of items in a media library."
+  },
+  {
+    "key": "libraries.unavailable",
+    "params": {},
+    "text": "Unavailable"
+  },
+  {
+    "key": "libraries.seasons",
+    "params": {},
+    "text": "Seasons"
+  },
+  {
+    "key": "libraries.tv",
+    "params": {},
+    "text": "TV"
+  },
+  {
+    "key": "libraries.anime",
+    "params": {},
+    "text": "Anime"
+  },
+  {
+    "key": "libraries.standup",
+    "params": {},
+    "text": "Stand-Up"
+  },
+  {
+    "key": "libraries.jellyfin_unavailable",
+    "params": {},
+    "text": "Jellyfin unavailable"
+  },
+  {
+    "key": "libraries.partial",
+    "params": {},
+    "text": "Some library details unavailable"
+  },
+  {
+    "key": "libraries.showing_cached",
+    "params": {},
+    "text": "Showing cached library stats"
+  },
+  {
+    "key": "libraries.cached_incomplete",
+    "params": {},
+    "text": "Showing cached stats after an incomplete refresh"
+  },
+  {
+    "key": "libraries.cached_retrying",
+    "params": {},
+    "text": "Showing cached stats while refresh waits to retry"
+  },
+  {
+    "key": "libraries.duration_year_month",
+    "params": {
+      "years": "number",
+      "months": "number"
+    },
+    "text": "{years}y {months}mo",
+    "note": "Compact total recorded playback duration for a library."
+  },
+  {
+    "key": "libraries.duration_month_day",
+    "params": {
+      "months": "number",
+      "days": "number"
+    },
+    "text": "{months}mo {days}d",
+    "note": "Compact total recorded playback duration for a library."
+  },
+  {
+    "key": "libraries.duration_day_hour",
+    "params": {
+      "days": "number",
+      "hours": "number"
+    },
+    "text": "{days}d {hours}h",
+    "note": "Compact total recorded playback duration for a library."
+  },
+  {
+    "key": "libraries.elapsed_minutes",
+    "params": {
+      "count": "number"
+    },
+    "plural": "count",
+    "forms": {
+      "one": "{count} minute ago",
+      "other": "{count} minutes ago"
+    },
+    "note": "Time since the library last had recorded playback."
+  },
+  {
+    "key": "libraries.elapsed_hours",
+    "params": {
+      "count": "number"
+    },
+    "plural": "count",
+    "forms": {
+      "one": "{count} hour ago",
+      "other": "{count} hours ago"
+    },
+    "note": "Time since the library last had recorded playback."
+  },
+  {
+    "key": "libraries.elapsed_days",
+    "params": {
+      "count": "number"
+    },
+    "plural": "count",
+    "forms": {
+      "one": "{count} day ago",
+      "other": "{count} days ago"
+    },
+    "note": "Time since the library last had recorded playback."
+  },
+  {
+    "key": "libraries.loading_status",
+    "params": {},
+    "text": "Loading library stats",
+    "note": "Initial status in the Libraries page header."
+  },
+  {
+    "key": "libraries.count_seasons",
+    "params": {
+      "count": "number"
+    },
+    "plural": "count",
+    "forms": {
+      "one": "{count} season",
+      "other": "{count} seasons"
+    },
+    "note": "Count shown in a library breakdown."
+  },
+  {
+    "key": "libraries.count_series",
+    "params": {
+      "count": "number"
+    },
+    "plural": "count",
+    "forms": {
+      "one": "{count} series",
+      "other": "{count} series"
+    },
+    "note": "Count shown in a library breakdown."
+  },
+  {
+    "key": "libraries.count_movies",
+    "params": {
+      "count": "number"
+    },
+    "plural": "count",
+    "forms": {
+      "one": "{count} movie",
+      "other": "{count} movies"
+    },
+    "note": "Count shown in a library breakdown."
+  },
+  {
+    "key": "libraries.count_artists",
+    "params": {
+      "count": "number"
+    },
+    "plural": "count",
+    "forms": {
+      "one": "{count} artist",
+      "other": "{count} artists"
+    },
+    "note": "Count shown in a library breakdown."
+  },
+  {
+    "key": "libraries.count_albums",
+    "params": {
+      "count": "number"
+    },
+    "plural": "count",
+    "forms": {
+      "one": "{count} album",
+      "other": "{count} albums"
+    },
+    "note": "Count shown in a library breakdown."
+  },
+  {
+    "key": "libraries.count_specials",
+    "params": {
+      "count": "number"
+    },
+    "plural": "count",
+    "forms": {
+      "one": "{count} special",
+      "other": "{count} specials"
+    },
+    "note": "Count shown in a library breakdown."
+  },
+  {
+    "key": "libraries.count_events",
+    "params": {
+      "count": "number"
+    },
+    "plural": "count",
+    "forms": {
+      "one": "{count} event",
+      "other": "{count} events"
+    },
+    "note": "Count shown in a library breakdown."
+  }
+]

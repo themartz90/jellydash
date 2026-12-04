@@ -14,6 +14,8 @@
     var timer = null;
     var requestController = null;
     var downloadRequested = false;
+    var i18n = window.JellydashI18n;
+    var t = (key, fallback, params = {}) => i18n?.t('history.' + key, params) ?? fallback;
 
     if (!dialog || typeof dialog.showModal !== 'function' || !openButton || !form || !countBox || !countLabel || !downloadButton || !allButton || !closeButtons || !downloadFrame) {
         return;
@@ -42,32 +44,39 @@
             requestController.abort();
         }
         requestController = typeof AbortController === 'function' ? new AbortController() : null;
-        setCountState('loading', 'Checking matching plays…');
+        setCountState('loading', t('checking_matches', 'Checking matching plays…'));
 
+        const headers = { Accept: 'application/json' };
+        const locale = document.documentElement?.lang;
+        if (locale) headers['X-Jellydash-Locale'] = locale;
         fetch('/api/history-export.php?' + params(true).toString(), {
-            headers: { Accept: 'application/json' },
+            headers,
             credentials: 'same-origin',
             cache: 'no-store',
             signal: requestController ? requestController.signal : undefined,
         }).then(function (response) {
             return response.json().then(function (payload) {
                 if (!response.ok) {
-                    throw new Error(payload && payload.error ? payload.error : 'Could not count matching plays.');
+                    var error = new Error(payload && payload.error ? payload.error : 'Could not count matching plays.');
+                    error.status = response.status;
+                    throw error;
                 }
                 return payload;
             });
         }).then(function (payload) {
             var plays = Math.max(0, Number(payload.plays) || 0);
             if (plays === 0) {
-                setCountState('empty', 'No plays match these choices');
+                setCountState('empty', t('export_none', 'No plays match these choices'));
                 return;
             }
-            setCountState('ready', plays + (plays === 1 ? ' play is ready to export' : ' plays are ready to export'));
+            setCountState('ready', t('export_ready', plays + (plays === 1 ? ' play is ready to export' : ' plays are ready to export'), { count: plays }));
         }).catch(function (error) {
             if (error && error.name === 'AbortError') {
                 return;
             }
-            setCountState('error', 'Could not count matching plays.');
+            setCountState('error', error?.status === 401 || error?.status === 403
+                ? t('export_expired', 'The export session expired or the download could not start.')
+                : t('export_count_error', 'Could not count matching plays.'));
         });
     }
 
@@ -106,7 +115,7 @@
     });
     form.addEventListener('submit', function () {
         downloadRequested = true;
-        setCountState('loading', 'Download requested. Your browser will save the CSV when it is ready.');
+        setCountState('loading', t('export_requested', 'Download requested. Your browser will save the CSV when it is ready.'));
         window.setTimeout(closeDialog, 0);
     });
     downloadFrame.addEventListener('load', function () {
@@ -119,8 +128,8 @@
             if (contentType && contentType !== 'text/csv' && contentType !== 'application/octet-stream') {
                 downloadRequested = false;
                 setCountState('error', contentType.indexOf('text/html') !== -1
-                    ? 'The export session expired or the download could not start.'
-                    : 'Could not prepare the History export.');
+                    ? t('export_expired', 'The export session expired or the download could not start.')
+                    : t('export_failed', 'Could not prepare the History export.'));
                 if (!dialog.open) {
                     dialog.showModal();
                 }

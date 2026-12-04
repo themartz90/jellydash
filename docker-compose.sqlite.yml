@@ -17,6 +17,7 @@ services:
     env_file:
       - .env
     environment:
+      APP_DEFAULT_LANGUAGE: "${APP_DEFAULT_LANGUAGE:-en}"
       DB_DRIVER: sqlite3
       DB_NAME: /var/www/html/var/data/jellydash.sqlite
       JELLYFIN_LINK_URL: "${JELLYFIN_LINK_URL:-}"

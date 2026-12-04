@@ -4,7 +4,7 @@
 
 {% block dashboard_header %}
     <div class="header-copy">
-        <h1>Statistics</h1>
+        <h1>{{ t('statistics.title') }}</h1>
         <p>{{ stats.subLabel }}</p>
         {% include 'statistics/_navigation.twig' with {current_view: 'overview'} only %}
     </div>
@@ -15,25 +15,25 @@
                     <svg class="icon-filled" viewBox="0 0 24 24" role="img" focusable="false" aria-hidden="true">
                         <path d="M16 2a1 1 0 0 1 .993 .883l.007 .117v1h1a3 3 0 0 1 2.995 2.824l.005 .176v12a3 3 0 0 1 -2.824 2.995l-.176 .005h-12a3 3 0 0 1 -2.995 -2.824l-.005 -.176v-12a3 3 0 0 1 2.824 -2.995l.176 -.005h1v-1a1 1 0 0 1 1.993 -.117l.007 .117v1h6v-1a1 1 0 0 1 1 -1m3 8h-14v8.625c0 .705 .386 1.286 .883 1.366l.117 .009h12c.513 0 .936 -.53 .993 -1.215l.007 -.16zm-9 4a1 1 0 0 1 1 1v2a1 1 0 0 1 -1 1h-2a1 1 0 0 1 -1 -1v-2a1 1 0 0 1 1 -1z"></path>
                     </svg>
-                    Viewing period
+                    {{ t('statistics.viewing_period') }}
                 </span>
                 {% if stats.range == default_range %}
                     <span class="statistics-default-state">
                         <svg viewBox="0 0 24 24" role="img" focusable="false" aria-hidden="true"><path d="M5 12l5 5l10 -10"></path></svg>
-                        Default view
+                        {{ t('statistics.default_view') }}
                     </span>
                 {% else %}
                     <form action="?req=statistics-default" method="post">
                         <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
                         <input type="hidden" name="range" value="{{ stats.range }}">
-                        <button class="statistics-default-action" type="submit" aria-label="Use {{ stats.rangeLabel }} as the default Statistics view">
+                        <button class="statistics-default-action" type="submit" aria-label="{{ t('statistics.set_default', {range: stats.rangeLabel}) }}">
                             <svg viewBox="0 0 24 24" role="img" focusable="false" aria-hidden="true"><path d="M12 17v5"></path><path d="M9 10.5v-6.5a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v6.5l3 3.5h-12z"></path></svg>
-                            Make default
+                            {{ t('statistics.make_default') }}
                         </button>
                     </form>
                 {% endif %}
             </div>
-            <div class="segmented-control statistics-range-control" aria-label="Statistics range">
+            <div class="segmented-control statistics-range-control" aria-label="{{ t('statistics.range') }}">
                 {% for range in stats.ranges %}
                     <a class="{{ range.active ? 'is-active' : '' }}" href="{{ range.href }}"{{ range.active ? ' aria-current="page"' : '' }}>{{ range.label }}</a>
                 {% endfor %}
@@ -51,14 +51,14 @@
                 <path d="M3 3v5h5"></path>
                 <path d="M12 7v5l3 2"></path>
             </svg>
-            <span>Select a linked figure, chart bar or breakdown to view matching plays in History.</span>
+            <span>{{ t('statistics.drilldown_help') }}</span>
         </p>
 
         {% if stats.hasTrending %}
-            <section class="trending-section" aria-label="Trending media">
+            <section class="trending-section" aria-label="{{ t('statistics.trending_media') }}">
                 <header class="stats-section-header">
-                    <h2>Trending</h2>
-                    <span>Most viewers this period</span>
+                    <h2>{{ t('statistics.trending') }}</h2>
+                    <span>{{ t('statistics.most_viewers') }}</span>
                     <i></i>
                 </header>
                 <div class="trending-row">
@@ -82,12 +82,12 @@
                         </svg>
                     </span>
                     <span class="most-watched-copy">
-                        <strong>Most Watched</strong>
-                        <small>Ranked by total plays</small>
+                        <strong>{{ t('statistics.most_watched') }}</strong>
+                        <small>{{ t('statistics.ranked_plays') }}</small>
                     </span>
                     <span class="most-watched-context" aria-hidden="true">
-                        {% if stats.mostWatched.series is not empty %}<span>TV Shows</span>{% endif %}
-                        {% if stats.mostWatched.movies is not empty %}<span>Movies</span>{% endif %}
+                        {% if stats.mostWatched.series is not empty %}<span>{{ t('statistics.tv_shows') }}</span>{% endif %}
+                        {% if stats.mostWatched.movies is not empty %}<span>{{ t('statistics.movies') }}</span>{% endif %}
                     </span>
                     <span class="most-watched-chevron" aria-hidden="true">
                         <svg viewBox="0 0 24 24" focusable="false"><path d="M6 9l6 6l6 -6"></path></svg>
@@ -95,7 +95,7 @@
                 </summary>
                 <div class="most-watched-content">
                     {% if stats.mostWatched.series is not empty %}
-                        <span class="trending-strip-label">TV Shows</span>
+                        <span class="trending-strip-label">{{ t('statistics.tv_shows') }}</span>
                         <div class="trending-row">
                             {% for item in stats.mostWatched.series %}
                                 {% include "statistics/_title_card.twig" with { item: item, rank: loop.index, defer_poster: true } only %}
@@ -103,7 +103,7 @@
                         </div>
                     {% endif %}
                     {% if stats.mostWatched.movies is not empty %}
-                        <span class="trending-strip-label">Movies</span>
+                        <span class="trending-strip-label">{{ t('statistics.movies') }}</span>
                         <div class="trending-row">
                             {% for item in stats.mostWatched.movies %}
                                 {% include "statistics/_title_card.twig" with { item: item, rank: loop.index, defer_poster: true } only %}
@@ -114,11 +114,11 @@
             </details>
         {% endif %}
 
-        <section class="stats-kpi-grid" aria-label="Key playback metrics">
+        <section class="stats-kpi-grid" aria-label="{{ t('statistics.key_metrics') }}">
             {% for kpi in stats.kpis %}
                 <article class="stats-kpi{{ kpi.href is defined ? ' has-link' : '' }}">
                     {% if kpi.href is defined %}
-                        <a class="stats-kpi-link" href="{{ kpi.href }}" aria-label="{{ kpi.label }}: {{ kpi.value }}. {{ kpi.label == 'Transcode Rate' ? 'View transcoded plays in History' : 'View plays in History' }}">
+                        <a class="stats-kpi-link" href="{{ kpi.href }}" aria-label="{{ t(kpi.isTranscodeRate|default(false) ? 'statistics.transcoded_history' : 'statistics.value_history', {label: kpi.label, value: kpi.value}) }}">
                     {% endif %}
                     <span class="stats-kpi-label"><i style="background: {{ kpi.color }}"></i>{{ kpi.label }}</span>
                     <strong>{{ kpi.value }}</strong>
@@ -131,8 +131,8 @@
         </section>
 
         <header class="stats-section-header">
-            <h2>Viewing activity</h2>
-            <span>Watch time and viewers</span>
+            <h2>{{ t('statistics.viewing_activity') }}</h2>
+            <span>{{ t('statistics.watch_and_viewers') }}</span>
             <i></i>
         </header>
 
@@ -140,14 +140,14 @@
             <article class="stats-card stats-watch-card">
                 <div class="stats-card-head">
                     <div class="stats-chart-heading">
-                        <h3>Watch time over time</h3>
-                        <a class="stats-watch-total-link stats-drilldown-link" href="{{ stats.totalWatchHref }}" aria-label="{{ stats.watchTimeEstimated ? 'Estimated Watch Time' : 'Total Watch Time' }}: {{ stats.totalWatch }}. View contributing plays in History">{{ stats.totalWatch }}{% if stats.watchTimeEstimated %} estimated{% endif %} · View plays <span aria-hidden="true">↗</span></a>
+                        <h3>{{ t('statistics.watch_over_time') }}</h3>
+                        <a class="stats-watch-total-link stats-drilldown-link" href="{{ stats.totalWatchHref }}" aria-label="{{ t('statistics.watch_total_link', {label: t(stats.watchTimeEstimated ? 'statistics.estimated_watch_time' : 'statistics.total_watch_time'), value: stats.totalWatch}) }}">{{ t(stats.watchTimeEstimated ? 'statistics.watch_total_estimated_text' : 'statistics.watch_total_text', {duration: stats.totalWatch}) }} <span aria-hidden="true">↗</span></a>
                     </div>
                     <span class="stats-mono-chip">{{ stats.trendUnit }}</span>
                 </div>
-                <div class="stats-trend-bars" aria-label="Watch time trend" style="--trend-count: {{ stats.trend|length }}">
+                <div class="stats-trend-bars" aria-label="{{ t('statistics.watch_trend') }}" style="--trend-count: {{ stats.trend|length }}">
                     {% for bar in stats.trend %}
-                        <a href="{{ bar.href }}" aria-label="{{ bar.periodLabel }}: {{ bar.value }}. View plays in History" title="{{ bar.periodLabel }}: {{ bar.value }}" data-trend-detail="{{ bar.periodLabel }}: {{ bar.value }}">
+                        <a href="{{ bar.href }}" aria-label="{{ t('statistics.trend_link', {period: bar.periodLabel, value: bar.value}) }}" title="{{ bar.periodLabel }}: {{ bar.value }}" data-trend-detail="{{ bar.periodLabel }}: {{ bar.value }}">
                             <i style="height: {{ bar.h }}" title="{{ bar.value }}"></i>
                             <b aria-hidden="true">{{ bar.label }}</b>
                         </a>
@@ -158,13 +158,13 @@
 
             <article class="stats-card">
                 <div class="stats-list-head">
-                    <strong>Top Users</strong>
-                    <span>by watch time</span>
+                    <strong>{{ t('statistics.top_users') }}</strong>
+                    <span>{{ t('statistics.by_watch_time') }}</span>
                 </div>
                 <div class="stats-user-list">
                     {% for user in stats.topUsers %}
                         {% if user.href is defined %}
-                            <a class="stats-user-row stats-user-link" href="{{ user.href }}" aria-label="{{ user.user }}: {{ user.watch }} watch time. View plays in History">
+                            <a class="stats-user-row stats-user-link" href="{{ user.href }}" aria-label="{{ t('statistics.watch_history', {name: user.user, watch: user.watch}) }}">
                         {% else %}
                             <div class="stats-user-row">
                         {% endif %}
@@ -175,31 +175,31 @@
                             </div>
                         {% if user.href is defined %}</a>{% else %}</div>{% endif %}
                     {% else %}
-                        <p class="stats-empty-note">No user history in this range.</p>
+                        <p class="stats-empty-note">{{ t('statistics.no_user_history') }}</p>
                     {% endfor %}
                 </div>
             </article>
         </section>
 
         <header class="stats-section-header">
-            <h2>Transcoding</h2>
-            <span>Directness - codecs - reasons</span>
+            <h2>{{ t('statistics.transcoding') }}</h2>
+            <span>{{ t('statistics.transcoding_subtitle') }}</span>
             <i></i>
         </header>
 
         <section class="stats-transcoding-grid">
             <article class="stats-card stats-donut-card">
                 <div>
-                    <strong>Playback methods</strong>
-                    <span>Share of sessions</span>
+                    <strong>{{ t('statistics.playback_methods') }}</strong>
+                    <span>{{ t('statistics.session_share') }}</span>
                 </div>
                 <div class="stats-donut-layout">
                     <div class="stats-donut" style="background: {{ stats.directnessConic }}">
-                        <span><strong>{{ stats.directVal }}</strong><small>Direct</small></span>
+                        <span><strong>{{ stats.directVal }}</strong><small>{{ t('statistics.direct') }}</small></span>
                     </div>
                     <div class="stats-legend">
                         {% for item in stats.directnessLegend %}
-                            <a class="stats-legend-row stats-drilldown-link" href="{{ item.href }}" aria-label="{{ item.label }}: {{ item.pct }} of sessions. View plays in History"><i style="background: {{ item.color }}"></i><span>{{ item.label }}</span><b>{{ item.pct }}</b></a>
+                            <a class="stats-legend-row stats-drilldown-link" href="{{ item.href }}" aria-label="{{ t('statistics.share_history', {label: item.label, percent: item.pct}) }}"><i style="background: {{ item.color }}"></i><span>{{ item.label }}</span><b>{{ item.pct }}</b></a>
                         {% endfor %}
                     </div>
                 </div>
@@ -207,64 +207,64 @@
 
             <article class="stats-card">
                 <div class="stats-list-head">
-                    <strong>Codec Usage</strong>
-                    <span>source video · {{ stats.codecCoverage }}</span>
+                    <strong>{{ t('statistics.codec_usage') }}</strong>
+                    <span>{{ t('statistics.source_coverage', {coverage: stats.codecCoverage}) }}</span>
                 </div>
                 {% if stats.hasCodecData %}
                     <div class="stats-bars">
                         {% for item in stats.codecs %}
-                            <a class="stats-bar-row stats-drilldown-link" href="{{ item.href }}" aria-label="Source video codec {{ item.name }}: {{ item.pct }}. View matching plays in History">
+                            <a class="stats-bar-row stats-drilldown-link" href="{{ item.href }}" aria-label="{{ t('statistics.codec_history', {codec: item.name, percent: item.pct}) }}">
                                 <p><span>{{ item.name }}</span><b>{{ item.pct }}</b></p>
                                 <span class="stats-track"><i style="width: {{ item.w }}; background: {{ item.color }}"></i></span>
                             </a>
                         {% endfor %}
                     </div>
                 {% else %}
-                    <p class="stats-empty-note">Codec data will appear as new playback sessions are logged.</p>
+                    <p class="stats-empty-note">{{ t('statistics.codec_empty') }}</p>
                 {% endif %}
             </article>
 
             <article class="stats-card">
                 <div class="stats-list-head">
-                    <strong>Transcoding Reasons</strong>
-                    <span>share of logged reasons · {{ stats.reasonCoverage }}</span>
+                    <strong>{{ t('statistics.transcode_reasons') }}</strong>
+                    <span>{{ t('statistics.reason_coverage_label', {coverage: stats.reasonCoverage}) }}</span>
                 </div>
                 {% if stats.hasReasonData %}
                     <div class="stats-bars">
                         {% for item in stats.reasons %}
-                            <a class="stats-bar-row stats-drilldown-link" href="{{ item.href }}" aria-label="Transcoding reason {{ item.name }}: {{ item.pct }} of logged reasons. View matching plays in History">
+                            <a class="stats-bar-row stats-drilldown-link" href="{{ item.href }}" aria-label="{{ t('statistics.reason_history', {reason: item.name, percent: item.pct}) }}">
                                 <p><span>{{ item.name }}</span><b>{{ item.pct }}</b></p>
                                 <span class="stats-track"><i style="width: {{ item.w }}; background: {{ item.color }}"></i></span>
                             </a>
                         {% endfor %}
                     </div>
                 {% else %}
-                    <p class="stats-empty-note">Reason data will appear for newly logged transcodes.</p>
+                    <p class="stats-empty-note">{{ t('statistics.reason_empty') }}</p>
                 {% endif %}
             </article>
         </section>
 
         <header class="stats-section-header">
-            <h2>Clients</h2>
-            <span>Sessions, transcoding and watch time by client</span>
+            <h2>{{ t('statistics.clients') }}</h2>
+            <span>{{ t('statistics.client_subtitle') }}</span>
             <i></i>
         </header>
 
         <section class="stats-client-grid">
             <article class="stats-card stats-donut-card">
                 <div>
-                    <strong>Client Breakdown</strong>
-                    <span>sessions by client</span>
+                    <strong>{{ t('statistics.client_breakdown') }}</strong>
+                    <span>{{ t('statistics.sessions_by_client') }}</span>
                 </div>
                 <div class="stats-donut-layout">
                     <div class="stats-donut" style="background: {{ stats.clientsConic }}">
-                        <span><strong>{{ stats.totalSessionsVal }}</strong><small>Sessions</small></span>
+                        <span><strong>{{ stats.totalSessionsVal }}</strong><small>{{ t('statistics.sessions') }}</small></span>
                     </div>
                     <div class="stats-legend">
                         {% for item in stats.clientBreakdown %}
-                            <a class="stats-legend-row stats-drilldown-link" href="{{ item.href }}" aria-label="{{ item.name }}: {{ item.pct }} of sessions. View plays in History"><i style="background: {{ item.color }}"></i><span>{{ item.name }}</span><b>{{ item.pct }}</b></a>
+                            <a class="stats-legend-row stats-drilldown-link" href="{{ item.href }}" aria-label="{{ t('statistics.share_history', {label: item.name, percent: item.pct}) }}"><i style="background: {{ item.color }}"></i><span>{{ item.name }}</span><b>{{ item.pct }}</b></a>
                         {% else %}
-                            <p class="stats-empty-note">No clients in this range.</p>
+                            <p class="stats-empty-note">{{ t('statistics.no_clients') }}</p>
                         {% endfor %}
                     </div>
                 </div>
@@ -272,20 +272,20 @@
 
             <article class="stats-card">
                 <div class="stats-list-head">
-                    <strong>Most Popular Clients</strong>
-                    <span>ranked by sessions</span>
+                    <strong>{{ t('statistics.popular_clients') }}</strong>
+                    <span>{{ t('statistics.ranked_sessions') }}</span>
                 </div>
                 <div class="stats-bars">
                     {% for item in stats.clientsRanked %}
-                        <a class="stats-ranked-row stats-drilldown-link" href="{{ item.href }}" aria-label="{{ item.name }}: {{ item.sessions }} sessions. View plays in History">
+                        <a class="stats-ranked-row stats-drilldown-link" href="{{ item.href }}" aria-label="{{ t('statistics.client_sessions_link', {name: item.name, sessions: t('statistics.sessions_label_value', {count: item.sessions})}) }}">
                             <b>{{ item.rank }}</b>
                             <div>
-                                <p><span>{{ item.name }}</span><small>{{ item.sessions }} sessions</small></p>
+                                <p><span>{{ item.name }}</span><small>{{ t('statistics.sessions_label_value', {count: item.sessions}) }}</small></p>
                                 <span class="stats-track"><i style="width: {{ item.w }}; background: {{ item.color }}"></i></span>
                             </div>
                         </a>
                     {% else %}
-                        <p class="stats-empty-note">No client sessions in this range.</p>
+                        <p class="stats-empty-note">{{ t('statistics.no_client_sessions') }}</p>
                     {% endfor %}
                 </div>
             </article>
@@ -293,43 +293,43 @@
             <article class="stats-card">
                 <div class="stats-list-head has-inline-legend">
                     <div>
-                        <strong>Transcoding by Client</strong>
-                        <span>direct vs transcode</span>
+                        <strong>{{ t('statistics.transcode_by_client') }}</strong>
+                        <span>{{ t('statistics.direct_vs_transcode') }}</span>
                     </div>
-                    <p><i class="dot-green"></i>Direct <i class="dot-amber"></i>Transcode</p>
+                    <p><i class="dot-green"></i>{{ t('statistics.direct') }} <i class="dot-amber"></i>{{ t('statistics.transcode') }}</p>
                 </div>
                 <div class="stats-bars">
                     {% for item in stats.clientsTranscode %}
                         <div class="stats-stack-row">
-                            <p><a class="stats-client-name-link" href="{{ item.href }}" aria-label="View all {{ item.name }} sessions in History">{{ item.name }}</a><b>{{ item.transcodeVal }}</b></p>
+                            <p><a class="stats-client-name-link" href="{{ item.href }}" aria-label="{{ t('statistics.all_client_history', {client: item.name}) }}">{{ item.name }}</a><b>{{ item.transcodeVal }}</b></p>
                             <span class="stats-stack-track">
                                 <i style="width: {{ item.directPct }}"></i>
                                 <b style="width: {{ item.transcodePctStr }}"></b>
                             </span>
                             <span class="stats-stack-filter-links">
-                                <a href="{{ item.directHref }}" aria-label="{{ item.name }}: Direct {{ item.directPct }}. View plays in History">Direct {{ item.directPct }}</a>
-                                <a href="{{ item.transcodeHref }}" aria-label="{{ item.name }}: Transcode {{ item.transcodePctStr }}. View plays in History">Transcode {{ item.transcodePctStr }}</a>
+                                <a href="{{ item.directHref }}" aria-label="{{ t('statistics.method_percent_link', {name: item.name, method: t('statistics.direct'), percent: item.directPctLabel|default(item.directPct)}) }}">{{ t('statistics.method_percent', {method: t('statistics.direct'), percent: item.directPctLabel|default(item.directPct)}) }}</a>
+                                <a href="{{ item.transcodeHref }}" aria-label="{{ t('statistics.method_percent_link', {name: item.name, method: t('statistics.transcode'), percent: item.transcodePctLabel|default(item.transcodePctStr)}) }}">{{ t('statistics.method_percent', {method: t('statistics.transcode'), percent: item.transcodePctLabel|default(item.transcodePctStr)}) }}</a>
                             </span>
                         </div>
                     {% else %}
-                        <p class="stats-empty-note">No client sessions in this range.</p>
+                        <p class="stats-empty-note">{{ t('statistics.no_client_sessions') }}</p>
                     {% endfor %}
                 </div>
             </article>
 
             <article class="stats-card">
                 <div class="stats-list-head">
-                    <strong>Client Usage</strong>
-                    <span>watch time per client</span>
+                    <strong>{{ t('statistics.client_usage') }}</strong>
+                    <span>{{ t('statistics.watch_per_client') }}</span>
                 </div>
                 <div class="stats-bars">
                     {% for item in stats.clientsUsage %}
-                        <a class="stats-bar-row stats-drilldown-link" href="{{ item.href }}" aria-label="{{ item.name }}: {{ item.watch }} watch time. View plays in History">
+                        <a class="stats-bar-row stats-drilldown-link" href="{{ item.href }}" aria-label="{{ t('statistics.watch_history', {name: item.name, watch: item.watch}) }}">
                             <p><span>{{ item.name }}</span><b>{{ item.watch }}</b></p>
                             <span class="stats-track"><i style="width: {{ item.w }}; background: {{ item.color }}"></i></span>
                         </a>
                     {% else %}
-                        <p class="stats-empty-note">No client usage in this range.</p>
+                        <p class="stats-empty-note">{{ t('statistics.no_client_usage') }}</p>
                     {% endfor %}
                 </div>
             </article>
@@ -338,11 +338,11 @@
         <div class="stats-devices-section" data-statistics-devices data-range="{{ stats.range }}" hidden>
             {% include "statistics/_device_icons.twig" %}
             <header class="stats-section-header">
-                <h2>Devices</h2>
-                <span>Registered Jellyfin clients - last activity</span>
+                <h2>{{ t('statistics.devices') }}</h2>
+                <span>{{ t('statistics.devices_subtitle') }}</span>
                 <i></i>
-                <a class="stats-devices-manage" data-device-manage href="#" target="_blank" rel="noopener noreferrer" aria-label="Manage devices in Jellyfin" hidden>
-                    <span>Manage in Jellyfin</span>
+                <a class="stats-devices-manage" data-device-manage href="#" target="_blank" rel="noopener noreferrer" aria-label="{{ t('statistics.manage_devices') }}" hidden>
+                    <span>{{ t('statistics.manage_jellyfin') }}</span>
                     <svg viewBox="0 0 24 24" role="img" focusable="false" aria-hidden="true">
                         <path d="M12 6h-6a2 2 0 0 0 -2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-6"></path>
                         <path d="M11 13l9 -9"></path>
@@ -351,35 +351,35 @@
                 </a>
             </header>
 
-            <section class="stats-card stats-devices-card" aria-label="Jellyfin device activity">
+            <section class="stats-card stats-devices-card" aria-label="{{ t('statistics.device_activity') }}">
                 <div class="stats-devices-summary">
-                    <p><strong data-device-known>0</strong><span>Registered clients</span></p>
-                    <p><strong data-device-seen>0</strong><span data-device-range-copy>Seen in this period</span></p>
-                    <p><strong data-device-active>0</strong><span>Active now</span></p>
-                    <small><i></i> Live playback</small>
+                    <p><strong data-device-known>0</strong><span>{{ t('statistics.registered_clients') }}</span></p>
+                    <p><strong data-device-seen>0</strong><span data-device-range-copy>{{ t('statistics.seen_period') }}</span></p>
+                    <p><strong data-device-active>0</strong><span>{{ t('statistics.active_now') }}</span></p>
+                    <small><i></i> {{ t('statistics.live_playback') }}</small>
                 </div>
                 <div class="stats-device-grid" data-device-list></div>
-                <p class="stats-device-note" data-device-note hidden>Showing the 6 most recently active devices.</p>
+                <p class="stats-device-note" data-device-note hidden>{{ t('statistics.recent_six') }}</p>
             </section>
         </div>
 
         <header class="stats-section-header">
-            <h2>Users</h2>
-            <span>Watch time - plays - average per play</span>
+            <h2>{{ t('statistics.users') }}</h2>
+            <span>{{ t('statistics.users_subtitle') }}</span>
             <i></i>
         </header>
 
-        <section class="stats-user-table" aria-label="User statistics">
+        <section class="stats-user-table" aria-label="{{ t('statistics.user_statistics') }}">
             <div class="stats-user-head">
-                <span>User</span>
-                <span>Watch Time</span>
-                <span>Plays</span>
-                <span>Avg / Play</span>
-                <span>Share</span>
+                <span>{{ t('statistics.user') }}</span>
+                <span>{{ t('statistics.watch_time') }}</span>
+                <span>{{ t('statistics.plays') }}</span>
+                <span>{{ t('statistics.average_play') }}</span>
+                <span>{{ t('statistics.share') }}</span>
             </div>
             {% for user in stats.usersTable %}
                 {% if user.href is defined %}
-                    <a class="stats-user-table-row stats-user-table-link" href="{{ user.href }}" aria-label="{{ user.user }}: {{ user.watch }} watch time, {{ user.plays }} plays, {{ user.avg }} average per play, {{ user.share }} of watch time. View plays in History">
+                    <a class="stats-user-table-row stats-user-table-link" href="{{ user.href }}" aria-label="{{ t('statistics.user_table_link', {user: user.user, watch: user.watch, plays: t('statistics.plays_label_value', {count: user.plays}), average: user.avg, share: user.shareLabel|default(user.share)}) }}">
                 {% else %}
                     <article class="stats-user-table-row">
                 {% endif %}
@@ -390,11 +390,11 @@
                     <span class="history-mono">{{ user.watch }}</span>
                     <span class="history-mono">{{ user.plays }}</span>
                     <span class="history-mono">{{ user.avg }}</span>
-                    <span class="stats-track"><i style="width: {{ user.share }}"></i><span class="visually-hidden">{{ user.share }} of total watch time</span></span>
+                    <span class="stats-track"><i style="width: {{ user.share }}"></i><span class="visually-hidden">{{ t('statistics.total_watch_share', {share: user.shareLabel|default(user.share)}) }}</span></span>
                 {% if user.href is defined %}</a>{% else %}</article>{% endif %}
             {% else %}
                 <article class="stats-user-table-row is-empty">
-                    <span>No user statistics in this range.</span>
+                    <span>{{ t('statistics.no_user_statistics') }}</span>
                 </article>
             {% endfor %}
         </section>
@@ -404,5 +404,5 @@
 {% block page_scripts %}
     <script src="/assets/js/statistics-trend.js?v={{ asset_revision }}"></script>
     <script src="/assets/js/statistics-most-watched.js?v=20260901-disclosure"></script>
-    <script src="/assets/js/statistics-devices.js?v={{ asset_revision }}"></script>
+    <script src="/assets/js/statistics-devices.js?v={{ asset_revision }}-step3-i18n-1"></script>
 {% endblock %}

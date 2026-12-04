@@ -58,4 +58,24 @@ final class HistoryLibraryUpgradeFrontendTest extends TestCase
         $this->assertStringContainsString('HistoryLibraryBackfillService', $api);
         $this->assertStringContainsString('if (!(new Authorization())->can(Authorization::CAPABILITY_MANAGE_GLOBAL))', $api);
     }
+    public function testBrowserFixtureRendersTheActualPartial(): void
+    {
+        $previous = $_GET;
+        try {
+            foreach (['en', 'cs'] as $locale) {
+                $_GET['lang'] = $locale;
+                ob_start();
+                include ROOT_DIR . '/tests/fixtures/history-upgrade-browser.php';
+                $html = (string) ob_get_clean();
+                self::assertStringContainsString('data-history-library-upgrade', $html);
+                self::assertStringContainsString('data-jellydash-i18n=', $html);
+                self::assertStringContainsString('aria-label="', $html);
+                self::assertStringNotContainsString('{{', $html);
+                self::assertStringNotContainsString('{%', $html);
+            }
+        } finally {
+            $_GET = $previous;
+        }
+    }
+
 }

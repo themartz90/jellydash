@@ -32,11 +32,11 @@ function toggleElement() {
     };
 }
 
-function response(ok, status, error) {
+function response(ok, status, error, code) {
     return {
         ok,
         status,
-        json: async () => error ? { error } : { ok: true },
+        json: async () => error ? { error, code } : { ok: true },
     };
 }
 
@@ -83,6 +83,7 @@ function harness(options = {}) {
         },
     };
     const window = {
+        JellydashI18n: options.i18n,
         PushManager: function () {},
         Notification: notification,
         atob(value) { return Buffer.from(value, 'base64').toString('binary'); },
@@ -94,6 +95,7 @@ function harness(options = {}) {
         clearTimeout(id) { timers.delete(id); },
     };
     const document = {
+        documentElement: { lang: options.locale || 'en' },
         querySelector(selector) {
             if (selector === 'meta[name="vapid-public-key"]') {
                 return { content: 'AQ' };
@@ -335,6 +337,26 @@ async function testRejectedReconciliationStaysRetryable() {
     ]);
 }
 
+async function testCzechRecoveryUsesStableCodesAndKeepsUnknownActionableDetails() {
+    const labels = {
+        'shell.push_csrf': 'Obnovte stránku.',
+        'shell.push_account_limit': 'Účet dosáhl limitu zařízení.',
+        'shell.push_ownership': 'Zařízení nelze přiřadit k účtu.',
+    };
+    const i18n = { locale: 'cs', t: key => labels[key] ?? key };
+    for (const [status, code, message, expected] of [
+        [419, null, 'Refresh the page and try again.', 'Obnovte stránku.'],
+        [409, 'account_limit', 'Account has reached its limit.', 'Účet dosáhl limitu zařízení.'],
+        [409, 'device_ownership', 'Ownership could not be verified.', 'Zařízení nelze přiřadit k účtu.'],
+        [409, 'unknown', 'Contact your administrator to register this device.', 'Contact your administrator to register this device.'],
+        [409, 'install_limit', 'This install has reached its device limit.', 'This install has reached its device limit.'],
+    ]) {
+        const state = harness({ i18n, fetch: async () => response(false, status, message, code) });
+        await settle();
+        assert.equal(state.toggle.title, expected);
+    }
+}
+
 async function testMissingBrowserSubscriptionStartsOffAndCanBeEnabled() {
     const createdSubscription = {
         endpoint: 'https://updates.push.services.mozilla.com/wpush/v2/new',
@@ -406,7 +428,27 @@ async function testLateReconciliationCompletionCannotOverrideRetryAndDisable() {
     assert.equal(state.toggle.label.textContent, 'Off');
 }
 
+async function testCzechTransportFallbackAndAuthFailureStayLocalized() {
+    const messages = {
+        'shell.push_error': 'Změna se nepodařila. Zkuste to znovu.',
+        'shell.server_session_expired': 'Přihlaste se znovu.',
+    };
+    const results = [
+        [{ ok: false, status: 503, json: async () => ({}) }, messages['shell.push_error']],
+        [{ ok: false, status: 503, json: async () => { throw new SyntaxError('HTML'); } }, messages['shell.push_error']],
+        [response(false, 503, 'Služba je dočasně nedostupná.'), 'Služba je dočasně nedostupná.'],
+        [response(false, 401), messages['shell.server_session_expired']],
+    ];
+    for (const [result, tooltip] of results) {
+        const state = harness({ locale: 'cs', i18n: { locale: 'cs', t: (key) => messages[key] || key }, fetch: async () => result });
+        await settle();
+        assert.equal(state.toggle.title, tooltip);
+        assert.equal(state.requests[0].init.headers['X-Jellydash-Locale'], 'cs');
+    }
+}
+
 (async () => {
+    await testCzechTransportFallbackAndAuthFailureStayLocalized();
     await testExistingSubscriptionIsConfirmedBeforeShowingOn();
     await testServerRemovalFailureLeavesBrowserEnabledAndShowsAnError();
     await testBrowserRemovalFailureIsNotReportedAsOff();
@@ -416,6 +458,7 @@ async function testLateReconciliationCompletionCannotOverrideRetryAndDisable() {
     await testRotationServerFailureDoesNotShowTheStaleDeviceAsOn();
     await testRotationDoesNotDiscardBrowserSubscriptionOwnedByAnotherAccount();
     await testRejectedReconciliationStaysRetryable();
+    await testCzechRecoveryUsesStableCodesAndKeepsUnknownActionableDetails();
     await testMissingBrowserSubscriptionStartsOffAndCanBeEnabled();
     await testReconciliationNetworkWaitIsBounded();
     await testReconciliationErrorBodyWaitIsBounded();

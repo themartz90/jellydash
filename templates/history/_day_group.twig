@@ -1,21 +1,23 @@
 <section class="history-day">
+    {% set day_label = locale_calendar_date(group.day, 'weekday') %}
+    {% set duration = t(group.estimated ? 'history.duration_estimated' : 'history.duration_recorded', {duration: locale_duration(group.watch_sec)}) %}
     <header class="history-day-header">
         <div>
-            <h2>{{ group.label }}</h2>
-            <span>{{ group.dateSub }}</span>
+            <h2>{{ group.relativeDay ? t(group.relativeDay) : day_label }}</h2>
+            {% if group.relativeDay %}<span>{{ day_label }}</span>{% endif %}
         </div>
-        <strong>{{ group.summary }}</strong>
+        <strong>{{ t('history.day_summary', {plays: t('history.play_count', {count: group.plays|length}), duration: duration}) }}</strong>
     </header>
 
     <div class="history-table">
         <div class="history-head">
-            <span>Time</span>
-            <span>User</span>
-            <span>Item</span>
-            <span>Method</span>
-            <span>Client</span>
-            <span>Device</span>
-            <span>Viewing time</span>
+            <span>{{ t('history.time') }}</span>
+            <span>{{ t('history.user') }}</span>
+            <span>{{ t('history.item') }}</span>
+            <span>{{ t('history.method') }}</span>
+            <span>{{ t('history.client') }}</span>
+            <span>{{ t('history.device') }}</span>
+            <span>{{ t('history.viewing_time') }}</span>
         </div>
 
         {% for play in group.plays %}

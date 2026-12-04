@@ -66,12 +66,16 @@ final class ExternalPosterManager
         }
         $rows = $this->database->getDibi()->query($sql . ' ORDER BY e.snoozed_until, i.item_id LIMIT 100', ...$args)->fetchAll();
         $ids = array_map(static fn (\Dibi\Row $row): string => (string) $row['item_id'], $rows);
+        $total = (int) $group['total'];
+        $limited = $total > count($ids);
         $key = hash('sha256', json_encode([$group['kind'], $group['poster_id'], $group['verified_id'], $group['group_title'], $group['library'], (int) $group['skipped']], JSON_THROW_ON_ERROR));
-        $result = ['key' => $key, 'fingerprint' => hash('sha256', $key . ':' . (int) $group['total'] . ':' . $this->art->externalFingerprint($ids)),
+        $result = ['key' => $key, 'fingerprint' => hash('sha256', $key . ':' . $total . ':' . $this->art->externalFingerprint($ids)),
             'title' => (string) $group['group_title'], 'kind' => (string) $group['kind'], 'library' => (string) $group['library'],
-            'count' => count($ids), 'ids' => $ids, 'items' => array_map(static fn (\Dibi\Row $row): array => ['id' => (string) $row['item_id'], 'title' => (string) $row['title']], $rows),
+            'count' => count($ids), 'totalCount' => $total, 'ids' => $ids,
+            'items' => array_map(static fn (\Dibi\Row $row): array => ['id' => (string) $row['item_id'], 'title' => (string) $row['title']], $rows),
             'snoozedUntil' => min(array_map(static fn (\Dibi\Row $row): int => (int) $row['snoozed_until'], $rows)),
-            'reason' => (int) $group['total'] > 100 ? 'Showing up to 100 items. Remaining items appear as these are reviewed or skipped.' : 'Choose the correct title before saving a poster.'];
+            'reasonCode' => $limited ? 'batch_limited' : 'verify_title',
+            'reason' => $limited ? 'Showing up to 100 items. Remaining items appear as these are reviewed or skipped.' : 'Choose the correct title before saving a poster.'];
         if ($withDiscovery) {
             $result['discovery'] = $this->discoverySummary($rows);
         }

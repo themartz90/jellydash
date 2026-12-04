@@ -1,9 +1,9 @@
 <div data-seerr-file-result{% if target %} data-file-token="{{ target.token }}"{% endif %}>
-    <h4 id="seerr-file-heading" tabindex="-1">{% if target %}Remove files for “{{ target.title }}”?{% else %}Library file removal unavailable{% endif %}</h4>
+    <h4 id="seerr-file-heading" tabindex="-1">{{ target ? t('seerr.remove_title', {title: target.title}) : t('seerr.file_unavailable') }}</h4>
     {% if target %}
-        <p id="seerr-file-scope">This removes the {{ target.is4k ? '4K' : 'Standard' }} edition of the {{ target.type == 'tv' ? 'whole series, including every season,' : 'whole movie' }} from {{ target.type == 'tv' ? 'Sonarr' : 'Radarr' }} ({{ target.service }}), including its library files and service entry.</p>
-        <p>Other requests may share these files. Seerr keeps the request records and the service can add this title again later.</p>
+        <p id="seerr-file-scope">{{ t(target.type == 'tv' ? 'seerr.file_scope_tv' : 'seerr.file_scope_movie', {edition: target.is4k ? '4K' : t('seerr.standard'), service: target.service}) }}</p>
+        <p>{{ t('seerr.file_warning') }}</p>
     {% else %}
-        <p>Jellydash could not verify the library target. Review it in Seerr.</p>
+        <p>{{ t('seerr.file_unverified') }}</p>
     {% endif %}
 </div>

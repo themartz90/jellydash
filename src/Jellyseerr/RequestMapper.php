@@ -59,10 +59,11 @@ final class RequestMapper
      * supplied separately from the movie/TV endpoint or a local snapshot.
      *
      * @param array<string, mixed> $request
-     * @param array{title: string, year: ?string, posterPath: ?string}|null $details
+     * @param array{title: string, year: ?string, posterPath: ?string, titleMissing?: bool}|null $details
      * @return array{requestId: int, mediaId: ?int, tmdbId: ?int, mediaType: ?string, is4k: ?bool,
      *     requestStatus: ?int, mediaStatus: ?int, seasonNumbers: ?list<int>, requestedAt: ?string,
-     *     requester: string, title: string, year: ?string, posterUrl: ?string, statusLabel: string, statusKind: string}
+     *     requester: string, requesterMissing: bool, title: string, titleMissing: bool, year: ?string,
+     *     posterUrl: ?string, statusLabel: string, statusKind: string}
      */
     public static function display(array $request, ?array $details = null): array
     {
@@ -86,6 +87,9 @@ final class RequestMapper
             ? ['label' => 'Unknown', 'kind' => 'unknown']
             : self::status($requestStatus, $mediaStatus ?? self::MEDIA_UNKNOWN);
         $requestedBy = is_array($request['requestedBy'] ?? null) ? $request['requestedBy'] : [];
+        $requester = self::text($requestedBy['displayName'] ?? null)
+            ?? self::text($requestedBy['jellyfinUsername'] ?? null)
+            ?? self::text($requestedBy['username'] ?? null);
 
         return [
             'requestId' => $requestId,
@@ -97,11 +101,10 @@ final class RequestMapper
             'mediaStatus' => $mediaStatus,
             'seasonNumbers' => $type === 'movie' ? [] : self::seasonNumbers($request['seasons'] ?? null),
             'requestedAt' => self::text($request['createdAt'] ?? null),
-            'requester' => self::text($requestedBy['displayName'] ?? null)
-                ?? self::text($requestedBy['jellyfinUsername'] ?? null)
-                ?? self::text($requestedBy['username'] ?? null)
-                ?? 'Unknown',
+            'requester' => $requester ?? 'Unknown',
+            'requesterMissing' => $requester === null,
             'title' => $details['title'] ?? 'Unknown title',
+            'titleMissing' => $details === null || ($details['titleMissing'] ?? false),
             'year' => $details['year'] ?? null,
             'posterUrl' => self::posterUrl($details['posterPath'] ?? null),
             'statusLabel' => $status['label'],
@@ -144,7 +147,7 @@ final class RequestMapper
      * title/releaseDate; series use name/firstAirDate.
      *
      * @param array<string, mixed> $detail
-     * @return array{title: string, year: ?string, posterPath: ?string}
+     * @return array{title: string, titleMissing: bool, year: ?string, posterPath: ?string}
      */
     public static function details(array $detail, string $mediaType): array
     {
@@ -163,6 +166,7 @@ final class RequestMapper
 
         return [
             'title' => $title !== '' ? $title : 'Unknown title',
+            'titleMissing' => $title === '',
             'year' => $year,
             'posterPath' => $poster !== '' ? $poster : null,
         ];

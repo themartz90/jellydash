@@ -1,0 +1,529 @@
+[
+  {
+    "key": "external_posters.online_poster_status_could_not_be_read",
+    "params": {},
+    "text": "Online poster status could not be read."
+  },
+  {
+    "key": "external_posters.the_online_poster_request_failed",
+    "params": {},
+    "text": "The online poster request failed."
+  },
+  {
+    "key": "external_posters.jellyfin_identity_changed_online_recovery_is_paused",
+    "params": {},
+    "text": "Jellyfin identity changed. Online recovery is paused until you review the connection."
+  },
+  {
+    "key": "external_posters.jellyfin_could_not_be_reached_saved_online",
+    "params": {},
+    "text": "Jellyfin could not be reached. Saved online posters remain stored."
+  },
+  {
+    "key": "external_posters.the_online_metadata_provider_is_unavailable_you",
+    "params": {},
+    "text": "The online metadata provider is unavailable. You can retry later."
+  },
+  {
+    "key": "external_posters.the_storage_limit_prevented_new_saves_existing",
+    "params": {},
+    "text": "The storage limit prevented new saves. Existing saved posters are kept."
+  },
+  {
+    "key": "external_posters.online_poster_recovery_reported_an_operational_issue",
+    "params": {},
+    "text": "Online poster recovery reported an operational issue. Saved copies remain stored."
+  },
+  {
+    "key": "external_posters.older_history_still_needs_a_server_identity",
+    "params": {},
+    "text": "Older History still needs a server identity check before online recovery can use it."
+  },
+  {
+    "key": "external_posters.review_existing_saved_posters",
+    "params": {},
+    "text": "Review existing saved posters"
+  },
+  {
+    "key": "external_posters.online_recovery_is_off_saved_online_posters",
+    "params": {},
+    "text": "Online recovery is off. Saved online posters stay available until cleared or expired. No new provider requests will start."
+  },
+  {
+    "key": "external_posters.untitled_media",
+    "params": {},
+    "text": "Untitled media"
+  },
+  {
+    "key": "external_posters.tv_series",
+    "params": {},
+    "text": "TV series"
+  },
+  {
+    "key": "external_posters.skipped_for_7_days_this_choice_is",
+    "params": {},
+    "text": "Skipped for 7 days. This choice is shared across managers."
+  },
+  {
+    "key": "external_posters.choose_the_history_items_for_this_match",
+    "params": {},
+    "text": "Choose the History items for this match"
+  },
+  {
+    "key": "external_posters.affected_history_item",
+    "params": {},
+    "text": "Affected History item"
+  },
+  {
+    "key": "external_posters.search_title_online",
+    "params": {},
+    "text": "Search title online"
+  },
+  {
+    "key": "external_posters.search_online",
+    "params": {},
+    "text": "Search online"
+  },
+  {
+    "key": "external_posters.the_automatic_lookup_returned_no_usable_suggestions",
+    "params": {},
+    "text": "The automatic lookup returned no usable suggestions. Try another title or its original name."
+  },
+  {
+    "key": "external_posters.the_automatic_lookup_could_not_complete_it",
+    "params": {},
+    "text": "The automatic lookup could not complete. It will retry later, or you can search by title."
+  },
+  {
+    "key": "external_posters.automatic_title_lookup_is_paused_you_can",
+    "params": {},
+    "text": "Automatic title lookup is paused. You can resume recovery when ready."
+  },
+  {
+    "key": "external_posters.this_entry_needs_manual_review_search_by",
+    "params": {},
+    "text": "This entry needs manual review. Search by title or its original name."
+  },
+  {
+    "key": "external_posters.automatic_title_lookup_is_waiting_for_a",
+    "params": {},
+    "text": "Automatic title lookup is waiting for a background check. You can also search now."
+  },
+  {
+    "key": "external_posters.review_suggestions",
+    "params": {},
+    "text": "Review suggestions"
+  },
+  {
+    "key": "external_posters.untitled_result",
+    "params": {},
+    "text": "Untitled result"
+  },
+  {
+    "key": "external_posters.result",
+    "params": {},
+    "text": "Result"
+  },
+  {
+    "key": "external_posters.use_selected_poster",
+    "params": {},
+    "text": "Use selected poster"
+  },
+  {
+    "key": "external_posters.retry_search",
+    "params": {},
+    "text": "Retry search"
+  },
+  {
+    "key": "external_posters.skip_for_7_days",
+    "params": {},
+    "text": "Skip for 7 days"
+  },
+  {
+    "key": "external_posters.skip_this_poster_match_for_7_days",
+    "params": {},
+    "text": "Skip this poster match for 7 days. This is shared across managers."
+  },
+  {
+    "key": "external_posters.resume_online_recovery",
+    "params": {},
+    "text": "Resume online recovery"
+  },
+  {
+    "key": "external_posters.keep_placeholder",
+    "params": {},
+    "text": "Keep placeholder"
+  },
+  {
+    "key": "external_posters.selected_poster",
+    "params": {},
+    "text": "Selected poster"
+  },
+  {
+    "key": "external_posters.saving_poster",
+    "params": {},
+    "text": "Saving poster…"
+  },
+  {
+    "key": "external_posters.poster_saved",
+    "params": {},
+    "text": "Poster saved."
+  },
+  {
+    "key": "external_posters.keeping_the_placeholder_for_this_item",
+    "params": {},
+    "text": "Keeping the placeholder for this item."
+  },
+  {
+    "key": "external_posters.jellyfin_has_its_own_poster_which_keeps",
+    "params": {},
+    "text": "Jellyfin has its own poster, which keeps priority."
+  },
+  {
+    "key": "external_posters.this_match_still_needs_review",
+    "params": {},
+    "text": "This match still needs review."
+  },
+  {
+    "key": "external_posters.waiting_for_the_next_automatic_poster_check",
+    "params": {},
+    "text": "Waiting for the next automatic poster check."
+  },
+  {
+    "key": "external_posters.online_poster_status_is_pending",
+    "params": {},
+    "text": "Online poster status is pending."
+  },
+  {
+    "key": "external_posters.the_provider_asked_jellydash_to_wait_before",
+    "params": {},
+    "text": "The provider asked Jellydash to wait before trying again."
+  },
+  {
+    "key": "external_posters.there_is_no_room_for_another_saved",
+    "params": {},
+    "text": "There is no room for another saved image."
+  },
+  {
+    "key": "external_posters.jellyfin_or_the_image_provider_could_not",
+    "params": {},
+    "text": "Jellyfin or the image provider could not be reached."
+  },
+  {
+    "key": "external_posters.the_downloaded_image_could_not_be_validated",
+    "params": {},
+    "text": "The downloaded image could not be validated."
+  },
+  {
+    "key": "external_posters.the_image_exceeded_the_poster_size_limit",
+    "params": {},
+    "text": "The image exceeded the poster size limit."
+  },
+  {
+    "key": "external_posters.php_needs_gd_enabled_to_validate_posters",
+    "params": {},
+    "text": "PHP needs GD enabled to validate posters."
+  },
+  {
+    "key": "external_posters.the_provider_did_not_return_a_single",
+    "params": {},
+    "text": "The provider did not return a single verified match."
+  },
+  {
+    "key": "external_posters.the_provider_now_returns_a_different_poster",
+    "params": {},
+    "text": "The provider now returns a different poster. Review the match again."
+  },
+  {
+    "key": "external_posters.retry_poster_download",
+    "params": {},
+    "text": "Retry poster download"
+  },
+  {
+    "key": "external_posters.remove_match",
+    "params": {},
+    "text": "Remove match"
+  },
+  {
+    "key": "external_posters.saved_poster",
+    "params": {},
+    "text": "Saved poster"
+  },
+  {
+    "key": "external_posters.saved_online_image",
+    "params": {},
+    "text": "Saved online image"
+  },
+  {
+    "key": "external_posters.clear_image_everywhere",
+    "params": {},
+    "text": "Clear image everywhere"
+  },
+  {
+    "key": "external_posters.settings_posters_need_review",
+    "params": {},
+    "text": "Settings, posters need review"
+  },
+  {
+    "key": "external_posters.settings",
+    "params": {},
+    "text": "Settings"
+  },
+  {
+    "key": "external_posters.online_poster_recovery_is_enabled",
+    "params": {},
+    "text": "Online poster recovery is enabled."
+  },
+  {
+    "key": "external_posters.online_poster_recovery_is_disabled",
+    "params": {},
+    "text": "Online poster recovery is disabled."
+  },
+  {
+    "key": "external_posters.online_poster_status_returned_an_incomplete_response",
+    "params": {},
+    "text": "Online poster status returned an incomplete response."
+  },
+  {
+    "key": "external_posters.online_poster_status_could_not_be_loaded",
+    "params": {},
+    "text": "Online poster status could not be loaded."
+  },
+  {
+    "key": "external_posters.choose_at_least_one_history_item_before",
+    "params": {},
+    "text": "Choose at least one History item before searching."
+  },
+  {
+    "key": "external_posters.enter_a_title_to_search",
+    "params": {},
+    "text": "Enter a title to search."
+  },
+  {
+    "key": "external_posters.this_history_group_changed_refresh_and_open",
+    "params": {},
+    "text": "This History group changed. Refresh and open it again."
+  },
+  {
+    "key": "external_posters.no_usable_posters_were_found_edit_the",
+    "params": {},
+    "text": "No usable posters were found. Edit the title or try again."
+  },
+  {
+    "key": "external_posters.the_online_search_failed_you_can_retry",
+    "params": {},
+    "text": "The online search failed. You can retry it."
+  },
+  {
+    "key": "external_posters.api_method",
+    "params": {},
+    "text": "Method not allowed."
+  },
+  {
+    "key": "external_posters.api_permission",
+    "params": {},
+    "text": "Only a manager can review online posters."
+  },
+  {
+    "key": "external_posters.api_csrf",
+    "params": {},
+    "text": "Refresh the page and try again."
+  },
+  {
+    "key": "external_posters.api_large",
+    "params": {},
+    "text": "The request is too large."
+  },
+  {
+    "key": "external_posters.api_invalid",
+    "params": {},
+    "text": "The poster request could not be read. Refresh and try again."
+  },
+  {
+    "key": "external_posters.api_conflict",
+    "params": {},
+    "text": "The poster request could not be completed. Recovery may be paused, Jellyfin may be unavailable, or the selection may have changed. Refresh and try again."
+  },
+  {
+    "key": "external_posters.movie",
+    "params": {},
+    "text": "Movie"
+  },
+  {
+    "key": "external_posters.bytes",
+    "params": {
+      "count": "number"
+    },
+    "text": "{count} bytes"
+  },
+  {
+    "key": "external_posters.group_partial",
+    "params": {
+      "shown": "number",
+      "total": "number"
+    },
+    "text": "Showing the first {shown} of {total} History items."
+  },
+  {
+    "key": "external_posters.suggestions_for",
+    "params": {
+      "title": "text"
+    },
+    "text": "Suggestions for saved title: {title}. Confirm the correct title before saving."
+  },
+  {
+    "key": "external_posters.different_year",
+    "params": {},
+    "text": "The result has a different year."
+  },
+  {
+    "key": "external_posters.selected_poster_label",
+    "params": {
+      "title": "text"
+    },
+    "text": "Selected poster: {title}"
+  },
+  {
+    "key": "external_posters.recovery_delayed",
+    "params": {},
+    "text": "Automatic recovery is delayed."
+  },
+  {
+    "key": "external_posters.renewal_delayed",
+    "params": {},
+    "text": "The saved poster is available, but renewal is delayed."
+  },
+  {
+    "key": "external_posters.selected_not_saved",
+    "params": {},
+    "text": "The selected poster has not been saved yet."
+  },
+  {
+    "key": "external_posters.retry_later",
+    "params": {},
+    "text": "A later check will try again."
+  },
+  {
+    "key": "external_posters.preview_title",
+    "params": {
+      "title": "text"
+    },
+    "text": "{title} preview"
+  },
+  {
+    "key": "external_posters.clear_confirm",
+    "params": {
+      "scope": "text"
+    },
+    "text": "Clear this saved image for {scope}? The shared bytes will be removed and external recovery will pause for every linked title."
+  },
+  {
+    "key": "external_posters.page",
+    "params": {
+      "page": "number",
+      "pages": "number"
+    },
+    "text": "Page {page} of {pages}"
+  },
+  {
+    "key": "external_posters.linked_titles",
+    "params": {
+      "count": "number"
+    },
+    "plural": "count",
+    "forms": {
+      "one": "{count} linked title",
+      "other": "{count} linked titles"
+    }
+  },
+  {
+    "key": "external_posters.matches_need_review",
+    "params": {
+      "count": "number"
+    },
+    "plural": "count",
+    "forms": {
+      "one": "{count} poster match needs review.",
+      "other": "{count} poster matches need review."
+    }
+  },
+  {
+    "key": "external_posters.affected_count",
+    "params": {
+      "count": "number"
+    },
+    "plural": "count",
+    "forms": {
+      "one": "{count} affected History item",
+      "other": "{count} affected History items"
+    }
+  },
+  {
+    "key": "external_posters.found_suggestions",
+    "params": {
+      "count": "number"
+    },
+    "plural": "count",
+    "forms": {
+      "one": "{count} suggestion found for the saved title. Choose affected items, then review the results.",
+      "other": "{count} suggestions found for the saved title. Choose affected items, then review the results."
+    }
+  },
+  {
+    "key": "external_posters.year_evidence",
+    "params": {
+      "years": "text",
+      "covered": "number",
+      "total": "number",
+      "count": "number"
+    },
+    "plural": "count",
+    "forms": {
+      "one": "Recorded year ({count}): {years} ({covered} of {total} selected entries).",
+      "other": "Recorded years ({count}): {years} ({covered} of {total} selected entries)."
+    }
+  },
+  {
+    "key": "external_posters.review_batch_limited",
+    "params": {},
+    "text": "Remaining items appear as these are reviewed or skipped."
+  },
+  {
+    "key": "external_posters.review_verify_title",
+    "params": {},
+    "text": "Choose the correct title before saving a poster."
+  },
+  {
+    "key": "external_posters.skip_batch_label",
+    "params": {
+      "count": "number"
+    },
+    "plural": "count",
+    "forms": {
+      "one": "Skip the {count} item shown for 7 days.",
+      "other": "Skip the {count} items shown for 7 days."
+    }
+  },
+  {
+    "key": "external_posters.resume_batch_label",
+    "params": {
+      "count": "number"
+    },
+    "plural": "count",
+    "forms": {
+      "one": "Resume online recovery for the {count} item shown.",
+      "other": "Resume online recovery for the {count} items shown."
+    }
+  },
+  {
+    "key": "external_posters.placeholder_batch_label",
+    "params": {
+      "count": "number"
+    },
+    "plural": "count",
+    "forms": {
+      "one": "Keep a placeholder for the {count} item shown.",
+      "other": "Keep placeholders for the {count} items shown."
+    }
+  }
+]

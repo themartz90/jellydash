@@ -66,7 +66,7 @@ final class MonthlyRecapService
      * One page of a single day's plays for the Monthly recap, loaded only when
      * that day is selected so the recap page itself stays small.
      *
-     * @return array{day: int, label: string, plays: int, duration: string, entries: list<array<string, mixed>>, page: int, hasMore: bool}
+     * @return array{day: int, date: string, label: string, plays: int, seconds: int, duration: string, entries: list<array<string, mixed>>, page: int, hasMore: bool}
      */
     public function dayHistory(
         ?string $month,
@@ -111,7 +111,7 @@ final class MonthlyRecapService
             $rawName = (string) ($row['user_name'] ?? '');
             $entries[] = $this->dayEntry(
                 $row,
-                trim($rawName) === '' ? 'Unknown viewer' : $rawName,
+                $rawName,
                 trim((string) ($row['user_id'] ?? '')),
                 $this->viewingSeconds($row),
             );
@@ -119,8 +119,10 @@ final class MonthlyRecapService
 
         return [
             'day' => $dayNumber,
+            'date' => $dayStart->format('Y-m-d'),
             'label' => $dayStart->format('l j F'),
             'plays' => $totals['plays'],
+            'seconds' => $totals['watch_sec'],
             'duration' => $this->duration($totals['watch_sec']),
             'entries' => $entries,
             'page' => $pageNumber,
@@ -225,6 +227,7 @@ final class MonthlyRecapService
             $viewerKey = $missingName ? "missing\0" : "named\0" . $rawName;
             $viewers[$viewerKey] ??= [
                 'name' => $displayName,
+                'missingName' => $missingName,
                 'initials' => $this->initials($displayName),
                 'avatarUrl' => '',
                 'seconds' => 0,
@@ -268,27 +271,28 @@ final class MonthlyRecapService
             $person['percent'] = $totalSeconds > 0
                 ? (int) round(((int) $person['seconds'] / $totalSeconds) * 100)
                 : 0;
-            unset($person['seconds']);
         }
         unset($person);
 
         $bestDay = null;
+        $bestDate = null;
         if ($peakSeconds > 0) {
             foreach ($days as $day) {
                 if ($day['seconds'] === $peakSeconds) {
-                    $bestDay = $start->setDate(
+                    $date = $start->setDate(
                         (int) $start->format('Y'),
                         (int) $start->format('m'),
                         (int) $day['day'],
-                    )->format('j F');
+                    );
+                    $bestDay = $date->format('j F');
+                    $bestDate = $date->format('Y-m-d');
                     break;
                 }
             }
         }
 
-        $rankingNote = $this->excludedLibraries() === []
-            ? ''
-            : 'Movie and series rankings leave out libraries excluded in Statistics.';
+        $excludesRankedLibraries = $this->excludedLibraries() !== [];
+        $rankingNote = $excludesRankedLibraries ? 'Movie and series rankings leave out libraries excluded in Statistics.' : '';
         if ($otherPlays > 0) {
             $rankingNote .= ($rankingNote === '' ? '' : ' ') . $this->duration($otherSeconds)
                 . ' from music and other media is included in the totals, but not in these rankings.';
@@ -304,6 +308,7 @@ final class MonthlyRecapService
             'totalMinutes' => (int) round($totalSeconds / 60),
             'watch' => $this->duration($totalSeconds),
             'hasEstimates' => $estimatedSeconds > 0,
+            'estimatedSeconds' => $estimatedSeconds,
             'estimated' => $this->duration($estimatedSeconds),
             'plays' => count($rows),
             'activeDays' => $activeDays,
@@ -339,12 +344,15 @@ final class MonthlyRecapService
             ],
             'viewers' => $viewerRows,
             'bestDay' => $bestDay,
+            'bestDate' => $bestDate,
+            'bestSeconds' => $peakSeconds,
             'bestDuration' => $this->duration($peakSeconds),
             'empty' => $rows === [],
             'scopeLabel' => $viewer !== '' ? $viewer : 'All viewers',
             'coverageNote' => 'Based on recorded plays in ' . $start->format('F Y')
                 . '. Days without entries mean no recorded viewing; they do not prove that nothing was watched.',
             'rankingNote' => $rankingNote,
+            'excludesRankedLibraries' => $excludesRankedLibraries,
             'timezone' => $timezone->getName(),
             'otherSeconds' => $otherSeconds,
             'otherWatch' => $this->duration($otherSeconds),
@@ -358,6 +366,8 @@ final class MonthlyRecapService
     {
         $startedAt = (string) ($row['started_at'] ?? '');
         $type = (string) ($row['item_type'] ?? '');
+        $missingUser = trim($user) === '';
+        $user = $missingUser ? 'Unknown viewer' : $user;
         $isEpisode = strcasecmp($type, 'Episode') === 0;
         $itemName = trim((string) ($row['item_name'] ?? ''));
         $seriesName = trim((string) ($row['series_name'] ?? ''));
@@ -377,10 +387,14 @@ final class MonthlyRecapService
         return [
             'time' => strlen($startedAt) >= 16 ? substr($startedAt, 11, 5) : '',
             'user' => $user,
+            'missingUser' => $missingUser,
             'initials' => $this->initials($user),
             'avatarUrl' => $this->avatars()->url($userId) ?? '',
             'title' => $isEpisode && $seriesName !== '' ? $seriesName : ($itemName !== '' ? $itemName : 'Unknown title'),
+            'missingTitle' => (!$isEpisode || $seriesName === '') && $itemName === '',
             'detail' => $detail,
+            'type' => $type,
+            'seconds' => $seconds,
             'duration' => $this->duration($seconds),
             'estimated' => $row['watch_duration_sec'] === null,
             'poster' => $this->isMovieOrEpisode($type) ? $this->poster($itemId, $isEpisode) : null,
@@ -540,6 +554,7 @@ final class MonthlyRecapService
                 }
             }
             $title = trim((string) ($isEpisode ? ($row['series_name'] ?? '') : ($row['item_name'] ?? '')));
+            $missingTitle = $title === '';
             $title = $title !== '' ? $title : ($isEpisode ? 'Unknown series' : 'Untitled movie');
             $key = $isEpisode
                 ? "series\0" . $title . "\0" . ($libraryConfirmed ? $library : '')
@@ -552,6 +567,7 @@ final class MonthlyRecapService
 
             $groups[$key] ??= [
                 'title' => $title,
+                'missingTitle' => $missingTitle,
                 'year' => null,
                 'plays' => 0,
                 'seconds' => 0,
@@ -574,7 +590,7 @@ final class MonthlyRecapService
         usort($groups, $this->rankRows(...));
         foreach ($groups as &$group) {
             $group['duration'] = $this->duration((int) $group['seconds']);
-            unset($group['seconds'], $group['_latest'], $group['_key']);
+            unset($group['_latest'], $group['_key']);
         }
         unset($group);
 

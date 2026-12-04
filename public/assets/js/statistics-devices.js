@@ -64,7 +64,8 @@
     function setValue(name, value) {
         const target = section.querySelector(`[data-device-${name}]`);
         if (target) {
-            target.textContent = String(value ?? 0);
+            const count = Number(value) || 0;
+            target.textContent = window.JellydashI18n?.number(count) ?? String(count);
         }
     }
 
@@ -81,9 +82,9 @@
 
         list.replaceChildren();
         if (items.length === 0) {
-            const empty = textElement('p', 'stats-device-empty', Number(payload.known) > 0
+            const empty = textElement('p', 'stats-device-empty', payload.emptyLabel || (Number(payload.known) > 0
                 ? 'No devices were seen in this period.'
-                : 'Jellyfin has not reported any registered devices yet.');
+                : 'Jellyfin has not reported any registered devices yet.'));
             list.append(empty);
         } else {
             items.forEach((item) => list.append(renderDevice(item)));
@@ -116,12 +117,15 @@
 
     async function loadDevices() {
         const range = section.dataset.range || 'week';
+        const headers = { Accept: 'application/json' };
+        const locale = document.documentElement?.lang;
+        if (locale) headers['X-Jellydash-Locale'] = locale;
         const controller = typeof AbortController === 'function' ? new AbortController() : null;
         const timer = window.setTimeout(() => controller?.abort(), 8000);
         let response;
         try {
             response = await fetch(`/api/client-activity.php?range=${encodeURIComponent(range)}`, {
-                headers: { Accept: 'application/json' },
+                headers,
                 cache: 'no-store',
                 signal: controller?.signal,
             });

@@ -14,7 +14,7 @@ final class RecentlyAddedService
     private const PAGE_SIZE = 100;
     private const MAX_RAW_ITEMS = 300;
     private const CACHE_TTL = 300;
-    private const CACHE_SCHEMA_VERSION = 3;
+    private const CACHE_SCHEMA_VERSION = 4;
     private const ALLOWED_TYPES = ['Movie', 'Series', 'Episode'];
 
     public function __construct(
@@ -203,7 +203,8 @@ final class RecentlyAddedService
             }
 
             $path = (string) ($item['Path'] ?? '');
-            $library = $client->libraryNameForPath($path, $locations, $names) ?? 'Media';
+            $libraryName = $client->libraryNameForPath($path, $locations, $names);
+            $library = $libraryName ?? 'Media';
 
             if ($type === 'Episode') {
                 $seriesId = trim((string) ($item['SeriesId'] ?? ''));
@@ -229,6 +230,7 @@ final class RecentlyAddedService
                         'count' => 0,
                         'created' => $created,
                         'library' => $library,
+                        'libraryDefault' => $libraryName === null,
                         'posterId' => $seriesId !== '' ? $seriesId : $id,
                         'seed' => $seriesId !== '' ? $seriesId : $id,
                     ];
@@ -257,6 +259,7 @@ final class RecentlyAddedService
             );
             $card['seriesKey'] = $type === 'Series' ? mb_strtolower($id) : '';
             $card['episodeCount'] = 0;
+            $card['displayFacts'] = ['type' => $type, 'year' => $year, 'libraryDefault' => $libraryName === null];
 
             if ($type === 'Series') {
                 $seriesIndexes[mb_strtolower($id)] = count($regular);
@@ -275,6 +278,7 @@ final class RecentlyAddedService
                     $regular[$index]['created'] = $group['created'];
                     $regular[$index]['addedAt'] = $group['created']->format(\DateTimeInterface::ATOM);
                     $regular[$index]['dateLabel'] = $this->dateLabel($group['created']);
+                    $regular[$index]['ageDays'] = $this->ageDays($group['created']);
                 }
                 continue;
             }
@@ -290,7 +294,7 @@ final class RecentlyAddedService
                 $meta = trim($number . ' · ' . (string) $group['episodeName'], ' ·');
             }
 
-            $regular[] = $this->baseCard(
+            $card = $this->baseCard(
                 (string) $group['seed'],
                 (string) $group['title'],
                 $meta,
@@ -300,12 +304,23 @@ final class RecentlyAddedService
                 (string) $group['seed'],
                 $serverId,
             );
+            $card['displayFacts'] = [
+                'type' => 'Episode',
+                'count' => $count,
+                'season' => $season,
+                'seasonName' => $group['seasonName'],
+                'episode' => $group['episodeNumber'],
+                'episodeTitle' => $group['episodeName'],
+                'libraryDefault' => $group['libraryDefault'],
+            ];
+            $regular[] = $card;
         }
 
         foreach ($regular as &$card) {
             $episodeCount = (int) ($card['episodeCount'] ?? 0);
             if ($episodeCount > 0) {
                 $card['meta'] = 'New series · ' . $episodeCount . ($episodeCount === 1 ? ' episode' : ' episodes');
+                $card['displayFacts']['count'] = $episodeCount;
             }
         }
         unset($card);
@@ -397,6 +412,7 @@ final class RecentlyAddedService
             'meta' => $meta,
             'library' => $library,
             'dateLabel' => $this->dateLabel($created),
+            'ageDays' => $this->ageDays($created),
             'addedAt' => $created->format(\DateTimeInterface::ATOM),
             'poster' => $this->posterUrl($posterId),
             'detailsId' => $detailsId,
@@ -440,20 +456,19 @@ final class RecentlyAddedService
 
     private function dateLabel(\DateTimeImmutable $created): string
     {
+        return match ($days = $this->ageDays($created)) {
+            0 => 'Today',
+            1 => 'Yesterday',
+            default => $days . ' days ago',
+        };
+    }
+
+    private function ageDays(\DateTimeImmutable $created): int
+    {
         $timezone = $this->clock()->getTimezone();
         $today = $this->clock()->setTimezone($timezone)->setTime(0, 0);
         $added = $created->setTimezone($timezone)->setTime(0, 0);
-        if ($added >= $today) {
-            return 'Today';
-        }
-
-        if ($added == $today->modify('-1 day')) {
-            return 'Yesterday';
-        }
-
-        $days = (int) $added->diff($today)->format('%a');
-
-        return $days . ' days ago';
+        return $added >= $today ? 0 : (int) $added->diff($today)->format('%a');
     }
 
     private function posterUrl(string $itemId): string
@@ -532,15 +547,13 @@ final class RecentlyAddedService
     {
         $cutoff = $this->clock()->modify('-' . self::WINDOW_DAYS . ' days');
         $items = is_array($payload['items'] ?? null) ? $payload['items'] : [];
-        $payload['items'] = array_values(array_filter($items, function (mixed $item) use ($cutoff): bool {
-            if (!is_array($item)) {
-                return false;
+        $payload['items'] = [];
+        foreach ($items as $item) {
+            $created = is_array($item) ? $this->createdAt((string) ($item['addedAt'] ?? '')) : null;
+            if ($created === null || $created < $cutoff) {
+                continue;
             }
-            $created = $this->createdAt((string) ($item['addedAt'] ?? ''));
-
-            return $created !== null && $created >= $cutoff;
-        }));
-        foreach ($payload['items'] as &$item) {
+            $item['ageDays'] = $this->ageDays($created);
             $detailsId = (string) ($item['detailsId'] ?? '');
             $serverId = (string) ($item['serverId'] ?? '');
             // Older caches only stored the complete link. Recover its IDs so
@@ -553,8 +566,8 @@ final class RecentlyAddedService
                 }
             }
             $item['jellyfinUrl'] = $this->detailsUrl($detailsId, $serverId);
+            $payload['items'][] = $item;
         }
-        unset($item);
         $payload['windowDays'] = self::WINDOW_DAYS;
         $payload['schemaVersion'] = (int) ($payload['schemaVersion'] ?? 0);
 

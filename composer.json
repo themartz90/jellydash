@@ -17,7 +17,8 @@
     "phpunit/phpunit": "^11.0"
   },
   "suggest": {
-    "ext-gd": "Validate and retain historical posters."
+    "ext-gd": "Validate and retain historical posters.",
+    "ext-intl": "Enable non-English interface languages and locale-aware formatting."
   },
   "autoload": {
     "psr-4": {

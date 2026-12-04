@@ -5,6 +5,8 @@ declare(strict_types=1);
 use Dotenv\Dotenv;
 use Mk\Framework\Config;
 use Mk\Framework\ErrorHandler;
+use Mk\Framework\I18n\Catalog;
+use Mk\Framework\I18n\LocalePreference;
 use Mk\Framework\Router;
 use Mk\Framework\View;
 
@@ -55,8 +57,20 @@ if ($requestContext->isHttps($_SERVER)) {
     header('Strict-Transport-Security: max-age=31536000');
 }
 
+$catalog = new Catalog(ROOT_DIR . '/locales');
+$localeRegistry = $catalog->locales;
+$fragmentLocale = PAGE === 'jellyseerr' && isset($_GET['fragment']) && ($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'GET'
+    ? ($_SERVER['HTTP_X_JELLYDASH_LOCALE'] ?? null)
+    : null;
+$translator = LocalePreference::translator($fragmentLocale, $catalog);
+header('Content-Language: ' . $translator->locale);
+header('Cache-Control: private, no-store');
+if (PAGE === 'jellyseerr' && isset($_GET['fragment'])) {
+    header('Vary: Cookie, X-Jellydash-Locale');
+}
+
 // REQUESTS & AJAX (actions: ?req= / ?auth=)
 include_once ROOT_DIR . '/operations/@request.php';
 
 // ROUTE & RENDER: map the current page/category to a controller
-(new Router(new View()))->dispatch(PAGE, CATEGORY);
+(new Router(new View($translator)))->dispatch(PAGE, CATEGORY);

@@ -1,0 +1,147 @@
+[
+  {
+    "key": "history_upgrade.kicker",
+    "params": {},
+    "text": "One-time History update",
+    "note": "Dialog kicker."
+  },
+  {
+    "key": "history_upgrade.updating_title",
+    "params": {},
+    "text": "Updating your History",
+    "note": "Dialog heading while updating."
+  },
+  {
+    "key": "history_upgrade.updating_summary",
+    "params": {},
+    "text": "Jellydash is matching older plays to their real Jellyfin libraries.",
+    "note": "Running state explanation."
+  },
+  {
+    "key": "history_upgrade.preparing",
+    "params": {},
+    "text": "Preparing your History…",
+    "note": "Before the total count is known."
+  },
+  {
+    "key": "history_upgrade.progress_accessible",
+    "params": {},
+    "text": "History update progress",
+    "note": "Accessible name of the progress bar."
+  },
+  {
+    "key": "history_upgrade.saved_note",
+    "params": {},
+    "text": "Progress is saved. You can close Jellydash if you need to.",
+    "note": "Running state note."
+  },
+  {
+    "key": "history_upgrade.hide",
+    "params": {},
+    "text": "Hide progress",
+    "note": "Hide the dialog without losing saved progress."
+  },
+  {
+    "key": "history_upgrade.retry",
+    "params": {},
+    "text": "Try again",
+    "note": "Retry after an error."
+  },
+  {
+    "key": "history_upgrade.close",
+    "params": {},
+    "text": "Close",
+    "note": "Close completed update dialog."
+  },
+  {
+    "key": "history_upgrade.reopen",
+    "params": {},
+    "text": "Show History update",
+    "note": "Reopen hidden progress."
+  },
+  {
+    "key": "history_upgrade.failed_title",
+    "params": {},
+    "text": "Could not finish the History update",
+    "note": "Error heading."
+  },
+  {
+    "key": "history_upgrade.complete_title",
+    "params": {},
+    "text": "History update complete",
+    "note": "Finished heading."
+  },
+  {
+    "key": "history_upgrade.complete_summary",
+    "params": {},
+    "text": "Jellydash matched older plays to their real Jellyfin libraries wherever Jellyfin could still find the item.",
+    "note": "Finished explanation."
+  },
+  {
+    "key": "history_upgrade.complete_note",
+    "params": {},
+    "text": "This one-time update is complete.",
+    "note": "Finished note."
+  },
+  {
+    "key": "history_upgrade.generic_error",
+    "params": {},
+    "text": "Jellydash could not continue the History update.",
+    "note": "Generic failure when no recognized API message is available."
+  },
+  {
+    "key": "history_upgrade.timeout_error",
+    "params": {},
+    "text": "The History update request timed out. Jellydash will check its progress before continuing.",
+    "note": "Timed-out batch request."
+  },
+  {
+    "key": "history_upgrade.safe_error",
+    "params": {},
+    "text": "Jellydash could not continue the History update. Your data is safe, and the update can resume later.",
+    "note": "Exact first-party API failure message."
+  },
+  {
+    "key": "history_upgrade.forbidden_error",
+    "params": {},
+    "text": "Forbidden.",
+    "note": "API permission error."
+  },
+  {
+    "key": "history_upgrade.csrf_error",
+    "params": {},
+    "text": "Invalid or missing CSRF token.",
+    "note": "API CSRF error."
+  },
+  {
+    "key": "history_upgrade.progress",
+    "params": {
+      "processed": "number",
+      "count": "number"
+    },
+    "plural": "count",
+    "forms": {
+      "one": "Checking {processed} of {count} play",
+      "other": "Checking {processed} of {count} plays"
+    },
+    "note": "Progress counter; count is total plays, processed is already checked."
+  },
+  {
+    "key": "history_upgrade.checked",
+    "params": {
+      "count": "number"
+    },
+    "plural": "count",
+    "forms": {
+      "one": "Checked {count} play",
+      "other": "Checked {count} plays"
+    },
+    "note": "Completed count of checked plays."
+  },
+  {
+    "key": "history_upgrade.auth_error",
+    "params": {},
+    "text": "Authentication required.",
+    "note": "Shared API guard returns this exact text on a 401 while the update dialog is open."
+  }
+]

@@ -1,0 +1,1130 @@
+[
+  {
+    "key": "history.title",
+    "status": "draft",
+    "text": "Verlauf",
+    "source": "sha256:ab2d983f1c55ed809e483062dfd5775977e166a4fdd737cc7c119ca1b39ff837"
+  },
+  {
+    "key": "history.series",
+    "status": "draft",
+    "text": "Serien",
+    "source": "sha256:c27f91b215639bb550b672f79a10d67f9db022b13a5d3d792aafcb90110644be"
+  },
+  {
+    "key": "history.direct_play",
+    "status": "draft",
+    "text": "Direkte Wiedergabe",
+    "source": "sha256:ecf4dc671b9d68025983a63e71c235c1d18fc7f80b183833c58ffeafe47a062e"
+  },
+  {
+    "key": "history.direct_stream",
+    "status": "draft",
+    "text": "Direktes Streaming",
+    "source": "sha256:89520b61a7820df93bf4652a78e47f0cac73f5ba3de078107542f46e7bece150"
+  },
+  {
+    "key": "history.playback_details",
+    "status": "draft",
+    "text": "Wiedergabedetails",
+    "source": "sha256:4a03a1ec2cf8b590072b0b3dfad84341df3cff412cb2ddbc28ab2a0fc8a692ef"
+  },
+  {
+    "key": "history.close",
+    "status": "draft",
+    "text": "Schließen",
+    "source": "sha256:887f862350b332fd411d935d832265fe4c5bbf7e48460bb41003765974f03d4d"
+  },
+  {
+    "key": "history.hide_progress",
+    "status": "draft",
+    "text": "Fortschritt ausblenden",
+    "source": "sha256:77791f00a49d87fb8fbd85b5a89252588e5eb5dd1536ac4f15c6ff848512ec42"
+  },
+  {
+    "key": "history.duration_estimated",
+    "status": "draft",
+    "text": "{duration} geschätzt",
+    "source": "sha256:4e0ee1ccf411048bf18693350d39a53b0213cf3bba56834b7108fae45aee885b"
+  },
+  {
+    "key": "history.import",
+    "status": "draft",
+    "text": "Verlauf importieren",
+    "source": "sha256:c5c8848d81ef173f189ea0808664833209e9e5faf453fd2660770def70dff058"
+  },
+  {
+    "key": "history.export_csv",
+    "status": "draft",
+    "text": "CSV exportieren",
+    "source": "sha256:0a8381a24d8d46134e4d000d81a9a80ea44917f15a25ff17d81739df97991ed4"
+  },
+  {
+    "key": "history.media_title",
+    "status": "draft",
+    "text": "Titel",
+    "source": "sha256:c29cfb23296d9774d573471f02473fee8442502db42315abe7c4edd4e02e543d"
+  },
+  {
+    "key": "history.clear",
+    "status": "draft",
+    "text": "Zurücksetzen",
+    "source": "sha256:86dc1807fb048128e4bed5c4e34d9ed8cd649358bd706046c3553eec89a0c1f6"
+  },
+  {
+    "key": "history.clear_exact_title",
+    "status": "draft",
+    "text": "Exakten Titelfilter entfernen",
+    "source": "sha256:82b96cffdc4f609f8b4f34521a099c235d8588df6651e71be0e42d123702cae8"
+  },
+  {
+    "key": "history.search",
+    "status": "draft",
+    "text": "Suchen",
+    "source": "sha256:e6f0934765c2e37baa06eb7de01642338f0ce402964d3ce912c439c660532039"
+  },
+  {
+    "key": "history.search_title_user",
+    "status": "draft",
+    "text": "Titel oder Benutzer",
+    "source": "sha256:4f7d14ac531a4665785664a4a5e5d3416372be6b597b0bd87bec79760696814f"
+  },
+  {
+    "key": "history.user",
+    "status": "draft",
+    "text": "Benutzer",
+    "source": "sha256:2f6751ce06e76ff35dcdcaf3657282b71c6b7ef98fc7ae306b32873f1c20e277"
+  },
+  {
+    "key": "history.all_users",
+    "status": "draft",
+    "text": "Alle Benutzer",
+    "source": "sha256:b0f47559fb7d9f8aeb2f5da951b4caacea832b72ffe2b45aad475cdb078a853a"
+  },
+  {
+    "key": "history.library",
+    "status": "draft",
+    "text": "Bibliothek",
+    "source": "sha256:ed36f1690938dce8acc78d9f5a76d423edcf5b9bc35858267866babfef78f58f"
+  },
+  {
+    "key": "history.all_libraries",
+    "status": "draft",
+    "text": "Alle Bibliotheken",
+    "source": "sha256:799dd85a885cd78e68934dc980bd9d6a73bb34db0bbf4db299dad8a4c2011313"
+  },
+  {
+    "key": "history.client",
+    "status": "draft",
+    "text": "Client",
+    "source": "sha256:c1f36ffb647285b657ab902bbbb03832dbda14aee922cb3a6aff17ee378fbaa4"
+  },
+  {
+    "key": "history.all_clients",
+    "status": "draft",
+    "text": "Alle Clients",
+    "source": "sha256:b4f5a98c94ee62f03cefac513e1830b4d7b27262cb87c092749414a278eb4b2b"
+  },
+  {
+    "key": "history.method",
+    "status": "draft",
+    "text": "Wiedergabemethode",
+    "source": "sha256:0e5fcd64d609076dd8783682118dea237d26bf11fedcf642e7c90974240d6178"
+  },
+  {
+    "key": "history.all_methods",
+    "status": "draft",
+    "text": "Alle Methoden",
+    "source": "sha256:48ceaa487cd1867057394aa5353fbd7ae3c4ab93ad638a5b264c458411e2ae0b"
+  },
+  {
+    "key": "history.direct",
+    "status": "draft",
+    "text": "Direkt (ohne Transkodierung)",
+    "source": "sha256:ad45284db75fe69b5dbb0311953952804ce159adef87892f2fb2e340defff57d"
+  },
+  {
+    "key": "history.transcode",
+    "status": "draft",
+    "text": "Transkodierung",
+    "source": "sha256:df597bfc68d9225540b9bfb5ea7e606fc77666953d63e2cc150b387a3d397cec"
+  },
+  {
+    "key": "history.range",
+    "status": "draft",
+    "text": "Zeitraum",
+    "source": "sha256:b31a5a40d509a423c2effaeb55acae062e5c57c3c6394242d02d6302fba71612"
+  },
+  {
+    "key": "history.last_7_days",
+    "status": "draft",
+    "text": "Letzte 7 Tage",
+    "source": "sha256:ef0f3ccce8c6a5699e73b3e15a0ae801ae62e83e453b1e8315bd0e8235b96c2b"
+  },
+  {
+    "key": "history.last_30_days",
+    "status": "draft",
+    "text": "Letzte 30 Tage",
+    "source": "sha256:a010a2c35ab758653e8b312195c8ba30303d82ab4c8627c7792cb6aef335c2eb"
+  },
+  {
+    "key": "history.all_time",
+    "status": "draft",
+    "text": "Gesamter Zeitraum",
+    "source": "sha256:53e085a63fc78c32fc53a126ccd5de2d0236b6d158a967f291cd595681e729ce"
+  },
+  {
+    "key": "history.apply",
+    "status": "draft",
+    "text": "Anwenden",
+    "source": "sha256:2e298082a3c4b5839087c1d14a468cb32ddc2813ab5b0c8a38c096c186c97741"
+  },
+  {
+    "key": "history.clear_filters",
+    "status": "draft",
+    "text": "Filter zurücksetzen",
+    "source": "sha256:af5633fcb851869f580492a59819f3e2d01f0d7d34580c44233f0d89e7f3952c"
+  },
+  {
+    "key": "history.no_plays",
+    "status": "draft",
+    "text": "Noch keine Wiedergaben",
+    "source": "sha256:f39dba0e35ff119a89a241b24efd28939b0bb6bdaf5d8ea4c3af6582b1e863e4"
+  },
+  {
+    "key": "history.empty_description",
+    "status": "draft",
+    "text": "Jellydash zeichnet neue Wiedergaben automatisch auf. Wenn du bereits Playback Reporting verwendet hast, kannst du diesen Verlauf importieren.",
+    "source": "sha256:b484ecb337699af1c1783fa5a1385ac8fc427ad859c6000436ff1a15bb8f832a"
+  },
+  {
+    "key": "history.import_existing",
+    "status": "draft",
+    "text": "Vorhandenen Verlauf importieren",
+    "source": "sha256:0b4e2a90b7fd395c44473d7b6b1663f35e78d26b4db3f12987f13d1aeef1da7a"
+  },
+  {
+    "key": "history.no_matches",
+    "status": "draft",
+    "text": "Keine Wiedergaben entsprechen deinen Filtern",
+    "source": "sha256:64ce48d49f22fd15bacaa6e2ccec0cfd07a64fc6742b8dd1ef8153b131df04d5"
+  },
+  {
+    "key": "history.no_matches_description",
+    "status": "draft",
+    "text": "Für diesen Zeitraum und die ausgewählten Filter wurden keine Wiedergaben gefunden.",
+    "source": "sha256:8a16733ca7323a599323e03bcd77f94d1f3a3780e72c4ae0d339b928edb40372"
+  },
+  {
+    "key": "history.pages",
+    "status": "draft",
+    "text": "Verlaufsseiten",
+    "source": "sha256:a0346dcc1d3ed7444cafb11a16caae7fc0f5c0b2d2121b3366252d8358874fc6"
+  },
+  {
+    "key": "history.previous",
+    "status": "draft",
+    "text": "Zurück",
+    "source": "sha256:d7c18347e15f9291bdfe9e09ca0534fde18f7d054a8120b8a40431f4ef91f981"
+  },
+  {
+    "key": "history.next",
+    "status": "draft",
+    "text": "Weiter",
+    "source": "sha256:9ded2ae2be9d34d48435d43ea214f075c712a671e763b722a01e4222a38b28a1"
+  },
+  {
+    "key": "history.plays_shown",
+    "status": "draft",
+    "text": "Angezeigte Wiedergaben",
+    "source": "sha256:864967aa4e574755ff618b8b039951902a8b53982351422407df5792c30ddeb1"
+  },
+  {
+    "key": "history.unique_users",
+    "status": "draft",
+    "text": "Einzelne Benutzer",
+    "source": "sha256:073378e96bdeeb42a7a1f3181b22a6e0368b5e1863dd6b8474d47917c4872489"
+  },
+  {
+    "key": "history.watch_time",
+    "status": "draft",
+    "text": "Wiedergabezeit",
+    "source": "sha256:6e779dd04f3e0c73acab8b158d588f990566de2fc1046859dc32407ec508d4fd"
+  },
+  {
+    "key": "history.estimated_watch_time",
+    "status": "draft",
+    "text": "Geschätzte Wiedergabezeit",
+    "source": "sha256:84bf2bffa8927d61b31217bea815c8d70ad8e30051023124c20cedf71f6cb4d5"
+  },
+  {
+    "key": "history.transcoded",
+    "status": "draft",
+    "text": "Transkodiert",
+    "source": "sha256:8972b11fe3859a476b71cf845709f33b656d9229b7b9065ebfba634e7fa8256f"
+  },
+  {
+    "key": "history.time_help",
+    "status": "draft",
+    "text": "Die Wiedergabezeit wurde von Jellydash aufgezeichnet oder geschätzt. Der Balken zeigt die am weitesten erreichte Position. Eine Abschlussmarkierung bedeutet nicht, dass die gesamte Laufzeit aufgezeichnet wurde.",
+    "source": "sha256:56b1a869ecf6013def2e0418e5dd484a08b9024225963cfe5070a5c89b813ecd"
+  },
+  {
+    "key": "history.export_close",
+    "status": "draft",
+    "text": "Verlaufsexport schließen",
+    "source": "sha256:54d26eb418c8291f5dd791e39534ebed060ceead34c14298b152fdb4fdb094ec"
+  },
+  {
+    "key": "history.export_heading",
+    "status": "draft",
+    "text": "Verlauf exportieren",
+    "source": "sha256:b390147cadfea7a6257a2cfc82a50e939e2403445ee508826d02cb21213ba01d"
+  },
+  {
+    "key": "history.export_choose",
+    "status": "draft",
+    "text": "Export auswählen",
+    "source": "sha256:9baba8002f7f38aad8a671fcaa391dc4d22d4b11a254facafc188c00d049e879"
+  },
+  {
+    "key": "history.export_description",
+    "status": "draft",
+    "text": "Wähle die gewünschten Wiedergaben. Die CSV enthält alle Treffer, nicht nur die angezeigte Seite.",
+    "source": "sha256:496e84cdd2e8b6b126a6f8b78902863868813cb671925e6f0aa4f4268abf41ca"
+  },
+  {
+    "key": "history.export_search",
+    "status": "draft",
+    "text": "Titel, Benutzer, Client oder Gerät",
+    "source": "sha256:22ef78643d21662637b60ace97d6d900f9694d493ca1907d94c5ceb4d387cbd2"
+  },
+  {
+    "key": "history.period",
+    "status": "draft",
+    "text": "Zeitraum",
+    "source": "sha256:9ac779afa116885540d0211d0be9ec7009ac835f05ccff80090cf59db1b6c705"
+  },
+  {
+    "key": "history.current_view",
+    "status": "draft",
+    "text": "Aktuelle Ansicht",
+    "source": "sha256:768ff64360094e33fb8e224d43cba043cc6f37f660115361199a091de98dc37a"
+  },
+  {
+    "key": "history.days_7",
+    "status": "draft",
+    "text": "7 Tage",
+    "source": "sha256:22198645a92f41e1553af5e37ff3b32b3ac57fec81f544f3f5ce0668f45fc2b0"
+  },
+  {
+    "key": "history.days_30",
+    "status": "draft",
+    "text": "30 Tage",
+    "source": "sha256:0dae2304b891849199306d2d1a0fdca7aea5a7e77c5fb216b94d26c478e513d5"
+  },
+  {
+    "key": "history.recent_plays",
+    "status": "draft",
+    "text": "Letzte Wiedergaben",
+    "source": "sha256:2d5cc0cf83d0477d2343dbee569ae17ed688fcf148e62440b700be5d6126c48f"
+  },
+  {
+    "key": "history.everything",
+    "status": "draft",
+    "text": "Alles",
+    "source": "sha256:bfdb59563cf3829be385f00f40839885699f59577544d3004f360c2d702d7212"
+  },
+  {
+    "key": "history.checking_matches",
+    "status": "draft",
+    "text": "Passende Wiedergaben werden geprüft…",
+    "source": "sha256:15c3cb788bd9399c748c5dfe48cdd6c17c5bbf238c1aa6f84c2c369546703914"
+  },
+  {
+    "key": "history.filters_complete",
+    "status": "draft",
+    "text": "Filter gelten für den gesamten Verlauf.",
+    "source": "sha256:4784a9d4479faef279c69b3b296c54ae4514f9e7d04d86c3c5efaeaf4b355d85"
+  },
+  {
+    "key": "history.choose_all",
+    "status": "draft",
+    "text": "Gesamten Verlauf auswählen",
+    "source": "sha256:88394710246808ad8de99e1b4d5d564d866808075440d0f6a31d67464627bfe3"
+  },
+  {
+    "key": "history.download_csv",
+    "status": "draft",
+    "text": "CSV herunterladen",
+    "source": "sha256:31fd61d49940e04a99c75504200b442884e08bc5c81c4bc1d74e407a259e11be"
+  },
+  {
+    "key": "history.cancel",
+    "status": "draft",
+    "text": "Abbrechen",
+    "source": "sha256:c0228cf1ef67f609f6b24bade8d5199e803ed85e4f043e1203dc1934404ae158"
+  },
+  {
+    "key": "history.export_download",
+    "status": "draft",
+    "text": "Verlaufsexport herunterladen",
+    "source": "sha256:8b7ee580609896760140e9d66d3595459d80784054fb329c13b205f4310b2b4a"
+  },
+  {
+    "key": "history.page_of",
+    "status": "draft",
+    "text": "Seite {page} von {pages}",
+    "source": "sha256:4a4d3759fcce24b4d133c87761fc2b3b5f9064cd602559159a9f0ddeb8857b40"
+  },
+  {
+    "key": "history.scope_filter_remove",
+    "status": "draft",
+    "text": "Filter {filter} entfernen",
+    "source": "sha256:0274f47849d78e2ccbd5cbc4a2e2a6090b5acc559ebd5c20f0fe9cf21a9dbce9"
+  },
+  {
+    "key": "history.scope",
+    "status": "draft",
+    "text": "{label}: {value}",
+    "source": "sha256:2d04174d62ecf975de077975018c70a471689349afc47807f6d7289d295e2547"
+  },
+  {
+    "key": "history.shown_range",
+    "status": "draft",
+    "text": "Wiedergaben angezeigt: {from}–{to} von insgesamt {total}",
+    "source": "sha256:c93802e6c3e709dbae90e12f0b91693a56984067c5f4874342f6c8a5ff9205ad"
+  },
+  {
+    "key": "history.shown_zero",
+    "status": "draft",
+    "text": "Wiedergaben angezeigt: 0 von insgesamt {total}",
+    "source": "sha256:29ba58a1d5cb62a6fed6ef59f67735c645977936ffaf1d6e04b6bff76e07ba19"
+  },
+  {
+    "key": "history.range_of",
+    "status": "draft",
+    "text": "{from}–{to} von {total}",
+    "source": "sha256:467ff8fefce2d685544a20e8274de36b7626061f9ea9a2b8f4b78e60574f4e06"
+  },
+  {
+    "key": "history.zero_of",
+    "status": "draft",
+    "text": "0 von {total}",
+    "source": "sha256:c6727d50e7e45a8e884a48b2aa529d0e773b1ad7db41ec481a32e6d31edd2bbe"
+  },
+  {
+    "key": "history.time",
+    "status": "draft",
+    "text": "Zeit",
+    "source": "sha256:f9170d0bf779eaf0c79c411f0d3bee81c4fbc2b610f9908e324180b721139053"
+  },
+  {
+    "key": "history.item",
+    "status": "draft",
+    "text": "Eintrag",
+    "source": "sha256:11b59ab3b40a6f0c7336eef502dd99281b84bde54824e3810c363ea95579161d"
+  },
+  {
+    "key": "history.device",
+    "status": "draft",
+    "text": "Gerät",
+    "source": "sha256:91925286c4d035af5bbd2b26a7b5fbfed3ecf4a4a73d204b90c7662d10024aff"
+  },
+  {
+    "key": "history.viewing_time",
+    "status": "draft",
+    "text": "Wiedergabezeit",
+    "source": "sha256:ed2063a92631c8b7f688507b22ab3a6d16f4ee608c4bc8077b3c612fb46ef2e9"
+  },
+  {
+    "key": "history.playback",
+    "status": "draft",
+    "text": "Wiedergabe",
+    "source": "sha256:6e10f044d508a4b7f4fa56c30a693ed21b848c49f636523853d7dc827e260a05"
+  },
+  {
+    "key": "history.position_accessible",
+    "status": "draft",
+    "text": "Am weitesten erreichte Wiedergabeposition",
+    "source": "sha256:ff72d03700e454648bcd5ca94cb41286c6ce4c0e581709e06fc90b7f6c11a27c"
+  },
+  {
+    "key": "history.position_unavailable",
+    "status": "draft",
+    "text": "Position nicht verfügbar",
+    "source": "sha256:8d1b70bf7899609efe80ee09bcfdb5f9664307a8bd84ca8598d96f9e3f83ee65"
+  },
+  {
+    "key": "history.marked_complete",
+    "status": "draft",
+    "text": "Als abgeschlossen markiert",
+    "source": "sha256:d496e601fb4df66c6c1a957aa3e1a179e7dc544bcc29360622c5728a1164fdf7"
+  },
+  {
+    "key": "history.completion_help",
+    "status": "draft",
+    "text": "Der Abschluss ist unabhängig von der aufgezeichneten Wiedergabezeit.",
+    "source": "sha256:20d80d04a7430da3a33da68a0b1c328ee3ba71ba53cfe98865a505cf8c0172d6"
+  },
+  {
+    "key": "history.export_none",
+    "status": "draft",
+    "text": "Keine Wiedergaben entsprechen dieser Auswahl",
+    "source": "sha256:c7b70833335cc2d94cb7629203410155087fec970db5cc31155ec03bf447f687"
+  },
+  {
+    "key": "history.export_count_error",
+    "status": "draft",
+    "text": "Passende Wiedergaben konnten nicht gezählt werden.",
+    "source": "sha256:04dbeee4ed19c36fcd6f317b204127f452929b52b01e4290af88ea45afda56d0"
+  },
+  {
+    "key": "history.export_requested",
+    "status": "draft",
+    "text": "Download angefordert. Dein Browser speichert die CSV, sobald sie bereit ist.",
+    "source": "sha256:5ef25261c419982bcdc830a96acc52aad102ed83a10432dd4c2d4959874eac6a"
+  },
+  {
+    "key": "history.export_expired",
+    "status": "draft",
+    "text": "Die Exportsitzung ist abgelaufen oder der Download konnte nicht starten.",
+    "source": "sha256:173b3f419c02bc2dcaf2dd5b470609c246cfe41570709a1b1d5c9cd75faee0ff"
+  },
+  {
+    "key": "history.export_failed",
+    "status": "draft",
+    "text": "Der Verlaufsexport konnte nicht vorbereitet werden.",
+    "source": "sha256:c8ec4dc2dc569c5c3925ddec620ca1583fb61d6d77adbe452f6edf0ee2e0ada0"
+  },
+  {
+    "key": "history.import_section",
+    "status": "draft",
+    "text": "Wiedergabeverlauf importieren",
+    "source": "sha256:d3963e9aa64cb00ed1e12cdb9246c4c5aaac35f19d9473a170cef3f2414177e7"
+  },
+  {
+    "key": "history.import_section_help",
+    "status": "draft",
+    "text": "Stelle eine Jellydash-Sicherung wieder her oder übernimm deinen alten Playback-Reporting-Verlauf. Jellydash prüft die Datei, bevor etwas geschrieben wird.",
+    "source": "sha256:2821c7cff14888c487688d4b8efb21c9b4115fc8ee912e7d8e1ee863831fa498"
+  },
+  {
+    "key": "history.import_native_help",
+    "status": "draft",
+    "text": "Verlauf wiederherstellen oder übertragen",
+    "source": "sha256:886933b20c703ef510c6d78b2af9060dd1159b318ca0689978093af792a1d0ee"
+  },
+  {
+    "key": "history.import_native",
+    "status": "draft",
+    "text": "Nativ",
+    "source": "sha256:a2029f50e1f1a476d2688d72a334a246d26b4e3b32090d20ba83c53b44fd9c84"
+  },
+  {
+    "key": "history.import_choose_csv",
+    "status": "draft",
+    "text": "Verlaufs-CSV auswählen",
+    "source": "sha256:7f8ab4b4efd42ad762caa17de156b363dcfb432aeb8886fa83b93e59bfcaace7"
+  },
+  {
+    "key": "history.import_drop_here",
+    "status": "draft",
+    "text": "oder hier ablegen",
+    "source": "sha256:64a2fa89d2f3dc5917a79d3b8a9314bfede7ee469d25ab5cc053a15b694ac9fc"
+  },
+  {
+    "key": "history.import_plugin_help",
+    "status": "draft",
+    "text": "Älteren Jellyfin- oder Emby-Verlauf übernehmen",
+    "source": "sha256:3770df5a9e80f7b7509c61d92262cbafc4a352a954778488137dca8189e9c27a"
+  },
+  {
+    "key": "history.import_choose_plugin",
+    "status": "draft",
+    "text": "Plugin-Sicherung auswählen",
+    "source": "sha256:4ca293726336e42cc06ebc2cbb180c58eb01f33d087504d581919de7fa7c97a6"
+  },
+  {
+    "key": "history.import_plugin_format",
+    "status": "draft",
+    "text": "TSV- oder SQLite-Datenbank",
+    "source": "sha256:a37c62e6c60cbd9a38771b8768db5c46a81e50f8db9d46cca9dc3f963915bb6c"
+  },
+  {
+    "key": "history.import_or",
+    "status": "draft",
+    "text": "oder",
+    "source": "sha256:d81172c0199350a56eeaf4990f7e9bf4729088bf029df47c7974f852d2f73515"
+  },
+  {
+    "key": "history.import_server_plugin",
+    "status": "draft",
+    "text": "Aus Server-Plugin importieren",
+    "source": "sha256:f10b60a53e7e8b3cde3dee0db7e33faed42c9ad94f84bac603012e75b6ec25b9"
+  },
+  {
+    "key": "history.import_reimport_help",
+    "status": "draft",
+    "text": "Beim erneuten Import werden bereits in Jellydash vorhandene Wiedergaben übersprungen. Importierte Wiedergaben lösen nie Benachrichtigungen aus. Uploads dürfen höchstens 20 MB groß sein.",
+    "source": "sha256:bfb1874227b2f784a6aeea6a91817703bb505de2126394383e75231769575103"
+  },
+  {
+    "key": "history.import_close",
+    "status": "draft",
+    "text": "Verlaufsimport schließen",
+    "source": "sha256:676644accf3a75a8e7bfe609a2e3ba974cf8c1d0d41b1f1334c7f099a374d853"
+  },
+  {
+    "key": "history.import_heading",
+    "status": "draft",
+    "text": "Verlaufsimport",
+    "source": "sha256:0d79f6e5f8d671d24e30075ec0ea1f5536661a95aff666073c747d1dd2e836b7"
+  },
+  {
+    "key": "history.import_existing_question",
+    "status": "draft",
+    "text": "Vorhandenen Wiedergabeverlauf importieren?",
+    "source": "sha256:545941fb8b1cf9ef0318f5292e01419e6da423d7d9a7f82df1e05b8b319aa69b"
+  },
+  {
+    "key": "history.import_plugin_description",
+    "status": "draft",
+    "text": "Das Playback-Reporting-Plugin ist noch installiert. Jellydash kann diesen Verlauf kopieren, damit Verlauf und Statistiken nicht leer sind. Importierte Wiedergaben lösen nie Benachrichtigungen aus.",
+    "source": "sha256:30e6e479ee27248c79c907c6b3e909e4fe031f43489dd7fdd41d8226d1f058d0"
+  },
+  {
+    "key": "history.import_preparing",
+    "status": "draft",
+    "text": "Wird vorbereitet…",
+    "source": "sha256:423822b7c9eea8d07798178b31f68c3aac5f96be68449df14a27f0c20eb1701b"
+  },
+  {
+    "key": "history.import_not_now",
+    "status": "draft",
+    "text": "Jetzt nicht",
+    "source": "sha256:cb4aec9b2a4cc393a999eb93849c297e1aba1c3edf40fd09ba512cf5e55285bd"
+  },
+  {
+    "key": "history.import_show_progress",
+    "status": "draft",
+    "text": "Importfortschritt anzeigen",
+    "source": "sha256:de78eb2b76730291b8bc98b57dd4f942c074110d0a3d1bb06cb527538ef56649"
+  },
+  {
+    "key": "history.import_show_result",
+    "status": "draft",
+    "text": "Importergebnis anzeigen",
+    "source": "sha256:21bda0cc15dde37f6524f0709f41145cdab985717ce6ec36f3ffa7ece024050b"
+  },
+  {
+    "key": "history.import_checking",
+    "status": "draft",
+    "text": "Import wird geprüft…",
+    "source": "sha256:a73d8dec835f3c1483f7a02e6ea849ce53b4f578bd608e39969abace06063fa6"
+  },
+  {
+    "key": "history.import_counting",
+    "status": "draft",
+    "text": "Jellydash zählt die Wiedergaben, bevor es um deine Bestätigung bittet.",
+    "source": "sha256:bfabaeeff5a58a68b0442f68a3f64144a5cdc54c617a0281904762dc5b9a772b"
+  },
+  {
+    "key": "history.import_running",
+    "status": "draft",
+    "text": "Verlauf wird importiert…",
+    "source": "sha256:0d003b7ab69333a91d96658faebbfc80fd7177a0a69b5f167df2c129500db067"
+  },
+  {
+    "key": "history.import_running_help",
+    "status": "draft",
+    "text": "Jellydash stellt den ausgewählten Verlauf wieder her. Lass diese Seite geöffnet. Du kannst diese Fortschrittsanzeige ausblenden.",
+    "source": "sha256:7aecb192875679c83b999669dfd8ffffcce0de68850ff975bdf39d5911ea4022"
+  },
+  {
+    "key": "history.import_complete",
+    "status": "draft",
+    "text": "Import abgeschlossen",
+    "source": "sha256:47c8b7ddb88795a7a82b65b4115db735bc2e2f22506b586ce98ea4e4f50eec6f"
+  },
+  {
+    "key": "history.import_failed",
+    "status": "draft",
+    "text": "Import fehlgeschlagen",
+    "source": "sha256:e978829a460c61bfadf773aa2ba76acbae672b3c489c86ba1b0b777b887337cf"
+  },
+  {
+    "key": "history.import_analysis_failed",
+    "status": "draft",
+    "text": "Der Import konnte nicht analysiert werden.",
+    "source": "sha256:06260d45652b0c201a7cc84a6b6b77debac1e88811f27023ab45fd26074c3326"
+  },
+  {
+    "key": "history.import_empty",
+    "status": "draft",
+    "text": "Keine Wiedergaben zum Importieren",
+    "source": "sha256:6cff49e00fe21fe04bd6a304f6cfba8e32be27c8cea82229ac2b6f3a386708f2"
+  },
+  {
+    "key": "history.import_empty_help",
+    "status": "draft",
+    "text": "Jellydash hat keine Wiedergaben zum Importieren gefunden.",
+    "source": "sha256:d47e8a7996cac1e64df9d571e6e3f941c63419d046df9b7a2b48d914289cfc90"
+  },
+  {
+    "key": "history.import_up_to_date",
+    "status": "draft",
+    "text": "Der Verlauf ist bereits aktuell",
+    "source": "sha256:d9a1b20d70afe0efb5ec7780c2111c614afac27df6ec710de75af8d1a0562744"
+  },
+  {
+    "key": "history.import_no_new",
+    "status": "draft",
+    "text": "Keine neuen Wiedergaben zum Importieren",
+    "source": "sha256:c576041a74e21e74b2c2d7e46815c80f94393fdfa3f04c07f62ad53710d4a7dd"
+  },
+  {
+    "key": "history.import_no_duplicates",
+    "status": "draft",
+    "text": "Bereits im Verlauf vorhandene Einträge werden nicht dupliziert.",
+    "source": "sha256:e50c7bd8a934004a75e3435c65a15087be5eb900974a18898fcd7b6ec74d677d"
+  },
+  {
+    "key": "history.import_no_notifications",
+    "status": "draft",
+    "text": "Importierte Wiedergaben lösen nie Benachrichtigungen aus.",
+    "source": "sha256:85c32d9c109ac51f632dfcf83eb28b96ed205c797886c864ee47aab578408bd0"
+  },
+  {
+    "key": "history.import_choose_csv_first",
+    "status": "draft",
+    "text": "Wähle zuerst eine Jellydash-Verlaufs-CSV aus.",
+    "source": "sha256:929447d9bd1e5e63fb3b26fa6bff2d1b883a93acb1086bf28f7836c79b498e22"
+  },
+  {
+    "key": "history.import_choose_backup_first",
+    "status": "draft",
+    "text": "Lege zuerst eine Playback-Reporting-TSV-Sicherung oder playback_reporting.db ab.",
+    "source": "sha256:d53ef3b268225af0eb3897d46ee3c6971ded691836dcb5704f3f1cf5a27a84d4"
+  },
+  {
+    "key": "history.import_failed_generic",
+    "status": "draft",
+    "text": "Import fehlgeschlagen.",
+    "source": "sha256:5be9f57672037bfbfbe52f58b28fefca2f123a9d3cfa60bc14990cf03d1e972f"
+  },
+  {
+    "key": "history.position",
+    "status": "draft",
+    "text": "Position {percent} %",
+    "source": "sha256:34bc26c2cbe79c894cd974b2410330ab8cb98edf0f4f510097cfd6b9a125f7cd"
+  },
+  {
+    "key": "history.details_for",
+    "status": "draft",
+    "text": "Wiedergabedetails für {title}, {user} um {time}",
+    "source": "sha256:368608ea416710f2d6952b492c651c5906e42eb96efe0e1abd69b3d9af6d638b"
+  },
+  {
+    "key": "history.import_http_error",
+    "status": "draft",
+    "text": "Import fehlgeschlagen. Der Server meldete HTTP {status}.",
+    "source": "sha256:f1f233da239544ee06c2aa4a920509d99031285ded0de5b7c06968251d1ff6f2"
+  },
+  {
+    "key": "history.import_checked",
+    "status": "draft",
+    "text": "Wiedergaben geprüft: {processed} von insgesamt {total}",
+    "source": "sha256:26bf051ac1475426a22c237a4103c34cd990ca31732324259ba6bc6e3749f324"
+  },
+  {
+    "key": "history.import_skipped",
+    "status": "draft",
+    "text": "Zum Überspringen (bereits vorhanden oder ausgeschlossen): {count}.",
+    "source": "sha256:cd2fc5ff3646e8c1db930af410bb3914d7ed75c495e2f84662a91ecf462bce5b"
+  },
+  {
+    "key": "history.import_conflicts",
+    "status": "draft",
+    "text": "Prüfung erforderlich, kein Import: {count}.",
+    "source": "sha256:d51c8f75a5444d04dec58c12caf71fc15367f587a1f2059c54840630430efef3"
+  },
+  {
+    "key": "history.import_unresolved",
+    "status": "draft",
+    "text": "{count} ohne Jellyfin-Laufzeit.",
+    "source": "sha256:8d13cae21e18f80f129b1aa6d938f990f3198b16ab610c4a7456b5cc89186dc0"
+  },
+  {
+    "key": "history.scope_codec",
+    "status": "draft",
+    "text": "Quell-Videocodec",
+    "source": "sha256:51d0d8aa1a40f193b3f589e0aaf30122d64ea432c7e8106c030a61077256f976"
+  },
+  {
+    "key": "history.scope_reason",
+    "status": "draft",
+    "text": "Transkodierungsgrund",
+    "source": "sha256:bc2f567154893fca3ce96205f7c54aba5749a00c756817f56157f872cf3d26f5"
+  },
+  {
+    "key": "history.position_95",
+    "status": "draft",
+    "text": "Position mindestens 95 %",
+    "source": "sha256:1260e46e8ad0418ee944f3517320fe4c707a57a428eb842dd977f2c3e22ff6a7"
+  },
+  {
+    "key": "history.direct_short",
+    "status": "draft",
+    "text": "Direkt",
+    "source": "sha256:bf00d6acd2dd57e1b9dabbca5fa1e9bc1e4b943db87d5e9d5df9655fb048d39b"
+  },
+  {
+    "key": "history.music_video",
+    "status": "draft",
+    "text": "Musikvideo",
+    "source": "sha256:431388a84577d28a221b3097e61ff12af4e2f8327b82a98d9429befd5aa11fa8"
+  },
+  {
+    "key": "history.poster_review_action",
+    "status": "draft",
+    "text": "Poster in den Einstellungen prüfen",
+    "source": "sha256:f683fb1e93ce9856c10c59cd6ac687756599ad5adeb7ef9de71d8dccecd3f183"
+  },
+  {
+    "key": "history.import_interrupted",
+    "status": "draft",
+    "text": "Der Importfortschritt wurde unterbrochen. Prüfe den Verlauf vor einem erneuten Versuch.",
+    "source": "sha256:3bcf96c900e450b1372de09b9fb140a1b21dc9da8851c01465bd52f4cc130466"
+  },
+  {
+    "key": "history.import_plugin_broken_before",
+    "status": "draft",
+    "text": "Playback Reporting v17 stürzt unter Jellyfin 10.11.9+ ab. Katalogversion v18 ist noch nicht veröffentlicht",
+    "source": "sha256:9011cb5c9fc47452264c19fe985e550808f6dd64087d9a81ef64b946603663f8"
+  },
+  {
+    "key": "history.import_plugin_broken_after",
+    "status": "draft",
+    "text": "Lege stattdessen eine TSV-Sicherung ab.",
+    "source": "sha256:26467afeaf658a8db898c53eaa31b4f1a4f565f2c2c27e461bbdb952641a2b65"
+  },
+  {
+    "key": "history.duration_recorded",
+    "status": "draft",
+    "text": "{duration} aufgezeichnet",
+    "source": "sha256:fdc73a3fc051b8f5c663a90c2a502631b1ab891e89e22dc9c18f580f1a793ba4"
+  },
+  {
+    "key": "history.day_summary",
+    "status": "draft",
+    "text": "{plays} - {duration}",
+    "source": "sha256:4f68a890987ee414c1a4301b873b7cb1a835bdb6196fcbca1429ed21932ebcb3"
+  },
+  {
+    "key": "history.import_progress_conflicts",
+    "status": "draft",
+    "text": "Prüfung erforderlich: {count}.",
+    "source": "sha256:5ad1fcbf4fccb3f116adf7fc8da074cd4550c77a5af79a7160e48756e75a0e43"
+  },
+  {
+    "key": "history.import_result_skipped",
+    "status": "draft",
+    "text": "Übersprungen: {count}.",
+    "source": "sha256:ddd2cd62c8c0cf9f965766f76ee333d8d26ebb33da048d5d7ac414e5e1f41fdb"
+  },
+  {
+    "key": "history.import_result_conflicts",
+    "status": "draft",
+    "text": "Nicht importiert, Prüfung erforderlich: {count}.",
+    "source": "sha256:735aa1258ec9ea3efecdab73b1d7712da86fd00397d1ed4660608a02ca586ec2"
+  },
+  {
+    "key": "history.import_csv_skipped",
+    "status": "draft",
+    "text": "Bereits vorhanden und zum Überspringen: {count}.",
+    "source": "sha256:8ac8463ca5811ead248c3a32ef0f7e31ab980f708577c6be5b5a02170845d38c"
+  },
+  {
+    "key": "history.csv_unreadable",
+    "status": "draft",
+    "text": "Die Jellydash-Verlaufs-CSV konnte nicht gelesen werden.",
+    "source": "sha256:ad2090ad0fb42e5324c71ef87e42271143e1a9adceed139e30168cecf76cfae6"
+  },
+  {
+    "key": "history.csv_missing_header",
+    "status": "draft",
+    "text": "Die CSV enthält keine Kopfzeile.",
+    "source": "sha256:5c084203ace4bdc90ed169e6e5816a64ccf2bc0bed6f65a1bd91fe1cf816596a"
+  },
+  {
+    "key": "history.csv_unsupported_header",
+    "status": "draft",
+    "text": "Dies ist keine unterstützte Jellydash-Verlaufs-CSV.",
+    "source": "sha256:e7db7d6efc5e77e9ebf60fd05061b996f2fde604d833a61c0d3f9b8368eadc91"
+  },
+  {
+    "key": "history.csv_size",
+    "status": "draft",
+    "text": "Die CSV ist leer oder größer als 20 MB.",
+    "source": "sha256:38faed12d63a369b8d4b880b55bbaaf6fc3d066a13a3fd4594ad5d8e1fee7320"
+  },
+  {
+    "key": "history.import_application_error",
+    "status": "draft",
+    "text": "Der Verlaufsimport ist fehlgeschlagen. Details stehen im Anwendungsprotokoll.",
+    "source": "sha256:9aafbd06932fafed09719a44d6b00fe3802075e486a48fb2406d4e9f1333893d"
+  },
+  {
+    "key": "history.csv_columns",
+    "status": "draft",
+    "text": "CSV-Zeile {row} hat eine falsche Spaltenzahl.",
+    "source": "sha256:aa4a3b5c0f81cec23062e95f90cbcb323be46d62cd9de69b4c58f4654d40a685"
+  },
+  {
+    "key": "history.csv_duplicate",
+    "status": "draft",
+    "text": "CSV-Zeile {row} dupliziert eine frühere Wiedergabe.",
+    "source": "sha256:a23a64ad22477e9467e2d7b26916052ed3a29f682496cd37ed28afd8d8420a6e"
+  },
+  {
+    "key": "history.csv_version",
+    "status": "draft",
+    "text": "CSV-Zeile {row} verwendet eine nicht unterstützte Verlaufsformatversion.",
+    "source": "sha256:7c496508ecfc4d0dc8755bd1fdd12350e97c01614b526c23f4c1a32c7c65982f"
+  },
+  {
+    "key": "history.csv_timezone",
+    "status": "draft",
+    "text": "CSV-Zeile {row} hat eine ungültige Zeitzone.",
+    "source": "sha256:1d5318bab46d468d2bf325890501f12dd942bcbae879ae152d1a841c2fcdb881"
+  },
+  {
+    "key": "history.csv_overlong",
+    "status": "draft",
+    "text": "CSV-Zeile {row} hat einen zu langen Wert für {column}.",
+    "source": "sha256:c0470ca7c591bdf15c2a3d8505449ddc1c979d651bfd793af9a34da75d8532e6"
+  },
+  {
+    "key": "history.csv_identity",
+    "status": "draft",
+    "text": "In CSV-Zeile {row} fehlt die Wiedergabeidentität.",
+    "source": "sha256:99c3e66a1ffd9e2cd39bb644a3f6532cdf5b750365730d6008a526516577ede0"
+  },
+  {
+    "key": "history.csv_epoch_without_column",
+    "status": "draft",
+    "text": "CSV-Zeile {row} enthält einen Epoch-Zeitstempel ohne den Wert {column}.",
+    "source": "sha256:291bc0447c7209356a7399fceea205841fa7ff9f6a5be324ac537517ae197010"
+  },
+  {
+    "key": "history.csv_value",
+    "status": "draft",
+    "text": "CSV-Zeile {row} hat einen ungültigen Wert für {column}.",
+    "source": "sha256:86f147f1de5111a214eee391a312cf39741879ad3161c9c70d1b27e1c9c8bb3e"
+  },
+  {
+    "key": "history.csv_epoch_mismatch",
+    "status": "draft",
+    "text": "Der Epoch-Zeitstempel in CSV-Zeile {row} stimmt nicht mit {column} überein.",
+    "source": "sha256:94a0ac64f8ad888c1eefe7d55bd11b6f126be2c9084c64af8551421a642547f9"
+  },
+  {
+    "key": "history.csv_ambiguous_time",
+    "status": "draft",
+    "text": "CSV-Zeile {row} enthält ein mehrdeutiges {column} während einer Zeitumstellung. Stelle mit der ursprünglichen Zeitzone wieder her; dieser ältere Zeitstempel enthält keinen UTC-Offset.",
+    "source": "sha256:11ed50c78bd1642da3bcb0c66c6fcf291e85f9c4731648dd813daa81fe65b176"
+  },
+  {
+    "key": "history.csv_reasons",
+    "status": "draft",
+    "text": "CSV-Zeile {row} enthält ungültige Transkodierungsgründe.",
+    "source": "sha256:4b6587009a97395b44801288f06f9985ce92cc4bde53ec81dbab169f546d3028"
+  },
+  {
+    "key": "history.plugin_file_size",
+    "status": "draft",
+    "text": "Die Datei ist leer oder größer als 20 MB.",
+    "source": "sha256:9b53acd1218469bf74e60d869fd4a50abf1db601783f024fc4d884724bc6f296"
+  },
+  {
+    "key": "history.plugin_file_unreadable",
+    "status": "draft",
+    "text": "Die Playback-Reporting-Datei konnte nicht gelesen werden.",
+    "source": "sha256:158b30e2b715178edc29bb877318e3be4165a89c5e1f3adb7afe52f561460f79"
+  },
+  {
+    "key": "history.plugin_sqlite_required",
+    "status": "draft",
+    "text": "Für den Import einer Playback-Reporting-Datenbank ist die PHP-Erweiterung sqlite3 erforderlich.",
+    "source": "sha256:071d6eaf9634ecdb349c077b4ff524f287800a5d856f769686caf20b692e46bf"
+  },
+  {
+    "key": "history.plugin_database_unreadable",
+    "status": "draft",
+    "text": "Die Playback-Reporting-Datenbankdatei ist nicht lesbar.",
+    "source": "sha256:a690a5f80bdf0b603e29daf5603c2baf98a29c6769be8534db8cabbf0d154fcd"
+  },
+  {
+    "key": "history.plugin_missing_table",
+    "status": "draft",
+    "text": "Diese SQLite-Datei enthält keine PlaybackActivity-Tabelle.",
+    "source": "sha256:fe455e3c8c65fdd550867459939bf5e9b3fbcdc56aad2d06a3a9566db4c96218"
+  },
+  {
+    "key": "history.plugin_no_rows",
+    "status": "draft",
+    "text": "Keine Wiedergabezeilen gefunden. Verwende eine Playback-Reporting-TSV-Sicherung oder playback_reporting.db.",
+    "source": "sha256:13be029df9507c47df5f4bfe5550f57c9974cedebf629152df378d18e0f63edd"
+  },
+  {
+    "key": "history.plugin_users_unresolved",
+    "status": "draft",
+    "text": "Playback-Reporting-Import gestoppt: Benutzernamen konnten bei konfigurierten ignorierten Benutzern nicht aufgelöst werden. Prüfe die Jellyfin-Verbindung zu /Users und versuche es erneut.",
+    "source": "sha256:c1b1780101ef22bf80f7e221d823e2df7120f8d1241f100967acfcda571b8562"
+  },
+  {
+    "key": "history.plugin_metadata_limit",
+    "status": "draft",
+    "text": "Ein Playback-Reporting-Feld {field} überschreitet die Verlaufsgrenze von {limit} Zeichen.",
+    "source": "sha256:bd69421c6794bf07a5a891d683f84518e468741971ba3e37431460ecfc726479"
+  },
+  {
+    "key": "history.plugin_field_item_title",
+    "status": "draft",
+    "text": "Eintragstitel",
+    "source": "sha256:23ca3d2f65e68c44deba8802da017de62fa79218c84270c3fb345b886b0b80f6"
+  },
+  {
+    "key": "history.plugin_field_series_title",
+    "status": "draft",
+    "text": "Serientitel",
+    "source": "sha256:e41705bb4ec5dce2b1148c1ab956ed208dc5476bb764ec73e58c4dd9cd990544"
+  },
+  {
+    "key": "history.export_method",
+    "status": "draft",
+    "text": "Methode nicht erlaubt.",
+    "source": "sha256:c91078e6b389dfedeff780e2e4f551a46b116b31c9f1f242c0c2ef3b725e08c8"
+  },
+  {
+    "key": "history.export_count_failed",
+    "status": "draft",
+    "text": "Passende Wiedergaben im Verlauf konnten nicht gezählt werden.",
+    "source": "sha256:f7cd88b31a2e1628dbe996e0c4f655abe4a4dfdf8430c2bf13afc922d2e52b76"
+  },
+  {
+    "key": "history.export_write_failed",
+    "status": "draft",
+    "text": "Der Verlauf konnte nicht exportiert werden.",
+    "source": "sha256:2fa4f226f57b77f8542eb35d03e172df6427c24f3220f053e2a0dd2eef21f452"
+  },
+  {
+    "key": "history.import_result",
+    "status": "draft",
+    "forms": {
+      "one": "{count} Wiedergabe importiert.",
+      "other": "{count} Wiedergaben importiert."
+    },
+    "source": "sha256:6f5e9cd89e7e449d7c6a4356ebc3833ceb0778c6021ebb03add196e14554d2e4"
+  },
+  {
+    "key": "history.import_backup_count",
+    "status": "draft",
+    "forms": {
+      "one": "Diese Jellydash-Sicherung enthält {count} Wiedergabe.",
+      "other": "Diese Jellydash-Sicherung enthält {count} Wiedergaben."
+    },
+    "source": "sha256:d8bcbf40d4259b482cbeff9ddd95f75e3dc30930cdd4c12f3fe9e945f332ba3a"
+  },
+  {
+    "key": "history.import_plugin_count",
+    "status": "draft",
+    "forms": {
+      "one": "Jellydash hat {count} Wiedergabe in Playback Reporting gefunden.",
+      "other": "Jellydash hat {count} Wiedergaben in Playback Reporting gefunden."
+    },
+    "source": "sha256:6ae1ce4ca145dab96e2391c3f18ca143fb0db606a9b145e19b8bb61ee681ba25"
+  },
+  {
+    "key": "history.import_database_count",
+    "status": "draft",
+    "forms": {
+      "one": "Diese Datenbank enthält {count} Wiedergabe.",
+      "other": "Diese Datenbank enthält {count} Wiedergaben."
+    },
+    "source": "sha256:c56aac71a0e4caf002349eab652daf55d274092062ae70c66be0ccc06fa5b400"
+  },
+  {
+    "key": "history.import_file_count",
+    "status": "draft",
+    "forms": {
+      "one": "Diese Sicherung enthält {count} Wiedergabe.",
+      "other": "Diese Sicherung enthält {count} Wiedergaben."
+    },
+    "source": "sha256:4b4c16641adf165c555f1f1e6ec30a0429afc00f1f79616c272d331cc475e625"
+  },
+  {
+    "key": "history.import_already_present",
+    "status": "draft",
+    "forms": {
+      "one": "Die {count} Wiedergabe dieser Sicherung ist bereits vorhanden.",
+      "other": "Alle {count} Wiedergaben dieser Sicherung sind bereits vorhanden."
+    },
+    "source": "sha256:68099efff65c12a65e3cef4798b9f98da34bf5c788dba9a6777ea241a6e82883"
+  },
+  {
+    "key": "history.import_action",
+    "status": "draft",
+    "forms": {
+      "one": "{count} Wiedergabe importieren",
+      "other": "{count} Wiedergaben importieren"
+    },
+    "source": "sha256:f647ef9bc5698f3ba2eba0a8d88da3caa519f183467fb43386e63e800c954e13"
+  },
+  {
+    "key": "history.import_question",
+    "status": "draft",
+    "forms": {
+      "one": "{count} Wiedergabe importieren?",
+      "other": "{count} Wiedergaben importieren?"
+    },
+    "source": "sha256:db38db76fc6f742a102a1afafe6a94e3c2d27fbc633b273079413414b46acd1d"
+  },
+  {
+    "key": "history.export_ready",
+    "status": "draft",
+    "forms": {
+      "one": "{count} Wiedergabe ist zum Export bereit",
+      "other": "{count} Wiedergaben sind zum Export bereit"
+    },
+    "source": "sha256:5aeed38c322accb7f689fb484662e40764e7c3677a07f19525a002b91954f0fd"
+  },
+  {
+    "key": "history.play_count",
+    "status": "draft",
+    "forms": {
+      "one": "{count} Wiedergabe",
+      "other": "{count} Wiedergaben"
+    },
+    "source": "sha256:1b06063a15db6beec9ff749437b0571228730f65c542558aab64a073df591fcc"
+  },
+  {
+    "key": "history.poster_notice",
+    "status": "draft",
+    "forms": {
+      "one": "{count} Posterzuordnung benötigt deine Hilfe.",
+      "other": "{count} Posterzuordnungen benötigen deine Hilfe."
+    },
+    "source": "sha256:48cdb01e2ae25035873b1f93aef03344b1515765de9283534aa65511b5ea3da4"
+  },
+  {
+    "key": "history.import_found",
+    "status": "draft",
+    "forms": {
+      "one": "{count} Wiedergabe gefunden.",
+      "other": "{count} Wiedergaben gefunden."
+    },
+    "source": "sha256:0ed547ec2b42c7a8ffeee155a4951c9636e304c283e84ffc24f3ab34cd699e79"
+  }
+]

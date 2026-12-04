@@ -19,7 +19,7 @@ function element(initialClasses = []) {
     };
 }
 
-function harness(fetchResult) {
+function harness(fetchResult, i18n) {
     const cards = Array.from({ length: 4 }, () => {
         const card = element(['is-loading']);
         const value = element();
@@ -39,7 +39,7 @@ function harness(fetchResult) {
     };
     vm.runInNewContext(script, {
         document: { querySelector: (selector) => nodes[selector] || null },
-        window: { setTimeout: () => 1, clearTimeout() {} },
+        window: { setTimeout: () => 1, clearTimeout() {}, JellydashI18n: i18n },
         fetch: fetchResult,
         AbortController,
         String,
@@ -107,10 +107,51 @@ async function testMixedLibraryLabelsPlayableItems() {
     assert.match(page.grid.innerHTML, /6<\/strong>Episodes/);
 }
 
+async function testCzechFreshAndWarmCache() {
+    const records = JSON.parse(fs.readFileSync(path.resolve(__dirname, '..', '..', 'locales', 'cs', 'libraries.json'), 'utf8'));
+    const wording = new Map(records.map(record => [record.key, record]));
+    const numeric = new Intl.NumberFormat('cs-CZ');
+    const plurals = new Intl.PluralRules('cs-CZ');
+    const i18n = {
+        number: value => numeric.format(value),
+        t(key, params) {
+            const record = wording.get(key);
+            if (!record) return key;
+            const text = record.text ?? (record.forms[plurals.select(params.count)] ?? record.forms.other);
+            return text.replace(/\{(\w+)\}/g, (_match, name) => numeric.format(params[name]));
+        },
+    };
+    for (const warm of [true, false]) {
+        const page = harness(async () => ({
+            ok: true,
+            json: async () => ({
+                summary: [{label: 'Estimated Playback', value: '3d 4h', ...(warm ? {} : {raw: 273600, duration: true})}],
+                refreshedLabel: 'Showing cached library stats', stale: true,
+                generated_at: Math.floor(Date.now() / 1000) - (warm ? 2 * 86400 : 0),
+                libraries: [{
+                    name: 'Knihovna <test>', kind: 'tv', type: 'TV', totalFiles: '2', totalPlays: '1',
+                    lastActivity: '16 hours ago', playback: '2d 3h', lastPlayed: 'Unknown title', lastUser: 'Prokop',
+                    ...(warm ? {} : {lastPlayedAt: Math.floor(Date.now() / 1000) - 16 * 3600 - 20, playbackRaw: 183600}),
+                    breakdown: [{label: 'Seasons', value: '1'}],
+                }],
+            }),
+        }), i18n);
+        await settle();
+        assert.match(page.summary.innerHTML, /3 d 4 h/);
+        assert.match(page.grid.innerHTML, /2 d 3 h/);
+        assert.match(page.grid.innerHTML, warm ? /≈ před 2 d/ : /před 16 h/);
+        assert.match(page.grid.innerHTML, /1 řada/);
+        assert.match(page.grid.innerHTML, /Knihovna &lt;test&gt;/);
+        assert.match(page.grid.innerHTML, /Unknown title/);
+        assert.equal(page.status.classList.contains('is-warning'), true);
+    }
+}
+
 (async () => {
     await testFailedRequestSettlesBothSections();
     await testEmptyResultDoesNotNamePersonalLibraries();
     await testMixedLibraryLabelsPlayableItems();
+    await testCzechFreshAndWarmCache();
     process.stdout.write('Libraries state tests passed.\n');
 })().catch((error) => {
     console.error(error);

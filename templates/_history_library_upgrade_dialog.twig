@@ -1,4 +1,5 @@
-<dialog class="release-dialog history-upgrade-dialog" data-history-library-upgrade aria-labelledby="history-library-upgrade-title" aria-describedby="history-library-upgrade-summary" tabindex="-1">
+{% set upgrade_localized = layout.page|default('') in ['now-playing', 'history', 'libraries', 'statistics', 'settings', 'server-activity', 'jellyseerr', 'downloads'] %}
+<dialog class="release-dialog history-upgrade-dialog" data-history-library-upgrade data-localized="{{ upgrade_localized ? 'true' : 'false' }}" aria-labelledby="history-library-upgrade-title" aria-describedby="history-library-upgrade-summary" tabindex="-1">
     <section class="release-dialog-card history-upgrade-card">
         <div class="history-upgrade-mark" aria-hidden="true">
             <svg class="icon-filled" viewBox="0 0 24 24" focusable="false">
@@ -6,30 +7,30 @@
             </svg>
         </div>
 
-        <span class="release-dialog-kicker">One-time History update</span>
-        <h2 id="history-library-upgrade-title" data-history-library-upgrade-title>Updating your History</h2>
-        <p id="history-library-upgrade-summary" class="release-dialog-summary" data-history-library-upgrade-summary aria-live="polite">Jellydash is matching older plays to their real Jellyfin libraries.</p>
+        <span class="release-dialog-kicker">{{ upgrade_localized ? t('history_upgrade.kicker') : 'One-time History update' }}</span>
+        <h2 id="history-library-upgrade-title" data-history-library-upgrade-title>{{ upgrade_localized ? t('history_upgrade.updating_title') : 'Updating your History' }}</h2>
+        <p id="history-library-upgrade-summary" class="release-dialog-summary" data-history-library-upgrade-summary aria-live="polite">{{ upgrade_localized ? t('history_upgrade.updating_summary') : 'Jellydash is matching older plays to their real Jellyfin libraries.' }}</p>
 
         <div class="history-upgrade-progress" data-history-library-upgrade-progress>
             <div class="history-upgrade-progress-head" aria-live="polite">
-                <strong data-history-library-upgrade-count>Preparing your History…</strong>
+                <strong data-history-library-upgrade-count>{{ upgrade_localized ? t('history_upgrade.preparing') : 'Preparing your History…' }}</strong>
                 <span data-history-library-upgrade-percent>0%</span>
             </div>
-            <div class="progress-track" role="progressbar" aria-label="History update progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-history-library-upgrade-track>
+            <div class="progress-track" role="progressbar" aria-label="{{ upgrade_localized ? t('history_upgrade.progress_accessible') : 'History update progress' }}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-history-library-upgrade-track>
                 <span data-history-library-upgrade-bar style="width: 0%"></span>
             </div>
-            <p data-history-library-upgrade-note>Progress is saved. You can close Jellydash if you need to.</p>
+            <p data-history-library-upgrade-note>{{ upgrade_localized ? t('history_upgrade.saved_note') : 'Progress is saved. You can close Jellydash if you need to.' }}</p>
         </div>
-        <button class="release-dialog-dismiss history-upgrade-hide" type="button" data-history-library-upgrade-hide>Hide progress</button>
+        <button class="release-dialog-dismiss history-upgrade-hide" type="button" data-history-library-upgrade-hide>{{ upgrade_localized ? t('history_upgrade.hide') : 'Hide progress' }}</button>
 
         <div class="history-upgrade-error" data-history-library-upgrade-error hidden>
-            <button class="release-dialog-import" type="button" data-history-library-upgrade-retry>Try again</button>
-            <button class="release-dialog-dismiss" type="button" data-history-library-upgrade-continue>Hide progress</button>
+            <button class="release-dialog-import" type="button" data-history-library-upgrade-retry>{{ upgrade_localized ? t('history_upgrade.retry') : 'Try again' }}</button>
+            <button class="release-dialog-dismiss" type="button" data-history-library-upgrade-continue>{{ upgrade_localized ? t('history_upgrade.hide') : 'Hide progress' }}</button>
         </div>
 
         <div class="history-upgrade-complete" data-history-library-upgrade-complete hidden>
-            <button class="release-dialog-import" type="button" data-history-library-upgrade-close>Close</button>
+            <button class="release-dialog-import" type="button" data-history-library-upgrade-close>{{ upgrade_localized ? t('history_upgrade.close') : 'Close' }}</button>
         </div>
     </section>
 </dialog>
-<button class="settings-secondary-btn history-upgrade-reopen" type="button" data-history-library-upgrade-reopen hidden>Show History update</button>
+<button class="settings-secondary-btn history-upgrade-reopen" type="button" data-history-library-upgrade-reopen hidden>{{ upgrade_localized ? t('history_upgrade.reopen') : 'Show History update' }}</button>

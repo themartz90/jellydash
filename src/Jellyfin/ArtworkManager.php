@@ -60,8 +60,11 @@ final class ArtworkManager
             $item = $db->select('title, series_name')->from('artwork_items')->where('source_key = %s AND poster_id = %s', $scope, $poster['poster_id'])->limit(1)->fetch();
             $manual = array_map(static fn (\Dibi\Row $row): array => $row->toArray(), $db->select('*')->from('artwork_items')
                 ->where('source_key = %s AND poster_id = %s AND evidence = %s', $scope, $poster['poster_id'], 'manual')->orderBy('item_id')->limit(100)->fetchAll());
-            $posters[] = ['id' => (string) $poster['poster_id'], 'title' => $item !== null
-                ? (string) ($poster['kind'] === 'Series' && $item['series_name'] !== '' ? $item['series_name'] : $item['title']) : 'Saved poster',
+            $itemTitle = $item !== null
+                ? (string) ($poster['kind'] === 'Series' && $item['series_name'] !== '' ? $item['series_name'] : $item['title']) : '';
+            $missingTitle = trim($itemTitle) === '';
+            $posters[] = ['id' => (string) $poster['poster_id'], 'title' => $missingTitle ? 'Saved poster' : $itemTitle,
+                'missingTitle' => $missingTitle,
                 'kind' => (string) $poster['kind'], 'hasImage' => (bool) $poster['has_image'], 'suppressed' => (bool) $poster['suppressed'],
                 'revision' => (int) $poster['revision'], 'error' => $poster['last_error'],
                 'manualIds' => array_map(static fn (array $row): string => (string) $row['item_id'], $manual),

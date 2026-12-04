@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace Mk\Framework;
 
+use Mk\Framework\I18n\LocalePreference;
+
 /**
  * Global exception handler.
  *
@@ -26,11 +28,19 @@ final class ErrorHandler
             header('Content-Type: text/html; charset=utf-8');
         }
 
+        $fallback = '500 Internal Server Error';
+        try {
+            $translator = LocalePreference::translator();
+            $message = $translator->textOr('shell.internal_error', $fallback);
+            if (!headers_sent()) {
+                header('Content-Language: ' . $translator->locale);
+            }
+        } catch (\Throwable) {
+            $message = $fallback;
+        }
+        echo '<h1>' . htmlspecialchars($message, ENT_QUOTES) . '</h1>';
         if (Config::isDebug()) {
-            echo '<h1>500 Internal Server Error</h1><pre>'
-                . htmlspecialchars((string) $e, ENT_QUOTES) . '</pre>';
-        } else {
-            echo '<h1>500 Internal Server Error</h1>';
+            echo '<pre>' . htmlspecialchars((string) $e, ENT_QUOTES) . '</pre>';
         }
     }
 }

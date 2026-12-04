@@ -1,0 +1,236 @@
+[
+  {
+    "key": "movie_recovery.go_to_page_1",
+    "params": {},
+    "text": "Go to page 1"
+  },
+  {
+    "key": "movie_recovery.movie_replacements_could_not_be_checked",
+    "params": {},
+    "text": "Movie replacements could not be checked."
+  },
+  {
+    "key": "movie_recovery.movie_replacements_returned_an_incomplete_response",
+    "params": {},
+    "text": "Movie replacements returned an incomplete response."
+  },
+  {
+    "key": "movie_recovery.movie_replacement_checks_run_automatically",
+    "params": {},
+    "text": "Movie replacement checks run automatically."
+  },
+  {
+    "key": "movie_recovery.removed_movie",
+    "params": {},
+    "text": "Removed movie"
+  },
+  {
+    "key": "movie_recovery.use_this_movie",
+    "params": {},
+    "text": "Use this movie"
+  },
+  {
+    "key": "movie_recovery.keep_separate",
+    "params": {},
+    "text": "Keep separate"
+  },
+  {
+    "key": "movie_recovery.reconnected_automatically_undo_keeps_these_entries_separate",
+    "params": {},
+    "text": "Reconnected automatically. Undo keeps these entries separate until you choose to check them again."
+  },
+  {
+    "key": "movie_recovery.reconnected_after_confirmation_every_original_play_is",
+    "params": {},
+    "text": "Reconnected after confirmation. Every original play is still saved."
+  },
+  {
+    "key": "movie_recovery.new_history_conflicts_with_this_movie_group",
+    "params": {},
+    "text": "New history conflicts with this movie group. Review the mapping before checking again."
+  },
+  {
+    "key": "movie_recovery.the_previous_group_was_not_recorded_removing",
+    "params": {},
+    "text": "The previous group was not recorded. Removing this mapping keeps other mappings as they are."
+  },
+  {
+    "key": "movie_recovery.remove_mapping",
+    "params": {},
+    "text": "Remove mapping"
+  },
+  {
+    "key": "movie_recovery.undo",
+    "params": {},
+    "text": "Undo"
+  },
+  {
+    "key": "movie_recovery.check_again",
+    "params": {},
+    "text": "Check again"
+  },
+  {
+    "key": "movie_recovery.the_check_took_too_long_it_will",
+    "params": {},
+    "text": "The check took too long. It will retry automatically."
+  },
+  {
+    "key": "movie_recovery.api_method",
+    "params": {},
+    "text": "Method not allowed."
+  },
+  {
+    "key": "movie_recovery.api_permission",
+    "params": {},
+    "text": "Only a manager can review movie replacements."
+  },
+  {
+    "key": "movie_recovery.api_csrf",
+    "params": {},
+    "text": "Refresh the page and try again."
+  },
+  {
+    "key": "movie_recovery.api_large",
+    "params": {},
+    "text": "The request is too large."
+  },
+  {
+    "key": "movie_recovery.api_action",
+    "params": {},
+    "text": "Choose a movie replacement action."
+  },
+  {
+    "key": "movie_recovery.api_unknown_action",
+    "params": {},
+    "text": "Unknown movie replacement action."
+  },
+  {
+    "key": "movie_recovery.api_invalid_selection",
+    "params": {},
+    "text": "This movie selection is invalid. Refresh the page and try again."
+  },
+  {
+    "key": "movie_recovery.api_invalid",
+    "params": {},
+    "text": "This movie selection could not be read. Refresh the page and try again."
+  },
+  {
+    "key": "movie_recovery.api_conflict",
+    "params": {},
+    "text": "The movie could not be updated. It may have changed in Jellyfin, or another check is running. Refresh and try again."
+  },
+  {
+    "key": "movie_recovery.status_ready",
+    "params": {},
+    "text": "Movie recovery is up to date."
+  },
+  {
+    "key": "movie_recovery.status_checking",
+    "params": {},
+    "text": "Checking movie metadata."
+  },
+  {
+    "key": "movie_recovery.status_unavailable",
+    "params": {},
+    "text": "Movie metadata is unavailable. Recovery will retry."
+  },
+  {
+    "key": "movie_recovery.status_blocked",
+    "params": {},
+    "text": "The configured Jellyfin server has changed. Movie recovery is paused."
+  },
+  {
+    "key": "movie_recovery.empty_page",
+    "params": {
+      "list": "text"
+    },
+    "text": "No {list} on this page."
+  },
+  {
+    "key": "movie_recovery.list_suggestions",
+    "params": {},
+    "text": "suggestions"
+  },
+  {
+    "key": "movie_recovery.list_repairs",
+    "params": {},
+    "text": "reconnected movies"
+  },
+  {
+    "key": "movie_recovery.list_dismissed",
+    "params": {},
+    "text": "kept-separate movies"
+  },
+  {
+    "key": "movie_recovery.goto_first",
+    "params": {
+      "list": "text"
+    },
+    "text": "Go to page 1 of {list}"
+  },
+  {
+    "key": "movie_recovery.reconnect_label",
+    "params": {
+      "source": "text",
+      "target": "text"
+    },
+    "text": "Reconnect {source} to {target}"
+  },
+  {
+    "key": "movie_recovery.removed_movie_lower",
+    "params": {},
+    "text": "removed movie"
+  },
+  {
+    "key": "movie_recovery.reconnected_count",
+    "params": {
+      "count": "number"
+    },
+    "text": "Reconnected movies ({count})"
+  },
+  {
+    "key": "movie_recovery.kept_separate_count",
+    "params": {
+      "count": "number"
+    },
+    "text": "Kept separate ({count})"
+  },
+  {
+    "key": "movie_recovery.page",
+    "params": {
+      "page": "number",
+      "pages": "number"
+    },
+    "text": "Page {page} of {pages}"
+  },
+  {
+    "key": "movie_recovery.saved_plays",
+    "params": {
+      "count": "number"
+    },
+    "plural": "count",
+    "forms": {
+      "one": "{count} saved play. Choose the same movie to reconnect it.",
+      "other": "{count} saved plays. Choose the same movie to reconnect them."
+    }
+  },
+  {
+    "key": "movie_recovery.response_invalid",
+    "params": {},
+    "text": "Movie replacements returned an unreadable response. Try again."
+  },
+  {
+    "key": "movie_recovery.removed_movie_id",
+    "params": {
+      "id": "text"
+    },
+    "text": "Removed movie #{id}"
+  },
+  {
+    "key": "movie_recovery.movie_id",
+    "params": {
+      "id": "text"
+    },
+    "text": "Movie #{id}"
+  }
+]

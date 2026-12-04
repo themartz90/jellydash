@@ -10,18 +10,18 @@
 {% block dashboard_header %}
     <div class="header-copy">
         <h1>Seerr</h1>
-        <p>Media requests{% if configured %} <span data-seerr-stat-scope hidden><span aria-hidden="true">·</span> <span id="seerr-stat-scope">On this page</span></span>{% endif %}</p>
+        <p>{{ t('seerr.requests_heading') }}{% if configured %} <span data-seerr-stat-scope hidden><span aria-hidden="true">·</span> <span id="seerr-stat-scope">{{ t('seerr.on_this_page') }}</span></span>{% endif %}</p>
     </div>
     {% if configured %}
         {% embed "_header_metrics.twig" with {two_metrics: true} %}
             {% block metrics_attributes %}data-seerr-stats aria-labelledby="seerr-stat-scope" hidden{% endblock %}
             {% block metrics %}
                 <div class="now-playing-metric">
-                    <dt><i class="dot-green" aria-hidden="true"></i>Available</dt>
+                    <dt><i class="dot-green" aria-hidden="true"></i>{{ t('seerr.available') }}</dt>
                     <dd><span data-seerr-available></span><small data-seerr-partial hidden></small></dd>
                 </div>
                 <div class="now-playing-metric">
-                    <dt><i class="dot-blue" aria-hidden="true"></i>Requested</dt>
+                    <dt><i class="dot-blue" aria-hidden="true"></i>{{ t('seerr.requested') }}</dt>
                     <dd data-seerr-requested></dd>
                 </div>
             {% endblock %}
@@ -33,7 +33,7 @@
     {% if configured %}
         <div class="seerr-workspace" data-seerr-workspace data-queue-url="{{ queue_url }}" data-seerr-filter="{{ filter }}">
             <div class="seerr-toolbar">
-                <nav class="statistics-view-nav seerr-views" aria-label="Request views">
+                <nav class="statistics-view-nav seerr-views" aria-label="{{ t('seerr.request_views') }}">
                     {% for key, view in views %}
                         <a href="{{ view.url }}"{% if filter == key %} aria-current="page"{% endif %}>
                             {{ view.label }} <span class="seerr-view-count" data-seerr-count="{{ key }}" hidden></span>
@@ -43,16 +43,16 @@
                 <p class="seerr-range" data-seerr-range hidden></p>
             </div>
             <p class="seerr-announcement" data-seerr-announcement role="status" aria-atomic="true"></p>
-            <section data-seerr-queue aria-label="Requests" aria-busy="true">
-                <p class="seerr-loading" data-seerr-loading>Loading requests…</p>
-                <noscript><p>Enable JavaScript to browse requests.</p></noscript>
+            <section data-seerr-queue aria-label="{{ t('seerr.requests') }}" aria-busy="true">
+                <p class="seerr-loading" data-seerr-loading>{{ t('seerr.loading') }}</p>
+                <noscript><p>{{ t('seerr.javascript_required') }}</p></noscript>
             </section>
         </div>
         <dialog class="seerr-dialog" aria-labelledby="seerr-detail-heading" data-seerr-dialog>
             <div class="seerr-dialog-frame">
                 <header>
-                    <h2 id="seerr-detail-heading">Request details</h2>
-                    <button class="release-dialog-close" type="button" data-seerr-close aria-label="Close request details" autofocus>
+                    <h2 id="seerr-detail-heading">{{ t('seerr.details') }}</h2>
+                    <button class="release-dialog-close" type="button" data-seerr-close aria-label="{{ t('seerr.close_details') }}" autofocus>
                         <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18 6l-12 12"></path><path d="M6 6l12 12"></path></svg>
                     </button>
                 </header>
@@ -63,12 +63,17 @@
         <div class="downloads-toast" data-seerr-action-status role="status" aria-live="polite" aria-atomic="true" hidden></div>
     {% else %}
         <div class="empty-state">
-            <h2>Seerr isn't connected</h2>
-            <p>Set <code>JELLYSEER_URL</code> and <code>JELLYSEER_API_TOKEN</code> to see requests here.</p>
+            <h2>{{ t('seerr.not_connected') }}</h2>
+            <p>{{ t('seerr.setup_help', {url: 'JELLYSEER_URL', token: 'JELLYSEER_API_TOKEN'}) }}</p>
         </div>
     {% endif %}
 {% endblock %}
 
+{% block browser_i18n %}
+    {% set keys = shell_i18n_keys|merge(i18n_domain_keys('seerr')) %}
+    {% include "_i18n_bootstrap.twig" with {i18n_keys: keys} only %}
+{% endblock %}
+
 {% block page_scripts %}
-    {% if configured %}<script src="/assets/js/seerr-requests.js?v={{ asset_revision }}-jellyfin-link-only"></script>{% endif %}
+    {% if configured %}<script src="/assets/js/seerr-requests.js?v={{ asset_revision }}-cs-step4"></script>{% endif %}
 {% endblock %}

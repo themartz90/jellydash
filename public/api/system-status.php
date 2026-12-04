@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use Dotenv\Dotenv;
 use Mk\Framework\Health\StatusService;
+use Mk\Framework\I18n\LocalePreference;
 use Mk\Framework\Log;
 
 define('ROOT_DIR', dirname(__DIR__, 2));
@@ -19,14 +20,15 @@ if (session_status() === PHP_SESSION_ACTIVE) {
 
 header('Content-Type: application/json; charset=utf-8');
 header('Cache-Control: no-store, no-cache, must-revalidate');
+$translator = LocalePreference::apiTranslator();
 
 try {
-    echo json_encode((new StatusService())->snapshot(), JSON_THROW_ON_ERROR);
+    echo json_encode((new StatusService(translator: $translator))->snapshot(), JSON_THROW_ON_ERROR);
 } catch (\Throwable $error) {
     try {
         Log::logException($error);
     } catch (\Throwable) {
     }
     http_response_code(503);
-    echo json_encode(['error' => 'System status is unavailable.'], JSON_THROW_ON_ERROR);
+    echo json_encode(['error' => $translator->textOr('shell.system_api_error', 'System status is unavailable.')], JSON_THROW_ON_ERROR);
 }

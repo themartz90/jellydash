@@ -499,7 +499,23 @@ async function nativeQueriesPassThroughAndManualEntriesDoNotPromiseAutomaticWork
     assert.equal(ui.requests[1].body.query, '進撃の巨人');
 }
 
+async function partialReviewShowsTheTotalAndKeepsActionsScopedToTheBatch() {
+    const ids = Array.from({ length: 100 }, (_, index) => `episode-${index + 1}`);
+    const review = [group({ count: 100, totalCount: 125, reasonCode: 'batch_limited', ids,
+        items: ids.map((id) => ({ id, title: id })) })];
+    const ui = harness(() => Promise.resolve(response(status({ review }))));
+    await settle();
+    assert.match(ui.panel.textContent, /Showing the first 100 of 125 History items\./);
+    assert.match(ui.panel.textContent, /Remaining items appear as these are reviewed or skipped\./);
+    const skip = ui.all('button').find((button) => button.dataset.externalAction === 'snooze');
+    assert.equal(skip.attributes['aria-label'], 'Skip the 100 items shown for 7 days.');
+    ui.click(skip);
+    await settle();
+    assert.deepEqual(ui.requests.at(-1).body.ids, ids);
+}
+
 (async () => {
+    await partialReviewShowsTheTotalAndKeepsActionsScopedToTheBatch();
     await searchAndSelectAreExplicitScopedAndStartPending();
     await staleSearchRepliesDoNotReplaceNewQueryResults();
     await malformedStatusIsVisibleAndPollingRecoversUntilSessionEnds();

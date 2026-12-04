@@ -1,0 +1,127 @@
+{
+  "counts": [
+    0,
+    1,
+    2,
+    4,
+    5,
+    11,
+    21,
+    1.5
+  ],
+  "en": [
+    "0 days",
+    "1 day",
+    "2 days",
+    "4 days",
+    "5 days",
+    "11 days",
+    "21 days",
+    "1.5 days"
+  ],
+  "cs": [
+    "0 dní",
+    "1 den",
+    "2 dny",
+    "4 dny",
+    "5 dní",
+    "11 dní",
+    "21 dní",
+    "1,5 dne"
+  ],
+  "entries": {
+    "fixture.days": {
+      "params": {
+        "count": "number"
+      },
+      "plural": "count",
+      "en": {
+        "forms": {
+          "one": "{count} day",
+          "other": "{count} days"
+        }
+      },
+      "cs": {
+        "forms": {
+          "one": "{count} den",
+          "few": "{count} dny",
+          "many": "{count} dne",
+          "other": "{count} dní"
+        }
+      }
+    },
+    "fixture.minutes": {
+      "params": {
+        "count": "number"
+      },
+      "plural": "count",
+      "en": {
+        "forms": {
+          "one": "{count} minute",
+          "other": "{count} minutes"
+        }
+      },
+      "cs": {
+        "forms": {
+          "one": "{count} minuta",
+          "few": "{count} minuty",
+          "many": "{count} minuty",
+          "other": "{count} minut"
+        }
+      }
+    },
+    "fixture.summary": {
+      "params": {
+        "days": "text",
+        "minutes": "text"
+      },
+      "en": {
+        "text": "{days} / {minutes}"
+      },
+      "cs": {
+        "text": "{minutes} · {days}"
+      }
+    },
+    "fixture.external": {
+      "params": {
+        "label": "text"
+      },
+      "en": {
+        "text": "Name: {label}"
+      },
+      "cs": {
+        "text": "Jméno: {label}"
+      }
+    },
+    "fixture.missing": {
+      "params": {
+        "count": "number"
+      },
+      "plural": "count",
+      "en": {
+        "forms": {
+          "one": "{count} item",
+          "other": "{count} items"
+        }
+      }
+    }
+  },
+  "mixed": {
+    "en": "1 day / 4 minutes",
+    "cs": "4 minuty · 1 den"
+  },
+  "number": {
+    "en": "1,234.5",
+    "cs": "1 234,5"
+  },
+  "epochSeconds": 1774823400,
+  "date": {
+    "en": "3/30/26",
+    "cs": "30.03.26"
+  },
+  "calendarDate": {
+    "en": "3/29/26",
+    "cs": "29.03.26"
+  },
+  "external": "</script><img src=x> \"&$&{label}"
+}

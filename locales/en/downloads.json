@@ -1,0 +1,1523 @@
+[
+  {
+    "key": "downloads.title",
+    "params": {},
+    "text": "Downloads"
+  },
+  {
+    "key": "downloads.subtitle",
+    "params": {},
+    "text": "A little closer to movie night."
+  },
+  {
+    "key": "downloads.manage_clients",
+    "params": {},
+    "text": "Manage clients"
+  },
+  {
+    "key": "downloads.admin_sign_in",
+    "params": {},
+    "text": "Owner or admin sign-in"
+  },
+  {
+    "key": "downloads.load_error",
+    "params": {},
+    "text": "Downloads could not be loaded."
+  },
+  {
+    "key": "downloads.loading",
+    "params": {},
+    "text": "Loading downloads"
+  },
+  {
+    "key": "downloads.checking_update",
+    "params": {},
+    "text": "Checking the latest saved update."
+  },
+  {
+    "key": "downloads.clients",
+    "params": {},
+    "text": "Download clients"
+  },
+  {
+    "key": "downloads.clients_help",
+    "params": {},
+    "text": "Choose which downloads appear in Jellydash."
+  },
+  {
+    "key": "downloads.close_clients",
+    "params": {},
+    "text": "Close download clients"
+  },
+  {
+    "key": "downloads.done",
+    "params": {},
+    "text": "Done"
+  },
+  {
+    "key": "downloads.add_client_plus",
+    "params": {},
+    "text": "+ Add client"
+  },
+  {
+    "key": "downloads.add_client_heading",
+    "params": {},
+    "text": "Add a download client"
+  },
+  {
+    "key": "downloads.connect_help",
+    "params": {},
+    "text": "Connect a client to start watching its downloads."
+  },
+  {
+    "key": "downloads.close_form",
+    "params": {},
+    "text": "Close client form"
+  },
+  {
+    "key": "downloads.torrents",
+    "params": {},
+    "text": "Torrents"
+  },
+  {
+    "key": "downloads.name",
+    "params": {},
+    "text": "Name"
+  },
+  {
+    "key": "downloads.name_example",
+    "params": {},
+    "text": "My download client"
+  },
+  {
+    "key": "downloads.client_url",
+    "params": {},
+    "text": "Client URL"
+  },
+  {
+    "key": "downloads.base_path_help",
+    "params": {},
+    "text": "Include the base path if your client uses one."
+  },
+  {
+    "key": "downloads.username",
+    "params": {},
+    "text": "Username"
+  },
+  {
+    "key": "downloads.password",
+    "params": {},
+    "text": "Password"
+  },
+  {
+    "key": "downloads.credentials_help",
+    "params": {},
+    "text": "Saved credentials stay on your Jellydash server."
+  },
+  {
+    "key": "downloads.show_downloads",
+    "params": {},
+    "text": "Show downloads"
+  },
+  {
+    "key": "downloads.all_downloads",
+    "params": {},
+    "text": "All downloads"
+  },
+  {
+    "key": "downloads.selected_only",
+    "params": {},
+    "text": "Only selected categories or tags"
+  },
+  {
+    "key": "downloads.categories",
+    "params": {},
+    "text": "Categories"
+  },
+  {
+    "key": "downloads.categories_help",
+    "params": {},
+    "text": "Separate names with commas. Names must match the client exactly."
+  },
+  {
+    "key": "downloads.deluge_labels_help",
+    "params": {},
+    "text": "Deluge labels require its built-in Label plugin to be enabled."
+  },
+  {
+    "key": "downloads.tags",
+    "params": {},
+    "text": "Tags"
+  },
+  {
+    "key": "downloads.tags_help",
+    "params": {},
+    "text": "A download appears if its category or any tag matches."
+  },
+  {
+    "key": "downloads.verify_tls",
+    "params": {},
+    "text": "Verify HTTPS certificate"
+  },
+  {
+    "key": "downloads.relocation",
+    "params": {},
+    "text": "This is the same client at a new URL. Keep its recorded history."
+  },
+  {
+    "key": "downloads.monitoring_help",
+    "params": {},
+    "text": "Jellydash monitors downloads. It does not add, pause, or remove them."
+  },
+  {
+    "key": "downloads.test_connection",
+    "params": {},
+    "text": "Test connection"
+  },
+  {
+    "key": "downloads.add_client",
+    "params": {},
+    "text": "Add client"
+  },
+  {
+    "key": "downloads.remove_question",
+    "params": {},
+    "text": "Remove this client?"
+  },
+  {
+    "key": "downloads.remove_help",
+    "params": {},
+    "text": "Its saved connection and recorded download history will be removed from Jellydash. Downloads in the client are untouched."
+  },
+  {
+    "key": "downloads.cancel",
+    "params": {},
+    "text": "Cancel"
+  },
+  {
+    "key": "downloads.remove_client",
+    "params": {},
+    "text": "Remove client"
+  },
+  {
+    "key": "downloads.read_error",
+    "params": {},
+    "text": "The latest download update could not be read."
+  },
+  {
+    "key": "downloads.download_client",
+    "params": {},
+    "text": "Download client"
+  },
+  {
+    "key": "downloads.unlabelled",
+    "params": {},
+    "text": "Unlabelled"
+  },
+  {
+    "key": "downloads.uncategorized",
+    "params": {},
+    "text": "Uncategorized"
+  },
+  {
+    "key": "downloads.outcome_warning",
+    "params": {},
+    "text": "⚠ Needs attention"
+  },
+  {
+    "key": "downloads.outcome_failed",
+    "params": {},
+    "text": "× Failed"
+  },
+  {
+    "key": "downloads.outcome_completed",
+    "params": {},
+    "text": "✓ Completed"
+  },
+  {
+    "key": "downloads.unknown_size",
+    "params": {},
+    "text": "Unknown size"
+  },
+  {
+    "key": "downloads.recorded_time_unknown",
+    "params": {},
+    "text": "Recorded time unknown"
+  },
+  {
+    "key": "downloads.time_unknown",
+    "params": {},
+    "text": "Time unknown"
+  },
+  {
+    "key": "downloads.just_now",
+    "params": {},
+    "text": "Just now"
+  },
+  {
+    "key": "downloads.downloading",
+    "params": {},
+    "text": "Downloading"
+  },
+  {
+    "key": "downloads.processing",
+    "params": {},
+    "text": "Processing"
+  },
+  {
+    "key": "downloads.queued",
+    "params": {},
+    "text": "Queued"
+  },
+  {
+    "key": "downloads.paused",
+    "params": {},
+    "text": "Paused"
+  },
+  {
+    "key": "downloads.stalled",
+    "params": {},
+    "text": "Stalled"
+  },
+  {
+    "key": "downloads.checking",
+    "params": {},
+    "text": "Checking"
+  },
+  {
+    "key": "downloads.fetching_metadata",
+    "params": {},
+    "text": "Fetching metadata"
+  },
+  {
+    "key": "downloads.error",
+    "params": {},
+    "text": "Error"
+  },
+  {
+    "key": "downloads.checking_activity",
+    "params": {},
+    "text": "Checking activity"
+  },
+  {
+    "key": "downloads.waiting",
+    "params": {},
+    "text": "Waiting"
+  },
+  {
+    "key": "downloads.selected_downloads",
+    "params": {},
+    "text": "Selected downloads"
+  },
+  {
+    "key": "downloads.connected",
+    "params": {},
+    "text": "Connected"
+  },
+  {
+    "key": "downloads.update_delayed",
+    "params": {},
+    "text": "Update delayed"
+  },
+  {
+    "key": "downloads.unavailable",
+    "params": {},
+    "text": "Unavailable"
+  },
+  {
+    "key": "downloads.waiting_for_first_sync",
+    "params": {},
+    "text": "Waiting for first sync"
+  },
+  {
+    "key": "downloads.disabled",
+    "params": {},
+    "text": "Disabled"
+  },
+  {
+    "key": "downloads.status_unknown",
+    "params": {},
+    "text": "Status unknown"
+  },
+  {
+    "key": "downloads.connect_your_download_client",
+    "params": {},
+    "text": "Connect your download client"
+  },
+  {
+    "key": "downloads.follow_active_downloads_see_what_is_queued",
+    "params": {},
+    "text": "Follow active downloads, see what is queued, and keep recent completions in one place."
+  },
+  {
+    "key": "downloads.add_client_button",
+    "params": {},
+    "text": "+ Add client"
+  },
+  {
+    "key": "downloads.owner_or_admin_sign_in",
+    "params": {},
+    "text": "Owner or admin sign-in"
+  },
+  {
+    "key": "downloads.filter_downloads_by_client",
+    "params": {},
+    "text": "Filter downloads by client"
+  },
+  {
+    "key": "downloads.all_clients",
+    "params": {},
+    "text": "All clients"
+  },
+  {
+    "key": "downloads.monitoring_off",
+    "params": {},
+    "text": "Monitoring off"
+  },
+  {
+    "key": "downloads.saved_download_activity_is_still_shown",
+    "params": {},
+    "text": "Saved download activity is still shown."
+  },
+  {
+    "key": "downloads.speed_unavailable",
+    "params": {},
+    "text": "Speed unavailable"
+  },
+  {
+    "key": "downloads.waiting_for_your_clients_to_reconnect",
+    "params": {},
+    "text": "Waiting for your clients to reconnect."
+  },
+  {
+    "key": "downloads.updates_delayed",
+    "params": {},
+    "text": "Updates delayed"
+  },
+  {
+    "key": "downloads.showing_the_last_saved_download_state",
+    "params": {},
+    "text": "Showing the last saved download state."
+  },
+  {
+    "key": "downloads.waiting_for_update",
+    "params": {},
+    "text": "Waiting for update"
+  },
+  {
+    "key": "downloads.download_speed_will_appear_after_the_first",
+    "params": {},
+    "text": "Download speed will appear after the first update."
+  },
+  {
+    "key": "downloads.waiting_for_speed_data",
+    "params": {},
+    "text": "Waiting for speed data."
+  },
+  {
+    "key": "downloads.needs_attention",
+    "params": {},
+    "text": "Needs attention"
+  },
+  {
+    "key": "downloads.check_the_downloads_below_for_details",
+    "params": {},
+    "text": "Check the downloads below for details."
+  },
+  {
+    "key": "downloads.your_clients_are_processing_downloads",
+    "params": {},
+    "text": "Your clients are processing downloads."
+  },
+  {
+    "key": "downloads.idle",
+    "params": {},
+    "text": "Idle"
+  },
+  {
+    "key": "downloads.no_downloads_are_running_right_now",
+    "params": {},
+    "text": "No downloads are running right now."
+  },
+  {
+    "key": "downloads.transfers",
+    "params": {},
+    "text": "Transfers"
+  },
+  {
+    "key": "downloads.your_download_clients_together",
+    "params": {},
+    "text": "Your download clients, together"
+  },
+  {
+    "key": "downloads.monitoring_disabled",
+    "params": {},
+    "text": "Monitoring disabled"
+  },
+  {
+    "key": "downloads.connection_interrupted",
+    "params": {},
+    "text": "Connection interrupted"
+  },
+  {
+    "key": "downloads.download_activity",
+    "params": {},
+    "text": "Download activity"
+  },
+  {
+    "key": "downloads.selected_download_speed",
+    "params": {},
+    "text": "Selected download speed"
+  },
+  {
+    "key": "downloads.client_download_speed",
+    "params": {},
+    "text": "Client download speed"
+  },
+  {
+    "key": "downloads.combined_download_speed",
+    "params": {},
+    "text": "Combined download speed"
+  },
+  {
+    "key": "downloads.client_wide_speed_cannot_be_split_by",
+    "params": {},
+    "text": "Client-wide speed cannot be split by category"
+  },
+  {
+    "key": "downloads.downloads_matching_your_connection_filters",
+    "params": {},
+    "text": "Downloads matching your connection filters"
+  },
+  {
+    "key": "downloads.client_wide_download_speed",
+    "params": {},
+    "text": "Client-wide download speed"
+  },
+  {
+    "key": "downloads.untitled_download",
+    "params": {},
+    "text": "Untitled download"
+  },
+  {
+    "key": "downloads.last_known_prefix",
+    "params": {},
+    "text": "· Last known update"
+  },
+  {
+    "key": "downloads.last_known_processing_state",
+    "params": {},
+    "text": "Last known processing state"
+  },
+  {
+    "key": "downloads.processing_files",
+    "params": {},
+    "text": "Processing files."
+  },
+  {
+    "key": "downloads.current_speed_unavailable",
+    "params": {},
+    "text": "Current speed unavailable"
+  },
+  {
+    "key": "downloads.download_speed",
+    "params": {},
+    "text": "Download speed"
+  },
+  {
+    "key": "downloads.including_queue",
+    "params": {},
+    "text": "including queue"
+  },
+  {
+    "key": "downloads.remaining",
+    "params": {},
+    "text": "remaining"
+  },
+  {
+    "key": "downloads.download",
+    "params": {},
+    "text": "Download"
+  },
+  {
+    "key": "downloads.progress_unknown",
+    "params": {},
+    "text": "Progress unknown"
+  },
+  {
+    "key": "downloads.size_unknown",
+    "params": {},
+    "text": "Size unknown"
+  },
+  {
+    "key": "downloads.recent_activity",
+    "params": {},
+    "text": "Recent activity"
+  },
+  {
+    "key": "downloads.no_recorded_results_yet",
+    "params": {},
+    "text": "No recorded results yet"
+  },
+  {
+    "key": "downloads.category_label",
+    "params": {},
+    "text": "Category / label"
+  },
+  {
+    "key": "downloads.size",
+    "params": {},
+    "text": "Size"
+  },
+  {
+    "key": "downloads.finished",
+    "params": {},
+    "text": "Finished"
+  },
+  {
+    "key": "downloads.unknown",
+    "params": {},
+    "text": "Unknown"
+  },
+  {
+    "key": "downloads.recent_results_can_remain_here_after_the",
+    "params": {},
+    "text": "Recent results can remain here after the client removes them. Completed does not mean imported into Jellyfin."
+  },
+  {
+    "key": "downloads.updates_are_paused",
+    "params": {},
+    "text": "Updates are paused."
+  },
+  {
+    "key": "downloads.downloads_are_turned_off",
+    "params": {},
+    "text": "Downloads are turned off"
+  },
+  {
+    "key": "downloads.your_saved_clients_and_recent_activity_are",
+    "params": {},
+    "text": "Your saved clients and recent activity are still here."
+  },
+  {
+    "key": "downloads.open_settings",
+    "params": {},
+    "text": "Open Settings"
+  },
+  {
+    "key": "downloads.download_monitoring_is_disabled",
+    "params": {},
+    "text": "Download monitoring is disabled."
+  },
+  {
+    "key": "downloads.enable_the_download_collector_to_refresh_speed",
+    "params": {},
+    "text": "Enable the download collector to refresh speed, queue and completion data. Saved information is still shown."
+  },
+  {
+    "key": "downloads.download_clients_are_unavailable",
+    "params": {},
+    "text": "Download clients are unavailable."
+  },
+  {
+    "key": "downloads.some_download_clients_need_attention",
+    "params": {},
+    "text": "Some download clients need attention."
+  },
+  {
+    "key": "downloads.some_current_downloads_may_be_missing",
+    "params": {},
+    "text": "Some current downloads may be missing."
+  },
+  {
+    "key": "downloads.open_the_download_client_to_see_its",
+    "params": {},
+    "text": "Open the download client to see its full list."
+  },
+  {
+    "key": "downloads.in_progress",
+    "params": {},
+    "text": "In progress"
+  },
+  {
+    "key": "downloads.checking_download_activity",
+    "params": {},
+    "text": "Checking download activity."
+  },
+  {
+    "key": "downloads.nothing_downloading_right_now",
+    "params": {},
+    "text": "Nothing downloading right now."
+  },
+  {
+    "key": "downloads.show_fewer",
+    "params": {},
+    "text": "Show fewer"
+  },
+  {
+    "key": "downloads.nothing_is_waiting",
+    "params": {},
+    "text": "Nothing is waiting."
+  },
+  {
+    "key": "downloads.previous_30",
+    "params": {},
+    "text": "Previous 30"
+  },
+  {
+    "key": "downloads.waiting_for_the_first_update",
+    "params": {},
+    "text": "Waiting for the first update"
+  },
+  {
+    "key": "downloads.your_clients_are_saved_checking_for_downloads",
+    "params": {},
+    "text": "Your clients are saved. Checking for downloads."
+  },
+  {
+    "key": "downloads.no_current_download_status",
+    "params": {},
+    "text": "No current download status"
+  },
+  {
+    "key": "downloads.jellydash_will_check_again_automatically_recorded_completions",
+    "params": {},
+    "text": "Jellydash will check again automatically. Recorded completions remain available below."
+  },
+  {
+    "key": "downloads.monitoring_is_disabled",
+    "params": {},
+    "text": "Monitoring is disabled"
+  },
+  {
+    "key": "downloads.no_downloads_to_show",
+    "params": {},
+    "text": "No downloads to show"
+  },
+  {
+    "key": "downloads.enable_a_client_in_manage_clients_to",
+    "params": {},
+    "text": "Enable a client in Manage clients to resume monitoring."
+  },
+  {
+    "key": "downloads.no_current_downloads_are_available_to_display",
+    "params": {},
+    "text": "No current downloads are available to display with the selected filters."
+  },
+  {
+    "key": "downloads.no_current_downloads_are_available_to_display_772",
+    "params": {},
+    "text": "No current downloads are available to display."
+  },
+  {
+    "key": "downloads.the_latest_download_update_could_not_be",
+    "params": {},
+    "text": "The latest download update could not be loaded."
+  },
+  {
+    "key": "downloads.session_expired",
+    "params": {},
+    "text": "Session expired."
+  },
+  {
+    "key": "downloads.sign_in_again",
+    "params": {},
+    "text": "Sign in again"
+  },
+  {
+    "key": "downloads.the_latest_download_update_timed_out",
+    "params": {},
+    "text": "The latest download update timed out."
+  },
+  {
+    "key": "downloads.downloads_could_not_be_loaded",
+    "params": {},
+    "text": "Downloads could not be loaded."
+  },
+  {
+    "key": "downloads.no_download_clients_have_been_added",
+    "params": {},
+    "text": "No download clients have been added."
+  },
+  {
+    "key": "downloads.from_configuration",
+    "params": {},
+    "text": "From configuration"
+  },
+  {
+    "key": "downloads.enabled",
+    "params": {},
+    "text": "Enabled"
+  },
+  {
+    "key": "downloads.edit",
+    "params": {},
+    "text": "Edit"
+  },
+  {
+    "key": "downloads.disable",
+    "params": {},
+    "text": "Disable"
+  },
+  {
+    "key": "downloads.enable",
+    "params": {},
+    "text": "Enable"
+  },
+  {
+    "key": "downloads.use_environment_settings",
+    "params": {},
+    "text": "Use environment settings"
+  },
+  {
+    "key": "downloads.remove",
+    "params": {},
+    "text": "Remove"
+  },
+  {
+    "key": "downloads.loading_clients",
+    "params": {},
+    "text": "Loading clients..."
+  },
+  {
+    "key": "downloads.sign_in",
+    "params": {},
+    "text": "Sign in"
+  },
+  {
+    "key": "downloads.add",
+    "params": {},
+    "text": "Add"
+  },
+  {
+    "key": "downloads.update_this_connection_without_changing_anything_in",
+    "params": {},
+    "text": "Update this connection without changing anything in the download client."
+  },
+  {
+    "key": "downloads.connect_a_client_to_start_watching_its",
+    "params": {},
+    "text": "Connect a client to start watching its downloads."
+  },
+  {
+    "key": "downloads.control_username_optional",
+    "params": {},
+    "text": "Control username (optional)"
+  },
+  {
+    "key": "downloads.api_key",
+    "params": {},
+    "text": "API key"
+  },
+  {
+    "key": "downloads.only_selected_categories_or_tags",
+    "params": {},
+    "text": "Only selected categories or tags"
+  },
+  {
+    "key": "downloads.only_selected_labels",
+    "params": {},
+    "text": "Only selected labels"
+  },
+  {
+    "key": "downloads.only_selected_categories",
+    "params": {},
+    "text": "Only selected categories"
+  },
+  {
+    "key": "downloads.labels",
+    "params": {},
+    "text": "Labels"
+  },
+  {
+    "key": "downloads.enter_one_label_exactly_as_it_appears",
+    "params": {},
+    "text": "Enter one label exactly as it appears in Deluge."
+  },
+  {
+    "key": "downloads.separate_names_with_commas_names_must_match",
+    "params": {},
+    "text": "Separate names with commas. Names must match the client exactly."
+  },
+  {
+    "key": "downloads.save_changes",
+    "params": {},
+    "text": "Save changes"
+  },
+  {
+    "key": "downloads.leave_blank_to_keep_using_the_environment",
+    "params": {},
+    "text": "Leave blank to keep using the environment credential."
+  },
+  {
+    "key": "downloads.leave_blank_to_keep_the_saved_credential",
+    "params": {},
+    "text": "Leave blank to keep the saved credential."
+  },
+  {
+    "key": "downloads.saved_credentials_stay_on_your_jellydash_server",
+    "params": {},
+    "text": "Saved credentials stay on your Jellydash server."
+  },
+  {
+    "key": "downloads.add_a_download_client",
+    "params": {},
+    "text": "Add a download client"
+  },
+  {
+    "key": "downloads.enter_the_credential_again_when_changing_the",
+    "params": {},
+    "text": "Enter the credential again when changing the client URL."
+  },
+  {
+    "key": "downloads.enter_the_credential_again_when_changing_the_1255",
+    "params": {},
+    "text": "Enter the credential again when changing the username."
+  },
+  {
+    "key": "downloads.testing",
+    "params": {},
+    "text": "Testing..."
+  },
+  {
+    "key": "downloads.testing_the_connection",
+    "params": {},
+    "text": "Testing the connection..."
+  },
+  {
+    "key": "downloads.add_a_category_or_tag_or_choose",
+    "params": {},
+    "text": "Add a category or tag, or choose All downloads."
+  },
+  {
+    "key": "downloads.choose_one_deluge_label",
+    "params": {},
+    "text": "Choose one Deluge label."
+  },
+  {
+    "key": "downloads.confirm_that_this_is_the_same_client",
+    "params": {},
+    "text": "Confirm that this is the same client at its new URL, or add it as a separate client."
+  },
+  {
+    "key": "downloads.client_changes_saved",
+    "params": {},
+    "text": "Client changes saved."
+  },
+  {
+    "key": "downloads.download_client_added",
+    "params": {},
+    "text": "Download client added."
+  },
+  {
+    "key": "downloads.client_monitoring_enabled",
+    "params": {},
+    "text": "Client monitoring enabled."
+  },
+  {
+    "key": "downloads.client_monitoring_disabled",
+    "params": {},
+    "text": "Client monitoring disabled."
+  },
+  {
+    "key": "downloads.use_environment_settings_1352",
+    "params": {},
+    "text": "Use environment settings?"
+  },
+  {
+    "key": "downloads.remove_this_client",
+    "params": {},
+    "text": "Remove this client?"
+  },
+  {
+    "key": "downloads.the_saved_override_and_its_recorded_history",
+    "params": {},
+    "text": "The saved override and its recorded history will be removed. Jellydash will return to the SABnzbd connection from the environment. Remote downloads are untouched."
+  },
+  {
+    "key": "downloads.its_saved_connection_and_recorded_download_history",
+    "params": {},
+    "text": "Its saved connection and recorded download history will be removed from Jellydash. Downloads in the client are untouched."
+  },
+  {
+    "key": "downloads.environment_settings_restored",
+    "params": {},
+    "text": "Environment settings restored."
+  },
+  {
+    "key": "downloads.download_client_removed",
+    "params": {},
+    "text": "Download client removed."
+  },
+  {
+    "key": "downloads.provider_details",
+    "params": {
+      "provider": "text"
+    },
+    "text": "Check {provider} for details."
+  },
+  {
+    "key": "downloads.show_client",
+    "params": {
+      "name": "text"
+    },
+    "text": "Show {name} downloads"
+  },
+  {
+    "key": "downloads.updated_time",
+    "params": {
+      "age": "text"
+    },
+    "text": "Updated {age}"
+  },
+  {
+    "key": "downloads.outside_filters",
+    "params": {
+      "speed": "text"
+    },
+    "text": "Outside filters: {speed}"
+  },
+  {
+    "key": "downloads.progress_label",
+    "params": {
+      "title": "text"
+    },
+    "text": "{title} progress"
+  },
+  {
+    "key": "downloads.percent",
+    "params": {
+      "percent": "number"
+    },
+    "text": "{percent}%"
+  },
+  {
+    "key": "downloads.client_errors",
+    "params": {
+      "names": "text"
+    },
+    "text": "{names}. Live speed may be incomplete. Recorded completions remain available."
+  },
+  {
+    "key": "downloads.show_more",
+    "params": {
+      "count": "number"
+    },
+    "text": "Show {count} more"
+  },
+  {
+    "key": "downloads.active_limit",
+    "params": {
+      "total": "number"
+    },
+    "text": "Showing up to 30 of {total} active items."
+  },
+  {
+    "key": "downloads.next_more",
+    "params": {
+      "count": "number"
+    },
+    "text": "Next {count}"
+  },
+  {
+    "key": "downloads.queue_range",
+    "params": {
+      "start": "number",
+      "end": "number",
+      "total": "number"
+    },
+    "text": "Showing {start}-{end} of {total}."
+  },
+  {
+    "key": "downloads.http_error",
+    "params": {
+      "status": "text"
+    },
+    "text": "Request failed (HTTP {status})."
+  },
+  {
+    "key": "downloads.connected_provider",
+    "params": {
+      "provider": "text",
+      "version": "text"
+    },
+    "text": "Connected to {provider}{version}."
+  },
+  {
+    "key": "downloads.values_preserved",
+    "params": {
+      "error": "text"
+    },
+    "text": "{error} Your form values are still here."
+  },
+  {
+    "key": "downloads.recorded_age",
+    "params": {
+      "age": "text"
+    },
+    "text": "Recorded {age}"
+  },
+  {
+    "key": "downloads.elapsed_minutes",
+    "params": {
+      "count": "number"
+    },
+    "text": "{count}m ago"
+  },
+  {
+    "key": "downloads.elapsed_hours",
+    "params": {
+      "count": "number"
+    },
+    "text": "{count}h ago"
+  },
+  {
+    "key": "downloads.elapsed_days",
+    "params": {
+      "count": "number"
+    },
+    "text": "{count}d ago"
+  },
+  {
+    "key": "downloads.duration_s",
+    "params": {
+      "seconds": "number"
+    },
+    "text": "{seconds}s"
+  },
+  {
+    "key": "downloads.duration_ms",
+    "params": {
+      "minutes": "number",
+      "seconds": "number"
+    },
+    "text": "{minutes}m {seconds}s"
+  },
+  {
+    "key": "downloads.duration_hm",
+    "params": {
+      "hours": "number",
+      "minutes": "number"
+    },
+    "text": "{hours}h {minutes}m"
+  },
+  {
+    "key": "downloads.history_refresh_failed",
+    "params": {
+      "names": "text"
+    },
+    "text": "Recent activity couldn't update for {names}."
+  },
+  {
+    "key": "downloads.history_refresh_saved",
+    "params": {
+      "names": "text"
+    },
+    "text": "Recent activity couldn't update for {names}. Saved results are still shown."
+  },
+  {
+    "key": "downloads.edit_provider",
+    "params": {
+      "provider": "text"
+    },
+    "text": "Edit {provider}"
+  },
+  {
+    "key": "downloads.add_provider",
+    "params": {
+      "provider": "text"
+    },
+    "text": "Add {provider}"
+  },
+  {
+    "key": "downloads.need_label",
+    "params": {},
+    "text": "Add a label, or choose All downloads."
+  },
+  {
+    "key": "downloads.need_category",
+    "params": {},
+    "text": "Add a category, or choose All downloads."
+  },
+  {
+    "key": "downloads.announce_downloading",
+    "params": {
+      "count": "number"
+    },
+    "text": "{count} downloading"
+  },
+  {
+    "key": "downloads.announce",
+    "params": {
+      "downloading": "text"
+    },
+    "text": "{downloading}."
+  },
+  {
+    "key": "downloads.announce_with_offline",
+    "params": {
+      "downloading": "text",
+      "offline": "text"
+    },
+    "text": "{downloading}, {offline}."
+  },
+  {
+    "key": "downloads.owner_help",
+    "params": {},
+    "text": "A verified owner or administrator account is required to add download clients."
+  },
+  {
+    "key": "downloads.last_known",
+    "params": {},
+    "text": "Last known update"
+  },
+  {
+    "key": "downloads.api_permission",
+    "params": {},
+    "text": "You do not have permission to manage download clients."
+  },
+  {
+    "key": "downloads.method_not_allowed",
+    "params": {},
+    "text": "Method not allowed."
+  },
+  {
+    "key": "downloads.api_csrf_expired",
+    "params": {},
+    "text": "Your session token expired. Refresh the page and try again."
+  },
+  {
+    "key": "downloads.api_access_changed",
+    "params": {},
+    "text": "Your access changed. Refresh the page before saving this connection."
+  },
+  {
+    "key": "downloads.api_request_large",
+    "params": {},
+    "text": "Client request is too large."
+  },
+  {
+    "key": "downloads.api_bad_json",
+    "params": {},
+    "text": "Invalid client request."
+  },
+  {
+    "key": "downloads.api_save_error",
+    "params": {},
+    "text": "Could not save the client. Check the application database."
+  },
+  {
+    "key": "downloads.api_test_limit",
+    "params": {},
+    "text": "Wait a minute before testing another connection."
+  },
+  {
+    "key": "downloads.api_request_object",
+    "params": {},
+    "text": "Expected a client request object."
+  },
+  {
+    "key": "downloads.api_test_required",
+    "params": {},
+    "text": "Test the connection before saving these changes."
+  },
+  {
+    "key": "downloads.api_invalid_enabled",
+    "params": {},
+    "text": "Invalid client enabled setting."
+  },
+  {
+    "key": "downloads.api_unknown_action",
+    "params": {},
+    "text": "Unknown client action."
+  },
+  {
+    "key": "downloads.api_credential_required",
+    "params": {},
+    "text": "Enter the client credential."
+  },
+  {
+    "key": "downloads.api_credential_change",
+    "params": {},
+    "text": "Enter the credential again when changing the URL or username."
+  },
+  {
+    "key": "downloads.api_invalid_identity_revision",
+    "params": {},
+    "text": "Invalid client identity or revision. Reload the client list."
+  },
+  {
+    "key": "downloads.api_stale_client",
+    "params": {},
+    "text": "This client changed in another session. Reload the client list."
+  },
+  {
+    "key": "downloads.api_unsupported_client",
+    "params": {},
+    "text": "Unsupported download client."
+  },
+  {
+    "key": "downloads.api_stale_connection",
+    "params": {},
+    "text": "The connection changed. Reload it and try again."
+  },
+  {
+    "key": "downloads.api_maximum_clients",
+    "params": {},
+    "text": "A maximum of 10 download clients is supported."
+  },
+  {
+    "key": "downloads.api_fixed_provider",
+    "params": {},
+    "text": "The connection provider cannot be changed."
+  },
+  {
+    "key": "downloads.api_duplicate_connection",
+    "params": {},
+    "text": "A connection for this client already exists."
+  },
+  {
+    "key": "downloads.api_credential_invalid",
+    "params": {},
+    "text": "A valid client credential is required."
+  },
+  {
+    "key": "downloads.api_endpoint_credential",
+    "params": {},
+    "text": "Enter the client credential for this endpoint."
+  },
+  {
+    "key": "downloads.api_environment_duplicate",
+    "params": {},
+    "text": "Another saved connection already uses the environment client. Change or remove it before using environment settings."
+  },
+  {
+    "key": "downloads.api_identity_invalid",
+    "params": {},
+    "text": "The connection identity is invalid."
+  },
+  {
+    "key": "downloads.api_provider_invalid",
+    "params": {},
+    "text": "The download client provider is invalid."
+  },
+  {
+    "key": "downloads.api_name_invalid",
+    "params": {},
+    "text": "The connection name is invalid."
+  },
+  {
+    "key": "downloads.api_url_invalid",
+    "params": {},
+    "text": "The connection URL is invalid."
+  },
+  {
+    "key": "downloads.api_username_long",
+    "params": {},
+    "text": "The client username is too long."
+  },
+  {
+    "key": "downloads.api_filter_mode_invalid",
+    "params": {},
+    "text": "The download filter mode is invalid."
+  },
+  {
+    "key": "downloads.api_no_tag_filters",
+    "params": {},
+    "text": "This client does not support tag filters."
+  },
+  {
+    "key": "downloads.api_selection_required",
+    "params": {},
+    "text": "Select at least one category or tag."
+  },
+  {
+    "key": "downloads.api_too_many_filters",
+    "params": {},
+    "text": "Too many download filter values were supplied."
+  },
+  {
+    "key": "downloads.api_filter_value_invalid",
+    "params": {},
+    "text": "A download filter value is invalid."
+  },
+  {
+    "key": "downloads.api_choose_provider",
+    "params": {},
+    "text": "Choose a supported client. An existing client type cannot be changed."
+  },
+  {
+    "key": "downloads.api_name_length",
+    "params": {},
+    "text": "Enter a client name between 1 and 80 characters."
+  },
+  {
+    "key": "downloads.api_filter_selection",
+    "params": {},
+    "text": "Choose all downloads or selected categories and tags."
+  },
+  {
+    "key": "downloads.api_tags_unsupported",
+    "params": {},
+    "text": "This client does not support tags."
+  },
+  {
+    "key": "downloads.api_filter_selection_required",
+    "params": {},
+    "text": "Select a category or tag, or choose all downloads."
+  },
+  {
+    "key": "downloads.api_setting_invalid",
+    "params": {},
+    "text": "Invalid client setting."
+  },
+  {
+    "key": "downloads.api_invalid_http_url",
+    "params": {},
+    "text": "Enter a valid HTTP or HTTPS client URL."
+  },
+  {
+    "key": "downloads.api_url_credentials",
+    "params": {},
+    "text": "Use an HTTP or HTTPS URL without credentials, a query, or a fragment."
+  },
+  {
+    "key": "downloads.api_hostname_invalid",
+    "params": {},
+    "text": "Enter a valid client hostname."
+  },
+  {
+    "key": "downloads.api_path_invalid",
+    "params": {},
+    "text": "The client URL contains an invalid base path."
+  },
+  {
+    "key": "downloads.api_port_invalid",
+    "params": {},
+    "text": "Enter a valid client port."
+  },
+  {
+    "key": "downloads.api_secret_long",
+    "params": {},
+    "text": "The client secret is too long."
+  },
+  {
+    "key": "downloads.api_too_many_categories",
+    "params": {},
+    "text": "Use at most 50 category or tag names."
+  },
+  {
+    "key": "downloads.api_invalid_category",
+    "params": {},
+    "text": "A category or tag name is invalid."
+  },
+  {
+    "key": "downloads.provider_authentication_failed",
+    "params": {},
+    "text": "The client rejected the credentials."
+  },
+  {
+    "key": "downloads.provider_session_unavailable",
+    "params": {},
+    "text": "The client accepted the login but did not return a usable session cookie."
+  },
+  {
+    "key": "downloads.provider_timeout",
+    "params": {},
+    "text": "The client did not respond in time."
+  },
+  {
+    "key": "downloads.provider_invalid_response",
+    "params": {},
+    "text": "The client returned an unreadable response."
+  },
+  {
+    "key": "downloads.provider_response_too_large",
+    "params": {},
+    "text": "The client response exceeded the size limit."
+  },
+  {
+    "key": "downloads.provider_unsupported_version",
+    "params": {},
+    "text": "This client API version is not supported."
+  },
+  {
+    "key": "downloads.provider_ambiguous_host",
+    "params": {},
+    "text": "Deluge Web has multiple saved daemons. Use a Web instance with one saved daemon."
+  },
+  {
+    "key": "downloads.provider_labels_unavailable",
+    "params": {},
+    "text": "Enable the Label plugin in Deluge to use the selected labels."
+  },
+  {
+    "key": "downloads.provider_request_failed",
+    "params": {},
+    "text": "Could not connect to the download client."
+  },
+  {
+    "key": "downloads.api_username_invalid",
+    "params": {
+      "provider": "text"
+    },
+    "text": "Enter a valid {provider} username."
+  },
+  {
+    "key": "downloads.api_field_invalid",
+    "params": {
+      "field": "text"
+    },
+    "text": "Invalid or missing client field: {field}."
+  },
+  {
+    "key": "downloads.status_unavailable",
+    "params": {},
+    "text": "Download status is unavailable. Try again shortly."
+  },
+  {
+    "key": "downloads.last_recorded",
+    "params": {
+      "count": "number"
+    },
+    "plural": "count",
+    "forms": {
+      "one": "Last {count} recorded result",
+      "other": "Last {count} recorded results"
+    }
+  },
+  {
+    "key": "downloads.announce_offline",
+    "params": {
+      "count": "number"
+    },
+    "plural": "count",
+    "forms": {
+      "one": "{count} client offline",
+      "other": "{count} clients offline"
+    }
+  },
+  {
+    "key": "downloads.client_speed_total",
+    "params": {
+      "name": "text",
+      "speed": "text"
+    },
+    "text": "{name} total: {speed}"
+  },
+  {
+    "key": "downloads.client_request_failed",
+    "params": {},
+    "text": "Could not load or update download clients. Try again."
+  },
+  {
+    "key": "downloads.client_response_invalid",
+    "params": {},
+    "text": "The download client response could not be read. Try again."
+  },
+  {
+    "key": "downloads.retry_clients",
+    "params": {},
+    "text": "Try again"
+  }
+]

@@ -6,6 +6,7 @@ use Dotenv\Dotenv;
 use Mk\Framework\Authorization;
 use Mk\Framework\Config;
 use Mk\Framework\Csrf;
+use Mk\Framework\I18n\LocalePreference;
 use Mk\Framework\Log;
 use Mk\Framework\Push\PlaybackNotifier;
 use Mk\Framework\Push\PushDeviceCapability;
@@ -24,18 +25,20 @@ include_once ROOT_DIR . '/utils/@api-guard.php';
 
 header('Content-Type: application/json; charset=utf-8');
 header('Cache-Control: no-store, no-cache, must-revalidate');
+$translator = LocalePreference::apiTranslator();
+$text = static fn (string $key, string $fallback): string => $translator->textOr('shell.' . $key, $fallback);
 
 if (($_SERVER['REQUEST_METHOD'] ?? 'GET') !== 'POST') {
     http_response_code(405);
     header('Allow: POST');
-    echo json_encode(['error' => 'Method not allowed']);
+    echo json_encode(['error' => $text('push_method', 'Method not allowed')]);
 
     return;
 }
 
 if (!Csrf::validateHeader()) {
     http_response_code(419);
-    echo json_encode(['error' => 'Security token expired or missing. Refresh the page and try again.']);
+    echo json_encode(['error' => $text('push_csrf', 'Security token expired or missing. Refresh the page and try again.')]);
 
     return;
 }
@@ -46,25 +49,25 @@ try {
     $body = PushJsonRequest::decode();
 } catch (\LengthException) {
     http_response_code(413);
-    echo json_encode(['error' => 'Notification request is too large.']);
+    echo json_encode(['error' => $text('push_request_large', 'Notification request is too large.')]);
 
     return;
 } catch (\JsonException|\InvalidArgumentException) {
     http_response_code(400);
-    echo json_encode(['error' => 'Invalid JSON request.']);
+    echo json_encode(['error' => $text('push_json_invalid', 'Invalid JSON request.')]);
 
     return;
 } catch (\Throwable $e) {
     http_response_code(500);
     Log::logException($e);
-    echo json_encode(['error' => 'Could not read notification request.']);
+    echo json_encode(['error' => $text('push_read_failed', 'Could not read notification request.')]);
 
     return;
 }
 $scope = is_array($body) ? (string) ($body['scope'] ?? 'current') : 'current';
 if (!in_array($scope, ['current', 'all'], true)) {
     http_response_code(400);
-    echo json_encode(['error' => 'Invalid notification test scope.']);
+    echo json_encode(['error' => $text('push_scope_invalid', 'Invalid notification test scope.')]);
 
     return;
 }
@@ -74,8 +77,8 @@ $allowed = $scope === 'all'
 if (!$allowed) {
     http_response_code(403);
     echo json_encode(['error' => $scope === 'all'
-        ? 'Testing every channel requires an admin login. Open installs can use the server console command push:test.'
-        : 'This account cannot send that notification test.']);
+        ? $text('push_test_all_denied', 'Testing every channel requires an admin login. Open installs can use the server console command push:test.')
+        : $text('push_test_denied', 'This account cannot send that notification test.')]);
 
     return;
 }
@@ -99,7 +102,7 @@ try {
         : null;
     if ($subscription === null) {
         http_response_code(404);
-        echo json_encode(['error' => 'No current notification device was found.']);
+        echo json_encode(['error' => $text('push_no_device', 'No current notification device was found.')]);
 
         return;
     }
@@ -109,7 +112,7 @@ try {
     Log::logException($e);
 
     echo json_encode([
-        'error' => 'Could not send test notification.',
+        'error' => $text('push_test_failed', 'Could not send test notification.'),
         'detail' => Config::isDebug() ? $e->getMessage() : null,
     ]);
 }

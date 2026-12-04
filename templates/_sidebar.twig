@@ -1,19 +1,20 @@
 {% set active_page = layout.page|default('now-playing') %}
 {% set has_nav_count = streams is defined and not is_loading|default(false) %}
 
-<aside class="dashboard-sidebar" id="dashboard-sidebar">
+<aside class="dashboard-sidebar" id="dashboard-sidebar" data-navigation-label="{{ t('navigation.menu') }}">
     <a class="brand" href="/now-playing" aria-label="Jellydash">
         <span class="brand-mark" aria-hidden="true">
             <img src="/assets/img/jellydash_logo.png" alt="">
         </span>
         <span>
             <strong>Jellydash</strong>
-            {% if server_label %}<small>{{ server_label }}</small>{% endif %}
+            {% set subtitle = server_label is null ? t('shell.dashboard_subtitle') : server_label %}
+            {% if subtitle %}<small>{{ subtitle }}</small>{% endif %}
         </span>
     </a>
 
-    <nav class="dashboard-nav" aria-label="Dashboard">
-        <span class="nav-section">Monitor</span>
+    <nav class="dashboard-nav" aria-label="{{ t('navigation.dashboard') }}">
+        <span class="nav-section">{{ t('navigation.monitor') }}</span>
 
         <a class="nav-item {{ active_page == 'now-playing' ? 'is-active' : '' }}" href="/now-playing">
             <span class="nav-icon" aria-hidden="true">
@@ -21,14 +22,14 @@
                     <path d="M6 4v16a1 1 0 0 0 1.524 .852l13 -8a1 1 0 0 0 0 -1.704l-13 -8a1 1 0 0 0 -1.524 .852z"></path>
                 </svg>
             </span>
-            <span>Now Playing</span>
-            <span class="nav-pill {{ has_nav_count ? '' : 'is-loading' }}" data-nav-count>{{ has_nav_count ? streams|length : '' }}</span>
+            <span>{{ t('navigation.now_playing') }}</span>
+            <span class="nav-pill {{ has_nav_count ? '' : 'is-loading' }}" data-nav-count>{{ has_nav_count ? locale_number(streams|length) : '' }}</span>
         </a>
 
         {% if downloads_configured %}
         <a class="nav-item {{ active_page == 'downloads' ? 'is-active' : '' }}" href="/downloads">
             <span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 3v12m-5 -5l5 5l5 -5M4 16v4h16v-4"></path></svg></span>
-            <span>Downloads</span>
+            <span>{{ t('navigation.downloads') }}</span>
         </a>
         {% endif %}
 
@@ -58,7 +59,7 @@
                     <path d="M17 3.34a10 10 0 1 1 -14.995 8.984l-.005 -.324l.005 -.324a10 10 0 0 1 14.995 -8.336zm-5 2.66a1 1 0 0 0 -.993 .883l-.007 .117v5l.009 .131a1 1 0 0 0 .197 .477l.087 .1l3 3l.094 .082a1 1 0 0 0 1.226 0l.094 -.083l.083 -.094a1 1 0 0 0 0 -1.226l-.083 -.094l-2.707 -2.708v-4.585l-.007 -.117a1 1 0 0 0 -.993 -.883z"></path>
                 </svg>
             </span>
-            <span>History</span>
+            <span>{{ t('navigation.history') }}</span>
         </a>
 
         <a class="nav-item {{ active_page == 'statistics' ? 'is-active' : '' }}" href="/statistics">
@@ -68,7 +69,7 @@
                     <path d="M14 3.5v5.5a1 1 0 0 0 1 1h5.5a1 1 0 0 0 .943 -1.332a10 10 0 0 0 -6.11 -6.111a1 1 0 0 0 -1.333 .943z"></path>
                 </svg>
             </span>
-            <span>Statistics</span>
+            <span>{{ t('navigation.statistics') }}</span>
         </a>
 
         <a class="nav-item {{ active_page == 'libraries' ? 'is-active' : '' }}" href="/libraries">
@@ -78,12 +79,12 @@
                     <path d="M3.517 6.391a1 1 0 0 1 .99 1.738c-.313 .178 -.506 .51 -.507 .868v10c0 .548 .452 1 1 1h10c.284 0 .405 -.088 .626 -.486a1 1 0 0 1 1.748 .972c-.546 .98 -1.28 1.514 -2.374 1.514h-10c-1.652 0 -3 -1.348 -3 -3v-10.002a3 3 0 0 1 1.517 -2.605"></path>
                 </svg>
             </span>
-            <span>Libraries</span>
+            <span>{{ t('navigation.libraries') }}</span>
         </a>
         {% if server_activity_allowed %}
         <a class="nav-item {{ active_page == 'server-activity' ? 'is-active' : '' }}" href="/server-activity">
             <span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M3 12h4l3 -7l4 14l3 -7h4"></path></svg></span>
-            <span>Server Activity</span>
+            <span>{{ t('navigation.server_activity') }}</span>
         </a>
         {% endif %}
     </nav>
@@ -91,10 +92,10 @@
     <div class="sidebar-spacer"></div>
 
     {% if show_server_stats %}
-        <section class="server-card" aria-label="Server status" data-server-card>
+        <section class="server-card" aria-label="{{ t('navigation.server_status') }}" data-server-card>
             <div class="server-card-header">
-                <span>Server</span>
-                <strong><span class="status-dot"></span><span data-server-status>Checking</span></strong>
+                <span>{{ t('navigation.server') }}</span>
+                <strong><span class="status-dot"></span><span data-server-status>{{ t('shell.checking') }}</span></strong>
             </div>
             <div class="server-meter">
                 <span>CPU</span>
@@ -118,30 +119,31 @@
                 </svg>
             </span>
             <span>
-                <strong>Notifications</strong>
-                <small data-push-state>Off</small>
+                <strong>{{ t('navigation.notifications') }}</strong>
+                <small data-push-state>{{ t('shell.off') }}</small>
             </span>
         </button>
     {% endif %}
 
     <div class="sidebar-settings" data-update-status data-app-version="{{ app_version }}">
-        <a class="settings-row" href="/settings#system-status" aria-label="System status, checking" data-system-status-nav>
+        <a class="settings-row" href="/settings#system-status" aria-label="{{ t('shell.system_checking') }}" data-system-status-nav>
             <span class="settings-icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24" role="img" focusable="false"><path d="M3 12h4l2 -7l4 14l2 -7h6"></path></svg>
             </span>
             <span>
-                <strong>System status</strong>
-                <small class="system-status-nav-state"><i class="is-unknown" data-system-status-nav-dot aria-hidden="true"></i><span data-system-status-nav-label>Checking</span></small>
+                <strong>{{ t('navigation.system_status') }}</strong>
+                <small class="system-status-nav-state"><i class="is-unknown" data-system-status-nav-dot aria-hidden="true"></i><span data-system-status-nav-label>{{ t('shell.checking') }}</span></small>
             </span>
         </a>
-        <a class="settings-row {{ active_page == 'settings' ? 'is-active' : '' }}" data-external-review-nav href="/settings{{ layout.poster_review_count|default(0) > 0 ? '#external-poster-review' : '' }}" aria-label="Settings{{ layout.poster_review_count|default(0) > 0 ? ', posters need review' : '' }}">
+        {% set review_count = layout.poster_review_count|default(0) %}
+        <a class="settings-row {{ active_page == 'settings' ? 'is-active' : '' }}" data-external-review-nav href="/settings{{ review_count > 0 ? '#external-poster-review' : '' }}" aria-label="{{ t(review_count > 0 ? 'shell.settings_poster_warning' : 'navigation.settings') }}">
             <span class="settings-icon" aria-hidden="true">
                 <svg class="icon-filled" viewBox="0 0 24 24" role="img" focusable="false">
                     <path d="M14.647 4.081a.724 .724 0 0 0 1.08 .448c2.439 -1.485 5.23 1.305 3.745 3.744a.724 .724 0 0 0 .447 1.08c2.775 .673 2.775 4.62 0 5.294a.724 .724 0 0 0 -.448 1.08c1.485 2.439 -1.305 5.23 -3.744 3.745a.724 .724 0 0 0 -1.08 .447c-.673 2.775 -4.62 2.775 -5.294 0a.724 .724 0 0 0 -1.08 -.448c-2.439 1.485 -5.23 -1.305 -3.745 -3.744a.724 .724 0 0 0 -.447 -1.08c-2.775 -.673 -2.775 -4.62 0 -5.294a.724 .724 0 0 0 .448 -1.08c-1.485 -2.439 1.305 -5.23 3.744 -3.745a.722 .722 0 0 0 1.08 -.447c.673 -2.775 4.62 -2.775 5.294 0zm-2.647 4.919a3 3 0 1 0 0 6a3 3 0 0 0 0 -6"></path>
                 </svg>
             </span>
             <span>
-                <strong>Settings <span class="poster-review-badge" data-external-review-badge aria-label="{{ layout.poster_review_count|default(0) }} poster matches to review"{{ layout.poster_review_count|default(0) > 0 ? '' : ' hidden' }}>{{ layout.poster_review_count|default(0) }}</span></strong>
+                <strong>{{ t('navigation.settings') }} <span class="poster-review-badge" data-external-review-badge aria-label="{{ t('shell.poster_review_count', {count: review_count}) }}"{{ review_count > 0 ? '' : ' hidden' }}>{{ locale_number(review_count) }}</span></strong>
                 <small>Jellydash v{{ app_version }}</small>
             </span>
         </a>
@@ -149,21 +151,26 @@
             <svg class="icon-filled" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
                 <path d="M20 16a1 1 0 0 1 1 1v2a3 3 0 0 1 -3 3h-12a3 3 0 0 1 -3 -3v-2a1 1 0 0 1 2 0v2a1 1 0 0 0 1 1h12a1 1 0 0 0 1 -1v-2a1 1 0 0 1 1 -1m-8 -13a1 1 0 0 1 1 1v9.585l3.293 -3.292a1 1 0 0 1 1.414 1.414l-5 5a1 1 0 0 1 -.09 .08l.09 -.08a1 1 0 0 1 -.674 .292l-.033 .001h-.032l-.054 -.004l.086 .004a1 1 0 0 1 -.617 -.213a1 1 0 0 1 -.09 -.08l-5 -5a1 1 0 0 1 1.414 -1.414l3.293 3.292v-9.585a1 1 0 0 1 1 -1"></path>
             </svg>
-            <span>Update available</span>
+            <span>{{ t('shell.update_available') }}</span>
         </a>
         <span class="update-status update-status-current" data-update-current hidden>
             <svg class="icon-filled" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
                 <path d="M17 3.34a10 10 0 1 1 -14.995 8.984l-.005 -.324l.005 -.324a10 10 0 0 1 14.995 -8.336zm-1.293 5.953a1 1 0 0 0 -1.32 -.083l-.094 .083l-3.293 3.292l-1.293 -1.292l-.094 -.083a1 1 0 0 0 -1.403 1.403l.083 .094l2 2l.094 .083a1 1 0 0 0 1.226 0l.094 -.083l4 -4l.083 -.094a1 1 0 0 0 -.083 -1.32z"></path>
             </svg>
-            <span>You're on the latest release</span>
+            <span>{{ t('shell.update_current') }}</span>
         </span>
         <button class="update-status update-status-changes" type="button" data-release-changes hidden>
             <svg class="icon-filled" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
                 <path d="M21.5 5.134a1 1 0 0 1 .493 .748l.007 .118v13a1 1 0 0 1 -1.5 .866a8 8 0 0 0 -7.5 -.266v-15.174a10 10 0 0 1 8.5 .708m-10.5 -.707l.001 15.174a8 8 0 0 0 -7.234 .117l-.327 .18l-.103 .044l-.049 .016l-.11 .026l-.061 .01l-.117 .006h-.042l-.11 -.012l-.077 -.014l-.108 -.032l-.126 -.056l-.095 -.056l-.089 -.067l-.06 -.056l-.073 -.082l-.064 -.089l-.022 -.036l-.032 -.06l-.044 -.103l-.016 -.049l-.026 -.11l-.01 -.061l-.004 -.049l-.002 -13.068a1 1 0 0 1 .5 -.866a10 10 0 0 1 8.5 -.707"></path>
             </svg>
-            <span data-release-changes-label>See changes</span>
+            <span data-release-changes-label>{{ t('shell.see_changes') }}</span>
         </button>
     </div>
+
+    {% set language_return_page = layout.language_return_page|default(active_page) %}
+    {% if language_return_page in ['now-playing', 'settings', 'history', 'libraries', 'statistics', 'statistics-recap', 'server-activity', 'jellyseerr', 'downloads'] %}
+        {% include '_language_picker.twig' with {language_return_page: language_return_page} %}
+    {% endif %}
 
     {% if layout.user %}
         <form class="logout-form" action="?auth=logout" method="post">
@@ -177,7 +184,7 @@
                     </svg>
                 </span>
                 <span>
-                    <strong>Sign out</strong>
+                    <strong>{{ t('navigation.sign_out') }}</strong>
                     <small>{{ layout.user.name|default(layout.user.username) }}</small>
                 </span>
             </button>

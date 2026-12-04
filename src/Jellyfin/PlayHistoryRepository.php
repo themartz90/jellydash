@@ -1637,7 +1637,7 @@ final class PlayHistoryRepository implements LibraryHistorySource
         }
         ksort($clients, SORT_STRING);
 
-        return array_keys($clients);
+        return array_map('strval', array_keys($clients));
     }
 
     private function ensureSchema(): void

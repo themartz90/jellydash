@@ -1,0 +1,498 @@
+[
+  {
+    "key": "recap.title",
+    "status": "draft",
+    "text": "Měsíční souhrn",
+    "source": "sha256:b272cec3b3db86529062b33bc13952c4c72d632f8527cefefe8b4a5f20d8dff4"
+  },
+  {
+    "key": "recap.subtitle",
+    "status": "draft",
+    "text": "Vaše sledování měsíc po měsíci.",
+    "source": "sha256:8c82b21439cf4686013b2f38baa55ace5fd9b5f3b5a1f28d88dd4ad2635b3a46"
+  },
+  {
+    "key": "recap.completed_month",
+    "status": "draft",
+    "text": "Ukončený měsíc",
+    "source": "sha256:92b6fbd5c38e1779bee4942c052dd71a15bc36628bc2910551498177d309bc35"
+  },
+  {
+    "key": "recap.viewing_activity",
+    "status": "draft",
+    "text": "Aktivita sledování",
+    "source": "sha256:ff751a22cc8860720ccb8ba19366bf65a99fbc10892da7bedc0510fadf021059"
+  },
+  {
+    "key": "recap.show_recap",
+    "status": "draft",
+    "text": "Zobrazit souhrn",
+    "source": "sha256:79321199817a381e4f2b7c8a2a8effd4911c9587b129f24e0c22fd94fe2e0890"
+  },
+  {
+    "key": "recap.export_png",
+    "status": "draft",
+    "text": "Exportovat PNG",
+    "source": "sha256:a45b1d63a80135fde449d84c47a6d318925cc146e4b605b43003df6658d46b57"
+  },
+  {
+    "key": "recap.empty_title",
+    "status": "draft",
+    "text": "Pro tento měsíc není žádná historie sledování",
+    "source": "sha256:0be116a7887d24f17f7b3adf22415465691e593f61d1ee7796fc4eed46a8e46e"
+  },
+  {
+    "key": "recap.empty_qualifier",
+    "status": "draft",
+    "text": "Prázdná historie neříká, zda se něco sledovalo.",
+    "source": "sha256:db5bac24e6e5a321e746c0b8d477552c8439d3b47c23d03b04b8a1bccb744f0c"
+  },
+  {
+    "key": "recap.recorded_history",
+    "status": "draft",
+    "text": "Zaznamenaná historie",
+    "source": "sha256:4bbb679cf1f8ed22fc7472f0daff7b89ee364f1ac26e3c863eb02bf18063c977"
+  },
+  {
+    "key": "recap.watch_time",
+    "status": "draft",
+    "text": "doba sledování",
+    "source": "sha256:f8101bb549e73796c34dc352bcd8ad379cda88b9f20f92898017838fe470a3d4"
+  },
+  {
+    "key": "recap.watch_with_estimates",
+    "status": "draft",
+    "text": "doba sledování včetně odhadů",
+    "source": "sha256:eb6af8a3a9f113ca75edac2d084c5b873617b25f9a9c1def469524cd3f050113"
+  },
+  {
+    "key": "recap.plays",
+    "status": "draft",
+    "text": "Přehrání",
+    "source": "sha256:17785c23940c7456d3166350bfd9aa8656605503b9accc5218e06c6ace30446e"
+  },
+  {
+    "key": "recap.movies_series",
+    "status": "draft",
+    "text": "Filmy a seriály",
+    "source": "sha256:cc921f496d15d86855fcb1da9aa6e6414765133649889dee44b55000f52585fb"
+  },
+  {
+    "key": "recap.active_days",
+    "status": "draft",
+    "text": "Aktivní dny",
+    "source": "sha256:133db90333a0aae06c78deca82dc5b9c97a639232e7f13184b317ded5ca1842b"
+  },
+  {
+    "key": "recap.most_watched_titles",
+    "status": "draft",
+    "text": "Nejsledovanější tituly podle doby sledování",
+    "source": "sha256:7bd163df2732fabad71e71cef28f3f8ed5623be32fa4e4419efe26b29b57623c"
+  },
+  {
+    "key": "recap.most_watched",
+    "status": "draft",
+    "text": "Nejsledovanější",
+    "source": "sha256:55d447cbf6b03614a1386080df0d872429918408f738be60e759d9dcce2d3680"
+  },
+  {
+    "key": "recap.movies_series_watched",
+    "status": "draft",
+    "text": "Sledované filmy a seriály",
+    "source": "sha256:c96e5d21e33d36de885ed7c423d43c9532ba56daa7e23e6bd2f35b19362916c6"
+  },
+  {
+    "key": "recap.ranked_watch_time",
+    "status": "draft",
+    "text": "Seřazeno podle doby sledování",
+    "source": "sha256:efc64a9bf1df4aef197452b090ff0b3ec9e4bc4a594ef21db2aa56632243fd0f"
+  },
+  {
+    "key": "recap.movies",
+    "status": "draft",
+    "text": "Filmy",
+    "source": "sha256:88c42675b498ca23fd09931ad9c0995f971f69d2cac1dd071c4af3c830e5d57b"
+  },
+  {
+    "key": "recap.series",
+    "status": "draft",
+    "text": "Seriály",
+    "source": "sha256:c27f91b215639bb550b672f79a10d67f9db022b13a5d3d792aafcb90110644be"
+  },
+  {
+    "key": "recap.no_movies",
+    "status": "draft",
+    "text": "Za tento měsíc nejsou žádné filmy k zobrazení.",
+    "source": "sha256:6dff54602cd3d815b3ec6a1c501b379d082203da93a13ed3449e089687464a9b"
+  },
+  {
+    "key": "recap.no_series",
+    "status": "draft",
+    "text": "Za tento měsíc nejsou žádné seriály k zobrazení.",
+    "source": "sha256:07a0fdecf295245301c270bf60507e5c31a0b0820af7b0979ec0ce34a8254fe6"
+  },
+  {
+    "key": "recap.activity_month",
+    "status": "draft",
+    "text": "Sledování v průběhu měsíce",
+    "source": "sha256:0b6d0eb10a10c844457c18f94cc830b2db014819f13030258f687804ae700950"
+  },
+  {
+    "key": "recap.daily_watch_time",
+    "status": "draft",
+    "text": "Denní doba sledování",
+    "source": "sha256:c5bf85e154f993c1157e2dbf9136ed604cfd27bab5eb66fdf47cb62a6fdf5e1c"
+  },
+  {
+    "key": "recap.no_recorded_viewing",
+    "status": "draft",
+    "text": "Žádné zaznamenané sledování",
+    "source": "sha256:38682cd73fd3b9cc1eb08ee8d65da11821ce5e63447bde7fc65192df8fffcc6c"
+  },
+  {
+    "key": "recap.day_details",
+    "status": "draft",
+    "text": "Podrobnosti dne",
+    "source": "sha256:2c880a05e1c8eb11ca18aa4bdc07324ab16d946781813207e89dadafb963bbb5"
+  },
+  {
+    "key": "recap.choose_day",
+    "status": "draft",
+    "text": "Vybrat den",
+    "source": "sha256:7189b5b36971772257c42b5e0006abbd87c142b110e37405a030a2a337507cb9"
+  },
+  {
+    "key": "recap.select_day_help",
+    "status": "draft",
+    "text": "Vyberte den pro zobrazení doby sledování a historie.",
+    "source": "sha256:5bb20f7462ec1db785c41d320b45c32d24deec0b02246bd19074dad4629567dc"
+  },
+  {
+    "key": "recap.close_day_history",
+    "status": "draft",
+    "text": "Zavřít historii tohoto dne",
+    "source": "sha256:f11eef63bbbc95b296d78f51cafd404cbb633d940640ea5d6d19d48e12edfd20"
+  },
+  {
+    "key": "recap.load_more",
+    "status": "draft",
+    "text": "Načíst další",
+    "source": "sha256:cbc8a44ae9a032d2e3e02c7115ee599dd079ae6141d30fa4bcb3619170482f15"
+  },
+  {
+    "key": "recap.try_again",
+    "status": "draft",
+    "text": "Zkusit znovu",
+    "source": "sha256:e706f0b3f73f251fcd4fdc32faa26e00b26ba928b96446079700cf05d5cd6bcd"
+  },
+  {
+    "key": "recap.busiest_day",
+    "status": "draft",
+    "text": "Nejaktivnější den",
+    "source": "sha256:79337157961f13c287568dd4a1f0dc664879b62abc98eae6ccf3a9424b68df95"
+  },
+  {
+    "key": "recap.who_watching",
+    "status": "draft",
+    "text": "Kdo sledoval",
+    "source": "sha256:4280e1b6aef09d84ab6f4f52c87025fb9c0d136e0004e9b48b497ccb46bfcddf"
+  },
+  {
+    "key": "recap.close_preview",
+    "status": "draft",
+    "text": "Zavřít náhled obrázku souhrnu",
+    "source": "sha256:a067c4034eee02e9eb250649695649783f975472a2cb19a39f6b552020cb2ed8"
+  },
+  {
+    "key": "recap.image",
+    "status": "draft",
+    "text": "Obrázek souhrnu",
+    "source": "sha256:23e9cc4aacc18a4aa45e4cd03074f66e364c478f4b85dd6834dc124a9ce9de73"
+  },
+  {
+    "key": "recap.preparing_preview",
+    "status": "draft",
+    "text": "Připravuje se náhled…",
+    "source": "sha256:cc29c0963e9d15a6ddcaebc13877895a2cc35ec480c76650841257052919ca23"
+  },
+  {
+    "key": "recap.download_png",
+    "status": "draft",
+    "text": "Stáhnout PNG",
+    "source": "sha256:fd5b3bd1bc3fc8a7bac76ea2df9f3cb48378f635376d54fa344a36b6d78efee4"
+  },
+  {
+    "key": "recap.share",
+    "status": "draft",
+    "text": "Sdílet",
+    "source": "sha256:f17b24d1efdbbbe4b1806d40d87b31a5751213149df27863a8bee39a70fe07e0"
+  },
+  {
+    "key": "recap.close",
+    "status": "draft",
+    "text": "Zavřít",
+    "source": "sha256:887f862350b332fd411d935d832265fe4c5bbf7e48460bb41003765974f03d4d"
+  },
+  {
+    "key": "recap.no_ranked_titles",
+    "status": "draft",
+    "text": "Za tento měsíc nejsou žádné filmy ani seriály k seřazení.",
+    "source": "sha256:4049e227f070bfed75deeb1b2d6faf602eaca2218d797215b0fa42ae9525727d"
+  },
+  {
+    "key": "recap.png_footer",
+    "status": "draft",
+    "text": "Zaznamenaná historie · Jellydash",
+    "source": "sha256:5935cf140c29e1c0df3a310f778d147a70d88b0e129dfdfba94e9d20e7abcd2a"
+  },
+  {
+    "key": "recap.cover_title",
+    "status": "draft",
+    "text": "{month} na obrazovce.",
+    "source": "sha256:05bd65b8342d3e4da4bc672ac7f8119ea7be2595cfd0663e521ccdb78eb99325"
+  },
+  {
+    "key": "recap.empty_month",
+    "status": "draft",
+    "text": "Za {month} nejsou zaznamenána žádná přehrání. Pro zobrazení souhrnu vyberte jiný měsíc.",
+    "source": "sha256:ea1b0a2c308b63942b3cc1f6fc8de449d5946b0789319d2b99b9a695fa4fdd4b"
+  },
+  {
+    "key": "recap.empty_viewer",
+    "status": "draft",
+    "text": "Za {month} nejsou zaznamenána žádná přehrání uživatele {viewer}. Pro zobrazení souhrnu vyberte jiný měsíc.",
+    "source": "sha256:2892b03eafa31162071c253a3d5b5b1cdc32b59c69b781ee6509174cef75304b"
+  },
+  {
+    "key": "recap.daily_viewing",
+    "status": "draft",
+    "text": "Denní sledování za {month}",
+    "source": "sha256:718e405ad59266374df2962098503c0ce89abbd438610d56d8116ee4412e9920"
+  },
+  {
+    "key": "recap.poster_alt",
+    "status": "draft",
+    "text": "Plakát: {title}",
+    "source": "sha256:555f591035c54957c1e62e878baecba6a408e26cb2b86b5371a1115ae8c46da8"
+  },
+  {
+    "key": "recap.viewing_by",
+    "status": "draft",
+    "text": "Sledování uživatele {viewer}",
+    "source": "sha256:0e71e8d751b7e4bc1a857e1550e3bef6af2d1fbaf7194106b0775293962b87cd"
+  },
+  {
+    "key": "recap.estimated_part",
+    "status": "draft",
+    "text": "Z celkové doby připadá {duration} na odhadované sledování.",
+    "source": "sha256:6453ea892047ef31c3d11653f7d044e0d59b442be81a881a53ea7ef5ec52281b"
+  },
+  {
+    "key": "recap.preview_alt",
+    "status": "draft",
+    "text": "Náhled obrázku souhrnu za {month}",
+    "source": "sha256:82455742ef6f9b47f8fbb604d6438d1c0195c83e6ae8d3e18afb4a121282a2c5"
+  },
+  {
+    "key": "recap.dates_timezone",
+    "status": "draft",
+    "text": "Data používají časové pásmo {timezone}. Přehrání se počítají ke dni, kdy začala, včetně opakovaných přehrání.",
+    "source": "sha256:f501ac43646a3657afa1cd86d3cfcadb7da744f222ca1866112c69bbf002eb53"
+  },
+  {
+    "key": "recap.png_kicker",
+    "status": "draft",
+    "text": "JELLYDASH · MĚSÍČNÍ SOUHRN {year}",
+    "source": "sha256:fa2644cbdb54dec260a4c6d3584c65a8c680be515ecbcf8e94a68effd9ebb4eb"
+  },
+  {
+    "key": "recap.duration_viewing",
+    "status": "draft",
+    "text": "Doba sledování: {duration}",
+    "source": "sha256:40a3da74c8df3733b6aa983bd8a4552d1bd98789c68b7affa907448879291524"
+  },
+  {
+    "key": "recap.watch_share",
+    "status": "draft",
+    "text": "{plays} · {percent} % doby sledování",
+    "source": "sha256:c678efa1fed14525b397dd0ce86e4b532306cfbbf357f7ace57a9e4683c7d4dc"
+  },
+  {
+    "key": "recap.estimated_label",
+    "status": "draft",
+    "text": "Odhad: {duration}",
+    "source": "sha256:b18e200acf3a5d01f9ff2d5b201dbe8a4fa1b32a3d771f24b9fa1088125f7607"
+  },
+  {
+    "key": "recap.play_count",
+    "status": "draft",
+    "forms": {
+      "one": "{count} přehrání",
+      "few": "{count} přehrání",
+      "many": "{count} přehrání",
+      "other": "{count} přehrání"
+    },
+    "source": "sha256:963dcb5af17ca2ab419a1cabec976aba6202cff9844f0258da776f777762b6fc"
+  },
+  {
+    "key": "recap.title_count",
+    "status": "draft",
+    "forms": {
+      "one": "{count} titul",
+      "few": "{count} tituly",
+      "many": "{count} titulu",
+      "other": "{count} titulů"
+    },
+    "source": "sha256:a2cc611be4185559b3ee76e870e30a6606968475878b1669132637c81bb0aa01"
+  },
+  {
+    "key": "recap.top_viewers",
+    "status": "draft",
+    "text": "Nejaktivnější diváci",
+    "source": "sha256:830f8aced0ca324874c6ddd0b3ec7ce7401c129ee600e1ecdfe6a96bffaf5d6b"
+  },
+  {
+    "key": "recap.no_day_plays",
+    "status": "draft",
+    "text": "Pro tento den nejsou žádná přehrání k zobrazení.",
+    "source": "sha256:062026f65dc06387df6c5ac7d1531b33cb879885c6ee6f9538cd9f168d0478f8"
+  },
+  {
+    "key": "recap.loading_history",
+    "status": "draft",
+    "text": "Načítá se historie…",
+    "source": "sha256:f88c7b94aac0f7f9234cae2760c38c48373d0d8cf5dfc4ae7ff004b0eefdb116"
+  },
+  {
+    "key": "recap.loading_more",
+    "status": "draft",
+    "text": "Načítají se další záznamy…",
+    "source": "sha256:62e5718e9c3d36ab6554eb8552c4b00fda6f1d95d999f9204fe6258af30ef3e5"
+  },
+  {
+    "key": "recap.day_load_error",
+    "status": "draft",
+    "text": "Historii tohoto dne se nepodařilo načíst.",
+    "source": "sha256:12b185f0fc3a52e197867fac2e5b24fae36d8e1d83eb625954491b556b7b7813"
+  },
+  {
+    "key": "recap.image_error",
+    "status": "draft",
+    "text": "Obrázek se nepodařilo vytvořit. Zavřete toto okno a zkuste to znovu.",
+    "source": "sha256:f907628b04d85fd9c0d4b1a6845a7079de6f316997892930cfd0d2b6f016b7b4"
+  },
+  {
+    "key": "recap.all_viewers",
+    "status": "draft",
+    "text": "Všichni diváci",
+    "source": "sha256:fa999715b4ae3d7603bf5b74ab1f4db273be981646b8c7609d6a3b4c757968d1"
+  },
+  {
+    "key": "recap.ranking_excluded",
+    "status": "draft",
+    "text": "Žebříčky filmů a seriálů nezahrnují knihovny vyloučené ve statistikách.",
+    "source": "sha256:849bd77905369a8e51f6014849a0cfcb46523d1e7195518fe8b47039bfae5a07"
+  },
+  {
+    "key": "recap.unknown_title",
+    "status": "draft",
+    "text": "Neznámý titul",
+    "source": "sha256:81da33f86c4696e74c7d2a8e84bb7627aab56270ea2e367ddfd22adac6bd0abf"
+  },
+  {
+    "key": "recap.unknown_series",
+    "status": "draft",
+    "text": "Neznámý seriál",
+    "source": "sha256:c64050fc58021d5d09362963ea3ffed6e5d9e3694c5ab12e22f163c0e4ec6950"
+  },
+  {
+    "key": "recap.untitled_movie",
+    "status": "draft",
+    "text": "Film bez názvu",
+    "source": "sha256:a74e68ab9e3e3b52f9cb8e2af41604028bdf2c3ceedacb15d724f1223db8bd22"
+  },
+  {
+    "key": "recap.coverage",
+    "status": "draft",
+    "text": "Vychází ze zaznamenaných přehrání za {month}. Dny bez záznamů znamenají, že nebylo zaznamenáno žádné sledování; nedokazují, že se nic nesledovalo.",
+    "source": "sha256:c44a69ff94b92f3f27ffaffabf4751889f904b22fad03006792ab75e0b276434"
+  },
+  {
+    "key": "recap.ranking_other",
+    "status": "draft",
+    "text": "Doba {duration} u hudby a dalších médií je zahrnuta do celkových hodnot, ale ne do těchto žebříčků.",
+    "source": "sha256:c0ebf49099c07e4f2adad51a4e1aad43e62a0a1f5a2f9e76f710682bc6f836e1"
+  },
+  {
+    "key": "recap.export_summary_viewers",
+    "status": "draft",
+    "text": "{month} · {scope}. Až 3 diváci podle doby sledování. PNG 1080 × 1350.",
+    "source": "sha256:188f567cf6a2e67eddc3ab1695276a34e157b6a6b5644381244fd81fce0b0d74"
+  },
+  {
+    "key": "recap.export_summary_titles",
+    "status": "draft",
+    "text": "{month} · {scope}. Až 3 diváci a 3 filmy nebo seriály podle doby sledování. PNG 1080 × 1350.",
+    "source": "sha256:2216b0e04c60ead414013a1c7db4e1e583a8ff9b978483a77be8991923b86ea2"
+  },
+  {
+    "key": "recap.share_title",
+    "status": "draft",
+    "text": "Souhrn za {month} {year}",
+    "source": "sha256:93e64e704b3e61ee5f5c4b6c67d534b3fb157342ad11d29ba5c841c7ae3db773"
+  },
+  {
+    "key": "recap.estimated_short",
+    "status": "draft",
+    "text": "odhad",
+    "source": "sha256:1e9c1c5f98cd658d012dc559ccee8dae9b5edf9147cd75230e90ed828d6eea12"
+  },
+  {
+    "key": "recap.invalid_month",
+    "status": "draft",
+    "text": "Vyberte ukončený měsíc.",
+    "source": "sha256:61d22aa4e5385772c53d59bc854599b21489522b5ee01b3921451b6f337a4064"
+  },
+  {
+    "key": "recap.invalid_day",
+    "status": "draft",
+    "text": "Vyberte den ve zvoleném měsíci.",
+    "source": "sha256:46e9020ba3e7047af394d5c968622511cffe6336f06c9b1511c409b26dea51b1"
+  },
+  {
+    "key": "recap.invalid_page",
+    "status": "draft",
+    "text": "Vyberte platnou stránku.",
+    "source": "sha256:f5d56e0411eabf85bea3f08608af5c2336f26557feea12bb0af3d9ece94df4fb"
+  },
+  {
+    "key": "recap.invalid_viewer",
+    "status": "draft",
+    "text": "Vyberte platného diváka.",
+    "source": "sha256:967a91008fad1c92005a56c218bd37183653e7fe82b83b0f35d6f6938759c398"
+  },
+  {
+    "key": "recap.invalid_method",
+    "status": "draft",
+    "text": "Pro načtení dne měsíčního souhrnu použijte metodu GET.",
+    "source": "sha256:7b507f3a534c0cede2f6c4a5a5d9cae576b7f666e49987b349c107279254b410"
+  },
+  {
+    "key": "recap.auth_expired",
+    "status": "draft",
+    "text": "Platnost přihlášení vypršela. Přihlaste se znovu.",
+    "source": "sha256:e10d4171ff1b75e251d757ada78f7a8591d4f7f1f8804127e7ea6e76849a86fc"
+  },
+  {
+    "key": "recap.offline",
+    "status": "draft",
+    "text": "Historii tohoto dne se nepodařilo načíst. Zkontrolujte připojení a zkuste to znovu.",
+    "source": "sha256:995d4969e4988f870a97ceddad0bcf1b4c0a5a9576fb566b4e8ef7a96549fe04"
+  },
+  {
+      "key": "recap.unknown_viewer",
+      "status": "draft",
+      "text": "Neznámý divák",
+      "source": "sha256:40d5fa856cc839b5820fb06f373ea17706eed87d1d8f024b327a08c1fe6ba6b3"
+  }
+]

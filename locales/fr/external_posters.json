@@ -1,0 +1,586 @@
+[
+  {
+    "key": "external_posters.settings_posters_need_review",
+    "status": "draft",
+    "text": "Paramètres, affiches à vérifier",
+    "source": "sha256:239dd8d6e30c11156cd63f849fa045a9e46e8cffd7b19f8e586d52e0bd5b9668"
+  },
+  {
+    "key": "external_posters.settings",
+    "status": "draft",
+    "text": "Paramètres",
+    "source": "sha256:d08e74e04b50d83aa4d39e96b74c2b0d71a4756c2a7f74e73ba60b1a519032f9"
+  },
+  {
+    "key": "external_posters.movie",
+    "status": "draft",
+    "text": "Film",
+    "source": "sha256:141ed384f06b7488616162228e04929965172550c71cff5e4379709f8bdf50af"
+  },
+  {
+    "key": "external_posters.online_poster_status_could_not_be_read",
+    "status": "draft",
+    "text": "Impossible de lire l’état des affiches en ligne.",
+    "source": "sha256:ef19a10c104ba8c1dbe98d3ebfcc52f69512923fa984d6dcb76e55260c6fcbeb"
+  },
+  {
+    "key": "external_posters.the_online_poster_request_failed",
+    "status": "draft",
+    "text": "La demande d’affiche en ligne a échoué.",
+    "source": "sha256:6447d82c4fef0bf5be74ad767f5487e20cf36cd46c4b6c4f8a74e62f2d1175df"
+  },
+  {
+    "key": "external_posters.jellyfin_identity_changed_online_recovery_is_paused",
+    "status": "draft",
+    "text": "L’identité Jellyfin a changé. La récupération en ligne est en pause jusqu’à la vérification de la connexion.",
+    "source": "sha256:94ab19ba4164f19fa20bee4fef57a5c008e9d21d6a2259be32d86ecaee67d723"
+  },
+  {
+    "key": "external_posters.jellyfin_could_not_be_reached_saved_online",
+    "status": "draft",
+    "text": "Jellyfin était inaccessible. Les affiches en ligne enregistrées sont conservées.",
+    "source": "sha256:f4a470ca29e406a5dcaf3c1eb7f8cd929fedbfffbaef27cfcb671696a5ba8f8a"
+  },
+  {
+    "key": "external_posters.the_online_metadata_provider_is_unavailable_you",
+    "status": "draft",
+    "text": "Le fournisseur de métadonnées en ligne est indisponible. Vous pourrez réessayer plus tard.",
+    "source": "sha256:e2edc4f2cb2c2974c4a2c2d525d79a4b367771870e38ba1d9cdcb3c396183732"
+  },
+  {
+    "key": "external_posters.the_storage_limit_prevented_new_saves_existing",
+    "status": "draft",
+    "text": "La limite de stockage a empêché de nouveaux enregistrements. Les affiches déjà enregistrées sont conservées.",
+    "source": "sha256:a7fb72088949e66ef90c9ec3029b989797767d152fca7020896d07d72f9f978c"
+  },
+  {
+    "key": "external_posters.online_poster_recovery_reported_an_operational_issue",
+    "status": "draft",
+    "text": "La récupération des affiches en ligne a signalé un problème de fonctionnement. Les copies enregistrées sont conservées.",
+    "source": "sha256:1d1250e1241c9d0687666cec987364f6eb0a478e93e8e594e0651d60cea1aad3"
+  },
+  {
+    "key": "external_posters.older_history_still_needs_a_server_identity",
+    "status": "draft",
+    "text": "L’ancien historique nécessite une vérification de l’identité du serveur avant de pouvoir être utilisé pour la récupération en ligne.",
+    "source": "sha256:0cf00f530c1eee77977ecac93c950601b108181e69cc34b1891532850055b33f"
+  },
+  {
+    "key": "external_posters.review_existing_saved_posters",
+    "status": "draft",
+    "text": "Vérifier les affiches enregistrées existantes",
+    "source": "sha256:412d48e31096f7abd3bc395df9f534cf37e5b93fe556a4dd50d9b15700118aeb"
+  },
+  {
+    "key": "external_posters.online_recovery_is_off_saved_online_posters",
+    "status": "draft",
+    "text": "La récupération en ligne est désactivée. Les affiches enregistrées restent disponibles jusqu’à leur suppression ou expiration. Aucune nouvelle demande ne sera envoyée au fournisseur.",
+    "source": "sha256:7a2647f27509611bcd3715d963bc7e4d8eca013d51814389e6a58ff55df8d208"
+  },
+  {
+    "key": "external_posters.untitled_media",
+    "status": "draft",
+    "text": "Média sans titre",
+    "source": "sha256:52f2bcdf0600dc0944ae80fe2edb136f8c1a3b9a16c754d5b502f7f009301a7c"
+  },
+  {
+    "key": "external_posters.tv_series",
+    "status": "draft",
+    "text": "Série",
+    "source": "sha256:d010bb228840c418a1716b340e7d2a9cfcd210c9fcb8aace428f19e219d36d2a"
+  },
+  {
+    "key": "external_posters.skipped_for_7_days_this_choice_is",
+    "status": "draft",
+    "text": "Ignoré pendant 7 jours. Ce choix est partagé entre les responsables.",
+    "source": "sha256:e86b683048ed2d795cc449ee18dec09439469120902e30fda43a19959f008d40"
+  },
+  {
+    "key": "external_posters.choose_the_history_items_for_this_match",
+    "status": "draft",
+    "text": "Choisissez les éléments d’historique pour cette correspondance",
+    "source": "sha256:17a8b2e7fff1f966bbef059388ecc7839348efcc0cb3d8e462dedd2ab1f7ec3b"
+  },
+  {
+    "key": "external_posters.affected_history_item",
+    "status": "draft",
+    "text": "Élément d’historique concerné",
+    "source": "sha256:389eeb5b66360e7223c4e2fbd32d7f27fcfa8606106b5afd1d00b536fb377528"
+  },
+  {
+    "key": "external_posters.search_title_online",
+    "status": "draft",
+    "text": "Rechercher le titre en ligne",
+    "source": "sha256:3042d8b5b407e56028c1391dd9fc344995bc7c4cd4253274a5d396e429b162f7"
+  },
+  {
+    "key": "external_posters.search_online",
+    "status": "draft",
+    "text": "Rechercher en ligne",
+    "source": "sha256:9ce88a0f80cea66a7a6e1ae9b764b9a6749a2346a2330c31e908273149d724b3"
+  },
+  {
+    "key": "external_posters.the_automatic_lookup_returned_no_usable_suggestions",
+    "status": "draft",
+    "text": "La recherche automatique n’a donné aucune suggestion utilisable. Essayez un autre titre ou son titre original.",
+    "source": "sha256:3ba01561e63c4df0305e4cbb76cf8aadb8cda3b96c39963e6e06aa7638708de1"
+  },
+  {
+    "key": "external_posters.the_automatic_lookup_could_not_complete_it",
+    "status": "draft",
+    "text": "La recherche automatique n’a pas pu aboutir. Elle sera relancée plus tard, ou vous pouvez rechercher par titre.",
+    "source": "sha256:f3f71f200de3e8a5f3d0ecb6986b1f71aebda39aef6be6da84c09edf625c7e49"
+  },
+  {
+    "key": "external_posters.automatic_title_lookup_is_paused_you_can",
+    "status": "draft",
+    "text": "La recherche automatique de titre est en pause. Vous pouvez reprendre la récupération lorsque vous le souhaitez.",
+    "source": "sha256:f8c2db405b36970e4f631778d7f7c3144cf38b283efa9368961ab3022ec7a1a2"
+  },
+  {
+    "key": "external_posters.this_entry_needs_manual_review_search_by",
+    "status": "draft",
+    "text": "Cette entrée nécessite une vérification manuelle. Recherchez son titre ou son titre original.",
+    "source": "sha256:e9c2f1ff61c96f85a08d1b508ac8a55532d68e6d00d136c4773187500203a4e4"
+  },
+  {
+    "key": "external_posters.automatic_title_lookup_is_waiting_for_a",
+    "status": "draft",
+    "text": "La recherche automatique de titre attend une vérification en arrière-plan. Vous pouvez aussi rechercher maintenant.",
+    "source": "sha256:826e9f6056178b7725c88d95a1faf48e98b929cc25bfdbabb545f715e3a935bc"
+  },
+  {
+    "key": "external_posters.review_suggestions",
+    "status": "draft",
+    "text": "Vérifier les suggestions",
+    "source": "sha256:4e9e33636110cf85ec65f504918d56b418ec3e2d5382fc5fb11e2e4813dc9b85"
+  },
+  {
+    "key": "external_posters.untitled_result",
+    "status": "draft",
+    "text": "Résultat sans titre",
+    "source": "sha256:6a2199618760637d9b387a1d3aaca991e54d6b4c83451208a0788d0195a277cf"
+  },
+  {
+    "key": "external_posters.result",
+    "status": "draft",
+    "text": "Résultat",
+    "source": "sha256:6cbb09ecbcf8ec58ea1067cc2170e10f8544b8acbd9cd4be75d4c1c89e261838"
+  },
+  {
+    "key": "external_posters.use_selected_poster",
+    "status": "draft",
+    "text": "Utiliser l’affiche sélectionnée",
+    "source": "sha256:c0546bc3e34092c54cbe60c6b6e87cd52ff599073400e6f95b173eb43dae096f"
+  },
+  {
+    "key": "external_posters.retry_search",
+    "status": "draft",
+    "text": "Relancer la recherche",
+    "source": "sha256:40144a0bcc9be24c722a784ac7438088375e277a7e34c1efeb786cf00ddeb1de"
+  },
+  {
+    "key": "external_posters.skip_for_7_days",
+    "status": "draft",
+    "text": "Ignorer pendant 7 jours",
+    "source": "sha256:a32b42f5c85ab117cda7152b4b9400c5164c6ed44611ad5ca067b8ecd49283a9"
+  },
+  {
+    "key": "external_posters.skip_this_poster_match_for_7_days",
+    "status": "draft",
+    "text": "Ignorer cette correspondance d’affiche pendant 7 jours. Ce choix est partagé entre les responsables.",
+    "source": "sha256:9d7b5581ad3ce7fd76532dc4b5d1b2b467fa86c4d21e750a05a2b60ce1f7f059"
+  },
+  {
+    "key": "external_posters.resume_online_recovery",
+    "status": "draft",
+    "text": "Reprendre la récupération en ligne",
+    "source": "sha256:dcd3ae31efc7bc1ec1bc7c86ba7be3416bc073edae70ac38fb90432f64d4f240"
+  },
+  {
+    "key": "external_posters.keep_placeholder",
+    "status": "draft",
+    "text": "Conserver l’image de remplacement",
+    "source": "sha256:6071080d25a94231b5cba072e61af878b5879b3599fa16778edae9d289cfb448"
+  },
+  {
+    "key": "external_posters.selected_poster",
+    "status": "draft",
+    "text": "Affiche sélectionnée",
+    "source": "sha256:35e4a701c75c7d9534fea5952958f609565d2876d1a5ac8641d46bee654dc4d7"
+  },
+  {
+    "key": "external_posters.saving_poster",
+    "status": "draft",
+    "text": "Enregistrement de l’affiche…",
+    "source": "sha256:6c0a667ce46cc7035af24d41a28464c6fc48c3622658b243b12d849f328e6d9d"
+  },
+  {
+    "key": "external_posters.poster_saved",
+    "status": "draft",
+    "text": "Affiche enregistrée.",
+    "source": "sha256:e93032f740a5acb4bdde39077e976c27c3348bdac1d84cb78157a05e98ddf9cf"
+  },
+  {
+    "key": "external_posters.keeping_the_placeholder_for_this_item",
+    "status": "draft",
+    "text": "L’image de remplacement est conservée pour cet élément.",
+    "source": "sha256:905794ec49b82edf24efc5d6d72065b321935f73715f7f03433ad76e9bae3ed3"
+  },
+  {
+    "key": "external_posters.jellyfin_has_its_own_poster_which_keeps",
+    "status": "draft",
+    "text": "Jellyfin possède sa propre affiche, qui reste prioritaire.",
+    "source": "sha256:9b0c9420a7540abad83394f79ff22d9bf8714d09431de512ce1a903479f43732"
+  },
+  {
+    "key": "external_posters.this_match_still_needs_review",
+    "status": "draft",
+    "text": "Cette correspondance doit encore être vérifiée.",
+    "source": "sha256:4ffc5faafe6075be54595cb547b58db6da870cc37ff09655705d7d552568a98b"
+  },
+  {
+    "key": "external_posters.waiting_for_the_next_automatic_poster_check",
+    "status": "draft",
+    "text": "En attente de la prochaine vérification automatique des affiches.",
+    "source": "sha256:ab1a1d86852192a45a7c11f94adb1dbddccbef40236d74cf016bdde0070b2aa4"
+  },
+  {
+    "key": "external_posters.online_poster_status_is_pending",
+    "status": "draft",
+    "text": "L’état de l’affiche en ligne est en attente.",
+    "source": "sha256:31767dc86374ff1801c057c5d8dc334680e206584d89d60ab801f5239ef07650"
+  },
+  {
+    "key": "external_posters.the_provider_asked_jellydash_to_wait_before",
+    "status": "draft",
+    "text": "Le fournisseur a demandé à Jellydash d’attendre avant de réessayer.",
+    "source": "sha256:21a18189186dc33c2fe5095180dab298414803f203fa4c349773c118f44d5c50"
+  },
+  {
+    "key": "external_posters.there_is_no_room_for_another_saved",
+    "status": "draft",
+    "text": "Il n’y a pas assez de place pour enregistrer une autre image.",
+    "source": "sha256:fcf2e154b5fe186f7b3d8b66067f9cece226d314d871e4b79128cdc589654327"
+  },
+  {
+    "key": "external_posters.jellyfin_or_the_image_provider_could_not",
+    "status": "draft",
+    "text": "Jellyfin ou le fournisseur d’images était inaccessible.",
+    "source": "sha256:a7eca24aad75ca5d953ae1d5da644155e1334ab645fc01050534e8a54fa73aec"
+  },
+  {
+    "key": "external_posters.the_downloaded_image_could_not_be_validated",
+    "status": "draft",
+    "text": "Impossible de valider l’image téléchargée.",
+    "source": "sha256:34ae34060d0e1b1be6ceaa72b0908de4837ef3cd1adaa65828f9c7836177d89f"
+  },
+  {
+    "key": "external_posters.the_image_exceeded_the_poster_size_limit",
+    "status": "draft",
+    "text": "L’image dépasse la taille maximale des affiches.",
+    "source": "sha256:ef3299320874624ff72e44288a43b0ef90e12fdd8482dc9f8df5ef8e6cc1bd75"
+  },
+  {
+    "key": "external_posters.php_needs_gd_enabled_to_validate_posters",
+    "status": "draft",
+    "text": "La validation des affiches nécessite l’activation de PHP GD.",
+    "source": "sha256:52025b3f2d1e6367de914b75d2dfaa452c1fe636a52b48766e4cb5c65f5d4e10"
+  },
+  {
+    "key": "external_posters.the_provider_did_not_return_a_single",
+    "status": "draft",
+    "text": "Le fournisseur n’a pas renvoyé une seule correspondance vérifiée.",
+    "source": "sha256:82bd4545ea53acc4936aedf0b8b45a5f173f17b1d529e804702e8514d4d7af3b"
+  },
+  {
+    "key": "external_posters.the_provider_now_returns_a_different_poster",
+    "status": "draft",
+    "text": "Le fournisseur renvoie maintenant une autre affiche. Vérifiez à nouveau la correspondance.",
+    "source": "sha256:21c215c0a57e626da6191ab6b8c62c110288398ad42018908d3ae6286ad74ace"
+  },
+  {
+    "key": "external_posters.retry_poster_download",
+    "status": "draft",
+    "text": "Relancer le téléchargement de l’affiche",
+    "source": "sha256:36177ea8a3a5d2dfab5248e3e05f6e31060f15661a5a187ad12cae513f3d477e"
+  },
+  {
+    "key": "external_posters.remove_match",
+    "status": "draft",
+    "text": "Supprimer la correspondance",
+    "source": "sha256:943a8dbb6b8d11f9cab2a65f1d37a6374e3922ab53949923fc811c8a2481674f"
+  },
+  {
+    "key": "external_posters.saved_poster",
+    "status": "draft",
+    "text": "Affiche enregistrée",
+    "source": "sha256:60d801807772878e5e873a71e4c4751cef8da001454f8308ac3cc9a5743a1095"
+  },
+  {
+    "key": "external_posters.saved_online_image",
+    "status": "draft",
+    "text": "Image en ligne enregistrée",
+    "source": "sha256:67e0cf3fde16bbaf1c6af1d8ec02e2cfcd2e671ab3c80d3735aa04531d5ffd2b"
+  },
+  {
+    "key": "external_posters.clear_image_everywhere",
+    "status": "draft",
+    "text": "Effacer l’image partout",
+    "source": "sha256:851f45c482a89add13e35ea498727162dc6dc84aed344eb0b1963862f699e429"
+  },
+  {
+    "key": "external_posters.online_poster_recovery_is_enabled",
+    "status": "draft",
+    "text": "La récupération des affiches en ligne est activée.",
+    "source": "sha256:9b7ab9ca8204f16876c4cb9f95930d858ece39f9b750803050eb03531931cf54"
+  },
+  {
+    "key": "external_posters.online_poster_recovery_is_disabled",
+    "status": "draft",
+    "text": "La récupération des affiches en ligne est désactivée.",
+    "source": "sha256:117065d576a058e4358899d1fd670b6508555716bbe12bb9b3f163f2c035b1d7"
+  },
+  {
+    "key": "external_posters.online_poster_status_returned_an_incomplete_response",
+    "status": "draft",
+    "text": "L’état des affiches en ligne a renvoyé une réponse incomplète.",
+    "source": "sha256:f08aa8dc986f9bfb5c7d692750d424ef2746b1d2c3bbc9e6cb37f34a798b2d22"
+  },
+  {
+    "key": "external_posters.online_poster_status_could_not_be_loaded",
+    "status": "draft",
+    "text": "Impossible de charger l’état des affiches en ligne.",
+    "source": "sha256:5721708764b9596a62fca91066fe90e6b10eeabc4ca5bd9ede084bb9e975571d"
+  },
+  {
+    "key": "external_posters.choose_at_least_one_history_item_before",
+    "status": "draft",
+    "text": "Choisissez au moins un élément d’historique avant de rechercher.",
+    "source": "sha256:fd6af61fe54639eeb42c502943cb94e06aa9461f353251f754ce26b3e682f7aa"
+  },
+  {
+    "key": "external_posters.enter_a_title_to_search",
+    "status": "draft",
+    "text": "Saisissez un titre à rechercher.",
+    "source": "sha256:52e24300c5ae3dcefc4884dcef010bd2a00a96aeb6a8644dbf555177a5377482"
+  },
+  {
+    "key": "external_posters.this_history_group_changed_refresh_and_open",
+    "status": "draft",
+    "text": "Ce groupe d’historique a changé. Actualisez-le et ouvrez-le à nouveau.",
+    "source": "sha256:a5a3df12320bea3306f4c66d88f49791bf383ded41c31c0544ad7d0630e3045f"
+  },
+  {
+    "key": "external_posters.no_usable_posters_were_found_edit_the",
+    "status": "draft",
+    "text": "Aucune affiche utilisable trouvée. Modifiez le titre ou réessayez.",
+    "source": "sha256:400dbdf895b3e570e58482bdfc7fd800f1235df47f624d07bdb773c8ed3c03eb"
+  },
+  {
+    "key": "external_posters.the_online_search_failed_you_can_retry",
+    "status": "draft",
+    "text": "La recherche en ligne a échoué. Vous pouvez réessayer.",
+    "source": "sha256:f6a68b12822cd5ebf4f39306f58750760be9805e0b313d0efb2f9044b43b54ef"
+  },
+  {
+    "key": "external_posters.api_method",
+    "status": "draft",
+    "text": "Méthode non autorisée.",
+    "source": "sha256:c91078e6b389dfedeff780e2e4f551a46b116b31c9f1f242c0c2ef3b725e08c8"
+  },
+  {
+    "key": "external_posters.api_permission",
+    "status": "draft",
+    "text": "Seul un responsable peut vérifier les affiches en ligne.",
+    "source": "sha256:a45d6bef0dd55bbd509c40ac91319a0d266e43b44ac5efc10b7d88b22e5910fc"
+  },
+  {
+    "key": "external_posters.api_csrf",
+    "status": "draft",
+    "text": "Rechargez la page et réessayez.",
+    "source": "sha256:d502f731ed4a3ff1234919978d1d96a91082c5c687510d8def44732a966c010e"
+  },
+  {
+    "key": "external_posters.api_large",
+    "status": "draft",
+    "text": "La demande est trop volumineuse.",
+    "source": "sha256:5c3b1ed6d72dd2f58e26d3019613b2bac6049de528b8ff170709bf65369b24d7"
+  },
+  {
+    "key": "external_posters.api_invalid",
+    "status": "draft",
+    "text": "Impossible de lire la demande d’affiche. Rechargez la page et réessayez.",
+    "source": "sha256:42e5dad968730c2eba25b3e1cc8560440a41722d85e7fd8f1511253db96ecad4"
+  },
+  {
+    "key": "external_posters.api_conflict",
+    "status": "draft",
+    "text": "Impossible de terminer la demande d’affiche. La récupération est peut-être en pause, Jellyfin indisponible ou la sélection modifiée. Rechargez la page et réessayez.",
+    "source": "sha256:16847bef65e63c9b3011340633b22d3aeddcf7aed3e9d66e9614ceb96530c511"
+  },
+  {
+    "key": "external_posters.bytes",
+    "status": "draft",
+    "text": "{count} o",
+    "source": "sha256:10f7d5e64f843f05ac6f7eafed935abb2f1bc55f1fa37efd9f972abc340009b3"
+  },
+  {
+    "key": "external_posters.group_partial",
+    "status": "draft",
+    "text": "Premières entrées de l’historique affichées : {shown} sur un total de {total}.",
+    "source": "sha256:c81f72631c98b0332bb4329e45ef18cdb3fa9a21c40fc7884efcf8c6c1f4f2bf"
+  },
+  {
+    "key": "external_posters.suggestions_for",
+    "status": "draft",
+    "text": "Suggestions pour le titre enregistré : {title}. Confirmez le bon titre avant d’enregistrer.",
+    "source": "sha256:9028438e6ef788f595c28ea97821f1111def27268a55d3ef6f6443262485a19f"
+  },
+  {
+    "key": "external_posters.different_year",
+    "status": "draft",
+    "text": "Le résultat indique une autre année.",
+    "source": "sha256:53c09803594176cafcab3886425af93e43a753786a9ab042545b3512daea95af"
+  },
+  {
+    "key": "external_posters.selected_poster_label",
+    "status": "draft",
+    "text": "Affiche sélectionnée : {title}",
+    "source": "sha256:ea7c185ea246efd05a338e33b005f106eb256f443a0648fc99dd352114258a62"
+  },
+  {
+    "key": "external_posters.recovery_delayed",
+    "status": "draft",
+    "text": "La récupération automatique est retardée.",
+    "source": "sha256:d332102ecbf03a81b370750f0ca877bbb0cabb3ab443e330b6173cd7b2c6333f"
+  },
+  {
+    "key": "external_posters.renewal_delayed",
+    "status": "draft",
+    "text": "L’affiche enregistrée est disponible, mais son renouvellement est retardé.",
+    "source": "sha256:dec6ba1570a2fe455cc39291da3bfcdeb972a0df2d695ec002b724643b335b91"
+  },
+  {
+    "key": "external_posters.selected_not_saved",
+    "status": "draft",
+    "text": "L’affiche sélectionnée n’a pas encore été enregistrée.",
+    "source": "sha256:2478559a2558cf7033e56e9cc95b3c7cfd1bfb4a08dad702411831375508f065"
+  },
+  {
+    "key": "external_posters.retry_later",
+    "status": "draft",
+    "text": "Une vérification ultérieure réessaiera.",
+    "source": "sha256:a807facbcc3a841b1bca66a51ab0d28a098372e02525e3481d9059ddcde65532"
+  },
+  {
+    "key": "external_posters.preview_title",
+    "status": "draft",
+    "text": "Aperçu de {title}",
+    "source": "sha256:411ea492d1d072bd282c4885cb479a262ed433944b2991c5922a7c7f286acb21"
+  },
+  {
+    "key": "external_posters.clear_confirm",
+    "status": "draft",
+    "text": "Effacer cette image enregistrée pour {scope} ? Les données partagées seront supprimées et la récupération externe sera mise en pause pour tous les titres associés.",
+    "source": "sha256:b4737d9469a90994076c11b7eaae1bb0f3b650c852df7027a8be760abb1d050e"
+  },
+  {
+    "key": "external_posters.page",
+    "status": "draft",
+    "text": "Page {page} sur {pages}",
+    "source": "sha256:8d546f8ccc23c09b4b4a6a766cbd5f280d61ea7024854a68c1d8d48f5c1b151d"
+  },
+  {
+    "key": "external_posters.review_batch_limited",
+    "status": "draft",
+    "text": "Les éléments restants apparaîtront à mesure que ceux-ci seront vérifiés ou ignorés.",
+    "source": "sha256:f9d3bb5f70f4306699c42607e2019906f1be28e56cc73691aac5912628f69b4c"
+  },
+  {
+    "key": "external_posters.review_verify_title",
+    "status": "draft",
+    "text": "Choisissez le bon titre avant d’enregistrer une affiche.",
+    "source": "sha256:ef7e4da17d503345b2c251fa4213e66e88e88cc7ef8e26977ecb62da885c02e2"
+  },
+  {
+    "key": "external_posters.linked_titles",
+    "status": "draft",
+    "forms": {
+      "one": "{count} titre associé",
+      "many": "{count} titres associés",
+      "other": "{count} titres associés"
+    },
+    "source": "sha256:6b338223bf27115c95121ec80f58c7d8af6fa7a149046cff938534ad9f7bcc60"
+  },
+  {
+    "key": "external_posters.matches_need_review",
+    "status": "draft",
+    "forms": {
+      "one": "{count} correspondance d’affiche doit être vérifiée.",
+      "many": "{count} correspondances d’affiche doivent être vérifiées.",
+      "other": "{count} correspondances d’affiche doivent être vérifiées."
+    },
+    "source": "sha256:a6e8fc29e617fa5bd722649162d729ca9a7da823f0217b52e4ed9fc41a2b09de"
+  },
+  {
+    "key": "external_posters.affected_count",
+    "status": "draft",
+    "forms": {
+      "one": "{count} élément d’historique concerné",
+      "many": "{count} éléments d’historique concernés",
+      "other": "{count} éléments d’historique concernés"
+    },
+    "source": "sha256:904a2f82362a53066a8ddf3880f5d15fef41e59053563a8a23d6d9c3fbfa40af"
+  },
+  {
+    "key": "external_posters.found_suggestions",
+    "status": "draft",
+    "forms": {
+      "one": "{count} suggestion trouvée pour le titre enregistré. Choisissez les éléments concernés, puis vérifiez les résultats.",
+      "many": "{count} suggestions trouvées pour le titre enregistré. Choisissez les éléments concernés, puis vérifiez les résultats.",
+      "other": "{count} suggestions trouvées pour le titre enregistré. Choisissez les éléments concernés, puis vérifiez les résultats."
+    },
+    "source": "sha256:966f33f9e667548b83bb55df606db9b739495dfd3a9a17f983f1f1c1555ef017"
+  },
+  {
+    "key": "external_posters.year_evidence",
+    "status": "draft",
+    "forms": {
+      "one": "Année enregistrée ({count}) : {years} ({covered} entrées sélectionnées sur {total}).",
+      "many": "Années enregistrées ({count}) : {years} ({covered} entrées sélectionnées sur {total}).",
+      "other": "Années enregistrées ({count}) : {years} ({covered} entrées sélectionnées sur {total})."
+    },
+    "source": "sha256:8035187e31b122916482d628f800fc1bc5690a6aad74077db3c518e96399a84e"
+  },
+  {
+    "key": "external_posters.skip_batch_label",
+    "status": "draft",
+    "forms": {
+      "one": "Ignorer l’élément affiché ({count}) pendant 7 jours.",
+      "many": "Ignorer les {count} éléments affichés pendant 7 jours.",
+      "other": "Ignorer les {count} éléments affichés pendant 7 jours."
+    },
+    "source": "sha256:07a904c25e32aef2fe6562522e40b4e42c722f119221b7eb5d30670125f21894"
+  },
+  {
+    "key": "external_posters.resume_batch_label",
+    "status": "draft",
+    "forms": {
+      "one": "Reprendre la récupération en ligne pour l’élément affiché ({count}).",
+      "many": "Reprendre la récupération en ligne pour les {count} éléments affichés.",
+      "other": "Reprendre la récupération en ligne pour les {count} éléments affichés."
+    },
+    "source": "sha256:b9f887ded99ed348755c01640241583f439488d4e372c9ae256099abdd16f56b"
+  },
+  {
+    "key": "external_posters.placeholder_batch_label",
+    "status": "draft",
+    "forms": {
+      "one": "Conserver l’image de remplacement pour l’élément affiché ({count}).",
+      "many": "Conserver les images de remplacement pour les {count} éléments affichés.",
+      "other": "Conserver les images de remplacement pour les {count} éléments affichés."
+    },
+    "source": "sha256:1e3091c6cc06cd31674355c4d7cfc179eafc5a6c30e2331d33c282ba23a586d7"
+  }
+]

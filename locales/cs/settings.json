@@ -1,0 +1,806 @@
+[
+  {
+    "key": "settings.title",
+    "status": "draft",
+    "text": "Nastavení",
+    "source": "sha256:d08e74e04b50d83aa4d39e96b74c2b0d71a4756c2a7f74e73ba60b1a519032f9"
+  },
+  {
+    "key": "settings.subtitle",
+    "status": "draft",
+    "text": "Vyberte, co Jellydash zobrazuje a jakou aktivitu zaznamenává.",
+    "source": "sha256:c65d273a797740bf5fc4999f61c943f90c247d63b82fc8cd4384c52ad23e81f1"
+  },
+  {
+    "key": "settings.save",
+    "status": "draft",
+    "text": "Uložit nastavení",
+    "source": "sha256:5c48c2cf2ea5ff754e413146848c8969a30ae5f3312b26b5c13bf68b33b9915e"
+  },
+  {
+    "key": "settings.saved",
+    "status": "draft",
+    "text": "Nastavení bylo uloženo.",
+    "source": "sha256:4a7bf2151968478deeaf95a584b8a5c6b651789a125e79e32dfc65de67ca5ad2"
+  },
+  {
+    "key": "settings.downloads",
+    "status": "draft",
+    "text": "Stahování",
+    "source": "sha256:4f3f1d1e6e33a973372b3030772179c582c2fae21aa8e10cb82cc0ad66f8d245"
+  },
+  {
+    "key": "settings.downloads_intro",
+    "status": "draft",
+    "text": "Vaši stahovací klienti na jednom místě v Jellydash.",
+    "source": "sha256:a3daae0e1bc8ca92af782f6d1adeeb6df7cd62e2f7cb8e6b8681858b2956bd54"
+  },
+  {
+    "key": "settings.downloads_enable",
+    "status": "draft",
+    "text": "Zapnout stahování",
+    "source": "sha256:9153fd9b7cfae24ebb4bead27176384b732258bf2ebe150596fbbcfa115377f7"
+  },
+  {
+    "key": "settings.downloads_help",
+    "status": "draft",
+    "text": "Zobrazovat stahování a načítat informace od klientů. Po vypnutí zůstanou uložení klienti i nedávná aktivita zachováni.",
+    "source": "sha256:12b36935e5fbd3b1a9dc286e7ff0584031102adbe9995d4afb11032bd6c007ae"
+  },
+  {
+    "key": "settings.supported_clients",
+    "status": "draft",
+    "text": "Podporovaní stahovací klienti",
+    "source": "sha256:4c82ac1c65b6b6980d28f2a607500de9447529f4cd0a1fd4653b8f7fc873e740"
+  },
+  {
+    "key": "settings.manage_clients",
+    "status": "draft",
+    "text": "Spravovat klienty",
+    "source": "sha256:42c63b861073b67f728d68bc9539dd769e4a3e622a0b26a1ade6ea5944490aa5"
+  },
+  {
+    "key": "settings.view_downloads",
+    "status": "draft",
+    "text": "Zobrazit stahování",
+    "source": "sha256:8fdabd27410349df79de6e08c00303638de1e89d2256686007448926e7c2f0ea"
+  },
+  {
+    "key": "settings.general",
+    "status": "draft",
+    "text": "Obecné",
+    "source": "sha256:208c4f8f57186c1f55226c11562f5482eb14503e2b6e273b6fb9e29ddc70ce63"
+  },
+  {
+    "key": "settings.branding",
+    "status": "draft",
+    "text": "Označení a zobrazení přehledu",
+    "source": "sha256:827dd2363c2fae039055d703391a6297d7c008efb207eda51da06d9c1add9f21"
+  },
+  {
+    "key": "settings.server_label",
+    "status": "draft",
+    "text": "Označení serveru",
+    "source": "sha256:0c572180c065775f120337851718c0537e7c5c16157950340242b16564a1cc38"
+  },
+  {
+    "key": "settings.server_example",
+    "status": "draft",
+    "text": "např. media.example.com",
+    "source": "sha256:289b3e1b3a1a18f9c608b50457fe45b1eb03cdc389ecfec11da8937ddde60dc6"
+  },
+  {
+    "key": "settings.server_label_help",
+    "status": "draft",
+    "text": "Zobrazuje se pod názvem Jellydash. Chcete-li jej skrýt, ponechte pole prázdné.",
+    "source": "sha256:91577d80816725da1d255609f5c9b14a36765a5220147da17c9bf703976aaddd"
+  },
+  {
+    "key": "settings.show_server_stats",
+    "status": "draft",
+    "text": "Zobrazovat statistiky serveru",
+    "source": "sha256:3028895d1679f1d3b0533a210dedce9370ca7cef48b2e7559c8ff9e99c692ec9"
+  },
+  {
+    "key": "settings.show_server_stats_help",
+    "status": "draft",
+    "text": "Zobrazuje využití procesoru a paměti v postranním panelu.",
+    "source": "sha256:b17f4337a76e1295f962b00cf851147fe187421f93a8f95de85e63f2f81d04b5"
+  },
+  {
+    "key": "settings.show_recent",
+    "status": "draft",
+    "text": "Zobrazovat nedávno přidaná média",
+    "source": "sha256:1d01cf1f512ae591b9af6710655aad2fe8c9a416678171db14266dd31ba80f3f"
+  },
+  {
+    "key": "settings.show_recent_help",
+    "status": "draft",
+    "text": "Zobrazuje nové filmy a seriály na stránce Právě se přehrává.",
+    "source": "sha256:343c98c53d53bbe4c69d0d123b07bf2966b188b13c740103b5a42d8102cf7c6c"
+  },
+  {
+    "key": "settings.seerr_manage_auth",
+    "status": "draft",
+    "text": "Povolit vlastníkům a správcům správu žádostí",
+    "source": "sha256:19cc75543a09a6003520322b4d8bc481e64f24bdd919e0e038af09be34fdad8f"
+  },
+  {
+    "key": "settings.seerr_manage_open",
+    "status": "draft",
+    "text": "Povolit správu na tomto otevřeném přehledu",
+    "source": "sha256:1fbe88e0cbf98c31cbfccd9698479a66d291b18ac9798a57a8c217f34e37825c"
+  },
+  {
+    "key": "settings.seerr_load_unavailable",
+    "status": "draft",
+    "text": "Nastavení Seerr není dostupné. Zkuste stránku načíst znovu.",
+    "source": "sha256:39a1c1ef5af9e7d920282dd29ab1044699ffaf97799a6bc09a7f2a387b351061"
+  },
+  {
+    "key": "settings.seerr_view_only",
+    "status": "draft",
+    "text": "Po vypnutí si budou moci všichni žádosti pouze prohlížet.",
+    "source": "sha256:8593d25119a580eccecf41993a50e1d6ffc1aed629ab73cc5f538c52241851ce"
+  },
+  {
+    "key": "settings.seerr_open_help",
+    "status": "draft",
+    "text": "Po zapnutí může žádosti spravovat kdokoli s přístupem k tomuto přehledu.",
+    "source": "sha256:b7a8bd29ab768bc21b43427070506fdc2680ce0c6a20de18ee612e801322171d"
+  },
+  {
+    "key": "settings.seerr_files",
+    "status": "draft",
+    "text": "Povolit mazání souborů z knihovny",
+    "source": "sha256:d99b93e2f3896f080a15ac6bbb620768587870a5c0898d35115c1c6cf4687aa0"
+  },
+  {
+    "key": "settings.seerr_files_auth",
+    "status": "draft",
+    "text": "Když je správa žádostí zapnutá, vlastníci a správci mohou mazat soubory z knihovny.",
+    "source": "sha256:6f1b90713d76a49b64240d21df2a93d75db639d762f784e321530ffc01345a95"
+  },
+  {
+    "key": "settings.seerr_files_open",
+    "status": "draft",
+    "text": "Když je správa žádostí zapnutá, soubory z knihovny může mazat kdokoli s přístupem k tomuto otevřenému přehledu.",
+    "source": "sha256:4ac24d9a94b70058c7ccc6daaa09467946f66869a4829dec68af706cda73011c"
+  },
+  {
+    "key": "settings.seerr_files_scope",
+    "status": "draft",
+    "text": "Smazání se vztahuje na celou edici filmu nebo seriálu.",
+    "source": "sha256:8744d2b2b75027d85a2dd6677f6c20a5009c54d058cb956a09873cd39a220b45"
+  },
+  {
+    "key": "settings.exclusions",
+    "status": "draft",
+    "text": "Vyloučení",
+    "source": "sha256:fdbad587bf26bfcd57627084236fe3b15779bdbaea15afb6c8f98c41fb2360a2"
+  },
+  {
+    "key": "settings.exclusions_help",
+    "status": "draft",
+    "text": "Vyberte uživatele a knihovny, které se nemají zobrazovat v přehledech aktivity nebo spouštět upozornění.",
+    "source": "sha256:77d1d24f6930aad94e79a68fbd54a81bad84036bcf27d42c238ea8bf236ce575"
+  },
+  {
+    "key": "settings.monitoring",
+    "status": "draft",
+    "text": "Sledování aktivity",
+    "source": "sha256:a27c0565946b9b31d513ecafb7df266da196098feb9f63ba83239431501577c7"
+  },
+  {
+    "key": "settings.monitoring_help",
+    "status": "draft",
+    "text": "Vyloučení uživatelé se nezobrazují v přehledu Právě se přehrává, historii, statistikách ani v exportech historie.",
+    "source": "sha256:efa3683517b951f5f44a4cb7b719fef72169e32b839ea56cad3e115a7fd92976"
+  },
+  {
+    "key": "settings.additional_excluded_users",
+    "status": "draft",
+    "text": "Další vyloučení uživatelé (oddělení čárkou)",
+    "source": "sha256:2b3528fa72c9f08ad6473b0633ba555ef95b695380f323d5fe3039e86275f935"
+  },
+  {
+    "key": "settings.optional",
+    "status": "draft",
+    "text": "Nepovinné",
+    "source": "sha256:cb565697a76d5824b000b5a6762c36384cdcb3e44778a008ebc5a9b2a71c6284"
+  },
+  {
+    "key": "settings.excluded_users",
+    "status": "draft",
+    "text": "Uživatelé k vyloučení (oddělení čárkou)",
+    "source": "sha256:96eb6f4730dee3b96cd4e5c0e8f17cc371a0ca543b3b795be3bc793981871770"
+  },
+  {
+    "key": "settings.private_profile_example",
+    "status": "draft",
+    "text": "např. soukromý profil",
+    "source": "sha256:0b58c0bedc524e11c7e0f7e0bdf146485e61cbb09d10e6c4783ec6c61085f364"
+  },
+  {
+    "key": "settings.monitoring_warning",
+    "status": "draft",
+    "text": "Dřívější aktivita zůstane uložená a po zrušení vyloučení se znovu zobrazí. Aktivitu přeskočenou během vyloučení uživatele nelze obnovit. Jména se musí přesně shodovat, na velikosti písmen nezáleží.",
+    "source": "sha256:8b74aa40cbda3208929ab3c0cfa1ed85e10296be3bc65221a3e5417c0b604345"
+  },
+  {
+    "key": "settings.short_plays",
+    "status": "draft",
+    "text": "Krátká přehrání",
+    "source": "sha256:bd62403004001faa07f9ae86d98505469a9023395692d808b7177d8dcb58cf22"
+  },
+  {
+    "key": "settings.minimum_viewing",
+    "status": "draft",
+    "text": "Minimální doba sledování (sekundy)",
+    "source": "sha256:a10471a6b4ac76a2d277be95b8cef891b7601164db4b15604e41c1a863616044"
+  },
+  {
+    "key": "settings.minimum_viewing_help",
+    "status": "draft",
+    "text": "Skryje kratší přehrání z historie, statistik, aktivity knihoven a exportů historie. Hodnota 0 zobrazí všechna přehrání, hodnoty 60 nebo 120 sekund mohou skrýt krátké kontroly. Platí pro všechna média včetně hudby.",
+    "source": "sha256:846a6018b3937815ea834d966a7e7281d07ea56375de8106413e9e77aaa6e48b"
+  },
+  {
+    "key": "settings.minimum_viewing_detail",
+    "status": "draft",
+    "text": "Přehrání zůstávají uložená a po snížení hodnoty se znovu zobrazí. Limit používá zaznamenanou dobu sledování bez pauz a přeskočených částí. Starší přehrání bez změřené doby zůstávají viditelná. Živých relací a upozornění na přehrávání se nastavení netýká.",
+    "source": "sha256:3bdb6c4cbef059fc2e73432d57ab7b9c1a335981e85bacaddafbfbffbadcfa49"
+  },
+  {
+    "key": "settings.notifications",
+    "status": "draft",
+    "text": "Upozornění",
+    "source": "sha256:c9e31a6bf81c2702031c59cab4c5015b532e3f1271df42162e241b7650a12a6f"
+  },
+  {
+    "key": "settings.ignored_users_help",
+    "status": "draft",
+    "text": "Uživatelé: Vybraní uživatelé nebudou spouštět upozornění na přehrávání. Jejich aktivita se zaznamenává dál, pokud nejsou vyloučeni i ze sledování.",
+    "source": "sha256:d7b1bfd0bdba83ffa02d37bd7c93371754497ee2fa04e86632b73af623b8ee72"
+  },
+  {
+    "key": "settings.additional_ignored_users",
+    "status": "draft",
+    "text": "Další ignorovaní uživatelé (oddělení čárkou)",
+    "source": "sha256:55d43cb6c341ffdebc7b5ebd48e73cad978946c29d580e1885429e6dfbcec355"
+  },
+  {
+    "key": "settings.users_history_help",
+    "status": "draft",
+    "text": "Uživatelé se zde objeví, až se objeví v historii přehrávání. Obvykle můžete vyloučit sebe.",
+    "source": "sha256:515d26be68cf669fc8a8be4b60da893302449939d297fc82d39ab9e28b7e0f55"
+  },
+  {
+    "key": "settings.ignored_users",
+    "status": "draft",
+    "text": "Ignorovaní uživatelé (oddělení čárkou)",
+    "source": "sha256:7f422dab17d3544f8bdd948421f482113fb04a24ffd77dd6699136509db75945"
+  },
+  {
+    "key": "settings.own_user_example",
+    "status": "draft",
+    "text": "např. vaše uživatelské jméno",
+    "source": "sha256:e0fc935f94ffabea6ce9c285602ef2b659141603ceae57d9b04fd832de3995f2"
+  },
+  {
+    "key": "settings.ignored_libraries_help",
+    "status": "draft",
+    "text": "Knihovny: Vybrané knihovny nebudou spouštět upozornění na přehrávání. Přehrání zůstanou v historii a statistikách.",
+    "source": "sha256:397f07287b43c23e2971a2d96662fd61d238a8479ed264088eafe156ad0213cf"
+  },
+  {
+    "key": "settings.additional_ignored_libraries",
+    "status": "draft",
+    "text": "Další ignorované knihovny (oddělené čárkou)",
+    "source": "sha256:ba474ac03439855fb16f98f7971d2f6fbd9e05c1be49853da73b480ee4463eb0"
+  },
+  {
+    "key": "settings.missing_libraries_quotes",
+    "status": "draft",
+    "text": "Pro knihovny, které Jellyfin nyní nenahlásil. Názvy obsahující čárky uzavřete do dvojitých uvozovek.",
+    "source": "sha256:a22d61e388c4cc6d1b1f6c50f20dad394c6150d7e8809f30b2ea07526be8a4f5"
+  },
+  {
+    "key": "settings.ignored_libraries",
+    "status": "draft",
+    "text": "Ignorované knihovny (oddělené čárkou)",
+    "source": "sha256:dd1a88db0019e7b31653efb81ee2b52ebfc9e4a0aeb7d2f906262eec53d36e29"
+  },
+  {
+    "key": "settings.music_example",
+    "status": "draft",
+    "text": "např. Hudba",
+    "source": "sha256:81c4993c0d2f28fef5b8ec9a4543923faa56f3332c8138c34b5df0fa4af57ee0"
+  },
+  {
+    "key": "settings.libraries_manual_quotes",
+    "status": "draft",
+    "text": "Jellyfin nenahlásil své knihovny. Zadejte názvy ručně. Názvy obsahující čárky uzavřete do dvojitých uvozovek.",
+    "source": "sha256:8ffcb64b991c836ec8de18c5cff4e6b4bdace74846aee1968eb11b942bbb6c5f"
+  },
+  {
+    "key": "settings.statistics",
+    "status": "draft",
+    "text": "Statistiky",
+    "source": "sha256:e717b0e5fe964d6a2876f44402c4be9348b06f27f23a3ee3528e181cb68395fd"
+  },
+  {
+    "key": "settings.trending_excluded",
+    "status": "draft",
+    "text": "Vybrané knihovny jsou skryté v žebříčcích Trendy a Nejsledovanější.",
+    "source": "sha256:a2d8edf6ef945fdd78a9a697f7b3c5f12ba2ed130faa163afb6852ad422a4eed"
+  },
+  {
+    "key": "settings.additional_excluded_libraries",
+    "status": "draft",
+    "text": "Další vyloučené knihovny (oddělené čárkou)",
+    "source": "sha256:16b958103c087a3d383274917ff40c25100ec34ffad6cbe3eceacfc0c3849aca"
+  },
+  {
+    "key": "settings.missing_libraries",
+    "status": "draft",
+    "text": "Pro knihovny, které Jellyfin nyní nenahlásil.",
+    "source": "sha256:fce51dcb22d15b37cab4addb67caa5069c29736fa35d141f2a4788b81df4feb5"
+  },
+  {
+    "key": "settings.excluded_libraries",
+    "status": "draft",
+    "text": "Knihovny k vyloučení (oddělené čárkou)",
+    "source": "sha256:3e4d4e33915b313c4eefa1967d5fe0b1adc865b4b9735c18fd76023c54d8c0f8"
+  },
+  {
+    "key": "settings.home_videos_example",
+    "status": "draft",
+    "text": "např. Domácí videa",
+    "source": "sha256:5c9469993f2efc1d040fa40acb7b00c44ac64063a98edf7704cb2ddcab3a025e"
+  },
+  {
+    "key": "settings.libraries_manual",
+    "status": "draft",
+    "text": "Jellyfin nenahlásil své knihovny. Zadejte názvy ručně.",
+    "source": "sha256:00fa3641419e056bc3379598adb6344b86e9e35b3277aad8da7305e66907251b"
+  },
+  {
+    "key": "settings.readonly",
+    "status": "draft",
+    "text": "Nastavení pouze pro čtení",
+    "source": "sha256:1aabb9f851133f7216615e1d39d384d147054e973f9ba2d17bd8b9337696b18b"
+  },
+  {
+    "key": "settings.readonly_help",
+    "status": "draft",
+    "text": "Globální nastavení přehledu a importy spravuje vlastník nebo správce.",
+    "source": "sha256:56ee79d35ffa734be6e834d113cffc7fca6ed0fbd6a93c15115117297cb7a6ee"
+  },
+  {
+    "key": "settings.system_status",
+    "status": "draft",
+    "text": "Stav systému",
+    "source": "sha256:18fc10f820838d5cd02dc8e2bf4629e3aaf46421821f46c4ae966a18db89516a"
+  },
+  {
+    "key": "settings.checking_status",
+    "status": "draft",
+    "text": "Kontroluje se stav systému...",
+    "source": "sha256:bd9168e31753b6c7477076d4da25b33bd8fa2e61a7679071fa9ad2f4477d6ea3"
+  },
+  {
+    "key": "settings.copy_diagnostics",
+    "status": "draft",
+    "text": "Kopírovat diagnostiku",
+    "source": "sha256:67429f1d16ef3c3cf862ad7bba3d64ac6f8f3c42012d900bacfefb789dd97c43"
+  },
+  {
+    "key": "settings.checking",
+    "status": "draft",
+    "text": "Kontrola",
+    "source": "sha256:9946be0966e9d6b28230b1c91b6ec11a3b54a6eed6593637875f23d5e85be288"
+  },
+  {
+    "key": "settings.loading_checks",
+    "status": "draft",
+    "text": "Načítají se kontroly",
+    "source": "sha256:d97aa6052d478e31cadfdcb6324b78ff219ca0d09266c4eb4a243b27094bbf98"
+  },
+  {
+    "key": "settings.please_wait",
+    "status": "draft",
+    "text": "Čekejte prosím.",
+    "source": "sha256:9c22aaf06cc9bcb3e54e23c0e97bbd95f8d81910a83b48819ba6b7d38137acea"
+  },
+  {
+    "key": "settings.manual_diagnostics",
+    "status": "draft",
+    "text": "Zkopírujte diagnostiku níže ručně:",
+    "source": "sha256:470d5f3a48caf357cdda786c23ce70b55866090aed94194799ad1ea4f8554cdf"
+  },
+  {
+    "key": "settings.devices",
+    "status": "draft",
+    "text": "Zařízení pro upozornění",
+    "source": "sha256:5e30e769027ca37682e243d11e052a8a42a32acc3885cc5599adf0b9b148406a"
+  },
+  {
+    "key": "settings.devices_all",
+    "status": "draft",
+    "text": "Prohlížeče registrované v této instalaci Jellydash.",
+    "source": "sha256:955052ff97447dffd0749d7c8b671d4e796ca33de94ebd1029838c73258ea126"
+  },
+  {
+    "key": "settings.devices_account",
+    "status": "draft",
+    "text": "Prohlížeče registrované k vašemu účtu.",
+    "source": "sha256:7c72f1be1d48955c6b3ce6c2e79cf716000fa52e5ff7309da1a977d4d90f12ff"
+  },
+  {
+    "key": "settings.devices_error",
+    "status": "draft",
+    "text": "Zařízení pro upozornění se nepodařilo načíst. Zkuste stránku obnovit.",
+    "source": "sha256:91a840bf3c104e985b1b52277c4a3ceff0f41f2c3c44153a979614f8a9615ac3"
+  },
+  {
+    "key": "settings.devices_empty",
+    "status": "draft",
+    "text": "Zatím zde nejsou registrována žádná zařízení pro upozornění.",
+    "source": "sha256:0ca6793499ee2bbe88f4f2c0cdb5026e6e2bbc5c4386757097a0a34c3b9e877b"
+  },
+  {
+    "key": "settings.remove",
+    "status": "draft",
+    "text": "Odebrat",
+    "source": "sha256:fd1c63c4b0381a4e9aa4c2420dad0cd7be5d92af764c0a14560946bb856fef51"
+  },
+  {
+    "key": "settings.reenroll_help",
+    "status": "draft",
+    "text": "Zařízení označená jako Znovu zaregistrovat byla zaregistrována před zavedením vlastnictví účtů. Při zapnutém přihlášení zůstanou pozastavena, dokud se stejný prohlížeč znovu nezaregistruje.",
+    "source": "sha256:fca134e0136df0520691212a46f60e35a3936a7392e07d8d6b633cb285331612"
+  },
+  {
+    "key": "settings.unsaved",
+    "status": "draft",
+    "text": "Neuložené změny",
+    "source": "sha256:498f33271a92251d236c2b207f63e03f651c35a999b27ff6eba5109031fece49"
+  },
+  {
+    "key": "settings.save_changes",
+    "status": "draft",
+    "text": "Uložit změny",
+    "source": "sha256:c23fad99f161ce149974ed641a9d0af2c9c35cb6ad97288787d80df40f028c0f"
+  },
+  {
+    "key": "settings.posters",
+    "status": "draft",
+    "text": "Uložené plakáty",
+    "source": "sha256:408339362156a2edb20977c294760fb41cab7ffe6a99522839a006473259020e"
+  },
+  {
+    "key": "settings.posters_intro",
+    "status": "draft",
+    "text": "Uchovávat malé plakáty z Jellyfin s historií, včetně vlastních plakátů.",
+    "source": "sha256:29e113c2ecd7e1f07d9f370f1c3c36d19aacdec76993b816423307932a5d0981"
+  },
+  {
+    "key": "settings.posters_help",
+    "status": "draft",
+    "text": "Po odebrání plakátu v Jellyfin zde zůstane uložená kopie. Pokud ji Jellydash nemá nadále uchovávat, odstraňte ji zde.",
+    "source": "sha256:1e00b052922b3dd7351fea391db6d68c04b307829cad72fab6d70dec98d66ba1"
+  },
+  {
+    "key": "settings.posters_loading",
+    "status": "draft",
+    "text": "Načítají se uložené plakáty…",
+    "source": "sha256:e344bedf524e5071235b9f35b89dc08281398842c8279dbe7bae96d5c2fad9a8"
+  },
+  {
+    "key": "settings.saved_count",
+    "status": "draft",
+    "text": "Uloženo",
+    "source": "sha256:7ae8c1d769e475fe7e7246f68b348615bf4aa87237b9be66e1c8c7d98ca1787d"
+  },
+  {
+    "key": "settings.pending",
+    "status": "draft",
+    "text": "Čeká",
+    "source": "sha256:44f2d381c04661c53e30be100e5ef4bcf4707039bacc1986a3e58744d4d94af0"
+  },
+  {
+    "key": "settings.review",
+    "status": "draft",
+    "text": "Ke kontrole",
+    "source": "sha256:becf7448c4c9246b1c69c72dda35e3924e22c9c2b6580f7be79f6ac81aa24c9c"
+  },
+  {
+    "key": "settings.storage",
+    "status": "draft",
+    "text": "Úložiště",
+    "source": "sha256:5101dad987aaabde9a9b92adc980bb919a39ae87aca7a792489eec385cb1ae59"
+  },
+  {
+    "key": "settings.storage_empty",
+    "status": "draft",
+    "text": "0 z 0",
+    "source": "sha256:94f9199e7cb432fe34cad65c040f43c6824e6e98721e5cc13fd694adc26aedf0"
+  },
+  {
+    "key": "settings.refresh",
+    "status": "draft",
+    "text": "Obnovit",
+    "source": "sha256:1523e483a0654d1213f560f3c00dfd3866d4d0a015b9d24fd574233636fe06ad"
+  },
+  {
+    "key": "settings.retry_checks",
+    "status": "draft",
+    "text": "Opakovat kontroly",
+    "source": "sha256:baf296fe330290ebeb30d4856dbc0290169139a44d177e6afcdb7ea6758db57f"
+  },
+  {
+    "key": "settings.posters_legacy",
+    "status": "draft",
+    "text": "Starší historie neuvádí svůj server Jellyfin. Porovnejte ji se současným serverem pouze tehdy, pokud k němu patří.",
+    "source": "sha256:d3f5ae67108943d7f522246a322f6c248a70d648b4acde2287a2f48f8c7b8d88"
+  },
+  {
+    "key": "settings.check_history",
+    "status": "draft",
+    "text": "Zkontrolovat existující historii",
+    "source": "sha256:ed6646d405e5a474d7a63e4c0c29c499c3db0189aff2ffc318732070e8a2e473"
+  },
+  {
+    "key": "settings.find_posters",
+    "status": "draft",
+    "text": "Najít chybějící plakáty",
+    "source": "sha256:79e4c00e93376bb2d5ad6976000358c69813256952f8245c8c82c865c02574fe"
+  },
+  {
+    "key": "settings.poster_pages",
+    "status": "draft",
+    "text": "Stránky uložených plakátů",
+    "source": "sha256:ffd7e0bbb062eae9539d6c58d52e65dccb5d29fbcaa2f1a43dc899e475101b6d"
+  },
+  {
+    "key": "settings.previous",
+    "status": "draft",
+    "text": "Předchozí",
+    "source": "sha256:d7c18347e15f9291bdfe9e09ca0534fde18f7d054a8120b8a40431f4ef91f981"
+  },
+  {
+    "key": "settings.next",
+    "status": "draft",
+    "text": "Další",
+    "source": "sha256:9ded2ae2be9d34d48435d43ea214f075c712a671e763b722a01e4222a38b28a1"
+  },
+  {
+    "key": "settings.posters_javascript",
+    "status": "draft",
+    "text": "Pro kontrolu uložených plakátů zapněte JavaScript. Kontroly na pozadí mohou v Jellydash běžet i nadále.",
+    "source": "sha256:7493d945e402cda1189e27e841b99a05ad2f255c9007d9f8ab65b800690fbe4e"
+  },
+  {
+    "key": "settings.online_posters",
+    "status": "draft",
+    "text": "Obnova plakátů online",
+    "source": "sha256:4156528b7691c074e8b9a54891ad51943980ed9de7590d01df9c19de8545cf01"
+  },
+  {
+    "key": "settings.online_posters_help",
+    "status": "draft",
+    "text": "Jellydash automaticky obnovuje plakáty s ověřeným ID TMDB. U chybějících plakátů bez ID vyhledá uložený název filmu nebo seriálu a připraví návrhy ke kontrole. Shody podle názvu vyžadují vaše potvrzení. Plakát uložený v Jellyfin má přednost. Vypnutí zastaví nové online požadavky. Uložené online kopie zůstanou dostupné do odstranění nebo vypršení platnosti.",
+    "source": "sha256:fb148e1c32da815398966769eee8fec4c896976394376670ea3699bb73363e53"
+  },
+  {
+    "key": "settings.online_posters_enable",
+    "status": "draft",
+    "text": "Zapnout obnovu plakátů online",
+    "source": "sha256:fe77e3586b7ea0f91a59fc66f4f5b7d9136abd38e015384dd5f9e7dac6e67d3b"
+  },
+  {
+    "key": "settings.online_providers",
+    "status": "draft",
+    "text": "O online poskytovatelích",
+    "source": "sha256:5f40556b4309edf8318d0a74a5e9d38202a2225d5f157894a36b644f718ae88d"
+  },
+  {
+    "key": "settings.online_search_help",
+    "status": "draft",
+    "text": "Při hledání podle názvu se uložené názvy filmů nebo seriálů odesílají přes Jellyfin do TMDB. Jsou podporovány i původní názvy. Pokud položka v Jellyfin již neexistuje, použije Jellyfin pro hledání výchozí nastavení serveru. Jellydash nepoužívá nastavení smazané knihovny.",
+    "source": "sha256:07dfdacd63016cd09d70091327a843115b5e784b446ed8aa89566b1c1e26350c"
+  },
+  {
+    "key": "settings.online_expiry",
+    "status": "draft",
+    "text": "Online kopie se obnovují po 150 dnech. Pokud se je nepodaří obnovit, po 180 dnech vyprší jejich platnost. Uložených vlastních plakátů z Jellyfin se toto omezení netýká.",
+    "source": "sha256:94ba0965d772be1925e3fb820695fa3937027acc23ecd4dc9c0a395c97c664b8"
+  },
+  {
+    "key": "settings.tmdb_credits",
+    "status": "draft",
+    "text": "Poděkování TMDB",
+    "source": "sha256:5105816061a82cb693ed13d8a80ad850ddd710c201a08eea9ce9c4e5918c805b"
+  },
+  {
+    "key": "settings.tmdb_notice",
+    "status": "draft",
+    "text": "Tato aplikace používá TMDB a jeho rozhraní API, ale není společností TMDB podporována, certifikována ani jinak schválena.",
+    "source": "sha256:f50545caa30af4c520a85e23b7b1ee123f13e14127c331c77220afdfba8d7482"
+  },
+  {
+    "key": "settings.online_loading",
+    "status": "draft",
+    "text": "Načítá se stav online plakátů…",
+    "source": "sha256:5f8094b744b84d8cf3305952acdf3640b872c859c6b4b9703abcf9ce60e7d1bb"
+  },
+  {
+    "key": "settings.poster_matches",
+    "status": "draft",
+    "text": "Nalezené plakáty ke kontrole",
+    "source": "sha256:6ca9347cd1e352988b9812e0700235a738c5c7e1e0933a6348618fa55d821aa9"
+  },
+  {
+    "key": "settings.online_activity",
+    "status": "draft",
+    "text": "Aktivita online plakátů",
+    "source": "sha256:d78ca609fbd2eb39235ac27d5d2f2654c5e186410f11e9508e4cb81780f5e5a6"
+  },
+  {
+    "key": "settings.online_images",
+    "status": "draft",
+    "text": "Uložené online obrázky",
+    "source": "sha256:bf63b0c4ffeca13b81b61d6607da0e7916c89b8987eae8e6056852dbfba09a70"
+  },
+  {
+    "key": "settings.online_shared_help",
+    "status": "draft",
+    "text": "Obrázek může být sdílený několika propojenými tituly. Jeho odstraněním se smažou obrazová data a pozastaví externí obnova pro všechny propojené tituly. Chcete-li změnit pouze jeden titul, použijte ovládací prvky položky výše.",
+    "source": "sha256:74086feac14759c285166e273c6ce592a27a42fba068b26a23087a7e3f7ca9d7"
+  },
+  {
+    "key": "settings.online_pages",
+    "status": "draft",
+    "text": "Stránky kontroly online plakátů",
+    "source": "sha256:bd64638fad871f6f5c174647089b59c3c4a69c29caa4a1923471aaba78fca018"
+  },
+  {
+    "key": "settings.online_javascript",
+    "status": "draft",
+    "text": "Pro kontrolu návrhů a správu online obnovy plakátů zapněte JavaScript. Automatická obnova a hledání podle názvu mohou pokračovat na pozadí Jellydash.",
+    "source": "sha256:fdb87fa79c939d232a3c999cdd87b2f2d5f3c33272c7c398c4a59902c88b0962"
+  },
+  {
+    "key": "settings.movie_replacements",
+    "status": "draft",
+    "text": "Náhrady filmů",
+    "source": "sha256:74246e1b171b08d2fc4f360a97925f2d5c80bcb3025b4e1360405bbc8c75b507"
+  },
+  {
+    "key": "settings.movie_replacements_intro",
+    "status": "draft",
+    "text": "Zachovat propojení historie a obrázků při nahrazení filmu.",
+    "source": "sha256:347e761088878cb0aeb9483f0b9fb033aa09a11cf13a71d07aceac7421f3adf2"
+  },
+  {
+    "key": "settings.movie_replacements_help",
+    "status": "draft",
+    "text": "Jellydash filmy automaticky znovu propojí, když se jejich uložená identita shoduje. U starších záznamů může být potřeba vybrat náhradu níže. Všechna přehrání zůstanou uložená.",
+    "source": "sha256:814cd9ef4d4eb764571ff5780bcf890af54c6320596364bba50a1d1b912962dd"
+  },
+  {
+    "key": "settings.movie_replacements_loading",
+    "status": "draft",
+    "text": "Kontrolují se náhrady filmů…",
+    "source": "sha256:de7a3093774e5a559622ba36f02b152e159b73a03734beb01b4a495002be0091"
+  },
+  {
+    "key": "settings.movies_reconnected",
+    "status": "draft",
+    "text": "Znovu propojené filmy",
+    "source": "sha256:ebabe48eae8dfc1159334d599fcfe1dbb65e47af5ca6776b0b7cdd503247e424"
+  },
+  {
+    "key": "settings.movies_separate",
+    "status": "draft",
+    "text": "Ponecháno odděleně",
+    "source": "sha256:dc0303d3ac5065b51d9880772b90ad890f731e50fa9fda0d29c9a0e390c6e3d2"
+  },
+  {
+    "key": "settings.movie_replacement_pages",
+    "status": "draft",
+    "text": "Stránky náhrad filmů",
+    "source": "sha256:b8daf081c25a8c116fbe026c0adf81018c0bde4e8783af5544296be368df91f5"
+  },
+  {
+    "key": "settings.movie_replacements_javascript",
+    "status": "draft",
+    "text": "Pro kontrolu náhrad filmů zapněte JavaScript. Automatické kontroly probíhají také na pozadí Jellydash.",
+    "source": "sha256:3880a81aa0ddd654d723a2f55bc83dd07ad422a4c5c83061f662c10426b3359f"
+  },
+  {
+    "key": "settings.device_active",
+    "status": "draft",
+    "text": "Aktivní",
+    "source": "sha256:98863e600462f26f3aeda0d53c9fd28913f2542cc91af35f59dabb4ef6e399a5"
+  },
+  {
+    "key": "settings.device_ineligible",
+    "status": "draft",
+    "text": "Nezpůsobilé",
+    "source": "sha256:e6cb2d7f099e7d0a3c5fe86d56060b53969b2d4cb8504be3f8ec95ee2d9ae243"
+  },
+  {
+    "key": "settings.device_reenroll",
+    "status": "draft",
+    "text": "Znovu zaregistrovat",
+    "source": "sha256:cd819eb3caaa99d69bb93829bdb0338c6e9fe1ccdedf0b41c5e0cf57ac957bb3"
+  },
+  {
+    "key": "settings.current_browser",
+    "status": "draft",
+    "text": "Tento prohlížeč",
+    "source": "sha256:731cb5db8374b36ded393132d94c29bc88886c5b6039217a3b19116dcdae7935"
+  },
+  {
+    "key": "settings.device_added",
+    "status": "draft",
+    "text": "Přidáno {date}",
+    "source": "sha256:453b5f3aad5e013f4cbe5696487b09904bcf6e07deb362ecf978cc94ef51e914"
+  },
+  {
+    "key": "settings.device_delivered",
+    "status": "draft",
+    "text": "Poslední doručení {date}",
+    "source": "sha256:ceb25a85a65139c5bb4d7a28d87b65ad46a966d53d3fd7edee16fd34b6ae47f7"
+  },
+  {
+    "key": "settings.device_failures",
+    "status": "draft",
+    "text": "Neúspěšné pokusy: {count}",
+    "source": "sha256:8915d2c3548ed253cdf071c61181054b72d0dc9521cc3a9e6d72115b675989d6"
+  },
+  {
+      "key": "settings.seerr_changed",
+      "status": "draft",
+      "text": "Nastavení Seerr se změnilo. Obnovte Nastavení a zkuste to znovu.",
+      "source": "sha256:f61f99309c883e0d152f90e3a9ab0979fc3e027ad7e03bdf0b705ecafd27c784"
+  },
+  {
+      "key": "settings.seerr_unavailable",
+      "status": "draft",
+      "text": "Nastavení Seerr není dostupné. Zkuste to později.",
+      "source": "sha256:a043d1b55a26890abe95af37874bb9abbc320f940fdb2880baa4575abf2f5ee1"
+  },
+  {
+      "key": "settings.seerr_management_invalid",
+      "status": "draft",
+      "text": "Neplatné nastavení správy Seerr.",
+      "source": "sha256:ff61e114b424aec2b6ff0dc188cd29b21b5c48ce1c16b54f252d338dd0310993"
+  },
+  {
+      "key": "settings.seerr_removal_invalid",
+      "status": "draft",
+      "text": "Neplatné nastavení mazání souborů Seerr.",
+      "source": "sha256:588843926d36266c8e938db78a1fedbbb42477c347a65bb48e608c1a642d3c36"
+  },
+  {
+      "key": "settings.minimum_viewing_invalid",
+      "status": "draft",
+      "text": "Minimální doba sledování musí být celé číslo od 0 do 2147483647 sekund.",
+      "source": "sha256:9b1273b705e2714baaba889bd87c36cc9887d7ae109b19101db24c4cdcec0d03"
+  },
+  {
+      "key": "settings.statistics_range_invalid",
+      "status": "draft",
+      "text": "Neplatné období statistik.",
+      "source": "sha256:9b4dab91f39ffb87eb6ec620240cf545ee300f8d89040967ffbd328f841b5c08"
+  },
+  {
+      "key": "settings.browser_device",
+      "status": "draft",
+      "text": "Zařízení pro upozornění v prohlížeči",
+      "source": "sha256:35d0ad21a1bc87cdd5851075980a1df6f6ce0d7d73ce4b4a4f473f347a95fb44"
+  }
+]

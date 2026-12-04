@@ -7,6 +7,7 @@
     const toggleLabel = document.querySelector('[data-recently-added-toggle-label]');
     const countLabel = document.querySelector('[data-recently-added-count]');
     const liveRoot = document.querySelector('[data-now-playing-root]');
+    const t = (key, fallback, params = {}) => window.JellydashI18n?.t('playback.' + key, params) ?? fallback;
 
     if (!page || !panel || !row || !windowLabel || !toggle || !toggleLabel || !countLabel) {
         return;
@@ -23,7 +24,7 @@
         panel.classList.toggle('is-collapsed', collapsed);
         toggle.hidden = !canCollapse;
         toggle.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
-        toggleLabel.textContent = collapsed ? 'Show' : 'Hide';
+        toggleLabel.textContent = collapsed ? t('show', 'Show') : t('hide', 'Hide');
         row.setAttribute('aria-hidden', collapsed ? 'true' : 'false');
         row.tabIndex = collapsed ? -1 : 0;
     }
@@ -75,16 +76,6 @@
             .replace(/'/g, '&#039;');
     }
 
-    function shortDateLabel(value) {
-        const label = String(value ?? '');
-        if (label.toLowerCase() === 'yesterday') {
-            return '1d';
-        }
-
-        const days = label.match(/^(\d+) days? ago$/i);
-        return days ? `${days[1]}d` : label;
-    }
-
     function safeJellyfinUrl(value) {
         try {
             const url = new URL(String(value ?? ''));
@@ -105,7 +96,11 @@
 
     function card(item) {
         const tone = Math.max(1, Math.min(5, Number(item.tone) || 1));
-        const title = String(item.title || 'Unknown title');
+        const title = String(item.title || t('unknown_title', 'Unknown title'));
+        const library = item.display?.library ?? (item.library || t('media', 'Media'));
+        const meta = item.display?.meta ?? (item.meta || '');
+        const added = item.display?.date ?? (item.dateLabel || '');
+        const shortAdded = item.display?.shortDate ?? added;
         const jellyfinUrl = safeJellyfinUrl(item.jellyfinUrl);
         const poster = item.poster
             ? `<img src="${escapeHtml(item.poster)}" alt="" loading="lazy" decoding="async">`
@@ -114,7 +109,7 @@
             ? `<span class="recent-media-open" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 6h-6a2 2 0 0 0 -2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-6"></path><path d="M11 13l9 -9"></path><path d="M15 4h5v5"></path></svg></span>`
             : '';
         const openingTag = jellyfinUrl
-            ? `<a class="recent-media-card" href="${escapeHtml(jellyfinUrl)}" target="_blank" rel="noopener noreferrer" title="Open ${escapeHtml(title)} in Jellyfin">`
+            ? `<a class="recent-media-card" href="${escapeHtml(jellyfinUrl)}" target="_blank" rel="noopener noreferrer" title="${escapeHtml(t('open_jellyfin', 'Open ' + title + ' in Jellyfin', { title }))}">`
             : '<article class="recent-media-card">';
         const closingTag = jellyfinUrl ? '</a>' : '</article>';
 
@@ -122,12 +117,12 @@
             ${openingTag}
                 <div class="recent-media-poster is-tone-${tone}">
                     ${poster}
-                    <span class="recent-media-library">${escapeHtml(item.library || 'Media')}</span>
+                    <span class="recent-media-library">${escapeHtml(library)}</span>
                     ${openMarker}
-                    <span class="recent-media-date" title="${escapeHtml(item.dateLabel || '')}" data-short-date="${escapeHtml(shortDateLabel(item.dateLabel))}"><i></i><span>${escapeHtml(item.dateLabel || '')}</span></span>
+                    <span class="recent-media-date" title="${escapeHtml(added)}" data-short-date="${escapeHtml(shortAdded)}"><i></i><span>${escapeHtml(added)}</span></span>
                 </div>
                 <strong title="${escapeHtml(title)}">${escapeHtml(title)}</strong>
-                <span class="recent-media-meta" title="${escapeHtml(item.meta || '')}">${escapeHtml(item.meta || '')}</span>
+                <span class="recent-media-meta" title="${escapeHtml(meta)}">${escapeHtml(meta)}</span>
             ${closingTag}
         `;
     }
@@ -137,8 +132,11 @@
         const timer = window.setTimeout(() => controller?.abort(), 8000);
         let response;
         try {
+            const headers = { Accept: 'application/json' };
+            const locale = document.documentElement?.lang;
+            if (locale) headers['X-Jellydash-Locale'] = locale;
             response = await fetch('/api/recently-added.php', {
-                headers: { Accept: 'application/json' },
+                headers,
                 cache: 'no-store',
                 signal: controller?.signal,
             });
@@ -161,8 +159,8 @@
         });
 
         const days = Math.max(1, Number(payload.windowDays) || 14);
-        windowLabel.textContent = `Last ${days} days`;
-        countLabel.textContent = `${items.length} fresh`;
+        windowLabel.textContent = t('recent_window', 'Last ' + days + ' days', { count: days });
+        countLabel.textContent = t('recent_count', items.length + ' fresh', { count: items.length });
         page.classList.add('has-recently-added');
         panel.hidden = false;
         applyCompactState();

@@ -1,0 +1,142 @@
+[
+    {
+        "key": "history_upgrade.kicker",
+        "status": "draft",
+        "text": "Mise à jour unique de l’historique",
+        "source": "sha256:112b2129601034366fef9b8f686b594b02a393f47f5083f330856a14e51e43b6"
+    },
+    {
+        "key": "history_upgrade.updating_title",
+        "status": "draft",
+        "text": "Mise à jour de l’historique",
+        "source": "sha256:bed2711be95fbbfcc9d1e3a7f1a50d045e6541f4a5d0636014256e67ed6a604c"
+    },
+    {
+        "key": "history_upgrade.updating_summary",
+        "status": "draft",
+        "text": "Jellydash associe les anciennes lectures à leurs bibliothèques Jellyfin d’origine.",
+        "source": "sha256:8d61bf96844b3407c1e657a316c77ff370a1b531a31e543c0930cdbdf13340d1"
+    },
+    {
+        "key": "history_upgrade.preparing",
+        "status": "draft",
+        "text": "Préparation de l’historique…",
+        "source": "sha256:a1b8e708833451ff2541352b36ff3eb92bd3d641d64bc5bc1c07e2d534f7f33c"
+    },
+    {
+        "key": "history_upgrade.progress_accessible",
+        "status": "draft",
+        "text": "Progression de la mise à jour de l’historique",
+        "source": "sha256:770abab41a7d771c2a30eea1cecb259c1dca12b1d7eb24d9bf9cdbbd7edf7a4e"
+    },
+    {
+        "key": "history_upgrade.saved_note",
+        "status": "draft",
+        "text": "La progression est enregistrée. Vous pouvez fermer Jellydash si nécessaire.",
+        "source": "sha256:bed0287bebda101f66c199155d3523dcf9719dd85e31b8a5d513a98b56ea612d"
+    },
+    {
+        "key": "history_upgrade.hide",
+        "status": "draft",
+        "text": "Masquer la progression",
+        "source": "sha256:b335c17cbe22fe3bd98f2fda871935dce0c748760d02645e7cd3943217e1fb6d"
+    },
+    {
+        "key": "history_upgrade.retry",
+        "status": "draft",
+        "text": "Réessayer",
+        "source": "sha256:d3aa5469fe09fd16c72f5ab83f537c9bc3d5e883bda6ec594373b2d3dcc0bf04"
+    },
+    {
+        "key": "history_upgrade.close",
+        "status": "draft",
+        "text": "Fermer",
+        "source": "sha256:691a2aa028aa9a7814aa5ab99af9483d5019be3c92a2f98ed4ed0dd5a56b2355"
+    },
+    {
+        "key": "history_upgrade.reopen",
+        "status": "draft",
+        "text": "Afficher la mise à jour de l’historique",
+        "source": "sha256:2edebaca9360358f19f1ed588b46035f054559029a97e9ad366705b2216d0807"
+    },
+    {
+        "key": "history_upgrade.failed_title",
+        "status": "draft",
+        "text": "Impossible de terminer la mise à jour de l’historique",
+        "source": "sha256:666206b881928410a0f74ae9d0439294b45b7724aa9cef2cd64f59c64b0f0c65"
+    },
+    {
+        "key": "history_upgrade.complete_title",
+        "status": "draft",
+        "text": "Mise à jour de l’historique terminée",
+        "source": "sha256:983d33593babe3f18fb1981968d6cac963539eb23f52195c86a6402b4c9aeb69"
+    },
+    {
+        "key": "history_upgrade.complete_summary",
+        "status": "draft",
+        "text": "Jellydash a associé les anciennes lectures à leurs bibliothèques Jellyfin d’origine lorsque Jellyfin pouvait encore retrouver les éléments.",
+        "source": "sha256:5aa94f34d03dd181fa8182c4efcfc01f5a41d3cab1e493984a9f89f5f49b412d"
+    },
+    {
+        "key": "history_upgrade.complete_note",
+        "status": "draft",
+        "text": "Cette mise à jour unique est terminée.",
+        "source": "sha256:1ef70107cbe4b64965f87e3e67bad46cedc6a9961977f5a5809f5f6878300bc8"
+    },
+    {
+        "key": "history_upgrade.generic_error",
+        "status": "draft",
+        "text": "Jellydash n’a pas pu poursuivre la mise à jour de l’historique.",
+        "source": "sha256:26da82360dd083c8bfe9c7acdf862779c6ed644e8b354ffb622832b942193070"
+    },
+    {
+        "key": "history_upgrade.timeout_error",
+        "status": "draft",
+        "text": "La demande de mise à jour de l’historique a expiré. Jellydash vérifiera sa progression avant de continuer.",
+        "source": "sha256:9f380e918b1a9f2d63ced65282daaa3575bc2a35ae719f6b9e934333987a904b"
+    },
+    {
+        "key": "history_upgrade.safe_error",
+        "status": "draft",
+        "text": "Jellydash n’a pas pu poursuivre la mise à jour de l’historique. Vos données sont en sécurité et la mise à jour pourra reprendre plus tard.",
+        "source": "sha256:88f3de27441ef41260108dce1d05b8ae418551ea2798f3cc32a4445a07ed4e67"
+    },
+    {
+        "key": "history_upgrade.forbidden_error",
+        "status": "draft",
+        "text": "Accès refusé.",
+        "source": "sha256:e8db079bb0b5d35dc84a04f1a595f94e8eee371c1d20204f563d2ddeac93f44a"
+    },
+    {
+        "key": "history_upgrade.csrf_error",
+        "status": "draft",
+        "text": "Jeton CSRF manquant ou invalide.",
+        "source": "sha256:050133ea77b942e561faf292dbb8e7f8e22ad5b68dc578975108aa8438b47fd3"
+    },
+    {
+        "key": "history_upgrade.auth_error",
+        "status": "draft",
+        "text": "Authentification requise.",
+        "source": "sha256:9805253b19f64bb3ebcaf88509c07f5e1796a926a4539ba61468443734dba84d"
+    },
+    {
+        "key": "history_upgrade.progress",
+        "status": "draft",
+        "forms": {
+            "one": "Vérification de {processed} lecture sur {count}",
+            "many": "Vérification de {processed} lectures sur {count}",
+            "other": "Vérification de {processed} lectures sur {count}"
+        },
+        "source": "sha256:c10291ca0281fddcbcbdb2d042d52c829f930e229fd213539a8dd5aba77e2826"
+    },
+    {
+        "key": "history_upgrade.checked",
+        "status": "draft",
+        "forms": {
+            "one": "{count} lecture vérifiée",
+            "many": "{count} lectures vérifiées",
+            "other": "{count} lectures vérifiées"
+        },
+        "source": "sha256:20efe53a850f87580fd8e09a63264880179a631871cceacdd119294cb06a9da2"
+    }
+]

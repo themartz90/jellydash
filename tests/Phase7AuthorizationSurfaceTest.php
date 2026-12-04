@@ -17,7 +17,12 @@ final class Phase7AuthorizationSurfaceTest extends TestCase
             $source = file_get_contents(ROOT_DIR . '/' . $path);
             $this->assertIsString($source);
             $this->assertStringContainsString('CAPABILITY_MANAGE_GLOBAL', $source, $path);
-            $this->assertStringContainsString('http_response_code(403)', $source, $path);
+            if ($path === 'operations/@request.php') {
+                $this->assertStringContainsString('$reject(403,', $source, $path);
+                $this->assertStringContainsString('http_response_code($status)', $source, $path);
+            } else {
+                $this->assertStringContainsString('http_response_code(403)', $source, $path);
+            }
         }
     }
 

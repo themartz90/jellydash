@@ -56,6 +56,9 @@ jobs:
       - name: PHPStan
         run: composer stan
 
+      - name: Check translation catalogs
+        run: php bin/check-catalogs.php --complete-all
+
       - name: PHPUnit
         run: composer test
 
@@ -79,11 +82,20 @@ jobs:
           extensions: sqlite3, mbstring, intl, gd
           coverage: none
 
+      - name: Setup Node.js
+        uses: actions/setup-node@48b55a011bda9f5d6aeb4c2d9c7362e8dae4041e # v6.4.0
+        with:
+          node-version: "24"
+          package-manager-cache: false
+
       - name: Install dependencies
         run: composer install --no-interaction --prefer-dist --no-progress
 
       - name: PHPUnit
         run: composer test
+
+      - name: Frontend tests
+        run: node --test tests/frontend/*.test.js
 
   docker-sqlite:
     name: Docker / SQLite integration
@@ -107,7 +119,10 @@ jobs:
 
       - name: Check PHP runtime
         run: |
-          docker run --rm --entrypoint php jellydash:ci -r "exit(PHP_VERSION_ID === 80336 && extension_loaded('curl') && extension_loaded('mbstring') && extension_loaded('mysqli') && extension_loaded('gmp') && extension_loaded('sqlite3') && extension_loaded('openssl') ? 0 : 1);"
+          docker run --rm --entrypoint php jellydash:ci -r "exit(PHP_VERSION_ID === 80336 && extension_loaded('curl') && extension_loaded('mbstring') && extension_loaded('mysqli') && extension_loaded('gmp') && extension_loaded('intl') && extension_loaded('sqlite3') && extension_loaded('openssl') ? 0 : 1);"
+
+      - name: Check packaged translation catalogs
+        run: docker run --rm --entrypoint php jellydash:ci bin/check-catalogs.php --complete-all
 
       - name: Check worker startup settings
         run: |
@@ -174,6 +189,9 @@ jobs:
             sleep 1
           done
           test "$(docker inspect --format '{{.State.Health.Status}}' jellydash-sqlite-ci)" = "healthy"
+
+          czech_login_page="$(curl --fail --silent --cookie jellydash_locale=cs http://127.0.0.1:18080/login)"
+          grep -Fq '<html lang="cs">' <<< "$czech_login_page"
 
           docker exec --user www-data jellydash-sqlite-ci php -r 'file_put_contents("/var/www/html/public/uploads/images/health-check.png", base64_decode("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=")); file_put_contents("/var/www/html/public/uploads/blocked.php", "<?php http_response_code(299);");'
           curl --fail --silent --output /dev/null http://127.0.0.1:18080/uploads/images/health-check.png

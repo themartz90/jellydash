@@ -2,38 +2,65 @@
 
 {% block dashboard_header %}
     <div class="header-copy">
-        <h1>Libraries</h1>
-        <p>At-a-glance stats for selected media libraries</p>
+        <h1>{{ t('libraries.title') }}</h1>
+        <p>{{ t('libraries.subtitle') }}</p>
     </div>
     <div class="header-actions">
         <span class="library-status-chip" data-libraries-status role="status" aria-live="polite">
             <i></i>
-            {{ refreshedLabel }}
+            {{ t('libraries.loading_status') }}
         </span>
     </div>
 {% endblock %}
 
 {% block dashboard_content %}
     <div class="libraries-page" data-libraries-root>
-        <section class="library-summary-grid is-loading" aria-label="Library summary" data-library-summary>
-            {% for label in ['Libraries', 'Total Items', 'Total Playback', 'Total Plays'] %}
+        <section class="library-summary-grid is-loading" aria-label="{{ t('libraries.summary') }}" data-library-summary>
+            {% for label in ['title', 'total_items', 'total_playback', 'total_plays'] %}
                 <article class="library-summary-card is-loading">
-                    <span><i></i>{{ label }}</span>
+                    <span><i></i>{{ t('libraries.' ~ label) }}</span>
                     <strong>...</strong>
-                    <small>Loading</small>
+                    <small>{{ t('libraries.loading') }}</small>
                 </article>
             {% endfor %}
         </section>
 
-        <section class="library-grid is-loading" aria-label="Media libraries" data-library-grid>
+        <section class="library-grid is-loading" aria-label="{{ t('libraries.media_libraries') }}" data-library-grid>
             <article class="library-empty-state">
-                <strong>Loading library stats...</strong>
-                <span>You can use the rest of Jellydash while library details load.</span>
+                <strong>{{ t('libraries.loading_stats') }}</strong>
+                <span>{{ t('libraries.loading_help') }}</span>
             </article>
         </section>
     </div>
 {% endblock %}
 
+{% block browser_i18n %}
+    {% set keys = shell_i18n_keys|merge([
+        'libraries.title', 'libraries.total_items', 'libraries.total_playback', 'libraries.total_plays',
+        'libraries.estimated_playback', 'libraries.selected_libraries', 'libraries.item_types', 'libraries.counts_partial',
+        'libraries.recorded_by_dashboard', 'libraries.history_read_error', 'libraries.unavailable',
+        'libraries.not_available', 'libraries.could_not_load', 'libraries.item_counts_unavailable',
+        'libraries.count_episodes', 'libraries.count_songs', 'libraries.count_videos', 'libraries.count_playable',
+        'libraries.count_items', 'libraries.duration_year_month', 'libraries.duration_month_day', 'libraries.duration_day_hour',
+        'libraries.count_seasons', 'libraries.count_series', 'libraries.count_movies', 'libraries.count_artists',
+        'libraries.count_albums', 'libraries.count_specials', 'libraries.count_events',
+        'libraries.history_unavailable_short', 'libraries.no_plays', 'libraries.elapsed_minutes', 'libraries.elapsed_hours',
+        'libraries.elapsed_days', 'libraries.no_recorded_playback', 'libraries.unknown_user',
+        'libraries.tv', 'libraries.anime', 'libraries.movies', 'libraries.music', 'libraries.videos',
+        'libraries.standup', 'libraries.events', 'libraries.library', 'libraries.live_counts_unavailable',
+        'libraries.history_unavailable', 'libraries.history_also_unavailable', 'libraries.counts_still_shown',
+        'libraries.recorded_stats_shown', 'libraries.playable_items', 'libraries.plays_unavailable',
+        'libraries.playback_unavailable', 'libraries.last_activity', 'libraries.last_played',
+        'libraries.artists', 'libraries.albums', 'libraries.songs', 'libraries.episodes', 'libraries.series',
+        'libraries.seasons', 'libraries.specials', 'libraries.empty_title', 'libraries.empty_help',
+        'libraries.cached', 'libraries.live', 'libraries.jellyfin_unavailable', 'libraries.partial',
+        'libraries.showing_cached', 'libraries.cached_incomplete', 'libraries.cached_retrying', 'libraries.load_error',
+        'libraries.load_error_title', 'libraries.load_error_help',
+        'playback.unknown_title', 'playback.duration_hours_minutes', 'playback.duration_minutes', 'playback.duration_under_minute'
+    ]) %}
+    {% include "_i18n_bootstrap.twig" with {i18n_keys: keys} only %}
+{% endblock %}
+
 {% block page_scripts %}
-    <script src="/assets/js/libraries.js?v={{ asset_revision }}"></script>
+    <script src="/assets/js/libraries.js?v={{ asset_revision }}-cs"></script>
 {% endblock %}

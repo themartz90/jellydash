@@ -220,6 +220,28 @@ function testIndicatorUsesDownloadingCountAndClientWideSpeed() {
     hooks.render({ configured: false, connections: [] });
     assert.equal(indicator.hidden, true);
     assert.equal(indicator.children.length, 0);
+
+    const entries = {};
+    for (const domain of ['navigation', 'playback']) {
+        const english = require('../../locales/en/' + domain + '.json');
+        const czech = require('../../locales/cs/' + domain + '.json');
+        for (const source of english) {
+            const translation = czech.find(item => item.key === source.key);
+            if (!translation) continue;
+            const { text, forms } = translation;
+            entries[source.key] = { locale: 'cs', params: source.params, plural: source.plural, text, forms };
+        }
+    }
+    const lookup = document.querySelector;
+    document.querySelector = selector => selector === '[data-jellydash-i18n]'
+        ? { getAttribute: () => JSON.stringify({ locale: 'cs', formats: { cs: 'cs-CZ' }, timezone: 'Europe/Prague', entries }) }
+        : lookup(selector);
+    run('public/assets/js/i18n.js', { window, document, Intl });
+    run('public/assets/js/download-indicator.js', { window, document, Number, Set, AbortController });
+    hooks.render({ ...data, connections: [...connected, { status: 'offline', enabled: true }] });
+    assert.equal(find(indicator, 'download-indicator-speed').children[0].textContent, '17,5');
+    assert.equal(find(indicator, 'download-indicator-speed').children[1].textContent, 'MiB/s');
+    assert.equal(indicator.attributes['aria-label'], '2 stahování · 17,5 MiB/s · 1 klient offline. Otevřít Stahování.');
 }
 
 function testClientFiltersAndSpeedFallbacks() {
@@ -326,13 +348,14 @@ function testCardsNeverRepeatClientSpeedAndTelemetryUsesBinaryUnits() {
         return result;
     }
     const root = element('main');
-    run('public/assets/js/downloads.js', {
-        window: { JellydashDownloadsTestHooks: hooks, addEventListener() {} },
+    const makeContext = (localizedHooks, i18n) => ({
+        window: { JellydashDownloadsTestHooks: localizedHooks, JellydashI18n: i18n, addEventListener() {} },
         document: { hidden: true, addEventListener() {}, querySelectorAll: () => [],
             querySelector: (selector) => selector === '[data-downloads-root]' ? root : null, createElement: element, createElementNS: (_, tag) => element(tag),
             createDocumentFragment: () => element('fragment'), createTextNode: (value) => ({ textContent: value }) },
         Number, Set, Error, FormData, AbortController,
     });
+    run('public/assets/js/downloads.js', makeContext(hooks));
     const find = (node, className) => node.className?.split(' ').includes(className)
         ? node : node.children?.map((child) => find(child, className)).find(Boolean);
     const connection = { id: 'sab', name: 'SABnzbd', provider: 'sabnzbd', status: 'connected',
@@ -370,6 +393,24 @@ function testCardsNeverRepeatClientSpeedAndTelemetryUsesBinaryUnits() {
         { ...connection, speed: null, filter_mode: 'selected', client_speed: connection.speed },
     ] });
     assert.match(filtered.textContent, /SABnzbd total: 54\.0 MiB\/s/);
+    const localizedHooks = {};
+    function czechNumber(value, digits) {
+        return new Intl.NumberFormat('cs-CZ', {
+            minimumFractionDigits: digits ?? 0, maximumFractionDigits: digits ?? 3
+        }).format(value);
+    }
+    run('public/assets/js/downloads.js', makeContext(localizedHooks, {
+        number: czechNumber,
+        tOr: (key, fallback, params) => key === 'downloads.client_speed_total' ? `${params.name} celkem: ${params.speed}` : fallback,
+    }));
+    const czech = localizedHooks.renderTransferHeader({
+        ...data,
+        speed: null,
+        connections: [{ ...connection, speed: null, filter_mode: 'selected', client_speed: connection.speed }],
+        items: Array.from({ length: 1000 }, () => job),
+    });
+    assert.match(czech.textContent, /SABnzbd celkem: 54,0 MiB\/s/);
+    assert.ok(find(czech, 'downloads-transfer-counts').textContent.includes(czechNumber(1000)));
     const sampling = { ...data, feature_enabled: true, configured: true,
         items: [{ ...job, state: 'unknown' }], history: [] };
     hooks.renderOverview(sampling);
@@ -513,12 +554,12 @@ async function testLateConnectionTestsCannotRestoreStaleReceipts() {
     };
     const pending = [];
     const script = fs.readFileSync(path.join(rootDir, 'public/assets/js/downloads.js'), 'utf8')
-        .replace('hooks.formatBytes = formatBytes;', 'hooks.testConnection = testConnection; hooks.invalidateReceipt = invalidateReceipt; hooks.closeEditor = closeEditor; hooks.chooseProvider = chooseProvider; hooks.formPayload = formPayload; hooks.management = management; hooks.formatBytes = formatBytes;');
+        .replace('hooks.formatBytes = formatBytes;', 'hooks.testConnection = testConnection; hooks.loadClients = loadClients; hooks.invalidateReceipt = invalidateReceipt; hooks.closeEditor = closeEditor; hooks.chooseProvider = chooseProvider; hooks.formPayload = formPayload; hooks.management = management; hooks.formatBytes = formatBytes;');
     vm.runInNewContext(script, {
         window: { JellydashDownloadsTestHooks: hooks },
         document: { querySelector: (selector) => selector === '[data-downloads-editor]' ? editor : null },
         FormData: class { get(name) { return values[name] ?? null; } },
-        fetch: () => new Promise((resolve) => pending.push(resolve)),
+        fetch: () => new Promise((resolve, reject) => pending.push(Object.assign(resolve, { reject }))),
         Number, Set, Error, AbortController,
     });
     hooks.management.provider = 'qbittorrent';
@@ -552,7 +593,7 @@ async function testLateConnectionTestsCannotRestoreStaleReceipts() {
     hooks.chooseProvider('qbittorrent');
     const finish = async (receipt, ok = true) => {
         pending.shift()({ ok, status: ok ? 200 : 502, json: async () => ok
-            ? { receipt, version: '5.1', categories: [], tags: [] }
+            ? { ok: true, receipt, version: '5.1', categories: [], tags: [] }
             : { error: 'Could not connect.' } });
         await Promise.resolve();
         await Promise.resolve();
@@ -628,6 +669,43 @@ async function testLateConnectionTestsCannotRestoreStaleReceipts() {
         assert.equal(button.disabled, false);
         assert.equal(button.textContent, 'Test connection');
     }
+
+    const successWithoutReceipt = [
+        res => res({ ok: true, status: 200, json: async () => JSON.parse('<html>Redirected</html>') }),
+        res => res({ ok: true, status: 200, json: async () => ({ ok: true, categories: [] }) }),
+        res => res({ ok: true, status: 200, json: async () => ({}) }),
+    ];
+    for (const respond of successWithoutReceipt) {
+        const test = hooks.testConnection(button);
+        respond(pending.shift());
+        await test;
+        assert.equal(resultMessage.textContent, 'The download client response could not be read. Try again.');
+        assert.equal(hooks.management.receipt, null);
+        assert.equal(button.disabled, false);
+    }
+
+    const disconnected = hooks.testConnection(button);
+    pending.shift().reject(new TypeError('Failed to fetch'));
+    await disconnected;
+    assert.equal(resultMessage.textContent, 'Could not load or update download clients. Try again.');
+    assert.equal(button.disabled, false);
+    const retry = hooks.testConnection(button);
+    await finish('recovered-editor');
+    await retry;
+    assert.equal(hooks.management.receipt, 'recovered-editor');
+
+    const savedClient = { id: 'existing', provider: 'qbittorrent', enabled: true, revision: 1 };
+    hooks.management.clients = [savedClient];
+    for (const respond of successWithoutReceipt) {
+        const list = hooks.loadClients();
+        respond(pending.shift());
+        await assert.rejects(list, /The download client response could not be read/);
+        assert.equal(hooks.management.clients[0], savedClient);
+    }
+    const list = hooks.loadClients();
+    pending.shift()({ ok: true, status: 200, json: async () => ({ clients: [] }) });
+    await list;
+    assert.equal(hooks.management.clients.length, 0, 'Only a valid empty result clears the client list');
 }
 
 function testDownloadsScriptsKeepTheSecurityAndPollingContract() {

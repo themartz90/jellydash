@@ -221,6 +221,12 @@ docker compose -f docker-compose.yml -f docker-compose.build.yml up -d --build
 
 Updating then means `git pull` and running the same command again. For a source-built SQLite install, replace `docker-compose.yml` with `docker-compose.sqlite.yml`.
 
+Choose your language in **Settings → General → Language**. The selector lists languages alphabetically by their own names. You can also switch on the sign-in screen or in the sidebar. Jellydash remembers the choice in that browser. Media titles, server logs and messages sent to external notification channels keep their original wording.
+
+To start new browsers in another language, set `APP_DEFAULT_LANGUAGE=cs` in `.env`. The available codes are `cs` (Čeština), `de` (Deutsch), `en` (English) and `fr` (Français). With Docker Compose, recreate the app container to apply the change. If you maintain your own Compose file, pass the variable to the app container. English is the default when the setting is empty or unsupported. Anyone who has already chosen a language keeps that choice.
+
+The Docker image includes PHP's Intl extension. For a direct PHP install, enable `intl` in your web server’s PHP configuration to use Czech, German or French. English works without the extension.
+
 ## Downloads
 
 Open the Downloads card in Settings, then select **Manage clients** to add a client, test its connection and choose which categories, tags or labels to monitor. You can add up to ten clients. The Downloads page appears once a client is configured, and Now Playing shows a small activity indicator. With Jellydash login enabled, an owner or admin manages these settings.
@@ -427,6 +433,8 @@ This compatibility only covers Playback Reporting imports from Emby. Jellydash i
 - Monitoring exclusions match complete Jellyfin usernames without caring about letter case. They do not change notification exclusions.
 
 ## Support Jellydash
+
+If you’d like Jellydash in your language or you’ve spotted a phrase that sounds odd, I’d like to hear from you. [How to help with translations](docs/TRANSLATIONS.md)
 
 Jellydash is free and always will be. If you enjoy it and want to support its development, you can buy me a coffee.
 

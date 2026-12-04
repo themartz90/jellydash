@@ -6,15 +6,15 @@
 
 {% block dashboard_header %}
     <div class="header-copy">
-        <h1>Server Activity</h1>
-        <p>Maintenance tasks and recent events from Jellyfin</p>
+        <h1>{{ t('server_activity.title') }}</h1>
+        <p>{{ t('server_activity.subtitle') }}</p>
     </div>
     {% if can_view_activity %}
     <div class="header-actions">
-        <span class="activity-refresh-label" data-activity-updated role="status">Loading server details...</span>
+        <span class="activity-refresh-label" data-activity-updated role="status">{{ t('server_activity.loading_details') }}</span>
         <button class="activity-button" type="button" data-activity-refresh>
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5M6 7a7 7 0 0 1 12 -1l2 3M4 15l2 3a7 7 0 0 0 12 -1"></path></svg>
-            Refresh
+            {{ t('server_activity.refresh') }}
         </button>
     </div>
     {% endif %}
@@ -23,14 +23,14 @@
 {% block dashboard_content %}
 {% if can_view_activity %}
 <div class="activity-page" data-server-activity-root>
-    <noscript><p class="activity-notice">Enable JavaScript to load Server Activity.</p></noscript>
-    <section class="activity-identity" aria-label="Jellyfin server" data-activity-server aria-busy="true">
+    <noscript><p class="activity-notice">{{ t('server_activity.javascript') }}</p></noscript>
+    <section class="activity-identity" aria-label="{{ t('server_activity.server') }}" data-activity-server aria-busy="true">
         <div class="activity-server-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="7" rx="2"></rect><rect x="3" y="14" width="18" height="7" rx="2"></rect><path d="M7 6.5h.01M7 17.5h.01M15 6.5h3M15 17.5h3"></path></svg></div>
-        <div class="activity-server-copy"><span class="activity-eyebrow">Jellyfin server</span><h2 data-activity-server-name>Loading server...</h2><p data-activity-server-meta>Server details will appear here.</p></div>
+        <div class="activity-server-copy"><span class="activity-eyebrow">{{ t('server_activity.server') }}</span><h2 data-activity-server-name>{{ t('server_activity.loading_server') }}</h2><p data-activity-server-meta>{{ t('server_activity.server_help') }}</p></div>
         <div class="activity-server-actions">
-            <span class="activity-state" data-activity-server-state>Checking</span>
-            <a class="stats-devices-manage" data-activity-open-jellyfin target="_blank" rel="noopener noreferrer" aria-label="Open Jellyfin" title="Open Jellyfin" hidden>
-                <span>Open Jellyfin</span>
+            <span class="activity-state" data-activity-server-state>{{ t('server_activity.checking') }}</span>
+            <a class="stats-devices-manage" data-activity-open-jellyfin target="_blank" rel="noopener noreferrer" aria-label="{{ t('server_activity.open_jellyfin') }}" title="{{ t('server_activity.open_jellyfin') }}" hidden>
+                <span>{{ t('server_activity.open_jellyfin') }}</span>
                 <svg viewBox="0 0 24 24" role="img" focusable="false" aria-hidden="true">
                     <path d="M12 6h-6a2 2 0 0 0 -2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-6"></path>
                     <path d="M11 13l9 -9"></path>
@@ -42,34 +42,39 @@
     </section>
 
     <section class="activity-panel activity-tasks" aria-labelledby="activity-tasks-title">
-        <header class="activity-section-head"><div><h2 id="activity-tasks-title">Scheduled tasks</h2><p>Current work and the latest result of each task</p></div><span class="activity-count" data-activity-task-count>Checking</span></header>
+        <header class="activity-section-head"><div><h2 id="activity-tasks-title">{{ t('server_activity.scheduled_tasks') }}</h2><p>{{ t('server_activity.tasks_help') }}</p></div><span class="activity-count" data-activity-task-count>{{ t('server_activity.checking') }}</span></header>
         <p class="activity-notice" data-activity-tasks-message hidden></p>
-        <div data-activity-running aria-busy="true"><p class="activity-empty">Loading scheduled tasks...</p></div>
-        <div class="activity-recent-tasks" data-activity-recent-tasks hidden><h3>Recent results</h3><div data-activity-task-results></div><p class="activity-footnote">Successful results stay here for an hour; other results for 24 hours.</p></div>
+        <div data-activity-running aria-busy="true"><p class="activity-empty">{{ t('server_activity.loading_tasks') }}</p></div>
+        <div class="activity-recent-tasks" data-activity-recent-tasks hidden><h3>{{ t('server_activity.recent_results') }}</h3><div data-activity-task-results></div><p class="activity-footnote">{{ t('server_activity.results_help') }}</p></div>
     </section>
 
     <section class="activity-panel activity-timeline" aria-labelledby="activity-events-title">
-        <header class="activity-section-head"><div><h2 id="activity-events-title">Recent activity</h2><p data-activity-event-summary>Loading events from the last 24 hours...</p></div><span class="activity-count" data-activity-event-count>Checking</span></header>
+        <header class="activity-section-head"><div><h2 id="activity-events-title">{{ t('server_activity.recent_activity') }}</h2><p data-activity-event-summary>{{ t('server_activity.loading_events') }}</p></div><span class="activity-count" data-activity-event-count>{{ t('server_activity.checking') }}</span></header>
         <form class="activity-filters" data-activity-filters>
-            <label>Period<select name="range" data-activity-range><option value="day">Last 24 hours</option><option value="week">Last 7 days</option><option value="month">Last 30 days</option><option value="all">All available</option><option value="custom">Custom dates</option></select></label>
-            <label>Event type<select name="type" data-activity-type><option value="">All types</option></select></label>
-            <label>Severity<select name="severity"><option value="">All levels</option><option value="Information">Information</option><option value="Warning">Warning</option><option value="Error">Error</option><option value="Critical">Critical</option><option value="Debug">Debug</option><option value="Trace">Trace</option><option value="None">None</option></select></label>
-            <label>Source<select name="actor"><option value="">All events</option><option value="user">User events</option><option value="system">System events</option></select></label>
-            <div class="activity-date-range" data-activity-custom-dates hidden><label>From<input name="start" type="date"></label><label>Through<input name="end" type="date"></label></div>
-            <div class="activity-filter-actions"><button class="activity-button" type="submit">Apply filters</button><button class="activity-button is-subtle" type="reset">Clear</button></div>
+            <label>{{ t('server_activity.period') }}<select name="range" data-activity-range><option value="day">{{ t('server_activity.last_day') }}</option><option value="week">{{ t('server_activity.last_week') }}</option><option value="month">{{ t('server_activity.last_month') }}</option><option value="all">{{ t('server_activity.all_available') }}</option><option value="custom">{{ t('server_activity.custom_dates') }}</option></select></label>
+            <label>{{ t('server_activity.event_type') }}<select name="type" data-activity-type><option value="">{{ t('server_activity.all_types') }}</option></select></label>
+            <label>{{ t('server_activity.severity') }}<select name="severity"><option value="">{{ t('server_activity.all_levels') }}</option><option value="Information">{{ t('server_activity.information') }}</option><option value="Warning">{{ t('server_activity.warning') }}</option><option value="Error">{{ t('server_activity.error') }}</option><option value="Critical">{{ t('server_activity.critical') }}</option><option value="Debug">{{ t('server_activity.debug') }}</option><option value="Trace">{{ t('server_activity.trace') }}</option><option value="None">{{ t('server_activity.none') }}</option></select></label>
+            <label>{{ t('server_activity.source') }}<select name="actor"><option value="">{{ t('server_activity.all_events') }}</option><option value="user">{{ t('server_activity.user_events') }}</option><option value="system">{{ t('server_activity.system_events') }}</option></select></label>
+            <div class="activity-date-range" data-activity-custom-dates hidden><label>{{ t('server_activity.from') }}<input name="start" type="date"></label><label>{{ t('server_activity.through') }}<input name="end" type="date"></label></div>
+            <div class="activity-filter-actions"><button class="activity-button" type="submit">{{ t('server_activity.apply') }}</button><button class="activity-button is-subtle" type="reset">{{ t('server_activity.clear') }}</button></div>
         </form>
         <p class="activity-notice" data-activity-events-message hidden role="status"></p>
         <p class="activity-coverage" data-activity-coverage hidden></p>
-        <div class="activity-events" data-activity-events aria-busy="true"><p class="activity-empty">Loading recent activity...</p></div>
-        <nav class="activity-pagination" aria-label="Activity pages" data-activity-pagination hidden><button class="activity-button is-subtle" type="button" data-activity-prev>Newer</button><span data-activity-page-label></span><button class="activity-button is-subtle" type="button" data-activity-next>Older</button></nav>
-        <p class="activity-footnote">Activity is read from Jellyfin. Full event details and task controls are available there.</p>
+        <div class="activity-events" data-activity-events aria-busy="true"><p class="activity-empty">{{ t('server_activity.loading_activity') }}</p></div>
+        <nav class="activity-pagination" aria-label="{{ t('server_activity.pages') }}" data-activity-pagination hidden><button class="activity-button is-subtle" type="button" data-activity-prev>{{ t('server_activity.newer') }}</button><span data-activity-page-label></span><button class="activity-button is-subtle" type="button" data-activity-next>{{ t('server_activity.older') }}</button></nav>
+        <p class="activity-footnote">{{ t('server_activity.jellyfin_help') }}</p>
     </section>
 </div>
 {% else %}
-    <section class="activity-panel"><p class="activity-empty">Server Activity is available to owners and admins.</p></section>
+    <section class="activity-panel"><p class="activity-empty">{{ t('server_activity.restricted') }}</p></section>
 {% endif %}
 {% endblock %}
 
+{% block browser_i18n %}
+    {% set keys = shell_i18n_keys|merge(i18n_domain_keys('server_activity')) %}
+    {% include "_i18n_bootstrap.twig" with {i18n_keys: keys} only %}
+{% endblock %}
+
 {% block page_scripts %}
-{% if can_view_activity %}<script src="/assets/js/server-activity.js?v={{ asset_revision }}"></script>{% endif %}
+{% if can_view_activity %}<script src="/assets/js/server-activity.js?v={{ asset_revision }}-cs-step4"></script>{% endif %}
 {% endblock %}

@@ -6,6 +6,8 @@ use Dotenv\Dotenv;
 use Mk\Framework\Authorization;
 use Mk\Framework\Config;
 use Mk\Framework\Csrf;
+use Mk\Framework\I18n\LocalePreference;
+use Mk\Framework\I18n\Translator;
 use Mk\Framework\Jellyfin\ImportFailure;
 use Mk\Framework\Jellyfin\ImportValidationException;
 use Mk\Framework\Jellyfin\PlaybackReportingClient;
@@ -45,20 +47,23 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
     $commit = isset($_POST['commit']) && (string) $_POST['commit'] === '1';
     $accept = (string) ($_SERVER['HTTP_ACCEPT'] ?? '');
     $wantsStream = str_contains($accept, 'ndjson');
+    $translator = LocalePreference::translator($_SERVER['HTTP_X_JELLYDASH_LOCALE'] ?? null);
+    header('Content-Language: ' . $translator->locale);
+    header('Vary: X-Jellydash-Locale, Cookie');
 
     try {
         if ($commit) {
             if ($wantsStream) {
-                streamImport();
+                streamImport($translator);
             } else {
-                redirectImport(runImport());
+                redirectImport(runImport(), $translator);
             }
         } else {
             header('Content-Type: application/json; charset=utf-8');
             echo json_encode(previewImport(), JSON_THROW_ON_ERROR);
         }
     } catch (\Throwable $e) {
-        $message = ImportFailure::message($e);
+        $message = ImportFailure::message($e, $translator);
         if ($commit && !$wantsStream) {
             redirectImportError($message);
         }
@@ -150,7 +155,7 @@ function runImport(): array
     return $importer->importFile($tmp, false, $importer->detectKind($tmp));
 }
 
-function streamImport(): void
+function streamImport(Translator $translator): void
 {
     set_time_limit(300);
     header('Content-Type: application/x-ndjson; charset=utf-8');
@@ -176,7 +181,7 @@ function streamImport(): void
     } catch (\Throwable $e) {
         $emit([
             'phase' => 'error',
-            'error' => ImportFailure::message($e),
+            'error' => ImportFailure::message($e, $translator),
             'processed' => 0,
             'total' => 0,
             'inserted' => 0,
@@ -190,7 +195,7 @@ function streamImport(): void
     if ($result['parsed'] === 0) {
         $emit([
             'phase' => 'error',
-            'error' => 'No playback rows found. Use a Playback Reporting TSV backup or playback_reporting.db.',
+            'error' => $translator->text('history.plugin_no_rows'),
             'processed' => 0,
             'total' => 0,
             'inserted' => 0,
@@ -215,10 +220,10 @@ function streamImport(): void
 /**
  * @param array{parsed: int, inserted: int, skipped: int, conflicts: int, unresolved?: int} $result
  */
-function redirectImport(array $result): never
+function redirectImport(array $result, Translator $translator): never
 {
     if ($result['parsed'] === 0) {
-        redirectImportError('No playback rows found. Use a Playback Reporting TSV backup or playback_reporting.db.');
+        redirectImportError($translator->text('history.plugin_no_rows'));
     }
 
     $query = [

@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use Dotenv\Dotenv;
+use Mk\Framework\I18n\LocalePreference;
 use Mk\Framework\Jellyfin\HistoryCsvExporter;
 use Mk\Framework\Jellyfin\HistoryFilters;
 use Mk\Framework\Jellyfin\PlayHistoryRepository;
@@ -21,7 +22,8 @@ include_once ROOT_DIR . '/utils/@api-guard.php';
 if (($_SERVER['REQUEST_METHOD'] ?? 'GET') !== 'GET') {
     header('Allow: GET');
     http_response_code(405);
-    exit('Method not allowed.');
+    header('Content-Type: text/plain; charset=utf-8');
+    exit(LocalePreference::apiTranslator()->textOr('history.export_method', 'Method not allowed.'));
 }
 
 if (session_status() === PHP_SESSION_ACTIVE) {
@@ -40,7 +42,8 @@ if (isset($_GET['preview']) && (string) $_GET['preview'] === '1') {
     } catch (\Throwable $e) {
         Log::logException($e);
         http_response_code(500);
-        echo json_encode(['error' => 'Could not count matching History plays.'], JSON_THROW_ON_ERROR);
+        $translator = LocalePreference::apiTranslator();
+        echo json_encode(['error' => $translator->textOr('history.export_count_failed', 'Could not count matching History plays.')], JSON_THROW_ON_ERROR);
     }
     exit;
 }
@@ -48,7 +51,8 @@ if (isset($_GET['preview']) && (string) $_GET['preview'] === '1') {
 $output = fopen('php://temp/maxmemory:5242880', 'w+b');
 if ($output === false) {
     http_response_code(500);
-    exit('Could not prepare the History export.');
+    header('Content-Type: text/plain; charset=utf-8');
+    exit(LocalePreference::apiTranslator()->textOr('history.export_failed', 'Could not prepare the History export.'));
 }
 
 try {
@@ -70,7 +74,7 @@ try {
     Log::logException($e);
     http_response_code(500);
     header('Content-Type: text/plain; charset=utf-8');
-    echo 'Could not export History.';
+    echo LocalePreference::apiTranslator()->textOr('history.export_write_failed', 'Could not export History.');
 } finally {
     fclose($output);
 }

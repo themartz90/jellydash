@@ -1,0 +1,1738 @@
+[
+  {
+    "key": "downloads.title",
+    "status": "draft",
+    "text": "Téléchargements",
+    "source": "sha256:4f3f1d1e6e33a973372b3030772179c582c2fae21aa8e10cb82cc0ad66f8d245"
+  },
+  {
+    "key": "downloads.username",
+    "status": "draft",
+    "text": "Nom d’utilisateur",
+    "source": "sha256:b0252dfca0041ad9cc07d3cd6270da448cfbc3a8c77be9926feee614781d1f15"
+  },
+  {
+    "key": "downloads.password",
+    "status": "draft",
+    "text": "Mot de passe",
+    "source": "sha256:4a93c7fe0cb3cdae63f2969be5363fcf158dc54786be8c96cc739314b1fec385"
+  },
+  {
+    "key": "downloads.downloading",
+    "status": "draft",
+    "text": "Téléchargement en cours",
+    "source": "sha256:7252970feb7298d410a13a0ffa618d7bddcc5b9d1eda4f09c7801e42d9ab20c7"
+  },
+  {
+    "key": "downloads.paused",
+    "status": "draft",
+    "text": "En pause",
+    "source": "sha256:cc561579f4c72a4ad3032942b8ba64e4d9344d0fc561bf90cecff62bc73312a1"
+  },
+  {
+    "key": "downloads.checking",
+    "status": "draft",
+    "text": "Vérification",
+    "source": "sha256:9946be0966e9d6b28230b1c91b6ec11a3b54a6eed6593637875f23d5e85be288"
+  },
+  {
+    "key": "downloads.checking_activity",
+    "status": "draft",
+    "text": "Vérification de l’activité",
+    "source": "sha256:e61ec82afc5d25b563af543931408ed624002456986cdc9db319f26ed4f28a8e"
+  },
+  {
+    "key": "downloads.unavailable",
+    "status": "draft",
+    "text": "Indisponible",
+    "source": "sha256:e8cf20a5e378616e0845d2bd688733a0630214869a60e735eb2d6a78e43e7215"
+  },
+  {
+    "key": "downloads.disabled",
+    "status": "draft",
+    "text": "Désactivé",
+    "source": "sha256:7a0aa2e1fbb06c91c859158c5dd01d36ba4d6e5ac03d0cc58955e17aa8d1b970"
+  },
+  {
+    "key": "downloads.status_unknown",
+    "status": "draft",
+    "text": "État inconnu",
+    "source": "sha256:895ae5af1efbcd0f0b2bd75518cff668ec469e25e4fc5e3baece76baebcb171d"
+  },
+  {
+    "key": "downloads.monitoring_off",
+    "status": "draft",
+    "text": "Suivi désactivé",
+    "source": "sha256:1e072729005c61ead14e6a9b7b3f768830feed634ae33a92869525ee013d3a17"
+  },
+  {
+    "key": "downloads.updates_delayed",
+    "status": "draft",
+    "text": "Mises à jour retardées",
+    "source": "sha256:661cc3e40298e1c7538e3d4cd9ef8e005902a5ab22e72cb5b63af034e8108dbf"
+  },
+  {
+    "key": "downloads.needs_attention",
+    "status": "draft",
+    "text": "Attention requise",
+    "source": "sha256:cef32cb676f7fc0c0cd0825ed84d1ed71d2831f52bf3cc3708f0f4d0075a550d"
+  },
+  {
+    "key": "downloads.idle",
+    "status": "draft",
+    "text": "Inactif",
+    "source": "sha256:40da918e287d67522cc00c9caa237bfc7b4bf2ec080d23040c056f5149086041"
+  },
+  {
+    "key": "downloads.unknown",
+    "status": "draft",
+    "text": "Inconnu",
+    "source": "sha256:1f5e99b502cf98c9436228c435b6b809bc5428f2e2c56d53242087822f2b1412"
+  },
+  {
+    "key": "downloads.session_expired",
+    "status": "draft",
+    "text": "Session expirée.",
+    "source": "sha256:c054914eec53f73158739e6220c1ccf38c56ec8d43c4b9b7d33f13ba16431365"
+  },
+  {
+    "key": "downloads.sign_in_again",
+    "status": "draft",
+    "text": "Se reconnecter",
+    "source": "sha256:4c7a7a6e41fb426a4407df830677cf8aa486f20ed94f978d59cf2ed39bac8a9f"
+  },
+  {
+    "key": "downloads.sign_in",
+    "status": "draft",
+    "text": "Se connecter",
+    "source": "sha256:9aafcd3bdac438ff439ace1b0d2b5ba9c769739fec358a9a7cce5e91b16f6800"
+  },
+  {
+    "key": "downloads.duration_hm",
+    "status": "draft",
+    "text": "{hours} h {minutes} min",
+    "source": "sha256:ab48904d99df7ca82b4aeabfe951a5a00865daff13ddabe08e027f313ff750bf"
+  },
+  {
+    "key": "downloads.retry_clients",
+    "status": "draft",
+    "text": "Réessayer",
+    "source": "sha256:e706f0b3f73f251fcd4fdc32faa26e00b26ba928b96446079700cf05d5cd6bcd"
+  },
+  {
+    "key": "downloads.subtitle",
+    "status": "draft",
+    "text": "Un peu plus près de la soirée cinéma.",
+    "source": "sha256:0ebf289a4755c8f4512a47f52e8f992881076cfc1a27cdac659bda30ee4c9533"
+  },
+  {
+    "key": "downloads.manage_clients",
+    "status": "draft",
+    "text": "Gérer les clients",
+    "source": "sha256:42c63b861073b67f728d68bc9539dd769e4a3e622a0b26a1ade6ea5944490aa5"
+  },
+  {
+    "key": "downloads.admin_sign_in",
+    "status": "draft",
+    "text": "Connexion du propriétaire ou de l’administrateur",
+    "source": "sha256:a4d09002d4baae2aa6d928aa779f5eeb68117fcfea636710b5f07c4f1fd084a4"
+  },
+  {
+    "key": "downloads.load_error",
+    "status": "draft",
+    "text": "Impossible de charger les téléchargements.",
+    "source": "sha256:f0a6b2b6bd0c6352052aac149e3485a876232a78dc8bbfa4ba9cf9b197f56f92"
+  },
+  {
+    "key": "downloads.loading",
+    "status": "draft",
+    "text": "Chargement des téléchargements",
+    "source": "sha256:ba91267eea373af7d55d89bf2a530961397cf6b696e465f3da5afe7f28f156f3"
+  },
+  {
+    "key": "downloads.checking_update",
+    "status": "draft",
+    "text": "Vérification de la dernière mise à jour enregistrée.",
+    "source": "sha256:119832028bcd572b1a49fa3b5c641f41a398219a7ac356dbbf60332f8b3970ef"
+  },
+  {
+    "key": "downloads.clients",
+    "status": "draft",
+    "text": "Clients de téléchargement",
+    "source": "sha256:ae3a27959eb7a7c4df266f36288afdd4c960337d08c88617554ece96231e5f0c"
+  },
+  {
+    "key": "downloads.clients_help",
+    "status": "draft",
+    "text": "Choisissez les téléchargements affichés dans Jellydash.",
+    "source": "sha256:a92f3b81ba305eb9f9dd3cf610beac258d80f09426543bca767ac33f665d36d5"
+  },
+  {
+    "key": "downloads.close_clients",
+    "status": "draft",
+    "text": "Fermer les clients de téléchargement",
+    "source": "sha256:3ce7bb560b55316d95b735d6a3ae86eed2a2ee21cfe19dc1ee38b069edea154f"
+  },
+  {
+    "key": "downloads.done",
+    "status": "draft",
+    "text": "Terminé",
+    "source": "sha256:a05f1757ca2b0827a05a26a3b56d53e9d35272b6eb9be1b6f16f3e99056285db"
+  },
+  {
+    "key": "downloads.add_client_plus",
+    "status": "draft",
+    "text": "+ Ajouter un client",
+    "source": "sha256:3adaff9c06ebfd0db26814353a9526d9ab45104b26e59c828a274294a81e7e5b"
+  },
+  {
+    "key": "downloads.add_client_heading",
+    "status": "draft",
+    "text": "Ajouter un client de téléchargement",
+    "source": "sha256:8a44597deb050f599f1078bc4eb0e1160e688cb7b072eaeb1209f96b6c2e51a6"
+  },
+  {
+    "key": "downloads.connect_help",
+    "status": "draft",
+    "text": "Connectez un client pour suivre ses téléchargements.",
+    "source": "sha256:f9f26839566ec67dcde803723b5bfc09476aad585fe5ad1aee9441f8562aecb0"
+  },
+  {
+    "key": "downloads.close_form",
+    "status": "draft",
+    "text": "Fermer le formulaire du client",
+    "source": "sha256:b147169a9e6687958d93413967cc30f9cc8a0f1ffb93a132a07718e9465d19e3"
+  },
+  {
+    "key": "downloads.torrents",
+    "status": "draft",
+    "text": "Torrents",
+    "source": "sha256:7bb456d13613ef3558d781c05121cecb0fe99e07d54dde5952060842dc797027"
+  },
+  {
+    "key": "downloads.name",
+    "status": "draft",
+    "text": "Nom",
+    "source": "sha256:169fada60b1c7880e46e6709527b5a73472a1df5dcd76a88d6ee44bbaf33dba8"
+  },
+  {
+    "key": "downloads.name_example",
+    "status": "draft",
+    "text": "Mon client de téléchargement",
+    "source": "sha256:9cbef3ee484bbf6c7ff9fb7336bd0b4f1f286ec6ca6f6c90faba9cf17ae7f672"
+  },
+  {
+    "key": "downloads.client_url",
+    "status": "draft",
+    "text": "URL du client",
+    "source": "sha256:82334781fc1b14876ac38daa899cf8e615da5bfa9aaf31b0e29f477022b260d2"
+  },
+  {
+    "key": "downloads.base_path_help",
+    "status": "draft",
+    "text": "Indiquez le chemin de base si votre client en utilise un.",
+    "source": "sha256:e3ca644e39e8f35c9a5980800ecb79a220edfebae6db537ecfee262348803915"
+  },
+  {
+    "key": "downloads.credentials_help",
+    "status": "draft",
+    "text": "Les identifiants enregistrés restent sur votre serveur Jellydash.",
+    "source": "sha256:859b3c91a7bbf2474692f197310836c3544419989c40fce2202d75f1ab757ca8"
+  },
+  {
+    "key": "downloads.show_downloads",
+    "status": "draft",
+    "text": "Afficher les téléchargements",
+    "source": "sha256:e4a05f1663a383762516831c3d6d78ab8eb5538794ddaf589abf14c9ea5dd10f"
+  },
+  {
+    "key": "downloads.all_downloads",
+    "status": "draft",
+    "text": "Tous les téléchargements",
+    "source": "sha256:9c156b7918620a28a7abad796d0344bd252a185c996e20c8460d6814037f869e"
+  },
+  {
+    "key": "downloads.selected_only",
+    "status": "draft",
+    "text": "Uniquement les catégories ou tags sélectionnés",
+    "source": "sha256:3ec5decac197353a2c9cc9cc4707f43676c87282f87a5274599da21b868724c5"
+  },
+  {
+    "key": "downloads.categories",
+    "status": "draft",
+    "text": "Catégories",
+    "source": "sha256:70c76fae1379221477d0d8528b9d43aced462e97d4c28ff20f7bcb9b5d8f4d90"
+  },
+  {
+    "key": "downloads.categories_help",
+    "status": "draft",
+    "text": "Séparez les noms par des virgules. Ils doivent correspondre exactement à ceux du client.",
+    "source": "sha256:7deef8703c1d5e60c613e16223a76d3d2acecf033074125b11357bab357eb253"
+  },
+  {
+    "key": "downloads.deluge_labels_help",
+    "status": "draft",
+    "text": "Les labels Deluge nécessitent l’activation du plugin Label intégré.",
+    "source": "sha256:d232be9acf7687219977002acc7eec7563357a96b687c924e88638e6a1a08649"
+  },
+  {
+    "key": "downloads.tags",
+    "status": "draft",
+    "text": "Tags",
+    "source": "sha256:a36f26801c7bd629d229e56c98b8b7887271834ee93286914dac3574f106b3d9"
+  },
+  {
+    "key": "downloads.tags_help",
+    "status": "draft",
+    "text": "Un téléchargement apparaît si sa catégorie ou l’un de ses tags correspond.",
+    "source": "sha256:34911d1306f06bdaeaa1a37a58c31e761d62e622285ef68169c1ecab16a196fc"
+  },
+  {
+    "key": "downloads.verify_tls",
+    "status": "draft",
+    "text": "Vérifier le certificat HTTPS",
+    "source": "sha256:6e045f65274555a9f12e1a3818ed8dd328b707e1bb6cafb84917f4fc586fdd0f"
+  },
+  {
+    "key": "downloads.relocation",
+    "status": "draft",
+    "text": "Il s’agit du même client à une nouvelle URL. Conserver son historique enregistré.",
+    "source": "sha256:09a01b43c4e2ed06f4704fd2d74f133381d94b780a005e8e73a6275c17050956"
+  },
+  {
+    "key": "downloads.monitoring_help",
+    "status": "draft",
+    "text": "Jellydash surveille les téléchargements. Il ne les ajoute, ne les met en pause et ne les supprime pas.",
+    "source": "sha256:890b4df818d68d0c61f206d2933eea2db4dc69da344133c9602550c8f3ee47bd"
+  },
+  {
+    "key": "downloads.test_connection",
+    "status": "draft",
+    "text": "Tester la connexion",
+    "source": "sha256:9d6d78e970c7bf01da2bd01e623d5e9128b568c67d738ac9d15aace4375dd830"
+  },
+  {
+    "key": "downloads.add_client",
+    "status": "draft",
+    "text": "Ajouter un client",
+    "source": "sha256:350d36ed1e58b5840b6d4b7f5e604a508eb9c9d6932e3eb543a71e3649424dce"
+  },
+  {
+    "key": "downloads.remove_question",
+    "status": "draft",
+    "text": "Retirer ce client ?",
+    "source": "sha256:76248de86b3e20e91f38ddfd89846d04ad83add7fbdeb44f62f5481354aced15"
+  },
+  {
+    "key": "downloads.remove_help",
+    "status": "draft",
+    "text": "Sa connexion enregistrée et son historique de téléchargement seront retirés de Jellydash. Les téléchargements dans le client ne sont pas modifiés.",
+    "source": "sha256:7180ffd1abea3af5618283334b05e8ed927155c96ddc42c8c1a34124520366eb"
+  },
+  {
+    "key": "downloads.cancel",
+    "status": "draft",
+    "text": "Annuler",
+    "source": "sha256:c0228cf1ef67f609f6b24bade8d5199e803ed85e4f043e1203dc1934404ae158"
+  },
+  {
+    "key": "downloads.remove_client",
+    "status": "draft",
+    "text": "Retirer le client",
+    "source": "sha256:2668dc37cedab96e3af46bada5df8e8ed530b52e94e73f80114265ad83441799"
+  },
+  {
+    "key": "downloads.read_error",
+    "status": "draft",
+    "text": "Impossible de lire la dernière mise à jour des téléchargements.",
+    "source": "sha256:3023726e7461a39179cc37ac28a3f2362f6441f3ef83962f5a7e9415d9daf917"
+  },
+  {
+    "key": "downloads.download_client",
+    "status": "draft",
+    "text": "Client de téléchargement",
+    "source": "sha256:70d306122361fa01c3fd42659733a02c3e154ed0e54c8f37efa05ddd053f02d2"
+  },
+  {
+    "key": "downloads.unlabelled",
+    "status": "draft",
+    "text": "Sans label",
+    "source": "sha256:de54b560bfda8f7d69cf6e30afbcaba6a3879da8b45d5cd1d09201e646890334"
+  },
+  {
+    "key": "downloads.uncategorized",
+    "status": "draft",
+    "text": "Sans catégorie",
+    "source": "sha256:43c0db8b4a674da706ca74f1b3f653d78b128832daf101daa94bf9ae1330880a"
+  },
+  {
+    "key": "downloads.outcome_warning",
+    "status": "draft",
+    "text": "⚠ Attention requise",
+    "source": "sha256:bd8d8c8dde413c9a78127f0f18d54970ecab78d091fe1413a518d876f92c5465"
+  },
+  {
+    "key": "downloads.outcome_failed",
+    "status": "draft",
+    "text": "× Échec",
+    "source": "sha256:80c52a07c9d0d8bcbea4c1873d8df00eb745d8a81a3ffdcaddbe82dc4ad58f1c"
+  },
+  {
+    "key": "downloads.outcome_completed",
+    "status": "draft",
+    "text": "✓ Terminé",
+    "source": "sha256:32db704acd1958ea5c17a8c6b4f7ede57ac9754979d1e765db0da86ab2b3a493"
+  },
+  {
+    "key": "downloads.unknown_size",
+    "status": "draft",
+    "text": "Taille inconnue",
+    "source": "sha256:013e381e9c1e71216282831c3c58af5842a4bfa1cf90e2e3724b095f53b5f8e2"
+  },
+  {
+    "key": "downloads.recorded_time_unknown",
+    "status": "draft",
+    "text": "Heure d’enregistrement inconnue",
+    "source": "sha256:ae673fe780e45ceeb1b003a19f66f697f22119a78b3b253608426dcfbd79a435"
+  },
+  {
+    "key": "downloads.time_unknown",
+    "status": "draft",
+    "text": "Heure inconnue",
+    "source": "sha256:770b952687f61e5b35365ebf113821faa85f76f84ee261380c010116e45fbf94"
+  },
+  {
+    "key": "downloads.just_now",
+    "status": "draft",
+    "text": "À l’instant",
+    "source": "sha256:fc9c1450e30e37bb41c246160ac7a651cf2d6d4656b4f14a36722714ed639666"
+  },
+  {
+    "key": "downloads.processing",
+    "status": "draft",
+    "text": "Traitement",
+    "source": "sha256:8a164a5eec5e496be87c242604a1d6f67e06f5b5f9d4bda0fc91d1c8032a5554"
+  },
+  {
+    "key": "downloads.queued",
+    "status": "draft",
+    "text": "En attente",
+    "source": "sha256:efa64d28a3fff4b8dffa186345137a69a13a1faa0ca4cd8167244b77fbd82b38"
+  },
+  {
+    "key": "downloads.stalled",
+    "status": "draft",
+    "text": "Bloqué",
+    "source": "sha256:127b5b289d05ba599272f0db6303b552c52d0d5b503b905f86494350746fdca6"
+  },
+  {
+    "key": "downloads.fetching_metadata",
+    "status": "draft",
+    "text": "Récupération des métadonnées",
+    "source": "sha256:b22960124e54711db750ea5ea6c1eab2e1266d474a239ac78964fd7c2251df63"
+  },
+  {
+    "key": "downloads.error",
+    "status": "draft",
+    "text": "Erreur",
+    "source": "sha256:edf2d2ffb96eec260d5e8e193c37d1881b81a1fb3a43b9614856e51ec3da74c8"
+  },
+  {
+    "key": "downloads.waiting",
+    "status": "draft",
+    "text": "En attente",
+    "source": "sha256:dbcfbd1f1778931f1ea2bed617d52c824c1868de15370b7a55523bede369b06f"
+  },
+  {
+    "key": "downloads.selected_downloads",
+    "status": "draft",
+    "text": "Téléchargements sélectionnés",
+    "source": "sha256:42457828497b3b0c2e8869cd8bc7f170d3ba2c3617210280ae6cc5f7ee681094"
+  },
+  {
+    "key": "downloads.connected",
+    "status": "draft",
+    "text": "Connecté",
+    "source": "sha256:6a44798d045c3bf08ea4c254eb8f02035aa0efdf1b63c27e8401629ef96ad5de"
+  },
+  {
+    "key": "downloads.update_delayed",
+    "status": "draft",
+    "text": "Mise à jour retardée",
+    "source": "sha256:32e02f95cf95140fd9cbc87d08e6aedda0c7ab32798ee89fc51f775797962ea8"
+  },
+  {
+    "key": "downloads.waiting_for_first_sync",
+    "status": "draft",
+    "text": "En attente de la première synchronisation",
+    "source": "sha256:70713b14bdb26d9e020b5865bd3234290fad79b534cddf45b3c69316e62046fb"
+  },
+  {
+    "key": "downloads.connect_your_download_client",
+    "status": "draft",
+    "text": "Connectez votre client de téléchargement",
+    "source": "sha256:9bf8d5778407aca4e1f81af12f1fb568d1cc9efd08d649ca8de8d23923fae8af"
+  },
+  {
+    "key": "downloads.follow_active_downloads_see_what_is_queued",
+    "status": "draft",
+    "text": "Suivez les téléchargements actifs, consultez la file d’attente et retrouvez les éléments récemment terminés au même endroit.",
+    "source": "sha256:a450049f1ff7e49642db47b08baaf762adc28ecdfe6fcf3664ff5112b12c4ed4"
+  },
+  {
+    "key": "downloads.add_client_button",
+    "status": "draft",
+    "text": "+ Ajouter un client",
+    "source": "sha256:3adaff9c06ebfd0db26814353a9526d9ab45104b26e59c828a274294a81e7e5b"
+  },
+  {
+    "key": "downloads.owner_or_admin_sign_in",
+    "status": "draft",
+    "text": "Connexion du propriétaire ou de l’administrateur",
+    "source": "sha256:a4d09002d4baae2aa6d928aa779f5eeb68117fcfea636710b5f07c4f1fd084a4"
+  },
+  {
+    "key": "downloads.filter_downloads_by_client",
+    "status": "draft",
+    "text": "Filtrer les téléchargements par client",
+    "source": "sha256:1c1618b25f5e8eb7993a1ddea18b2803ebb7b8f162b3a3993ff9204618f9d5fd"
+  },
+  {
+    "key": "downloads.all_clients",
+    "status": "draft",
+    "text": "Tous les clients",
+    "source": "sha256:b4f5a98c94ee62f03cefac513e1830b4d7b27262cb87c092749414a278eb4b2b"
+  },
+  {
+    "key": "downloads.saved_download_activity_is_still_shown",
+    "status": "draft",
+    "text": "L’activité de téléchargement enregistrée reste affichée.",
+    "source": "sha256:2ace1c5ce061b135b5284354cc4fad00d1c5b3ca2ddaccf6e01207d019b07295"
+  },
+  {
+    "key": "downloads.speed_unavailable",
+    "status": "draft",
+    "text": "Vitesse indisponible",
+    "source": "sha256:ba1cf2de84a0218300cc94a2e0d97ed02c165ce5ea17d07f6e67515033658376"
+  },
+  {
+    "key": "downloads.waiting_for_your_clients_to_reconnect",
+    "status": "draft",
+    "text": "En attente de la reconnexion de vos clients.",
+    "source": "sha256:94bcf03a514e2e8f14963aa1aca5cbc95896217743b90b5dbe7e96f864b6f577"
+  },
+  {
+    "key": "downloads.showing_the_last_saved_download_state",
+    "status": "draft",
+    "text": "Affichage du dernier état de téléchargement enregistré.",
+    "source": "sha256:a4751a66d537f8644bcff39adc710fb6ba7e335b0e3383641a2b0d556bb120b3"
+  },
+  {
+    "key": "downloads.waiting_for_update",
+    "status": "draft",
+    "text": "En attente de mise à jour",
+    "source": "sha256:94687f5efd7e7535126b2d8611de0be48a89769f95b06324543c343c2b8748d4"
+  },
+  {
+    "key": "downloads.download_speed_will_appear_after_the_first",
+    "status": "draft",
+    "text": "La vitesse de téléchargement apparaîtra après la première mise à jour.",
+    "source": "sha256:a9c4278fd4a7ef994f5bbb3cfa3635381f4744901d52dd36c6f85094f687c9a6"
+  },
+  {
+    "key": "downloads.waiting_for_speed_data",
+    "status": "draft",
+    "text": "En attente des données de vitesse.",
+    "source": "sha256:eee01c2a2e4bbccffa92a8d8d3e6d3cdf1214f833859e8318fc574af7264a3c4"
+  },
+  {
+    "key": "downloads.check_the_downloads_below_for_details",
+    "status": "draft",
+    "text": "Consultez les téléchargements ci-dessous pour les détails.",
+    "source": "sha256:7cf96d4246de0cb6557d7ac13425aaa49f2bb2f83569482065922f6141290c41"
+  },
+  {
+    "key": "downloads.your_clients_are_processing_downloads",
+    "status": "draft",
+    "text": "Vos clients traitent des téléchargements.",
+    "source": "sha256:957cadfc0c3c2bfe6d5bda782b9f81027dfc4067ffc280f46425da235080e854"
+  },
+  {
+    "key": "downloads.no_downloads_are_running_right_now",
+    "status": "draft",
+    "text": "Aucun téléchargement en cours.",
+    "source": "sha256:1cef50178e317e2a5cefb46f3d440aee68b35dd29ec73510b0167d6577f6f502"
+  },
+  {
+    "key": "downloads.transfers",
+    "status": "draft",
+    "text": "Transferts",
+    "source": "sha256:1d180ae9f89eb8cd4879299acc4dae92968b8aec2e2c2663f099fb520b189638"
+  },
+  {
+    "key": "downloads.your_download_clients_together",
+    "status": "draft",
+    "text": "Vos clients de téléchargement réunis",
+    "source": "sha256:2c8e783203e9c89c6d304328669bea5b1080cccbacc6357ba28d8982ffded7a0"
+  },
+  {
+    "key": "downloads.monitoring_disabled",
+    "status": "draft",
+    "text": "Suivi désactivé",
+    "source": "sha256:0fd5ea0f257effeec6cd8c4ea5a17453dc2e9b542174bd333b34cf258ab1564a"
+  },
+  {
+    "key": "downloads.connection_interrupted",
+    "status": "draft",
+    "text": "Connexion interrompue",
+    "source": "sha256:233a1dd86f40e6872264c0e665530b5079ad736039e87008311c14cccea4ebfe"
+  },
+  {
+    "key": "downloads.download_activity",
+    "status": "draft",
+    "text": "Activité des téléchargements",
+    "source": "sha256:2a1a7a89c3bade1fc205b1d959b3544576acf48f9e833c8c175542313c098c02"
+  },
+  {
+    "key": "downloads.selected_download_speed",
+    "status": "draft",
+    "text": "Vitesse des téléchargements sélectionnés",
+    "source": "sha256:c99e3a32f94b7f2e50619485490916597187e2e5a25cf919f8085b7d5868457e"
+  },
+  {
+    "key": "downloads.client_download_speed",
+    "status": "draft",
+    "text": "Vitesse de téléchargement du client",
+    "source": "sha256:24e5ace8e236860c3bffd0a62237fc7de8a324e51c529c723fa8590a2065d5a2"
+  },
+  {
+    "key": "downloads.combined_download_speed",
+    "status": "draft",
+    "text": "Vitesse totale de téléchargement",
+    "source": "sha256:2fe65abc33ff8e712f2d19a05e1703fcd1022fd4c328d3f29897173299d34d12"
+  },
+  {
+    "key": "downloads.client_wide_speed_cannot_be_split_by",
+    "status": "draft",
+    "text": "La vitesse globale du client ne peut pas être répartie par catégorie",
+    "source": "sha256:10aeba882f65915c0d4f992d01b2c8284509144d9cfb868413d414753cd2f5eb"
+  },
+  {
+    "key": "downloads.downloads_matching_your_connection_filters",
+    "status": "draft",
+    "text": "Téléchargements correspondant aux filtres de connexion",
+    "source": "sha256:95150baf05b0a5fead9fcf80f914ad6506930a4d7894a9b868ba30568b14893c"
+  },
+  {
+    "key": "downloads.client_wide_download_speed",
+    "status": "draft",
+    "text": "Vitesse globale de téléchargement du client",
+    "source": "sha256:eedb873cef6d107ddc9d1edf8c30140593864164c3ccb8c63bc9e6efc93e8fd6"
+  },
+  {
+    "key": "downloads.untitled_download",
+    "status": "draft",
+    "text": "Téléchargement sans titre",
+    "source": "sha256:c85359e610fb05d07e993f8fbe5ddb162f18c58e59c9e5c2c401c2157d80ca60"
+  },
+  {
+    "key": "downloads.last_known_prefix",
+    "status": "draft",
+    "text": "· Dernière mise à jour connue",
+    "source": "sha256:e7b8ce454f6510f6e1c610647d105cb7cd63f582c8e0352534ccf248c17e6b23"
+  },
+  {
+    "key": "downloads.last_known_processing_state",
+    "status": "draft",
+    "text": "Dernier état de traitement connu",
+    "source": "sha256:bb37b1fcdf0626eba6d8ed51d4df73216e48de350a1c74246cdb40dc554eb7b5"
+  },
+  {
+    "key": "downloads.processing_files",
+    "status": "draft",
+    "text": "Traitement des fichiers.",
+    "source": "sha256:1d7d71c0f633e028bf9a620efdc4b019e5e31b743476eb0a0b5a8bb8914bd50b"
+  },
+  {
+    "key": "downloads.current_speed_unavailable",
+    "status": "draft",
+    "text": "Vitesse actuelle indisponible",
+    "source": "sha256:206125fdce497f09ccaf767911f75c73ef3ac7e1369bbad3fbfc32d022ae3aee"
+  },
+  {
+    "key": "downloads.download_speed",
+    "status": "draft",
+    "text": "Vitesse de téléchargement",
+    "source": "sha256:e5b38f9d7a9a4f10aac2c6096737853dd7bc205f0869da3f5b55a03edc67b48a"
+  },
+  {
+    "key": "downloads.including_queue",
+    "status": "draft",
+    "text": "file d’attente comprise",
+    "source": "sha256:a16ce375c8ba0ddf52401da2d014e7d9f64d2a377f014063cc3922002c609c99"
+  },
+  {
+    "key": "downloads.remaining",
+    "status": "draft",
+    "text": "restant",
+    "source": "sha256:442be642ce8dc25fb326294550b3024d24ed82db66755c7c726e0a4ce3a12d3f"
+  },
+  {
+    "key": "downloads.download",
+    "status": "draft",
+    "text": "Téléchargement",
+    "source": "sha256:92661373cfd4a6dc4e5c19a3ce3c30298c48f4dc3f1eb992bf36b75584170e08"
+  },
+  {
+    "key": "downloads.progress_unknown",
+    "status": "draft",
+    "text": "Progression inconnue",
+    "source": "sha256:41c7b90ac9c9e2672d9c65d180cdb91c692b03f999d4b5106ba2cb043aab2ae6"
+  },
+  {
+    "key": "downloads.size_unknown",
+    "status": "draft",
+    "text": "Taille inconnue",
+    "source": "sha256:37a6ec202c22ffc3932a8776481396493c931ae5f17dcad8bfc8361c33395457"
+  },
+  {
+    "key": "downloads.recent_activity",
+    "status": "draft",
+    "text": "Activité récente",
+    "source": "sha256:4d6833324c64b347205e420accd8dc73cd31d3d2ce435e830dc85d359514a842"
+  },
+  {
+    "key": "downloads.no_recorded_results_yet",
+    "status": "draft",
+    "text": "Aucun résultat enregistré pour le moment",
+    "source": "sha256:52c2cad537c32ff94df0335eade7c00072d735a8c7511b2ad057a061a5c0ef6d"
+  },
+  {
+    "key": "downloads.category_label",
+    "status": "draft",
+    "text": "Catégorie / label",
+    "source": "sha256:51e094ed9ddb9927917fb0cee6f6d37feb255f0d81ded22aaf52ab26c5f11663"
+  },
+  {
+    "key": "downloads.size",
+    "status": "draft",
+    "text": "Taille",
+    "source": "sha256:cd66ec524b23953ca389fd92f7cc1a0f5f982cd9c7878e75c76674fbf6c68b13"
+  },
+  {
+    "key": "downloads.finished",
+    "status": "draft",
+    "text": "Terminé",
+    "source": "sha256:db2159f6e525ba4fbd41e4421202c795cb7e2c0c98d5fc46a38464a7cdc5f2f8"
+  },
+  {
+    "key": "downloads.recent_results_can_remain_here_after_the",
+    "status": "draft",
+    "text": "Les résultats récents peuvent rester ici après leur suppression par le client. Terminé ne signifie pas importé dans Jellyfin.",
+    "source": "sha256:0b6b7e7a05b5b60201697e7105a5ed2ec4945debbbeec563c6f0cfb64be16b64"
+  },
+  {
+    "key": "downloads.updates_are_paused",
+    "status": "draft",
+    "text": "Les mises à jour sont en pause.",
+    "source": "sha256:f46ad1faf44ade0573aa2ab47f9beabf772e96b58772700f77131994927a3f42"
+  },
+  {
+    "key": "downloads.downloads_are_turned_off",
+    "status": "draft",
+    "text": "Les téléchargements sont désactivés",
+    "source": "sha256:9f8530ad4a065866412e85516cf6da8f9a6a08c4d0b1c3dc78a555f88325f6f6"
+  },
+  {
+    "key": "downloads.your_saved_clients_and_recent_activity_are",
+    "status": "draft",
+    "text": "Vos clients enregistrés et votre activité récente sont toujours ici.",
+    "source": "sha256:e74ff35bbb4453ceabf8cb89b4941df9e3e1c446bed7b60544fcabf94c16107a"
+  },
+  {
+    "key": "downloads.open_settings",
+    "status": "draft",
+    "text": "Ouvrir les paramètres",
+    "source": "sha256:89cf303f0d7cf28dafa59c2b34a851d9ab36808df753f6bdcc5e776b104f65ec"
+  },
+  {
+    "key": "downloads.download_monitoring_is_disabled",
+    "status": "draft",
+    "text": "Le suivi des téléchargements est désactivé.",
+    "source": "sha256:dc94e723523b083088a66e88afce3c4136b027f56feec49d70b1c3d78fdfa36e"
+  },
+  {
+    "key": "downloads.enable_the_download_collector_to_refresh_speed",
+    "status": "draft",
+    "text": "Activez la collecte des téléchargements pour actualiser la vitesse, la file d’attente et les éléments terminés. Les informations enregistrées restent affichées.",
+    "source": "sha256:fb1f5c8a986efce4572b2ae23272f52b4a3d32ba561a2f6295a247636763411f"
+  },
+  {
+    "key": "downloads.download_clients_are_unavailable",
+    "status": "draft",
+    "text": "Les clients de téléchargement sont indisponibles.",
+    "source": "sha256:3ecbd98e6913d3e1d85457c98c9350ee928bae0cf50c76aa781c1c583035072e"
+  },
+  {
+    "key": "downloads.some_download_clients_need_attention",
+    "status": "draft",
+    "text": "Certains clients de téléchargement nécessitent votre attention.",
+    "source": "sha256:c6454286920b45ca5824c34f5b19a624779856539d974d149f1082788462d7cf"
+  },
+  {
+    "key": "downloads.some_current_downloads_may_be_missing",
+    "status": "draft",
+    "text": "Certains téléchargements en cours peuvent manquer.",
+    "source": "sha256:049ed3367c9fbc0843a117a43c4918b07c5fca991359af2dfb51d2583141dfc3"
+  },
+  {
+    "key": "downloads.open_the_download_client_to_see_its",
+    "status": "draft",
+    "text": "Ouvrez le client de téléchargement pour voir sa liste complète.",
+    "source": "sha256:45595c7899fd3740a752e3cfc3bd56985e5dea0aa9a7d771ba3957162f1ef0d7"
+  },
+  {
+    "key": "downloads.in_progress",
+    "status": "draft",
+    "text": "En cours",
+    "source": "sha256:f889c90a842b63a95372a9076b2c72908948ebecb7020739b2374baae74f484b"
+  },
+  {
+    "key": "downloads.checking_download_activity",
+    "status": "draft",
+    "text": "Vérification de l’activité des téléchargements.",
+    "source": "sha256:dad2f5a8828d3933048a196e2cdec00bfa4947da1dd904a4d8eae4d675597b74"
+  },
+  {
+    "key": "downloads.nothing_downloading_right_now",
+    "status": "draft",
+    "text": "Aucun téléchargement en cours.",
+    "source": "sha256:ca9ebcdd4282033bd66b2331e724ad93d83cdaa43115d0804a6af4c0c10e5d31"
+  },
+  {
+    "key": "downloads.show_fewer",
+    "status": "draft",
+    "text": "Afficher moins",
+    "source": "sha256:a31248e80662352660fa87f615314355f9d340de38de24fb49c85c4603e762cb"
+  },
+  {
+    "key": "downloads.nothing_is_waiting",
+    "status": "draft",
+    "text": "Aucun élément en attente.",
+    "source": "sha256:2a649a1e89db85e1cfe31a32c14bae4c8a2d45ee0bd0cd4ad26c7082a2c0ea27"
+  },
+  {
+    "key": "downloads.previous_30",
+    "status": "draft",
+    "text": "30 précédents",
+    "source": "sha256:e72acffc52603af1454b4e313cb5baad6d75d0491ae491906a1ec7aea3f9d434"
+  },
+  {
+    "key": "downloads.waiting_for_the_first_update",
+    "status": "draft",
+    "text": "En attente de la première mise à jour",
+    "source": "sha256:95b8184670c8b9b80deae1df4a4ab0c648f1e4ee520391ee25d19ab32511647e"
+  },
+  {
+    "key": "downloads.your_clients_are_saved_checking_for_downloads",
+    "status": "draft",
+    "text": "Vos clients sont enregistrés. Vérification des téléchargements.",
+    "source": "sha256:3beb613b85fecd722f93a44e5ac827c1e1e0980d372a9a8e9f00c4605f149d24"
+  },
+  {
+    "key": "downloads.no_current_download_status",
+    "status": "draft",
+    "text": "Aucun état actuel des téléchargements",
+    "source": "sha256:efcc897cb2cb1fe5208cc38fc96dd58e69ece4eb649b5c240e4b7e4ea045ef54"
+  },
+  {
+    "key": "downloads.jellydash_will_check_again_automatically_recorded_completions",
+    "status": "draft",
+    "text": "Jellydash vérifiera automatiquement à nouveau. Les éléments terminés enregistrés restent disponibles ci-dessous.",
+    "source": "sha256:3e0e16c3abf2b5cd5f213811e08f78322759303501891d33856cd4e90160a220"
+  },
+  {
+    "key": "downloads.monitoring_is_disabled",
+    "status": "draft",
+    "text": "Le suivi est désactivé",
+    "source": "sha256:ee958a69cc8967341951bc60b1896fe03ee7069e701b6674a1ae6437c217835f"
+  },
+  {
+    "key": "downloads.no_downloads_to_show",
+    "status": "draft",
+    "text": "Aucun téléchargement à afficher",
+    "source": "sha256:fd29a988862f29a70c62cd0f25335a0fe8ef0a6fa5ec238a3d2b432b061a5666"
+  },
+  {
+    "key": "downloads.enable_a_client_in_manage_clients_to",
+    "status": "draft",
+    "text": "Activez un client dans « Gérer les clients » pour reprendre le suivi.",
+    "source": "sha256:94dc4e4d5b165f02933433d7470ab3a4c623118fb605b1bde34380195d08c765"
+  },
+  {
+    "key": "downloads.no_current_downloads_are_available_to_display",
+    "status": "draft",
+    "text": "Aucun téléchargement actuel ne correspond aux filtres sélectionnés.",
+    "source": "sha256:62319625da2f1d94e72f557e68b62dd712ddf83ac1c575f32e3af634d6c1b11b"
+  },
+  {
+    "key": "downloads.no_current_downloads_are_available_to_display_772",
+    "status": "draft",
+    "text": "Aucun téléchargement actuel à afficher.",
+    "source": "sha256:fb6cff39b0482ece716ccdf71b631206444eb6642ed04666e289765724fba405"
+  },
+  {
+    "key": "downloads.the_latest_download_update_could_not_be",
+    "status": "draft",
+    "text": "Impossible de charger la dernière mise à jour des téléchargements.",
+    "source": "sha256:9b4c987a3951ce4f85b8f96dc9e5ba77934699a71b9b7a6d5b4d602e758fcef0"
+  },
+  {
+    "key": "downloads.the_latest_download_update_timed_out",
+    "status": "draft",
+    "text": "La dernière mise à jour des téléchargements a expiré.",
+    "source": "sha256:4280f8da5b77ccdf13fd70f4a032eeb4279df33fefc33b5f09c9dadb09fa3edb"
+  },
+  {
+    "key": "downloads.downloads_could_not_be_loaded",
+    "status": "draft",
+    "text": "Impossible de charger les téléchargements.",
+    "source": "sha256:f0a6b2b6bd0c6352052aac149e3485a876232a78dc8bbfa4ba9cf9b197f56f92"
+  },
+  {
+    "key": "downloads.no_download_clients_have_been_added",
+    "status": "draft",
+    "text": "Aucun client de téléchargement n’a été ajouté.",
+    "source": "sha256:afddfb712a059faf896caaf110c097cae78097e1ccad1280ae1065f83801e929"
+  },
+  {
+    "key": "downloads.from_configuration",
+    "status": "draft",
+    "text": "Depuis la configuration",
+    "source": "sha256:6c16c25b589b588ca5f60812813f4a1b6e93d08258f7a9ee319e14f1ada3a30c"
+  },
+  {
+    "key": "downloads.enabled",
+    "status": "draft",
+    "text": "Activé",
+    "source": "sha256:cf31cf42e6a56c84b310404a77dd1740431f6b55cbf897107016103de8e1b1d5"
+  },
+  {
+    "key": "downloads.edit",
+    "status": "draft",
+    "text": "Modifier",
+    "source": "sha256:262f6cb0d8afc02d8ee6192cbcb9a2c1a37c5022541e76dd3285c9bde440f613"
+  },
+  {
+    "key": "downloads.disable",
+    "status": "draft",
+    "text": "Désactiver",
+    "source": "sha256:ae39dabc7ac82d8685208ea92790781e792d58a4f548290d737b81354dab7663"
+  },
+  {
+    "key": "downloads.enable",
+    "status": "draft",
+    "text": "Activer",
+    "source": "sha256:047d11648013e041744f2b31f012eaa9e7daea4cebb87a0e39ddef8de956671d"
+  },
+  {
+    "key": "downloads.use_environment_settings",
+    "status": "draft",
+    "text": "Utiliser les paramètres d’environnement",
+    "source": "sha256:6686bdc765171f01304c822fc753ca6b8b9e4882e90bb9e9a5109aac763e4716"
+  },
+  {
+    "key": "downloads.remove",
+    "status": "draft",
+    "text": "Retirer",
+    "source": "sha256:fd1c63c4b0381a4e9aa4c2420dad0cd7be5d92af764c0a14560946bb856fef51"
+  },
+  {
+    "key": "downloads.loading_clients",
+    "status": "draft",
+    "text": "Chargement des clients...",
+    "source": "sha256:47d3b372dbe1fc52144c42c1d2f5d1e4bd882ed052dfaa0254d7248108564e78"
+  },
+  {
+    "key": "downloads.add",
+    "status": "draft",
+    "text": "Ajouter",
+    "source": "sha256:45f4a47940b3d76d29fda2d76b39340345e80bb6dd0d269d09ca20604ae5423c"
+  },
+  {
+    "key": "downloads.update_this_connection_without_changing_anything_in",
+    "status": "draft",
+    "text": "Mettez à jour cette connexion sans rien modifier dans le client de téléchargement.",
+    "source": "sha256:7da6c54c56c99b11bae7a7b7815b5be853441cb0d0c82a200bb65488afe09810"
+  },
+  {
+    "key": "downloads.connect_a_client_to_start_watching_its",
+    "status": "draft",
+    "text": "Connectez un client pour suivre ses téléchargements.",
+    "source": "sha256:f9f26839566ec67dcde803723b5bfc09476aad585fe5ad1aee9441f8562aecb0"
+  },
+  {
+    "key": "downloads.control_username_optional",
+    "status": "draft",
+    "text": "Nom d’utilisateur de contrôle (facultatif)",
+    "source": "sha256:b970e18543170ab2ed62b0711e8ef045dccc581bf3e6f84f54733e91d43eb694"
+  },
+  {
+    "key": "downloads.api_key",
+    "status": "draft",
+    "text": "Clé API",
+    "source": "sha256:7f34f48d1387db0befca748548d0561601e287821f1dc346d19b86e45ffde65f"
+  },
+  {
+    "key": "downloads.only_selected_categories_or_tags",
+    "status": "draft",
+    "text": "Uniquement les catégories ou tags sélectionnés",
+    "source": "sha256:3ec5decac197353a2c9cc9cc4707f43676c87282f87a5274599da21b868724c5"
+  },
+  {
+    "key": "downloads.only_selected_labels",
+    "status": "draft",
+    "text": "Uniquement les labels sélectionnés",
+    "source": "sha256:4fc0d710f190efb317baf31edf06ace9df14100d0b95a7590e53f312722f6c2d"
+  },
+  {
+    "key": "downloads.only_selected_categories",
+    "status": "draft",
+    "text": "Uniquement les catégories sélectionnées",
+    "source": "sha256:2e93c22d7b4f0333ed00cf0645fc360f104b4c50364fb825f7df0ab4f0bcc469"
+  },
+  {
+    "key": "downloads.labels",
+    "status": "draft",
+    "text": "Labels",
+    "source": "sha256:02b1a5a9422a2e106f3363498ebd3498c78f192c6e39769b414fc907ad57f2e8"
+  },
+  {
+    "key": "downloads.enter_one_label_exactly_as_it_appears",
+    "status": "draft",
+    "text": "Saisissez un label exactement comme il apparaît dans Deluge.",
+    "source": "sha256:631aa18016d34b8376025024a7f763d67aa3b5b4ac6728c1b7c2a04b2e33813f"
+  },
+  {
+    "key": "downloads.separate_names_with_commas_names_must_match",
+    "status": "draft",
+    "text": "Séparez les noms par des virgules. Ils doivent correspondre exactement à ceux du client.",
+    "source": "sha256:7deef8703c1d5e60c613e16223a76d3d2acecf033074125b11357bab357eb253"
+  },
+  {
+    "key": "downloads.save_changes",
+    "status": "draft",
+    "text": "Enregistrer les modifications",
+    "source": "sha256:c23fad99f161ce149974ed641a9d0af2c9c35cb6ad97288787d80df40f028c0f"
+  },
+  {
+    "key": "downloads.leave_blank_to_keep_using_the_environment",
+    "status": "draft",
+    "text": "Laissez vide pour continuer à utiliser les identifiants de l’environnement.",
+    "source": "sha256:33c515bcefe7b01c97a2927b9cd3a3860bd7ba1a9d1c97fa6a083b438c2a197e"
+  },
+  {
+    "key": "downloads.leave_blank_to_keep_the_saved_credential",
+    "status": "draft",
+    "text": "Laissez vide pour conserver les identifiants enregistrés.",
+    "source": "sha256:f9dae4f4aa74a2f9b35661be02a710b28bd2ba0e2e0bb80dea86756498a11845"
+  },
+  {
+    "key": "downloads.saved_credentials_stay_on_your_jellydash_server",
+    "status": "draft",
+    "text": "Les identifiants enregistrés restent sur votre serveur Jellydash.",
+    "source": "sha256:859b3c91a7bbf2474692f197310836c3544419989c40fce2202d75f1ab757ca8"
+  },
+  {
+    "key": "downloads.add_a_download_client",
+    "status": "draft",
+    "text": "Ajouter un client de téléchargement",
+    "source": "sha256:8a44597deb050f599f1078bc4eb0e1160e688cb7b072eaeb1209f96b6c2e51a6"
+  },
+  {
+    "key": "downloads.enter_the_credential_again_when_changing_the",
+    "status": "draft",
+    "text": "Saisissez à nouveau les identifiants lorsque vous modifiez l’URL du client.",
+    "source": "sha256:b05a29a3c4557c8927ef1a853bbbb69594803f68a32cc8f7f31a0aafd75af897"
+  },
+  {
+    "key": "downloads.enter_the_credential_again_when_changing_the_1255",
+    "status": "draft",
+    "text": "Saisissez à nouveau les identifiants lorsque vous modifiez le nom d’utilisateur.",
+    "source": "sha256:63047e911152ea83f08f8c1156e39d452a9a8ba08de587f7746c298ed8d6a28a"
+  },
+  {
+    "key": "downloads.testing",
+    "status": "draft",
+    "text": "Test en cours...",
+    "source": "sha256:7d3c8ba81a75b52bc40508018f5b8a63d22e0e0be240e8072e41c58e2dd78e61"
+  },
+  {
+    "key": "downloads.testing_the_connection",
+    "status": "draft",
+    "text": "Test de la connexion...",
+    "source": "sha256:61f8117cb32016e1d85bc4071e7a963dc1eba5f3e019857e9cdebd454427736d"
+  },
+  {
+    "key": "downloads.add_a_category_or_tag_or_choose",
+    "status": "draft",
+    "text": "Ajoutez une catégorie ou un tag, ou choisissez « Tous les téléchargements ».",
+    "source": "sha256:d818c49e8a084ce7543e61e619e63cd09753449cf88feb91a08be353bf035c97"
+  },
+  {
+    "key": "downloads.choose_one_deluge_label",
+    "status": "draft",
+    "text": "Choisissez un label Deluge.",
+    "source": "sha256:47a021da05b7db60d374f4520915fe72cd5feb63860cc10ee2a416220c7d104d"
+  },
+  {
+    "key": "downloads.confirm_that_this_is_the_same_client",
+    "status": "draft",
+    "text": "Confirmez qu’il s’agit du même client à sa nouvelle URL, ou ajoutez-le comme client distinct.",
+    "source": "sha256:091f6dab7adde0c7120f4f4a529a7b7ccde3854e37b3d12654de9f0a9765fdaf"
+  },
+  {
+    "key": "downloads.client_changes_saved",
+    "status": "draft",
+    "text": "Modifications du client enregistrées.",
+    "source": "sha256:3520d7c3182438d2eab3b24fd5ceceff5215d009df26e601ce1b76ea5f495021"
+  },
+  {
+    "key": "downloads.download_client_added",
+    "status": "draft",
+    "text": "Client de téléchargement ajouté.",
+    "source": "sha256:74fb24c8cdaf41e0452a1e29d408d37030a2fed2463c9c782d2a830af86fbcee"
+  },
+  {
+    "key": "downloads.client_monitoring_enabled",
+    "status": "draft",
+    "text": "Suivi du client activé.",
+    "source": "sha256:b00879825d71906a1078c0d3229ab608193eec35fee02134c0ab6ed9ab6a8665"
+  },
+  {
+    "key": "downloads.client_monitoring_disabled",
+    "status": "draft",
+    "text": "Suivi du client désactivé.",
+    "source": "sha256:d7f65a1772763b702b731644ecc0ee8f345b741b1f7cf70c1c5ebdebf3c5ac13"
+  },
+  {
+    "key": "downloads.use_environment_settings_1352",
+    "status": "draft",
+    "text": "Utiliser les paramètres d’environnement ?",
+    "source": "sha256:8a87d6d37fbae2c420a94eaec528f4edb9b5b5453f8c660213e4eb04351038a0"
+  },
+  {
+    "key": "downloads.remove_this_client",
+    "status": "draft",
+    "text": "Retirer ce client ?",
+    "source": "sha256:76248de86b3e20e91f38ddfd89846d04ad83add7fbdeb44f62f5481354aced15"
+  },
+  {
+    "key": "downloads.the_saved_override_and_its_recorded_history",
+    "status": "draft",
+    "text": "La configuration enregistrée et son historique seront supprimés. Jellydash utilisera à nouveau la connexion SABnzbd de l’environnement. Les téléchargements distants ne sont pas modifiés.",
+    "source": "sha256:81183c343143c0ea8ace14a80d4489a6db24eac28575af06be05f2e873f43545"
+  },
+  {
+    "key": "downloads.its_saved_connection_and_recorded_download_history",
+    "status": "draft",
+    "text": "Sa connexion enregistrée et son historique de téléchargement seront retirés de Jellydash. Les téléchargements dans le client ne sont pas modifiés.",
+    "source": "sha256:7180ffd1abea3af5618283334b05e8ed927155c96ddc42c8c1a34124520366eb"
+  },
+  {
+    "key": "downloads.environment_settings_restored",
+    "status": "draft",
+    "text": "Paramètres d’environnement restaurés.",
+    "source": "sha256:ba2d426e9cda01acdc8b778f539b70955f13e48aebdf0dee73b8df93bccee4f7"
+  },
+  {
+    "key": "downloads.download_client_removed",
+    "status": "draft",
+    "text": "Client de téléchargement retiré.",
+    "source": "sha256:f79de948606f00fcdde20288487eadcbbfc9835dffdfa454feb6204746d2e5f7"
+  },
+  {
+    "key": "downloads.provider_details",
+    "status": "draft",
+    "text": "Consultez {provider} pour les détails.",
+    "source": "sha256:90a6f98ec94b8279d7cd29432742ad88b31aaef66f47a5791a4991adedf0db98"
+  },
+  {
+    "key": "downloads.show_client",
+    "status": "draft",
+    "text": "Afficher les téléchargements de {name}",
+    "source": "sha256:a66675b87f8ddf7033551d1342c12e2727de0b06c8ce2b1984c9faaa6df04344"
+  },
+  {
+    "key": "downloads.updated_time",
+    "status": "draft",
+    "text": "Mis à jour {age}",
+    "source": "sha256:d15fc3005e5fd9a49a098e9d4132d88fdc22aa0601b03902ef4baf39367db6b0"
+  },
+  {
+    "key": "downloads.outside_filters",
+    "status": "draft",
+    "text": "Hors filtres : {speed}",
+    "source": "sha256:b28df3f3ef791865050b00788890375ac278b9adf0bf849cbf494ab2874385da"
+  },
+  {
+    "key": "downloads.progress_label",
+    "status": "draft",
+    "text": "Progression de {title}",
+    "source": "sha256:14420c3047da73d485317f2efa843c89e25c114eeeb44e7d84acc9c39939d7a5"
+  },
+  {
+    "key": "downloads.percent",
+    "status": "draft",
+    "text": "{percent} %",
+    "source": "sha256:3699c62a0403cbcee4f3f113965b75463237105ba13fe46e7c2774ea59a82eab"
+  },
+  {
+    "key": "downloads.client_errors",
+    "status": "draft",
+    "text": "{names}. La vitesse actuelle peut être incomplète. Les éléments terminés enregistrés restent disponibles.",
+    "source": "sha256:2645509dc07c02a30d774fb9538a3cb43fbeebaecdea5ffdf71d2861eba745cd"
+  },
+  {
+    "key": "downloads.show_more",
+    "status": "draft",
+    "text": "Afficher encore : {count}",
+    "source": "sha256:f4c63f397ed02d2caf60c676e8b1f8099c0df88ba801fd422502aaa4f699b1c2"
+  },
+  {
+    "key": "downloads.active_limit",
+    "status": "draft",
+    "text": "Éléments actifs : affichage de 30 au maximum sur un total de {total}.",
+    "source": "sha256:735908bcf1b799a61e7dcd0b184ec2d804987a4ebe6014df2e97daa572a640cd"
+  },
+  {
+    "key": "downloads.next_more",
+    "status": "draft",
+    "text": "Suivants : {count}",
+    "source": "sha256:211bac25239212e9412cad603f36d4bca0ba82af87f4b2b252393963a244a7d7"
+  },
+  {
+    "key": "downloads.queue_range",
+    "status": "draft",
+    "text": "Affichage de {start} à {end} sur {total}.",
+    "source": "sha256:9f53484d56fb2acdf5a89dbe52d7c20bdf70f4a19f47fbc9dbaded7cce22b646"
+  },
+  {
+    "key": "downloads.http_error",
+    "status": "draft",
+    "text": "Échec de la demande (HTTP {status}).",
+    "source": "sha256:28417019acde85308f0aec0ea9b83ef88b7af69239bec8fed1d4bd47a2cfa965"
+  },
+  {
+    "key": "downloads.connected_provider",
+    "status": "draft",
+    "text": "Connecté à {provider}{version}.",
+    "source": "sha256:c822f17b119a3ed3c4dd2a56a888199a5a70eb1f0b68402bf8681bd6928d8f51"
+  },
+  {
+    "key": "downloads.values_preserved",
+    "status": "draft",
+    "text": "{error} Les valeurs du formulaire sont conservées.",
+    "source": "sha256:02866607c917cf9637468b08639bb4577a1a380229394490c296eaf49b9bcc5c"
+  },
+  {
+    "key": "downloads.recorded_age",
+    "status": "draft",
+    "text": "Enregistré {age}",
+    "source": "sha256:3bfcccb957580319a5a6f29bea00b037de0da21ce4d6f32d00f1b6a767dbbd0d"
+  },
+  {
+    "key": "downloads.elapsed_minutes",
+    "status": "draft",
+    "text": "il y a {count} min",
+    "source": "sha256:abec73e8b62cb14c69fc09d5fbf06a57df97df7007dae9a95aade9d0910143c0"
+  },
+  {
+    "key": "downloads.elapsed_hours",
+    "status": "draft",
+    "text": "il y a {count} h",
+    "source": "sha256:55e5f7996f9fd676b73c9b0c3f14f1b1b8a82e0ceeb278806594801c1a2c2a0e"
+  },
+  {
+    "key": "downloads.elapsed_days",
+    "status": "draft",
+    "text": "il y a {count} j",
+    "source": "sha256:c6ebcc1d14ca755eae169f07c4f2b27c7dd95d298b956c24cfcf5a5611a985cf"
+  },
+  {
+    "key": "downloads.duration_s",
+    "status": "draft",
+    "text": "{seconds} s",
+    "source": "sha256:943100d599b8fa7f3008bcd343e0b6347fad348ffd4b368c256b33860a7ecaf2"
+  },
+  {
+    "key": "downloads.duration_ms",
+    "status": "draft",
+    "text": "{minutes} min {seconds} s",
+    "source": "sha256:0fc1a96967d5f26e65cf620dc4719063881daf2ab5bd7c9d80eee4d2cc7ec7dc"
+  },
+  {
+    "key": "downloads.history_refresh_failed",
+    "status": "draft",
+    "text": "Impossible de mettre à jour l’activité récente de {names}.",
+    "source": "sha256:f909b05ddc2db01932e38afa03a7713a9ca750de1116b5512b0b272cf35dda98"
+  },
+  {
+    "key": "downloads.history_refresh_saved",
+    "status": "draft",
+    "text": "Impossible de mettre à jour l’activité récente de {names}. Les résultats enregistrés restent affichés.",
+    "source": "sha256:d095b4cef7f0767a985e3cfba98241acd837cd1655d6c10e328383b48f69b6ae"
+  },
+  {
+    "key": "downloads.edit_provider",
+    "status": "draft",
+    "text": "Modifier {provider}",
+    "source": "sha256:6b3108b8822c4749394646b38bdff656f932e1338bb2a9f760145a6ec99fcd72"
+  },
+  {
+    "key": "downloads.add_provider",
+    "status": "draft",
+    "text": "Ajouter {provider}",
+    "source": "sha256:b63e1dbb39678732a3f904456ad720b6e5587074e1efaa612f29d1e809aa5f03"
+  },
+  {
+    "key": "downloads.need_label",
+    "status": "draft",
+    "text": "Ajoutez un label ou choisissez « Tous les téléchargements ».",
+    "source": "sha256:a26bd5edf2b558570b45f735abb646ad6e561b98f37533d63c905e0d292b533a"
+  },
+  {
+    "key": "downloads.need_category",
+    "status": "draft",
+    "text": "Ajoutez une catégorie ou choisissez « Tous les téléchargements ».",
+    "source": "sha256:a38518eae1f72cf2eab77c85e425510f144710bc26d3d9399b0ca2c84ec5f121"
+  },
+  {
+    "key": "downloads.announce_downloading",
+    "status": "draft",
+    "text": "Téléchargements en cours : {count}",
+    "source": "sha256:e9a641dd944c7ae351c5e6bcdfe9f3d2af3404491be0dbca69635526d82998d2"
+  },
+  {
+    "key": "downloads.announce",
+    "status": "draft",
+    "text": "{downloading}.",
+    "source": "sha256:2ac1e7ac17e5f9822353596e01b6bd83fc7620598460192e264d9ef0e067fd73"
+  },
+  {
+    "key": "downloads.announce_with_offline",
+    "status": "draft",
+    "text": "{downloading}, {offline}.",
+    "source": "sha256:a57db0e4830e353e4ae7471ad06b20e21b6ae7a1d6b16c37bdd12d945d34eab8"
+  },
+  {
+    "key": "downloads.owner_help",
+    "status": "draft",
+    "text": "Un compte propriétaire ou administrateur vérifié est nécessaire pour ajouter des clients de téléchargement.",
+    "source": "sha256:18054fa0dae91150df8db730328f2f1b949935679e7993ec16b9d4cf1d389136"
+  },
+  {
+    "key": "downloads.last_known",
+    "status": "draft",
+    "text": "Dernière mise à jour connue",
+    "source": "sha256:6af13bc697177f273548c28166046eb0f8976ebb744981339e49bc4e1355a41c"
+  },
+  {
+    "key": "downloads.api_permission",
+    "status": "draft",
+    "text": "Vous n’êtes pas autorisé à gérer les clients de téléchargement.",
+    "source": "sha256:7bfa538b2aaa4d22d03d237143b7f50745ba73e2799d8ee2aecdfd10ad3ca90e"
+  },
+  {
+    "key": "downloads.method_not_allowed",
+    "status": "draft",
+    "text": "Méthode non autorisée.",
+    "source": "sha256:c91078e6b389dfedeff780e2e4f551a46b116b31c9f1f242c0c2ef3b725e08c8"
+  },
+  {
+    "key": "downloads.api_csrf_expired",
+    "status": "draft",
+    "text": "Votre jeton de session a expiré. Rechargez la page et réessayez.",
+    "source": "sha256:17e8fa28e1309311533d7913fe9c0a194112dd1fcf387b6277212532c8442054"
+  },
+  {
+    "key": "downloads.api_access_changed",
+    "status": "draft",
+    "text": "Votre accès a changé. Rechargez la page avant d’enregistrer cette connexion.",
+    "source": "sha256:60184e06e1666d06dac3a5aac384fe549344a84384f568bbcebddc62a97cb741"
+  },
+  {
+    "key": "downloads.api_request_large",
+    "status": "draft",
+    "text": "La demande du client est trop volumineuse.",
+    "source": "sha256:7b54f392f691bb9b8d3eaa52a6bae12771516ab4f8b7c6358ab6429f16cb2367"
+  },
+  {
+    "key": "downloads.api_bad_json",
+    "status": "draft",
+    "text": "Demande du client invalide.",
+    "source": "sha256:2861d5fa4457377f40d52bf06a05c5b9a4ef1958741bb031607cd1af5755a269"
+  },
+  {
+    "key": "downloads.api_save_error",
+    "status": "draft",
+    "text": "Impossible d’enregistrer le client. Vérifiez la base de données de l’application.",
+    "source": "sha256:c453bb27d15ddb10157e589b26d261f017590421cb1c640fec0caba20a9f344e"
+  },
+  {
+    "key": "downloads.api_test_limit",
+    "status": "draft",
+    "text": "Patientez une minute avant de tester une autre connexion.",
+    "source": "sha256:536f69c7797373b104d0a766cf399757a86022a4489831ca780e236d4930ab89"
+  },
+  {
+    "key": "downloads.api_request_object",
+    "status": "draft",
+    "text": "Un objet de demande client était attendu.",
+    "source": "sha256:91d3347b0afa4e778e84034aa4916edea79327cc17ead704404282cc311cb410"
+  },
+  {
+    "key": "downloads.api_test_required",
+    "status": "draft",
+    "text": "Testez la connexion avant d’enregistrer ces modifications.",
+    "source": "sha256:de45df2d567a0023efec35745fa66cdb8c58e8d2ec9c4570bcc0ea0752d43050"
+  },
+  {
+    "key": "downloads.api_invalid_enabled",
+    "status": "draft",
+    "text": "Paramètre d’activation du client invalide.",
+    "source": "sha256:186f9ca660884ddf85f093d8d5d164620f3edc49c2803e48a50b361ac39e15a2"
+  },
+  {
+    "key": "downloads.api_unknown_action",
+    "status": "draft",
+    "text": "Action client inconnue.",
+    "source": "sha256:9cf4f1544a9e8e422e92c024c817aec72d59e500784975ef7f1fd46cf068e4e8"
+  },
+  {
+    "key": "downloads.api_credential_required",
+    "status": "draft",
+    "text": "Saisissez les identifiants du client.",
+    "source": "sha256:3fa3bb744d93280afa20b467ab33297005005769030cfa2b13ad3bb9ba2dc8d2"
+  },
+  {
+    "key": "downloads.api_credential_change",
+    "status": "draft",
+    "text": "Saisissez à nouveau les identifiants lorsque vous modifiez l’URL ou le nom d’utilisateur.",
+    "source": "sha256:56d09ad0d85794142cbefad5faee55b34282599ce7e68614c89772a40f767f5c"
+  },
+  {
+    "key": "downloads.api_invalid_identity_revision",
+    "status": "draft",
+    "text": "Identité ou révision du client invalide. Rechargez la liste des clients.",
+    "source": "sha256:db6e8ba8885082ff71ec3926efbb67a5572750b58044894dcea503671c34d4ea"
+  },
+  {
+    "key": "downloads.api_stale_client",
+    "status": "draft",
+    "text": "Ce client a changé dans une autre session. Rechargez la liste des clients.",
+    "source": "sha256:cb9a4b94b8f0aa5c9da9f6d5f5080717f8f0c3128e318d626a2c0dd6060a36f5"
+  },
+  {
+    "key": "downloads.api_unsupported_client",
+    "status": "draft",
+    "text": "Client de téléchargement non pris en charge.",
+    "source": "sha256:d5afec0a37660143b74ef30fe48f23b2cc8307f5a721283a5f483fd71e9978f2"
+  },
+  {
+    "key": "downloads.api_stale_connection",
+    "status": "draft",
+    "text": "La connexion a changé. Rechargez-la et réessayez.",
+    "source": "sha256:a9aac1523f85e4e9ed349f93d16aaa70c6220cb3f6b357fe71bb4cff9721f483"
+  },
+  {
+    "key": "downloads.api_maximum_clients",
+    "status": "draft",
+    "text": "Un maximum de 10 clients de téléchargement est pris en charge.",
+    "source": "sha256:5ac2df9ce16220c29abb311a1890bd8e59317585a2e98012125e30f9a863d9da"
+  },
+  {
+    "key": "downloads.api_fixed_provider",
+    "status": "draft",
+    "text": "Le fournisseur de la connexion ne peut pas être modifié.",
+    "source": "sha256:2e5261c256a54618b357caf2ecdf445a6ccda4396e957f7204a5d9df4aeb7d9f"
+  },
+  {
+    "key": "downloads.api_duplicate_connection",
+    "status": "draft",
+    "text": "Une connexion existe déjà pour ce client.",
+    "source": "sha256:37e25e2276ba2948942d80d5c3cc9c54aaa6d242570f05be590b92bd25265137"
+  },
+  {
+    "key": "downloads.api_credential_invalid",
+    "status": "draft",
+    "text": "Des identifiants client valides sont nécessaires.",
+    "source": "sha256:40d1b721163db76a8124aae67857448082afe9be516b8714a9348a42a4d008ea"
+  },
+  {
+    "key": "downloads.api_endpoint_credential",
+    "status": "draft",
+    "text": "Saisissez les identifiants du client pour ce point de terminaison.",
+    "source": "sha256:0350e2e282f0d892074cf52aa3a4098738c3e5d3d3f1932269839c73cf7cc32d"
+  },
+  {
+    "key": "downloads.api_environment_duplicate",
+    "status": "draft",
+    "text": "Une autre connexion enregistrée utilise déjà le client de l’environnement. Modifiez-la ou retirez-la avant d’utiliser les paramètres d’environnement.",
+    "source": "sha256:b97140bee6d7675e7faf87c0f44f0f7c08b3a728cdda1d2a6a496c0a8cdc2ae3"
+  },
+  {
+    "key": "downloads.api_identity_invalid",
+    "status": "draft",
+    "text": "L’identité de la connexion est invalide.",
+    "source": "sha256:c3f2c5d6c72cf2e90135c6317e2eb172363f21d2fda6bb41d553bc50f6999f25"
+  },
+  {
+    "key": "downloads.api_provider_invalid",
+    "status": "draft",
+    "text": "Le fournisseur du client de téléchargement est invalide.",
+    "source": "sha256:c492fd02e635017c50b59c87bc18d45209ac6205e00e30f1b2b6356eda867495"
+  },
+  {
+    "key": "downloads.api_name_invalid",
+    "status": "draft",
+    "text": "Le nom de la connexion est invalide.",
+    "source": "sha256:4d90f68354cea19982ea9014df1db2e28d613b25494b0b7263b85741ae99d409"
+  },
+  {
+    "key": "downloads.api_url_invalid",
+    "status": "draft",
+    "text": "L’URL de la connexion est invalide.",
+    "source": "sha256:ac599bfbc8f54f1953dc1d67677089d04baab61ee8f4dff441ff557580e9ef2c"
+  },
+  {
+    "key": "downloads.api_username_long",
+    "status": "draft",
+    "text": "Le nom d’utilisateur du client est trop long.",
+    "source": "sha256:6fdf36b0c8364c707aa86a01a28e2d9105e04d5c1061ad9e57d47612bcf56ef0"
+  },
+  {
+    "key": "downloads.api_filter_mode_invalid",
+    "status": "draft",
+    "text": "Le mode de filtrage des téléchargements est invalide.",
+    "source": "sha256:22d8e1aaed9eabcdc81029edcb7388ea75a60732636b9be65b67e81544747cc0"
+  },
+  {
+    "key": "downloads.api_no_tag_filters",
+    "status": "draft",
+    "text": "Ce client ne prend pas en charge les filtres par tag.",
+    "source": "sha256:291b299471e086dc85816a3b196aa27aec3ffd4d138755bc2dcb62f230299b29"
+  },
+  {
+    "key": "downloads.api_selection_required",
+    "status": "draft",
+    "text": "Sélectionnez au moins une catégorie ou un tag.",
+    "source": "sha256:5eda78b6e3b0c0de13d80076f80985e9c3a2f0101d70bddf36fa87da352f505a"
+  },
+  {
+    "key": "downloads.api_too_many_filters",
+    "status": "draft",
+    "text": "Trop de valeurs de filtre de téléchargement ont été fournies.",
+    "source": "sha256:f1dddff6a5fe5efe5f520b7c6ead84c7ab4eb48cfe5e9b5673227157b1aac1fa"
+  },
+  {
+    "key": "downloads.api_filter_value_invalid",
+    "status": "draft",
+    "text": "Une valeur de filtre de téléchargement est invalide.",
+    "source": "sha256:36cd892c434e4f10be50739035bfe0c5835ad668e67d98d248c266f30daaec53"
+  },
+  {
+    "key": "downloads.api_choose_provider",
+    "status": "draft",
+    "text": "Choisissez un client pris en charge. Le type d’un client existant ne peut pas être modifié.",
+    "source": "sha256:f615994850665881f7bd52620b52072fa2f9fb6826dd00adfa07e0c042963abb"
+  },
+  {
+    "key": "downloads.api_name_length",
+    "status": "draft",
+    "text": "Saisissez un nom de client de 1 à 80 caractères.",
+    "source": "sha256:1e465ea0c95c4cfccf1d718410e0dc1ec5b9d46b5851023c1478b97e51ff5f79"
+  },
+  {
+    "key": "downloads.api_filter_selection",
+    "status": "draft",
+    "text": "Choisissez tous les téléchargements ou des catégories et tags sélectionnés.",
+    "source": "sha256:a637f4ea0b489d052cd9cf7704eeeda6683a7c27d06b25d5b037d458738694bf"
+  },
+  {
+    "key": "downloads.api_tags_unsupported",
+    "status": "draft",
+    "text": "Ce client ne prend pas en charge les tags.",
+    "source": "sha256:310b1fb2e4010143697290224551e95f04eaa24f0409735533436276a7bbaf84"
+  },
+  {
+    "key": "downloads.api_filter_selection_required",
+    "status": "draft",
+    "text": "Choisissez une catégorie ou un tag, ou tous les téléchargements.",
+    "source": "sha256:8afd7c59c575ba742533cd7b52bc0d7826f9202995684cce89c7817cfc907d36"
+  },
+  {
+    "key": "downloads.api_setting_invalid",
+    "status": "draft",
+    "text": "Paramètre du client invalide.",
+    "source": "sha256:d6f8693a9867256ed3ab05e81b695acca3bded6380bbebc5e2782c7e71933957"
+  },
+  {
+    "key": "downloads.api_invalid_http_url",
+    "status": "draft",
+    "text": "Saisissez une URL HTTP ou HTTPS valide pour le client.",
+    "source": "sha256:956c8e2e1cb761bfb05ce8a80266ff7518225eaffd6d0649507a594bd19568a3"
+  },
+  {
+    "key": "downloads.api_url_credentials",
+    "status": "draft",
+    "text": "Utilisez une URL HTTP ou HTTPS sans identifiants, requête ni fragment.",
+    "source": "sha256:8b29fd5c36aa6ce21517883b191ba1e2a82f27484eb57d74daba557507496051"
+  },
+  {
+    "key": "downloads.api_hostname_invalid",
+    "status": "draft",
+    "text": "Saisissez un nom d’hôte valide pour le client.",
+    "source": "sha256:e734f8c0e3368a99e88d2bae7cdce34471a3abc641ad73fdab6cfeff401d6f64"
+  },
+  {
+    "key": "downloads.api_path_invalid",
+    "status": "draft",
+    "text": "L’URL du client contient un chemin de base invalide.",
+    "source": "sha256:ed23f015d11823200d7e3c05adf468e65853995f84bafb1a7e1783dc59b1b4de"
+  },
+  {
+    "key": "downloads.api_port_invalid",
+    "status": "draft",
+    "text": "Saisissez un port client valide.",
+    "source": "sha256:31dd9f8e61cb142aa10cab97225f1f0170e5df62c3d763122bd322f0e437a710"
+  },
+  {
+    "key": "downloads.api_secret_long",
+    "status": "draft",
+    "text": "Le secret du client est trop long.",
+    "source": "sha256:eabdc65f7bc48984f711b50da6de72add8839c5e76e6f18bd6ab50911e8a600b"
+  },
+  {
+    "key": "downloads.api_too_many_categories",
+    "status": "draft",
+    "text": "Utilisez au maximum 50 noms de catégorie ou de tag.",
+    "source": "sha256:42b148407ed4125f26390711b168436f5e62a0ec527329cec72c398208cd574b"
+  },
+  {
+    "key": "downloads.api_invalid_category",
+    "status": "draft",
+    "text": "Un nom de catégorie ou de tag est invalide.",
+    "source": "sha256:7f438daaf7331198550036f7aefd83d3ee8dce0b0cc0158cc5c7654da60b95b1"
+  },
+  {
+    "key": "downloads.provider_authentication_failed",
+    "status": "draft",
+    "text": "Le client a refusé les identifiants.",
+    "source": "sha256:fa4b5801bbe83d00e8f83f23861c0363af503217b5df418090db5a0fba813237"
+  },
+  {
+    "key": "downloads.provider_session_unavailable",
+    "status": "draft",
+    "text": "Le client a accepté la connexion, mais n’a pas renvoyé de cookie de session utilisable.",
+    "source": "sha256:e06f37c7e6624c50d30ca7f7b4e92ea56abc92076d4e7da35b2cdb368fcd85be"
+  },
+  {
+    "key": "downloads.provider_timeout",
+    "status": "draft",
+    "text": "Le client n’a pas répondu à temps.",
+    "source": "sha256:0e967b01004e58ce12bf19f656fd5ddfff114883fa83517e73aff01e1738433e"
+  },
+  {
+    "key": "downloads.provider_invalid_response",
+    "status": "draft",
+    "text": "Le client a renvoyé une réponse illisible.",
+    "source": "sha256:fb2ab7ade7b94f73a434ea8985ebeedd3625b6828de0b74dec71a98025be5033"
+  },
+  {
+    "key": "downloads.provider_response_too_large",
+    "status": "draft",
+    "text": "La réponse du client dépasse la limite de taille.",
+    "source": "sha256:9c996c7eec71a35245bc27c627a4245d3f6797273946641489d5a913566808f9"
+  },
+  {
+    "key": "downloads.provider_unsupported_version",
+    "status": "draft",
+    "text": "Cette version de l’API du client n’est pas prise en charge.",
+    "source": "sha256:a823e82efa55bba1bdbfb2e7ff6184988960d2f350ef09d52560977c214656b6"
+  },
+  {
+    "key": "downloads.provider_ambiguous_host",
+    "status": "draft",
+    "text": "Deluge Web possède plusieurs démons enregistrés. Utilisez une instance Web avec un seul démon enregistré.",
+    "source": "sha256:9abda72e82e405be74ae91e7dfb15b2eae4c597f2bb918b955611146a5144515"
+  },
+  {
+    "key": "downloads.provider_labels_unavailable",
+    "status": "draft",
+    "text": "Activez le plugin Label dans Deluge pour utiliser les labels sélectionnés.",
+    "source": "sha256:a3a58780cc5f599c422cc31bdf18d277a6a519e3e53b66ac633acc7b96118b73"
+  },
+  {
+    "key": "downloads.provider_request_failed",
+    "status": "draft",
+    "text": "Impossible de se connecter au client de téléchargement.",
+    "source": "sha256:d51bfc65d8f8c5a0abc5ab53e579d72b08df4d73dca6dd156dbcfe244086faa1"
+  },
+  {
+    "key": "downloads.api_username_invalid",
+    "status": "draft",
+    "text": "Saisissez un nom d’utilisateur valide pour {provider}.",
+    "source": "sha256:82c9b0525846337beba3d6f8bae354efa309f792e1234cd4f7e8ece2d3013cfb"
+  },
+  {
+    "key": "downloads.api_field_invalid",
+    "status": "draft",
+    "text": "Champ client manquant ou invalide : {field}.",
+    "source": "sha256:a8fdf70d209591b5414853d11b8c47f429db882ef855fa6e77ac89f04c81492b"
+  },
+  {
+    "key": "downloads.status_unavailable",
+    "status": "draft",
+    "text": "L’état des téléchargements est indisponible. Réessayez dans quelques instants.",
+    "source": "sha256:26688ac9415c025c9d28975bdfcf754142cd8437e14f54e5cfd6ae24fc28a054"
+  },
+  {
+    "key": "downloads.client_speed_total",
+    "status": "draft",
+    "text": "{name}, total : {speed}",
+    "source": "sha256:274d4954631dc4c77d819014f617e23b46a18fbafff0ec777ff499036c2d44c8"
+  },
+  {
+    "key": "downloads.client_request_failed",
+    "status": "draft",
+    "text": "Impossible de charger ou mettre à jour les clients de téléchargement. Réessayez.",
+    "source": "sha256:41b5bde3f8603b27bdda168d03ff1d7c77d7d378e7e77afd8a54cdf773fd76f0"
+  },
+  {
+    "key": "downloads.client_response_invalid",
+    "status": "draft",
+    "text": "Impossible de lire la réponse du client de téléchargement. Réessayez.",
+    "source": "sha256:0eb737b283e49fbf7fb413f5e9091059e10b153e51ef873a5faebc6b8eaaca76"
+  },
+  {
+    "key": "downloads.last_recorded",
+    "status": "draft",
+    "forms": {
+      "one": "Dernier résultat enregistré : {count}",
+      "many": "Derniers résultats enregistrés : {count}",
+      "other": "Derniers résultats enregistrés : {count}"
+    },
+    "source": "sha256:2304523e723c95a1f16442ed29dd282b64c1ebfe07612ac3b81e846c00ba290f"
+  },
+  {
+    "key": "downloads.announce_offline",
+    "status": "draft",
+    "forms": {
+      "one": "{count} client hors ligne",
+      "many": "{count} clients hors ligne",
+      "other": "{count} clients hors ligne"
+    },
+    "source": "sha256:e13478830890642bab81dfdf0025d21f86feb2911c1bfc71037b7bbd5d05ad31"
+  }
+]

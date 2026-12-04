@@ -1,5 +1,7 @@
 (function () {
     const navCount = document.querySelector('[data-nav-count]');
+    const i18n = window.JellydashI18n;
+    const t = (key, fallback) => i18n?.t('shell.' + key) ?? fallback;
     let hasLoaded = false;
     let refreshInFlight = false;
     let authExpired = false;
@@ -55,7 +57,8 @@
         }
         latestAppliedSequence = sequence;
         const stats = payload.stats || {};
-        navCount.textContent = String(Number(stats.active_streams || 0));
+        const active = Number(stats.active_streams || 0);
+        navCount.textContent = i18n?.number(active) ?? String(active);
         navCount.classList.remove('is-loading');
         navCount.classList.remove('is-stale');
         navCount.removeAttribute('title');
@@ -80,7 +83,8 @@
         navCount.textContent = '-';
         navCount.classList.remove('is-loading');
         navCount.classList.add('is-stale');
-        navCount.setAttribute('title', authExpired ? 'Session expired. Sign in again.' : hasLoaded ? 'Now Playing count is unavailable' : 'Could not load Now Playing count');
+        navCount.setAttribute('title', authExpired ? t('server_session_expired', 'Session expired. Sign in again.')
+            : (hasLoaded ? t('nav_count_unavailable', 'Now Playing count is unavailable') : t('nav_count_failed', 'Could not load Now Playing count')));
     }
 
     if (window.JellydashFrontendTestHooks) {

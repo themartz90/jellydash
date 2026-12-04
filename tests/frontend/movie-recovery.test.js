@@ -187,7 +187,7 @@ async function pagingUsesReadRequestsAndRestoresControlsAfterFailure() {
     ui.click(ui.nodes.get('next'));
     await settle();
     assert.equal(ui.nodes.get('error').hidden, false);
-    assert.equal(ui.nodes.get('error').textContent, 'Paging failed.');
+    assert.equal(ui.nodes.get('error').textContent, 'Movie replacements could not be checked.');
     assert.equal(ui.nodes.get('next').disabled, false, 'Failed paging must restore the available next-page control.');
     assert.equal(ui.nodes.get('page').textContent, 'Page 2 of 3');
     fail = false;
@@ -352,7 +352,22 @@ async function staleActionRefreshesStatusWithoutResubmittingAndKeepsFocusUsable(
     assert.equal(ui.nodes.get('error').textContent, 'Refresh the recovery list.');
 }
 
+async function unnamedMoviesRemainIdentifiableInSuggestionsAndRepairs() {
+    const ui = harness(() => Promise.resolve(response(payload({
+        suggestions: [{ sourceId: 'old', sourceTitle: '', sourceYear: 2001, plays: 1,
+            candidates: [{ id: 'new', title: '', year: 2001 }] }], suggestionCount: 1,
+        repairs: [{ sourceId: 'old-other', sourceTitle: 'Original title', targetId: 'new-other', targetTitle: '', targetYear: 1998 }], repairCount: 1,
+    }))));
+    ui.tick(1500);
+    await settle();
+    assert.match(ui.nodes.get('suggestions').textContent, /Removed movie #old \(2001\)/);
+    assert.match(ui.nodes.get('suggestions').textContent, /Movie #new/);
+    assert.match(ui.action('confirm').getAttribute('aria-label'), /Movie #new \(2001\)/);
+    assert.match(ui.nodes.get('repairs').textContent, /Original title \(1998\)/);
+}
+
 (async () => {
+    await unnamedMoviesRemainIdentifiableInSuggestionsAndRepairs();
     await emptySectionsOnSharedPageOfferAFirstPageRoute();
     await staleActionRefreshesStatusWithoutResubmittingAndKeepsFocusUsable();
     await initialCheckAndConfirmationUseIdsWithoutDisplayingThem();

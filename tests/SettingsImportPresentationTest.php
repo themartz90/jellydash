@@ -7,6 +7,7 @@ use Twig\Environment;
 use Twig\Loader\ArrayLoader;
 use Twig\Loader\ChainLoader;
 use Twig\Loader\FilesystemLoader;
+use Twig\TwigFunction;
 
 final class SettingsImportPresentationTest extends TestCase
 {
@@ -14,7 +15,7 @@ final class SettingsImportPresentationTest extends TestCase
     {
         $html = $this->renderImport(['inserted' => 0, 'skipped' => 0, 'conflicts' => 2, 'unresolved' => 0, 'error' => '']);
 
-        self::assertStringContainsString('Imported 0 plays, 2 need review and were not imported.', $html);
+        self::assertStringContainsString('Imported 0 plays. 2 need review and were not imported.', $html);
         self::assertStringNotContainsString('already present', $html);
     }
 
@@ -22,7 +23,7 @@ final class SettingsImportPresentationTest extends TestCase
     {
         $html = $this->renderImport(['inserted' => 1, 'skipped' => 3, 'conflicts' => 2, 'unresolved' => 1, 'error' => '']);
 
-        self::assertStringContainsString('Imported 1 play, skipped 3, 2 need review and were not imported, 1 without Jellyfin runtime.', $html);
+        self::assertStringContainsString('Imported 1 play. Skipped 3. 2 need review and were not imported. 1 without Jellyfin runtime.', $html);
         self::assertStringNotContainsString('skipped 3 already present', $html);
     }
 
@@ -33,6 +34,9 @@ final class SettingsImportPresentationTest extends TestCase
             new ArrayLoader(['_shell.twig' => '{% block dashboard_content %}{% endblock %}']),
             new FilesystemLoader(TEMPLATES_DIR),
         ]), ['autoescape' => 'html']);
+        $translator = new \Mk\Framework\I18n\Translator(new \Mk\Framework\I18n\Catalog(ROOT_DIR . '/locales'), 'en', 'UTC');
+        $twig->addFunction(new TwigFunction('t', $translator->text(...)));
+        $twig->addFunction(new TwigFunction('i18n_domain_keys', $translator->domainKeys(...)));
 
         return $twig->render('settings/index.twig', [
             'can_manage_global' => true,

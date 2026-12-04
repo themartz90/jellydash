@@ -12,8 +12,8 @@ final class RememberLoginFrontendTest extends TestCase
         $request = (string) file_get_contents(ROOT_DIR . '/operations/@request.php');
 
         $this->assertStringContainsString('name="remember_me" value="1"', $template);
-        $this->assertStringContainsString('Keep me signed in', $template);
-        $this->assertStringContainsString('Stay signed in on this device for up to 90 days.', $template);
+        $this->assertStringContainsString("t('login.remember')", $template);
+        $this->assertStringContainsString("t('login.remember_help')", $template);
         $this->assertStringContainsString("\$_POST['remember_me'] === '1'", $request);
         $this->assertStringContainsString('userLogin($username, $password, $remember)', $request);
     }

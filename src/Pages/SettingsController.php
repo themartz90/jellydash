@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace Mk\Framework\Pages;
 
+use DateTimeImmutable;
+use DateTimeZone;
 use Mk\Framework\AppSettings;
 use Mk\Framework\Authorization;
 use Mk\Framework\Config;
@@ -112,9 +114,19 @@ final class SettingsController extends Controller
             static fn (string $name): bool => !in_array(mb_strtolower($name), $knownUsersLower, true)
         ));
 
+        foreach ($devices as &$device) {
+            if ($device['label'] === 'Browser notification device') {
+                $device['label'] = $this->view->translator()->textOr('settings.browser_device', $device['label']);
+            }
+            $device['created_at_label'] = $this->deviceDateLabel($device['created_at']);
+            $device['last_success_at_label'] = $this->deviceDateLabel($device['last_success_at']);
+        }
+        unset($device);
+
         $this->render('settings/index', [
             'layout' => $this->layout([
                 'title' => 'Settings',
+                'title_key' => 'settings.title',
                 'page' => 'settings',
                 'hide_footer' => true,
             ]),
@@ -124,7 +136,7 @@ final class SettingsController extends Controller
             'can_manage_all_push' => $canManageAllPush,
             'push_devices' => $devices,
             'push_devices_error' => $devicesError,
-            'server_label_value' => AppSettings::get('server_label', 'Jellyfin dashboard'),
+            'server_label_value' => AppSettings::get('server_label') ?? '',
             'show_server_stats' => AppSettings::bool('show_server_stats', true),
             'show_recently_added' => AppSettings::bool('show_recently_added', true),
             'minimum_viewing_seconds' => MinimumViewingTime::seconds(),
@@ -152,6 +164,21 @@ final class SettingsController extends Controller
                 'error' => trim((string) (Main::captureGetString('import_error') ?? '')),
             ],
         ]);
+    }
+
+    private function deviceDateLabel(?string $value): ?string
+    {
+        if ($value === null || str_contains($value, "\0")) {
+            return null;
+        }
+        $date = DateTimeImmutable::createFromFormat('!Y-m-d H:i:s', $value, new DateTimeZone(Config::timezone()));
+        if ($date === false || $date->format('Y-m-d H:i:s') !== $value || (int) $date->format('Y') === 0) {
+            return null;
+        }
+        $translator = $this->view->translator();
+        $epoch = $date->getTimestamp();
+
+        return $translator->date($epoch) . ' ' . $translator->time($epoch);
     }
 
     /**

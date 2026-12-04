@@ -1,0 +1,15 @@
+[
+  {
+    "key": "now_playing.stream_count",
+    "params": {"count": "number"},
+    "plural": "count",
+    "forms": {"one": "{count} stream", "other": "{count} streams"},
+    "note": "Counts active playback streams across the server. One viewer may have multiple streams."
+  },
+  {
+    "key": "now_playing.no_active_sessions",
+    "params": {},
+    "text": "No active sessions",
+    "note": "Now Playing live status when nothing is playing across the server, after the initial load."
+  }
+]

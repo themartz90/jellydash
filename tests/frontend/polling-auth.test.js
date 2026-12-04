@@ -5,12 +5,13 @@ const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
 
-function fixture(script, status = 401) {
+function fixture(script, status = 401, locale = null) {
     const documentListeners = {};
     const windowListeners = {};
     const intervals = [];
     const timers = new Map();
     const nodes = new Map();
+    const requests = [];
     let calls = 0;
     let timerId = 0;
     function node() {
@@ -33,7 +34,7 @@ function fixture(script, status = 401) {
         return nodes.get(selector);
     }
     const document = {
-        hidden: true, querySelector: lookup, querySelectorAll() { return []; },
+        hidden: true, documentElement: { lang: locale }, querySelector: lookup, querySelectorAll() { return []; },
         createElement: node, createElementNS: node, createDocumentFragment: node, createTextNode: (text) => ({ textContent: text }),
         addEventListener(type, callback) { documentListeners[type] = callback; },
     };
@@ -45,15 +46,30 @@ function fixture(script, status = 401) {
         addEventListener(type, callback) { windowListeners[type] = callback; }, dispatchEvent() {},
     };
     const context = { window, document, navigator: {}, AbortController, Error, Date, Number, JSON, Set, FormData,
-        fetch: async () => { calls++; return { ok: false, status }; },
+        fetch: async (url, options) => { calls++; requests.push({ url, options }); return { ok: false, status }; },
     };
     vm.runInNewContext(fs.readFileSync(path.resolve(__dirname, `../../public/assets/js/${script}.js`), 'utf8'), context);
-    return { document, window, nodes, timers, intervals, documentListeners, windowListeners, context, calls: () => calls };
+    return { document, window, nodes, timers, intervals, documentListeners, windowListeners, context, requests, calls: () => calls };
 }
 
 const settle = () => new Promise((resolve) => setImmediate(resolve));
 
 (async () => {
+    const expiredOnLoad = fixture('now-playing', 401, 'cs');
+    const staleLoading = expiredOnLoad.document.createElement('div');
+    const liveRoot = expiredOnLoad.nodes.get('[data-now-playing-root]');
+    staleLoading.textContent = 'Still loading';
+    liveRoot.appendChild(staleLoading);
+    expiredOnLoad.document.hidden = false;
+    expiredOnLoad.documentListeners.visibilitychange();
+    await settle();
+    assert.equal(liveRoot.children.length, 0, 'First auth failure clears stale loading.');
+    assert.equal(expiredOnLoad.nodes.get('[data-live-label]').children[0].href, '/login');
+    assert.equal(expiredOnLoad.requests[0].options.headers['X-Jellydash-Locale'], 'cs');
+    const recent = fixture('recently-added', 401, 'en');
+    await settle();
+    assert.equal(recent.requests[0].options.headers['X-Jellydash-Locale'], 'en');
+
     for (const script of ['now-playing', 'system-status', 'nav-count', 'server-stats', 'downloads', 'download-indicator']) {
         for (const status of [401, 403]) {
             const page = fixture(script, status);

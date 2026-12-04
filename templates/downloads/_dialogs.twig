@@ -2,16 +2,16 @@
 <dialog class="downloads-dialog downloads-manager-dialog" data-downloads-manager aria-labelledby="downloads-manager-title">
     <div class="downloads-dialog-head">
         <div>
-            <h2 id="downloads-manager-title">Download clients</h2>
-            <p>Choose which downloads appear in Jellydash.</p>
+            <h2 id="downloads-manager-title">{{ t('downloads.clients') }}</h2>
+            <p>{{ t('downloads.clients_help') }}</p>
         </div>
-        <button class="downloads-icon-button" type="button" data-downloads-close="manager" aria-label="Close download clients">×</button>
+        <button class="downloads-icon-button" type="button" data-downloads-close="manager" aria-label="{{ t('downloads.close_clients') }}">×</button>
     </div>
     <div class="downloads-client-list" data-downloads-client-list aria-live="polite"></div>
     <p class="downloads-dialog-error" data-downloads-manager-error role="alert" hidden></p>
     <div class="downloads-dialog-actions downloads-dialog-actions-split">
-        <button class="downloads-button" type="button" data-downloads-close="manager">Done</button>
-        <button class="downloads-button downloads-button-primary" type="button" data-downloads-add-client>+ Add client</button>
+        <button class="downloads-button" type="button" data-downloads-close="manager">{{ t('downloads.done') }}</button>
+        <button class="downloads-button downloads-button-primary" type="button" data-downloads-add-client>{{ t('downloads.add_client_plus') }}</button>
     </div>
 </dialog>
 
@@ -19,16 +19,16 @@
     <form data-downloads-client-form novalidate>
         <div class="downloads-dialog-head">
             <div>
-                <h2 id="downloads-editor-title" data-downloads-editor-title>Add a download client</h2>
-                <p data-downloads-editor-description>Connect a client to start watching its downloads.</p>
+                <h2 id="downloads-editor-title" data-downloads-editor-title>{{ t('downloads.add_client_heading') }}</h2>
+                <p data-downloads-editor-description>{{ t('downloads.connect_help') }}</p>
             </div>
-            <button class="downloads-icon-button" type="button" data-downloads-close="editor" aria-label="Close client form">×</button>
+            <button class="downloads-icon-button" type="button" data-downloads-close="editor" aria-label="{{ t('downloads.close_form') }}">×</button>
         </div>
 
         <div class="downloads-provider-choice" data-downloads-provider-choice>
             <button type="button" data-downloads-provider="qbittorrent">
                 <span class="downloads-provider-mark downloads-provider-qbittorrent" aria-hidden="true"><img src="/assets/img/download-clients/qbittorrent.svg" alt=""></span>
-                <span><strong>qBittorrent</strong><small>Torrents</small></span>
+                <span><strong>qBittorrent</strong><small>{{ t('downloads.torrents') }}</small></span>
                 <span aria-hidden="true">→</span>
             </button>
             <button type="button" data-downloads-provider="sabnzbd">
@@ -38,12 +38,12 @@
             </button>
             <button type="button" data-downloads-provider="transmission">
                 <span class="downloads-provider-mark downloads-provider-transmission" aria-hidden="true"><img src="/assets/img/download-clients/transmission.svg" alt=""></span>
-                <span><strong>Transmission</strong><small>Torrents</small></span>
+                <span><strong>Transmission</strong><small>{{ t('downloads.torrents') }}</small></span>
                 <span aria-hidden="true">→</span>
             </button>
             <button type="button" data-downloads-provider="deluge">
                 <span class="downloads-provider-mark downloads-provider-deluge" aria-hidden="true"><img src="/assets/img/download-clients/deluge.svg" alt=""></span>
-                <span><strong>Deluge</strong><small>Torrents</small></span>
+                <span><strong>Deluge</strong><small>{{ t('downloads.torrents') }}</small></span>
                 <span aria-hidden="true">→</span>
             </button>
             <button type="button" data-downloads-provider="nzbget">
@@ -56,58 +56,58 @@
         <div data-downloads-editor-fields hidden>
             <div class="downloads-form-grid">
                 <label class="downloads-field">
-                    <span>Name</span>
-                    <input name="name" maxlength="80" required placeholder="My download client">
+                    <span>{{ t('downloads.name') }}</span>
+                    <input name="name" maxlength="80" required placeholder="{{ t('downloads.name_example') }}">
                 </label>
                 <label class="downloads-field downloads-field-wide">
-                    <span>Client URL</span>
+                    <span>{{ t('downloads.client_url') }}</span>
                     <input name="url" type="url" maxlength="2048" required placeholder="http://downloader.local:8080" autocomplete="off" inputmode="url">
-                    <small>Include the base path if your client uses one.</small>
+                    <small>{{ t('downloads.base_path_help') }}</small>
                 </label>
                 <label class="downloads-field" data-downloads-username-field>
-                    <span data-downloads-username-label>Username</span>
+                    <span data-downloads-username-label>{{ t('downloads.username') }}</span>
                     <input name="username" maxlength="256" autocomplete="username">
                 </label>
                 <label class="downloads-field" data-downloads-secret-field>
-                    <span data-downloads-secret-label>Password</span>
+                    <span data-downloads-secret-label>{{ t('downloads.password') }}</span>
                     <input name="secret" type="password" maxlength="4096" autocomplete="new-password">
-                    <small data-downloads-secret-help>Saved credentials stay on your Jellydash server.</small>
+                    <small data-downloads-secret-help>{{ t('downloads.credentials_help') }}</small>
                 </label>
             </div>
 
             <fieldset class="downloads-filter-fieldset">
-                <legend>Show downloads</legend>
-                <label class="downloads-choice"><input type="radio" name="filter_mode" value="all" checked> <span>All downloads</span></label>
-                <label class="downloads-choice"><input type="radio" name="filter_mode" value="selected"> <span data-downloads-selected-label>Only selected categories or tags</span></label>
+                <legend>{{ t('downloads.show_downloads') }}</legend>
+                <label class="downloads-choice"><input type="radio" name="filter_mode" value="all" checked> <span>{{ t('downloads.all_downloads') }}</span></label>
+                <label class="downloads-choice"><input type="radio" name="filter_mode" value="selected"> <span data-downloads-selected-label>{{ t('downloads.selected_only') }}</span></label>
                 <div class="downloads-filter-fields" data-downloads-filter-fields hidden>
                     <label class="downloads-field">
-                        <span data-downloads-category-label>Categories</span>
+                        <span data-downloads-category-label>{{ t('downloads.categories') }}</span>
                         <input name="categories" placeholder="sonarr, radarr">
-                        <small data-downloads-category-help>Separate names with commas. Names must match the client exactly.</small>
+                        <small data-downloads-category-help>{{ t('downloads.categories_help') }}</small>
                     </label>
                     <div class="downloads-suggestions" data-downloads-category-suggestions hidden></div>
-                    <p class="downloads-form-note" data-downloads-deluge-label-note hidden>Deluge labels require its built-in Label plugin to be enabled.</p>
+                    <p class="downloads-form-note" data-downloads-deluge-label-note hidden>{{ t('downloads.deluge_labels_help') }}</p>
                     <label class="downloads-field" data-downloads-tags-field>
-                        <span>Tags</span>
+                        <span>{{ t('downloads.tags') }}</span>
                         <input name="tags" placeholder="jellyfin">
-                        <small>A download appears if its category or any tag matches.</small>
+                        <small>{{ t('downloads.tags_help') }}</small>
                     </label>
                     <div class="downloads-suggestions" data-downloads-tag-suggestions hidden></div>
                 </div>
             </fieldset>
 
-            <label class="downloads-choice"><input name="verify_tls" type="checkbox" checked> <span>Verify HTTPS certificate</span></label>
+            <label class="downloads-choice"><input name="verify_tls" type="checkbox" checked> <span>{{ t('downloads.verify_tls') }}</span></label>
             <label class="downloads-choice downloads-relocation" data-downloads-relocation hidden>
                 <input name="confirm_relocation" type="checkbox">
-                <span>This is the same client at a new URL. Keep its recorded history.</span>
+                <span>{{ t('downloads.relocation') }}</span>
             </label>
 
-            <p class="downloads-form-note">Jellydash monitors downloads. It does not add, pause, or remove them.</p>
+            <p class="downloads-form-note">{{ t('downloads.monitoring_help') }}</p>
             <p class="downloads-test-result" data-downloads-test-result role="status" aria-live="polite" hidden></p>
             <p class="downloads-dialog-error" data-downloads-editor-error role="alert" hidden></p>
             <div class="downloads-dialog-actions">
-                <button class="downloads-button" type="button" data-downloads-test>Test connection</button>
-                <button class="downloads-button downloads-button-primary" type="submit" data-downloads-save>Add client</button>
+                <button class="downloads-button" type="button" data-downloads-test>{{ t('downloads.test_connection') }}</button>
+                <button class="downloads-button downloads-button-primary" type="submit" data-downloads-save>{{ t('downloads.add_client') }}</button>
             </div>
         </div>
     </form>
@@ -116,14 +116,14 @@
 <dialog class="downloads-dialog downloads-remove-dialog" data-downloads-remove-dialog aria-labelledby="downloads-remove-title">
     <div class="downloads-dialog-head">
         <div>
-            <h2 id="downloads-remove-title" data-downloads-remove-title>Remove this client?</h2>
-            <p data-downloads-remove-copy>Its saved connection and recorded download history will be removed from Jellydash. Downloads in the client are untouched.</p>
+            <h2 id="downloads-remove-title" data-downloads-remove-title>{{ t('downloads.remove_question') }}</h2>
+            <p data-downloads-remove-copy>{{ t('downloads.remove_help') }}</p>
         </div>
     </div>
     <p class="downloads-dialog-error" data-downloads-remove-error role="alert" hidden></p>
     <div class="downloads-dialog-actions">
-        <button class="downloads-button" type="button" data-downloads-close="remove">Cancel</button>
-        <button class="downloads-button downloads-button-danger" type="button" data-downloads-confirm-remove>Remove client</button>
+        <button class="downloads-button" type="button" data-downloads-close="remove">{{ t('downloads.cancel') }}</button>
+        <button class="downloads-button downloads-button-danger" type="button" data-downloads-confirm-remove>{{ t('downloads.remove_client') }}</button>
     </div>
 </dialog>
 

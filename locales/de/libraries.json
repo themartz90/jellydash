@@ -1,0 +1,527 @@
+[
+    {
+        "key": "libraries.title",
+        "status": "draft",
+        "text": "Bibliotheken",
+        "source": "sha256:a5c1b026402cc48ff30782763668bd9309eb64c23b3931616c04dbecba8237cc"
+    },
+    {
+        "key": "libraries.not_available",
+        "status": "draft",
+        "text": "Keine Daten",
+        "source": "sha256:db60de590687d7fbec79a211142ab5093d13d8880184321a67b70dcce4627cab"
+    },
+    {
+        "key": "libraries.unknown_user",
+        "status": "draft",
+        "text": "Unbekannter Benutzer",
+        "source": "sha256:899fd4c46754feac770942d826f7bacb93c6866c04cc3267f718f13f7d27fcac"
+    },
+    {
+        "key": "libraries.series",
+        "status": "draft",
+        "text": "Serien",
+        "source": "sha256:c27f91b215639bb550b672f79a10d67f9db022b13a5d3d792aafcb90110644be"
+    },
+    {
+        "key": "libraries.movies",
+        "status": "draft",
+        "text": "Filme",
+        "source": "sha256:88c42675b498ca23fd09931ad9c0995f971f69d2cac1dd071c4af3c830e5d57b"
+    },
+    {
+        "key": "libraries.music",
+        "status": "draft",
+        "text": "Musik",
+        "source": "sha256:39c9033143847608ecedafa6bb36827cb450f65ce3be92f919645b6a852221bc"
+    },
+    {
+        "key": "libraries.unavailable",
+        "status": "draft",
+        "text": "Nicht verfügbar",
+        "source": "sha256:e8cf20a5e378616e0845d2bd688733a0630214869a60e735eb2d6a78e43e7215"
+    },
+    {
+        "key": "libraries.subtitle",
+        "status": "draft",
+        "text": "Statistiken ausgewählter Medienbibliotheken auf einen Blick",
+        "source": "sha256:343503f8b416e998b71aba2d5589f5228acfbf8528caba55cc7837b95813a501"
+    },
+    {
+        "key": "libraries.summary",
+        "status": "draft",
+        "text": "Bibliotheksübersicht",
+        "source": "sha256:4e5ae2bbee4f5f60df9e4e91724b56251479cabbb08e4c90fd82227bd9d24596"
+    },
+    {
+        "key": "libraries.total_items",
+        "status": "draft",
+        "text": "Einträge insgesamt",
+        "source": "sha256:4a55d6033fc77c2b5a1590022ac976b1ff1a4df86e3eb1d551fbf35a1ebd79b5"
+    },
+    {
+        "key": "libraries.total_playback",
+        "status": "draft",
+        "text": "Wiedergabezeit insgesamt",
+        "source": "sha256:493a16cebb3087bc08e8ab4bfcd361c5299a826978e197a8f6558211af0cc32a"
+    },
+    {
+        "key": "libraries.total_plays",
+        "status": "draft",
+        "text": "Wiedergaben insgesamt",
+        "source": "sha256:d0cb903f4bb03fdf0fd639843a50f14573b15529e87274acf72ae1cd32b3443e"
+    },
+    {
+        "key": "libraries.loading",
+        "status": "draft",
+        "text": "Wird geladen",
+        "source": "sha256:71556b49115dd655b2c4840d78ae1a5877ff80db4f82dffb1521529b430757c6"
+    },
+    {
+        "key": "libraries.media_libraries",
+        "status": "draft",
+        "text": "Medienbibliotheken",
+        "source": "sha256:3b1d898a20716e2ade87f33afa270a7f7816fab23f07f3da8cb155300e20ce6e"
+    },
+    {
+        "key": "libraries.loading_stats",
+        "status": "draft",
+        "text": "Bibliotheksstatistiken werden geladen...",
+        "source": "sha256:390f0f100a08be012ace7b2da0cc5eb936f5efa5a25fcadb04409b7e94af3bec"
+    },
+    {
+        "key": "libraries.loading_help",
+        "status": "draft",
+        "text": "Du kannst Jellydash weiter verwenden, während die Bibliotheksdetails geladen werden.",
+        "source": "sha256:d431a7af671012c1960f0f1be8e16b9f8aedba0f09e5906eb3c34ff1057f7069"
+    },
+    {
+        "key": "libraries.could_not_load",
+        "status": "draft",
+        "text": "Laden fehlgeschlagen",
+        "source": "sha256:f24b86b4fc714ffcbce718173532d3c9d0df9ca68ab2ac86f89681419080ce2a"
+    },
+    {
+        "key": "libraries.item_counts_unavailable",
+        "status": "draft",
+        "text": "Eintragszahlen nicht verfügbar",
+        "source": "sha256:5239922115e66e82be5528a86e24c9a6d0d2c72b9a535fb9fa972580facb9acd"
+    },
+    {
+        "key": "libraries.live_counts_unavailable",
+        "status": "draft",
+        "text": "Aktuelle Eintragszahlen sind nicht verfügbar.",
+        "source": "sha256:719e128142e2249f9f349c350c8bc9a249b6fb5c8252c447c1e89ede15471c76"
+    },
+    {
+        "key": "libraries.history_unavailable",
+        "status": "draft",
+        "text": "Der Wiedergabeverlauf ist nicht verfügbar.",
+        "source": "sha256:95e8451363bc878590eb5cb8d59a5384a09efe96ce35331f45d1facca2eca831"
+    },
+    {
+        "key": "libraries.history_also_unavailable",
+        "status": "draft",
+        "text": "Der Wiedergabeverlauf ist ebenfalls nicht verfügbar.",
+        "source": "sha256:e1f8a1990ba140ecfa2a3ba80efca75625654a241352d30a529e25e120a4877e"
+    },
+    {
+        "key": "libraries.counts_still_shown",
+        "status": "draft",
+        "text": "Aktuelle Eintragszahlen werden unten weiterhin angezeigt.",
+        "source": "sha256:e1dbd85c59009d30442cb4210852c55e985f7f228f3ff8ab50599c8c3ed56b69"
+    },
+    {
+        "key": "libraries.recorded_stats_shown",
+        "status": "draft",
+        "text": "Aufgezeichnete Wiedergabestatistiken werden unten angezeigt.",
+        "source": "sha256:1ae92404042f4e16ad1ee02b259c0c741b2886ae090968adefc986e76b43f77a"
+    },
+    {
+        "key": "libraries.playable_items",
+        "status": "draft",
+        "text": "Abspielbare Einträge",
+        "source": "sha256:af5036bd851da24ab65e6a6ca91e85483fce86103e00c922a4171e407ba285ca"
+    },
+    {
+        "key": "libraries.plays_unavailable",
+        "status": "draft",
+        "text": "Wiedergabezahl nicht verfügbar",
+        "source": "sha256:2bb92f733d9b90e4bf2f1d0bda6fc0bfa7f2e67d3ac516c2564ad8166b560dca"
+    },
+    {
+        "key": "libraries.playback_unavailable",
+        "status": "draft",
+        "text": "Wiedergabezeit nicht verfügbar",
+        "source": "sha256:877efef001398a60ae2efe182accab38100775ddfef2d57841a0b046efb3ac49"
+    },
+    {
+        "key": "libraries.estimated_playback",
+        "status": "draft",
+        "text": "Geschätzte Wiedergabezeit",
+        "source": "sha256:5b78767dde0c7e1b069fb599f783295c976c3aae0aa38275410f695722c06d84"
+    },
+    {
+        "key": "libraries.last_activity",
+        "status": "draft",
+        "text": "Letzte Aktivität",
+        "source": "sha256:69402630ce452819e832c1712c850ddc8ffaf15b01db3ef3769cec2d0fe34677"
+    },
+    {
+        "key": "libraries.last_played",
+        "status": "draft",
+        "text": "Zuletzt abgespielt",
+        "source": "sha256:f84e9f419db85a5608d486169955c3b9102ec34cb3a4fac0164ba6ca278ad012"
+    },
+    {
+        "key": "libraries.empty_title",
+        "status": "draft",
+        "text": "Keine passenden Jellyfin-Bibliotheken gefunden.",
+        "source": "sha256:6b166e8b6cce4d39041831b766114b4d850409b3d539b5c2cfc6b9ef8cf1dd9d"
+    },
+    {
+        "key": "libraries.empty_help",
+        "status": "draft",
+        "text": "Jellyfin hat für diese Verbindung keine Medienbibliotheken zurückgegeben.",
+        "source": "sha256:06138f6b6fc9bb7031d87d60cf077e0182643f242c658a592a8e57d615125a89"
+    },
+    {
+        "key": "libraries.cached",
+        "status": "draft",
+        "text": "Zwischengespeicherte Bibliotheksstatistiken",
+        "source": "sha256:dfa4453eca69f4640525732b218f4b3ed88f004a724c56fc45f9b213858ecd90"
+    },
+    {
+        "key": "libraries.live",
+        "status": "draft",
+        "text": "Aktuell von Jellyfin",
+        "source": "sha256:6a109984db19bba481fa1e8c3203bf9d344ac62b026037c37cda0935117470ea"
+    },
+    {
+        "key": "libraries.load_error",
+        "status": "draft",
+        "text": "Bibliotheksstatistiken konnten nicht geladen werden",
+        "source": "sha256:871de32d5a5e75d983e0406f28d09b4122b67579c641b7075a2768bd7bcf7da7"
+    },
+    {
+        "key": "libraries.load_error_title",
+        "status": "draft",
+        "text": "Jellyfin-Bibliotheken konnten nicht geladen werden.",
+        "source": "sha256:1ec1b80cda1fc15f2a41b14e9f0766bb4ae60d1350cab56334611acab74ecc38"
+    },
+    {
+        "key": "libraries.load_error_help",
+        "status": "draft",
+        "text": "Aktualisiere die Seite, sobald Jellyfin wieder antwortet.",
+        "source": "sha256:21d6c89b37701f700ff17164b2a90bf26e00652c06d75e3efca2646eb4ae5364"
+    },
+    {
+        "key": "libraries.no_plays",
+        "status": "draft",
+        "text": "Noch keine Wiedergaben",
+        "source": "sha256:f39dba0e35ff119a89a241b24efd28939b0bb6bdaf5d8ea4c3af6582b1e863e4"
+    },
+    {
+        "key": "libraries.no_recorded_playback",
+        "status": "draft",
+        "text": "Keine Wiedergabe aufgezeichnet",
+        "source": "sha256:7a047d589169778a98139eebf572b505926cf389284fe218abfddc33cbbd2936"
+    },
+    {
+        "key": "libraries.history_read_error",
+        "status": "draft",
+        "text": "Der Wiedergabeverlauf konnte nicht gelesen werden",
+        "source": "sha256:184528cd1c9fd63d0f034a44b584f4a221a3d54daae6e2ccaab7db047830cb85"
+    },
+    {
+        "key": "libraries.history_unavailable_short",
+        "status": "draft",
+        "text": "Verlauf nicht verfügbar",
+        "source": "sha256:57cfa32876cb060fc25fca067f442d370e11268e962a29a9f5bbcb70e1d5acac"
+    },
+    {
+        "key": "libraries.selected_libraries",
+        "status": "draft",
+        "text": "ausgewählte Medienbibliotheken",
+        "source": "sha256:7469e7def22aed4af83d5072c99de68c3e74bc81c7733b5144956adf9b1c5954"
+    },
+    {
+        "key": "libraries.item_types",
+        "status": "draft",
+        "text": "Filme - Episoden - Lieder - Videos",
+        "source": "sha256:8643baebb65c79023be1cf5acf3ae166c7eacbe2ffd1ff6c306b74c2c7cc87b7"
+    },
+    {
+        "key": "libraries.counts_partial",
+        "status": "draft",
+        "text": "Eine oder mehrere Bibliotheken konnten nicht gezählt werden",
+        "source": "sha256:557e6bfa2b4cb3ffcaeec10d0a201cc9d2cef47a0051222f43cc592daf0735bd"
+    },
+    {
+        "key": "libraries.recorded_by_dashboard",
+        "status": "draft",
+        "text": "vom Dashboard aufgezeichnet",
+        "source": "sha256:33338709281898e5f5af468de41d25bf3844f962a9ed7ac089b7ba10553ea5da"
+    },
+    {
+        "key": "libraries.artists",
+        "status": "draft",
+        "text": "Interpreten",
+        "source": "sha256:59ae37c72c87b4e70d56bb9667b48b04092a628fbba3507de9e0227d372b3847"
+    },
+    {
+        "key": "libraries.albums",
+        "status": "draft",
+        "text": "Alben",
+        "source": "sha256:36c381151f26db73ebfbc2c8e21fbd5d9d9faa1b05e670ef07ced6f7b5c07452"
+    },
+    {
+        "key": "libraries.songs",
+        "status": "draft",
+        "text": "Lieder",
+        "source": "sha256:a71e7469a7d076324a02ee88a14fdb758ffcef729e4b8fb51af5df9bea96f3b7"
+    },
+    {
+        "key": "libraries.episodes",
+        "status": "draft",
+        "text": "Episoden",
+        "source": "sha256:14243dce37a01b76fbb87814aad7b667ec76e6dce6e279235c919d931b3b0e39"
+    },
+    {
+        "key": "libraries.videos",
+        "status": "draft",
+        "text": "Videos",
+        "source": "sha256:a1e3a187895b29fa27e0ff7d8f52e5119cfd9da0f142112590ff10cd5c0444c3"
+    },
+    {
+        "key": "libraries.specials",
+        "status": "draft",
+        "text": "Specials",
+        "source": "sha256:8a1a08a6cb5d9c3d21fac594311a21e29677f4eaa91254ee9669d30a844a3b97"
+    },
+    {
+        "key": "libraries.events",
+        "status": "draft",
+        "text": "Ereignisse",
+        "source": "sha256:f1cb81c7ba74bb39b2029979bd1847dd1c4a49f709f3be69b9cb096cbe7fe743"
+    },
+    {
+        "key": "libraries.library",
+        "status": "draft",
+        "text": "Bibliothek",
+        "source": "sha256:ed36f1690938dce8acc78d9f5a76d423edcf5b9bc35858267866babfef78f58f"
+    },
+    {
+        "key": "libraries.seasons",
+        "status": "draft",
+        "text": "Staffeln",
+        "source": "sha256:d1899202d12a2bbaab0b5ebf2f23132cc3915462c036f92c3963ed4640d5f7bc"
+    },
+    {
+        "key": "libraries.tv",
+        "status": "draft",
+        "text": "TV",
+        "source": "sha256:8fe3da6fd3f1212bbfed810dad11fc165e5b6ec4626e3966f2bf0fd381464375"
+    },
+    {
+        "key": "libraries.anime",
+        "status": "draft",
+        "text": "Anime",
+        "source": "sha256:f0e61f6ed65790be6939752cab56747297f3965a0692bee2bcb224ea1e26f007"
+    },
+    {
+        "key": "libraries.standup",
+        "status": "draft",
+        "text": "Stand-up",
+        "source": "sha256:cf0ec09eff6aec2308d471ab5fba99f38ad7982e56452bd8e0e6ff342ccb59ec"
+    },
+    {
+        "key": "libraries.jellyfin_unavailable",
+        "status": "draft",
+        "text": "Jellyfin nicht verfügbar",
+        "source": "sha256:30b49ce1d9385c05a9d37859c40afc496118acbafe5f75c7db8ebaeb05b0c904"
+    },
+    {
+        "key": "libraries.partial",
+        "status": "draft",
+        "text": "Einige Bibliotheksdetails sind nicht verfügbar",
+        "source": "sha256:830c625f13d1ed2ff961904e172bef8591e9218bdcf5ea069006f4e22e5bccf6"
+    },
+    {
+        "key": "libraries.showing_cached",
+        "status": "draft",
+        "text": "Zwischengespeicherte Bibliotheksstatistiken werden angezeigt",
+        "source": "sha256:d95ee991c82bf7d0a1233d62c814ef745ba343f271c2e2f02926d7c20a556f05"
+    },
+    {
+        "key": "libraries.cached_incomplete",
+        "status": "draft",
+        "text": "Zwischengespeicherte Statistiken nach unvollständiger Aktualisierung",
+        "source": "sha256:a2a63f15a21752bedb63b1af128a4d38859cc756d523d409af484c3496ebf66b"
+    },
+    {
+        "key": "libraries.cached_retrying",
+        "status": "draft",
+        "text": "Zwischengespeicherte Statistiken, während die Aktualisierung auf einen erneuten Versuch wartet",
+        "source": "sha256:eac06d2d1eb00d5a0409d5ef3f8e65d9a2875fd60c0a33f19ac24eb4d03c3ee6"
+    },
+    {
+        "key": "libraries.duration_year_month",
+        "status": "draft",
+        "text": "{years} J. {months} Mon.",
+        "source": "sha256:e1f039944053b466ee7b41d5307960efba98bd3a84f84f9578f060490f1f0be5"
+    },
+    {
+        "key": "libraries.duration_month_day",
+        "status": "draft",
+        "text": "{months} Mon. {days} T.",
+        "source": "sha256:5141534b852fbbf732d3ad2456b5eec6eabd632476d97905f9ac2381a51efc10"
+    },
+    {
+        "key": "libraries.duration_day_hour",
+        "status": "draft",
+        "text": "{days} T. {hours} Std.",
+        "source": "sha256:88714a6741766ab22f100a1128eb69bcb75d72ae77ae53972135d99525f56f3c"
+    },
+    {
+        "key": "libraries.loading_status",
+        "status": "draft",
+        "text": "Bibliotheksstatistiken werden geladen",
+        "source": "sha256:6ff83b4748514ff20eba09af7f4be246e6bd83f0b62487ca90566c62205493b0"
+    },
+    {
+        "key": "libraries.count_episodes",
+        "status": "draft",
+        "forms": {
+            "one": "{count} Episode",
+            "other": "{count} Episoden"
+        },
+        "source": "sha256:6bb7274bd94f246f6d01599119fae8a7d787a02a84ac69c13a44f51e5a40e637"
+    },
+    {
+        "key": "libraries.count_songs",
+        "status": "draft",
+        "forms": {
+            "one": "{count} Lied",
+            "other": "{count} Lieder"
+        },
+        "source": "sha256:08996626f4fea7b9a90093d89534c9c6de23d556c75866b7a68221c154c3d8e0"
+    },
+    {
+        "key": "libraries.count_videos",
+        "status": "draft",
+        "forms": {
+            "one": "{count} Video",
+            "other": "{count} Videos"
+        },
+        "source": "sha256:856a0cdb466181a0ff011e4ccafa6c7957ee3749ab0e2c98bf5cca3d31677caa"
+    },
+    {
+        "key": "libraries.count_items",
+        "status": "draft",
+        "forms": {
+            "one": "{count} Eintrag",
+            "other": "{count} Einträge"
+        },
+        "source": "sha256:df28c38d8b4265fb03f5909ee3d32fdc50352043ee549f7c0ea3d32ce5d6616c"
+    },
+    {
+        "key": "libraries.count_playable",
+        "status": "draft",
+        "forms": {
+            "one": "{count} abspielbarer Eintrag",
+            "other": "{count} abspielbare Einträge"
+        },
+        "source": "sha256:0156e04d88543359109cae9f1f90596960fe6bca67b09b59fb77979f056e86d4"
+    },
+    {
+        "key": "libraries.elapsed_minutes",
+        "status": "draft",
+        "forms": {
+            "one": "vor {count} Minute",
+            "other": "vor {count} Minuten"
+        },
+        "source": "sha256:02a9776d2016cf5a54d2693ff78fda3818ec844bca8e66fc4e071c0ca023ea6f"
+    },
+    {
+        "key": "libraries.elapsed_hours",
+        "status": "draft",
+        "forms": {
+            "one": "vor {count} Stunde",
+            "other": "vor {count} Stunden"
+        },
+        "source": "sha256:fb292d947885728c228cdeca76fe9d0035eb4fafe680005a3d1a129e1a8d20ed"
+    },
+    {
+        "key": "libraries.elapsed_days",
+        "status": "draft",
+        "forms": {
+            "one": "vor {count} Tag",
+            "other": "vor {count} Tagen"
+        },
+        "source": "sha256:04fc14762eccf4dd6248fbfb58f66a6579c406ad19122213fe8946b826be2e98"
+    },
+    {
+        "key": "libraries.count_seasons",
+        "status": "draft",
+        "forms": {
+            "one": "{count} Staffel",
+            "other": "{count} Staffeln"
+        },
+        "source": "sha256:cddec8a1a4c82a1c59d6d131d759814ebab12ae8a040dfb4ffd332f4eb361810"
+    },
+    {
+        "key": "libraries.count_series",
+        "status": "draft",
+        "forms": {
+            "one": "{count} Serie",
+            "other": "{count} Serien"
+        },
+        "source": "sha256:0a5558cf317af1740aa0e25dfbd2d65404b4093bac9913e6013f685dd028b7a1"
+    },
+    {
+        "key": "libraries.count_movies",
+        "status": "draft",
+        "forms": {
+            "one": "{count} Film",
+            "other": "{count} Filme"
+        },
+        "source": "sha256:2a619897b14afdf5208bca69a5bb06c44caf7ddf81824e6f27c2f79a59df57e5"
+    },
+    {
+        "key": "libraries.count_artists",
+        "status": "draft",
+        "forms": {
+            "one": "{count} Interpret",
+            "other": "{count} Interpreten"
+        },
+        "source": "sha256:e4f98f2d45cb6835d55a873b22c14da315d6dd6bc57f95a8b92b97798125bab8"
+    },
+    {
+        "key": "libraries.count_albums",
+        "status": "draft",
+        "forms": {
+            "one": "{count} Album",
+            "other": "{count} Alben"
+        },
+        "source": "sha256:4c3aa73961ad348bddb88bda7d41f84bbdf40c9b2513aa5604a5b02fd3826a37"
+    },
+    {
+        "key": "libraries.count_specials",
+        "status": "draft",
+        "forms": {
+            "one": "{count} Special",
+            "other": "{count} Specials"
+        },
+        "source": "sha256:eeab756a4fbce59d02d92f52360f84832a9ae8bc584a10eef6400197da3220d5"
+    },
+    {
+        "key": "libraries.count_events",
+        "status": "draft",
+        "forms": {
+            "one": "{count} Ereignis",
+            "other": "{count} Ereignisse"
+        },
+        "source": "sha256:34577eb12a04d8aa7023493257e3a114815acbde6552ca6f31ed324b75ceedb9"
+    }
+]

@@ -1,11 +1,29 @@
 (function () {
     'use strict';
 
+    function localImageUrl(value) {
+        if (typeof value !== 'string' || !value.startsWith('/api/image.php?')) return value;
+        try {
+            const url = new URL(value, window.location.href);
+            if (url.origin !== window.location.origin || url.pathname !== '/api/image.php') return value;
+            if (!url.searchParams.has('locale') && document.documentElement?.lang) url.searchParams.set('locale', document.documentElement.lang);
+            return url.pathname + url.search + url.hash;
+        } catch (_) { return value; }
+    }
+
+
     const button = document.querySelector('[data-recap-export]');
     if (!button || typeof HTMLCanvasElement === 'undefined') {
         return;
     }
 
+    const tr = (key, fallback, params = {}) => {
+        try { const value = window.JellydashI18n?.t('recap.' + key, params); return value && value !== 'recap.' + key ? value : fallback; } catch (_) { return fallback; }
+    };
+    const countLabel = (count) => tr('play_count', `${count} ${count === 1 ? 'play' : 'plays'}`, { count });
+    const number = (value) => {
+        try { return window.JellydashI18n?.number(Number(value)) ?? String(value); } catch (_) { return String(value); }
+    };
     const W = 1080;
     const H = 1350;
     const PAD = 72;
@@ -29,7 +47,7 @@
             image.decoding = 'async';
             image.onload = () => resolve(image.naturalWidth > 0 ? image : null);
             image.onerror = () => resolve(null);
-            image.src = width ? url.replace(/maxWidth=\d+/, 'maxWidth=' + width) : url;
+            image.src = localImageUrl(width ? url.replace(/maxWidth=\d+/, 'maxWidth=' + width) : url);
         });
     }
 
@@ -171,15 +189,40 @@
         let y = PAD + 22;
         ctx.fillStyle = PURPLE_SOFT;
         ctx.font = font(700, 22);
-        ctx.fillText(`JELLYDASH · ${data.year} MONTHLY RECAP`, PAD, y);
+        ctx.fillText(fit(ctx, tr('png_kicker', `JELLYDASH · ${data.year} MONTHLY RECAP`, { year: String(data.year) }), W - PAD * 2), PAD, y);
         y += 104;
-        ctx.fillStyle = TEXT;
-        ctx.font = font(800, 104);
-        ctx.fillText(data.monthName, PAD, y);
-        const monthWidth = ctx.measureText(data.monthName).width;
-        ctx.fillStyle = PURPLE;
-        ctx.font = font(600, 44);
-        ctx.fillText(' on screen.', PAD + monthWidth, y);
+        // A complete message allows the month to move in either language while
+        // retaining the two type treatments used in the original heading.
+        const marker = '__MONTH__';
+        const headingText = tr('cover_title', `${marker} on screen.`, { month: marker });
+        const name = String(data.monthName);
+        const coverMonth = name ? name[0].toLocaleUpperCase(document.documentElement?.lang || 'en') + name.slice(1) : name;
+        const pieces = headingText.split(marker);
+        if (pieces.length === 2) {
+            ctx.font = font(600, 44);
+            const prefixWidth = ctx.measureText(pieces[0]).width;
+            const suffixWidth = ctx.measureText(pieces[1]).width;
+            ctx.font = font(800, 104);
+            const monthWidth = ctx.measureText(coverMonth).width;
+            const scale = Math.min(1, (W - PAD * 2) / Math.max(1, prefixWidth + monthWidth + suffixWidth));
+            ctx.save();
+            ctx.translate(PAD, y);
+            ctx.scale(scale, scale);
+            ctx.fillStyle = PURPLE;
+            ctx.font = font(600, 44);
+            ctx.fillText(pieces[0], 0, 0);
+            ctx.fillStyle = TEXT;
+            ctx.font = font(800, 104);
+            ctx.fillText(coverMonth, prefixWidth, 0);
+            ctx.fillStyle = PURPLE;
+            ctx.font = font(600, 44);
+            ctx.fillText(pieces[1], prefixWidth + monthWidth, 0);
+            ctx.restore();
+        } else {
+            ctx.fillStyle = TEXT;
+            ctx.font = font(800, 74);
+            ctx.fillText(fit(ctx, headingText, W - PAD * 2), PAD, y);
+        }
         y += 46;
         ctx.fillStyle = MUTED;
         ctx.font = font(500, 26);
@@ -188,32 +231,39 @@
         // Stats
         y += 58;
         const stats = [
-            ['Watch time', data.watch],
-            ['Plays', String(data.plays)],
-            ['Movies & series', String(data.titleCount)],
-            ['Active days', String(data.activeDays)],
+            [tr('watch_time', 'Watch time'), data.watch],
+            [tr('plays', 'Plays'), number(data.plays)],
+            [tr('movies_series', 'Movies & series'), number(data.titleCount)],
+            [tr('active_days', 'Active days'), number(data.activeDays)],
         ];
         const statWidth = (W - PAD * 2) / stats.length;
+        const textWidth = statWidth - 16;
         stats.forEach(([label, value], index) => {
             const x = PAD + index * statWidth;
             ctx.fillStyle = LOW;
             ctx.font = font(600, 19);
-            ctx.fillText(label.toUpperCase(), x, y);
+            ctx.fillText(fit(ctx, label.toLocaleUpperCase(document.documentElement?.lang || 'en'), textWidth), x, y);
             ctx.fillStyle = index === 0 ? PURPLE_SOFT : TEXT;
-            ctx.font = font(800, 42);
-            ctx.fillText(fit(ctx, value, statWidth - 16), x, y + 52);
+            const valueText = String(value);
+            const valueSize = 42;
+            ctx.font = font(800, valueSize);
+            const valueWidth = ctx.measureText(valueText).width;
+            if (valueWidth > textWidth) {
+                ctx.font = font(800, Math.max(1, Math.floor(valueSize * textWidth / valueWidth)));
+            }
+            ctx.fillText(valueText, x, y + 52, textWidth);
         });
         if (data.estimated) {
             ctx.fillStyle = MUTED;
             ctx.font = font(500, 20);
-            ctx.fillText(`${data.estimated} estimated`, PAD, y + 84);
+            ctx.fillText(tr('estimated_label', `${data.estimated} estimated`, { duration: data.estimated }), PAD, y + 84);
         }
 
         // Top viewers
         y += 120;
         divider(ctx, y);
         y += 58;
-        heading(ctx, 'Top viewers', y);
+        heading(ctx, tr('top_viewers', 'Top viewers'), y);
         y += 34;
         const rowHeight = 104;
         const size = 72;
@@ -248,7 +298,7 @@
             ctx.fill();
             ctx.fillStyle = LOW;
             ctx.font = font(500, 20);
-            ctx.fillText(`${person.plays} ${person.plays === 1 ? 'play' : 'plays'} · ${person.percent}% of watch time`, textX, top + 78);
+            ctx.fillText(fit(ctx, tr('watch_share', `${person.plays} ${person.plays === 1 ? 'play' : 'plays'} · ${person.percent}% of watch time`, { plays: countLabel(person.plays), percent: person.percent }), right - textX), textX, top + 78);
         });
 
         // Most watched
@@ -256,11 +306,11 @@
         divider(ctx, y);
         y += 58;
         if (data.titles.length) {
-            heading(ctx, 'Most watched', y);
+            heading(ctx, tr('most_watched', 'Most watched'), y);
         } else {
             ctx.fillStyle = MUTED;
             ctx.font = font(500, 26);
-            ctx.fillText('No movies or series to rank this month.', PAD, y);
+            ctx.fillText(fit(ctx, tr('no_ranked_titles', 'No movies or series to rank this month.'), W - PAD * 2), PAD, y);
         }
         y += 30;
         const gap = 36;
@@ -287,14 +337,14 @@
             });
             ctx.fillStyle = MUTED;
             ctx.font = font(500, 20);
-            ctx.fillText(fit(ctx, `${title.duration} · ${title.plays} ${title.plays === 1 ? 'play' : 'plays'}`, posterWidth), x, y + posterHeight + 38 + lines.length * 30 + 4);
+            ctx.fillText(fit(ctx, `${title.duration} · ${countLabel(title.plays)}`, posterWidth), x, y + posterHeight + 38 + lines.length * 30 + 4);
         });
 
         // Footer
         ctx.fillStyle = LOW;
         ctx.font = font(500, 19);
         ctx.textAlign = 'right';
-        ctx.fillText('Recorded History · Jellydash', W - PAD, H - 40);
+        ctx.fillText(tr('png_footer', 'Recorded History · Jellydash'), W - PAD, H - 40);
 
         return canvas;
     }
@@ -340,7 +390,7 @@
             dialog.showModal();
         }
         if (!exported) {
-            setLoading('Preparing preview…');
+            setLoading(tr('preparing_preview', 'Preparing preview…'));
         }
         try {
             const { blob, canvas } = await prepare();
@@ -355,7 +405,7 @@
             share.hidden = !(file && navigator.canShare && navigator.canShare({ files: [file] }));
         } catch (error) {
             console.error(error);
-            setLoading('The image could not be created. Close this window and try again.');
+            setLoading(tr('image_error', 'The image could not be created. Close this window and try again.'));
             preview.removeAttribute('aria-busy');
         }
     });
@@ -379,7 +429,7 @@
         try {
             await navigator.share({
                 files: [new File([exported.blob], data.file, { type: 'image/png' })],
-                title: `${data.monthName} ${data.year} recap`,
+                title: tr('share_title', `${data.monthName} ${data.year} recap`, { month: String(data.monthName), year: String(data.year) }),
             });
         } catch (error) {
             if (error && error.name !== 'AbortError') {

@@ -15,12 +15,15 @@ declare(strict_types=1);
 
 use Mk\Framework\Authorization;
 use Mk\Framework\Config;
+use Mk\Framework\I18n\LocalePreference;
 
 header('X-Content-Type-Options: nosniff');
 
 if (Config::bool('AUTH_ENABLED', false) && !(new Authorization())->isUserLoggedIn()) {
     header('Content-Type: application/json; charset=utf-8');
+    header('Cache-Control: no-store');
     http_response_code(401);
-    echo json_encode(['error' => 'Authentication required.']);
+    $authLocale = LocalePreference::apiTranslator();
+    echo json_encode(['error' => $authLocale->textOr('shell.auth_required', 'Authentication required.')]);
     exit;
 }

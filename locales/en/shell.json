@@ -1,0 +1,701 @@
+[
+  {
+    "key": "shell.checking",
+    "params": {},
+    "text": "Checking",
+    "note": "Initial status in the sidebar server or system status widget."
+  },
+  {
+    "key": "shell.healthy",
+    "params": {},
+    "text": "Healthy",
+    "note": "System status in the sidebar when checks are healthy."
+  },
+  {
+    "key": "shell.needs_attention",
+    "params": {},
+    "text": "Needs attention",
+    "note": "System status in the sidebar when a check needs attention."
+  },
+  {
+    "key": "shell.status_unknown",
+    "params": {},
+    "text": "Status unknown",
+    "note": "System status in the sidebar when its state is unknown."
+  },
+  {
+    "key": "shell.status_unavailable",
+    "params": {},
+    "text": "Status unavailable",
+    "note": "System status in the sidebar when it cannot be loaded."
+  },
+  {
+    "key": "shell.unavailable",
+    "params": {},
+    "text": "Unavailable",
+    "note": "Fallback status for the sidebar server resource card."
+  },
+  {
+    "key": "shell.on",
+    "params": {},
+    "text": "On",
+    "note": "Playback notifications are enabled in the browser."
+  },
+  {
+    "key": "shell.off",
+    "params": {},
+    "text": "Off",
+    "note": "Playback notifications are disabled in the browser."
+  },
+  {
+    "key": "shell.working",
+    "params": {},
+    "text": "Working…",
+    "note": "Playback notification settings are being changed."
+  },
+  {
+    "key": "shell.blocked",
+    "params": {},
+    "text": "Blocked in browser",
+    "note": "Playback notifications are blocked by the browser."
+  },
+  {
+    "key": "shell.unsupported",
+    "params": {},
+    "text": "Notifications need browser support."
+  },
+  {
+    "key": "shell.push_timeout",
+    "params": {},
+    "text": "Setup timed out. Try again."
+  },
+  {
+    "key": "shell.push_error",
+    "params": {},
+    "text": "Could not update. Try again."
+  },
+  {
+    "key": "shell.push_blocked_help",
+    "params": {},
+    "text": "Notifications are blocked for this site. Allow them in your browser settings."
+  },
+  {
+    "key": "shell.server_session_expired",
+    "params": {},
+    "text": "Session expired. Sign in again."
+  },
+  {
+    "key": "shell.update_available",
+    "params": {},
+    "text": "Update available"
+  },
+  {
+    "key": "shell.update_current",
+    "params": {},
+    "text": "You're on the latest release"
+  },
+  {
+    "key": "shell.see_changes",
+    "params": {},
+    "text": "See changes",
+    "note": "Sidebar button opening the installed release notes."
+  },
+  {
+    "key": "shell.dashboard_subtitle",
+    "params": {},
+    "text": "Jellyfin dashboard",
+    "note": "Default subtitle under the sidebar brand; do not translate a user-configured subtitle."
+  },
+  {
+    "key": "shell.system_checking",
+    "params": {},
+    "text": "System status, checking",
+    "note": "Complete accessible label; do not concatenate fragments."
+  },
+  {
+    "key": "shell.system_healthy",
+    "params": {},
+    "text": "System status, healthy",
+    "note": "Complete accessible label; do not concatenate fragments."
+  },
+  {
+    "key": "shell.system_attention",
+    "params": {},
+    "text": "System status, needs attention",
+    "note": "Complete accessible label; do not concatenate fragments."
+  },
+  {
+    "key": "shell.system_unknown",
+    "params": {},
+    "text": "System status, status unknown",
+    "note": "Complete accessible label; do not concatenate fragments."
+  },
+  {
+    "key": "shell.settings_poster_warning",
+    "params": {},
+    "text": "Settings, posters need review",
+    "note": "Complete accessible label; do not concatenate fragments."
+  },
+  {
+    "key": "shell.poster_review_count",
+    "params": {
+      "count": "number"
+    },
+    "plural": "count",
+    "forms": {
+      "one": "{count} poster match to review",
+      "other": "{count} poster matches to review"
+    },
+    "note": "Accessible name of poster review badge."
+  },
+  {
+    "key": "shell.server_online",
+    "params": {},
+    "text": "Online",
+    "note": "Status of the sidebar server resource card when measurements are available."
+  },
+  {
+    "key": "shell.server_na",
+    "params": {},
+    "text": "N/A",
+    "note": "Compact fallback for a missing CPU or RAM measurement in the sidebar."
+  },
+  {
+    "key": "shell.see_version_changes",
+    "params": {
+      "version": "text"
+    },
+    "text": "See v{version} changes",
+    "note": "Sidebar button opening release notes for the installed version."
+  },
+  {
+    "key": "shell.nav_count_unavailable",
+    "params": {},
+    "text": "Now Playing count is unavailable",
+    "note": "Tooltip on the Now Playing sidebar count after a previously successful refresh fails."
+  },
+  {
+    "key": "shell.nav_count_failed",
+    "params": {},
+    "text": "Could not load Now Playing count",
+    "note": "Tooltip on the Now Playing sidebar count when its first request fails."
+  },
+  {
+    "key": "shell.push_csrf",
+    "params": {},
+    "text": "Security token expired or missing. Refresh the page and try again.",
+    "note": "Notification control tooltip when the API returns 419; refreshing renews the token."
+  },
+  {
+    "key": "shell.push_account_limit",
+    "params": {},
+    "text": "This account has reached its notification device limit.",
+    "note": "Notification device limit for the current account."
+  },
+  {
+    "key": "shell.push_install_limit",
+    "params": {},
+    "text": "This Jellydash install has reached its notification device limit.",
+    "note": "Notification device limit for the whole Jellydash installation."
+  },
+  {
+    "key": "shell.push_ownership",
+    "params": {},
+    "text": "This notification device could not be associated with the current account.",
+    "note": "The notification subscription belongs to another account or its ownership could not be verified."
+  },
+  {
+    "key": "shell.push_key_unverified",
+    "params": {},
+    "text": "Could not verify the browser subscription key. Turn notifications on again.",
+    "note": "Notification subscription key could not be verified against the current app key."
+  },
+  {
+    "key": "shell.forbidden",
+    "params": {},
+    "text": "Forbidden"
+  },
+  {
+    "key": "shell.language_method",
+    "params": {},
+    "text": "Use POST to change the language."
+  },
+  {
+    "key": "shell.language_invalid",
+    "params": {},
+    "text": "Choose an available language."
+  },
+  {
+    "key": "shell.language_save_error",
+    "params": {},
+    "text": "Could not save your language preference."
+  },
+  {
+    "key": "shell.csrf_invalid",
+    "params": {},
+    "text": "Invalid or missing CSRF token."
+  },
+  {
+    "key": "shell.auth_required",
+    "params": {},
+    "text": "Authentication required."
+  },
+  {
+    "key": "shell.internal_error",
+    "params": {},
+    "text": "500 Internal Server Error"
+  },
+  {
+    "key": "shell.push_replace_failed",
+    "params": {},
+    "text": "Could not replace the browser subscription."
+  },
+  {
+    "key": "shell.push_browser_remove_failed",
+    "params": {},
+    "text": "Could not remove the browser subscription."
+  },
+  {
+    "key": "shell.startup_error",
+    "params": {},
+    "text": "Jellydash request configuration is invalid. Check the server configuration."
+  },
+  {
+    "key": "shell.update_check_error",
+    "params": {},
+    "text": "Could not check for updates."
+  },
+  {
+    "key": "shell.push_method",
+    "params": {},
+    "text": "Method not allowed"
+  },
+  {
+    "key": "shell.push_register_denied",
+    "params": {},
+    "text": "This account cannot register notification devices."
+  },
+  {
+    "key": "shell.push_manage_denied",
+    "params": {},
+    "text": "This account cannot manage notification devices."
+  },
+  {
+    "key": "shell.push_invalid_subscription",
+    "params": {},
+    "text": "Invalid subscription"
+  },
+  {
+    "key": "shell.push_request_large",
+    "params": {},
+    "text": "Notification request is too large."
+  },
+  {
+    "key": "shell.push_json_invalid",
+    "params": {},
+    "text": "Invalid JSON request."
+  },
+  {
+    "key": "shell.push_store_failed",
+    "params": {},
+    "text": "Could not store subscription."
+  },
+  {
+    "key": "shell.push_remove_failed",
+    "params": {},
+    "text": "Could not remove subscription."
+  },
+  {
+    "key": "shell.push_read_failed",
+    "params": {},
+    "text": "Could not read notification request."
+  },
+  {
+    "key": "shell.push_scope_invalid",
+    "params": {},
+    "text": "Invalid notification test scope."
+  },
+  {
+    "key": "shell.push_test_all_denied",
+    "params": {},
+    "text": "Testing every channel requires an admin login. Open installs can use the server console command push:test."
+  },
+  {
+    "key": "shell.push_test_denied",
+    "params": {},
+    "text": "This account cannot send that notification test."
+  },
+  {
+    "key": "shell.push_no_device",
+    "params": {},
+    "text": "No current notification device was found."
+  },
+  {
+    "key": "shell.push_test_failed",
+    "params": {},
+    "text": "Could not send test notification."
+  },
+  {
+    "key": "shell.system_no_success",
+    "params": {},
+    "text": "No successful check yet"
+  },
+  {
+    "key": "shell.system_last_check",
+    "params": {
+      "age": "text"
+    },
+    "text": "Last successful check {age}"
+  },
+  {
+    "key": "shell.system_age_now",
+    "params": {},
+    "text": "just now"
+  },
+  {
+    "key": "shell.system_age_minutes",
+    "params": {
+      "count": "number"
+    },
+    "text": "{count} min ago"
+  },
+  {
+    "key": "shell.system_age_hours",
+    "params": {
+      "count": "number"
+    },
+    "text": "{count} hr ago"
+  },
+  {
+    "key": "shell.system_age_days",
+    "params": {
+      "count": "number"
+    },
+    "plural": "count",
+    "forms": {
+      "one": "{count} day ago",
+      "other": "{count} days ago"
+    }
+  },
+  {
+    "key": "shell.system_last_delivery",
+    "params": {
+      "age": "text"
+    },
+    "text": "Last delivery attempt {age}"
+  },
+  {
+    "key": "shell.system_component_unknown",
+    "params": {},
+    "text": "Unknown component"
+  },
+  {
+    "key": "shell.system_summary_healthy",
+    "params": {},
+    "text": "Background checks are healthy"
+  },
+  {
+    "key": "shell.system_summary_attention",
+    "params": {},
+    "text": "Some checks need attention"
+  },
+  {
+    "key": "shell.system_summary_unknown",
+    "params": {},
+    "text": "System status is unknown"
+  },
+  {
+    "key": "shell.system_auth_expired",
+    "params": {},
+    "text": "Session expired"
+  },
+  {
+    "key": "shell.system_sign_in_again",
+    "params": {},
+    "text": "Sign in again"
+  },
+  {
+    "key": "shell.system_copied",
+    "params": {},
+    "text": "Diagnostics copied."
+  },
+  {
+    "key": "shell.system_copy_manual",
+    "params": {},
+    "text": "Copy was not available. Select the diagnostics below and copy them manually."
+  },
+  {
+    "key": "shell.system_api_error",
+    "params": {},
+    "text": "System status is unavailable."
+  },
+  {
+    "key": "shell.system_state_healthy",
+    "params": {},
+    "text": "Healthy"
+  },
+  {
+    "key": "shell.system_state_checking",
+    "params": {},
+    "text": "Checking"
+  },
+  {
+    "key": "shell.system_state_delayed",
+    "params": {},
+    "text": "Delayed"
+  },
+  {
+    "key": "shell.system_state_failed",
+    "params": {},
+    "text": "Failed"
+  },
+  {
+    "key": "shell.system_state_disabled",
+    "params": {},
+    "text": "Disabled"
+  },
+  {
+    "key": "shell.system_state_unknown",
+    "params": {},
+    "text": "Unknown"
+  },
+  {
+    "key": "shell.worker_label_history",
+    "params": {},
+    "text": "Jellyfin collection"
+  },
+  {
+    "key": "shell.worker_label_jellyseerr",
+    "params": {},
+    "text": "Jellyseerr sync"
+  },
+  {
+    "key": "shell.worker_label_libraries",
+    "params": {},
+    "text": "Library refresh"
+  },
+  {
+    "key": "shell.worker_label_downloads",
+    "params": {},
+    "text": "Downloads collection"
+  },
+  {
+    "key": "shell.worker_label_playback_notifications",
+    "params": {},
+    "text": "Playback notifications"
+  },
+  {
+    "key": "shell.worker_label_request_notifications",
+    "params": {},
+    "text": "Request notifications"
+  },
+  {
+    "key": "shell.worker_poll_interval",
+    "params": {},
+    "text": "POLL_INTERVAL is 120 seconds or more, so measured watch time may miss playback between checks. Set it below 120 seconds."
+  },
+  {
+    "key": "shell.worker_downloads_off",
+    "params": {},
+    "text": "Downloads is turned off in Settings."
+  },
+  {
+    "key": "shell.worker_downloads_disabled",
+    "params": {},
+    "text": "All download clients are disabled."
+  },
+  {
+    "key": "shell.worker_downloads_some_outdated",
+    "params": {},
+    "text": "Some download clients have no current status. Open Downloads for details."
+  },
+  {
+    "key": "shell.worker_downloads_incomplete",
+    "params": {},
+    "text": "Some current downloads may be missing. Open Downloads for details."
+  },
+  {
+    "key": "shell.worker_downloads_healthy",
+    "params": {},
+    "text": "All enabled download clients have current status."
+  },
+  {
+    "key": "shell.worker_downloads_outdated",
+    "params": {},
+    "text": "Download clients have no current status. Open Downloads for details."
+  },
+  {
+    "key": "shell.worker_downloads_waiting",
+    "params": {},
+    "text": "Waiting for the first download update. Check the collector schedule if this continues."
+  },
+  {
+    "key": "shell.worker_downloads_read_failed",
+    "params": {},
+    "text": "Download status could not be read from the database."
+  },
+  {
+    "key": "shell.worker_no_channel",
+    "params": {},
+    "text": "No notification channel is configured."
+  },
+  {
+    "key": "shell.worker_source_disabled",
+    "params": {},
+    "text": "Notifications are disabled for this source."
+  },
+  {
+    "key": "shell.worker_no_devices",
+    "params": {},
+    "text": "Web Push is configured, but no devices are subscribed."
+  },
+  {
+    "key": "shell.worker_delivery_failed",
+    "params": {},
+    "text": "The last delivery attempt failed. Check the configured channels."
+  },
+  {
+    "key": "shell.worker_delivery_stalled",
+    "params": {},
+    "text": "A delivery attempt stopped before finishing. The next worker run can recover it."
+  },
+  {
+    "key": "shell.worker_delivery_waiting",
+    "params": {},
+    "text": "Delivery retries are waiting for the next attempt."
+  },
+  {
+    "key": "shell.worker_delivery_healthy",
+    "params": {},
+    "text": "The notification worker is running. No delivery retries are waiting."
+  },
+  {
+    "key": "shell.worker_missing_check",
+    "params": {},
+    "text": "No background check has been recorded yet. Check the worker schedule if this continues."
+  },
+  {
+    "key": "shell.worker_missing_config",
+    "params": {},
+    "text": "The service URL or API token is missing. Check the configuration."
+  },
+  {
+    "key": "shell.worker_unconfigured",
+    "params": {},
+    "text": "This service is not configured."
+  },
+  {
+    "key": "shell.worker_disabled",
+    "params": {},
+    "text": "Built-in workers are disabled. An external schedule can still run this check."
+  },
+  {
+    "key": "shell.worker_time_inconsistent",
+    "params": {},
+    "text": "Recorded times are inconsistent. Check the worker and server clocks."
+  },
+  {
+    "key": "shell.worker_time_future",
+    "params": {},
+    "text": "The recorded time is ahead of this server. Check the worker and server clocks."
+  },
+  {
+    "key": "shell.worker_check_delayed",
+    "params": {},
+    "text": "The last check has not finished. Check the background worker."
+  },
+  {
+    "key": "shell.worker_check_running",
+    "params": {},
+    "text": "A background check is running."
+  },
+  {
+    "key": "shell.worker_service_denied",
+    "params": {},
+    "text": "The service rejected access. Check its API token and permissions."
+  },
+  {
+    "key": "shell.worker_service_timeout",
+    "params": {},
+    "text": "The service did not respond in time. Check its connection and worker logs."
+  },
+  {
+    "key": "shell.worker_database_failed",
+    "params": {},
+    "text": "The worker could not complete a database operation. Check the database and worker logs."
+  },
+  {
+    "key": "shell.worker_service_failed",
+    "params": {},
+    "text": "The last check failed. Check the service connection and worker logs."
+  },
+  {
+    "key": "shell.worker_no_recent_check",
+    "params": {},
+    "text": "No recent background check. Check that the worker is running on schedule."
+  },
+  {
+    "key": "shell.worker_capture_deferred",
+    "params": {},
+    "text": "History was busy before this check could capture playback. The next check will try again."
+  },
+  {
+    "key": "shell.worker_drain_deferred",
+    "params": {},
+    "text": "Playback was captured and is waiting to be recorded in History."
+  },
+  {
+    "key": "shell.worker_classification_deferred",
+    "params": {},
+    "text": "Playback was recorded in History. Theme classification was deferred."
+  },
+  {
+    "key": "shell.worker_history_busy",
+    "params": {},
+    "text": "History was busy during the last check. The next check will try again."
+  },
+  {
+    "key": "shell.worker_collection_healthy",
+    "params": {},
+    "text": "Jellyfin was reached and collection completed, including when nothing was playing."
+  },
+  {
+    "key": "shell.worker_check_healthy",
+    "params": {},
+    "text": "The last background check completed successfully."
+  },
+  {
+    "key": "shell.worker_incomplete_channels",
+    "params": {
+      "channels": "text"
+    },
+    "text": "Incomplete or invalid notification settings: {channels}. Complete these settings or clear them if unused."
+  },
+  {
+    "key": "shell.system_retries",
+    "params": {
+      "count": "number"
+    },
+    "plural": "count",
+    "forms": {
+      "one": "{count} pending retry",
+      "other": "{count} pending retries"
+    }
+  },
+  {
+    "key": "shell.worker_delivery_retry_count",
+    "params": {
+      "count": "number"
+    },
+    "plural": "count",
+    "forms": {
+      "one": "A delivery attempt is running. {count} retry is queued.",
+      "other": "A delivery attempt is running. {count} retries are queued."
+    }
+  },
+  {
+    "key": "shell.unknown_module",
+    "params": {},
+    "text": "Unknown module."
+  }
+]

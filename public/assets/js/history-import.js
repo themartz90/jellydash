@@ -3,6 +3,28 @@
 
     var csrfMeta = document.querySelector('meta[name="csrf-token"]');
     var CSRF_TOKEN = csrfMeta && csrfMeta.content ? csrfMeta.content : '';
+    var i18n = window.JellydashI18n;
+    function t(key, fallback, params = {}) {
+        var id = 'history.' + key;
+        var text = i18n?.t(id, params);
+        return text && text !== id ? text : fallback;
+    }
+
+    function requestHeaders(accept) {
+        var headers = { Accept: accept, 'X-CSRF-Token': CSRF_TOKEN };
+        var locale = document.documentElement?.lang;
+        if (locale) headers['X-Jellydash-Locale'] = locale;
+        return headers;
+    }
+
+    function requestError(status, fallback) {
+        var recovery = {
+            401: ['shell.server_session_expired', 'Session expired. Sign in again.'],
+            403: ['history_upgrade.forbidden_error', 'Forbidden'],
+            419: ['shell.push_csrf', 'Security token expired or missing. Refresh the page and try again.'],
+        }[status];
+        return new Error(recovery ? (i18n?.t(recovery[0]) ?? recovery[1]) : fallback);
+    }
 
     function probe(forSettings) {
         var url = '/api/playback-reporting.php' + (forSettings ? '?probe=1' : '');
@@ -21,20 +43,17 @@
     function preview(body, endpoint) {
         return fetch(endpoint, {
             method: 'POST',
-            headers: {
-                Accept: 'application/json',
-                'X-CSRF-Token': CSRF_TOKEN,
-            },
+            headers: requestHeaders('application/json'),
             credentials: 'same-origin',
             body: body,
         }).then(function (response) {
             return response.json().then(function (payload) {
                 if (!response.ok) {
-                    throw new Error((payload && payload.error) || 'Could not analyze the import.');
+                    throw requestError(response.status, payload?.error || t('import_analysis_failed', 'Could not analyze the import.'));
                 }
                 return payload;
             }, function () {
-                throw new Error('Could not analyze the import.');
+                throw requestError(response.status, t('import_analysis_failed', 'Could not analyze the import.'));
             });
         });
     }
@@ -46,7 +65,7 @@
         var last = null;
 
         function interrupted() {
-            return new Error('Import progress was interrupted. Check History before trying again.');
+            return new Error(t('import_interrupted', 'Import progress was interrupted. Check History before trying again.'));
         }
 
         function consume(chunk, done) {
@@ -109,22 +128,24 @@
         body.append('commit', '1');
         return fetch(endpoint, {
             method: 'POST',
-            headers: {
-                Accept: 'application/x-ndjson, application/json',
-                'X-CSRF-Token': CSRF_TOKEN,
-            },
+            headers: requestHeaders('application/x-ndjson, application/json'),
             credentials: 'same-origin',
             body: body,
         }).then(function (response) {
             var type = response.headers.get('Content-Type') || '';
             if (!response.ok) {
-                throw new Error('Could not import. The server returned HTTP ' + response.status + '.');
+                var fallback = t('import_http_error', 'Could not import. The server returned HTTP ' + response.status + '.', { status: response.status });
+                if (!type.includes('application/json')) throw requestError(response.status, fallback);
+                return response.json().then(
+                    payload => { throw requestError(response.status, payload?.error || fallback); },
+                    () => { throw requestError(response.status, fallback); },
+                );
             }
             if (!response.body || type.indexOf('ndjson') === -1) {
                 return response.json().then(function (payload) {
-                    throw new Error((payload && payload.error) || 'Could not import.');
+                    throw new Error((payload && payload.error) || t('import_failed_generic', 'Could not import.'));
                 }, function () {
-                    throw new Error('Could not import.');
+                    throw new Error(t('import_failed_generic', 'Could not import.'));
                 });
             }
             return readNdjson(response.body, onProgress);
@@ -143,6 +164,14 @@
     }
 
     function resultLabel(payload) {
+        if (i18n) {
+            var inserted = payload.inserted || 0;
+            var parts = [t('import_result', 'Imported ' + playLabel(inserted) + '.', { count: inserted })];
+            if (payload.skipped) parts.push(t('import_result_skipped', 'Skipped ' + payload.skipped + '.', { count: payload.skipped }));
+            if (payload.conflicts) parts.push(t('import_result_conflicts', payload.conflicts + ' need review and were not imported.', { count: payload.conflicts }));
+            if (payload.unresolved) parts.push(t('import_unresolved', payload.unresolved + ' without Jellyfin runtime.', { count: payload.unresolved }));
+            return parts.join(' ');
+        }
         var label = 'Imported ' + playLabel(payload.inserted || 0);
         if (payload.skipped) {
             label += ', skipped ' + payload.skipped;
@@ -172,11 +201,12 @@
             pct = 100;
         }
 
-        var label = 'Preparing…';
+        var label = t('import_preparing', 'Preparing…');
         if (phase === 'importing' && total > 0) {
-            label = processed + ' of ' + playLabel(total) + ' checked';
+            label = t('import_checked', processed + ' of ' + playLabel(total) + ' checked', { processed, total });
             if (payload.conflicts) {
-                label += ', ' + payload.conflicts + ' need review';
+                label += i18n ? '. ' + t('import_progress_conflicts', payload.conflicts + ' need review.', { count: payload.conflicts })
+                    : ', ' + payload.conflicts + ' need review';
             }
         } else if (phase === 'done') {
             label = resultLabel(payload);
@@ -217,7 +247,7 @@
             if (!dialog.isCurrent(gen)) {
                 return;
             }
-            dialog.setState('error', { error: error.message || 'Could not import.' });
+            dialog.setState('error', { error: error.message || t('import_failed_generic', 'Could not import.') });
         });
     }
 
@@ -285,7 +315,7 @@
                 body.append('import_source', 'plugin');
             } else if (!input.files || !input.files.length) {
                 dialog.openConfirm({ source: nativeCsv ? 'jellydash' : 'file', kind: nativeCsv ? 'jellydash' : 'tsv' });
-                dialog.setState('error', { error: nativeCsv ? 'Choose a Jellydash History CSV first.' : 'Drop a Playback Reporting TSV backup or playback_reporting.db first.' });
+                dialog.setState('error', { error: nativeCsv ? t('import_choose_csv_first', 'Choose a Jellydash History CSV first.') : t('import_choose_backup_first', 'Drop a Playback Reporting TSV backup or playback_reporting.db first.') });
                 return;
             } else {
                 body.append(input.name, input.files[0]);
@@ -327,7 +357,7 @@
                 if (!dialog.isCurrent(gen)) {
                     return;
                 }
-                dialog.setState('error', { error: error.message || 'Could not analyze the import.' });
+                dialog.setState('error', { error: error.message || t('import_analysis_failed', 'Could not analyze the import.') });
             });
         });
 
@@ -390,7 +420,7 @@
                 return;
             }
             reopenBtn.hidden = dialog.open || (!importing && lastState !== 'done' && lastState !== 'error');
-            reopenBtn.textContent = lastState === 'done' || lastState === 'error' ? 'Show import result' : 'Show import progress';
+            reopenBtn.textContent = lastState === 'done' || lastState === 'error' ? t('import_show_result', 'Show import result') : t('import_show_progress', 'Show import progress');
         }
 
         function setProgressVisible(visible) {
@@ -409,28 +439,28 @@
 
             if (state === 'busy') {
                 importing = false;
-                title.textContent = 'Checking the import…';
-                summary.textContent = 'Jellydash is counting the plays before asking you to confirm.';
+                title.textContent = t('import_checking', 'Checking the import…');
+                summary.textContent = t('import_counting', 'Jellydash is counting the plays before asking you to confirm.');
                 confirmBtn.hidden = true;
                 confirmBtn.disabled = true;
                 setProgressVisible(false);
                 if (dismissBtn) {
                     dismissBtn.hidden = false;
-                    dismissBtn.textContent = 'Cancel';
+                    dismissBtn.textContent = t('cancel', 'Cancel');
                 }
                 return;
             }
 
             if (state === 'importing') {
                 importing = true;
-                title.textContent = 'Importing history…';
-                summary.textContent = 'Jellydash is restoring the selected history. Keep this page open. You can hide this progress panel.';
+                title.textContent = t('import_running', 'Importing history…');
+                summary.textContent = t('import_running_help', 'Jellydash is restoring the selected history. Keep this page open. You can hide this progress panel.');
                 confirmBtn.hidden = true;
                 confirmBtn.disabled = true;
                 setProgressVisible(true);
                 if (dismissBtn) {
                     dismissBtn.hidden = false;
-                    dismissBtn.textContent = 'Hide progress';
+                    dismissBtn.textContent = t('hide_progress', 'Hide progress');
                 }
                 updateReopenButton();
                 return;
@@ -438,14 +468,14 @@
 
             if (state === 'done') {
                 importing = false;
-                title.textContent = 'Import complete';
-                summary.textContent = resultLabel(options) + '.';
+                title.textContent = t('import_complete', 'Import complete');
+                summary.textContent = resultLabel(options) + (i18n ? '' : '.');
                 confirmBtn.hidden = true;
                 confirmBtn.disabled = true;
                 setProgressVisible(true);
                 if (dismissBtn) {
                     dismissBtn.hidden = false;
-                    dismissBtn.textContent = 'Close';
+                    dismissBtn.textContent = t('close', 'Close');
                 }
                 updateReopenButton();
                 return;
@@ -453,14 +483,14 @@
 
             if (state === 'error') {
                 importing = false;
-                title.textContent = 'Could not import';
-                summary.textContent = options.error || 'Could not analyze the import.';
+                title.textContent = t('import_failed', 'Could not import');
+                summary.textContent = options.error || t('import_analysis_failed', 'Could not analyze the import.');
                 confirmBtn.hidden = true;
                 confirmBtn.disabled = true;
                 setProgressVisible(false);
                 if (dismissBtn) {
                     dismissBtn.hidden = false;
-                    dismissBtn.textContent = 'Close';
+                    dismissBtn.textContent = t('close', 'Close');
                 }
                 updateReopenButton();
                 return;
@@ -468,14 +498,14 @@
 
             if (state === 'empty') {
                 importing = false;
-                title.textContent = 'No plays to import';
-                summary.textContent = "Jellydash didn't find any plays to import.";
+                title.textContent = t('import_empty', 'No plays to import');
+                summary.textContent = t('import_empty_help', "Jellydash didn't find any plays to import.");
                 confirmBtn.hidden = true;
                 confirmBtn.disabled = true;
                 setProgressVisible(false);
                 if (dismissBtn) {
                     dismissBtn.hidden = false;
-                    dismissBtn.textContent = 'Close';
+                    dismissBtn.textContent = t('close', 'Close');
                 }
                 return;
             }
@@ -489,54 +519,55 @@
             var conflicts = typeof options.conflicts === 'number' ? options.conflicts : 0;
             var plays = playLabel(importable);
             if (source === 'jellydash' && importable <= 0) {
-                title.textContent = 'History is already up to date';
-                summary.textContent = 'All ' + playLabel(count) + ' in this backup are already present.';
+                title.textContent = t('import_up_to_date', 'History is already up to date');
+                summary.textContent = t('import_already_present', 'All ' + playLabel(count) + ' in this backup are already present.', { count });
                 confirmBtn.hidden = true;
                 confirmBtn.disabled = true;
                 setProgressVisible(false);
                 if (dismissBtn) {
                     dismissBtn.hidden = false;
-                    dismissBtn.textContent = 'Close';
+                    dismissBtn.textContent = t('close', 'Close');
                 }
                 return;
             }
             if (source !== 'jellydash' && importable <= 0) {
-                title.textContent = 'No new plays to import';
-                summary.textContent = 'Found ' + playLabel(count) + '.'
-                    + (skipped ? ' ' + skipped + ' will be skipped (already present or excluded).' : '')
-                    + (conflicts ? ' ' + conflicts + ' need review and will not be imported.' : '');
+                title.textContent = t('import_no_new', 'No new plays to import');
+                summary.textContent = t('import_found', 'Found ' + playLabel(count) + '.', { count })
+                    + (skipped ? ' ' + t('import_skipped', skipped + ' will be skipped (already present or excluded).', { count: skipped }) : '')
+                    + (conflicts ? ' ' + t('import_conflicts', conflicts + ' need review and will not be imported.', { count: conflicts }) : '');
                 confirmBtn.hidden = true;
                 confirmBtn.disabled = true;
                 setProgressVisible(false);
                 if (dismissBtn) {
                     dismissBtn.hidden = false;
-                    dismissBtn.textContent = 'Close';
+                    dismissBtn.textContent = t('close', 'Close');
                 }
                 return;
             }
-            title.textContent = 'Import ' + plays + '?';
+            title.textContent = t('import_question', 'Import ' + plays + '?', { count: importable });
             if (source === 'jellydash') {
-                summary.textContent = 'This Jellydash backup contains ' + playLabel(count)
-                    + (skipped ? '. ' + skipped + ' already present will be skipped.' : '. Nothing already in History will be duplicated.');
+                summary.textContent = t('import_backup_count', 'This Jellydash backup contains ' + playLabel(count) + '.', { count })
+                    + (skipped ? ' ' + t('import_csv_skipped', skipped + ' already present will be skipped.', { count: skipped })
+                        : ' ' + t('import_no_duplicates', 'Nothing already in History will be duplicated.'));
             } else if (source === 'plugin') {
-                summary.textContent = 'Jellydash found ' + playLabel(count) + ' in Playback Reporting.';
+                summary.textContent = t('import_plugin_count', 'Jellydash found ' + playLabel(count) + ' in Playback Reporting.', { count });
             } else if (kind === 'sqlite') {
-                summary.textContent = 'This database contains ' + playLabel(count) + '.';
+                summary.textContent = t('import_database_count', 'This database contains ' + playLabel(count) + '.', { count });
             } else {
-                summary.textContent = 'This backup contains ' + playLabel(count) + '.';
+                summary.textContent = t('import_file_count', 'This backup contains ' + playLabel(count) + '.', { count });
             }
             if (source !== 'jellydash') {
-                summary.textContent += (skipped ? ' ' + skipped + ' will be skipped (already present or excluded).' : '')
-                    + (conflicts ? ' ' + conflicts + ' need review and will not be imported.' : '')
-                    + ' Imported plays never trigger notifications.';
+                summary.textContent += (skipped ? ' ' + t('import_skipped', skipped + ' will be skipped (already present or excluded).', { count: skipped }) : '')
+                    + (conflicts ? ' ' + t('import_conflicts', conflicts + ' need review and will not be imported.', { count: conflicts }) : '')
+                    + ' ' + t('import_no_notifications', 'Imported plays never trigger notifications.');
             }
             confirmBtn.hidden = false;
             confirmBtn.disabled = false;
-            confirmBtn.textContent = 'Import ' + plays;
+            confirmBtn.textContent = t('import_action', 'Import ' + plays, { count: importable });
             setProgressVisible(false);
             if (dismissBtn) {
                 dismissBtn.hidden = false;
-                dismissBtn.textContent = 'Not now';
+                dismissBtn.textContent = t('import_not_now', 'Not now');
             }
         }
 

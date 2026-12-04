@@ -13,6 +13,7 @@ final class NowPlayingController extends Controller
         $this->render('now_playing/index', [
             'layout' => $this->layout([
                 'title' => 'Now Playing',
+                'title_key' => 'playback.header',
                 'page' => 'now-playing',
                 'header_class' => 'dashboard-header-now-playing',
                 'content_class' => 'dashboard-content-now-playing',

@@ -1,0 +1,18 @@
+[
+    {
+        "key": "now_playing.no_active_sessions",
+        "status": "draft",
+        "text": "Aucune session active",
+        "source": "sha256:ff185088e832c4b9096c91d766dd48c93054f225b572bb0cbc012a638b38da23"
+    },
+    {
+        "key": "now_playing.stream_count",
+        "status": "draft",
+        "forms": {
+            "one": "{count} flux",
+            "many": "{count} flux",
+            "other": "{count} flux"
+        },
+        "source": "sha256:ed77621bd3fc0d4744f397167ec709a5ef5c03cec24b9c98a7d4f77ce6d4d4af"
+    }
+]

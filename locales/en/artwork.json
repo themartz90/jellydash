@@ -1,0 +1,340 @@
+[
+  {
+    "key": "artwork.poster_unavailable",
+    "params": {},
+    "text": "Poster unavailable",
+    "note": "Text in the SVG placeholder when a retained poster cannot be loaded."
+  },
+  {
+    "key": "artwork.saved_poster_status_could_not_be_read",
+    "params": {},
+    "text": "Saved poster status could not be read."
+  },
+  {
+    "key": "artwork.saved_poster_request_failed",
+    "params": {},
+    "text": "Saved poster request failed."
+  },
+  {
+    "key": "artwork.jellyfin_identity_changed_saved_posters_are_protected",
+    "params": {},
+    "text": "Jellyfin identity changed. Saved posters are protected and will not be served or updated until you review the connection."
+  },
+  {
+    "key": "artwork.jellyfin_is_not_configured_saved_posters_stay",
+    "params": {},
+    "text": "Jellyfin is not configured. Saved posters stay on this installation until a Jellyfin server is configured."
+  },
+  {
+    "key": "artwork.jellyfin_is_not_configured_check_the_server",
+    "params": {},
+    "text": "Jellyfin is not configured. Check the server settings before retrying."
+  },
+  {
+    "key": "artwork.poster_saving_needs_php_gd_enabled_on",
+    "params": {},
+    "text": "Poster saving needs PHP GD enabled on this installation."
+  },
+  {
+    "key": "artwork.jellyfin_rejected_the_request_check_its_api",
+    "params": {},
+    "text": "Jellyfin rejected the request. Check its API credentials before retrying."
+  },
+  {
+    "key": "artwork.jellyfin_is_limiting_requests_checks_will_retry",
+    "params": {},
+    "text": "Jellyfin is limiting requests. Checks will retry later."
+  },
+  {
+    "key": "artwork.the_last_poster_check_failed_checks_will",
+    "params": {},
+    "text": "The last poster check failed. Checks will retry later."
+  },
+  {
+    "key": "artwork.the_storage_limit_prevented_new_saves_existing",
+    "params": {},
+    "text": "The storage limit prevented new saves. Existing saved posters are kept."
+  },
+  {
+    "key": "artwork.the_last_poster_check_failed_you_can",
+    "params": {},
+    "text": "The last poster check failed. You can retry it here."
+  },
+  {
+    "key": "artwork.the_request_took_too_long_try_again",
+    "params": {},
+    "text": "The request took too long. Try again."
+  },
+  {
+    "key": "artwork.saved_posters_could_not_be_loaded_try",
+    "params": {},
+    "text": "Saved posters could not be loaded. Try again."
+  },
+  {
+    "key": "artwork.poster_status_updated",
+    "params": {},
+    "text": "Poster status updated."
+  },
+  {
+    "key": "artwork.untitled_group",
+    "params": {},
+    "text": "Untitled group"
+  },
+  {
+    "key": "artwork.tv_show",
+    "params": {},
+    "text": "TV show"
+  },
+  {
+    "key": "artwork.unknown_library",
+    "params": {},
+    "text": "Unknown library"
+  },
+  {
+    "key": "artwork.linking_changes_artwork_matching_only_the_original",
+    "params": {},
+    "text": "Linking changes artwork matching only. The original plays stay in History."
+  },
+  {
+    "key": "artwork.search_jellyfin_for_a_poster",
+    "params": {},
+    "text": "Search Jellyfin for a poster"
+  },
+  {
+    "key": "artwork.search",
+    "params": {},
+    "text": "Search"
+  },
+  {
+    "key": "artwork.no_matching_posters_found_try_another_search",
+    "params": {},
+    "text": "No matching posters found. Try another search."
+  },
+  {
+    "key": "artwork.use_this_poster",
+    "params": {},
+    "text": "Use this poster"
+  },
+  {
+    "key": "artwork.no_posters_are_listed_on_this_page",
+    "params": {},
+    "text": "No posters are listed on this page."
+  },
+  {
+    "key": "artwork.series_poster",
+    "params": {},
+    "text": "Series poster"
+  },
+  {
+    "key": "artwork.movie_poster",
+    "params": {},
+    "text": "Movie poster"
+  },
+  {
+    "key": "artwork.saved_poster",
+    "params": {},
+    "text": "Saved poster"
+  },
+  {
+    "key": "artwork.no_saved_image_yet",
+    "params": {},
+    "text": "No saved image yet"
+  },
+  {
+    "key": "artwork.jellyfin_could_not_provide_this_poster_in",
+    "params": {},
+    "text": "Jellyfin could not provide this poster in a format Jellydash can save."
+  },
+  {
+    "key": "artwork.resume_saving",
+    "params": {},
+    "text": "Resume saving"
+  },
+  {
+    "key": "artwork.clear_saved_poster",
+    "params": {},
+    "text": "Clear saved poster"
+  },
+  {
+    "key": "artwork.remove_match",
+    "params": {},
+    "text": "Remove match"
+  },
+  {
+    "key": "artwork.saved_poster_status_returned_an_incomplete_response",
+    "params": {},
+    "text": "Saved poster status returned an incomplete response."
+  },
+  {
+    "key": "artwork.the_saved_poster_action_returned_incomplete_status",
+    "params": {},
+    "text": "The saved poster action returned incomplete status."
+  },
+  {
+    "key": "artwork.enter_a_title_to_search_jellyfin",
+    "params": {},
+    "text": "Enter a title to search Jellyfin."
+  },
+  {
+    "key": "artwork.searching_jellyfin",
+    "params": {},
+    "text": "Searching Jellyfin…"
+  },
+  {
+    "key": "artwork.jellyfin_search_returned_an_incomplete_response",
+    "params": {},
+    "text": "Jellyfin search returned an incomplete response."
+  },
+  {
+    "key": "artwork.jellyfin_search_failed",
+    "params": {},
+    "text": "Jellyfin search failed."
+  },
+  {
+    "key": "artwork.clear_this_saved_poster_jellydash_will_stop",
+    "params": {},
+    "text": "Clear this saved poster? Jellydash will stop saving it until you choose Resume saving."
+  },
+  {
+    "key": "artwork.api_method",
+    "params": {},
+    "text": "Method not allowed."
+  },
+  {
+    "key": "artwork.api_permission",
+    "params": {},
+    "text": "Only a manager can review saved posters."
+  },
+  {
+    "key": "artwork.api_csrf",
+    "params": {},
+    "text": "Refresh the page and try again."
+  },
+  {
+    "key": "artwork.api_large",
+    "params": {},
+    "text": "The request is too large."
+  },
+  {
+    "key": "artwork.api_invalid",
+    "params": {},
+    "text": "The poster selection could not be read. Refresh and try again."
+  },
+  {
+    "key": "artwork.api_conflict",
+    "params": {},
+    "text": "The poster could not be updated. Jellyfin may be unavailable or the selection may have changed. Refresh and try again."
+  },
+  {
+    "key": "artwork.bytes",
+    "params": {
+      "count": "number"
+    },
+    "text": "{count} bytes"
+  },
+  {
+    "key": "artwork.storage_usage",
+    "params": {
+      "used": "text",
+      "limit": "text"
+    },
+    "text": "{used} of {limit}"
+  },
+  {
+    "key": "artwork.movie",
+    "params": {},
+    "text": "Movie"
+  },
+  {
+    "key": "artwork.link_partial_movies",
+    "params": {
+      "linked": "number",
+      "total": "number"
+    },
+    "text": "This links the first {linked} of {total} movies. Search again later to review the next batch."
+  },
+  {
+    "key": "artwork.link_partial_episodes",
+    "params": {
+      "linked": "number",
+      "total": "number"
+    },
+    "text": "This links the first {linked} of {total} episodes. Search again later to review the next batch."
+  },
+  {
+    "key": "artwork.use_for_group",
+    "params": {
+      "title": "text",
+      "group": "text"
+    },
+    "text": "Use {title} for {group}"
+  },
+  {
+    "key": "artwork.this_group",
+    "params": {},
+    "text": "this group"
+  },
+  {
+    "key": "artwork.page",
+    "params": {
+      "page": "number",
+      "pages": "number"
+    },
+    "text": "Page {page} of {pages}"
+  },
+  {
+    "key": "artwork.other_sources",
+    "params": {
+      "count": "number"
+    },
+    "plural": "count",
+    "forms": {
+      "one": "Saved posters from {count} other Jellyfin address stay separate. Jellydash will not link them automatically.",
+      "other": "Saved posters from {count} other Jellyfin addresses stay separate. Jellydash will not link them automatically."
+    }
+  },
+  {
+    "key": "artwork.pending_count",
+    "params": {
+      "count": "number"
+    },
+    "plural": "count",
+    "forms": {
+      "one": "{count} poster check is pending.",
+      "other": "{count} poster checks are pending."
+    }
+  },
+  {
+    "key": "artwork.episode_count",
+    "params": {
+      "count": "number"
+    },
+    "plural": "count",
+    "forms": {
+      "one": "{count} episode",
+      "other": "{count} episodes"
+    }
+  },
+  {
+    "key": "artwork.movie_count",
+    "params": {
+      "count": "number"
+    },
+    "plural": "count",
+    "forms": {
+      "one": "{count} movie",
+      "other": "{count} movies"
+    }
+  },
+  {
+    "key": "artwork.history_matches",
+    "params": {
+      "count": "number"
+    },
+    "plural": "count",
+    "forms": {
+      "one": "{count} History match",
+      "other": "{count} History matches"
+    }
+  }
+]

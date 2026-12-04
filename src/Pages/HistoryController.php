@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Mk\Framework\Pages;
 
 use Mk\Framework\Controller;
+use Mk\Framework\I18n\LocalizedImageUrl;
 use Mk\Framework\Jellyfin\HistoryFilters;
 use Mk\Framework\Jellyfin\JellyfinUserAvatars;
 use Mk\Framework\Jellyfin\PlaybackReportingParser;
@@ -42,14 +43,18 @@ final class HistoryController extends Controller
         );
         $rows = $repository->historyRows($filters);
         $pages = max(1, (int) ceil($totalFiltered / max(1, $filters->limit)));
+        $summary = $this->summary($rows, $aggregate, $repository->totalRows(), $filters->offset);
+        $summary['transcoded_pct'] = $this->view->translator()->percent((int) $summary['transcoded_pct']);
 
         $this->render('history/index', [
             'layout' => $this->layout([
                 'title' => 'History',
+                'title_key' => 'history.title',
                 'page' => 'history',
+                'language_query' => (string) (parse_url($this->historyUrl($filters, $page), PHP_URL_QUERY) ?? ''),
             ]),
             'groups' => $this->groups($rows),
-            'summary' => $this->summary($rows, $aggregate, $repository->totalRows(), $filters->offset),
+            'summary' => $summary,
             'pager' => $this->pager($page, $pages, $filters),
             'users' => $repository->users(),
             'libraries' => $repository->libraries(),
@@ -132,7 +137,7 @@ final class HistoryController extends Controller
         return '/history' . ($query === [] ? '' : '?' . http_build_query($query));
     }
 
-    /** @return list<array{key: string, label: string, values: list<string>, clear_url: string}> */
+    /** @return list<array{key: string, label: string, label_key: string, values: list<string>, clear_url: string}> */
     private function metadataScopes(HistoryFilters $filters): array
     {
         $scopes = [];
@@ -144,6 +149,7 @@ final class HistoryController extends Controller
             unset($query[$key]);
             $scopes[] = [
                 'key' => $key, 'label' => $label, 'values' => $values,
+                'label_key' => 'history.scope_' . $key,
                 'clear_url' => '/history' . ($query === [] ? '' : '?' . http_build_query($query)),
             ];
         }
@@ -161,6 +167,12 @@ final class HistoryController extends Controller
         $inclusiveEnd = $filters->end?->modify('-1 day');
         if ($start === null || $inclusiveEnd === null) {
             return '';
+        }
+        $translator = $this->view->translator();
+        if ($translator->locale !== 'en') {
+            $fromLabel = $translator->calendarDate($start->format('Y-m-d'), 'medium');
+            $toLabel = $translator->calendarDate($inclusiveEnd->format('Y-m-d'), 'medium');
+            return $fromLabel === $toLabel ? $fromLabel : $fromLabel . ' - ' . $toLabel;
         }
 
         if ($start->format('Y-m-d') === $inclusiveEnd->format('Y-m-d')) {
@@ -203,6 +215,12 @@ final class HistoryController extends Controller
                         default => $startedAt->format('l, M j'),
                     },
                     'dateSub' => $startedAt->format('l, M j'),
+                    'day' => $dayKey,
+                    'relativeDay' => match ($dayKey) {
+                        $today => 'playback.recent_today',
+                        $yesterday => 'playback.recent_yesterday',
+                        default => null,
+                    },
                     'summary' => '',
                     'plays' => [],
                     'watch_sec' => 0,
@@ -211,6 +229,7 @@ final class HistoryController extends Controller
             }
 
             $play = $this->rowView($row, $startedAt, $avatars);
+            $play['poster'] = LocalizedImageUrl::pinBackground($play['poster'], $this->view->translator()->locale);
             $groups[$dayKey]['watch_sec'] += (int) ($watchDuration ?? $row['watched_sec']);
             $groups[$dayKey]['estimated'] = $groups[$dayKey]['estimated'] || $watchDuration === null;
             $groups[$dayKey]['plays'][] = $play;
@@ -221,7 +240,6 @@ final class HistoryController extends Controller
             $group['summary'] = $count . ($count === 1 ? ' play - ' : ' plays - ')
                 . $this->durationLabel((int) $group['watch_sec'])
                 . ($group['estimated'] ? ' estimated' : ' recorded');
-            unset($group['watch_sec'], $group['estimated']);
         }
         unset($group);
 
@@ -258,6 +276,9 @@ final class HistoryController extends Controller
             'avatarBg' => $this->avatarBg($userId !== '' ? $userId : $user),
             'avatarUrl' => $avatars->url($userId) ?? '',
             'title' => $itemType === 'Episode' && $seriesName !== '' ? $seriesName : $itemName,
+            'titleMissing' => !isset($row['item_name']) && !($itemType === 'Episode' && $seriesName !== ''),
+            'userMissing' => trim((string) ($row['user_name'] ?? '')) === '',
+            'itemType' => $itemType,
             'sub' => $this->itemDetail($itemType, (string) ($row['season_ep'] ?? ''), $itemName),
             'library' => $library,
             'methodLabel' => $isTranscode ? 'Transcoding' : 'Direct',
@@ -266,9 +287,12 @@ final class HistoryController extends Controller
             'client' => (string) ($row['client'] ?? ''),
             'device' => (string) ($row['device'] ?? ''),
             'watchedLabel' => $this->durationLabel($viewingSec) . ($watchDuration === null ? ' estimated' : ' recorded'),
+            'watchSeconds' => $viewingSec,
+            'watchEstimated' => $watchDuration === null,
             'completionPct' => $completion,
             'positionKnown' => $positionKnown,
             'finishedLabel' => $positionFinished ? 'At least 95% position' : 'Marked complete',
+            'positionFinished' => $positionFinished,
             'finished' => (bool) $row['is_finished'] || $positionFinished,
             'poster' => $this->poster((string) ($row['resolved_item_id'] ?? $row['item_id']), $itemType),
         ];
@@ -307,6 +331,7 @@ final class HistoryController extends Controller
             'filtered_total' => $totalFiltered,
             'unique_users' => $aggregate['unique_users'],
             'watch_time' => $this->durationLabel($aggregate['watch_sec']),
+            'watch_seconds' => $aggregate['watch_sec'],
             'watch_time_estimated' => $aggregate['estimated_plays'] > 0,
             'transcoded_pct' => PlaybackStatisticsService::standalonePercentage(
                 $aggregate['transcodes'],

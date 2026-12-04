@@ -42,6 +42,16 @@ final class ArtworkManagerTest extends TestCase
             $rows = $repository->items(['gone-episode']);
             $repository->matchItems(['gone-episode'], null, ArtworkRepository::fingerprint($rows));
             self::assertNull($repository->item('gone-episode')['poster_id']);
+            $orphan = $manager->status()['posters'][0];
+            self::assertSame('Saved poster', $orphan['title']);
+            self::assertTrue($orphan['missingTitle']);
+            $repository->rememberWithPoster(array_replace($item, [
+                'item_id' => 'titled-movie', 'item_type' => 'Movie', 'title' => 'Saved poster',
+                'series_name' => '', 'poster_id' => 'titled-movie', 'evidence' => 'live', 'status' => 'resolved',
+            ]));
+            $byId = array_column($manager->status()['posters'], null, 'id');
+            self::assertSame('Saved poster', $byId['titled-movie']['title']);
+            self::assertFalse($byId['titled-movie']['missingTitle']);
             $repository->rememberWithPoster($item + []);
             self::assertSame('dismissed', $repository->item('gone-episode')['evidence']);
             $live = true;

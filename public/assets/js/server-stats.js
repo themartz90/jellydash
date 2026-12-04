@@ -5,6 +5,8 @@
     const cpuBar = card ? card.querySelector('[data-server-cpu-bar]') : null;
     const ram = card ? card.querySelector('[data-server-ram]') : null;
     const ramBar = card ? card.querySelector('[data-server-ram-bar]') : null;
+    const i18n = window.JellydashI18n;
+    const t = (key, fallback) => i18n?.t('shell.' + key) ?? fallback;
     let refreshInFlight = false;
     let authExpired = false;
     let pageSuspended = false;
@@ -26,16 +28,21 @@
         card.classList.toggle('is-unavailable', !data.available);
 
         if (status) {
-            status.textContent = data.status || 'Unavailable';
+            status.textContent = authExpired ? t('server_session_expired', 'Session expired. Sign in again.')
+                : (data.available ? t('server_online', 'Online') : t('unavailable', 'Unavailable'));
         }
         if (cpu) {
-            cpu.textContent = data.cpu_label || 'N/A';
+            cpu.textContent = Number.isFinite(data.cpu_pct)
+                ? (i18n ? i18n.number(data.cpu_pct, 0) + '%' : data.cpu_label)
+                : t('server_na', 'N/A');
         }
         if (cpuBar) {
             cpuBar.style.width = data.cpu_pct === null ? '0%' : pct(data.cpu_pct);
         }
         if (ram) {
-            ram.textContent = data.ram_label || 'N/A';
+            ram.textContent = i18n && Number.isFinite(data.ram_used_gb) && Number.isFinite(data.ram_total_gb)
+                ? i18n.number(data.ram_used_gb, 1) + ' / ' + i18n.number(data.ram_total_gb, 1) + ' GB'
+                : (Number.isFinite(data.ram_pct) ? data.ram_label : t('server_na', 'N/A'));
         }
         if (ramBar) {
             ramBar.style.width = data.ram_pct === null ? '0%' : pct(data.ram_pct);
@@ -43,7 +50,7 @@
     }
 
     function renderFailure() {
-        apply({ available: false, status: authExpired ? 'Session expired. Sign in again.' : 'Unavailable' });
+        apply({ available: false });
     }
 
     function resume() {

@@ -170,19 +170,19 @@ final class MovieRecoveryService
         foreach ($items as $id => $item) {
             $id = (string) $id;
             if (!empty($item['suppressed'])) {
-                $dismissed[] = ['sourceId' => $id, 'sourceTitle' => (string) ($item['title'] ?? '')];
+                $dismissed[] = ['sourceId' => $id, 'sourceTitle' => self::displayTitle($item), 'sourceYear' => $item['year'] ?? null];
             }
             if (!empty($item['candidateIds']) && empty($item['suppressed']) && !isset($aliases[$id])) {
                 $candidates = [];
                 foreach ($item['candidateIds'] as $candidateId) {
                     $candidate = $items[$candidateId] ?? null;
                     if ($candidate !== null) {
-                        $candidates[] = ['id' => (string) $candidateId, 'title' => (string) ($candidate['title'] ?? ''),
+                        $candidates[] = ['id' => (string) $candidateId, 'title' => self::displayTitle($candidate),
                             'year' => $candidate['year'] ?? null];
                     }
                 }
                 if ($candidates !== []) {
-                    $suggestions[] = ['sourceId' => $id, 'sourceTitle' => (string) ($item['title'] ?? ''),
+                    $suggestions[] = ['sourceId' => $id, 'sourceTitle' => self::displayTitle($item), 'sourceYear' => $item['year'] ?? null,
                         'plays' => (int) ($item['sourcePlays'] ?? 0), 'candidates' => $candidates];
                 }
             }
@@ -193,8 +193,8 @@ final class MovieRecoveryService
                     continue;
                 }
                 $target = $items[$aliases[$id]] ?? [];
-                $repairs[] = ['sourceId' => $id, 'sourceTitle' => (string) ($item['title'] ?? ''),
-                    'targetId' => $aliases[$id], 'targetTitle' => (string) ($target['title'] ?? ''),
+                $repairs[] = ['sourceId' => $id, 'sourceTitle' => self::displayTitle($item), 'sourceYear' => $item['year'] ?? null,
+                    'targetId' => $aliases[$id], 'targetTitle' => self::displayTitle($target), 'targetYear' => $target['year'] ?? null,
                     'automatic' => (bool) ($item['repairAutomatic'] ?? false), 'undoMode' => $journalIsCurrent ? 'group' : 'remove',
                     'needsReview' => $groupConflicts[$aliases[$id]] ?? false];
             }
@@ -206,7 +206,7 @@ final class MovieRecoveryService
             $evidence = $this->historyEvidence([(string) $id]);
             $target = $items[$targetId] ?? [];
             $repairs[] = ['sourceId' => (string) $id, 'sourceTitle' => $evidence['title'], 'targetId' => $targetId,
-                'targetTitle' => (string) ($target['title'] ?? ''), 'automatic' => false, 'undoMode' => 'remove',
+                'targetTitle' => self::displayTitle($target), 'targetYear' => $target['year'] ?? null, 'automatic' => false, 'undoMode' => 'remove',
                 'needsReview' => $groupConflicts[$targetId] ?? $evidence['conflict']];
         }
         $pages = max(1, (int) ceil(max(count($suggestions), count($repairs), count($dismissed)) / self::DISPLAY_PAGE_SIZE));
@@ -218,6 +218,13 @@ final class MovieRecoveryService
             'repairs' => array_slice($repairs, ($page - 1) * self::DISPLAY_PAGE_SIZE, self::DISPLAY_PAGE_SIZE),
             'repairCount' => count($repairs), 'dismissedCount' => count($dismissed),
             'dismissed' => array_slice($dismissed, ($page - 1) * self::DISPLAY_PAGE_SIZE, self::DISPLAY_PAGE_SIZE)];
+    }
+
+    /** @param array<string, mixed> $identity */
+    private static function displayTitle(array $identity): string
+    {
+        $title = (string) ($identity['title'] ?? '');
+        return trim($title) === '' ? (string) ($identity['originalTitle'] ?? '') : $title;
     }
 
     public function confirm(string $sourceId, string $targetId): void

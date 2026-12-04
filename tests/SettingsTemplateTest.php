@@ -14,7 +14,7 @@ final class SettingsTemplateTest extends TestCase
         $this->assertStringContainsString("'push_devices_error' => \$devicesError", $controller);
         $this->assertStringContainsString('Log::logException', $controller);
         $this->assertStringContainsString('{% if push_devices_error %}', $template);
-        $this->assertStringContainsString('Could not load notification devices', $template);
+        $this->assertStringContainsString("t('settings.devices_error')", $template);
         $this->assertStringContainsString('{% elseif push_devices is empty %}', $template);
     }
 
@@ -33,11 +33,11 @@ final class SettingsTemplateTest extends TestCase
         $this->assertStringContainsString('data-import-source="jellydash"', $template);
         $this->assertStringContainsString('data-import-source="playback-reporting"', $template);
         $this->assertStringContainsString('Jellydash CSV', $template);
-        $this->assertStringContainsString('Bring older Jellyfin or Emby history', $template);
+        $this->assertStringContainsString("t('history.import_plugin_help')", $template);
         $this->assertStringContainsString('data-import-plugin', $template);
-        $this->assertStringContainsString('Import from server plugin', $template);
+        $this->assertStringContainsString("t('history.import_server_plugin')", $template);
         $this->assertStringContainsString('data-import-alt', $template);
-        $this->assertStringContainsString('checks the file before anything is written', $template);
+        $this->assertStringContainsString("t('history.import_section_help')", $template);
         $this->assertStringContainsString('data-import-plugin-broken-note', $template);
         $this->assertStringContainsString('history-import.js?v={{ asset_revision }}', $template);
         $this->assertStringContainsString('https://github.com/jellyfin/jellyfin-plugin-playbackreporting/pull/131', $template);
@@ -73,14 +73,12 @@ final class SettingsTemplateTest extends TestCase
         $template = file_get_contents(TEMPLATES_DIR . '/settings/index.twig');
 
         $this->assertIsString($template);
-        $this->assertStringContainsString('<strong>Exclusions</strong>', $template);
-        $this->assertStringContainsString('<legend>Monitoring</legend>', $template);
+        $this->assertStringContainsString("<strong>{{ t('settings.exclusions') }}</strong>", $template);
+        $this->assertStringContainsString("<legend>{{ t('settings.monitoring') }}</legend>", $template);
         $this->assertStringContainsString('name="monitoring_ignore[]"', $template);
         $this->assertStringContainsString('name="monitoring_ignore_extra"', $template);
-        $this->assertStringContainsString('Earlier activity stays saved and will reappear when you remove the exclusion.', $template);
-        $this->assertStringContainsString('Activity skipped while the user was excluded cannot be recovered.', $template);
-        $this->assertStringContainsString('Names must match exactly, but case does not matter.', $template);
-        $this->assertStringContainsString('<legend>Notifications</legend>', $template);
+        $this->assertStringContainsString("t('settings.monitoring_warning')", $template);
+        $this->assertStringContainsString("<legend>{{ t('settings.notifications') }}</legend>", $template);
         $this->assertStringContainsString('name="push_ignore[]"', $template);
         $this->assertStringContainsString('name="push_ignore_extra"', $template);
     }

@@ -1,0 +1,690 @@
+[
+  {
+    "key": "seerr.notification",
+    "params": {},
+    "text": "Seerr notification"
+  },
+  {
+    "key": "seerr.notification_request",
+    "params": {},
+    "text": "Seerr request"
+  },
+  {
+    "key": "seerr.open_request",
+    "params": {},
+    "text": "Open request"
+  },
+  {
+    "key": "seerr.dismiss",
+    "params": {},
+    "text": "Dismiss"
+  },
+  {
+    "key": "seerr.requests_heading",
+    "params": {},
+    "text": "Media requests"
+  },
+  {
+    "key": "seerr.on_this_page",
+    "params": {},
+    "text": "On this page"
+  },
+  {
+    "key": "seerr.available",
+    "params": {},
+    "text": "Available"
+  },
+  {
+    "key": "seerr.requested",
+    "params": {},
+    "text": "Requested"
+  },
+  {
+    "key": "seerr.request_views",
+    "params": {},
+    "text": "Request views"
+  },
+  {
+    "key": "seerr.requests",
+    "params": {},
+    "text": "Requests"
+  },
+  {
+    "key": "seerr.loading",
+    "params": {},
+    "text": "Loading requests…"
+  },
+  {
+    "key": "seerr.javascript_required",
+    "params": {},
+    "text": "Enable JavaScript to browse requests."
+  },
+  {
+    "key": "seerr.details",
+    "params": {},
+    "text": "Request details"
+  },
+  {
+    "key": "seerr.close_details",
+    "params": {},
+    "text": "Close request details"
+  },
+  {
+    "key": "seerr.not_connected",
+    "params": {},
+    "text": "Seerr isn't connected"
+  },
+  {
+    "key": "seerr.queue_cached",
+    "params": {},
+    "text": "Seerr is unavailable. Showing a saved copy of this page."
+  },
+  {
+    "key": "seerr.try_again",
+    "params": {},
+    "text": "Try again"
+  },
+  {
+    "key": "seerr.manage_hint",
+    "params": {},
+    "text": "Select a request to view details and manage it."
+  },
+  {
+    "key": "seerr.load_error",
+    "params": {},
+    "text": "Could not load requests"
+  },
+  {
+    "key": "seerr.unavailable_or_refused",
+    "params": {},
+    "text": "Seerr is unavailable or refused the request."
+  },
+  {
+    "key": "seerr.empty_pending",
+    "params": {},
+    "text": "No requests pending approval"
+  },
+  {
+    "key": "seerr.empty_failed",
+    "params": {},
+    "text": "No failed requests"
+  },
+  {
+    "key": "seerr.empty_all",
+    "params": {},
+    "text": "No requests yet"
+  },
+  {
+    "key": "seerr.series",
+    "params": {},
+    "text": "Series"
+  },
+  {
+    "key": "seerr.movie",
+    "params": {},
+    "text": "Movie"
+  },
+  {
+    "key": "seerr.media",
+    "params": {},
+    "text": "Media"
+  },
+  {
+    "key": "seerr.approve",
+    "params": {},
+    "text": "Approve"
+  },
+  {
+    "key": "seerr.decline",
+    "params": {},
+    "text": "Decline"
+  },
+  {
+    "key": "seerr.retry",
+    "params": {},
+    "text": "Retry"
+  },
+  {
+    "key": "seerr.request_pages",
+    "params": {},
+    "text": "Request pages"
+  },
+  {
+    "key": "seerr.detail_cached",
+    "params": {},
+    "text": "Seerr is unavailable. Showing saved details."
+  },
+  {
+    "key": "seerr.edit_request",
+    "params": {},
+    "text": "Edit Request"
+  },
+  {
+    "key": "seerr.status",
+    "params": {},
+    "text": "Status"
+  },
+  {
+    "key": "seerr.requested_by",
+    "params": {},
+    "text": "Requested by"
+  },
+  {
+    "key": "seerr.edition",
+    "params": {},
+    "text": "Edition"
+  },
+  {
+    "key": "seerr.standard",
+    "params": {},
+    "text": "Standard"
+  },
+  {
+    "key": "seerr.seasons",
+    "params": {},
+    "text": "Seasons"
+  },
+  {
+    "key": "seerr.requested_at",
+    "params": {},
+    "text": "Requested"
+  },
+  {
+    "key": "seerr.request_id",
+    "params": {},
+    "text": "Request ID"
+  },
+  {
+    "key": "seerr.cancel",
+    "params": {},
+    "text": "Cancel"
+  },
+  {
+    "key": "seerr.save_changes",
+    "params": {},
+    "text": "Save changes"
+  },
+  {
+    "key": "seerr.review_file_removal",
+    "params": {},
+    "text": "Review library file removal"
+  },
+  {
+    "key": "seerr.delete_request",
+    "params": {},
+    "text": "Delete request"
+  },
+  {
+    "key": "seerr.delete_explanation",
+    "params": {},
+    "text": "This removes the request from Seerr. Library files will be kept."
+  },
+  {
+    "key": "seerr.remove_library_files",
+    "params": {},
+    "text": "Remove library files"
+  },
+  {
+    "key": "seerr.missing_request",
+    "params": {},
+    "text": "This request could not be found."
+  },
+  {
+    "key": "seerr.detail_load_error",
+    "params": {},
+    "text": "Could not load this request from Seerr."
+  },
+  {
+    "key": "seerr.edit_pending",
+    "params": {},
+    "text": "Edit pending request"
+  },
+  {
+    "key": "seerr.edit_pending_help",
+    "params": {},
+    "text": "Saving changes keeps this request pending approval."
+  },
+  {
+    "key": "seerr.specials",
+    "params": {},
+    "text": "Specials"
+  },
+  {
+    "key": "seerr.destination",
+    "params": {},
+    "text": "Destination"
+  },
+  {
+    "key": "seerr.quality_profile",
+    "params": {},
+    "text": "Quality profile"
+  },
+  {
+    "key": "seerr.request_changed",
+    "params": {},
+    "text": "This request changed. Refresh its details before editing."
+  },
+  {
+    "key": "seerr.refresh_details",
+    "params": {},
+    "text": "Refresh details"
+  },
+  {
+    "key": "seerr.no_edit_options",
+    "params": {},
+    "text": "No editing options could be verified for this request."
+  },
+  {
+    "key": "seerr.pending_unavailable",
+    "params": {},
+    "text": "Current pending request details are unavailable."
+  },
+  {
+    "key": "seerr.open_seerr",
+    "params": {},
+    "text": "Open in Seerr"
+  },
+  {
+    "key": "seerr.file_unavailable",
+    "params": {},
+    "text": "Library file removal unavailable"
+  },
+  {
+    "key": "seerr.file_warning",
+    "params": {},
+    "text": "Other requests may share these files. Seerr keeps the request records and the service can add this title again later."
+  },
+  {
+    "key": "seerr.file_unverified",
+    "params": {},
+    "text": "Jellydash could not verify the library target. Review it in Seerr."
+  },
+  {
+    "key": "seerr.season",
+    "params": {
+      "season": "number"
+    },
+    "text": "Season {season}",
+    "note": "Season number in a request editor."
+  },
+  {
+    "key": "seerr.season_list",
+    "params": {
+      "seasons": "text"
+    },
+    "text": "Season {seasons}",
+    "note": "One season number in a request card."
+  },
+  {
+    "key": "seerr.season_list_many",
+    "params": {
+      "seasons": "text"
+    },
+    "text": "Seasons {seasons}",
+    "note": "Multiple season numbers in a request card."
+  },
+  {
+    "key": "seerr.delete_id",
+    "params": {
+      "id": "text"
+    },
+    "text": "Delete request #{id}?",
+    "note": "Confirmation when the request title is unknown."
+  },
+  {
+    "key": "seerr.delete_title",
+    "params": {
+      "title": "text"
+    },
+    "text": "Delete request for “{title}”?",
+    "note": "Confirmation for deletion of a request only; files remain."
+  },
+  {
+    "key": "seerr.remove_title",
+    "params": {
+      "title": "text"
+    },
+    "text": "Remove files for “{title}”?",
+    "note": "Destructive library file removal confirmation."
+  },
+  {
+    "key": "seerr.file_scope_tv",
+    "params": {
+      "edition": "text",
+      "service": "text"
+    },
+    "text": "This removes the {edition} edition of the whole series, including every season, from Sonarr ({service}), including its library files and service entry.",
+    "note": "Destructive removal scope for an entire series."
+  },
+  {
+    "key": "seerr.file_scope_movie",
+    "params": {
+      "edition": "text",
+      "service": "text"
+    },
+    "text": "This removes the {edition} edition of the whole movie from Radarr ({service}), including its library files and service entry.",
+    "note": "Destructive removal scope for an entire movie."
+  },
+  {
+    "key": "seerr.setup_help",
+    "params": {
+      "url": "text",
+      "token": "text"
+    },
+    "text": "Set {url} and {token} to see requests here.",
+    "note": "Configuration identifiers remain literal."
+  },
+  {
+    "key": "seerr.open_jellyfin",
+    "params": {},
+    "text": "Open in Jellyfin"
+  },
+  {
+    "key": "seerr.queue_error_short",
+    "params": {},
+    "text": "Could not load requests."
+  },
+  {
+    "key": "seerr.on_saved_page",
+    "params": {},
+    "text": "On this saved page"
+  },
+  {
+    "key": "seerr.queue_reload",
+    "params": {},
+    "text": "Could not load requests. If your session expired, reload to sign in."
+  },
+  {
+    "key": "seerr.detail_loading",
+    "params": {},
+    "text": "Loading request…"
+  },
+  {
+    "key": "seerr.file_checking",
+    "params": {},
+    "text": "Checking the library target…"
+  },
+  {
+    "key": "seerr.file_check_failed",
+    "params": {},
+    "text": "Could not verify the library target. Close this review and try again."
+  },
+  {
+    "key": "seerr.profile_loading",
+    "params": {},
+    "text": "Loading quality profiles…"
+  },
+  {
+    "key": "seerr.profile_check_failed",
+    "params": {},
+    "text": "Could not verify this destination. Choose another or reopen the editor."
+  },
+  {
+    "key": "seerr.edit_loading",
+    "params": {},
+    "text": "Loading editing options…"
+  },
+  {
+    "key": "seerr.edit_load_error",
+    "params": {},
+    "text": "Could not load editing options. Close the editor and try again."
+  },
+  {
+    "key": "seerr.sending_action",
+    "params": {},
+    "text": "Sending the action to Seerr…"
+  },
+  {
+    "key": "seerr.action_failed",
+    "params": {},
+    "text": "Could not complete the action."
+  },
+  {
+    "key": "seerr.action_unknown",
+    "params": {},
+    "text": "The outcome is unknown. Check the current request before trying again."
+  },
+  {
+    "key": "seerr.response_post_required",
+    "params": {},
+    "text": "Use POST to manage requests."
+  },
+  {
+    "key": "seerr.response_csrf_expired",
+    "params": {},
+    "text": "Refresh the page and try again."
+  },
+  {
+    "key": "seerr.response_action_denied",
+    "params": {},
+    "text": "Request management is unavailable for this dashboard or account."
+  },
+  {
+    "key": "seerr.response_action_large",
+    "params": {},
+    "text": "The action is too large."
+  },
+  {
+    "key": "seerr.response_action_invalid",
+    "params": {},
+    "text": "Choose valid request options. Confirm deletion before continuing."
+  },
+  {
+    "key": "seerr.response_action_check",
+    "params": {},
+    "text": "Could not complete the action. Check the current request before trying again."
+  },
+  {
+    "key": "seerr.response_approved",
+    "params": {},
+    "text": "Request approved."
+  },
+  {
+    "key": "seerr.response_declined",
+    "params": {},
+    "text": "Request declined."
+  },
+  {
+    "key": "seerr.response_retried",
+    "params": {},
+    "text": "Seerr accepted the retry."
+  },
+  {
+    "key": "seerr.response_deleted",
+    "params": {},
+    "text": "Request deleted. Library files were kept."
+  },
+  {
+    "key": "seerr.response_files_removed",
+    "params": {},
+    "text": "The library service removed the entry. The Seerr request was kept."
+  },
+  {
+    "key": "seerr.response_files_removed_legacy",
+    "params": {},
+    "text": "The library service removed the entry. The request was kept, and Jellyseerr may still show it as Available."
+  },
+  {
+    "key": "seerr.response_file_target_changed",
+    "params": {},
+    "text": "The library target could not be verified. Review the request again."
+  },
+  {
+    "key": "seerr.response_edited",
+    "params": {},
+    "text": "Request updated. It is still pending approval."
+  },
+  {
+    "key": "seerr.response_observed_edited",
+    "params": {},
+    "text": "Seerr now shows the saved changes. The request is still pending approval."
+  },
+  {
+    "key": "seerr.response_unchanged",
+    "params": {},
+    "text": "No changes to save."
+  },
+  {
+    "key": "seerr.response_stale_options",
+    "params": {},
+    "text": "The request or its available options changed. Open the editor again."
+  },
+  {
+    "key": "seerr.response_invalid_edit",
+    "params": {},
+    "text": "Choose one or more available seasons and valid destination settings."
+  },
+  {
+    "key": "seerr.response_observed_approved",
+    "params": {},
+    "text": "Seerr now shows an approved or completed request."
+  },
+  {
+    "key": "seerr.response_observed_declined",
+    "params": {},
+    "text": "Seerr now shows a declined request."
+  },
+  {
+    "key": "seerr.response_observed_deleted",
+    "params": {},
+    "text": "The request is now gone."
+  },
+  {
+    "key": "seerr.response_missing",
+    "params": {},
+    "text": "This request is no longer in Seerr."
+  },
+  {
+    "key": "seerr.response_stale",
+    "params": {},
+    "text": "This request changed. Review its current details before trying again."
+  },
+  {
+    "key": "seerr.response_refused",
+    "params": {},
+    "text": "Seerr refused the action. Check the current request."
+  },
+  {
+    "key": "seerr.response_unavailable",
+    "params": {},
+    "text": "Seerr did not provide current request details. Try again when it is available."
+  },
+  {
+    "key": "seerr.showing",
+    "params": {
+      "range": "text",
+      "total": "text"
+    },
+    "text": "Showing {range} of {total}"
+  },
+  {
+    "key": "seerr.partial_count",
+    "params": {
+      "count": "number"
+    },
+    "text": "{count} partial"
+  },
+  {
+    "key": "seerr.page_announcement",
+    "params": {
+      "range": "text",
+      "page": "number",
+      "pages": "number"
+    },
+    "text": "{range}. Page {page} of {pages}."
+  },
+  {
+    "key": "seerr.notification_ready",
+    "params": {
+      "id": "text"
+    },
+    "text": "Seerr request #{id} is ready to open."
+  },
+  {
+    "key": "seerr.just_now",
+    "params": {},
+    "text": "just now"
+  },
+  {
+    "key": "seerr.unknown_requester",
+    "params": {},
+    "text": "Unknown"
+  },
+  {
+    "key": "seerr.filter_all",
+    "params": {},
+    "text": "All requests"
+  },
+  {
+    "key": "seerr.filter_pending",
+    "params": {},
+    "text": "Pending approval"
+  },
+  {
+    "key": "seerr.filter_failed",
+    "params": {},
+    "text": "Failed"
+  },
+  {
+    "key": "seerr.status_declined",
+    "params": {},
+    "text": "Declined"
+  },
+  {
+    "key": "seerr.status_failed",
+    "params": {},
+    "text": "Failed"
+  },
+  {
+    "key": "seerr.status_pending",
+    "params": {},
+    "text": "Pending approval"
+  },
+  {
+    "key": "seerr.status_available",
+    "params": {},
+    "text": "Available"
+  },
+  {
+    "key": "seerr.status_partial",
+    "params": {},
+    "text": "Partially available"
+  },
+  {
+    "key": "seerr.status_blocked",
+    "params": {},
+    "text": "Blocklisted"
+  },
+  {
+    "key": "seerr.status_deleted",
+    "params": {},
+    "text": "Deleted"
+  },
+  {
+    "key": "seerr.status_requested",
+    "params": {},
+    "text": "Requested"
+  },
+  {
+    "key": "seerr.status_unknown",
+    "params": {},
+    "text": "Unknown"
+  },
+  {
+    "key": "seerr.default_destination",
+    "params": {
+      "name": "text"
+    },
+    "text": "Seerr default ({name})"
+  },
+  {
+    "key": "seerr.default_profile",
+    "params": {},
+    "text": "Seerr settings"
+  },
+  {
+    "key": "seerr.keep_override",
+    "params": {},
+    "text": "Keep current override"
+  }
+]

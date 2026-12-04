@@ -16,6 +16,16 @@
     var supported = 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
     var busy = false;
     var NETWORK_TIMEOUT_MS = 8000;
+    var i18n = window.JellydashI18n;
+    var t = (key, fallback) => {
+        var id = 'shell.' + key;
+        var label = i18n?.t(id);
+        return label && label !== id ? label : fallback;
+    };
+    function browserSubscriptionError(key, fallback) {
+        const userMessage = t(key, fallback);
+        return Object.assign(new Error(userMessage), { userMessage });
+    }
 
     function urlBase64ToUint8Array(base64String) {
         var padding = '='.repeat((4 - (base64String.length % 4)) % 4);
@@ -29,13 +39,13 @@
     }
 
     var LABELS = {
-        on: 'On',
-        off: 'Off',
-        working: 'Working…',
-        blocked: 'Blocked in browser',
-        unsupported: 'Notifications need browser support.',
-        timeout: 'Setup timed out. Try again.',
-        error: 'Could not update. Try again.'
+        on: t('on', 'On'),
+        off: t('off', 'Off'),
+        working: t('working', 'Working…'),
+        blocked: t('blocked', 'Blocked in browser'),
+        unsupported: t('unsupported', 'Notifications need browser support.'),
+        timeout: t('push_timeout', 'Setup timed out. Try again.'),
+        error: t('push_error', 'Could not update. Try again.')
     };
 
     function setState(state, detail, keepOn) {
@@ -51,7 +61,7 @@
             }
             if (state === 'blocked' || state === 'unsupported') {
                 el.title = state === 'blocked'
-                    ? 'Notifications are blocked for this site. Allow them in your browser settings.'
+                    ? t('push_blocked_help', 'Notifications are blocked for this site. Allow them in your browser settings.')
                     : LABELS.unsupported;
             } else if (state === 'timeout' || state === 'error') {
                 el.title = detail || LABELS[state];
@@ -104,6 +114,8 @@
                 credentials: 'same-origin',
                 body: body ? JSON.stringify(body) : null
             };
+            const locale = document.documentElement?.lang;
+            if (locale) options.headers['X-Jellydash-Locale'] = locale;
             if (controller) {
                 options.signal = controller.signal;
             }
@@ -117,8 +129,8 @@
                     resolve(response);
                     return;
                 }
-                var fallback = 'The request failed with HTTP ' + response.status + '.';
-                response.json().then(function (responseBody) {
+                var fallback = t('push_error', 'The request failed with HTTP ' + response.status + '.');
+                Promise.resolve().then(() => response.json()).then(function (responseBody) {
                     if (settled) {
                         return;
                     }
@@ -130,6 +142,7 @@
                     var error = new Error(message);
                     error.userMessage = message;
                     error.status = response.status;
+                    error.code = responseBody?.code;
                     reject(error);
                 }, function () {
                     if (settled) {
@@ -138,6 +151,7 @@
                     settled = true;
                     window.clearTimeout(timer);
                     var error = new Error(fallback);
+                    error.userMessage = fallback;
                     error.status = response.status;
                     reject(error);
                 });
@@ -163,7 +177,23 @@
 
     function setFailedState(error, action) {
         console.warn('[jellydash] ' + action + ' notifications failed:', error && error.name, error && error.message);
-        setState(error && error.name === 'TimeoutError' ? 'timeout' : 'error', error && error.userMessage, action === 'disabling');
+        var detail = error?.userMessage;
+        if (i18n?.locale && i18n.locale !== 'en') {
+            var recoveryKeys = {
+                account_limit: 'push_account_limit',
+                install_limit: 'push_install_limit',
+                device_ownership: 'push_ownership',
+                subscription_key_unverified: 'push_key_unverified',
+            };
+            var recovery = error?.status === 401 ? 'server_session_expired' : (error?.status === 419 ? 'push_csrf'
+                : (Object.hasOwn(recoveryKeys, error?.code) ? recoveryKeys[error.code] : null));
+            if (recovery) {
+                var key = 'shell.' + recovery;
+                var localized = i18n.t(key);
+                if (localized && localized !== key) detail = localized;
+            }
+        }
+        setState(error && error.name === 'TimeoutError' ? 'timeout' : 'error', detail, action === 'disabling');
     }
 
     function subscriptionUsesCurrentKey(subscription) {
@@ -197,13 +227,14 @@
             if (matches === null && !replaceUnknown) {
                 var error = new Error('Could not verify the browser subscription key. Turn notifications on again.');
                 error.userMessage = error.message;
+                error.code = 'subscription_key_unverified';
                 return Promise.reject(error);
             }
             return postJson('/api/push/unsubscribe.php', existing).then(function () {
                 return existing.unsubscribe();
             }).then(function (removed) {
                 if (!removed) {
-                    throw new Error('Could not replace the browser subscription.');
+                    throw browserSubscriptionError('push_replace_failed', 'Could not replace the browser subscription.');
                 }
                 return reg.pushManager.subscribe({
                     userVisibleOnly: true,
@@ -251,7 +282,7 @@
                 return sub.unsubscribe();
             }).then(function (removed) {
                 if (!removed) {
-                    throw new Error('Could not remove the browser subscription.');
+                    throw browserSubscriptionError('push_browser_remove_failed', 'Could not remove the browser subscription.');
                 }
                 setState('off');
             });

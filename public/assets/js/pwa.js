@@ -41,7 +41,8 @@ if ('serviceWorker' in navigator) {
             link.setAttribute('href', url);
             notice.hidden = false;
             placeNotice();
-            status.textContent = 'Seerr request #' + id + ' is ready to open.';
+            const fallback = 'Seerr request #' + id + ' is ready to open.';
+            status.textContent = window.JellydashI18n?.tOr?.('seerr.notification_ready', fallback, { id }) ?? fallback;
         });
         notice.querySelector('button').addEventListener('click', () => {
             notice.hidden = true;

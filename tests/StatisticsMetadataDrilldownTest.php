@@ -71,10 +71,15 @@ final class StatisticsMetadataDrilldownTest extends TestCase
         $previous = $_GET;
         $_GET = $query;
         try {
-            $view = new class () extends \Mk\Framework\View {
+            $translator = new \Mk\Framework\I18n\Translator(new \Mk\Framework\I18n\Catalog(ROOT_DIR . '/locales'), 'en', 'UTC');
+            $view = new class ($translator) extends \Mk\Framework\View {
                 public array $data = [];
-                public function __construct()
+                public function __construct(private \Mk\Framework\I18n\Translator $translations)
                 {
+                }
+                public function translator(): \Mk\Framework\I18n\Translator
+                {
+                    return $this->translations;
                 }
                 public function render(string $template, array $data = []): void
                 {
@@ -103,10 +108,14 @@ final class StatisticsMetadataDrilldownTest extends TestCase
             self::assertSame('2', $page['p']);
             self::assertSame($query['reason'], $page['reason']);
             $twig = new \Twig\Environment(new \Twig\Loader\FilesystemLoader(TEMPLATES_DIR));
+            $twig->addFunction(new \Twig\TwigFunction('t', $translator->text(...)));
+            $twig->addFunction(new \Twig\TwigFunction('locale_number', $translator->number(...)));
+            $twig->addFunction(new \Twig\TwigFunction('locale_duration', $translator->duration(...)));
+            $twig->addFunction(new \Twig\TwigFunction('locale_calendar_date', $translator->calendarDate(...)));
             $header = $twig->load('history/index.twig')->renderBlock('dashboard_header', $view->data);
-            self::assertStringContainsString('Source video codec: <strong>HEVC</strong>', $header);
+            self::assertStringContainsString('Source video codec: HEVC', $header);
             self::assertStringContainsString('name="codec[]" value="HEVC"', $header);
-            self::assertStringContainsString('Transcoding reason: <strong>Audio codec not supported</strong>', $header);
+            self::assertStringContainsString('Transcoding reason: Audio codec not supported', $header);
             self::assertStringContainsString('name="reason[]" value="Audio codec not supported"', $header);
             $export = $twig->render('history/_export_dialog.twig', $view->data);
             self::assertStringContainsString('name="codec[]" value="HEVC"', $export);

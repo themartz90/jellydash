@@ -1,0 +1,678 @@
+[
+  {
+    "key": "settings.title",
+    "params": {},
+    "text": "Settings"
+  },
+  {
+    "key": "settings.subtitle",
+    "params": {},
+    "text": "Choose what Jellydash shows and which activity it records."
+  },
+  {
+    "key": "settings.save",
+    "params": {},
+    "text": "Save settings"
+  },
+  {
+    "key": "settings.saved",
+    "params": {},
+    "text": "Settings saved."
+  },
+  {
+    "key": "settings.downloads",
+    "params": {},
+    "text": "Downloads"
+  },
+  {
+    "key": "settings.downloads_intro",
+    "params": {},
+    "text": "Your download clients, together in Jellydash."
+  },
+  {
+    "key": "settings.downloads_enable",
+    "params": {},
+    "text": "Enable Downloads"
+  },
+  {
+    "key": "settings.downloads_help",
+    "params": {},
+    "text": "Show Downloads and collect updates from your clients. Turning this off keeps your saved clients and recent activity."
+  },
+  {
+    "key": "settings.supported_clients",
+    "params": {},
+    "text": "Supported download clients"
+  },
+  {
+    "key": "settings.manage_clients",
+    "params": {},
+    "text": "Manage clients"
+  },
+  {
+    "key": "settings.view_downloads",
+    "params": {},
+    "text": "View downloads"
+  },
+  {
+    "key": "settings.general",
+    "params": {},
+    "text": "General"
+  },
+  {
+    "key": "settings.branding",
+    "params": {},
+    "text": "Branding and dashboard display"
+  },
+  {
+    "key": "settings.server_label",
+    "params": {},
+    "text": "Server label"
+  },
+  {
+    "key": "settings.server_example",
+    "params": {},
+    "text": "e.g. media.example.com"
+  },
+  {
+    "key": "settings.server_label_help",
+    "params": {},
+    "text": "Shown under the Jellydash brand. Leave empty to hide."
+  },
+  {
+    "key": "settings.show_server_stats",
+    "params": {},
+    "text": "Show server statistics"
+  },
+  {
+    "key": "settings.show_server_stats_help",
+    "params": {},
+    "text": "Displays CPU and RAM usage in the sidebar."
+  },
+  {
+    "key": "settings.show_recent",
+    "params": {},
+    "text": "Show recently added media"
+  },
+  {
+    "key": "settings.show_recent_help",
+    "params": {},
+    "text": "Displays new movies and shows on the Now Playing page."
+  },
+  {
+    "key": "settings.seerr_manage_auth",
+    "params": {},
+    "text": "Allow owners and admins to manage requests"
+  },
+  {
+    "key": "settings.seerr_manage_open",
+    "params": {},
+    "text": "Allow management on this open dashboard"
+  },
+  {
+    "key": "settings.seerr_load_unavailable",
+    "params": {},
+    "text": "Seerr settings are unavailable. Reload this page to try again."
+  },
+  {
+    "key": "settings.seerr_view_only",
+    "params": {},
+    "text": "Turn this off to keep requests view-only for everyone."
+  },
+  {
+    "key": "settings.seerr_open_help",
+    "params": {},
+    "text": "Anyone with access to this dashboard can manage requests when this is enabled."
+  },
+  {
+    "key": "settings.seerr_files",
+    "params": {},
+    "text": "Allow library file removal"
+  },
+  {
+    "key": "settings.seerr_files_auth",
+    "params": {},
+    "text": "Owners and admins can remove library files while request management is enabled."
+  },
+  {
+    "key": "settings.seerr_files_open",
+    "params": {},
+    "text": "Anyone who can reach this open dashboard can remove library files while request management is enabled."
+  },
+  {
+    "key": "settings.seerr_files_scope",
+    "params": {},
+    "text": "Removal applies to the whole movie or series edition."
+  },
+  {
+    "key": "settings.exclusions",
+    "params": {},
+    "text": "Exclusions"
+  },
+  {
+    "key": "settings.exclusions_help",
+    "params": {},
+    "text": "Choose which users and libraries to exclude from activity views and alerts."
+  },
+  {
+    "key": "settings.monitoring",
+    "params": {},
+    "text": "Monitoring"
+  },
+  {
+    "key": "settings.monitoring_help",
+    "params": {},
+    "text": "Excluded users are hidden from Now Playing, History, Statistics, and history exports."
+  },
+  {
+    "key": "settings.additional_excluded_users",
+    "params": {},
+    "text": "Additional excluded users (comma-separated)"
+  },
+  {
+    "key": "settings.optional",
+    "params": {},
+    "text": "Optional"
+  },
+  {
+    "key": "settings.excluded_users",
+    "params": {},
+    "text": "Users to exclude (comma-separated)"
+  },
+  {
+    "key": "settings.private_profile_example",
+    "params": {},
+    "text": "e.g. a private profile"
+  },
+  {
+    "key": "settings.monitoring_warning",
+    "params": {},
+    "text": "Earlier activity stays saved and will reappear when you remove the exclusion. Activity skipped while the user was excluded cannot be recovered. Names must match exactly, but case does not matter."
+  },
+  {
+    "key": "settings.short_plays",
+    "params": {},
+    "text": "Short plays"
+  },
+  {
+    "key": "settings.minimum_viewing",
+    "params": {},
+    "text": "Minimum viewing time (seconds)"
+  },
+  {
+    "key": "settings.minimum_viewing_help",
+    "params": {},
+    "text": "Hide shorter plays from History, statistics, library activity, and history exports. Set to 0 to show all plays, or try 60 or 120 seconds to hide brief checks. This applies to all media, including music."
+  },
+  {
+    "key": "settings.minimum_viewing_detail",
+    "params": {},
+    "text": "Plays stay saved and reappear when you lower this value. The cutoff uses sampled viewing time, excluding pauses and skipped portions. Older plays without measured viewing time remain visible. Live sessions and playback alerts are unaffected."
+  },
+  {
+    "key": "settings.notifications",
+    "params": {},
+    "text": "Notifications"
+  },
+  {
+    "key": "settings.ignored_users_help",
+    "params": {},
+    "text": "Users: Selected users never trigger playback alerts. Their activity is still recorded unless they are also excluded from monitoring."
+  },
+  {
+    "key": "settings.additional_ignored_users",
+    "params": {},
+    "text": "Additional ignored users (comma-separated)"
+  },
+  {
+    "key": "settings.users_history_help",
+    "params": {},
+    "text": "Users appear here once they show up in play history. Typically you exclude yourself."
+  },
+  {
+    "key": "settings.ignored_users",
+    "params": {},
+    "text": "Users to ignore (comma-separated)"
+  },
+  {
+    "key": "settings.own_user_example",
+    "params": {},
+    "text": "e.g. your own username"
+  },
+  {
+    "key": "settings.ignored_libraries_help",
+    "params": {},
+    "text": "Libraries: Selected libraries never trigger playback alerts. Plays remain in History and Statistics."
+  },
+  {
+    "key": "settings.additional_ignored_libraries",
+    "params": {},
+    "text": "Additional ignored libraries (comma-separated)"
+  },
+  {
+    "key": "settings.missing_libraries_quotes",
+    "params": {},
+    "text": "For libraries Jellyfin didn't report just now. Put names containing commas in double quotes."
+  },
+  {
+    "key": "settings.ignored_libraries",
+    "params": {},
+    "text": "Libraries to ignore (comma-separated)"
+  },
+  {
+    "key": "settings.music_example",
+    "params": {},
+    "text": "e.g. Music"
+  },
+  {
+    "key": "settings.libraries_manual_quotes",
+    "params": {},
+    "text": "Jellyfin didn't report its libraries. Enter names manually. Put names containing commas in double quotes."
+  },
+  {
+    "key": "settings.statistics",
+    "params": {},
+    "text": "Statistics"
+  },
+  {
+    "key": "settings.trending_excluded",
+    "params": {},
+    "text": "Selected libraries are hidden from Trending and Most Watched."
+  },
+  {
+    "key": "settings.additional_excluded_libraries",
+    "params": {},
+    "text": "Additional excluded libraries (comma-separated)"
+  },
+  {
+    "key": "settings.missing_libraries",
+    "params": {},
+    "text": "For libraries Jellyfin didn't report just now."
+  },
+  {
+    "key": "settings.excluded_libraries",
+    "params": {},
+    "text": "Libraries to exclude (comma-separated)"
+  },
+  {
+    "key": "settings.home_videos_example",
+    "params": {},
+    "text": "e.g. Home Videos"
+  },
+  {
+    "key": "settings.libraries_manual",
+    "params": {},
+    "text": "Jellyfin didn't report its libraries. Enter names manually."
+  },
+  {
+    "key": "settings.readonly",
+    "params": {},
+    "text": "Read-only settings"
+  },
+  {
+    "key": "settings.readonly_help",
+    "params": {},
+    "text": "An owner or administrator manages global dashboard settings and imports."
+  },
+  {
+    "key": "settings.system_status",
+    "params": {},
+    "text": "System status"
+  },
+  {
+    "key": "settings.checking_status",
+    "params": {},
+    "text": "Checking system status..."
+  },
+  {
+    "key": "settings.copy_diagnostics",
+    "params": {},
+    "text": "Copy diagnostics"
+  },
+  {
+    "key": "settings.checking",
+    "params": {},
+    "text": "Checking"
+  },
+  {
+    "key": "settings.loading_checks",
+    "params": {},
+    "text": "Loading checks"
+  },
+  {
+    "key": "settings.please_wait",
+    "params": {},
+    "text": "Please wait."
+  },
+  {
+    "key": "settings.manual_diagnostics",
+    "params": {},
+    "text": "Copy the diagnostics below manually:"
+  },
+  {
+    "key": "settings.devices",
+    "params": {},
+    "text": "Notification devices"
+  },
+  {
+    "key": "settings.devices_all",
+    "params": {},
+    "text": "Registered browsers for this Jellydash installation."
+  },
+  {
+    "key": "settings.devices_account",
+    "params": {},
+    "text": "Browsers registered to your account."
+  },
+  {
+    "key": "settings.devices_error",
+    "params": {},
+    "text": "Could not load notification devices. Try refreshing the page."
+  },
+  {
+    "key": "settings.devices_empty",
+    "params": {},
+    "text": "No notification devices are registered here yet."
+  },
+  {
+    "key": "settings.remove",
+    "params": {},
+    "text": "Remove"
+  },
+  {
+    "key": "settings.reenroll_help",
+    "params": {},
+    "text": "Devices marked Re-enroll were registered before account ownership was available. They stay paused while login is enabled until the same browser enrolls again."
+  },
+  {
+    "key": "settings.unsaved",
+    "params": {},
+    "text": "Unsaved changes"
+  },
+  {
+    "key": "settings.save_changes",
+    "params": {},
+    "text": "Save changes"
+  },
+  {
+    "key": "settings.posters",
+    "params": {},
+    "text": "Saved posters"
+  },
+  {
+    "key": "settings.posters_intro",
+    "params": {},
+    "text": "Keep small Jellyfin posters with History, including custom posters."
+  },
+  {
+    "key": "settings.posters_help",
+    "params": {},
+    "text": "Removing a poster in Jellyfin leaves the saved copy here. Clear a poster when you want Jellydash to stop keeping it."
+  },
+  {
+    "key": "settings.posters_loading",
+    "params": {},
+    "text": "Loading saved posters…"
+  },
+  {
+    "key": "settings.saved_count",
+    "params": {},
+    "text": "Saved"
+  },
+  {
+    "key": "settings.pending",
+    "params": {},
+    "text": "Pending"
+  },
+  {
+    "key": "settings.review",
+    "params": {},
+    "text": "Review"
+  },
+  {
+    "key": "settings.storage",
+    "params": {},
+    "text": "Storage"
+  },
+  {
+    "key": "settings.storage_empty",
+    "params": {},
+    "text": "0 of 0"
+  },
+  {
+    "key": "settings.refresh",
+    "params": {},
+    "text": "Refresh"
+  },
+  {
+    "key": "settings.retry_checks",
+    "params": {},
+    "text": "Retry checks"
+  },
+  {
+    "key": "settings.posters_legacy",
+    "params": {},
+    "text": "Older History does not identify its Jellyfin server. Check it against the current server only if it belongs here."
+  },
+  {
+    "key": "settings.check_history",
+    "params": {},
+    "text": "Check existing History"
+  },
+  {
+    "key": "settings.find_posters",
+    "params": {},
+    "text": "Find missing posters"
+  },
+  {
+    "key": "settings.poster_pages",
+    "params": {},
+    "text": "Saved poster pages"
+  },
+  {
+    "key": "settings.previous",
+    "params": {},
+    "text": "Previous"
+  },
+  {
+    "key": "settings.next",
+    "params": {},
+    "text": "Next"
+  },
+  {
+    "key": "settings.posters_javascript",
+    "params": {},
+    "text": "Enable JavaScript to review saved posters here. Background checks can still run through Jellydash."
+  },
+  {
+    "key": "settings.online_posters",
+    "params": {},
+    "text": "Online poster recovery"
+  },
+  {
+    "key": "settings.online_posters_help",
+    "params": {},
+    "text": "Jellydash recovers posters with a verified TMDB ID automatically. For missing posters without an ID, it searches the saved movie or series title and prepares suggestions for you to review. Title matches need your confirmation. A poster saved in Jellyfin keeps priority. Turning this off stops new online requests. Saved online copies stay available until cleared or expired."
+  },
+  {
+    "key": "settings.online_posters_enable",
+    "params": {},
+    "text": "Enable online poster recovery"
+  },
+  {
+    "key": "settings.online_providers",
+    "params": {},
+    "text": "About online providers"
+  },
+  {
+    "key": "settings.online_search_help",
+    "params": {},
+    "text": "Title searches send saved movie or series names to TMDB through Jellyfin. Native names are supported. If the Jellyfin item is gone, Jellyfin supplies its server defaults for the lookup. Jellydash does not reuse options from the deleted library."
+  },
+  {
+    "key": "settings.online_expiry",
+    "params": {},
+    "text": "Online copies are renewed after 150 days and expire after 180 days if they cannot be renewed. Jellyfin's saved custom posters do not have this limit."
+  },
+  {
+    "key": "settings.tmdb_credits",
+    "params": {},
+    "text": "TMDB credits"
+  },
+  {
+    "key": "settings.tmdb_notice",
+    "params": {},
+    "text": "This application uses TMDB and the TMDB APIs but is not endorsed, certified, or otherwise approved by TMDB."
+  },
+  {
+    "key": "settings.online_loading",
+    "params": {},
+    "text": "Loading online poster status…"
+  },
+  {
+    "key": "settings.poster_matches",
+    "params": {},
+    "text": "Poster matches to review"
+  },
+  {
+    "key": "settings.online_activity",
+    "params": {},
+    "text": "Online poster activity"
+  },
+  {
+    "key": "settings.online_images",
+    "params": {},
+    "text": "Saved online images"
+  },
+  {
+    "key": "settings.online_shared_help",
+    "params": {},
+    "text": "Images can be shared by several linked titles. Clearing an image removes those bytes and pauses external recovery for every linked title. Use the item controls above to change one title only."
+  },
+  {
+    "key": "settings.online_pages",
+    "params": {},
+    "text": "Online poster review pages"
+  },
+  {
+    "key": "settings.online_javascript",
+    "params": {},
+    "text": "Enable JavaScript to review suggestions and manage online poster recovery. Automatic recovery and title lookups can continue through Jellydash's background worker."
+  },
+  {
+    "key": "settings.movie_replacements",
+    "params": {},
+    "text": "Movie replacements"
+  },
+  {
+    "key": "settings.movie_replacements_intro",
+    "params": {},
+    "text": "Keep history and artwork connected when a movie is replaced."
+  },
+  {
+    "key": "settings.movie_replacements_help",
+    "params": {},
+    "text": "Jellydash reconnects movies automatically when their saved identity matches. Older entries may need you to choose the replacement below. Every play stays saved."
+  },
+  {
+    "key": "settings.movie_replacements_loading",
+    "params": {},
+    "text": "Checking movie replacements…"
+  },
+  {
+    "key": "settings.movies_reconnected",
+    "params": {},
+    "text": "Reconnected movies"
+  },
+  {
+    "key": "settings.movies_separate",
+    "params": {},
+    "text": "Kept separate"
+  },
+  {
+    "key": "settings.movie_replacement_pages",
+    "params": {},
+    "text": "Movie replacement pages"
+  },
+  {
+    "key": "settings.movie_replacements_javascript",
+    "params": {},
+    "text": "Enable JavaScript to review movie replacements here. Automatic checks also run through Jellydash's background worker."
+  },
+  {
+    "key": "settings.device_active",
+    "params": {},
+    "text": "Active"
+  },
+  {
+    "key": "settings.device_ineligible",
+    "params": {},
+    "text": "Ineligible"
+  },
+  {
+    "key": "settings.device_reenroll",
+    "params": {},
+    "text": "Re-enroll"
+  },
+  {
+    "key": "settings.current_browser",
+    "params": {},
+    "text": "Current browser"
+  },
+  {
+    "key": "settings.device_added",
+    "params": {
+      "date": "text"
+    },
+    "text": "Added {date}"
+  },
+  {
+    "key": "settings.device_delivered",
+    "params": {
+      "date": "text"
+    },
+    "text": "Last delivery {date}"
+  },
+  {
+    "key": "settings.device_failures",
+    "params": {
+      "count": "number"
+    },
+    "text": "Failed attempts {count}"
+  },
+  {
+    "key": "settings.seerr_changed",
+    "params": {},
+    "text": "Seerr settings changed. Reload Settings and try again."
+  },
+  {
+    "key": "settings.seerr_unavailable",
+    "params": {},
+    "text": "Seerr settings are unavailable. Try again later."
+  },
+  {
+    "key": "settings.seerr_management_invalid",
+    "params": {},
+    "text": "Invalid Seerr management setting."
+  },
+  {
+    "key": "settings.seerr_removal_invalid",
+    "params": {},
+    "text": "Invalid Seerr file removal setting."
+  },
+  {
+    "key": "settings.minimum_viewing_invalid",
+    "params": {},
+    "text": "Minimum viewing time must be a whole number from 0 to 2147483647 seconds."
+  },
+  {
+    "key": "settings.statistics_range_invalid",
+    "params": {},
+    "text": "Invalid statistics range."
+  },
+  {
+    "key": "settings.browser_device",
+    "params": {},
+    "text": "Browser notification device"
+  }
+]

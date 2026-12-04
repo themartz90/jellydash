@@ -18,9 +18,9 @@ final class StatisticsRangeFrontendTest extends TestCase
         $this->assertIsString($controller);
         $this->assertIsString($request);
         $this->assertStringContainsString('class="statistics-range-picker"', $template);
-        $this->assertStringContainsString('Viewing period', $template);
-        $this->assertStringContainsString('Default view', $template);
-        $this->assertStringContainsString('Make default', $template);
+        $this->assertStringContainsString("t('statistics.viewing_period')", $template);
+        $this->assertStringContainsString("t('statistics.default_view')", $template);
+        $this->assertStringContainsString("t('statistics.make_default')", $template);
         $this->assertStringContainsString('name="csrf_token"', $template);
         $this->assertStringContainsString('aria-current="page"', $template);
         $this->assertStringContainsString('.statistics-range-control a.is-active', $stylesheet);
@@ -37,10 +37,10 @@ final class StatisticsRangeFrontendTest extends TestCase
 
         $this->assertIsString($template);
         $this->assertIsString($stylesheet);
-        $this->assertStringContainsString('aria-label="{{ bar.periodLabel }}: {{ bar.value }}. View plays in History"', $template);
+        $this->assertStringContainsString("t('statistics.trend_link', {period: bar.periodLabel, value: bar.value})", $template);
         $this->assertStringContainsString('<a href="{{ bar.href }}"', $template);
-        $this->assertStringContainsString('{{ stats.codecCoverage }}', $template);
-        $this->assertStringContainsString('{{ stats.reasonCoverage }}', $template);
+        $this->assertStringContainsString('coverage: stats.codecCoverage', $template);
+        $this->assertStringContainsString('coverage: stats.reasonCoverage', $template);
         $this->assertStringContainsString('width: {{ user.share }}', $template);
         $this->assertStringContainsString(".stats-trend-bars i {\n    width: min(30px, 100%);\n    min-height: 0;", $stylesheet);
     }
@@ -78,7 +78,7 @@ final class StatisticsRangeFrontendTest extends TestCase
         $this->assertIsString($template);
         $this->assertIsString($stylesheet);
         $this->assertStringContainsString('class="stats-history-hint"', $template);
-        $this->assertStringContainsString('Select a linked figure, chart bar or breakdown to view matching plays in History.', $template);
+        $this->assertStringContainsString("t('statistics.drilldown_help')", $template);
         $this->assertStringContainsString('.stats-history-hint {', $stylesheet);
         $this->assertStringContainsString(".stats-history-hint svg {\n    width: 16px;", $stylesheet);
         $this->assertStringContainsString('stroke: currentColor;', $stylesheet);

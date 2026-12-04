@@ -2,6 +2,9 @@
     const root = document.querySelector('[data-now-playing-root]');
     const label = document.querySelector('[data-live-label]');
     const dot = document.querySelector('[data-live-dot]');
+    const i18n = window.JellydashI18n;
+    const t = (key, fallback, params = {}) => i18n?.t('playback.' + key, params) ?? fallback;
+    const number = value => i18n?.number(value) ?? String(value);
     let hasLoaded = false;
     let refreshInFlight = false;
     let authExpired = false;
@@ -36,7 +39,7 @@
         return `
             <span class="method-badge ${isTranscode ? 'is-transcode' : 'is-direct'}">
                 <i></i>
-                <span>${escapeHtml(stream.methodLabel || (isTranscode ? 'Transcoding' : 'Direct Play'))}</span>
+                <span>${escapeHtml(stream.methodLabel || (isTranscode ? t('transcoding', 'Transcoding') : t('direct_play', 'Direct Play')))}</span>
             </span>
         `;
     }
@@ -46,8 +49,8 @@
             <div class="progress-block ${large ? 'is-large' : ''}">
                 <div class="progress-track"><span data-progress-fill style="width: ${escapeAttr(stream.progressPct || '0%')}"></span></div>
                 <div class="progress-labels">
-                    <span data-progress-time>${escapeHtml(stream.timeLabel || '0:00 / Unknown')}</span>
-                    <span data-progress-remaining>${escapeHtml(stream.remaining || 'Remaining time unknown')}</span>
+                    <span data-progress-time>${escapeHtml(stream.timeLabel || ('0:00 / ' + t('unknown', 'Unknown')))}</span>
+                    <span data-progress-remaining>${escapeHtml(stream.remaining || t('unknown_remaining', 'Remaining time unknown'))}</span>
                 </div>
             </div>
         `;
@@ -64,7 +67,7 @@
             <div class="watcher-row ${large ? 'is-large' : ''}">
                 <span class="${avatarClass}" style="background: ${escapeAttr(stream.avatarBg || '')}">${escapeHtml(stream.initials || 'U')}${img}</span>
                 <span>
-                    <strong>${escapeHtml(stream.user || 'Unknown user')}</strong>
+                    <strong>${escapeHtml(stream.user || t('unknown_user', 'Unknown user'))}</strong>
                     <small>${escapeHtml(stream.deviceLine || '')}</small>
                 </span>
             </div>
@@ -75,16 +78,16 @@
         const bitrate = stream.bitrateLabel
             ? `<strong class="stream-detail-rate">${escapeHtml(stream.bitrateLabel)}</strong>`
             : '';
-        const output = stream.outputMediaLabel || 'Output unknown';
+        const output = stream.outputMediaLabel || t('output_unknown', 'Output unknown');
         const reasonCount = Array.isArray(stream.transcodeReasons) ? stream.transcodeReasons.length : 0;
-        const reasonLabel = reasonCount === 1 ? 'reason' : 'reasons';
+        const reasonLabel = t('reason_count', reasonCount + (reasonCount === 1 ? ' reason' : ' reasons'), { count: reasonCount });
 
         return `
-            <div class="stream-details stream-overlay-summary" aria-label="Transcode summary">
+            <div class="stream-details stream-overlay-summary" aria-label="${escapeAttr(t('transcode_summary', 'Transcode summary'))}">
                 ${bitrate}
-                <span class="stream-overlay-output"><small>Output</small>${escapeHtml(output)}</span>
+                <span class="stream-overlay-output"><small>${escapeHtml(t('output', 'Output'))}</small>${escapeHtml(output)}</span>
                 <button class="stream-diagnostics-open" type="button" data-diagnostics-open aria-expanded="false" aria-controls="${escapeAttr(stream.diagnosticsId || '')}">
-                    ${reasonCount} ${reasonLabel}
+                    ${escapeHtml(reasonLabel)}
                     <svg class="icon-filled" viewBox="0 0 24 24" focusable="false" aria-hidden="true"><path d="M7 6l-.112 .006a1 1 0 0 0-.669 1.619l3.501 4.375l-3.5 4.375a1 1 0 0 0 .78 1.625h6a1 1 0 0 0 .78-.375l4-5a1 1 0 0 0 0-1.25l-4-5a1 1 0 0 0-.78-.375h-6z"></path></svg>
                 </button>
             </div>
@@ -100,7 +103,7 @@
         const reasonMarkup = reasons.length > 0
             ? `
                 <div class="stream-diagnostics-reasons">
-                    <span class="stream-diagnostics-section-label">Why Jellyfin converted it</span>
+                    <span class="stream-diagnostics-section-label">${escapeHtml(t('why_converted', 'Why Jellyfin converted it'))}</span>
                     <div class="stream-diagnostics-reason-list">
                         ${reasons.map((reason) => `<span class="stream-diagnostics-reason"><i></i>${escapeHtml(reason)}</span>`).join('')}
                     </div>
@@ -108,24 +111,25 @@
             `
             : '';
         const bitrate = stream.bitrateLabel
-            ? `<span>Output bitrate <strong>${escapeHtml(stream.bitrateLabel)}</strong></span>`
+            ? `<span>${escapeHtml(t('output_bitrate', 'Output bitrate'))} <strong>${escapeHtml(stream.bitrateLabel)}</strong></span>`
             : '';
         const viewer = [stream.user, stream.device].filter(Boolean).map(escapeHtml).join(' · ');
+        const title = stream.title || t('unknown_title', 'Unknown title');
 
         return `
-            <section class="stream-diagnostics-overlay" id="${escapeAttr(stream.diagnosticsId || '')}" data-diagnostics-overlay aria-hidden="true" aria-label="Transcode details for ${escapeAttr(stream.title || 'this stream')}" inert>
+            <section class="stream-diagnostics-overlay" id="${escapeAttr(stream.diagnosticsId || '')}" data-diagnostics-overlay aria-hidden="true" aria-label="${escapeAttr(t('transcode_details_for', 'Transcode details for ' + title, { title }))}" inert>
                 <header class="stream-diagnostics-header">
-                    <span class="stream-diagnostics-heading"><small>Video transcode</small><strong>${escapeHtml(stream.title || 'Unknown title')}</strong></span>
-                    <button class="stream-diagnostics-close" type="button" data-diagnostics-close aria-label="Close transcode details">
+                    <span class="stream-diagnostics-heading"><small>${escapeHtml(stream.methodLabel || t('transcoding', 'Transcoding'))}</small><strong>${escapeHtml(title)}</strong></span>
+                    <button class="stream-diagnostics-close" type="button" data-diagnostics-close aria-label="${escapeAttr(t('close_transcode', 'Close transcode details'))}">
                         <svg viewBox="0 0 24 24" focusable="false" aria-hidden="true"><path d="M6 6l12 12M18 6l-12 12"></path></svg>
                     </button>
                 </header>
                 <div class="stream-diagnostics-route">
-                    <span class="stream-diagnostics-endpoint"><small>Source</small><strong>${escapeHtml(stream.sourceMediaLabel || 'Source unknown')}</strong></span>
+                    <span class="stream-diagnostics-endpoint"><small>${escapeHtml(t('source', 'Source'))}</small><strong>${escapeHtml(stream.sourceMediaLabel || t('source_unknown', 'Source unknown'))}</strong></span>
                     <span class="stream-transcode-marker" aria-hidden="true">
                         <svg class="stream-transcode-icon icon-filled" viewBox="0 0 24 24" focusable="false"><path d="M7 6l-.112 .006a1 1 0 0 0-.669 1.619l3.501 4.375l-3.5 4.375a1 1 0 0 0 .78 1.625h6a1 1 0 0 0 .78-.375l4-5a1 1 0 0 0 0-1.25l-4-5a1 1 0 0 0-.78-.375h-6z"></path></svg>
                     </span>
-                    <span class="stream-diagnostics-endpoint is-output"><small>Output</small><strong>${escapeHtml(stream.outputMediaLabel || 'Output unknown')}</strong></span>
+                    <span class="stream-diagnostics-endpoint is-output"><small>${escapeHtml(t('output', 'Output'))}</small><strong>${escapeHtml(stream.outputMediaLabel || t('output_unknown', 'Output unknown'))}</strong></span>
                 </div>
                 ${reasonMarkup}
                 <footer class="stream-diagnostics-footer">${bitrate}<span>${viewer}</span></footer>
@@ -144,20 +148,23 @@
             details.push(`<strong class="stream-detail-rate">${escapeHtml(stream.bitrateLabel)}</strong>`);
         }
         if (stream.videoPath) {
-            details.push(`<span class="stream-detail"><small>Video</small>${escapeHtml(stream.videoPath)}</span>`);
+            details.push(`<span class="stream-detail"><small>${escapeHtml(t('video', 'Video'))}</small>${escapeHtml(stream.videoPath)}</span>`);
         }
         if (stream.audioPath) {
-            details.push(`<span class="stream-detail"><small>Audio</small>${escapeHtml(stream.audioPath)}</span>`);
+            details.push(`<span class="stream-detail"><small>${escapeHtml(t('audio', 'Audio'))}</small>${escapeHtml(stream.audioPath)}</span>`);
         }
         if (stream.containerPath) {
-            details.push(`<span class="stream-detail"><small>Output</small>${escapeHtml(stream.containerPath)}</span>`);
+            details.push(`<span class="stream-detail"><small>${escapeHtml(t('output', 'Output'))}</small>${escapeHtml(stream.containerPath)}</span>`);
         }
         return details.length > 0
-            ? `<div class="stream-details" aria-label="Playback details">${details.join('')}</div>`
+            ? `<div class="stream-details" aria-label="${escapeAttr(t('playback_details', 'Playback details'))}">${details.join('')}</div>`
             : '';
     }
 
     function card(stream) {
+        stream = { ...stream, ...stream.display };
+        const status = stream.isPaused ? t('status_paused', 'Paused')
+            : (stream.isLive ? t('status_live', 'Live') : t('status_playing', 'Now Playing'));
         return `
             <article class="stream-card" data-stream-id="${escapeAttr(stream.id || '')}">
                 <div class="stream-backdrop" style="background-image: ${escapeAttr(stream.backdrop || '')}"></div>
@@ -166,7 +173,7 @@
 
                 <div class="stream-card-content">
                     <div class="stream-card-top">
-                        <span class="now-pill ${stream.isPaused ? 'is-paused' : ''} ${stream.isLive && !stream.isPaused ? 'is-live-tv' : ''}" data-stream-status><i></i>${escapeHtml(stream.statusLabel || 'Now Playing')}</span>
+                        <span class="now-pill ${stream.isPaused ? 'is-paused' : ''} ${stream.isLive && !stream.isPaused ? 'is-live-tv' : ''}" data-stream-status><i></i>${escapeHtml(status)}</span>
                         <div class="playback-stack">
                             ${methodBadge(stream)}
                             <span class="quality-chip">${escapeHtml(stream.quality || '')}</span>
@@ -177,7 +184,7 @@
 
                     <div>
                         <div class="kind-label">${escapeHtml(stream.kindLabel || '')}</div>
-                        <h3>${escapeHtml(stream.title || 'Unknown title')}</h3>
+                        <h3>${escapeHtml(stream.title || t('unknown_title', 'Unknown title'))}</h3>
                         <p>${escapeHtml(stream.subtitle || '')}</p>
                     </div>
 
@@ -199,9 +206,9 @@
                         <path d="M6 4v16a1 1 0 0 0 1.524 .852l13 -8a1 1 0 0 0 0 -1.704l-13 -8a1 1 0 0 0 -1.524 .852z"></path>
                     </svg>
                 </div>
-                <h2>All quiet on the server</h2>
-                <p>No active playback right now. New streams appear here automatically.</p>
-                <small><span class="status-dot"></span>Checking for sessions...</small>
+                <h2>${escapeHtml(t('empty_title', 'All quiet on the server'))}</h2>
+                <p>${escapeHtml(t('empty_description', 'No active playback right now. New streams appear here automatically.'))}</p>
+                <small><span class="status-dot"></span>${escapeHtml(t('checking_sessions', 'Checking for sessions...'))}</small>
             </div>
         `;
     }
@@ -215,9 +222,9 @@
                         <path d="M12 1.67c.955 0 1.845 .467 2.39 1.247l.105 .16l8.114 13.548a2.914 2.914 0 0 1 -2.307 4.363l-.195 .008h-16.225a2.914 2.914 0 0 1 -2.582 -4.2l.099 -.185l8.11 -13.538a2.914 2.914 0 0 1 2.491 -1.403zm.01 13.33l-.127 .007a1 1 0 0 0 0 1.986l.117 .007l.127 -.007a1 1 0 0 0 0 -1.986l-.117 -.007zm-.01 -7a1 1 0 0 0 -.993 .883l-.007 .117v4l.007 .117a1 1 0 0 0 1.986 0l.007 -.117v-4l-.007 -.117a1 1 0 0 0 -.993 -.883z"></path>
                     </svg>
                 </div>
-                <h2>Could not load sessions</h2>
-                <p>Jellyfin did not answer this request. Jellydash will keep trying automatically.</p>
-                <small><span class="status-dot"></span>waiting for Jellyfin...</small>
+                <h2>${escapeHtml(t('load_error', 'Could not load sessions'))}</h2>
+                <p>${escapeHtml(t('load_error_description', 'Jellyfin did not answer this request. Jellydash will keep trying automatically.'))}</p>
+                <small><span class="status-dot"></span>${escapeHtml(t('waiting_jellyfin', 'waiting for Jellyfin...'))}</small>
             </div>
         `;
     }
@@ -447,17 +454,23 @@
         const activeStreams = Number(stats.active_streams || 0);
         const activeUsers = Number(stats.active_users || 0);
 
-        label.textContent = activeStreams > 0
-            ? activeStreams + ' ' + (activeStreams === 1 ? 'stream' : 'streams')
-                + ' - ' + activeUsers + ' ' + (activeUsers === 1 ? 'user' : 'users')
-            : 'No active sessions';
+        if (activeStreams > 0) {
+            const streams = i18n?.t('now_playing.stream_count', { count: activeStreams })
+                ?? activeStreams + ' ' + (activeStreams === 1 ? 'stream' : 'streams');
+            const users = t('user_count', activeUsers + (activeUsers === 1 ? ' user' : ' users'), { count: activeUsers });
+            label.textContent = t('header_summary', streams + ' - ' + users, { streams, users });
+        } else {
+            label.textContent = i18n?.t('now_playing.no_active_sessions') ?? 'No active sessions';
+        }
         dot.classList.toggle('is-live', activeStreams > 0);
         dot.classList.toggle('is-idle', activeStreams === 0);
         dot.classList.remove('is-stale');
         root.classList.remove('is-stale');
 
-        setText('[data-nav-count]', activeStreams);
-        setText('[data-stat="watch_today"]', stats.watch_today_available === false ? 'Unavailable' : (stats.watch_today || 'Unavailable'));
+        setText('[data-nav-count]', number(activeStreams));
+        const unavailable = t('unavailable', 'Unavailable');
+        setText('[data-stat="watch_today"]', stats.display?.watchToday
+            ?? (stats.watch_today_available === false ? unavailable : (stats.watch_today || unavailable)));
 
         const collectionStatus = document.querySelector('[data-collection-status]');
         if (collectionStatus) {
@@ -465,8 +478,8 @@
             const metadataUnavailable = stats.metadata_available === false;
             collectionStatus.hidden = !degraded && !metadataUnavailable;
             collectionStatus.textContent = degraded
-                ? 'Playback history collection is delayed.'
-                : (metadataUnavailable ? 'Some playback details are unavailable.' : '');
+                ? t('collection_delayed', 'Playback history collection is delayed.')
+                : (metadataUnavailable ? t('metadata_unavailable', 'Some playback details are unavailable.') : '');
         }
 
         const bandwidthBlock = document.querySelector('[data-stat-block="bandwidth"]');
@@ -474,19 +487,19 @@
 
         if (activeStreams > 0) {
             if (bandwidthBlock) {
-                bandwidthBlock.innerHTML = `<span>${escapeHtml(stats.bandwidth_mbps || '0.0')}</span><small>Mbps</small>`;
+                bandwidthBlock.innerHTML = `<span>${escapeHtml(stats.display?.bandwidth ?? (stats.bandwidth_mbps || '0.0'))}</span><small>Mbps</small>`;
             }
             if (transcodeBlock) {
-                transcodeBlock.innerHTML = `<span>${Number(stats.transcodes || 0)}</span><small>/ ${activeStreams}</small>`;
+                transcodeBlock.innerHTML = `<span>${escapeHtml(number(Number(stats.transcodes || 0)))}</span><small>/ ${escapeHtml(number(activeStreams))}</small>`;
             }
             return;
         }
 
         if (bandwidthBlock) {
-            bandwidthBlock.innerHTML = '<span class="stat-placeholder">Idle</span>';
+            bandwidthBlock.innerHTML = `<span class="stat-placeholder">${escapeHtml(t('idle', 'Idle'))}</span>`;
         }
         if (transcodeBlock) {
-            transcodeBlock.innerHTML = '<span class="stat-placeholder">None</span>';
+            transcodeBlock.innerHTML = `<span class="stat-placeholder">${escapeHtml(t('none', 'None'))}</span>`;
         }
     }
 
@@ -495,13 +508,16 @@
         if (expired) {
             if (authRendered) return;
             authRendered = true;
+            if (!hasLoaded) {
+                root.replaceChildren();
+            }
             root.classList.add('is-stale');
             dot.classList.remove('is-live', 'is-idle');
             dot.classList.add('is-stale');
-            label.textContent = 'Session expired. ';
+            label.textContent = t('session_expired', 'Session expired.') + ' ';
             const link = document.createElement('a');
             link.href = '/login';
-            link.textContent = 'Sign in again';
+            link.textContent = t('sign_in_again', 'Sign in again');
             label.appendChild(link);
             setText('[data-nav-count]', '-');
             return;
@@ -510,13 +526,15 @@
             root.classList.add('is-stale');
             dot.classList.remove('is-live', 'is-idle');
             dot.classList.add('is-stale');
-            label.textContent = 'Updates paused' + (lastSuccessfulRefresh ? ' since ' + lastSuccessfulRefresh : '') + '.';
+            label.textContent = lastSuccessfulRefresh
+                ? t('updates_paused_since', 'Updates paused since ' + lastSuccessfulRefresh + '.', { time: lastSuccessfulRefresh })
+                : t('updates_paused', 'Updates paused.');
             setText('[data-nav-count]', '-');
             return;
         }
 
         root.innerHTML = errorState();
-        label.textContent = 'Could not load sessions';
+        label.textContent = t('load_error', 'Could not load sessions');
         dot.classList.remove('is-live');
         dot.classList.add('is-idle');
         setText('[data-nav-count]', '-');
@@ -524,7 +542,7 @@
         ['bandwidth', 'transcoding'].forEach((name) => {
             const block = document.querySelector(`[data-stat-block="${name}"]`);
             if (block) {
-                block.innerHTML = '<span class="stat-placeholder">Unavailable</span>';
+                block.innerHTML = `<span class="stat-placeholder">${escapeHtml(t('unavailable', 'Unavailable'))}</span>`;
             }
         });
     }
@@ -547,8 +565,11 @@
         const timer = window.setTimeout ? window.setTimeout(() => controller?.abort(), 8000) : null;
 
         try {
+            const headers = { Accept: 'application/json' };
+            const locale = document.documentElement?.lang;
+            if (locale) headers['X-Jellydash-Locale'] = locale;
             const response = await fetch('/api/now-playing.php', {
-                headers: { Accept: 'application/json' },
+                headers,
                 cache: 'no-store',
                 signal: controller?.signal,
             });
@@ -567,7 +588,7 @@
             updateStats(payload);
             renderStreams(payload);
             hasLoaded = true;
-            lastSuccessfulRefresh = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+            lastSuccessfulRefresh = payload.refreshed_time || new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
 
             window.dispatchEvent(new CustomEvent('jellydash:now-playing', { detail: payload }));
         } catch (error) {

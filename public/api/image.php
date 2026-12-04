@@ -6,6 +6,7 @@ use Dotenv\Dotenv;
 use Mk\Framework\Config;
 use Mk\Framework\Http\ImageContentType;
 use Mk\Framework\Http\UserAvatarResponse;
+use Mk\Framework\I18n\LocalePreference;
 use Mk\Framework\Jellyfin\MovieReplacements;
 use Mk\Framework\Jellyfin\ArtworkResolver;
 use Mk\Framework\Log;
@@ -25,7 +26,7 @@ if (session_status() === PHP_SESSION_ACTIVE) {
     session_write_close();
 }
 
-foreach (['item', 'user', 'type', 'maxWidth', 'kind', 'tag', 'retained', 'direct'] as $field) {
+foreach (['item', 'user', 'type', 'maxWidth', 'kind', 'tag', 'retained', 'direct', 'locale'] as $field) {
     if (isset($_GET[$field]) && !is_string($_GET[$field])) {
         header('Cache-Control: no-store');
         http_response_code(400);
@@ -47,6 +48,7 @@ $movieResolved = false;
 $direct = ($_GET['direct'] ?? '') === '1';
 $retained = ($_GET['retained'] ?? '') === '1';
 $placeholder = null;
+$placeholderLocale = null;
 if (($direct && (!$retained || $type !== 'Primary' || $userId !== ''))
     || ($retained && $userId === '' && !preg_match('/^[A-Za-z0-9_-]{1,64}$/D', $itemId))) {
     header('Cache-Control: no-store');
@@ -81,7 +83,10 @@ if (($_GET['retained'] ?? '') === '1' && $userId === '' && $type === 'Primary'
             exit;
         }
         if (!$direct) {
-            $placeholder = $resolver->placeholder($itemId);
+            $translator = LocalePreference::translator($_GET['locale'] ?? null, useApiHeader: true);
+            $label = $translator->text('artwork.poster_unavailable');
+            $placeholder = $resolver->placeholder($itemId, $label === 'artwork.poster_unavailable' ? 'Poster unavailable' : $label);
+            $placeholderLocale = $translator->locale;
             $target = $resolver->target($itemId, $kind === 'series');
             if ($target !== null) {
                 $itemId = $target;
@@ -101,7 +106,7 @@ if (($_GET['retained'] ?? '') === '1' && $userId === '' && $type === 'Primary'
 
 if ($baseUrl === '' || $token === '') {
     if ($placeholder !== null) {
-        respondPosterPlaceholder($placeholder);
+        respondPosterPlaceholder($placeholder, $placeholderLocale);
     }
     http_response_code(404);
     exit;
@@ -213,16 +218,17 @@ foreach ($fallbackTypes as $imageType) {
 }
 
 if ($placeholder !== null) {
-    respondPosterPlaceholder($placeholder);
+    respondPosterPlaceholder($placeholder, $placeholderLocale);
 }
 header('Cache-Control: no-store');
 http_response_code(404);
 
-function respondPosterPlaceholder(string $body): never
+function respondPosterPlaceholder(string $body, ?string $locale): never
 {
     header('Content-Type: image/svg+xml; charset=utf-8');
+    if ($locale !== null) header('Content-Language: ' . $locale);
     header('Cache-Control: private, no-cache');
-    header('Vary: Cookie');
+    header('Vary: Cookie, X-Jellydash-Locale');
     header('X-Content-Type-Options: nosniff');
     $etag = '"' . hash('sha256', $body) . '"';
     header('ETag: ' . $etag);

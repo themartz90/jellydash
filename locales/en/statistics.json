@@ -1,0 +1,877 @@
+[
+  {
+    "key": "statistics.title",
+    "params": {},
+    "text": "Statistics"
+  },
+  {
+    "key": "statistics.views",
+    "params": {},
+    "text": "Statistics views"
+  },
+  {
+    "key": "statistics.overview",
+    "params": {},
+    "text": "Overview"
+  },
+  {
+    "key": "statistics.monthly_recap",
+    "params": {},
+    "text": "Monthly recap"
+  },
+  {
+    "key": "statistics.range",
+    "params": {},
+    "text": "Statistics range"
+  },
+  {
+    "key": "statistics.drilldown_help",
+    "params": {},
+    "text": "Select a linked figure, chart bar or breakdown to view matching plays in History."
+  },
+  {
+    "key": "statistics.trending_media",
+    "params": {},
+    "text": "Trending media"
+  },
+  {
+    "key": "statistics.trending",
+    "params": {},
+    "text": "Trending"
+  },
+  {
+    "key": "statistics.most_viewers",
+    "params": {},
+    "text": "Most viewers this period"
+  },
+  {
+    "key": "statistics.most_watched",
+    "params": {},
+    "text": "Most Watched"
+  },
+  {
+    "key": "statistics.ranked_plays",
+    "params": {},
+    "text": "Ranked by total plays"
+  },
+  {
+    "key": "statistics.tv_shows",
+    "params": {},
+    "text": "TV Shows"
+  },
+  {
+    "key": "statistics.movies",
+    "params": {},
+    "text": "Movies"
+  },
+  {
+    "key": "statistics.key_metrics",
+    "params": {},
+    "text": "Key playback metrics"
+  },
+  {
+    "key": "statistics.viewing_activity",
+    "params": {},
+    "text": "Viewing activity"
+  },
+  {
+    "key": "statistics.watch_and_viewers",
+    "params": {},
+    "text": "Watch time and viewers"
+  },
+  {
+    "key": "statistics.watch_over_time",
+    "params": {},
+    "text": "Watch time over time"
+  },
+  {
+    "key": "statistics.watch_trend",
+    "params": {},
+    "text": "Watch time trend"
+  },
+  {
+    "key": "statistics.top_users",
+    "params": {},
+    "text": "Top Users"
+  },
+  {
+    "key": "statistics.by_watch_time",
+    "params": {},
+    "text": "by watch time"
+  },
+  {
+    "key": "statistics.no_user_history",
+    "params": {},
+    "text": "No user history in this range."
+  },
+  {
+    "key": "statistics.transcoding",
+    "params": {},
+    "text": "Transcoding"
+  },
+  {
+    "key": "statistics.transcoding_subtitle",
+    "params": {},
+    "text": "Directness - codecs - reasons"
+  },
+  {
+    "key": "statistics.playback_methods",
+    "params": {},
+    "text": "Playback methods"
+  },
+  {
+    "key": "statistics.session_share",
+    "params": {},
+    "text": "Share of sessions"
+  },
+  {
+    "key": "statistics.direct",
+    "params": {},
+    "text": "Direct"
+  },
+  {
+    "key": "statistics.codec_usage",
+    "params": {},
+    "text": "Codec Usage"
+  },
+  {
+    "key": "statistics.source_video",
+    "params": {},
+    "text": "source video"
+  },
+  {
+    "key": "statistics.codec_empty",
+    "params": {},
+    "text": "Codec data will appear as new playback sessions are logged."
+  },
+  {
+    "key": "statistics.transcode_reasons",
+    "params": {},
+    "text": "Transcoding Reasons"
+  },
+  {
+    "key": "statistics.reason_share",
+    "params": {},
+    "text": "share of logged reasons"
+  },
+  {
+    "key": "statistics.reason_empty",
+    "params": {},
+    "text": "Reason data will appear for newly logged transcodes."
+  },
+  {
+    "key": "statistics.clients",
+    "params": {},
+    "text": "Clients"
+  },
+  {
+    "key": "statistics.client_subtitle",
+    "params": {},
+    "text": "Sessions, transcoding and watch time by client"
+  },
+  {
+    "key": "statistics.client_breakdown",
+    "params": {},
+    "text": "Client Breakdown"
+  },
+  {
+    "key": "statistics.sessions_by_client",
+    "params": {},
+    "text": "sessions by client"
+  },
+  {
+    "key": "statistics.sessions",
+    "params": {},
+    "text": "Sessions"
+  },
+  {
+    "key": "statistics.no_clients",
+    "params": {},
+    "text": "No clients in this range."
+  },
+  {
+    "key": "statistics.popular_clients",
+    "params": {},
+    "text": "Most Popular Clients"
+  },
+  {
+    "key": "statistics.ranked_sessions",
+    "params": {},
+    "text": "ranked by sessions"
+  },
+  {
+    "key": "statistics.no_client_sessions",
+    "params": {},
+    "text": "No client sessions in this range."
+  },
+  {
+    "key": "statistics.transcode_by_client",
+    "params": {},
+    "text": "Transcoding by Client"
+  },
+  {
+    "key": "statistics.direct_vs_transcode",
+    "params": {},
+    "text": "direct vs transcode"
+  },
+  {
+    "key": "statistics.transcode",
+    "params": {},
+    "text": "Transcode"
+  },
+  {
+    "key": "statistics.client_usage",
+    "params": {},
+    "text": "Client Usage"
+  },
+  {
+    "key": "statistics.watch_per_client",
+    "params": {},
+    "text": "watch time per client"
+  },
+  {
+    "key": "statistics.no_client_usage",
+    "params": {},
+    "text": "No client usage in this range."
+  },
+  {
+    "key": "statistics.devices",
+    "params": {},
+    "text": "Devices"
+  },
+  {
+    "key": "statistics.devices_subtitle",
+    "params": {},
+    "text": "Registered Jellyfin clients - last activity"
+  },
+  {
+    "key": "statistics.manage_devices",
+    "params": {},
+    "text": "Manage devices in Jellyfin"
+  },
+  {
+    "key": "statistics.manage_jellyfin",
+    "params": {},
+    "text": "Manage in Jellyfin"
+  },
+  {
+    "key": "statistics.device_activity",
+    "params": {},
+    "text": "Jellyfin device activity"
+  },
+  {
+    "key": "statistics.registered_clients",
+    "params": {},
+    "text": "Registered clients"
+  },
+  {
+    "key": "statistics.seen_period",
+    "params": {},
+    "text": "Seen in this period"
+  },
+  {
+    "key": "statistics.active_now",
+    "params": {},
+    "text": "Active now"
+  },
+  {
+    "key": "statistics.recent_six",
+    "params": {},
+    "text": "Showing the 6 most recently active devices."
+  },
+  {
+    "key": "statistics.users",
+    "params": {},
+    "text": "Users"
+  },
+  {
+    "key": "statistics.users_subtitle",
+    "params": {},
+    "text": "Watch time - plays - average per play"
+  },
+  {
+    "key": "statistics.user_statistics",
+    "params": {},
+    "text": "User statistics"
+  },
+  {
+    "key": "statistics.user",
+    "params": {},
+    "text": "User"
+  },
+  {
+    "key": "statistics.watch_time",
+    "params": {},
+    "text": "Watch Time"
+  },
+  {
+    "key": "statistics.plays",
+    "params": {},
+    "text": "Plays"
+  },
+  {
+    "key": "statistics.average_play",
+    "params": {},
+    "text": "Avg / Play"
+  },
+  {
+    "key": "statistics.share",
+    "params": {},
+    "text": "Share"
+  },
+  {
+    "key": "statistics.no_user_statistics",
+    "params": {},
+    "text": "No user statistics in this range."
+  },
+  {
+    "key": "statistics.set_default",
+    "params": {
+      "range": "text"
+    },
+    "text": "Use {range} as the default Statistics view",
+    "note": "Accessible label for saving the selected range as default."
+  },
+  {
+    "key": "statistics.value_history",
+    "params": {
+      "label": "text",
+      "value": "text"
+    },
+    "text": "{label}: {value}. View plays in History",
+    "note": "Accessible label of a linked statistics value."
+  },
+  {
+    "key": "statistics.transcoded_history",
+    "params": {
+      "label": "text",
+      "value": "text"
+    },
+    "text": "{label}: {value}. View transcoded plays in History",
+    "note": "Accessible label of a transcode-rate link."
+  },
+  {
+    "key": "statistics.watch_history",
+    "params": {
+      "name": "text",
+      "watch": "text"
+    },
+    "text": "{name}: {watch} watch time. View plays in History",
+    "note": "Accessible link for a named user or client."
+  },
+  {
+    "key": "statistics.share_history",
+    "params": {
+      "label": "text",
+      "percent": "text"
+    },
+    "text": "{label}: {percent} of sessions. View plays in History",
+    "note": "Accessible link for a share of playback sessions."
+  },
+  {
+    "key": "statistics.codec_history",
+    "params": {
+      "codec": "text",
+      "percent": "text"
+    },
+    "text": "Source video codec {codec}: {percent}. View matching plays in History",
+    "note": "Accessible link for a source video codec."
+  },
+  {
+    "key": "statistics.reason_history",
+    "params": {
+      "reason": "text",
+      "percent": "text"
+    },
+    "text": "Transcoding reason {reason}: {percent} of logged reasons. View matching plays in History",
+    "note": "Accessible link for a transcoding reason."
+  },
+  {
+    "key": "statistics.all_client_history",
+    "params": {
+      "client": "text"
+    },
+    "text": "View all {client} sessions in History",
+    "note": "Accessible drilldown for a client."
+  },
+  {
+    "key": "statistics.unknown_device",
+    "params": {},
+    "text": "Unknown device"
+  },
+  {
+    "key": "statistics.unknown_client",
+    "params": {},
+    "text": "Unknown client"
+  },
+  {
+    "key": "statistics.unknown_user",
+    "params": {},
+    "text": "Unknown user"
+  },
+  {
+    "key": "statistics.last_seen_unknown",
+    "params": {},
+    "text": "Last seen unknown"
+  },
+  {
+    "key": "statistics.no_devices_period",
+    "params": {},
+    "text": "No devices were seen in this period."
+  },
+  {
+    "key": "statistics.no_devices_registered",
+    "params": {},
+    "text": "Jellyfin has not reported any registered devices yet."
+  },
+  {
+    "key": "statistics.range_week",
+    "params": {},
+    "text": "7 days"
+  },
+  {
+    "key": "statistics.range_month",
+    "params": {},
+    "text": "30 days"
+  },
+  {
+    "key": "statistics.range_year",
+    "params": {},
+    "text": "12 months"
+  },
+  {
+    "key": "statistics.range_all",
+    "params": {},
+    "text": "All time"
+  },
+  {
+    "key": "statistics.range_week_sub",
+    "params": {},
+    "text": "Last 7 days"
+  },
+  {
+    "key": "statistics.range_month_sub",
+    "params": {},
+    "text": "Last 30 days"
+  },
+  {
+    "key": "statistics.range_year_sub",
+    "params": {},
+    "text": "Last 12 months"
+  },
+  {
+    "key": "statistics.range_all_sub",
+    "params": {},
+    "text": "All recorded history"
+  },
+  {
+    "key": "statistics.lifetime_sessions",
+    "params": {},
+    "text": "lifetime sessions"
+  },
+  {
+    "key": "statistics.lifetime_total",
+    "params": {},
+    "text": "lifetime total"
+  },
+  {
+    "key": "statistics.no_activity_period",
+    "params": {},
+    "text": "no activity this period"
+  },
+  {
+    "key": "statistics.new_period",
+    "params": {},
+    "text": "new this period"
+  },
+  {
+    "key": "statistics.lifetime_mix",
+    "params": {},
+    "text": "lifetime mix"
+  },
+  {
+    "key": "statistics.no_previous",
+    "params": {},
+    "text": "no previous data"
+  },
+  {
+    "key": "statistics.unchanged",
+    "params": {},
+    "text": "unchanged"
+  },
+  {
+    "key": "statistics.relative_minutes",
+    "params": {
+      "count": "number"
+    },
+    "text": "{count}m ago",
+    "note": "Time since a Jellyfin device was last active."
+  },
+  {
+    "key": "statistics.relative_hours",
+    "params": {
+      "count": "number"
+    },
+    "text": "{count}h ago",
+    "note": "Time since a Jellyfin device was last active."
+  },
+  {
+    "key": "statistics.relative_days",
+    "params": {
+      "count": "number"
+    },
+    "text": "{count}d ago",
+    "note": "Time since a Jellyfin device was last active."
+  },
+  {
+    "key": "statistics.versus_previous",
+    "params": {
+      "change": "text",
+      "period": "text"
+    },
+    "text": "{change}% vs previous {period}",
+    "note": "KPI percentage difference versus previous period."
+  },
+  {
+    "key": "statistics.points_previous",
+    "params": {
+      "change": "text"
+    },
+    "text": "{change} pts vs previous",
+    "note": "KPI percentage-point change versus the previous period."
+  },
+  {
+    "key": "statistics.total_watch_time",
+    "params": {},
+    "text": "Total Watch Time"
+  },
+  {
+    "key": "statistics.estimated_watch_time",
+    "params": {},
+    "text": "Estimated Watch Time"
+  },
+  {
+    "key": "statistics.total_plays",
+    "params": {},
+    "text": "Total Plays"
+  },
+  {
+    "key": "statistics.viewers",
+    "params": {},
+    "text": "Viewers"
+  },
+  {
+    "key": "statistics.transcode_rate",
+    "params": {},
+    "text": "Transcode Rate"
+  },
+  {
+    "key": "statistics.other_codecs",
+    "params": {},
+    "text": "Other codecs"
+  },
+  {
+    "key": "statistics.other_reasons",
+    "params": {},
+    "text": "Other reasons"
+  },
+  {
+    "key": "statistics.other",
+    "params": {},
+    "text": "Other"
+  },
+  {
+    "key": "statistics.no_session_data",
+    "params": {},
+    "text": "no session data"
+  },
+  {
+    "key": "statistics.no_transcodes",
+    "params": {},
+    "text": "no transcodes"
+  },
+  {
+    "key": "statistics.trend_week",
+    "params": {},
+    "text": "by day - last 7 days"
+  },
+  {
+    "key": "statistics.trend_month",
+    "params": {},
+    "text": "by day - last 30 days"
+  },
+  {
+    "key": "statistics.trend_year",
+    "params": {},
+    "text": "by month - last 12 months"
+  },
+  {
+    "key": "statistics.trend_all",
+    "params": {},
+    "text": "by year - all time"
+  },
+  {
+    "key": "statistics.device_just_now",
+    "params": {},
+    "text": "Just now"
+  },
+  {
+    "key": "statistics.device_yesterday",
+    "params": {},
+    "text": "Yesterday"
+  },
+  {
+    "key": "statistics.last_activity_unavailable",
+    "params": {},
+    "text": "Last activity unavailable"
+  },
+  {
+    "key": "statistics.range_all_libraries",
+    "params": {
+      "range": "text"
+    },
+    "text": "{range} - all libraries",
+    "note": "Statistics subtitle. Range is a formatted date range or all-time label."
+  },
+  {
+    "key": "statistics.codec_coverage",
+    "params": {
+      "covered": "number",
+      "total": "number"
+    },
+    "note": "Source codec metadata coverage.",
+    "forms": {
+      "one": "{covered} of {total} session with codec data",
+      "other": "{covered} of {total} sessions with codec data"
+    },
+    "plural": "total"
+  },
+  {
+    "key": "statistics.reason_coverage",
+    "params": {
+      "covered": "number",
+      "total": "number"
+    },
+    "note": "Transcodes with recorded reason metadata.",
+    "forms": {
+      "one": "{covered} of {total} transcode with reason data",
+      "other": "{covered} of {total} transcodes with reason data"
+    },
+    "plural": "total"
+  },
+  {
+    "key": "statistics.transcoded_percent",
+    "params": {
+      "percent": "number"
+    },
+    "text": "{percent}% transcoded",
+    "note": "Percentage of a client’s sessions that were transcoded."
+  },
+  {
+    "key": "statistics.rank_counts",
+    "params": {
+      "plays": "text",
+      "viewers": "text"
+    },
+    "text": "{plays} · {viewers}",
+    "note": "Most watched title metadata; both count phrases are independently pluralized."
+  },
+  {
+    "key": "statistics.viewer_count",
+    "params": {
+      "count": "number"
+    },
+    "plural": "count",
+    "forms": {
+      "one": "{count} viewer",
+      "other": "{count} viewers"
+    },
+    "note": "Distinct viewers of a title."
+  },
+  {
+    "key": "statistics.session_count",
+    "params": {
+      "count": "number"
+    },
+    "plural": "count",
+    "forms": {
+      "one": "{count} session",
+      "other": "{count} sessions"
+    },
+    "note": "Number of playback sessions."
+  },
+  {
+    "key": "statistics.unique_viewers_count",
+    "params": {
+      "count": "number"
+    },
+    "plural": "count",
+    "forms": {
+      "one": "{count} unique viewer",
+      "other": "{count} unique viewers"
+    },
+    "note": "Number of distinct viewers in the selected period."
+  },
+  {
+    "key": "statistics.movie_recovery_notice",
+    "params": {
+      "count": "number"
+    },
+    "plural": "count",
+    "forms": {
+      "one": "{count} removed movie has a possible replacement. Review it in Settings.",
+      "other": "{count} removed movies have possible replacements. Review them in Settings."
+    },
+    "note": "Shared History and Statistics notice about possible replacements for removed movies."
+  },
+  {
+    "key": "statistics.viewing_period",
+    "params": {},
+    "text": "Viewing period"
+  },
+  {
+    "key": "statistics.default_view",
+    "params": {},
+    "text": "Default view"
+  },
+  {
+    "key": "statistics.make_default",
+    "params": {},
+    "text": "Make default"
+  },
+  {
+    "key": "statistics.view_plays",
+    "params": {},
+    "text": "View plays"
+  },
+  {
+    "key": "statistics.estimated",
+    "params": {},
+    "text": "estimated"
+  },
+  {
+    "key": "statistics.live_playback",
+    "params": {},
+    "text": "Live playback"
+  },
+  {
+    "key": "statistics.watch_total_link",
+    "params": {
+      "label": "text",
+      "value": "text"
+    },
+    "text": "{label}: {value}. View contributing plays in History",
+    "note": "Accessible label of the total watch-time link."
+  },
+  {
+    "key": "statistics.trend_link",
+    "params": {
+      "period": "text",
+      "value": "text"
+    },
+    "text": "{period}: {value}. View plays in History",
+    "note": "Accessible trend chart link."
+  },
+  {
+    "key": "statistics.client_sessions_link",
+    "params": {
+      "name": "text",
+      "sessions": "text"
+    },
+    "text": "{name}: {sessions}. View plays in History",
+    "note": "Accessible link; sessions is a complete localized count phrase."
+  },
+  {
+    "key": "statistics.method_percent_link",
+    "params": {
+      "name": "text",
+      "method": "text",
+      "percent": "text"
+    },
+    "text": "{name}: {method} {percent}. View plays in History",
+    "note": "Accessible link for a client playback method and its percentage."
+  },
+  {
+    "key": "statistics.method_percent",
+    "params": {
+      "method": "text",
+      "percent": "text"
+    },
+    "text": "{method} {percent}",
+    "note": "Client playback method and percentage."
+  },
+  {
+    "key": "statistics.user_table_link",
+    "params": {
+      "user": "text",
+      "watch": "text",
+      "plays": "text",
+      "average": "text",
+      "share": "text"
+    },
+    "text": "{user}: {watch} watch time, {plays}, {average} average per play, {share} of watch time. View plays in History",
+    "note": "Accessible row link; plays is an independently pluralized count phrase."
+  },
+  {
+    "key": "statistics.total_watch_share",
+    "params": {
+      "share": "text"
+    },
+    "text": "{share} of total watch time",
+    "note": "Screen-reader label for the share bar."
+  },
+  {
+    "key": "statistics.source_coverage",
+    "params": {
+      "coverage": "text"
+    },
+    "text": "source video · {coverage}",
+    "note": "Codec card subtitle and coverage."
+  },
+  {
+    "key": "statistics.reason_coverage_label",
+    "params": {
+      "coverage": "text"
+    },
+    "text": "share of logged reasons · {coverage}",
+    "note": "Transcoding reason card subtitle and coverage."
+  },
+  {
+    "key": "statistics.watch_total_text",
+    "params": {
+      "duration": "text"
+    },
+    "text": "{duration} · View plays",
+    "note": "Visible total watch-time link."
+  },
+  {
+    "key": "statistics.watch_total_estimated_text",
+    "params": {
+      "duration": "text"
+    },
+    "text": "{duration} estimated · View plays",
+    "note": "Visible estimated total watch-time link."
+  },
+  {
+    "key": "statistics.sessions_label_value",
+    "params": {
+      "count": "text"
+    },
+    "text": "Sessions: {count}",
+    "note": "Already formatted count displayed with a label."
+  },
+  {
+    "key": "statistics.plays_label_value",
+    "params": {
+      "count": "text"
+    },
+    "text": "Plays: {count}",
+    "note": "Already formatted count displayed with a label."
+  },
+  {
+    "key": "statistics.devices_load_error",
+    "params": {},
+    "text": "Could not load Jellyfin devices.",
+    "note": "Safe error message when the Jellyfin device activity endpoint fails."
+  }
+]

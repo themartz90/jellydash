@@ -42,7 +42,7 @@ final class PlaybackReportingParser
     {
         $handle = fopen($path, 'rb');
         if ($handle === false) {
-            throw new ImportValidationException('Could not read the Playback Reporting file.');
+            throw new ImportValidationException('Could not read the Playback Reporting file.', messageKey: 'history.plugin_file_unreadable');
         }
 
         try {
@@ -69,11 +69,11 @@ final class PlaybackReportingParser
     public function iterateSqliteFile(string $path): \Generator
     {
         if (!class_exists(\SQLite3::class)) {
-            throw new ImportValidationException('The PHP sqlite3 extension is required to import a Playback Reporting database.');
+            throw new ImportValidationException('The PHP sqlite3 extension is required to import a Playback Reporting database.', messageKey: 'history.plugin_sqlite_required');
         }
 
         if (!is_file($path) || !is_readable($path)) {
-            throw new ImportValidationException('Playback Reporting database file is not readable.');
+            throw new ImportValidationException('Playback Reporting database file is not readable.', messageKey: 'history.plugin_database_unreadable');
         }
 
         $sqlite = new \SQLite3($path, SQLITE3_OPEN_READONLY);
@@ -82,7 +82,7 @@ final class PlaybackReportingParser
         try {
             $table = $sqlite->querySingle("SELECT name FROM sqlite_master WHERE type = 'table' AND name = 'PlaybackActivity'");
             if ($table !== 'PlaybackActivity') {
-                throw new ImportValidationException('This SQLite file has no PlaybackActivity table.');
+                throw new ImportValidationException('This SQLite file has no PlaybackActivity table.', messageKey: 'history.plugin_missing_table');
             }
 
             $hasPauseDuration = false;
@@ -103,7 +103,7 @@ final class PlaybackReportingParser
 
             $result = $sqlite->query('SELECT ' . $columns . ' FROM PlaybackActivity ORDER BY DateCreated');
             if ($result === false) {
-                throw new \RuntimeException('Could not read PlaybackActivity from the SQLite file.');
+                throw new ImportValidationException('Could not read PlaybackActivity from the SQLite file.', messageKey: 'history.plugin_database_unreadable');
             }
 
             while ($row = $result->fetchArray(SQLITE3_NUM)) {
@@ -466,7 +466,8 @@ final class PlaybackReportingParser
 
         if (mb_strlen($value, 'UTF-8') > PlayHistoryRepository::MAX_METADATA_CHARACTERS) {
             throw new ImportValidationException('A Playback Reporting ' . $field . ' exceeds the History limit of '
-                . PlayHistoryRepository::MAX_METADATA_CHARACTERS . ' characters.');
+                . PlayHistoryRepository::MAX_METADATA_CHARACTERS . ' characters.', messageKey: 'history.plugin_metadata_limit',
+                messageParams: ['field' => $field, 'limit' => PlayHistoryRepository::MAX_METADATA_CHARACTERS]);
         }
 
         return $value;

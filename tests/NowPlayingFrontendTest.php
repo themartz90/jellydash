@@ -46,7 +46,7 @@ final class NowPlayingFrontendTest extends TestCase
         $this->assertIsString($nowPlaying);
         $this->assertIsString($navCount);
         $this->assertIsString($shell);
-        $this->assertStringContainsString("setText('[data-nav-count]', activeStreams)", $nowPlaying);
+        $this->assertStringContainsString("setText('[data-nav-count]', number(activeStreams))", $nowPlaying);
         $this->assertStringContainsString("document.querySelector('[data-now-playing-root]')", $navCount);
         $this->assertStringContainsString('Do not start a second', $navCount);
         $this->assertStringContainsString('nav-count.js?v={{ asset_revision }}', $shell);
@@ -59,8 +59,8 @@ final class NowPlayingFrontendTest extends TestCase
 
         $this->assertIsString($template);
         $this->assertIsString($script);
-        $this->assertStringContainsString("streams|length == 1 ? 'stream' : 'streams'", $template);
-        $this->assertStringContainsString("activeStreams === 1 ? 'stream' : 'streams'", $script);
+        $this->assertStringContainsString("t('now_playing.stream_count', {count: active})", $template);
+        $this->assertStringContainsString("t('now_playing.stream_count', { count: activeStreams })", $script);
     }
 
     public function testPlaybackTelemetryLivesInTheHeaderInsteadOfTheFooter(): void
@@ -265,8 +265,8 @@ final class NowPlayingFrontendTest extends TestCase
         $this->assertStringContainsString('stream.isTranscode', $template);
         $this->assertStringContainsString('data-diagnostics-open', $template);
         $this->assertStringContainsString('data-diagnostics-overlay', $template);
-        $this->assertStringContainsString('stream.sourceMediaLabel', $template);
-        $this->assertStringContainsString('stream.outputMediaLabel', $template);
+        $this->assertStringContainsString('display.sourceMediaLabel', $template);
+        $this->assertStringContainsString('display.outputMediaLabel', $template);
         $this->assertStringContainsString('function transcodeDetails(stream)', $script);
         $this->assertStringContainsString('function transcodeDiagnostics(stream)', $script);
         $this->assertStringContainsString('.stream-diagnostics-overlay', $stylesheet);

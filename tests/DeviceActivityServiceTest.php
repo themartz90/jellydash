@@ -17,6 +17,27 @@ final class DeviceActivityServiceTest extends TestCase
         $this->now = new \DateTimeImmutable('2026-08-19T12:00:00Z');
     }
 
+    public function testCzechDeviceAgesUseCivilDayBoundariesAcrossDst(): void
+    {
+        if (!\Mk\Framework\I18n\LocaleRegistry::localizationAvailable()) {
+            self::markTestSkipped('Czech formatting requires native ICU.');
+        }
+        $zone = new DateTimeZone('Europe/Prague');
+        $now = new DateTimeImmutable('2026-03-30 01:00:00', $zone);
+        $locale = new \Mk\Framework\I18n\Translator(new \Mk\Framework\I18n\Catalog(ROOT_DIR . '/locales'), 'cs', $zone->getName());
+        $payload = $this->service->fromApiPayloads(['Items' => [
+            ['Id' => 'same', 'Name' => 'Unknown device', 'DateLastActivity' => '2026-03-29T22:30:00Z'],
+            ['Id' => 'yesterday', 'DateLastActivity' => '2026-03-29T00:15:00Z'],
+            ['Id' => 'older', 'DateLastActivity' => '2026-03-28T21:30:00Z'],
+        ]], [], 'week', $now, $locale);
+
+        $this->assertSame('Unknown device', $payload['items'][0]['name']);
+        $this->assertSame($locale->text('statistics.relative_minutes', ['count' => 30]), $payload['items'][0]['lastSeen']);
+        $this->assertSame($locale->text('statistics.unknown_device'), $payload['items'][1]['name']);
+        $this->assertSame($locale->text('statistics.device_yesterday'), $payload['items'][1]['lastSeen']);
+        $this->assertSame($locale->text('statistics.relative_days', ['count' => 2]), $payload['items'][2]['lastSeen']);
+    }
+
     public function testPayloadIsAllowlistedSortedAndMarksOnlyPlayingDevicesActive(): void
     {
         $payload = $this->service->fromApiPayloads([

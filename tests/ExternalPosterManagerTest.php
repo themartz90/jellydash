@@ -70,7 +70,7 @@ final class ExternalPosterManagerTest extends TestCase
     public function testSnoozingRotatesTheHundredItemWindowAndIsSharedAcrossManagers(): void
     {
         $this->art->anchor($this->identity);
-        for ($index = 1; $index <= 101; ++$index) {
+        for ($index = 1; $index <= 125; ++$index) {
             $id = sprintf('movie-%03d', $index);
             $this->addItem($id, 'Same title');
             $this->art->externalObserve($id, 0);
@@ -78,13 +78,19 @@ final class ExternalPosterManagerTest extends TestCase
 
         $first = $this->manager->status()['review'][0];
         self::assertSame(100, $first['count']);
+        self::assertCount(100, $first['ids']);
+        self::assertSame(125, $first['totalCount']);
+        self::assertSame('batch_limited', $first['reasonCode']);
         self::assertSame(1, $this->manager->status()['noticeCount']);
         $this->manager->act($first['ids'], $first['fingerprint'], 'snooze');
 
         $otherManager = $this->makeManager();
         $rotated = $otherManager->status()['review'][0];
-        self::assertSame(1, $rotated['count']);
+        self::assertSame(25, $rotated['count']);
+        self::assertSame(25, $rotated['totalCount']);
+        self::assertSame('verify_title', $rotated['reasonCode']);
         self::assertContains('movie-101', $rotated['ids']);
+        self::assertContains('movie-125', $rotated['ids']);
         self::assertNotContains('movie-001', $rotated['ids']);
         $otherManager->act($rotated['ids'], $rotated['fingerprint'], 'snooze');
 

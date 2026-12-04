@@ -125,6 +125,8 @@ final class JellyfinSessionMapper
             $isAudioDirect ? $sourceAudioCodec : ($targetAudioCodec !== '' ? $targetAudioCodec : $sourceAudioCodec),
             $targetContainer !== '' ? $targetContainer : $sourceContainer,
         );
+        $quality = $this->quality($video, $transcoding, $isTranscode);
+        $method = $this->method($playMethod, $transcoding, $isTranscode);
 
         $stream = [
             'id' => $streamId,
@@ -154,10 +156,13 @@ final class JellyfinSessionMapper
                 (string) ($session['UserPrimaryImageTag'] ?? ''),
             ),
             'deviceLine' => trim((string) ($session['DeviceName'] ?? 'Unknown device') . ' - ' . (string) ($session['Client'] ?? 'Unknown client')),
-            'quality' => $this->quality($item, $session, $isTranscode),
+            'quality' => $quality['legacy'],
             'isTranscode' => $isTranscode,
             'isDirect' => in_array($playMethod, ['DirectPlay', 'DirectStream'], true) || !$isTranscode,
-            'methodLabel' => $this->methodLabel($playMethod, $session, $isTranscode),
+            'methodLabel' => match ($method) {
+                'video_transcode' => 'Video Transcode', 'audio_transcode' => 'Audio Transcode',
+                'transcoding' => 'Transcoding', 'remux' => 'Remux', 'direct_stream' => 'Direct Stream', default => 'Direct Play',
+            },
             'isPaused' => $isPaused,
             'playbackRate' => $playbackRate,
             'statusLabel' => $isPaused ? 'Paused' : 'Now Playing',
@@ -182,8 +187,26 @@ final class JellyfinSessionMapper
             'containerPath' => $this->mediaPath($sourceContainer, $targetContainer, $isTranscode),
             'sourceMediaLabel' => $sourceMediaLabel !== '' ? $sourceMediaLabel : 'Source unknown',
             'outputMediaLabel' => $outputMediaLabel !== '' ? $outputMediaLabel : 'Output unknown',
-            'transcodeReasons' => $transcodeReasons,
+            'transcodeReasons' => array_column($transcodeReasons, 'label'),
             'isLive' => $isLive,
+            'displayFacts' => [
+                'method' => $method,
+                'quality' => $quality,
+                'titleMissing' => $type === 'Episode'
+                    ? !isset($item['SeriesName']) && !isset($item['Name'])
+                    : !isset($item['Name']),
+                'userMissing' => !isset($session['UserName']),
+                'deviceMissing' => !isset($session['DeviceName']),
+                'clientMissing' => !isset($session['Client']),
+                'remainingMinutes' => $this->remainingMinutes($positionTicks, $runtimeTicks),
+                'elapsed' => $this->formatTicks($positionTicks),
+                'sourceMissing' => $sourceMediaLabel === '',
+                'outputMissing' => $outputMediaLabel === '',
+                'reasons' => $transcodeReasons,
+                'year' => (string) ($item['ProductionYear'] ?? ''),
+                'genre' => is_array($item['Genres'] ?? null) ? (string) ($item['Genres'][0] ?? '') : '',
+                'durationMinutes' => (int) round($this->ticksToSeconds($runtimeTicks) / 60),
+            ],
         ];
 
         if (in_array($session['_jellydash_theme_classification'] ?? null, [ThemePlaybackClassifier::ORDINARY, ThemePlaybackClassifier::THEME], true)) {
@@ -215,7 +238,13 @@ final class JellyfinSessionMapper
             }
         }
 
-        return $isLive ? array_merge($stream, $this->liveOverrides($item, $positionTicks)) : $stream;
+        if ($isLive) {
+            $live = $this->liveOverrides($item, $positionTicks);
+            $live['displayFacts'] += $stream['displayFacts'];
+            return array_merge($stream, $live);
+        }
+
+        return $stream;
     }
 
     private function validArtworkId(mixed $value): bool
@@ -279,6 +308,13 @@ final class JellyfinSessionMapper
             'runtimeSec' => 0,
             'watchedSec' => $this->ticksToSeconds($positionTicks),
             'backdrop' => $this->liveBackdrop($item, $program),
+            'displayFacts' => [
+                'titleMissing' => $programName === '' && !isset($item['Name']),
+                'channelMissing' => !isset($item['Name']),
+                'liveSubtitle' => implode(' - ', array_filter([$seasonEp, $episodeTitle], static fn (string $part): bool => $part !== '')),
+                'liveChannel' => $channelName,
+                'remainingMinutes' => $start > 0 && $end > $start ? max(0, (int) ceil(($end - $now) / 60)) : null,
+            ],
         ];
     }
 
@@ -405,60 +441,60 @@ final class JellyfinSessionMapper
     }
 
     /**
-     * @param array<string, mixed> $item
-     * @param array<string, mixed> $session
+     * @param array<string, mixed> $video
+     * @return array{legacy: string, source: string, sourceMissing: bool, codec: string, target: string, suffix: string}
      */
-    private function quality(array $item, array $session, bool $isTranscode): string
+    private function quality(array $video, mixed $transcoding, bool $isTranscode): array
     {
-        $video = $this->videoStream($item);
         $source = $this->sourceVideoLabel($video);
-
-        if ($isTranscode) {
-            $transcoding = $session['TranscodingInfo'] ?? [];
-            if (!is_array($transcoding)) {
-                return $source . ' | Transcoding';
-            }
-
-            $isVideoDirect = filter_var($transcoding['IsVideoDirect'] ?? false, FILTER_VALIDATE_BOOL);
-            $isAudioDirect = filter_var($transcoding['IsAudioDirect'] ?? true, FILTER_VALIDATE_BOOL);
-
-            if ($isVideoDirect) {
-                return $source;
-            }
-
+        $target = $suffix = '';
+        $legacy = $source;
+        if ($isTranscode && !is_array($transcoding)) {
+            $suffix = 'transcoding';
+            $legacy .= ' | Transcoding';
+        } elseif ($isTranscode && !filter_var($transcoding['IsVideoDirect'] ?? false, FILTER_VALIDATE_BOOL)) {
             $target = $this->targetVideoLabel($transcoding);
-            return $target !== '' && $target !== $source ? $source . ' -> ' . $target : $source . ' | Video transcode';
+            if ($target !== '' && $target !== $source) {
+                $legacy .= ' -> ' . $target;
+            } else {
+                $target = '';
+                $suffix = 'video_transcode';
+                $legacy .= ' | Video transcode';
+            }
         }
 
-        return $source;
+        return [
+            'legacy' => $legacy,
+            'source' => $source,
+            'sourceMissing' => trim((string) ($video['DisplayTitle'] ?? '')) === '' && $this->intValue($video['Height'] ?? 0) <= 0,
+            'codec' => strtoupper((string) ($video['Codec'] ?? '')),
+            'target' => $target,
+            'suffix' => $suffix,
+        ];
     }
 
-    /**
-     * @param array<string, mixed> $session
-     */
-    private function methodLabel(string $playMethod, array $session, bool $isTranscode): string
+    private function method(string $playMethod, mixed $transcoding, bool $isTranscode): string
     {
         if (!$isTranscode) {
-            return $playMethod === 'DirectStream' ? 'Direct Stream' : 'Direct Play';
+            return $playMethod === 'DirectStream' ? 'direct_stream' : 'direct_play';
         }
 
-        $transcoding = $session['TranscodingInfo'] ?? [];
         if (!is_array($transcoding)) {
-            return 'Transcoding';
+            return 'transcoding';
         }
 
         $isVideoDirect = filter_var($transcoding['IsVideoDirect'] ?? false, FILTER_VALIDATE_BOOL);
         $isAudioDirect = filter_var($transcoding['IsAudioDirect'] ?? true, FILTER_VALIDATE_BOOL);
 
         if ($isVideoDirect && !$isAudioDirect) {
-            return 'Audio Transcode';
+            return 'audio_transcode';
         }
 
         if ($isVideoDirect) {
-            return 'Remux';
+            return 'remux';
         }
 
-        return 'Video Transcode';
+        return 'video_transcode';
     }
 
     /**
@@ -580,34 +616,34 @@ final class JellyfinSessionMapper
 
     /**
      * @param array<string, mixed> $transcoding
-     * @return array<int, string>
+     * @return list<array{code: string, label: string}>
      */
     private function transcodeReasons(array $transcoding): array
     {
         $rawReasons = $transcoding['TranscodeReasons'] ?? [];
-        $reasons = [];
-
-        if (is_array($rawReasons)) {
-            foreach ($rawReasons as $reason) {
-                $label = $this->reasonLabel((string) $reason);
-                if ($label !== '') {
-                    $reasons[] = $label;
-                }
-            }
-        }
+        $rawReasons = is_array($rawReasons) ? $rawReasons : [];
 
         $isVideoDirect = filter_var($transcoding['IsVideoDirect'] ?? true, FILTER_VALIDATE_BOOL);
         $isAudioDirect = filter_var($transcoding['IsAudioDirect'] ?? true, FILTER_VALIDATE_BOOL);
 
         if (!$isAudioDirect) {
-            $reasons[] = 'Audio codec not supported';
+            $rawReasons[] = 'AudioCodecNotSupported';
         }
 
         if (!$isVideoDirect) {
-            $reasons[] = 'Video codec not supported';
+            $rawReasons[] = 'VideoCodecNotSupported';
         }
 
-        return array_values(array_unique($reasons));
+        $reasons = [];
+        foreach ($rawReasons as $reason) {
+            $code = trim((string) $reason);
+            $label = $this->reasonLabel($code);
+            if ($label !== '' && !isset($reasons[$label])) {
+                $reasons[$label] = ['code' => $code, 'label' => $label];
+            }
+        }
+
+        return array_values($reasons);
     }
 
     private function reasonLabel(string $reason): string
@@ -671,14 +707,17 @@ final class JellyfinSessionMapper
 
     private function remainingLabel(int $positionTicks, int $runtimeTicks): string
     {
+        $minutes = $this->remainingMinutes($positionTicks, $runtimeTicks);
+        return $minutes === null ? 'Remaining time unknown' : $minutes . ' min left';
+    }
+
+    private function remainingMinutes(int $positionTicks, int $runtimeTicks): ?int
+    {
         if ($runtimeTicks <= 0) {
-            return 'Remaining time unknown';
+            return null;
         }
-
         $remainingSeconds = max(0, (int) floor(($runtimeTicks - $positionTicks) / 10000000));
-        $minutes = (int) ceil($remainingSeconds / 60);
-
-        return $minutes . ' min left';
+        return (int) ceil($remainingSeconds / 60);
     }
 
     private function formatTicks(int $ticks): string

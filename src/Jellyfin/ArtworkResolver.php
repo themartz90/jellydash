@@ -89,22 +89,44 @@ final class ArtworkResolver
         return null;
     }
 
-    public function placeholder(string $id): string
+    public function placeholder(string $id, string $unavailable = 'Poster unavailable'): string
     {
         $item = $this->blocked() ? null : $this->artwork->item($id);
-        $title = $item === null ? 'Poster unavailable' : (string) ($item['item_type'] === 'Episode' && $item['series_name'] !== '' ? $item['series_name'] : $item['title']);
+        $title = $item === null ? $unavailable : (string) ($item['item_type'] === 'Episode' && $item['series_name'] !== '' ? $item['series_name'] : $item['title']);
         $title = (string) preg_replace('/[\x00-\x08\x0B\x0C\x0E-\x1F]/', '', $title);
-        $lines = [];
-        $remaining = mb_substr($title, 0, 100);
-        while ($remaining !== '' && count($lines) < 4) {
-            $lines[] = mb_substr($remaining, 0, 21);
-            $remaining = mb_substr($remaining, 21);
-        }
+        $lineLength = 21;
+        $title = mb_substr($title, 0, 100);
+        $lines = $item === null ? self::placeholderLines($title, $lineLength) : mb_str_split($title, $lineLength);
         $text = '';
-        foreach ($lines as $index => $line) {
-            $text .= '<tspan x="150" dy="' . ($index === 0 ? '0' : '27') . '">' . htmlspecialchars($line, ENT_QUOTES | ENT_XML1 | ENT_SUBSTITUTE, 'UTF-8') . '</tspan>';
+        foreach (array_slice($lines, 0, 4) as $index => $line) {
+            $size = mb_strlen($line) > $lineLength ? ' textLength="252" lengthAdjust="spacingAndGlyphs"' : '';
+            $text .= '<tspan x="150" dy="' . ($index === 0 ? '0' : '27') . '"' . $size . '>' . htmlspecialchars($line, ENT_QUOTES | ENT_XML1 | ENT_SUBSTITUTE, 'UTF-8') . '</tspan>';
         }
-        return '<svg xmlns="http://www.w3.org/2000/svg" width="300" height="450" viewBox="0 0 300 450"><rect width="300" height="450" fill="#191522"/><text x="150" y="185" text-anchor="middle" font-family="sans-serif" font-size="21" fill="#ddd8e6">' . $text . '</text><text x="150" y="395" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#aaa1b8">Poster unavailable</text></svg>';
+        $footer = $item === null ? '' : htmlspecialchars($unavailable, ENT_QUOTES | ENT_XML1 | ENT_SUBSTITUTE, 'UTF-8');
+        return '<svg xmlns="http://www.w3.org/2000/svg" width="300" height="450" viewBox="0 0 300 450"><rect width="300" height="450" fill="#191522"/><text x="150" y="185" text-anchor="middle" font-family="sans-serif" font-size="21" fill="#ddd8e6">' . $text . '</text><text x="150" y="395" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#aaa1b8">' . $footer . '</text></svg>';
+    }
+
+    /** @return list<string> */
+    private static function placeholderLines(string $text, int $lineLength): array
+    {
+        $words = preg_split('/\s+/u', $text, -1, PREG_SPLIT_NO_EMPTY) ?: [];
+        $lines = [];
+        $line = '';
+        foreach ($words as $word) {
+            if ($line === '') {
+                $line = $word;
+            } elseif (mb_strlen($line . ' ' . $word) <= $lineLength) {
+                $line .= ' ' . $word;
+            } else {
+                $lines[] = $line;
+                $line = $word;
+            }
+        }
+        if ($line !== '') {
+            $lines[] = $line;
+        }
+
+        return $lines;
     }
 
     /** @return array<string, mixed>|null */

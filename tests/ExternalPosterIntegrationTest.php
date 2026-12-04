@@ -248,6 +248,33 @@ final class ExternalPosterIntegrationTest extends TestCase
         self::assertStringNotContainsString(chr(1), $svg);
         self::assertStringContainsString('&lt;script&gt;', $svg);
         self::assertStringContainsString('Poster unavailable', $svg);
+        $localized = (new ArtworkResolver(Container::db(), $this->art))->placeholder('placeholder', 'Plakát <není> dostupný');
+        self::assertStringContainsString('Plakát &lt;není&gt; dostupný', $localized);
+        self::assertStringContainsString('&lt;script&gt;', $localized);
+        self::assertStringNotContainsString('Poster unavailable', $localized);
+        $missing = (new ArtworkResolver(Container::db(), $this->art))->placeholder('no-such-item', 'Plakát není dostupný');
+        self::assertSame(1, substr_count($missing, 'Plakát není dostupný'));
+        self::assertStringNotContainsString('Poster unavailable', $missing);
+    }
+
+    public function testGenericPlaceholderWrapsWholeWordsAndEscapesLocalizedText(): void
+    {
+        $resolver = new ArtworkResolver(Container::db(), $this->art);
+        foreach ([
+            'Poster nicht verfügbar' => ['Poster nicht', 'verfügbar'],
+            'Affiche indisponible' => ['Affiche indisponible'],
+            'Affiche <pas> disponible' => ['Affiche <pas>', 'disponible'],
+        ] as $message => $expected) {
+            $svg = $resolver->placeholder('missing', $message);
+            $xml = new DOMDocument();
+            self::assertTrue($xml->loadXML($svg));
+            $lines = [];
+            foreach ($xml->getElementsByTagName('tspan') as $line) {
+                $lines[] = $line->textContent;
+            }
+            self::assertSame($expected, $lines);
+            self::assertStringNotContainsString('<pas>', $svg);
+        }
     }
 
     private function manager(): ExternalPosterManager

@@ -3,6 +3,13 @@
     const summaryRoot = document.querySelector('[data-library-summary]');
     const gridRoot = document.querySelector('[data-library-grid]');
     const status = document.querySelector('[data-libraries-status]');
+    const i18n = window.JellydashI18n;
+    function translate(id, fallback, params = {}) {
+        const value = i18n?.t(id, params);
+        return value && value !== id ? value : fallback;
+    }
+    const t = (key, fallback, params) => translate('libraries.' + key, fallback, params);
+    const number = value => i18n?.number(value) ?? value.toLocaleString('en-US');
 
     if (!root || !summaryRoot || !gridRoot || !status) {
         return;
@@ -12,7 +19,10 @@
         const controller = typeof AbortController === 'function' ? new AbortController() : null;
         const timer = window.setTimeout(() => controller?.abort(), 8000);
         try {
-            return await fetch(url, { headers: { Accept: 'application/json' }, cache: 'no-store', signal: controller?.signal });
+            const headers = { Accept: 'application/json' };
+            const locale = document.documentElement?.lang;
+            if (locale) headers['X-Jellydash-Locale'] = locale;
+            return await fetch(url, { headers, cache: 'no-store', signal: controller?.signal });
         } finally {
             window.clearTimeout(timer);
         }
@@ -49,11 +59,26 @@
 
     function renderSummary(items) {
         summaryRoot.classList.remove('is-loading');
+        const legacyKeys = {
+            Libraries: 'title', 'Total Items': 'total_items', 'Total Playback': 'total_playback',
+            'Estimated Playback': 'estimated_playback', 'Total Plays': 'total_plays',
+            'selected media libraries': 'selected_libraries', 'movies - episodes - songs - videos': 'item_types',
+            'one or more libraries could not be counted': 'counts_partial', 'recorded by dashboard': 'recorded_by_dashboard',
+            'playback history could not be read': 'history_read_error',
+        };
+        function summaryValue(item) {
+            if (item.raw === null || item.value === 'Unavailable') return t('unavailable', 'Unavailable');
+            if (item.duration || ['Total Playback', 'Estimated Playback'].includes(item.label)) {
+                return duration(item.raw, item.value);
+            }
+            if (Number.isFinite(item.raw)) return number(item.raw);
+            return countValue(null, item.value);
+        }
         summaryRoot.innerHTML = (Array.isArray(items) ? items : []).map((item) => `
             <article class="library-summary-card">
-                <span><i style="background: ${escapeAttr(item.color)}"></i>${escapeHtml(item.label)}</span>
-                <strong>${escapeHtml(item.value)}</strong>
-                <small>${escapeHtml(item.sub)}</small>
+                <span><i style="background: ${escapeAttr(item.color)}"></i>${escapeHtml(t(item.key ?? legacyKeys[item.label], item.label))}</span>
+                <strong>${escapeHtml(summaryValue(item))}</strong>
+                <small>${escapeHtml(t(item.subKey ?? legacyKeys[item.sub], item.sub))}</small>
             </article>
         `).join('');
     }
@@ -64,8 +89,8 @@
             card.classList.remove('is-loading');
             const value = card.querySelector('strong');
             const note = card.querySelector('small');
-            if (value) value.textContent = 'N/A';
-            if (note) note.textContent = 'Could not load';
+            if (value) value.textContent = t('not_available', 'N/A');
+            if (note) note.textContent = t('could_not_load', 'Could not load');
         });
     }
 
@@ -80,36 +105,103 @@
 
     function itemLabel(library) {
         if (library.available === false) {
-            return 'Item counts unavailable';
+            return t('item_counts_unavailable', 'Item counts unavailable');
         }
 
-        const unit = {
+        const kind = {
             tv: 'episodes',
             anime: 'episodes',
             music: 'songs',
             videos: 'videos',
             mixed: 'playable items',
         }[library.kind] || 'items';
-
-        return `${escapeHtml(library.totalFiles)} ${unit}`;
+        const units = { episodes: 'episode', songs: 'song', videos: 'video', 'playable items': 'playable item', items: 'item' };
+        const count = rawCount(library.totalFilesRaw, library.totalFiles);
+        if (count === null) return t('item_counts_unavailable', 'Item counts unavailable');
+        const key = 'count_' + (kind === 'playable items' ? 'playable' : kind);
+        return t(key, number(count) + ' ' + (count === 1 ? units[kind] : kind), { count });
     }
 
-    function renderLibrary(library) {
+    function rawCount(raw, legacy) {
+        if (Number.isSafeInteger(raw) && raw >= 0) return raw;
+        if (typeof legacy !== 'string' || !/^\d+(?:,\d{3})*$/.test(legacy)) return null;
+        const value = Number(legacy.replaceAll(',', ''));
+        return Number.isSafeInteger(value) ? value : null;
+    }
+
+    function countValue(raw, fallback) {
+        const count = rawCount(raw, fallback);
+        return count === null ? (fallback === 'Unavailable' ? t('unavailable', fallback) : fallback) : number(count);
+    }
+
+    function duration(seconds, fallback) {
+        if (!i18n) return fallback;
+        if (!Number.isSafeInteger(seconds) || seconds < 0) {
+            // Older caches formatted total playback before storing the summary.
+            const legacy = typeof fallback === 'string' && /^(\d+(?:,\d{3})*)(y|mo|d|h|m)(?: (\d+)(mo|d|h|m))?$/.exec(fallback);
+            if (!legacy) return fallback === '<1m' ? translate('playback.duration_under_minute', fallback) : fallback;
+            const units = { y: 31104000, mo: 2592000, d: 86400, h: 3600, m: 60 };
+            seconds = Number(legacy[1].replaceAll(',', '')) * units[legacy[2]]
+                + (legacy[4] ? Number(legacy[3]) * units[legacy[4]] : 0);
+        }
+        if (seconds > 0 && seconds < 60) return translate('playback.duration_under_minute', fallback);
+        const hours = Math.floor(seconds / 3600);
+        const days = Math.floor(hours / 24);
+        const months = Math.floor(days / 30);
+        const years = Math.floor(months / 12);
+        if (years) return t('duration_year_month', fallback, { years, months: months % 12 });
+        if (months) return t('duration_month_day', fallback, { months, days: days % 30 });
+        if (days) return t('duration_day_hour', fallback, { days, hours: hours % 24 });
+        const minutes = Math.floor(seconds / 60) % 60;
+        return hours
+            ? translate('playback.duration_hours_minutes', fallback, { hours, minutes })
+            : translate('playback.duration_minutes', fallback, { minutes });
+    }
+
+    function lastActivity(library, generatedAt) {
+        const idle = rawCount(library.totalPlaysRaw, library.totalPlays) === 0;
+        if (library.playbackAvailable === false) return t('history_unavailable_short', 'History unavailable');
+        if (idle) return t('no_plays', 'No plays yet');
+        const fallback = library.lastActivity;
+        const now = Math.floor(Date.now() / 1000);
+        const age = typeof fallback === 'string' && /^(\d+) (minute|hour|day)s? ago$/.exec(fallback);
+        let seconds = Number.isFinite(library.lastPlayedAt) ? Math.max(0, now - library.lastPlayedAt) : null;
+        if (seconds === null && age && Number.isFinite(generatedAt)) {
+            const units = { minute: 60, hour: 3600, day: 86400 };
+            const unit = units[age[2]];
+            seconds = (Number(age[1]) + 0.5) * unit + Math.max(0, now - generatedAt);
+        }
+        if (seconds === null) return age ? t('elapsed_' + age[2] + 's', fallback, { count: Number(age[1]) }) : fallback;
+        const unit = seconds < 3600 ? 'minutes' : (seconds < 86400 ? 'hours' : 'days');
+        const units = { minutes: 60, hours: 3600, days: 86400 };
+        const label = t('elapsed_' + unit, fallback, { count: Math.max(1, Math.floor(seconds / units[unit])) });
+        return Number.isFinite(library.lastPlayedAt) || label === fallback ? label : '≈ ' + label;
+    }
+
+    function renderLibrary(library, generatedAt) {
         const breakdown = Array.isArray(library.breakdown) ? library.breakdown : [];
         const unavailable = library.available === false;
         const playbackUnavailable = library.playbackAvailable === false;
+        const idle = rawCount(library.totalPlaysRaw, library.totalPlays) === 0;
+        const type = { tv: 'tv', anime: 'anime', movies: 'movies', music: 'music', videos: 'videos', standup: 'standup', events: 'events', mixed: 'library' }[library.kind];
+        const unavailableValue = t('unavailable', 'Unavailable');
+        const lastTitle = playbackUnavailable ? t('history_read_error', 'Playback history could not be read')
+            : (idle ? t('no_recorded_playback', 'No playback recorded')
+                : (library.lastTitleDefault ? translate('playback.unknown_title', 'Unknown title') : library.lastPlayed));
+        const lastUser = playbackUnavailable ? unavailableValue
+            : (idle || library.lastUserDefault ? t('unknown_user', 'Unknown user') : library.lastUser);
 
         return `
             <article class="library-card${unavailable ? ' is-unavailable' : ''}${playbackUnavailable ? ' is-playback-unavailable' : ''}" style="--library-accent: ${escapeAttr(library.accent)}; --library-chip-bg: ${escapeAttr(library.chipBg)}; --library-chip-border: ${escapeAttr(library.chipBorder)};">
                 <div class="library-banner">
                     <span class="library-banner-art" style="background-image: ${escapeAttr(library.banner)}"></span>
                     <span class="library-banner-overlay"></span>
-                    <span class="library-type-chip">${icon(library)}${escapeHtml(library.type)}</span>
+                    <span class="library-type-chip">${icon(library)}${escapeHtml(t(type, library.type))}</span>
                     <div class="library-title-block">
                         <span class="library-glyph">${escapeHtml(library.glyph)}</span>
                         <div>
-                            <h2 class="library-title">${escapeHtml(library.name)}</h2>
-                            <p>${itemLabel(library)}</p>
+                            <h2 class="library-title">${escapeHtml(library.originalName ?? library.name)}</h2>
+                            <p>${escapeHtml(itemLabel(library))}</p>
                         </div>
                     </div>
                 </div>
@@ -117,46 +209,56 @@
                 <div class="library-body">
                     ${unavailable || playbackUnavailable ? `
                         <div class="library-unavailable-note">
-                            <strong>${unavailable ? 'Live item counts are unavailable.' : 'Playback history is unavailable.'}</strong>
-                            <span>${playbackUnavailable && unavailable ? 'Playback history is also unavailable.' : (playbackUnavailable ? 'Live item counts are still shown below.' : 'Recorded playback stats are shown below.')}</span>
+                            <strong>${escapeHtml(unavailable ? t('live_counts_unavailable', 'Live item counts are unavailable.') : t('history_unavailable', 'Playback history is unavailable.'))}</strong>
+                            <span>${escapeHtml(playbackUnavailable && unavailable ? t('history_also_unavailable', 'Playback history is also unavailable.') : (playbackUnavailable ? t('counts_still_shown', 'Live item counts are still shown below.') : t('recorded_stats_shown', 'Recorded playback stats are shown below.')))}</span>
                         </div>
                     ` : ''}
 
                     <dl class="library-stat-grid">
-                        ${stat(library.kind === 'mixed' ? 'Playable Items' : 'Total Items', library.totalFiles)}
-                        ${stat(playbackUnavailable ? 'Total Plays Unavailable' : 'Total Plays', library.totalPlays)}
-                        ${stat(playbackUnavailable ? 'Playback Unavailable' : (library.playbackEstimated ? 'Estimated Playback' : 'Total Playback'), library.playback)}
-                        ${stat('Last Activity', library.lastActivity)}
+                        ${stat(library.kind === 'mixed' ? t('playable_items', 'Playable Items') : t('total_items', 'Total Items'), unavailable ? unavailableValue : countValue(library.totalFilesRaw, library.totalFiles))}
+                        ${stat(playbackUnavailable ? t('plays_unavailable', 'Total Plays Unavailable') : t('total_plays', 'Total Plays'), playbackUnavailable ? unavailableValue : countValue(library.totalPlaysRaw, library.totalPlays))}
+                        ${stat(playbackUnavailable ? t('playback_unavailable', 'Playback Unavailable') : (library.playbackEstimated ? t('estimated_playback', 'Estimated Playback') : t('total_playback', 'Total Playback')), playbackUnavailable ? unavailableValue : duration(library.playbackRaw, library.playback))}
+                        ${stat(t('last_activity', 'Last Activity'), lastActivity(library, generatedAt))}
                     </dl>
 
                     <div class="library-last-played">
-                        <span>Last Played</span>
-                        <strong>${escapeHtml(library.lastPlayed)}</strong>
-                        <small>${escapeHtml(library.lastUser)}</small>
+                        <span>${escapeHtml(t('last_played', 'Last Played'))}</span>
+                        <strong>${escapeHtml(lastTitle)}</strong>
+                        <small>${escapeHtml(lastUser)}</small>
                     </div>
 
                     ${breakdown.length ? `<div class="library-breakdown">
-                        ${breakdown.map((item) => `<span><strong style="color: ${escapeAttr(item.color)}">${escapeHtml(item.value)}</strong>${escapeHtml(item.label)}</span>`).join('')}
+                        ${breakdown.map(renderBreakdown).join('')}
                     </div>` : ''}
                 </div>
             </article>
         `;
     }
 
-    function renderLibraries(libraries) {
+    function renderBreakdown(item) {
+        const key = item.key ?? item.label?.toLowerCase();
+        const count = rawCount(item.raw, item.value);
+        const safeColor = escapeAttr(item.color);
+        const label = t(key, item.label);
+        const phrase = count === null ? null : t('count_' + key, null, { count });
+        if (phrase) return `<span style="color: ${safeColor}">${escapeHtml(phrase)}</span>`;
+        return `<span><strong style="color: ${safeColor}">${escapeHtml(countValue(item.raw, item.value))}</strong>${escapeHtml(label)}</span>`;
+    }
+
+    function renderLibraries(libraries, generatedAt) {
         gridRoot.classList.remove('is-loading');
 
         if (!Array.isArray(libraries) || libraries.length === 0) {
             gridRoot.innerHTML = `
                 <article class="library-empty-state">
-                    <strong>No matching Jellyfin libraries found.</strong>
-                    <span>Jellyfin did not return any media libraries for this connection.</span>
+                    <strong>${escapeHtml(t('empty_title', 'No matching Jellyfin libraries found.'))}</strong>
+                    <span>${escapeHtml(t('empty_help', 'Jellyfin did not return any media libraries for this connection.'))}</span>
                 </article>
             `;
             return;
         }
 
-        gridRoot.innerHTML = libraries.map(renderLibrary).join('');
+        gridRoot.innerHTML = libraries.map(library => renderLibrary(library, generatedAt)).join('');
     }
 
     function setStatus(text, state = 'ok') {
@@ -169,24 +271,35 @@
         const response = await boundedFetch('/api/libraries.php');
 
         if (!response.ok) {
-            throw new Error('Libraries request failed with HTTP ' + response.status);
+            const error = new Error('Libraries request failed with HTTP ' + response.status);
+            error.status = response.status;
+            throw error;
         }
 
         const payload = await response.json();
         renderSummary(payload.summary);
-        renderLibraries(payload.libraries);
+        renderLibraries(payload.libraries, payload.generated_at);
         const state = payload.partial || payload.stale ? 'warning' : 'ok';
-        setStatus(payload.refreshedLabel || (payload.cached ? 'Cached library stats' : 'Live from Jellyfin'), state);
+        const fallback = payload.refreshedLabel || (payload.cached ? 'Cached library stats' : 'Live from Jellyfin');
+        const legacyStatus = {
+            'Live from Jellyfin': 'live', 'Jellyfin unavailable': 'jellyfin_unavailable',
+            'Some library details unavailable': 'partial', 'Playback history unavailable': 'history_unavailable_short',
+            'Showing cached library stats': 'showing_cached', 'Showing cached stats after an incomplete refresh': 'cached_incomplete',
+            'Showing cached stats while refresh waits to retry': 'cached_retrying', 'Cached library stats': 'cached',
+        }[fallback];
+        setStatus(t(payload.refreshStatus ?? legacyStatus, fallback), state);
     }
 
-    loadLibraries().catch(() => {
-        setStatus('Could not load library stats', 'error');
+    loadLibraries().catch(error => {
+        const expired = error?.status === 401 || error?.status === 403;
+        const message = expired ? translate('shell.server_session_expired', 'Session expired. Sign in again.') : t('load_error', 'Could not load library stats');
+        setStatus(message, 'error');
         showSummaryError();
         gridRoot.classList.remove('is-loading');
         gridRoot.innerHTML = `
             <article class="library-empty-state">
-                <strong>Could not load Jellyfin libraries.</strong>
-                <span>Try refreshing once Jellyfin responds again.</span>
+                <strong>${escapeHtml(expired ? message : t('load_error_title', 'Could not load Jellyfin libraries.'))}</strong>
+                <span>${escapeHtml(expired ? '' : t('load_error_help', 'Try refreshing once Jellyfin responds again.'))}</span>
             </article>
         `;
     });

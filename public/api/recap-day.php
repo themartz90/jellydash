@@ -3,6 +3,8 @@
 declare(strict_types=1);
 
 use Dotenv\Dotenv;
+use Mk\Framework\I18n\LocalePreference;
+use Mk\Framework\I18n\MonthlyRecapPresentation;
 use Mk\Framework\Jellyfin\MonthlyRecapService;
 use Mk\Framework\Log;
 
@@ -15,11 +17,14 @@ include_once ROOT_DIR . '/utils/@api-guard.php';
 
 header('Content-Type: application/json; charset=utf-8');
 header('Cache-Control: no-store, no-cache, must-revalidate');
+$translator = LocalePreference::translator($_SERVER['HTTP_X_JELLYDASH_LOCALE'] ?? null);
+header('Content-Language: ' . $translator->locale);
+header('Vary: Cookie, X-Jellydash-Locale');
 
 if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'GET') {
     http_response_code(405);
     header('Allow: GET');
-    echo json_encode(['error' => 'Use GET to read a day of the Monthly recap.'], JSON_THROW_ON_ERROR);
+    echo json_encode(['error' => $translator->text('recap.invalid_method')], JSON_THROW_ON_ERROR);
     exit;
 }
 if (session_status() === PHP_SESSION_ACTIVE) {
@@ -30,12 +35,21 @@ $query = static fn (string $name): ?string => isset($_GET[$name]) && is_string($
 
 try {
     $payload = (new MonthlyRecapService())->dayHistory($query('month'), $query('day'), $query('viewer'), $query('page'));
+    $payload = (new MonthlyRecapPresentation($translator))->day($payload);
     echo json_encode($payload, JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
 } catch (InvalidArgumentException $error) {
     http_response_code(422);
-    echo json_encode(['error' => $error->getMessage()], JSON_THROW_ON_ERROR);
+    $key = match ($error->getMessage()) {
+        'Choose a completed month.' => 'recap.invalid_month',
+        'Choose a day in the selected month.' => 'recap.invalid_day',
+        'Choose a valid page.' => 'recap.invalid_page',
+        'Choose a valid viewer.' => 'recap.invalid_viewer',
+        default => 'recap.day_load_error',
+    };
+    $message = $translator->text($key);
+    echo json_encode(['error' => $message === $key ? $error->getMessage() : $message], JSON_THROW_ON_ERROR);
 } catch (Throwable $error) {
     Log::logException($error);
     http_response_code(503);
-    echo json_encode(['error' => 'History for this day could not be loaded. Try again shortly.'], JSON_THROW_ON_ERROR);
+    echo json_encode(['error' => $translator->text('recap.day_load_error')], JSON_THROW_ON_ERROR);
 }

@@ -1,15 +1,17 @@
 {% if pager.pages > 1 %}
-    <nav class="history-pager" aria-label="{{ pager_label|default('History pages') }}">
+    {% set previous = pager_keep_english|default(false) ? 'Previous' : t('history.previous') %}
+    {% set next = pager_keep_english|default(false) ? 'Next' : t('history.next') %}
+    <nav class="history-pager" aria-label="{{ pager_label|default(t('history.pages')) }}">
         {% if pager.prev_url %}
-            <a class="history-pager-btn" href="{{ pager.prev_url }}">Previous</a>
+            <a class="history-pager-btn" href="{{ pager.prev_url }}">{{ previous }}</a>
         {% else %}
-            <span class="history-pager-btn is-disabled">Previous</span>
+            <span class="history-pager-btn is-disabled">{{ previous }}</span>
         {% endif %}
-        <span class="history-pager-status">Page {{ pager.page }} of {{ pager.pages }}</span>
+        <span class="history-pager-status">{{ pager_keep_english|default(false) ? ('Page ' ~ pager.page ~ ' of ' ~ pager.pages) : t('history.page_of', {page: pager.page, pages: pager.pages}) }}</span>
         {% if pager.next_url %}
-            <a class="history-pager-btn" href="{{ pager.next_url }}">Next</a>
+            <a class="history-pager-btn" href="{{ pager.next_url }}">{{ next }}</a>
         {% else %}
-            <span class="history-pager-btn is-disabled">Next</span>
+            <span class="history-pager-btn is-disabled">{{ next }}</span>
         {% endif %}
     </nav>
 {% endif %}

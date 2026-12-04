@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use Mk\Framework\Authorization;
 use Mk\Framework\Config;
+use Mk\Framework\I18n\LocalePreference;
 use Mk\Framework\Pager;
 use Mk\Framework\RequestContext;
 use Mk\Framework\SessionStorage;
@@ -18,7 +19,9 @@ try {
     http_response_code(503);
     header('Content-Type: text/plain; charset=utf-8');
     header('Cache-Control: no-store');
-    exit('Jellydash request configuration is invalid. Check the server configuration.');
+    $failureLocale = LocalePreference::translator();
+    header('Content-Language: ' . $failureLocale->locale);
+    exit($failureLocale->textOr('shell.startup_error', 'Jellydash request configuration is invalid. Check the server configuration.'));
 }
 $httpsRedirect = $requestContext->httpsRedirectUrl($_SERVER);
 if ($httpsRedirect !== null) {

@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 use Dotenv\Dotenv;
 use Mk\Framework\Config;
+use Mk\Framework\I18n\LocalePreference;
+use Mk\Framework\Jellyfin\NowPlayingPresentation;
 use Mk\Framework\Jellyfin\RecentlyAddedService;
 use Mk\Framework\Log;
 
@@ -25,15 +27,23 @@ if (session_status() === PHP_SESSION_ACTIVE) {
 
 header('Content-Type: application/json; charset=utf-8');
 header('Cache-Control: no-store, no-cache, must-revalidate');
+$translator = LocalePreference::apiTranslator();
 
 try {
-    echo json_encode((new RecentlyAddedService())->cachedPayload(), JSON_THROW_ON_ERROR);
+    $presentation = new NowPlayingPresentation($translator);
+    $payload = (new RecentlyAddedService())->cachedPayload();
+    foreach ($payload['items'] as &$item) {
+        $item['display'] = $presentation->recent($item);
+        unset($item['displayFacts']);
+    }
+    unset($item);
+    echo json_encode($payload, JSON_THROW_ON_ERROR);
 } catch (\Throwable $e) {
     Log::logException($e);
     http_response_code(502);
 
     echo json_encode([
-        'error' => 'Could not load recently added media.',
+        'error' => $translator->textOr('playback.recent_load_error', 'Could not load recently added media.'),
         'detail' => Config::isDebug() ? $e->getMessage() : null,
     ], JSON_THROW_ON_ERROR);
 }

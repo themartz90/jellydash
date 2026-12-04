@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace Mk\Framework\Jellyfin;
 
+use Mk\Framework\I18n\Translator;
+
 final class DeviceActivityService
 {
     private const VALID_RANGES = ['week', 'month', 'year', 'all'];
@@ -15,7 +17,7 @@ final class DeviceActivityService
     /**
      * @return array<string, mixed>
      */
-    public function payload(string $range): array
+    public function payload(string $range, ?Translator $translator = null): array
     {
         $client = $this->client ?? new JellyfinClient();
 
@@ -23,6 +25,7 @@ final class DeviceActivityService
             $client->getJson('/Devices', 5),
             $client->sessions(),
             $range,
+            translator: $translator,
         );
         $payload['manageUrl'] = $this->devicesDashboardUrl($client->baseUrl());
 
@@ -51,6 +54,7 @@ final class DeviceActivityService
         mixed $sessionPayload,
         string $range,
         ?\DateTimeImmutable $now = null,
+        ?Translator $translator = null,
     ): array {
         $range = in_array($range, self::VALID_RANGES, true) ? $range : 'week';
         $now ??= new \DateTimeImmutable('now');
@@ -77,26 +81,36 @@ final class DeviceActivityService
         foreach (array_slice($seen, 0, 6) as $device) {
             $active = isset($activeIds[$device['id']]);
             $lastActivity = $device['lastActivity'] instanceof \DateTimeImmutable ? $device['lastActivity'] : null;
+            $name = $device['customName'] !== '' ? $device['customName'] : $device['name'];
+            $lastSeen = $active
+                ? ($translator?->text('statistics.active_now') ?? 'Active now')
+                : $this->relativeTime($lastActivity, $now, $translator);
+            $lastSeenExact = $lastActivity === null
+                ? ($translator?->text('statistics.last_activity_unavailable') ?? 'Last activity unavailable')
+                : ($translator === null
+                    ? $lastActivity->format('M j, Y, H:i')
+                    : $translator->date($lastActivity->getTimestamp()) . ', ' . $translator->time($lastActivity->getTimestamp()));
             $items[] = [
-                'name' => $device['customName'] !== '' ? $device['customName'] : $device['name'],
-                'app' => $device['appName'],
+                'name' => $name !== '' ? $name : ($translator?->text('statistics.unknown_device') ?? 'Unknown device'),
+                'app' => $device['appName'] !== '' ? $device['appName'] : ($translator?->text('statistics.unknown_client') ?? 'Unknown client'),
                 'version' => $device['appVersion'],
                 'icon' => $this->iconKind($device['appName'], $device['name']),
-                'user' => $device['lastUserName'],
-                'lastSeen' => $active ? 'Active now' : $this->relativeTime($lastActivity, $now),
-                'lastSeenExact' => $lastActivity?->format('M j, Y, H:i') ?? 'Last activity unavailable',
+                'user' => $device['lastUserName'] !== '' ? $device['lastUserName'] : ($translator?->text('statistics.unknown_user') ?? 'Unknown user'),
+                'lastSeen' => $lastSeen,
+                'lastSeenExact' => $lastSeenExact,
                 'status' => $active ? 'active' : $this->status($lastActivity, $now),
             ];
         }
 
         return [
             'range' => $range,
-            'rangeLabel' => $this->rangeLabel($range),
+            'rangeLabel' => $translator?->text('statistics.range_' . $range . ($range === 'all' ? '' : '_sub')) ?? $this->rangeLabel($range),
             'known' => count($devices),
             'seen' => count($seen),
             'active' => count($activeIds),
             'items' => $items,
             'hasMore' => count($seen) > count($items),
+            'emptyLabel' => $translator?->text($devices === [] ? 'statistics.no_devices_registered' : 'statistics.no_devices_period'),
         ];
     }
 
@@ -120,11 +134,11 @@ final class DeviceActivityService
 
             $devices[$id] = [
                 'id' => $id,
-                'name' => $this->label($raw['Name'] ?? null, 'Unknown device'),
+                'name' => $this->label($raw['Name'] ?? null),
                 'customName' => $this->label($raw['CustomName'] ?? null),
-                'appName' => $this->label($raw['AppName'] ?? null, 'Unknown client'),
+                'appName' => $this->label($raw['AppName'] ?? null),
                 'appVersion' => $this->label($raw['AppVersion'] ?? null),
-                'lastUserName' => $this->label($raw['LastUserName'] ?? null, 'Unknown user'),
+                'lastUserName' => $this->label($raw['LastUserName'] ?? null),
                 'lastActivity' => $this->date($raw['DateLastActivity'] ?? null),
             ];
         }
@@ -178,30 +192,36 @@ final class DeviceActivityService
         };
     }
 
-    private function relativeTime(?\DateTimeImmutable $date, \DateTimeImmutable $now): string
+    private function relativeTime(?\DateTimeImmutable $date, \DateTimeImmutable $now, ?Translator $translator): string
     {
         if ($date === null) {
-            return 'Last seen unknown';
+            return $translator?->text('statistics.last_seen_unknown') ?? 'Last seen unknown';
+        }
+
+        $localDate = $date->setTimezone($now->getTimezone());
+        $localDay = $localDate->setTime(0, 0);
+        $today = $now->setTime(0, 0);
+        $days = max(0, (int) $localDay->diff($today)->format('%r%a'));
+        if ($days === 1) {
+            return $translator?->text('statistics.device_yesterday') ?? 'Yesterday';
+        }
+        if ($days >= 2 && $days < 30) {
+            return $translator?->text('statistics.relative_days', ['count' => $days]) ?? $days . 'd ago';
+        }
+        if ($days >= 30) {
+            return $translator?->calendarDate($localDate->format('Y-m-d'), 'chart_day') ?? $localDate->format('M j');
         }
 
         $seconds = max(0, $now->getTimestamp() - $date->getTimestamp());
         if ($seconds < 60) {
-            return 'Just now';
+            return $translator?->text('statistics.device_just_now') ?? 'Just now';
         }
         if ($seconds < 3600) {
-            return intdiv($seconds, 60) . 'm ago';
+            $minutes = intdiv($seconds, 60);
+            return $translator?->text('statistics.relative_minutes', ['count' => $minutes]) ?? $minutes . 'm ago';
         }
-        if ($seconds < 86400) {
-            return intdiv($seconds, 3600) . 'h ago';
-        }
-        if ($seconds < 172800) {
-            return 'Yesterday';
-        }
-        if ($seconds < 2592000) {
-            return intdiv($seconds, 86400) . 'd ago';
-        }
-
-        return $date->format('M j');
+        $hours = intdiv($seconds, 3600);
+        return $translator?->text('statistics.relative_hours', ['count' => $hours]) ?? $hours . 'h ago';
     }
 
     private function status(?\DateTimeImmutable $date, \DateTimeImmutable $now): string
@@ -316,10 +336,8 @@ final class DeviceActivityService
         }
     }
 
-    private function label(mixed $value, string $fallback = ''): string
+    private function label(mixed $value): string
     {
-        $label = is_string($value) ? trim($value) : '';
-
-        return $label !== '' ? $label : $fallback;
+        return is_string($value) ? trim($value) : '';
     }
 }

@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 use Dotenv\Dotenv;
 use Mk\Framework\Config;
+use Mk\Framework\I18n\LocalePreference;
+use Mk\Framework\Jellyfin\NowPlayingPresentation;
 use Mk\Framework\Jellyfin\NowPlayingService;
 use Mk\Framework\Log;
 
@@ -25,15 +27,25 @@ if (session_status() === PHP_SESSION_ACTIVE) {
 
 header('Content-Type: application/json; charset=utf-8');
 header('Cache-Control: no-store, no-cache, must-revalidate');
+$translator = LocalePreference::apiTranslator();
 
 try {
-    echo json_encode((new NowPlayingService())->payload(), JSON_THROW_ON_ERROR);
+    $presentation = new NowPlayingPresentation($translator);
+    $payload = (new NowPlayingService())->payload();
+    foreach ($payload['streams'] as &$stream) {
+        $stream['display'] = $presentation->stream($stream);
+        unset($stream['displayFacts']);
+    }
+    unset($stream);
+    $payload['stats']['display'] = $presentation->stats($payload['stats']);
+    $payload['refreshed_time'] = $translator->time((new DateTimeImmutable($payload['refreshed_at']))->getTimestamp());
+    echo json_encode($payload, JSON_THROW_ON_ERROR);
 } catch (\Throwable $e) {
     http_response_code(502);
     Log::logException($e);
 
     echo json_encode([
-        'error' => 'Could not load Jellyfin sessions.',
+        'error' => $translator->textOr('playback.sessions_load_error', 'Could not load Jellyfin sessions.'),
         'detail' => Config::isDebug() ? $e->getMessage() : null,
     ], JSON_THROW_ON_ERROR);
 }

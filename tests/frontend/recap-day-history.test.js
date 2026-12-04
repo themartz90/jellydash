@@ -32,7 +32,7 @@ function node(tag = 'div', attrs = {}) {
 
 let focused = null;
 
-function harness({ viewer = '' } = {}) {
+function harness({ viewer = '', locale = 'en', translate = null } = {}) {
     focused = null;
     const days = [1, 2, 3, 4, 5].map((day) => {
         const button = node('button');
@@ -56,6 +56,7 @@ function harness({ viewer = '' } = {}) {
         '[data-day-history-close]': node('button'),
     };
     const document = {
+        documentElement: { lang: locale },
         querySelectorAll(selector) { return selector === '[data-day-detail]' ? days : []; },
         querySelector(selector) {
             return { '[data-chart-detail]': detail, '[data-day-picker]': picker, '[data-day-history]': panel }[selector] ?? null;
@@ -68,8 +69,9 @@ function harness({ viewer = '' } = {}) {
         setTimeout(callback) { timers.push(callback); return timers.length; },
         clearTimeout(id) { if (id) timers[id - 1] = null; },
     };
+    if (translate) window.JellydashI18n = { t: translate };
     const fetch = (url, options) => new Promise((resolve, reject) => {
-        const request = { url, options, resolve: (payload, status = 200) => resolve({ ok: status === 200, status, json: async () => payload }) };
+        const request = { url, options, resolve: (payload, status = 200) => resolve({ ok: status === 200, status, json: async () => payload }), reject };
         requests.push(request);
         options.signal.addEventListener('abort', () => reject(Object.assign(new Error('Aborted'), { name: 'AbortError' })));
     });
@@ -89,11 +91,25 @@ const page = (titles, number = 1, hasMore = false) => ({ entries: titles.map(ent
 const titles = (list) => list.children.map((item) => item.children[3].children[0].textContent);
 
 (async () => {
+    const translate = (key) => ({'recap.auth_expired': 'CS AUTH', 'recap.offline': 'CS OFFLINE'})[key] || key;
+    let failed = harness({ locale: 'cs', translate });
+    failed.days[0].dispatch('click');
+    failed.requests[0].resolve({error: 'Authentication required.'}, 401);
+    await flush(); await flush();
+    assert.equal(failed.status.textContent, 'CS AUTH');
+    assert.equal(failed.more.hidden, false);
+    failed = harness({ locale: 'cs', translate });
+    failed.days[0].dispatch('click');
+    failed.requests[0].reject(new TypeError('Failed to fetch'));
+    await flush(); await flush();
+    assert.equal(failed.status.textContent, 'CS OFFLINE');
+    assert.equal(failed.more.hidden, false);
     // A click loads only that day, with the viewer filter.
-    let ui = harness({ viewer: 'Alex Smith' });
+    let ui = harness({ viewer: 'Alex Smith', locale: 'cs' });
     ui.days[4].dispatch('click');
     assert.equal(ui.panel.hidden, false);
     assert.equal(ui.requests.length, 1);
+    assert.equal(ui.requests[0].options.headers['X-Jellydash-Locale'], 'cs');
     const params = new URL(ui.requests[0].url, 'http://dashboard.test').searchParams;
     assert.equal(new URL(ui.requests[0].url, 'http://dashboard.test').pathname, '/api/recap-day.php');
     assert.deepEqual([params.get('month'), params.get('day'), params.get('page'), params.get('viewer')], ['2026-08', '5', '1', 'Alex Smith']);

@@ -1,0 +1,754 @@
+[
+  {
+    "key": "playback.header",
+    "params": {},
+    "text": "Now Playing",
+    "note": "Heading of the Now Playing page."
+  },
+  {
+    "key": "playback.loading_sessions",
+    "params": {},
+    "text": "Loading sessions",
+    "note": "Heading shown while playback sessions load."
+  },
+  {
+    "key": "playback.loading_sessions_ellipsis",
+    "params": {},
+    "text": "Loading sessions...",
+    "note": "Live status shown while playback sessions load."
+  },
+  {
+    "key": "playback.waiting_data",
+    "params": {},
+    "text": "Waiting for Jellyfin playback data..."
+  },
+  {
+    "key": "playback.telemetry",
+    "params": {},
+    "text": "Playback telemetry",
+    "note": "Accessible name for the playback metrics in the page header."
+  },
+  {
+    "key": "playback.today",
+    "params": {},
+    "text": "Today",
+    "note": "Label for the watch-time metric for today."
+  },
+  {
+    "key": "playback.bandwidth",
+    "params": {},
+    "text": "Bandwidth",
+    "note": "Estimated bandwidth used by active playback."
+  },
+  {
+    "key": "playback.transcoding",
+    "params": {},
+    "text": "Transcoding"
+  },
+  {
+    "key": "playback.idle",
+    "params": {},
+    "text": "Idle",
+    "note": "Bandwidth metric when there is no active playback."
+  },
+  {
+    "key": "playback.none",
+    "params": {},
+    "text": "None",
+    "note": "Transcoding metric when there is no active playback."
+  },
+  {
+    "key": "playback.unavailable",
+    "params": {},
+    "text": "Unavailable",
+    "note": "Metric value when playback information cannot be retrieved."
+  },
+  {
+    "key": "playback.empty_title",
+    "params": {},
+    "text": "All quiet on the server"
+  },
+  {
+    "key": "playback.empty_description",
+    "params": {},
+    "text": "No active playback right now. New streams appear here automatically."
+  },
+  {
+    "key": "playback.checking_sessions",
+    "params": {},
+    "text": "Checking for sessions...",
+    "note": "Empty-state status while looking for active playback sessions."
+  },
+  {
+    "key": "playback.load_error",
+    "params": {},
+    "text": "Could not load sessions"
+  },
+  {
+    "key": "playback.load_error_description",
+    "params": {},
+    "text": "Jellyfin did not answer this request. Jellydash will keep trying automatically."
+  },
+  {
+    "key": "playback.waiting_jellyfin",
+    "params": {},
+    "text": "waiting for Jellyfin..."
+  },
+  {
+    "key": "playback.collection_delayed",
+    "params": {},
+    "text": "Playback history collection is delayed."
+  },
+  {
+    "key": "playback.metadata_unavailable",
+    "params": {},
+    "text": "Some playback details are unavailable."
+  },
+  {
+    "key": "playback.session_expired",
+    "params": {},
+    "text": "Session expired."
+  },
+  {
+    "key": "playback.sign_in_again",
+    "params": {},
+    "text": "Sign in again"
+  },
+  {
+    "key": "playback.updates_paused",
+    "params": {},
+    "text": "Updates paused."
+  },
+  {
+    "key": "playback.status_playing",
+    "params": {},
+    "text": "Now Playing",
+    "note": "Status on an actively playing media card."
+  },
+  {
+    "key": "playback.status_paused",
+    "params": {},
+    "text": "Paused",
+    "note": "Status on a paused media card."
+  },
+  {
+    "key": "playback.status_live",
+    "params": {},
+    "text": "Live",
+    "note": "Status on a live television card."
+  },
+  {
+    "key": "playback.live_tv",
+    "params": {},
+    "text": "Live TV"
+  },
+  {
+    "key": "playback.direct_play",
+    "params": {},
+    "text": "Direct Play",
+    "note": "Playback method: the original media plays without conversion."
+  },
+  {
+    "key": "playback.direct_stream",
+    "params": {},
+    "text": "Direct Stream",
+    "note": "Playback method: media is remuxed without transcoding the streams."
+  },
+  {
+    "key": "playback.audio_transcode",
+    "params": {},
+    "text": "Audio Transcode"
+  },
+  {
+    "key": "playback.video_transcode",
+    "params": {},
+    "text": "Video Transcode"
+  },
+  {
+    "key": "playback.remux",
+    "params": {},
+    "text": "Remux",
+    "note": "Playback method where the container changes without transcoding audio or video."
+  },
+  {
+    "key": "playback.unknown_title",
+    "params": {},
+    "text": "Unknown title"
+  },
+  {
+    "key": "playback.unknown_episode",
+    "params": {},
+    "text": "Unknown episode"
+  },
+  {
+    "key": "playback.unknown_user",
+    "params": {},
+    "text": "Unknown user"
+  },
+  {
+    "key": "playback.unknown_device",
+    "params": {},
+    "text": "Unknown device"
+  },
+  {
+    "key": "playback.unknown_client",
+    "params": {},
+    "text": "Unknown client"
+  },
+  {
+    "key": "playback.unknown",
+    "params": {},
+    "text": "Unknown",
+    "note": "Fallback value when playback quality or duration is unknown."
+  },
+  {
+    "key": "playback.unknown_remaining",
+    "params": {},
+    "text": "Remaining time unknown"
+  },
+  {
+    "key": "playback.source_unknown",
+    "params": {},
+    "text": "Source unknown"
+  },
+  {
+    "key": "playback.output_unknown",
+    "params": {},
+    "text": "Output unknown"
+  },
+  {
+    "key": "playback.transcode_summary",
+    "params": {},
+    "text": "Transcode summary"
+  },
+  {
+    "key": "playback.playback_details",
+    "params": {},
+    "text": "Playback details"
+  },
+  {
+    "key": "playback.video",
+    "params": {},
+    "text": "Video",
+    "note": "Video stream in playback details."
+  },
+  {
+    "key": "playback.audio",
+    "params": {},
+    "text": "Audio",
+    "note": "Audio stream in playback details."
+  },
+  {
+    "key": "playback.source",
+    "params": {},
+    "text": "Source",
+    "note": "Source media in the playback conversion details."
+  },
+  {
+    "key": "playback.output",
+    "params": {},
+    "text": "Output",
+    "note": "Output media or container in playback details."
+  },
+  {
+    "key": "playback.output_bitrate",
+    "params": {},
+    "text": "Output bitrate"
+  },
+  {
+    "key": "playback.why_converted",
+    "params": {},
+    "text": "Why Jellyfin converted it",
+    "note": "Heading above the reasons Jellyfin transcoded the media, including audio-only conversion."
+  },
+  {
+    "key": "playback.close_transcode",
+    "params": {},
+    "text": "Close transcode details"
+  },
+  {
+    "key": "playback.reason_audio_codec",
+    "params": {},
+    "text": "Audio codec not supported"
+  },
+  {
+    "key": "playback.reason_video_codec",
+    "params": {},
+    "text": "Video codec not supported"
+  },
+  {
+    "key": "playback.reason_container",
+    "params": {},
+    "text": "Container not supported"
+  },
+  {
+    "key": "playback.reason_bitrate",
+    "params": {},
+    "text": "Bitrate too high"
+  },
+  {
+    "key": "playback.reason_subtitles",
+    "params": {},
+    "text": "Subtitle burn-in",
+    "note": "Reason for conversion: subtitles are burned into the video."
+  },
+  {
+    "key": "playback.kind_episode",
+    "params": {},
+    "text": "TV - Episode",
+    "note": "Media type shown on a playback card for a television episode."
+  },
+  {
+    "key": "playback.kind_music",
+    "params": {},
+    "text": "Music"
+  },
+  {
+    "key": "playback.kind_video",
+    "params": {},
+    "text": "Video"
+  },
+  {
+    "key": "playback.kind_movie",
+    "params": {},
+    "text": "Movie"
+  },
+  {
+    "key": "playback.recent_title",
+    "params": {},
+    "text": "Recently Added",
+    "note": "Heading for the Recently Added media shelf."
+  },
+  {
+    "key": "playback.recent_source",
+    "params": {},
+    "text": "Fresh from Jellyfin",
+    "note": "Subtitle for the Recently Added shelf; Jellyfin is the source."
+  },
+  {
+    "key": "playback.recent_media",
+    "params": {},
+    "text": "Recently added media"
+  },
+  {
+    "key": "playback.show",
+    "params": {},
+    "text": "Show",
+    "note": "Expand the Recently Added shelf."
+  },
+  {
+    "key": "playback.hide",
+    "params": {},
+    "text": "Hide",
+    "note": "Collapse the Recently Added shelf."
+  },
+  {
+    "key": "playback.media",
+    "params": {},
+    "text": "Media",
+    "note": "Fallback library label on a Recently Added card."
+  },
+  {
+    "key": "playback.recent_today",
+    "params": {},
+    "text": "Today",
+    "note": "Relative date on a Recently Added card."
+  },
+  {
+    "key": "playback.recent_yesterday",
+    "params": {},
+    "text": "Yesterday",
+    "note": "Relative date on a Recently Added card."
+  },
+  {
+    "key": "playback.new_series",
+    "params": {},
+    "text": "New series"
+  },
+  {
+    "key": "playback.downloads_monitoring_off",
+    "params": {},
+    "text": "Download monitoring off"
+  },
+  {
+    "key": "playback.downloads_unavailable",
+    "params": {},
+    "text": "Downloads unavailable"
+  },
+  {
+    "key": "playback.downloads_waiting",
+    "params": {},
+    "text": "Downloads waiting for first sync"
+  },
+  {
+    "key": "playback.downloads_delayed",
+    "params": {},
+    "text": "Downloads update delayed"
+  },
+  {
+    "key": "playback.downloads_activity_unavailable",
+    "params": {},
+    "text": "Download activity unavailable"
+  },
+  {
+    "key": "playback.downloads_idle",
+    "params": {},
+    "text": "Downloads idle"
+  },
+  {
+    "key": "playback.downloading",
+    "params": {},
+    "text": "Downloading"
+  },
+  {
+    "key": "playback.downloads_checking",
+    "params": {},
+    "text": "Checking activity"
+  },
+  {
+    "key": "playback.downloads_monitoring_off_short",
+    "params": {},
+    "text": "Monitoring off"
+  },
+  {
+    "key": "playback.downloads_clients_unavailable",
+    "params": {},
+    "text": "Clients unavailable"
+  },
+  {
+    "key": "playback.downloads_activity_unavailable_short",
+    "params": {},
+    "text": "Activity unavailable"
+  },
+  {
+    "key": "playback.downloads_none_active",
+    "params": {},
+    "text": "No active downloads"
+  },
+  {
+    "key": "playback.downloads_first_update",
+    "params": {},
+    "text": "Waiting for first update"
+  },
+  {
+    "key": "playback.downloads_updates_delayed",
+    "params": {},
+    "text": "Updates delayed"
+  },
+  {
+    "key": "playback.downloads_status_unavailable",
+    "params": {},
+    "text": "Status unavailable"
+  },
+  {
+    "key": "playback.downloads_session_expired",
+    "params": {},
+    "text": "Downloads session expired. Sign in again."
+  },
+  {
+    "key": "playback.header_summary",
+    "params": {
+      "streams": "text",
+      "users": "text"
+    },
+    "text": "{streams} - {users}",
+    "note": "Reorderable complete header summary; insert separately pluralized count phrases."
+  },
+  {
+    "key": "playback.updates_paused_since",
+    "params": {
+      "time": "text"
+    },
+    "text": "Updates paused since {time}.",
+    "note": "Last successful refresh time; keep established timezone."
+  },
+  {
+    "key": "playback.transcode_details_for",
+    "params": {
+      "title": "text"
+    },
+    "text": "Transcode details for {title}",
+    "note": "Accessible name; title is external data."
+  },
+  {
+    "key": "playback.open_jellyfin",
+    "params": {
+      "title": "text"
+    },
+    "text": "Open {title} in Jellyfin",
+    "note": "Recently Added link title; title is external data."
+  },
+  {
+    "key": "playback.downloads_open",
+    "params": {
+      "summary": "text"
+    },
+    "text": "{summary}. Open Downloads.",
+    "note": "Complete accessible name for the Downloads indicator."
+  },
+  {
+    "key": "playback.downloads_idle_offline",
+    "params": {
+      "offline": "text"
+    },
+    "text": "Downloads idle · {offline}",
+    "note": "Complete indicator summary; offline is a separately formatted count phrase."
+  },
+  {
+    "key": "playback.downloads_with_offline",
+    "params": {
+      "summary": "text",
+      "offline": "text"
+    },
+    "text": "{summary} · {offline}",
+    "note": "Complete indicator summary with offline count phrase."
+  },
+  {
+    "key": "playback.downloads_with_speed",
+    "params": {
+      "summary": "text",
+      "speed": "text"
+    },
+    "text": "{summary} · {speed}",
+    "note": "Complete indicator summary with formatted speed."
+  },
+  {
+    "key": "playback.downloads_last_response",
+    "params": {
+      "age": "text"
+    },
+    "text": "Downloads unavailable · last response {age} ago",
+    "note": "Age includes a localized abbreviated unit; separate from status."
+  },
+  {
+    "key": "playback.minutes_left",
+    "params": {
+      "count": "number"
+    },
+    "text": "{count} min left",
+    "note": "Integer minutes; abbreviated unit avoids noun inflection."
+  },
+  {
+    "key": "playback.short_days",
+    "params": {
+      "count": "number"
+    },
+    "text": "{count}d",
+    "note": "Compact Recently Added day age; number is integer."
+  },
+  {
+    "key": "playback.last_response_seconds",
+    "params": {
+      "count": "number"
+    },
+    "text": "{count}s",
+    "note": "Compact age in seconds."
+  },
+  {
+    "key": "playback.last_response_minutes",
+    "params": {
+      "count": "number"
+    },
+    "text": "{count}m",
+    "note": "Compact age in minutes."
+  },
+  {
+    "key": "playback.last_response_hours",
+    "params": {
+      "count": "number"
+    },
+    "text": "{count}h",
+    "note": "Compact age in hours."
+  },
+  {
+    "key": "playback.user_count",
+    "params": {
+      "count": "number"
+    },
+    "plural": "count",
+    "forms": {
+      "one": "{count} user",
+      "other": "{count} users"
+    },
+    "note": "Number of distinct users in header, separate from now_playing.stream_count."
+  },
+  {
+    "key": "playback.reason_count",
+    "params": {
+      "count": "number"
+    },
+    "plural": "count",
+    "forms": {
+      "one": "{count} reason",
+      "other": "{count} reasons"
+    },
+    "note": "Number of transcode reasons in diagnostics button."
+  },
+  {
+    "key": "playback.recent_window",
+    "params": {
+      "count": "number"
+    },
+    "plural": "count",
+    "forms": {
+      "one": "Last {count} day",
+      "other": "Last {count} days"
+    },
+    "note": "Recently Added window; normal values are integers."
+  },
+  {
+    "key": "playback.recent_count",
+    "params": {
+      "count": "number"
+    },
+    "plural": "count",
+    "forms": {
+      "one": "{count} fresh",
+      "other": "{count} fresh"
+    },
+    "note": "Recently Added number of items."
+  },
+  {
+    "key": "playback.recent_days_ago",
+    "params": {
+      "count": "number"
+    },
+    "plural": "count",
+    "forms": {
+      "one": "{count} day ago",
+      "other": "{count} days ago"
+    },
+    "note": "Recently Added relative day label; normal values are integers."
+  },
+  {
+    "key": "playback.episode_count",
+    "params": {
+      "count": "number"
+    },
+    "plural": "count",
+    "forms": {
+      "one": "{count} episode",
+      "other": "{count} episodes"
+    },
+    "note": "Recently Added episode count; compose with reorderable full message if adding a season."
+  },
+  {
+    "key": "playback.downloads_active_count",
+    "params": {
+      "count": "number"
+    },
+    "plural": "count",
+    "forms": {
+      "one": "{count} downloading",
+      "other": "{count} downloading"
+    },
+    "note": "Downloads indicator active count."
+  },
+  {
+    "key": "playback.downloads_offline_count",
+    "params": {
+      "count": "number"
+    },
+    "plural": "count",
+    "forms": {
+      "one": "{count} offline",
+      "other": "{count} offline"
+    },
+    "note": "Downloads indicator count of offline clients."
+  },
+  {
+    "key": "playback.duration_under_minute",
+    "params": {},
+    "text": "<1m",
+    "note": "Compact positive watch time below one minute in the Today metric."
+  },
+  {
+    "key": "playback.duration_minutes",
+    "params": {
+      "minutes": "number"
+    },
+    "text": "{minutes}m",
+    "note": "Compact duration in minutes, including zero."
+  },
+  {
+    "key": "playback.duration_hours_minutes",
+    "params": {
+      "hours": "number",
+      "minutes": "number"
+    },
+    "text": "{hours}h {minutes}m",
+    "note": "Compact duration with hours and remaining minutes."
+  },
+  {
+    "key": "playback.duration_estimate",
+    "params": {
+      "duration": "text"
+    },
+    "text": "about {duration}",
+    "note": "A watch-time duration marked as estimated."
+  },
+  {
+    "key": "playback.recent_season",
+    "params": {
+      "season": "number"
+    },
+    "text": "Season {season}",
+    "note": "Numbered season label on a Recently Added card."
+  },
+  {
+    "key": "playback.recent_season_episodes",
+    "params": {
+      "season": "text",
+      "episodes": "text"
+    },
+    "text": "{season} · {episodes}",
+    "note": "Recently Added metadata combining a season label and an independently pluralized episode count."
+  },
+  {
+    "key": "playback.recent_series_episodes",
+    "params": {
+      "episodes": "text"
+    },
+    "text": "New series · {episodes}",
+    "note": "Recently Added metadata combining a new series label and an independently pluralized episode count."
+  },
+  {
+    "key": "playback.recent_movie_year",
+    "params": {
+      "year": "text"
+    },
+    "text": "Movie · {year}",
+    "note": "Recently Added movie label and four-digit year."
+  },
+  {
+    "key": "playback.recent_unnumbered_episode",
+    "params": {},
+    "text": "Episode",
+    "note": "Recently Added label when an episode number is unavailable."
+  },
+  {
+    "key": "playback.recent_episode_title",
+    "params": {
+      "episode": "text",
+      "title": "text"
+    },
+    "text": "{episode} · {title}",
+    "note": "Recently Added metadata combining an episode label and its title."
+  },
+  {
+    "key": "playback.downloads_session_expired_short",
+    "params": {},
+    "text": "Session expired",
+    "note": "Short status shown on the Downloads indicator after authentication expires."
+  },
+  {
+    "key": "playback.sessions_load_error",
+    "params": {},
+    "text": "Could not load Jellyfin sessions."
+  },
+  {
+    "key": "playback.recent_load_error",
+    "params": {},
+    "text": "Could not load recently added media."
+  }
+]

@@ -48,7 +48,7 @@
         sidebar.setAttribute('aria-hidden', 'false');
         sidebar.setAttribute('role', 'dialog');
         sidebar.setAttribute('aria-modal', 'true');
-        sidebar.setAttribute('aria-label', originalAttributes.get('aria-label') || 'Navigation menu');
+        sidebar.setAttribute('aria-label', originalAttributes.get('aria-label') || (sidebar.dataset && sidebar.dataset.navigationLabel) || 'Navigation menu');
         shell.classList.add('nav-open');
         toggle.setAttribute('aria-expanded', 'true');
         if (backdrop) {
@@ -110,6 +110,21 @@
         if (event.target.closest('a[href]')) {
             close();
         }
+    });
+
+    sidebar.addEventListener('submit', function (event) {
+        const form = event.target;
+        if (!form.matches('.language-picker')) return;
+        const page = form.elements.return_page?.value;
+        if (!['server-activity', 'jellyseerr'].includes(page) || window.location.pathname !== '/' + page) return;
+        let query = form.elements.return_query;
+        if (!query) {
+            query = document.createElement('input');
+            query.type = 'hidden';
+            query.name = 'return_query';
+            form.appendChild(query);
+        }
+        query.value = window.location.search.slice(1);
     });
 
     document.addEventListener('focusin', function (event) {

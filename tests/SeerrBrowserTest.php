@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use Mk\Framework\Cache\AtomicJsonFile;
 use Mk\Framework\Jellyseerr\JellyseerrClient;
 use Mk\Framework\Jellyseerr\RequestBrowser;
 use Mk\Framework\Jellyseerr\RequestMapper;
@@ -61,7 +62,7 @@ final class SeerrBrowserTest extends TestCase
         $root = sys_get_temp_dir() . '/jellydash-seerr-browse-' . bin2hex(random_bytes(8));
         $client = new BrowseFixtureSeerrClient('fixture-one');
         // These media IDs share the same disk bucket for the fixture connection.
-        $client->mediaIds = [13, 30];
+        $client->mediaIds = [7, 31];
         try {
             $browser = new RequestBrowser($client, $root);
             $page = $browser->page(1, 'all');
@@ -69,11 +70,11 @@ final class SeerrBrowserTest extends TestCase
             self::assertSame([], $client->movieCalls);
             $enriched = $browser->enrich(1, 'all');
             self::assertFalse($enriched['remaining']);
-            self::assertSame(['Fixture Movie 13', 'Fixture Movie 30'], array_column($enriched['requests'], 'title'));
-            self::assertSame([13, 30], $client->movieCalls);
-            self::assertSame(['Fixture Movie 13', 'Fixture Movie 30'], array_column($browser->page(1, 'all')['requests'], 'title'));
+            self::assertSame(['Fixture Movie 7', 'Fixture Movie 31'], array_column($enriched['requests'], 'title'));
+            self::assertSame([7, 31], $client->movieCalls);
+            self::assertSame(['Fixture Movie 7', 'Fixture Movie 31'], array_column($browser->page(1, 'all')['requests'], 'title'));
             self::assertFalse($browser->enrich(1, 'all')['remaining']);
-            self::assertSame([13, 30], $client->movieCalls);
+            self::assertSame([7, 31], $client->movieCalls);
         } finally {
             $this->removeCache($root);
         }
@@ -91,6 +92,45 @@ final class SeerrBrowserTest extends TestCase
         self::assertSame('Available', RequestMapper::display($request)['statusLabel']);
         $request['media']['status'] = 6;
         self::assertSame('Blocklisted', RequestMapper::display($request)['statusLabel']);
+    }
+
+    public function testLegacySnapshotsAreReplacedAndRealPlaceholderSpellingSurvives(): void
+    {
+        $root = sys_get_temp_dir() . '/jellydash-seerr-browse-' . bin2hex(random_bytes(8));
+        $client = new BrowseFixtureSeerrClient('fixture-legacy');
+        $client->mediaIds = [201, 202];
+        $client->movieTitles = [201 => '', 202 => 'Unknown title'];
+        $now = 1_000_000;
+        $record = ['id' => 999, 'type' => 'movie', 'media' => ['tmdbId' => 201]];
+        $legacy = RequestMapper::display($record);
+        unset($legacy['titleMissing'], $legacy['requesterMissing']);
+        $snapshots = [
+            ['page', 'v3:initial', 'all:1', ['page' => 1, 'pages' => 1, 'total' => 1, 'requests' => [$legacy]]],
+            ['detail', 'v3:initial', '301', $legacy],
+            ['media', 'v2', 'movie:201', ['title' => 'Unknown title', 'year' => '2013', 'posterPath' => '/old.jpg']],
+        ];
+        try {
+            foreach ($snapshots as [$kind, $version, $key, $value]) {
+                $digest = hash('sha256', $version . ':' . $client->cacheIdentity() . ':' . $kind . ':' . $key);
+                $file = new AtomicJsonFile($root . '/' . $kind . '-' . substr($digest, 0, 2) . '.json');
+                $entry = ['key' => $digest, 'savedAt' => $now, 'value' => $value];
+                $file->write($kind === 'media' ? [$digest => $entry] : $entry);
+            }
+            $browser = new RequestBrowser($client, $root, static fn (): int => $now);
+            $page = $browser->page(1, 'all');
+            self::assertSame([301, 302], array_column($page['requests'], 'requestId'));
+            self::assertSame([true, true], array_column($page['requests'], 'requesterMissing'));
+            $detail = $browser->detail(301)['request'];
+            self::assertSame(301, $detail['requestId']);
+            self::assertTrue($detail['titleMissing']);
+            self::assertNull($detail['year']);
+            $enriched = $browser->enrich(1, 'all')['requests'];
+            self::assertSame([201, 202], $client->movieCalls);
+            self::assertSame(['Unknown title', 'Unknown title'], array_column($enriched, 'title'));
+            self::assertSame([true, false], array_column($enriched, 'titleMissing'));
+        } finally {
+            $this->removeCache($root);
+        }
     }
 
     public function testEnrichmentCanFinishAfterTheListFreshnessWindow(): void
@@ -182,10 +222,11 @@ final class BrowseFixtureSeerrClient extends JellyseerrClient
     public bool $offline = false;
     public array $mediaIds = [];
     public array $movieCalls = [];
+    public array $movieTitles = [];
 
     public function __construct(string $key)
     {
-        parent::__construct('http://127.0.0.1:1', $key);
+        parent::__construct('http://127.0.0.1:1', $key, true);
     }
 
     public function requestPageWithMetadata(int $page, string $filter = 'all', int $pageSize = 24): array
@@ -219,6 +260,11 @@ final class BrowseFixtureSeerrClient extends JellyseerrClient
     public function movie(int $tmdbId): array
     {
         $this->movieCalls[] = $tmdbId;
-        return ['title' => 'Fixture Movie ' . $tmdbId, 'posterPath' => '/' . $tmdbId . '.jpg'];
+        return ['title' => $this->movieTitles[$tmdbId] ?? 'Fixture Movie ' . $tmdbId, 'posterPath' => '/' . $tmdbId . '.jpg'];
+    }
+
+    public function requestDetail(int $id): array
+    {
+        return ['id' => $id, 'type' => 'movie', 'status' => 2, 'media' => ['tmdbId' => $id - 100, 'status' => 3]];
     }
 }

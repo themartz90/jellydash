@@ -5,6 +5,7 @@ declare(strict_types=1);
 use Mk\Framework\Authorization;
 use Mk\Framework\Database;
 use Mk\Framework\DatabasePlatform;
+use Mk\Framework\I18n\LocalePreference;
 use Mk\Framework\Push\PushSubscriptionLimitExceeded;
 use Mk\Framework\Push\PushSubscriptionOwnershipException;
 use Mk\Framework\Push\PushSubscriptionRepository;
@@ -489,6 +490,8 @@ final class PushSubscriptionRepositoryTest extends TestCase
         $handler = str_replace('PushJsonRequest::decode()', 'json_decode($request, true, 512, JSON_THROW_ON_ERROR)', $handler);
         preg_match_all('/^use [^;]+;/m', $source, $imports);
         $request = json_encode(['endpoint' => $endpoint, 'keys' => $keys], JSON_THROW_ON_ERROR);
+        $translator = LocalePreference::translator('en');
+        $text = static fn (string $key, string $fallback): string => $translator->textOr('shell.' . $key, $fallback);
         http_response_code(200);
         ob_start();
         try {

@@ -458,7 +458,7 @@ async function testNavCountLifecycleAndSingleFlight() {
 }
 
 async function testDeviceManagementLinkVisibility() {
-    async function render(manageUrl) {
+    async function render(manageUrl, locale) {
         const manage = element();
         manage.hidden = false;
         const list = element();
@@ -476,18 +476,21 @@ async function testDeviceManagementLinkVisibility() {
             '[data-device-manage]': manage,
         }[selector] || null);
         const document = {
+            ...(locale ? { documentElement: { lang: locale } } : {}),
             querySelector: (selector) => selector === '[data-statistics-devices]' ? section : null,
             createElement: () => element(),
             createElementNS: () => element(),
         };
         const window = { setTimeout() { return 1; }, clearTimeout() {} };
-        const fetch = async () => ({
-            ok: true,
-            json: async () => ({ items: [], known: 0, seen: 0, active: 0, manageUrl }),
-        });
+        let requestedLocale;
+        const fetch = async (_url, { headers }) => {
+            requestedLocale = headers['X-Jellydash-Locale'];
+            return { ok: true, json: async () => ({ items: [], known: 0, seen: 0, active: 0, manageUrl }) };
+        };
 
         runScript('public/assets/js/statistics-devices.js', { window, document, fetch, URL, Set, Number, AbortController });
         await new Promise((resolve) => setImmediate(resolve));
+        assert.equal(requestedLocale, locale);
         return manage;
     }
 
@@ -495,9 +498,11 @@ async function testDeviceManagementLinkVisibility() {
     assert.equal(hidden.hidden, true);
     assert.equal(hidden.attributes.href, undefined);
 
-    const visible = await render('https://jellyfin.example/web/#/dashboard/devices');
-    assert.equal(visible.hidden, false);
-    assert.equal(visible.href, 'https://jellyfin.example/web/#/dashboard/devices');
+    for (const locale of [undefined, 'cs']) {
+        const visible = await render('https://jellyfin.example/web/#/dashboard/devices', locale);
+        assert.equal(visible.hidden, false);
+        assert.equal(visible.href, 'https://jellyfin.example/web/#/dashboard/devices');
+    }
 }
 
 function testDashboardContentScrollRestoration() {

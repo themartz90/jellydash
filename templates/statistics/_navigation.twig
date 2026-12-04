@@ -1,4 +1,4 @@
-<nav class="statistics-view-nav" aria-label="Statistics views">
-    <a href="/statistics"{{ current_view == 'overview' ? ' aria-current="page"' : '' }}>Overview</a>
-    <a href="/statistics/recap"{{ current_view == 'recap' ? ' aria-current="page"' : '' }}>Monthly recap</a>
+<nav class="statistics-view-nav" aria-label="{{ t('statistics.views') }}">
+    <a href="/statistics"{{ current_view == 'overview' ? ' aria-current="page"' : '' }}>{{ t('statistics.overview') }}</a>
+    <a href="/statistics/recap"{{ current_view == 'recap' ? ' aria-current="page"' : '' }}>{{ t('statistics.monthly_recap') }}</a>
 </nav>

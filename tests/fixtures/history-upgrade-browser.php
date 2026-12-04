@@ -1,5 +1,30 @@
+<?php
+
+declare(strict_types=1);
+
+use Mk\Framework\I18n\Catalog;
+use Mk\Framework\I18n\Translator;
+use Twig\Environment;
+use Twig\Loader\FilesystemLoader;
+use Twig\TwigFunction;
+
+$root = dirname(__DIR__, 2);
+require_once $root . '/vendor/autoload.php';
+$locale = ($_GET['lang'] ?? '') === 'cs' ? 'cs' : 'en';
+$translator = new Translator(new Catalog($root . '/locales'), $locale, 'UTC');
+$twig = new Environment(new FilesystemLoader($root . '/templates'), ['autoescape' => 'html']);
+$twig->addFunction(new TwigFunction('t', $translator->text(...)));
+$keys = [
+    'history_upgrade.preparing', 'history_upgrade.progress', 'history_upgrade.failed_title',
+    'history_upgrade.complete_title', 'history_upgrade.complete_summary', 'history_upgrade.checked',
+    'history_upgrade.complete_note', 'history_upgrade.updating_title', 'history_upgrade.updating_summary',
+    'history_upgrade.saved_note', 'history_upgrade.generic_error', 'history_upgrade.timeout_error',
+    'history_upgrade.safe_error', 'history_upgrade.forbidden_error', 'history_upgrade.csrf_error',
+    'history_upgrade.auth_error',
+];
+?>
 <!doctype html>
-<html lang="en">
+<html lang="<?= htmlspecialchars($translator->locale, ENT_QUOTES, 'UTF-8') ?>">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -14,7 +39,9 @@
         <button id="resolve-batch" type="button">Complete pending batch</button>
         <p id="request-count" aria-live="polite">Batch requests: 0</p>
     </main>
-    <?php readfile(dirname(__DIR__, 2) . '/templates/_history_library_upgrade_dialog.twig'); ?>
+    <?= $twig->render('_history_library_upgrade_dialog.twig', ['layout' => ['page' => 'now-playing']]) ?>
+    <div hidden data-jellydash-i18n="<?= htmlspecialchars($translator->browserPayload($keys), ENT_QUOTES, 'UTF-8') ?>"></div>
+    <script src="/public/assets/js/i18n.js"></script>
     <script>
         (function () {
             var pending = [];

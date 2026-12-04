@@ -1,0 +1,780 @@
+[
+  {
+    "key": "server_activity.title",
+    "status": "draft",
+    "text": "Activité du serveur",
+    "source": "sha256:1e66c1440d303684faab158ddf299d446e70199563180b784e55b459835e1cc9"
+  },
+  {
+    "key": "server_activity.checking",
+    "status": "draft",
+    "text": "Vérification",
+    "source": "sha256:9946be0966e9d6b28230b1c91b6ec11a3b54a6eed6593637875f23d5e85be288"
+  },
+  {
+    "key": "server_activity.none",
+    "status": "draft",
+    "text": "Aucun",
+    "source": "sha256:623c34e6ebd189d189d2b587163924eea37ac8c9a98bc95d57c806692d2322dc"
+  },
+  {
+    "key": "server_activity.source",
+    "status": "draft",
+    "text": "Source",
+    "source": "sha256:d37673e440b0f250b713b91c6d871e7b32ff9bc6b279983b038ad7a7c348e49b"
+  },
+  {
+    "key": "server_activity.sign_in",
+    "status": "draft",
+    "text": "Se connecter",
+    "source": "sha256:9aafcd3bdac438ff439ace1b0d2b5ba9c769739fec358a9a7cce5e91b16f6800"
+  },
+  {
+    "key": "server_activity.unavailable",
+    "status": "draft",
+    "text": "Indisponible",
+    "source": "sha256:e8cf20a5e378616e0845d2bd688733a0630214869a60e735eb2d6a78e43e7215"
+  },
+  {
+    "key": "server_activity.idle",
+    "status": "draft",
+    "text": "Inactif",
+    "source": "sha256:40da918e287d67522cc00c9caa237bfc7b4bf2ec080d23040c056f5149086041"
+  },
+  {
+    "key": "server_activity.activity_unavailable",
+    "status": "draft",
+    "text": "Activité indisponible",
+    "source": "sha256:3a86dc6c055f39fb9aed9e0316992f0c97474b3d1224e35dbe8887dbd7b96392"
+  },
+  {
+    "key": "server_activity.duration_hm",
+    "status": "draft",
+    "text": "{hours} h {minutes} min",
+    "source": "sha256:ab48904d99df7ca82b4aeabfe951a5a00865daff13ddabe08e027f313ff750bf"
+  },
+  {
+    "key": "server_activity.state_failed",
+    "status": "draft",
+    "text": "Échec",
+    "source": "sha256:523723e4a9be94d3d6b940ea3bb0205b6e1baf4364a4b8a84c6474f3af6b62dd"
+  },
+  {
+    "key": "server_activity.state_unknown",
+    "status": "draft",
+    "text": "Inconnu",
+    "source": "sha256:1f5e99b502cf98c9436228c435b6b809bc5428f2e2c56d53242087822f2b1412"
+  },
+  {
+    "key": "server_activity.state_none",
+    "status": "draft",
+    "text": "Aucun",
+    "source": "sha256:623c34e6ebd189d189d2b587163924eea37ac8c9a98bc95d57c806692d2322dc"
+  },
+  {
+    "key": "server_activity.subtitle",
+    "status": "draft",
+    "text": "Tâches de maintenance et événements récents de Jellyfin",
+    "source": "sha256:76dfbc63d012c450e707d4f259dbc725ea8a74e8f07fc1db0973a9511fcf53e6"
+  },
+  {
+    "key": "server_activity.loading_details",
+    "status": "draft",
+    "text": "Chargement des détails du serveur...",
+    "source": "sha256:17f959de35333fb7700cbdcc435d190f9c03a444253b1acf5c2ecffec3bf6fcd"
+  },
+  {
+    "key": "server_activity.refresh",
+    "status": "draft",
+    "text": "Actualiser",
+    "source": "sha256:1523e483a0654d1213f560f3c00dfd3866d4d0a015b9d24fd574233636fe06ad"
+  },
+  {
+    "key": "server_activity.javascript",
+    "status": "draft",
+    "text": "Activez JavaScript pour charger l’activité du serveur.",
+    "source": "sha256:f04c7adc01016799cf8d4221f6608b99ef2d5d81c95814aff0e9b6df6c974437"
+  },
+  {
+    "key": "server_activity.server",
+    "status": "draft",
+    "text": "Serveur Jellyfin",
+    "source": "sha256:6abc0e13a6de6b0c7873fd0d5f6c781a1b5e8829ee89c64db651db56df2c625e"
+  },
+  {
+    "key": "server_activity.loading_server",
+    "status": "draft",
+    "text": "Chargement du serveur...",
+    "source": "sha256:7022b56d6f00c9165b750cc1942bd0c4bf6a6d118c4c84cc7b2d4ba900d0ca5e"
+  },
+  {
+    "key": "server_activity.server_help",
+    "status": "draft",
+    "text": "Les détails du serveur apparaîtront ici.",
+    "source": "sha256:05872d61b8326e0c5737b6639c364b220759e305a7a3328a989f0bb958cb0e78"
+  },
+  {
+    "key": "server_activity.open_jellyfin",
+    "status": "draft",
+    "text": "Ouvrir Jellyfin",
+    "source": "sha256:3a26d1a243e7d743bade70ec7982b93a35f625d3f4d83959d0a22ca0aba56cfc"
+  },
+  {
+    "key": "server_activity.scheduled_tasks",
+    "status": "draft",
+    "text": "Tâches planifiées",
+    "source": "sha256:2a5f3becdb0db881983c55bbf5b6754c4c36d330138fb3ec9e36be3b7e237fff"
+  },
+  {
+    "key": "server_activity.tasks_help",
+    "status": "draft",
+    "text": "Travaux en cours et dernier résultat de chaque tâche",
+    "source": "sha256:49f6ee26f19e980999c21e7613e38c16a20d8e488999e1a2a29c8928a809ce83"
+  },
+  {
+    "key": "server_activity.loading_tasks",
+    "status": "draft",
+    "text": "Chargement des tâches planifiées...",
+    "source": "sha256:4c6be24859e67039a620ed271a3651ed935cc9c2b21506721524217dde7579e3"
+  },
+  {
+    "key": "server_activity.recent_results",
+    "status": "draft",
+    "text": "Résultats récents",
+    "source": "sha256:2557ea57a48b4c897220ac2df429d6771ba9aa3e6e404c8dbcf0ac75ccbac808"
+  },
+  {
+    "key": "server_activity.results_help",
+    "status": "draft",
+    "text": "Les résultats réussis restent affichés une heure, les autres pendant 24 heures.",
+    "source": "sha256:403831a8011638a108b05b35e8f1ac3f11849e09da40ea19b3e629039f57aec1"
+  },
+  {
+    "key": "server_activity.recent_activity",
+    "status": "draft",
+    "text": "Activité récente",
+    "source": "sha256:4d6833324c64b347205e420accd8dc73cd31d3d2ce435e830dc85d359514a842"
+  },
+  {
+    "key": "server_activity.loading_events",
+    "status": "draft",
+    "text": "Chargement des événements des dernières 24 heures...",
+    "source": "sha256:e5798a9be9796813f294a45b77e744a2d02e8a7ebc20d3e371ae335eaad05270"
+  },
+  {
+    "key": "server_activity.period",
+    "status": "draft",
+    "text": "Période",
+    "source": "sha256:055304431a22a6d251a1dfc85e83c170bb2bbcd8263d32495bfedaa6b7856656"
+  },
+  {
+    "key": "server_activity.last_day",
+    "status": "draft",
+    "text": "Dernières 24 heures",
+    "source": "sha256:1ca5267663da9ca3664457b084dc1899f9f99a01a4d52d3056074b378c384ee3"
+  },
+  {
+    "key": "server_activity.last_week",
+    "status": "draft",
+    "text": "7 derniers jours",
+    "source": "sha256:ef0f3ccce8c6a5699e73b3e15a0ae801ae62e83e453b1e8315bd0e8235b96c2b"
+  },
+  {
+    "key": "server_activity.last_month",
+    "status": "draft",
+    "text": "30 derniers jours",
+    "source": "sha256:a010a2c35ab758653e8b312195c8ba30303d82ab4c8627c7792cb6aef335c2eb"
+  },
+  {
+    "key": "server_activity.all_available",
+    "status": "draft",
+    "text": "Tout ce qui est disponible",
+    "source": "sha256:8ff845784856a49d46286fbe2afcd7099ff866d1b2135d5f7f9de8ab21d238c6"
+  },
+  {
+    "key": "server_activity.custom_dates",
+    "status": "draft",
+    "text": "Dates personnalisées",
+    "source": "sha256:5cbfd13fdea9c679c9afb93bc94a8f8c9cdf453ad1702c8522e0855f7ebc8d71"
+  },
+  {
+    "key": "server_activity.event_type",
+    "status": "draft",
+    "text": "Type d’événement",
+    "source": "sha256:22638658b7d491ccc4da33418b5b7e8453af17eee4d005d194165cb7739b392a"
+  },
+  {
+    "key": "server_activity.all_types",
+    "status": "draft",
+    "text": "Tous les types",
+    "source": "sha256:53e2273ef7a5e793782cf9ec9ab6d241caaf63aee23b5fbae904358e88ca44f1"
+  },
+  {
+    "key": "server_activity.severity",
+    "status": "draft",
+    "text": "Gravité",
+    "source": "sha256:4443b8722a94dca2b06957a881cff3f6b778f3bb643fad75e2cc77589617dc30"
+  },
+  {
+    "key": "server_activity.all_levels",
+    "status": "draft",
+    "text": "Tous les niveaux",
+    "source": "sha256:2334cf811ac8ecc85f16020de3be5b63a87fefcbe6196cd300d6eb79a6a4ac85"
+  },
+  {
+    "key": "server_activity.information",
+    "status": "draft",
+    "text": "Information",
+    "source": "sha256:0f3945a6ad876d41142460d82ce4b2b64dc399ff5d685c5129b87466d481d3de"
+  },
+  {
+    "key": "server_activity.warning",
+    "status": "draft",
+    "text": "Avertissement",
+    "source": "sha256:3b3f961b4a4beafbe2bd66be001e93c289ba884eff21ea709cc4fe0cfb06a39f"
+  },
+  {
+    "key": "server_activity.error",
+    "status": "draft",
+    "text": "Erreur",
+    "source": "sha256:edf2d2ffb96eec260d5e8e193c37d1881b81a1fb3a43b9614856e51ec3da74c8"
+  },
+  {
+    "key": "server_activity.critical",
+    "status": "draft",
+    "text": "Critique",
+    "source": "sha256:e0d5d3dce0b308f41d3b767ed4dccf560eb4a4d6a0805c27834c7fbd638ede80"
+  },
+  {
+    "key": "server_activity.debug",
+    "status": "draft",
+    "text": "Débogage",
+    "source": "sha256:79fec4e35ad09b26389af11b2208a5263d29024598b46f7db29a81bb099ecb35"
+  },
+  {
+    "key": "server_activity.trace",
+    "status": "draft",
+    "text": "Trace",
+    "source": "sha256:1f56f2b13097b139d67723bbebc86f65213faf429f4f2574e6f86b95ea805289"
+  },
+  {
+    "key": "server_activity.all_events",
+    "status": "draft",
+    "text": "Tous les événements",
+    "source": "sha256:480716482f7fea488e590e71efc204c893ffeb5a2b88482322d2b8783de01330"
+  },
+  {
+    "key": "server_activity.user_events",
+    "status": "draft",
+    "text": "Événements utilisateur",
+    "source": "sha256:5b42a32611f25462856cf835ee3f42a933b78a3f513c67f389836ee1d18b0502"
+  },
+  {
+    "key": "server_activity.system_events",
+    "status": "draft",
+    "text": "Événements système",
+    "source": "sha256:a4b8665a4897fbb9032c5a694aabddc9680e23a278e63ef8535fc989265f42e3"
+  },
+  {
+    "key": "server_activity.from",
+    "status": "draft",
+    "text": "Du",
+    "source": "sha256:f775ffcbcafb9bc175abe86b22ef32d3e391ab2f4043958536e80b1257fa29b2"
+  },
+  {
+    "key": "server_activity.through",
+    "status": "draft",
+    "text": "Au",
+    "source": "sha256:190da009d161c844990a8a7c1e238228b794b245b666a3445f38ea259e04ba16"
+  },
+  {
+    "key": "server_activity.apply",
+    "status": "draft",
+    "text": "Appliquer les filtres",
+    "source": "sha256:56cac9b680ecbce0b00e8c26a5eba2ae8ad86a6b92ed524fc7c6a4154996d019"
+  },
+  {
+    "key": "server_activity.clear",
+    "status": "draft",
+    "text": "Effacer",
+    "source": "sha256:86dc1807fb048128e4bed5c4e34d9ed8cd649358bd706046c3553eec89a0c1f6"
+  },
+  {
+    "key": "server_activity.loading_activity",
+    "status": "draft",
+    "text": "Chargement de l’activité récente...",
+    "source": "sha256:6a4833eea4c13525c7048d5ce44380271a06b0ec8add107f7d45bb7b2354f3c1"
+  },
+  {
+    "key": "server_activity.pages",
+    "status": "draft",
+    "text": "Pages d’activité",
+    "source": "sha256:cb358e6b7a2d282040557dcda4b91efd6fcf53fce8c40adc55a837d59f0231a3"
+  },
+  {
+    "key": "server_activity.newer",
+    "status": "draft",
+    "text": "Plus récents",
+    "source": "sha256:83c74c11108ff25e1b44c167602ec33f53ecf0b7442e31fc014cb74f29ed0d25"
+  },
+  {
+    "key": "server_activity.older",
+    "status": "draft",
+    "text": "Plus anciens",
+    "source": "sha256:2b07dec6373dce009bd8dd5c21a3cae1fc785406caa57040a970abf4ae2fd96b"
+  },
+  {
+    "key": "server_activity.jellyfin_help",
+    "status": "draft",
+    "text": "L’activité provient de Jellyfin. Les détails complets et les commandes des tâches y sont disponibles.",
+    "source": "sha256:02f79d130c6d884aa73d0f2ea24d3cec0aa4431d1573ccf0576af60d9d5b0bab"
+  },
+  {
+    "key": "server_activity.restricted",
+    "status": "draft",
+    "text": "L’activité du serveur est réservée aux propriétaires et aux administrateurs.",
+    "source": "sha256:2bcfc566157a0594f8651941014186756553678a694d33399364a58c6cfae39e"
+  },
+  {
+    "key": "server_activity.permission_required",
+    "status": "draft",
+    "text": "L’activité du serveur est réservée aux propriétaires et aux administrateurs.",
+    "source": "sha256:2bcfc566157a0594f8651941014186756553678a694d33399364a58c6cfae39e"
+  },
+  {
+    "key": "server_activity.sign_in_required",
+    "status": "draft",
+    "text": "Connexion requise",
+    "source": "sha256:7852bdec63314c22231015f2f1d6eaba58f2d0b15110b97f6ff91aa217d2d5b5"
+  },
+  {
+    "key": "server_activity.access_denied",
+    "status": "draft",
+    "text": "Accès refusé",
+    "source": "sha256:e8b5d53da5e3159fe69187624ee4af712037364d448402517b4409bdff9f978c"
+  },
+  {
+    "key": "server_activity.sign_in_help",
+    "status": "draft",
+    "text": "Connectez-vous pour voir l’activité du serveur.",
+    "source": "sha256:bf6277912257cf265c5eea910a21cd70366365503affae9ebd6ebae599bda95f"
+  },
+  {
+    "key": "server_activity.no_permission",
+    "status": "draft",
+    "text": "Votre compte ne peut pas consulter l’activité du serveur.",
+    "source": "sha256:8c7bee084cf627fc867ab039109e1845dd1ace5348ad7b1778c86bf9fca77aa3"
+  },
+  {
+    "key": "server_activity.load_error",
+    "status": "draft",
+    "text": "Impossible de charger l’activité du serveur. Réessayez dans quelques instants.",
+    "source": "sha256:fd115d958aa2046da304583fdded4b9f7c39a82f76f3fecd7abba089acd2da9f"
+  },
+  {
+    "key": "server_activity.not_configured",
+    "status": "draft",
+    "text": "Jellyfin n’est pas configuré",
+    "source": "sha256:098c1c1729698783c2d29cd6b04aa7698badf6876afe3be05187a9db907cbe18"
+  },
+  {
+    "key": "server_activity.server_unavailable",
+    "status": "draft",
+    "text": "Détails du serveur indisponibles",
+    "source": "sha256:6e6612c9a83448ec98d9fa71b64025b4c66db31c7d511d744631d55c29cfdf9f"
+  },
+  {
+    "key": "server_activity.other_sections",
+    "status": "draft",
+    "text": "Les autres sections peuvent toujours se charger si elles sont disponibles.",
+    "source": "sha256:0f5ed2a9c212fde0dc39e5dd5b4830fb1c380fb1667e861831faa5def24fb3f2"
+  },
+  {
+    "key": "server_activity.limited_access",
+    "status": "draft",
+    "text": "Accès limité",
+    "source": "sha256:c3fcff9eee72ea00db5b7a4d6769cb6d0de49721e26f5ea3e77a8f6cf755e336"
+  },
+  {
+    "key": "server_activity.last_details",
+    "status": "draft",
+    "text": "Derniers détails connus",
+    "source": "sha256:e848f1e49a7456af6f42105c6ae518dfcdf3a948a93909fd9577efb1780490c5"
+  },
+  {
+    "key": "server_activity.restart_pending",
+    "status": "draft",
+    "text": "Redémarrage en attente",
+    "source": "sha256:42d961860d1d43c350367ae832928d9610502a34e9f09152f03a987d0ed0c3b0"
+  },
+  {
+    "key": "server_activity.connected",
+    "status": "draft",
+    "text": "Connecté",
+    "source": "sha256:6a44798d045c3bf08ea4c254eb8f02035aa0efdf1b63c27e8401629ef96ad5de"
+  },
+  {
+    "key": "server_activity.tasks_unavailable",
+    "status": "draft",
+    "text": "Tâches indisponibles",
+    "source": "sha256:cf151cd72a224d4048e34b080ccbf337be408c1af26809d553e23b15366a6377"
+  },
+  {
+    "key": "server_activity.tasks_permission",
+    "status": "draft",
+    "text": "Vérifiez que vos identifiants Jellyfin autorisent la lecture des tâches planifiées.",
+    "source": "sha256:2cd3ac37c9af11dac4f88a93030e42af6f192be05ff4a64c81954e376c27b4c6"
+  },
+  {
+    "key": "server_activity.refresh_help",
+    "status": "draft",
+    "text": "Réessayez l’actualisation dans quelques instants.",
+    "source": "sha256:ace94ea01e2ab857fc350a086a3e56e6917aa992c1bda3992c168f7c1bc8585c"
+  },
+  {
+    "key": "server_activity.refreshing",
+    "status": "draft",
+    "text": "Actualisation",
+    "source": "sha256:b7b9caebbd023ea624e4a894e4b04423b007f494166294ef7300c760c3e53ee6"
+  },
+  {
+    "key": "server_activity.last_known",
+    "status": "draft",
+    "text": "Dernier état connu",
+    "source": "sha256:2683066828292bceaf9517e126d10de9786005c62a8fd75d5647efe56aa64674"
+  },
+  {
+    "key": "server_activity.no_tasks_previous",
+    "status": "draft",
+    "text": "Aucune tâche n’était en cours",
+    "source": "sha256:bcc796d39efa42c3531bf4dc59c1db69d60bebf6ee3c654301fb8caaa38ae00c"
+  },
+  {
+    "key": "server_activity.no_tasks_current",
+    "status": "draft",
+    "text": "Aucune tâche en cours",
+    "source": "sha256:ed60447694f6fa95c76a4d8adbdbb68c9dfd5a85e2494091ed760faa64f80d17"
+  },
+  {
+    "key": "server_activity.last_update_help",
+    "status": "draft",
+    "text": "Lors de la dernière mise à jour réussie. L’activité actuelle des tâches est indisponible.",
+    "source": "sha256:f364f4fc675f0a984db0f2bf2dcb7da9454a7babbb07be04df59c568204db9c6"
+  },
+  {
+    "key": "server_activity.no_tasks_help",
+    "status": "draft",
+    "text": "Aucune tâche de maintenance n’est en cours dans Jellyfin.",
+    "source": "sha256:49b3252ced4c7ced930459c81120865d996c9cbb8958490df2bcee16e13fec37"
+  },
+  {
+    "key": "server_activity.last_seen_running",
+    "status": "draft",
+    "text": "Dernier état connu : en cours",
+    "source": "sha256:aff6f2900fa37c6c6323a38a274421f024cf06cbd1f8db41cbdeb97846004adb"
+  },
+  {
+    "key": "server_activity.progress_unknown",
+    "status": "draft",
+    "text": "Progression non communiquée",
+    "source": "sha256:9145bdbeefa34726f1d59dd1974946112f2bc9e705b441cae9f3d18f6bc6b891"
+  },
+  {
+    "key": "server_activity.refresh_view",
+    "status": "draft",
+    "text": "Actualiser cette vue d’activité",
+    "source": "sha256:79a25e695f912c28bc13533487822b11de51fa04cceb39520631ea3f34f1a768"
+  },
+  {
+    "key": "server_activity.log_permission",
+    "status": "draft",
+    "text": "Vérifiez que vos identifiants Jellyfin autorisent la lecture du journal d’activité.",
+    "source": "sha256:275fe4d0aa587058ebeff5a157b11cd4a644c58cce04a3f7cf0ec70db03a6158"
+  },
+  {
+    "key": "server_activity.use_refresh",
+    "status": "draft",
+    "text": "Utilisez « Actualiser » pour réessayer.",
+    "source": "sha256:4e714c8bfd7793251ae4a4d63da922d0b30bcfef4243cfe596597ba245077d21"
+  },
+  {
+    "key": "server_activity.events_unreadable",
+    "status": "draft",
+    "text": "Impossible de lire les événements.",
+    "source": "sha256:ba2f34e26b9e02a662d9310467c5b50e7d1cff00b18df2a8f82fa4320b9c2b19"
+  },
+  {
+    "key": "server_activity.no_read_matches",
+    "status": "draft",
+    "text": "Aucun résultat parmi les événements lus",
+    "source": "sha256:5ed8e106103a881dabadfd71a2a360d8fe20defa9eea6e1ee74f50abdc8281af"
+  },
+  {
+    "key": "server_activity.no_matches",
+    "status": "draft",
+    "text": "Aucun événement ne correspond à ces filtres",
+    "source": "sha256:fa476d980e68ba2a4978928bd24863222918671c398c1c84ed169f6b6c42f345"
+  },
+  {
+    "key": "server_activity.clear_filter_help",
+    "status": "draft",
+    "text": "Choisissez une autre période ou effacez un filtre.",
+    "source": "sha256:a06f7f857983491e8ece1fd5276032ab00837e5426ec8d411945a815725044b0"
+  },
+  {
+    "key": "server_activity.user_event",
+    "status": "draft",
+    "text": "Événement utilisateur",
+    "source": "sha256:da7cebacf926bc3fcf4677e59097b1c3628fa742652c3825fcfb6c665fba3ca8"
+  },
+  {
+    "key": "server_activity.system_event",
+    "status": "draft",
+    "text": "Événement système",
+    "source": "sha256:db2754e490feababcb480921da0c11621ca1fc909c0bd6d7633dc8431bce6ba3"
+  },
+  {
+    "key": "server_activity.server_load_error",
+    "status": "draft",
+    "text": "Impossible de charger les détails du serveur. Réessayez dans quelques instants.",
+    "source": "sha256:332a4676cebaf17bc14eed6d25b191d57eb71c7db297241da88fa0b1ee11aa3a"
+  },
+  {
+    "key": "server_activity.refresh_failed",
+    "status": "draft",
+    "text": "Actualisation impossible",
+    "source": "sha256:7e9e4ed829bfd47240153be6ed43c016f7ccaf75366f040fbda8a12f9d0c44f6"
+  },
+  {
+    "key": "server_activity.activity_timeout",
+    "status": "draft",
+    "text": "Le chargement de l’activité a expiré. Réessayez dans quelques instants.",
+    "source": "sha256:0f9c29ec2e6c44854ff24ed955a66b19648804e6397345e1409b07b7bbece810"
+  },
+  {
+    "key": "server_activity.other_event",
+    "status": "draft",
+    "text": "Autre événement",
+    "source": "sha256:d5759e6fc6cff46e4645f43a50455a91b7bce346be21c0e23efa1d935751fe04"
+  },
+  {
+    "key": "server_activity.last_update_unknown",
+    "status": "draft",
+    "text": "L’heure de la dernière mise à jour réussie est indisponible.",
+    "source": "sha256:350c6e088b77657361e5bf3d4bb5dfa47c844028c3683af2047cf2d27fd7eb7b"
+  },
+  {
+    "key": "server_activity.duration_s",
+    "status": "draft",
+    "text": "{seconds} s",
+    "source": "sha256:943100d599b8fa7f3008bcd343e0b6347fad348ffd4b368c256b33860a7ecaf2"
+  },
+  {
+    "key": "server_activity.duration_ms",
+    "status": "draft",
+    "text": "{minutes} min {seconds} s",
+    "source": "sha256:0fc1a96967d5f26e65cf620dc4719063881daf2ab5bd7c9d80eee4d2cc7ec7dc"
+  },
+  {
+    "key": "server_activity.last_update",
+    "status": "draft",
+    "text": "Dernière mise à jour réussie : {time} ({zone}).",
+    "source": "sha256:9f559bf222e5aad82ce5c28f55c0430308422ec9a12a08ba4bc366f6f25d7ac8"
+  },
+  {
+    "key": "server_activity.checked",
+    "status": "draft",
+    "text": "Vérifié {time}",
+    "source": "sha256:c3e1558398a6c1d63ce3ee1e39a90bb03f493842f5986ba21d8efe9ea7581b81"
+  },
+  {
+    "key": "server_activity.refresh_attempted",
+    "status": "draft",
+    "text": "Actualisation tentée {time}",
+    "source": "sha256:211f540dc1be37d0da42f3aabfdd10ca6b094b2c26cdfb77f5090e199d7545d5"
+  },
+  {
+    "key": "server_activity.running_count",
+    "status": "draft",
+    "text": "En cours : {count}",
+    "source": "sha256:5115a94ca32f8f92ea88f145d9256959fddcc3022c10a5eb661392ea86614ed4"
+  },
+  {
+    "key": "server_activity.task_progress",
+    "status": "draft",
+    "text": "Progression de {name}",
+    "source": "sha256:39e033635de1006b3fbbd8fa019c3ea68ac00b1a21dea1a4dbf42cb44b0a4a94"
+  },
+  {
+    "key": "server_activity.snapshot",
+    "status": "draft",
+    "text": "Instantané à {time} · {zone}",
+    "source": "sha256:360659b075f9683b36c766d14b2db8e2cc214f7ab6a8105fe9524419f4f2798b"
+  },
+  {
+    "key": "server_activity.stale_snapshot",
+    "status": "draft",
+    "text": "Instantané à {time} · {zone} · Dernière activité connue",
+    "source": "sha256:f13965cacc149bf6ccaa76d0c7374d59890aa3f4c1a8858900e98a2c68de197d"
+  },
+  {
+    "key": "server_activity.coverage",
+    "status": "draft",
+    "text": "Les filtres portent sur les événements lus : {read} sur un total de {total} renvoyé par Jellyfin pour cet instantané. Des événements plus anciens peuvent manquer. Réduisez la période ou consultez le journal complet dans Jellyfin.",
+    "source": "sha256:293449e2ba48fde4fef14edbc8bdd233559d00399f5e4c55ad59a2d66f708e58"
+  },
+  {
+    "key": "server_activity.page",
+    "status": "draft",
+    "text": "Page {page} sur {pages}",
+    "source": "sha256:8d546f8ccc23c09b4b4a6a766cbd5f280d61ea7024854a68c1d8d48f5c1b151d"
+  },
+  {
+    "key": "server_activity.percent",
+    "status": "draft",
+    "text": "{percent} %",
+    "source": "sha256:3699c62a0403cbcee4f3f113965b75463237105ba13fe46e7c2774ea59a82eab"
+  },
+  {
+    "key": "server_activity.get_required",
+    "status": "draft",
+    "text": "Utilisez GET pour consulter l’activité du serveur.",
+    "source": "sha256:f011135e1bfdceb088ae8eab6595c6f9511d4b35f97bbfd6494269e58e9d6a2e"
+  },
+  {
+    "key": "server_activity.section_forbidden",
+    "status": "draft",
+    "text": "Les identifiants Jellyfin ne permettent pas de lire cette section. Vérifiez leurs autorisations dans Jellyfin.",
+    "source": "sha256:6d7fe08cc335a8bd75d6180583d3932114632a283cb936889f02f6963f07c6a8"
+  },
+  {
+    "key": "server_activity.section_unconfigured",
+    "status": "draft",
+    "text": "Jellyfin n’est pas configuré.",
+    "source": "sha256:d1205c690472a0ce4c2705bc233e8c0971b804a552aeddfe37618362e8f526e4"
+  },
+  {
+    "key": "server_activity.section_expired",
+    "status": "draft",
+    "text": "Cette vue d’activité a expiré. Actualisez l’activité pour continuer.",
+    "source": "sha256:536c3b0cc5001d0b1265efebc5a9dfcceadc2108f684abf6ea882427ecbb3543"
+  },
+  {
+    "key": "server_activity.section_checking",
+    "status": "draft",
+    "text": "Les détails Jellyfin sont en cours d’actualisation. Réessayez dans quelques instants.",
+    "source": "sha256:28ed3e53fe4e090cc3a4b43db3c610279020194b5c4fc61c8924c0b965c8a910"
+  },
+  {
+    "key": "server_activity.section_unavailable",
+    "status": "draft",
+    "text": "Jellyfin n’a pas pu fournir cette section. Réessayez dans quelques instants.",
+    "source": "sha256:2a07aa5ca601754e2b8e6d9009ef351a2486775f6fbe3effe23023ea1d3b6933"
+  },
+  {
+    "key": "server_activity.invalid_section",
+    "status": "draft",
+    "text": "Choisissez une section valide de l’activité du serveur.",
+    "source": "sha256:0335f50901bdd9811e0150817e3eee56d9f476c7dc0c07dded5cf227d981d6d8"
+  },
+  {
+    "key": "server_activity.invalid_dates",
+    "status": "draft",
+    "text": "Choisissez des dates de début et de fin valides.",
+    "source": "sha256:d9553e7f1d94375e86f177d333075234e21a69c01805df55dc3e8939fa6194ea"
+  },
+  {
+    "key": "server_activity.end_before_start",
+    "status": "draft",
+    "text": "La date de fin doit être identique ou postérieure à la date de début.",
+    "source": "sha256:7c8faa7d19399bbeb30f4d78f64604906f131ab7407659029184fd52c7b628f0"
+  },
+  {
+    "key": "server_activity.filter_too_long",
+    "status": "draft",
+    "text": "Un filtre d’activité est trop long.",
+    "source": "sha256:1215d97e23bb6ad9289409b30effeb3f885d331471c882501909f0d4c86b918b"
+  },
+  {
+    "key": "server_activity.invalid_filters",
+    "status": "draft",
+    "text": "Filtres d’activité invalides.",
+    "source": "sha256:66f9b030d0fff64cc0aa8550af0a49db2154c7fa5c314387b1920dd9ff5aa251"
+  },
+  {
+    "key": "server_activity.state_running",
+    "status": "draft",
+    "text": "En cours",
+    "source": "sha256:e665320f287840f1328182d33fed143d2fbebbd59f162482ce405fb5de3aaf8c"
+  },
+  {
+    "key": "server_activity.state_cancelling",
+    "status": "draft",
+    "text": "Annulation",
+    "source": "sha256:b9adcd010abfe98f386a012bca70846492b5003fb9db25b6bacd16fe9e5d7e97"
+  },
+  {
+    "key": "server_activity.state_completed",
+    "status": "draft",
+    "text": "Terminé",
+    "source": "sha256:ab0db789759faf969f8ddff29e29ae80968bd67bfacf36d2db1bc09b09846877"
+  },
+  {
+    "key": "server_activity.state_cancelled",
+    "status": "draft",
+    "text": "Annulé",
+    "source": "sha256:ea568209874b6483ca86ae5447774796d6e6a38fb5272aeabf40c9ab224ba490"
+  },
+  {
+    "key": "server_activity.state_aborted",
+    "status": "draft",
+    "text": "Interrompu",
+    "source": "sha256:38d640d201acfa603eabb60f633fe08839c923c5828c09fee235e226b92e39d7"
+  },
+  {
+    "key": "server_activity.state_trace",
+    "status": "draft",
+    "text": "Trace",
+    "source": "sha256:1f56f2b13097b139d67723bbebc86f65213faf429f4f2574e6f86b95ea805289"
+  },
+  {
+    "key": "server_activity.state_debug",
+    "status": "draft",
+    "text": "Débogage",
+    "source": "sha256:79fec4e35ad09b26389af11b2208a5263d29024598b46f7db29a81bb099ecb35"
+  },
+  {
+    "key": "server_activity.state_information",
+    "status": "draft",
+    "text": "Information",
+    "source": "sha256:0f3945a6ad876d41142460d82ce4b2b64dc399ff5d685c5129b87466d481d3de"
+  },
+  {
+    "key": "server_activity.state_warning",
+    "status": "draft",
+    "text": "Avertissement",
+    "source": "sha256:3b3f961b4a4beafbe2bd66be001e93c289ba884eff21ea709cc4fe0cfb06a39f"
+  },
+  {
+    "key": "server_activity.state_error",
+    "status": "draft",
+    "text": "Erreur",
+    "source": "sha256:edf2d2ffb96eec260d5e8e193c37d1881b81a1fb3a43b9614856e51ec3da74c8"
+  },
+  {
+    "key": "server_activity.state_critical",
+    "status": "draft",
+    "text": "Critique",
+    "source": "sha256:e0d5d3dce0b308f41d3b767ed4dccf560eb4a4d6a0805c27834c7fbd638ede80"
+  },
+  {
+    "key": "server_activity.count_events",
+    "status": "draft",
+    "forms": {
+      "one": "{count} événement",
+      "many": "{count} événements",
+      "other": "{count} événements"
+    },
+    "source": "sha256:42d761c21c886302d9dd8e54253ab12cadacc2be325d45573fd0b4408397a00e"
+  }
+]

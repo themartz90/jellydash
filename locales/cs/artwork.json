@@ -1,0 +1,375 @@
+[
+  {
+    "key": "artwork.poster_unavailable",
+    "status": "draft",
+    "text": "Plakát není dostupný",
+    "source": "sha256:834f18e62019ee807d08d810a90fe48ef364cb9edf66337873997567e1d10c4b"
+  },
+  {
+    "key": "artwork.saved_poster_status_could_not_be_read",
+    "status": "draft",
+    "text": "Stav uložených plakátů se nepodařilo přečíst.",
+    "source": "sha256:aa62ed25724d928eaea2b24430201b33ce1dfb349d11a136afbe8f1238d39950"
+  },
+  {
+    "key": "artwork.saved_poster_request_failed",
+    "status": "draft",
+    "text": "Požadavek na uložený plakát selhal.",
+    "source": "sha256:864c8d2a32b77ceaf5070f210f46bc6f30343e50916af3ec52540b25e689e12c"
+  },
+  {
+    "key": "artwork.jellyfin_identity_changed_saved_posters_are_protected",
+    "status": "draft",
+    "text": "Identita Jellyfin se změnila. Uložené plakáty jsou chráněny a nebudou poskytovány ani aktualizovány, dokud nezkontrolujete připojení.",
+    "source": "sha256:b79b54e457e783c8d354d7cafc34f0f1162e10edb67812558b126c74937518c1"
+  },
+  {
+    "key": "artwork.jellyfin_is_not_configured_saved_posters_stay",
+    "status": "draft",
+    "text": "Jellyfin není nastaven. Uložené plakáty zůstanou v této instalaci, dokud nenastavíte server Jellyfin.",
+    "source": "sha256:f0271df5867fd807ffb82db9df71a6118772d6b1bd1e0175fdcb9283cf7f08e6"
+  },
+  {
+    "key": "artwork.jellyfin_is_not_configured_check_the_server",
+    "status": "draft",
+    "text": "Jellyfin není nastaven. Před dalším pokusem zkontrolujte nastavení serveru.",
+    "source": "sha256:33d1e0ba48f5fb254415d77564a76889ea9bbdb826d037509ce201e46e4d5a64"
+  },
+  {
+    "key": "artwork.poster_saving_needs_php_gd_enabled_on",
+    "status": "draft",
+    "text": "Ukládání plakátů vyžaduje na této instalaci zapnuté PHP GD.",
+    "source": "sha256:0b20f6124a972bc0f0f12aaec835da1d33685ab241dca5b502af364e57b34a9b"
+  },
+  {
+    "key": "artwork.jellyfin_rejected_the_request_check_its_api",
+    "status": "draft",
+    "text": "Jellyfin odmítl požadavek. Před dalším pokusem zkontrolujte přihlašovací údaje API.",
+    "source": "sha256:de2976be8f0e964ced068ea6f02a9cd3b994eeb0585e31feee52cc457b20f8aa"
+  },
+  {
+    "key": "artwork.jellyfin_is_limiting_requests_checks_will_retry",
+    "status": "draft",
+    "text": "Jellyfin omezuje požadavky. Kontroly se zopakují později.",
+    "source": "sha256:e6187deceaf587e0efd5c95718ce0331a92a336c21b62eca6c727de5ce55ea35"
+  },
+  {
+    "key": "artwork.the_last_poster_check_failed_checks_will",
+    "status": "draft",
+    "text": "Poslední kontrola plakátu selhala. Kontroly se zopakují později.",
+    "source": "sha256:9da0725c3352558b9bc307c9fb7011be71dd834c0d6f617107db3cad22685b6e"
+  },
+  {
+    "key": "artwork.the_storage_limit_prevented_new_saves_existing",
+    "status": "draft",
+    "text": "Limit úložiště zabránil novému ukládání. Stávající uložené plakáty zůstávají zachovány.",
+    "source": "sha256:a7fb72088949e66ef90c9ec3029b989797767d152fca7020896d07d72f9f978c"
+  },
+  {
+    "key": "artwork.the_last_poster_check_failed_you_can",
+    "status": "draft",
+    "text": "Poslední kontrola plakátu selhala. Zde ji můžete zopakovat.",
+    "source": "sha256:b42f07e6d9ac99e938c23b8aa5599fb95cc5441298ad858a9dd2d51c28d798e4"
+  },
+  {
+    "key": "artwork.the_request_took_too_long_try_again",
+    "status": "draft",
+    "text": "Požadavek trval příliš dlouho. Zkuste to znovu.",
+    "source": "sha256:7107bd5bd22b59ccf1c57391ebf0f6b16fa127f736e90e7544eb4bbb2567f04c"
+  },
+  {
+    "key": "artwork.saved_posters_could_not_be_loaded_try",
+    "status": "draft",
+    "text": "Uložené plakáty se nepodařilo načíst. Zkuste to znovu.",
+    "source": "sha256:1b87a0078d0ece64e8d14799df8db7cdb916efe96116854bdabb7a9d73f3f2d0"
+  },
+  {
+    "key": "artwork.poster_status_updated",
+    "status": "draft",
+    "text": "Stav plakátu byl aktualizován.",
+    "source": "sha256:3e697ecf6f5c455ac39e51e637a3ef72591d11f93760647dc7b2ac9a82a44254"
+  },
+  {
+    "key": "artwork.untitled_group",
+    "status": "draft",
+    "text": "Skupina bez názvu",
+    "source": "sha256:6ec300d2d67255279a83fda7044508cc43ee57414fc768a044ac2c243c969e9a"
+  },
+  {
+    "key": "artwork.tv_show",
+    "status": "draft",
+    "text": "Seriál",
+    "source": "sha256:00ee7577474717f26fc13830e8b70ea7e0be88d275df5a99c31ed42920a59472"
+  },
+  {
+    "key": "artwork.unknown_library",
+    "status": "draft",
+    "text": "Neznámá knihovna",
+    "source": "sha256:cfa4319e9a9a4acba56d4783e2386dcb4fb56ecd33520737e55919aea8fc3d96"
+  },
+  {
+    "key": "artwork.linking_changes_artwork_matching_only_the_original",
+    "status": "draft",
+    "text": "Propojení mění pouze přiřazení obrázků. Původní přehrání zůstávají v historii.",
+    "source": "sha256:5193af8bddbc5dfe317bf02e1e4f88854ba56ea20386bd686adce89ca916679d"
+  },
+  {
+    "key": "artwork.search_jellyfin_for_a_poster",
+    "status": "draft",
+    "text": "Vyhledat plakát v Jellyfin",
+    "source": "sha256:3f0d4f0a94e05e8d43ea74973c365242a77e66d1d1c26adfb056f0c37ed90446"
+  },
+  {
+    "key": "artwork.search",
+    "status": "draft",
+    "text": "Hledat",
+    "source": "sha256:e6f0934765c2e37baa06eb7de01642338f0ce402964d3ce912c439c660532039"
+  },
+  {
+    "key": "artwork.no_matching_posters_found_try_another_search",
+    "status": "draft",
+    "text": "Nebyly nalezeny odpovídající plakáty. Zkuste jiné hledání.",
+    "source": "sha256:bee76e15dcd1f5f10ec5b23ae47c5d1258f0adebe8ba2441c8159a926aec3e90"
+  },
+  {
+    "key": "artwork.use_this_poster",
+    "status": "draft",
+    "text": "Použít tento plakát",
+    "source": "sha256:8a7c617b0b20e646e48addc482ea8402df32d8e2e01d43cc875f1dfec76480d9"
+  },
+  {
+    "key": "artwork.no_posters_are_listed_on_this_page",
+    "status": "draft",
+    "text": "Na této stránce nejsou uvedeny žádné plakáty.",
+    "source": "sha256:61d466bcc68682a7b69c152ba6248585d528e4393fce45133bccafe58951495a"
+  },
+  {
+    "key": "artwork.series_poster",
+    "status": "draft",
+    "text": "Plakát seriálu",
+    "source": "sha256:4a3c4c9450a771bfacca1d120e6c70f9c0c07b673d75660c500443cc6bdcd0e8"
+  },
+  {
+    "key": "artwork.movie_poster",
+    "status": "draft",
+    "text": "Plakát filmu",
+    "source": "sha256:6c67045fb168f2b3b1511208c57a38d267c5e368ce2656ee684986f0b04444f6"
+  },
+  {
+    "key": "artwork.saved_poster",
+    "status": "draft",
+    "text": "Uložený plakát",
+    "source": "sha256:60d801807772878e5e873a71e4c4751cef8da001454f8308ac3cc9a5743a1095"
+  },
+  {
+    "key": "artwork.no_saved_image_yet",
+    "status": "draft",
+    "text": "Zatím žádný uložený obrázek",
+    "source": "sha256:88ac0d787697012077b3f90945086d77f26dc9b0c14930cae876d772bb54fe66"
+  },
+  {
+    "key": "artwork.jellyfin_could_not_provide_this_poster_in",
+    "status": "draft",
+    "text": "Jellyfin neposkytl tento plakát ve formátu, který Jellydash dokáže uložit.",
+    "source": "sha256:6e90b1f28b6d63e0729be3686ac97267f2f99fc55e9416eeaf2838b1b542eef7"
+  },
+  {
+    "key": "artwork.resume_saving",
+    "status": "draft",
+    "text": "Obnovit ukládání",
+    "source": "sha256:c59e57731d9e8d4b08d0ff4307d661d43fde51aa7a5fc57d0248f26343223697"
+  },
+  {
+    "key": "artwork.clear_saved_poster",
+    "status": "draft",
+    "text": "Odstranit uložený plakát",
+    "source": "sha256:f353640e5d5ab9f9193c884e43b6b472bdd8ef0edc9e5db3aab2dfa21f69eb7b"
+  },
+  {
+    "key": "artwork.remove_match",
+    "status": "draft",
+    "text": "Odebrat přiřazení",
+    "source": "sha256:943a8dbb6b8d11f9cab2a65f1d37a6374e3922ab53949923fc811c8a2481674f"
+  },
+  {
+    "key": "artwork.saved_poster_status_returned_an_incomplete_response",
+    "status": "draft",
+    "text": "Stav uložených plakátů vrátil neúplnou odpověď.",
+    "source": "sha256:f67fa0ead41df8b29ab4bfa4595cb453b1f580e697a900b2e9b865ee775c37d1"
+  },
+  {
+    "key": "artwork.the_saved_poster_action_returned_incomplete_status",
+    "status": "draft",
+    "text": "Akce uloženého plakátu vrátila neúplný stav.",
+    "source": "sha256:3f0d4518e47636710c3cbf77755cf245f578d94c3cef2ef08862f5d81fa7d79b"
+  },
+  {
+    "key": "artwork.enter_a_title_to_search_jellyfin",
+    "status": "draft",
+    "text": "Zadejte název pro hledání v Jellyfin.",
+    "source": "sha256:2f9f377a4e1ccd4537bf1665bc593ff7236fc0ea58a3c4da048971a4ec1b614e"
+  },
+  {
+    "key": "artwork.searching_jellyfin",
+    "status": "draft",
+    "text": "Hledá se v Jellyfin…",
+    "source": "sha256:ac12a8a7380054d187dd6df995739e546e059ce7c812de6f67d820009c6a2c3e"
+  },
+  {
+    "key": "artwork.jellyfin_search_returned_an_incomplete_response",
+    "status": "draft",
+    "text": "Hledání v Jellyfin vrátilo neúplnou odpověď.",
+    "source": "sha256:8367df9c73c6244b00bece73bd80f8e583fb233e25a02d0f32476dc28cb1ea4b"
+  },
+  {
+    "key": "artwork.jellyfin_search_failed",
+    "status": "draft",
+    "text": "Hledání v Jellyfin selhalo.",
+    "source": "sha256:4d6dd6a509d1a2b074c0b3465caf79c4258f91bddca23b033712a5971fc4e38e"
+  },
+  {
+    "key": "artwork.clear_this_saved_poster_jellydash_will_stop",
+    "status": "draft",
+    "text": "Odstranit tento uložený plakát? Jellydash jej přestane ukládat, dokud nevyberete Obnovit ukládání.",
+    "source": "sha256:dda863d9be95f4574424f13aff3da55d21489a0aef6f6a6d74913da3f1205ec6"
+  },
+  {
+      "key": "artwork.api_method",
+      "status": "draft",
+      "text": "Metoda není povolena.",
+      "source": "sha256:c91078e6b389dfedeff780e2e4f551a46b116b31c9f1f242c0c2ef3b725e08c8"
+  },
+  {
+      "key": "artwork.api_permission",
+      "status": "draft",
+      "text": "Uložené plakáty může kontrolovat pouze správce.",
+      "source": "sha256:afb9a7371fe944675ed5df9680019ffa2fd5e0b79d9be7013de0101d24a647f6"
+  },
+  {
+      "key": "artwork.api_csrf",
+      "status": "draft",
+      "text": "Obnovte stránku a zkuste to znovu.",
+      "source": "sha256:d502f731ed4a3ff1234919978d1d96a91082c5c687510d8def44732a966c010e"
+  },
+  {
+      "key": "artwork.api_large",
+      "status": "draft",
+      "text": "Požadavek je příliš velký.",
+      "source": "sha256:5c3b1ed6d72dd2f58e26d3019613b2bac6049de528b8ff170709bf65369b24d7"
+  },
+  {
+      "key": "artwork.api_invalid",
+      "status": "draft",
+      "text": "Výběr plakátu se nepodařilo přečíst. Obnovte stránku a zkuste to znovu.",
+      "source": "sha256:37a08541364616c5cdde6c9f03e467422a4a2e51431bd3b744ca0b8f28028288"
+  },
+  {
+      "key": "artwork.api_conflict",
+      "status": "draft",
+      "text": "Plakát se nepodařilo aktualizovat. Jellyfin nemusí být dostupný nebo se výběr změnil. Obnovte stránku a zkuste to znovu.",
+      "source": "sha256:2a46fa44e8452060b587c40de0125f3bd977e0987fcd33fbf0a6125af427af68"
+  },
+  {
+      "key": "artwork.bytes",
+      "status": "draft",
+      "text": "{count} B",
+      "source": "sha256:10f7d5e64f843f05ac6f7eafed935abb2f1bc55f1fa37efd9f972abc340009b3"
+  },
+  {
+      "key": "artwork.storage_usage",
+      "status": "draft",
+      "text": "{used} z {limit}",
+      "source": "sha256:977297ea928f2dc30512c04d7db924ddc3ae44e60c5e45b710bc9723c5132e29"
+  },
+  {
+      "key": "artwork.movie",
+      "status": "draft",
+      "text": "Film",
+      "source": "sha256:141ed384f06b7488616162228e04929965172550c71cff5e4379709f8bdf50af"
+  },
+  {
+      "key": "artwork.link_partial_movies",
+      "status": "draft",
+      "text": "Tím se propojí prvních {linked} z {total} filmů. Další dávku zkontrolujte pozdějším hledáním.",
+      "source": "sha256:2b3fa0b857aa4a5c8165b79e40f7c95d0a0124784c8825273f8e3d3cf0fd57b1"
+  },
+  {
+      "key": "artwork.link_partial_episodes",
+      "status": "draft",
+      "text": "Tím se propojí prvních {linked} z {total} epizod. Další dávku zkontrolujte pozdějším hledáním.",
+      "source": "sha256:2ed8f5c8dad6783082138d5d316909178a897dcaac08b682e209be672fb31ed3"
+  },
+  {
+      "key": "artwork.use_for_group",
+      "status": "draft",
+      "text": "Použít {title} pro {group}",
+      "source": "sha256:406a3482ddd70b8a8a4596f67eb8a3aa9b7cae26ed9901cdc226dd6983d86c57"
+  },
+  {
+      "key": "artwork.this_group",
+      "status": "draft",
+      "text": "tuto skupinu",
+      "source": "sha256:3aea386c1cea4ffa43041c722675ed18c83b8e48af4c8cdb0180e938c513610d"
+  },
+  {
+      "key": "artwork.page",
+      "status": "draft",
+      "text": "Stránka {page} z {pages}",
+      "source": "sha256:8d546f8ccc23c09b4b4a6a766cbd5f280d61ea7024854a68c1d8d48f5c1b151d"
+  },
+  {
+      "key": "artwork.other_sources",
+      "status": "draft",
+      "forms": {
+          "one": "Uložené plakáty z {count} další adresy Jellyfin zůstanou oddělené. Jellydash je automaticky nepropojí.",
+          "few": "Uložené plakáty z {count} dalších adres Jellyfin zůstanou oddělené. Jellydash je automaticky nepropojí.",
+          "many": "Uložené plakáty z {count} další adresy Jellyfin zůstanou oddělené. Jellydash je automaticky nepropojí.",
+          "other": "Uložené plakáty z {count} dalších adres Jellyfin zůstanou oddělené. Jellydash je automaticky nepropojí."
+      },
+      "source": "sha256:cac0f64fb5de3a4ace55cc45cc25e725e16faec5f90beda0b405391345a5459c"
+  },
+  {
+      "key": "artwork.pending_count",
+      "status": "draft",
+      "forms": {
+          "one": "Čeká {count} kontrola plakátu.",
+          "few": "Čekají {count} kontroly plakátů.",
+          "many": "Čeká {count} kontroly plakátu.",
+          "other": "Čeká {count} kontrol plakátů."
+      },
+      "source": "sha256:f0d02226829880d2c728cd7498913ab44daf0a0bbf34cebaf6b587b04ad3ac74"
+  },
+  {
+      "key": "artwork.episode_count",
+      "status": "draft",
+      "forms": {
+          "one": "{count} epizoda",
+          "few": "{count} epizody",
+          "many": "{count} epizody",
+          "other": "{count} epizod"
+      },
+      "source": "sha256:3a0e9814c30c4e539869105c736338522cb3bdc6a74e7f150e1e4e1efd76a5bd"
+  },
+  {
+      "key": "artwork.movie_count",
+      "status": "draft",
+      "forms": {
+          "one": "{count} film",
+          "few": "{count} filmy",
+          "many": "{count} filmu",
+          "other": "{count} filmů"
+      },
+      "source": "sha256:a0842123bd1d0f8d11bd47baa7cc5e0e6be85a25c5de7064273d75a93eb86cb9"
+  },
+  {
+      "key": "artwork.history_matches",
+      "status": "draft",
+      "forms": {
+          "one": "{count} shoda v historii",
+          "few": "{count} shody v historii",
+          "many": "{count} shody v historii",
+          "other": "{count} shod v historii"
+      },
+      "source": "sha256:c2d7e7f7ffeba026cf7dfc1d49c37a0daedd14453539763edf1825bc71855ef4"
+  }
+]

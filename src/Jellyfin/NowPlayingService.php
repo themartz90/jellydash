@@ -346,6 +346,7 @@ final class NowPlayingService
                     . PlaybackStatisticsService::formatDuration((int) $watchToday)
                 : 'Unavailable',
             'watch_today_available' => $watchTodayAvailable,
+            'watch_today_seconds' => $watchTodayAvailable ? $watchToday : null,
             'watch_today_estimated' => $watchTodayAvailable
                 && ($watchTodayEstimated || !$watchTodayEstimateAvailable),
             'watch_today_estimate_available' => $watchTodayEstimateAvailable,

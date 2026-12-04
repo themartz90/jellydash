@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace Mk\Framework\Jellyseerr;
 
+use Mk\Framework\I18n\Translator;
+
 use Mk\Framework\Notifications\NotificationEndpoint;
 
 /** Builds and validates pending-request edits from the exact upstream record and its available choices. */
@@ -12,7 +14,7 @@ final class RequestEditor
     private const MAX_SEASONS = 200;
     private const EAGER_DESTINATIONS = 4;
 
-    public function __construct(private JellyseerrClient $client)
+    public function __construct(private JellyseerrClient $client, private ?Translator $translator = null)
     {
     }
 
@@ -77,19 +79,51 @@ final class RequestEditor
         $currentRoute = self::routeKey($payload['serverId']);
         $canRoute = isset($routes[$currentRoute]) && (count($routes) > 1 || count($routes[$currentRoute]['profiles']) > 1);
         $canSeasons = $type === 'tv' && (count($seasons) > 1 || $seasons !== $payload['seasons']);
-        $baseVersion = hash('sha256', serialize([$stored, $seasons, $routes]));
+        $canonicalRoutes = array_map(self::versionedRoute(...), $routes);
+        $baseVersion = hash('sha256', serialize([$stored, $seasons, $canonicalRoutes]));
         $version = $baseVersion;
         if ($verified !== null && $destination !== null) {
-            $version = hash('sha256', serialize([$baseVersion, $destination, $verified]));
+            $version = hash('sha256', serialize([$baseVersion, $destination, self::versionedRoute($verified)]));
             $routes[$destination] = $verified;
         }
 
         return [
             'version' => $version, 'baseVersion' => $baseVersion,
             'stored' => $stored, 'seasons' => $seasons, 'canSeasons' => $canSeasons,
-            'routes' => $canRoute ? $routes : [], 'currentRoute' => $currentRoute,
+            'routes' => $canRoute ? $this->presentRoutes($routes) : [], 'currentRoute' => $currentRoute,
             'currentProfile' => self::profileKey($payload['profileId']),
         ];
+    }
+
+    /** @param array<string, mixed> $route @return array<string, mixed> */
+    private static function versionedRoute(array $route): array
+    {
+        unset($route['unverifiedProfile']);
+        return $route;
+    }
+
+    /** @param array<string, array<string, mixed>> $routes @return array<string, array<string, mixed>> */
+    private function presentRoutes(array $routes): array
+    {
+        foreach ($routes as $destination => &$route) {
+            $translator = $this->translator;
+            if ($translator !== null) {
+                if ($destination === 'default') {
+                    $name = substr($route['label'], strlen('Seerr default ('), -1);
+                    $route['label'] = $translator->textOr('seerr.default_destination', $route['label'], ['name' => $name]);
+                }
+                if (isset($route['profiles']['default'])) {
+                    $route['profiles']['default'] = $translator->textOr('seerr.default_profile', 'Seerr settings');
+                }
+                if (isset($route['unverifiedProfile'])) {
+                    $route['profiles'][$route['unverifiedProfile']] = $translator->textOr('seerr.keep_override', 'Keep current override');
+                }
+            }
+            unset($route['unverifiedProfile']);
+        }
+        unset($route);
+
+        return $routes;
     }
 
     /** @param list<int> $current @return list<int>|null */
@@ -258,8 +292,9 @@ final class RequestEditor
         if ($profile === null) {
             $profiles = ['default' => 'Seerr settings', ...$profiles];
         }
-        if ($profile !== null && !isset($profiles[self::profileKey($profile)])) {
-            $profiles[self::profileKey($profile)] = 'Keep current override';
+        $unverifiedProfile = $profile !== null && !isset($profiles[self::profileKey($profile)]) ? self::profileKey($profile) : null;
+        if ($unverifiedProfile !== null) {
+            $profiles[$unverifiedProfile] = 'Keep current override';
         }
         // Changes in destination configuration invalidate the offered options.
         $settings = array_intersect_key($server, array_flip([
@@ -269,7 +304,7 @@ final class RequestEditor
         ksort($settings);
 
         return ['serverId' => $id, 'label' => mb_strimwidth($server['name'], 0, 100), 'profiles' => $profiles,
-            'validDefaults' => $validDefaults, 'settings' => $settings];
+            'validDefaults' => $validDefaults, 'settings' => $settings, 'unverifiedProfile' => $unverifiedProfile];
     }
 
     /** @param array<string, mixed> $options @param array<string, mixed> $edit @return array<string, mixed>|null */

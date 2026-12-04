@@ -1,0 +1,39 @@
+{% macro language_name(id, label, flag) %}
+    {% if flag %}<img src="/assets/img/languages/{{ flag }}.svg" alt="" width="20" height="15">{% endif %}
+    <span lang="{{ id }}">{{ label }}</span>
+{% endmacro %}
+
+{% if ui_language_choice_available %}
+{% if language_picker_style|default('') == 'settings' %}
+    {% set flags = {en: 'us', cs: 'cz', de: 'de', fr: 'fr'} %}
+    <div class="settings-language-row">
+        <span class="settings-language-label" id="settings-language-label">{{ t('navigation.language') }}</span>
+        <details class="settings-language-disclosure">
+            <summary aria-labelledby="settings-language-label settings-language-current">
+                <span class="settings-language-current" id="settings-language-current">{{ _self.language_name(ui_locale, ui_language_choices[ui_locale], flags[ui_locale]|default(null)) }}</span>
+            </summary>
+            <div class="settings-language-options">
+                {% for id, label in ui_language_choices %}
+                    <button class="settings-language-option" type="submit" form="settings-language-form" name="language" value="{{ id }}"{% if id == ui_locale %} aria-current="true"{% endif %}>
+                        {{ _self.language_name(id, label, flags[id]|default(null)) }}
+                    </button>
+                {% endfor %}
+            </div>
+        </details>
+    </div>
+{% else %}
+    <form class="language-picker" action="?req=language" method="post">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <input type="hidden" name="return_page" value="{{ language_return_page }}">
+        {% if layout.language_query|default('') %}<input type="hidden" name="return_query" value="{{ layout.language_query }}">{% endif %}
+        {% if language_return_page == 'login' and seerr_request is not null %}<input type="hidden" name="seerr_request" value="{{ seerr_request }}">{% endif %}
+        <label for="language-{{ language_return_page }}">{{ t('navigation.language') }}</label>
+        <div class="language-picker-controls">
+            <select id="language-{{ language_return_page }}" name="language">
+                {% for id, label in ui_language_choices %}<option value="{{ id }}"{% if id == ui_locale %} selected{% endif %} lang="{{ id }}">{{ label }}</option>{% endfor %}
+            </select>
+            <button type="submit">{{ t('navigation.apply_language') }}</button>
+        </div>
+    </form>
+{% endif %}
+{% endif %}

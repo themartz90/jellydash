@@ -4,8 +4,14 @@ declare(strict_types=1);
 
 namespace Mk\Framework;
 
+use Mk\Framework\I18n\Catalog;
+use Mk\Framework\I18n\LocalePreference;
+use Mk\Framework\I18n\LocalizedImageUrl;
+use Mk\Framework\I18n\ReleaseCatalog;
+use Mk\Framework\I18n\Translator;
 use Twig\Environment;
 use Twig\Loader\FilesystemLoader;
+use Twig\TwigFunction;
 
 /**
  * Thin Twig renderer. Knows nothing about routing or page data; controllers
@@ -13,11 +19,12 @@ use Twig\Loader\FilesystemLoader;
  */
 class View
 {
-    public const ASSET_REVISION = '20261011-movie-recovery';
+    public const ASSET_REVISION = '20261204-language-picker';
 
     private Environment $twig;
+    private Translator $translator;
 
-    public function __construct()
+    public function __construct(?Translator $translator = null)
     {
         $loader = new FilesystemLoader(TEMPLATES_DIR);
 
@@ -34,6 +41,25 @@ class View
             'debug' => Config::isDebug(),
         ]);
 
+        $translator ??= LocalePreference::translator();
+        $this->translator = $translator;
+        $languageChoices = $translator->selectableLocales();
+        $this->twig->addGlobal('ui_locale', $translator->locale);
+        $this->twig->addGlobal('ui_language_choices', $languageChoices);
+        $this->twig->addGlobal('ui_language_choice_available', count($languageChoices) > 1);
+        $this->twig->addFunction(new TwigFunction('t', $translator->text(...)));
+        $this->twig->addFunction(new TwigFunction('locale_number', $translator->number(...)));
+        $this->twig->addFunction(new TwigFunction('locale_image_url', static fn (string $url): string => LocalizedImageUrl::pin($url, $translator->locale)));
+        $this->twig->addFunction(new TwigFunction('locale_date', $translator->date(...)));
+        $this->twig->addFunction(new TwigFunction('locale_calendar_date', $translator->calendarDate(...)));
+        $this->twig->addFunction(new TwigFunction('locale_duration', $translator->duration(...)));
+        $this->twig->addFunction(new TwigFunction('i18n_payload', $translator->browserPayload(...)));
+        $this->twig->addFunction(new TwigFunction('i18n_domain_keys', $translator->domainKeys(...)));
+        $this->twig->addFunction(new TwigFunction('release_i18n_payload', static fn (string $version): string => ReleaseCatalog::payload(new Catalog(ROOT_DIR . '/locales'), $translator, $version)));
+        $playback = new Jellyfin\NowPlayingPresentation($translator);
+        $this->twig->addFunction(new TwigFunction('playback_stream', $playback->stream(...)));
+        $this->twig->addFunction(new TwigFunction('playback_stats', $playback->stats(...)));
+
         // Expose the CSRF token to every template (for forms).
         $this->twig->addGlobal('csrf_token', Csrf::token());
         $this->twig->addGlobal('asset_revision', self::ASSET_REVISION);
@@ -48,7 +74,7 @@ class View
         );
 
         // Sidebar subtitle under the brand: user-configurable, empty hides it.
-        $this->twig->addGlobal('server_label', AppSettings::get('server_label', 'Jellyfin dashboard'));
+        $this->twig->addGlobal('server_label', AppSettings::get('server_label'));
         $this->twig->addGlobal('show_server_stats', AppSettings::bool('show_server_stats', true));
         $this->twig->addGlobal('show_recently_added', AppSettings::bool('show_recently_added', true));
         $downloadsEnabled = Downloads\Feature::enabled();
@@ -87,6 +113,11 @@ class View
     public function render(string $template, array $data = []): void
     {
         echo $this->twig->load($template . '.twig')->render($data);
+    }
+
+    public function translator(): Translator
+    {
+        return $this->translator;
     }
 
     public function exists(string $template): bool

@@ -1,0 +1,776 @@
+[
+  {
+    "key": "seerr.try_again",
+    "status": "draft",
+    "text": "Erneut versuchen",
+    "source": "sha256:e706f0b3f73f251fcd4fdc32faa26e00b26ba928b96446079700cf05d5cd6bcd"
+  },
+  {
+    "key": "seerr.series",
+    "status": "draft",
+    "text": "Serien",
+    "source": "sha256:c27f91b215639bb550b672f79a10d67f9db022b13a5d3d792aafcb90110644be"
+  },
+  {
+    "key": "seerr.movie",
+    "status": "draft",
+    "text": "Film",
+    "source": "sha256:141ed384f06b7488616162228e04929965172550c71cff5e4379709f8bdf50af"
+  },
+  {
+    "key": "seerr.media",
+    "status": "draft",
+    "text": "Medien",
+    "source": "sha256:4b4823e4e6ddfdbc8894ff29ce0a4e8b2af98f015b5a48b38a5d5f2a0c363222"
+  },
+  {
+    "key": "seerr.season",
+    "status": "draft",
+    "text": "Staffel {season}",
+    "source": "sha256:d82d54ae747bddad0c61cbf3793069165b7c31a0a9d6e08030fa24399facc61e"
+  },
+  {
+    "key": "seerr.just_now",
+    "status": "draft",
+    "text": "gerade eben",
+    "source": "sha256:a1451373cec2c90ab0b5e517f51e364a5a27f279c3246f035b258bca3b3b0c47"
+  },
+  {
+    "key": "seerr.unknown_requester",
+    "status": "draft",
+    "text": "Unbekannt",
+    "source": "sha256:1f5e99b502cf98c9436228c435b6b809bc5428f2e2c56d53242087822f2b1412"
+  },
+  {
+    "key": "seerr.filter_failed",
+    "status": "draft",
+    "text": "Fehlgeschlagen",
+    "source": "sha256:523723e4a9be94d3d6b940ea3bb0205b6e1baf4364a4b8a84c6474f3af6b62dd"
+  },
+  {
+    "key": "seerr.status_failed",
+    "status": "draft",
+    "text": "Fehlgeschlagen",
+    "source": "sha256:523723e4a9be94d3d6b940ea3bb0205b6e1baf4364a4b8a84c6474f3af6b62dd"
+  },
+  {
+    "key": "seerr.status_unknown",
+    "status": "draft",
+    "text": "Unbekannt",
+    "source": "sha256:1f5e99b502cf98c9436228c435b6b809bc5428f2e2c56d53242087822f2b1412"
+  },
+  {
+    "key": "seerr.notification",
+    "status": "draft",
+    "text": "Seerr-Benachrichtigung",
+    "source": "sha256:538c1624a2b94a82f6cab2defa92d7230374952e67c7a4e257f8bbe4c179673c"
+  },
+  {
+    "key": "seerr.notification_request",
+    "status": "draft",
+    "text": "Seerr-Anfrage",
+    "source": "sha256:72380ce3c867a7d4809bbcd3252153b4039ff645071b38c713919735b7fae7c4"
+  },
+  {
+    "key": "seerr.open_request",
+    "status": "draft",
+    "text": "Anfrage öffnen",
+    "source": "sha256:8bcc1f2a9666cd99e7fb41e1d06782cd6dfea91cf82dd5d31c442d5b61f174cf"
+  },
+  {
+    "key": "seerr.dismiss",
+    "status": "draft",
+    "text": "Schließen",
+    "source": "sha256:96e62b4bd4c0f979abe2b46b1147bf8f365b7fed37bd79ea2dc56a8ed60421c1"
+  },
+  {
+    "key": "seerr.requests_heading",
+    "status": "draft",
+    "text": "Medienanfragen",
+    "source": "sha256:e68e85d788dbc13b28e985fa459c7fc5b5d4bcda0e2dbeda74439643a1525dda"
+  },
+  {
+    "key": "seerr.on_this_page",
+    "status": "draft",
+    "text": "Auf dieser Seite",
+    "source": "sha256:2de34d793cca232e2b45a70082817f3aabc537f1a620569843527d62bd118aef"
+  },
+  {
+    "key": "seerr.available",
+    "status": "draft",
+    "text": "Verfügbar",
+    "source": "sha256:796561be52d3df5b49383b4f4996897530006daee7383214254722a92f8497ea"
+  },
+  {
+    "key": "seerr.requested",
+    "status": "draft",
+    "text": "Angefragt",
+    "source": "sha256:a896b058a472f60267b51caf752ea748a2de2e3331c88b7ec091ef9b38612818"
+  },
+  {
+    "key": "seerr.request_views",
+    "status": "draft",
+    "text": "Anfrageansichten",
+    "source": "sha256:fc1c8ecae0c2ad2c8e77ea49f35b1fee44f9474dc809c80bb93b3bf06e8e315f"
+  },
+  {
+    "key": "seerr.requests",
+    "status": "draft",
+    "text": "Anfragen",
+    "source": "sha256:7e6b80594b17d1bba21d5f7bbaee978f5a29693d56a63b6d035bfa683864fef8"
+  },
+  {
+    "key": "seerr.loading",
+    "status": "draft",
+    "text": "Anfragen werden geladen…",
+    "source": "sha256:7bb4fb2cfaf57b75904dd79e2f404596aef02633dd755bf0da7091801f003507"
+  },
+  {
+    "key": "seerr.javascript_required",
+    "status": "draft",
+    "text": "Aktiviere JavaScript, um Anfragen anzusehen.",
+    "source": "sha256:a0c657ab0e8c03a9400843b394c555418eef298bdf84b2c16b6597a41206c2d6"
+  },
+  {
+    "key": "seerr.details",
+    "status": "draft",
+    "text": "Anfragedetails",
+    "source": "sha256:82285ec9fa31658fe33af24efaaa19d256cd85532374b281863daf9c4ececf5c"
+  },
+  {
+    "key": "seerr.close_details",
+    "status": "draft",
+    "text": "Anfragedetails schließen",
+    "source": "sha256:0299034cd3d3c17a6400348389379ae5d5b5fc1b176c10ccefaddbf8caead818"
+  },
+  {
+    "key": "seerr.not_connected",
+    "status": "draft",
+    "text": "Seerr ist nicht verbunden",
+    "source": "sha256:d193c48d5431ca1449ce1076c7f7de5d5846a542ab8cf5d7acaae3c9b37810ba"
+  },
+  {
+    "key": "seerr.queue_cached",
+    "status": "draft",
+    "text": "Seerr ist nicht verfügbar. Eine gespeicherte Kopie dieser Seite wird angezeigt.",
+    "source": "sha256:a4903b68ee60415d833c003bb5ff515fe01a159dd1112349aca4bd11123ae37d"
+  },
+  {
+    "key": "seerr.manage_hint",
+    "status": "draft",
+    "text": "Wähle eine Anfrage aus, um Details anzusehen und sie zu verwalten.",
+    "source": "sha256:e60a828695462f04d6514a66d364ec142c1abc63bbe32f1a609020beab6df57d"
+  },
+  {
+    "key": "seerr.load_error",
+    "status": "draft",
+    "text": "Anfragen konnten nicht geladen werden",
+    "source": "sha256:36172038d355870e8ba82d4e154c876b3b8ddcd45873b05fd09da11001d40005"
+  },
+  {
+    "key": "seerr.unavailable_or_refused",
+    "status": "draft",
+    "text": "Seerr ist nicht verfügbar oder hat die Anfrage abgelehnt.",
+    "source": "sha256:9c688a41e82efb1bbac53d8c99049220be51b4c47ade9e79ce94f4f78a8fec26"
+  },
+  {
+    "key": "seerr.empty_pending",
+    "status": "draft",
+    "text": "Keine Anfragen warten auf Genehmigung",
+    "source": "sha256:6c4ea0f5f73504f1a8af2f147ebdd823f1e7fd4a9e7bc43a19b327fc123ea532"
+  },
+  {
+    "key": "seerr.empty_failed",
+    "status": "draft",
+    "text": "Keine fehlgeschlagenen Anfragen",
+    "source": "sha256:1316adf4405da5b72c476c9bc8b1bfe89d5ce982113b8b8c8df72938932d063e"
+  },
+  {
+    "key": "seerr.empty_all",
+    "status": "draft",
+    "text": "Noch keine Anfragen",
+    "source": "sha256:240cbb141afe665623f93e217273aa47e0b6af3eead2b059485dee373bd800a9"
+  },
+  {
+    "key": "seerr.approve",
+    "status": "draft",
+    "text": "Genehmigen",
+    "source": "sha256:832852c34f8ce49589e3072e56443582027a2fd0af008147f1ace23179007a46"
+  },
+  {
+    "key": "seerr.decline",
+    "status": "draft",
+    "text": "Ablehnen",
+    "source": "sha256:1845aa1904269c72bf640dc4c405c34c89053b7573d2d94783366b56e2f00d6b"
+  },
+  {
+    "key": "seerr.retry",
+    "status": "draft",
+    "text": "Erneut versuchen",
+    "source": "sha256:f9c12b5d20c218d60fe0617c170dcbe9c36b71ddf7bcc41581a85cdcde234ea5"
+  },
+  {
+    "key": "seerr.request_pages",
+    "status": "draft",
+    "text": "Anfrageseiten",
+    "source": "sha256:0f115384498d70c18ad7fc969c715a3f90220b8a2ac84fab98d699069c3a5057"
+  },
+  {
+    "key": "seerr.detail_cached",
+    "status": "draft",
+    "text": "Seerr ist nicht verfügbar. Gespeicherte Details werden angezeigt.",
+    "source": "sha256:b808f9baa98dd9ceb3172729fc0636ef233a245994d8b2eb078d155cf2e11194"
+  },
+  {
+    "key": "seerr.edit_request",
+    "status": "draft",
+    "text": "Anfrage bearbeiten",
+    "source": "sha256:cc363d45f216398eea9f90e1f5fa86a4e82657bd2f33329e1fffa3bd028ea95b"
+  },
+  {
+    "key": "seerr.status",
+    "status": "draft",
+    "text": "Status",
+    "source": "sha256:9d4f9a5d287c26a378c39c579737d1ee9ed03d004f8bf399739d480210b1edc6"
+  },
+  {
+    "key": "seerr.requested_by",
+    "status": "draft",
+    "text": "Angefragt von",
+    "source": "sha256:b8a4122981ca530a82151aec0541872369aaf89f7e1a4e7a463bcb5f7ec9faee"
+  },
+  {
+    "key": "seerr.edition",
+    "status": "draft",
+    "text": "Edition",
+    "source": "sha256:b09064f6a253a7d57e26c3b419e194a16084cfc15663fe99fb0de18df190e982"
+  },
+  {
+    "key": "seerr.standard",
+    "status": "draft",
+    "text": "Standard",
+    "source": "sha256:45d947a69e51e795e24eb0b642e9854a938981f795dc0b209f71debed204fc78"
+  },
+  {
+    "key": "seerr.seasons",
+    "status": "draft",
+    "text": "Staffeln",
+    "source": "sha256:d1899202d12a2bbaab0b5ebf2f23132cc3915462c036f92c3963ed4640d5f7bc"
+  },
+  {
+    "key": "seerr.requested_at",
+    "status": "draft",
+    "text": "Angefragt",
+    "source": "sha256:a896b058a472f60267b51caf752ea748a2de2e3331c88b7ec091ef9b38612818"
+  },
+  {
+    "key": "seerr.request_id",
+    "status": "draft",
+    "text": "Anfrage-ID",
+    "source": "sha256:d4ddc32a6e0b0702b193c8b7b8cab49324f34f84a85a9cc19291b01c0eba0a93"
+  },
+  {
+    "key": "seerr.cancel",
+    "status": "draft",
+    "text": "Abbrechen",
+    "source": "sha256:c0228cf1ef67f609f6b24bade8d5199e803ed85e4f043e1203dc1934404ae158"
+  },
+  {
+    "key": "seerr.save_changes",
+    "status": "draft",
+    "text": "Änderungen speichern",
+    "source": "sha256:c23fad99f161ce149974ed641a9d0af2c9c35cb6ad97288787d80df40f028c0f"
+  },
+  {
+    "key": "seerr.review_file_removal",
+    "status": "draft",
+    "text": "Entfernung von Bibliotheksdateien prüfen",
+    "source": "sha256:57035fa3d27ef96564a5d6320460c7aefd0a7525b11ae644eecfd03fafe31a23"
+  },
+  {
+    "key": "seerr.delete_request",
+    "status": "draft",
+    "text": "Anfrage löschen",
+    "source": "sha256:062142131e7c56ea8eaf708ab068077b14fdb7e5fd3b167e11a3c11a93b7c7e3"
+  },
+  {
+    "key": "seerr.delete_explanation",
+    "status": "draft",
+    "text": "Dadurch wird die Anfrage aus Seerr gelöscht. Die Bibliotheksdateien bleiben erhalten.",
+    "source": "sha256:6b68b3fd46aea7ae645442074ad284fd8bc7024d44d55e4a2b75d9f75c039e37"
+  },
+  {
+    "key": "seerr.remove_library_files",
+    "status": "draft",
+    "text": "Bibliotheksdateien entfernen",
+    "source": "sha256:b24b98fd4e665566e86b69f5c59c759f84728531737d2090a97bda521617c320"
+  },
+  {
+    "key": "seerr.missing_request",
+    "status": "draft",
+    "text": "Diese Anfrage wurde nicht gefunden.",
+    "source": "sha256:4e8028be63440bc62af1022c685e8868e1715c7e527d0fe0f2e19357ce724cfe"
+  },
+  {
+    "key": "seerr.detail_load_error",
+    "status": "draft",
+    "text": "Diese Anfrage konnte nicht aus Seerr geladen werden.",
+    "source": "sha256:cac9bacdb5a06cb4b957420cb03510f9b13944fd523100e9c69e09925237fa2b"
+  },
+  {
+    "key": "seerr.edit_pending",
+    "status": "draft",
+    "text": "Ausstehende Anfrage bearbeiten",
+    "source": "sha256:db2a0bc30bff538b3ffe7888653fbac3d45dfa640b333880626ce2d9e9e0a304"
+  },
+  {
+    "key": "seerr.edit_pending_help",
+    "status": "draft",
+    "text": "Nach dem Speichern wartet diese Anfrage weiterhin auf Genehmigung.",
+    "source": "sha256:b750210e1ad1ba852d740583aed16482205a6c3547c1e455ef31db5b8e63121e"
+  },
+  {
+    "key": "seerr.specials",
+    "status": "draft",
+    "text": "Specials",
+    "source": "sha256:8a1a08a6cb5d9c3d21fac594311a21e29677f4eaa91254ee9669d30a844a3b97"
+  },
+  {
+    "key": "seerr.destination",
+    "status": "draft",
+    "text": "Ziel",
+    "source": "sha256:e1c779ee54ef51e1f65c81218250c834f6a5be71f831b0cacd1f8ae643d5db05"
+  },
+  {
+    "key": "seerr.quality_profile",
+    "status": "draft",
+    "text": "Qualitätsprofil",
+    "source": "sha256:2726a50e87185f1edf7a4900c9253f0d13dd4bf337f3a925ff3ec3a8fa886981"
+  },
+  {
+    "key": "seerr.request_changed",
+    "status": "draft",
+    "text": "Diese Anfrage wurde geändert. Aktualisiere ihre Details vor der Bearbeitung.",
+    "source": "sha256:5369ba7b6d99aced084143a0aeef77fa13b59b8c53c70894b44f97d320e30165"
+  },
+  {
+    "key": "seerr.refresh_details",
+    "status": "draft",
+    "text": "Details aktualisieren",
+    "source": "sha256:4ec3f02d39d2f00e4655b4ce5fa40908ca25ea38887eac58c75baecac85a86f6"
+  },
+  {
+    "key": "seerr.no_edit_options",
+    "status": "draft",
+    "text": "Für diese Anfrage konnten keine Bearbeitungsoptionen geprüft werden.",
+    "source": "sha256:cb2def6c43de2dd33a314405611def1f29b75aefdf212e9c5c82d2d1a1a5e476"
+  },
+  {
+    "key": "seerr.pending_unavailable",
+    "status": "draft",
+    "text": "Aktuelle Details der ausstehenden Anfrage sind nicht verfügbar.",
+    "source": "sha256:0f87a69dc94b26dd5ac727e27a9f06e9aa1f9cbf3f2f68fafcea9bad0582b70f"
+  },
+  {
+    "key": "seerr.open_seerr",
+    "status": "draft",
+    "text": "In Seerr öffnen",
+    "source": "sha256:072513fa81dd0b8886378dee337c6b868c0b66f7513c3ac683086415d7e0dce5"
+  },
+  {
+    "key": "seerr.file_unavailable",
+    "status": "draft",
+    "text": "Entfernen von Bibliotheksdateien nicht verfügbar",
+    "source": "sha256:c17795f5d462d40319603d793e9196d002b30978eaa68ea835e17241c4a273c4"
+  },
+  {
+    "key": "seerr.file_warning",
+    "status": "draft",
+    "text": "Andere Anfragen können diese Dateien gemeinsam nutzen. Seerr behält die Anfrageeinträge und der Dienst kann diesen Titel später erneut hinzufügen.",
+    "source": "sha256:2af1049e41f5b3c3ea94310291f8d28c1dcb5ff0f1aac811d4329900027ce2b2"
+  },
+  {
+    "key": "seerr.file_unverified",
+    "status": "draft",
+    "text": "Jellydash konnte das Bibliotheksziel nicht prüfen. Prüfe es in Seerr.",
+    "source": "sha256:c5bb654a7b7c588e1acc9bf4bbfba7dac7da94ce18eb38fbc465619315603499"
+  },
+  {
+    "key": "seerr.season_list",
+    "status": "draft",
+    "text": "Staffel {seasons}",
+    "source": "sha256:398098ac70ccafd8adb2902bbb859e8b1869be49ed8c1ce78d41b23f05b14d84"
+  },
+  {
+    "key": "seerr.season_list_many",
+    "status": "draft",
+    "text": "Staffeln {seasons}",
+    "source": "sha256:0fdf00c9da390211466ae6cadf7a2baadcb66221c35c206a1bb45795c1021558"
+  },
+  {
+    "key": "seerr.delete_id",
+    "status": "draft",
+    "text": "Anfrage #{id} löschen?",
+    "source": "sha256:df5f5e33e0a442c0902276eb1afe1cb28cd69d1f45acc8b5c07446df5dd69d91"
+  },
+  {
+    "key": "seerr.delete_title",
+    "status": "draft",
+    "text": "Anfrage für „{title}“ löschen?",
+    "source": "sha256:6eb828fda43527608d7c35d7e11fb0a6885cbdfc9c0b168ee845fa1d0305cc19"
+  },
+  {
+    "key": "seerr.remove_title",
+    "status": "draft",
+    "text": "Dateien für „{title}“ entfernen?",
+    "source": "sha256:6af9037d8d61834d7fb80ac78708320f3ffbc9f9b99f6e7a64a37e471a491df9"
+  },
+  {
+    "key": "seerr.file_scope_tv",
+    "status": "draft",
+    "text": "Dadurch wird die gesamte Serie einschließlich aller Staffeln (Edition: {edition}) aus Sonarr ({service}) entfernt, einschließlich ihrer Bibliotheksdateien und ihres Eintrags im Dienst.",
+    "source": "sha256:8701b463f1eb9a586e058c706f26e0e0818d87033d829811026ccc3cf08f2f68"
+  },
+  {
+    "key": "seerr.file_scope_movie",
+    "status": "draft",
+    "text": "Dadurch wird der gesamte Film (Edition: {edition}) aus Radarr ({service}) entfernt, einschließlich seiner Bibliotheksdateien und seines Eintrags im Dienst.",
+    "source": "sha256:42a7076ad70f2c3aec7e268d2bf28d3dd17771182a1ce7afad7a5692bf33633e"
+  },
+  {
+    "key": "seerr.setup_help",
+    "status": "draft",
+    "text": "Setze {url} und {token}, um hier Anfragen anzuzeigen.",
+    "source": "sha256:4df1663bf8f055a68b2a4ddbc271695143e06a6f46185506836f9eca9cb3aaae"
+  },
+  {
+    "key": "seerr.open_jellyfin",
+    "status": "draft",
+    "text": "In Jellyfin öffnen",
+    "source": "sha256:a680cf5b60cc68775c08136feece45e7c8c13c284fb6b0d0205574a8dc5a16aa"
+  },
+  {
+    "key": "seerr.queue_error_short",
+    "status": "draft",
+    "text": "Anfragen konnten nicht geladen werden.",
+    "source": "sha256:597a790b0567f6abe703458e344e401a38aafa82c48af47d9d82a2f4a0cdf40d"
+  },
+  {
+    "key": "seerr.on_saved_page",
+    "status": "draft",
+    "text": "Auf dieser gespeicherten Seite",
+    "source": "sha256:82a4f47fc58559edf9595cb96bf1dfd9596661672e3f688b4b47c408904d7423"
+  },
+  {
+    "key": "seerr.queue_reload",
+    "status": "draft",
+    "text": "Anfragen konnten nicht geladen werden. Wenn deine Sitzung abgelaufen ist, lade die Seite zur Anmeldung neu.",
+    "source": "sha256:d87ddad3f50576a5ba9bab548b99b11ab4dddc66c36d088a54c9819b186f2c54"
+  },
+  {
+    "key": "seerr.detail_loading",
+    "status": "draft",
+    "text": "Anfrage wird geladen…",
+    "source": "sha256:3140bb95e97baf3936ba0f447d11e0f977fb069cca5706df0d87ceb82116b749"
+  },
+  {
+    "key": "seerr.file_checking",
+    "status": "draft",
+    "text": "Bibliotheksziel wird geprüft…",
+    "source": "sha256:4c107d6dce6a35241f9589d26b8e7e74b25dbad628247929bf22a71f65d653f7"
+  },
+  {
+    "key": "seerr.file_check_failed",
+    "status": "draft",
+    "text": "Das Bibliotheksziel konnte nicht geprüft werden. Schließe diese Prüfung und versuche es erneut.",
+    "source": "sha256:1c6ff9200ef16ee909ce87b59c06d730c0ba2f588dcfccc928517f2c46c4f5e5"
+  },
+  {
+    "key": "seerr.profile_loading",
+    "status": "draft",
+    "text": "Qualitätsprofile werden geladen…",
+    "source": "sha256:708e704fcbe9c0dff1e22104c1990483eb570603fe47831e418c9488f361dd6a"
+  },
+  {
+    "key": "seerr.profile_check_failed",
+    "status": "draft",
+    "text": "Dieses Ziel konnte nicht geprüft werden. Wähle ein anderes oder öffne den Editor erneut.",
+    "source": "sha256:28ccc86984bc0fe2c31f721e54bf17d32df73fed208f6656c5db6d33ed0db815"
+  },
+  {
+    "key": "seerr.edit_loading",
+    "status": "draft",
+    "text": "Bearbeitungsoptionen werden geladen…",
+    "source": "sha256:68c556af9827fbe7a194e2109115037412d7ab3d3316ed44d41c950fdd4f4153"
+  },
+  {
+    "key": "seerr.edit_load_error",
+    "status": "draft",
+    "text": "Bearbeitungsoptionen konnten nicht geladen werden. Schließe den Editor und versuche es erneut.",
+    "source": "sha256:916e36f38d376d43e81ae502099b3630351df321cd01a7982185e9aa1338dd5e"
+  },
+  {
+    "key": "seerr.sending_action",
+    "status": "draft",
+    "text": "Aktion wird an Seerr gesendet…",
+    "source": "sha256:fb318ced42a51e9ccbc6c61d353850c1fa061a9e1f51932909bb5e7c64dee915"
+  },
+  {
+    "key": "seerr.action_failed",
+    "status": "draft",
+    "text": "Die Aktion konnte nicht abgeschlossen werden.",
+    "source": "sha256:e8657965f9e0637bcb509d63199e3b622adcfa4b56b129d2112007bf87b1810d"
+  },
+  {
+    "key": "seerr.action_unknown",
+    "status": "draft",
+    "text": "Das Ergebnis ist unbekannt. Prüfe die aktuelle Anfrage vor einem erneuten Versuch.",
+    "source": "sha256:c52d22c1ddf80627aaf3b43475a271f0559521f508da8ee41395c343f65e4caf"
+  },
+  {
+    "key": "seerr.response_post_required",
+    "status": "draft",
+    "text": "Verwende POST, um Anfragen zu verwalten.",
+    "source": "sha256:92e798661634921c3a2de7c17849ff3c774ecdc10d1bc38dba9a2592413da6bc"
+  },
+  {
+    "key": "seerr.response_csrf_expired",
+    "status": "draft",
+    "text": "Lade die Seite neu und versuche es erneut.",
+    "source": "sha256:d502f731ed4a3ff1234919978d1d96a91082c5c687510d8def44732a966c010e"
+  },
+  {
+    "key": "seerr.response_action_denied",
+    "status": "draft",
+    "text": "Die Anfrageverwaltung ist für dieses Dashboard oder Konto nicht verfügbar.",
+    "source": "sha256:fe6c7256c6391ce4571e5e3558ef3d3b0bcfd941ad61ea0b23f025ecb2ba12fd"
+  },
+  {
+    "key": "seerr.response_action_large",
+    "status": "draft",
+    "text": "Die Aktion ist zu groß.",
+    "source": "sha256:76bb45cec909a20b912176ac4beabce4c52159f3f2f429aeb7ec5dfe43288b63"
+  },
+  {
+    "key": "seerr.response_action_invalid",
+    "status": "draft",
+    "text": "Wähle gültige Anfrageoptionen. Bestätige das Löschen, bevor du fortfährst.",
+    "source": "sha256:5287304f2c65dd63c8781d558427feea118a909163305c2c65c03fd1320ad7a4"
+  },
+  {
+    "key": "seerr.response_action_check",
+    "status": "draft",
+    "text": "Die Aktion konnte nicht abgeschlossen werden. Prüfe die aktuelle Anfrage vor einem erneuten Versuch.",
+    "source": "sha256:fc816bfa2153ae77efe2cd51a12dd1c5e0e8735626185d60ea075ef922edb45f"
+  },
+  {
+    "key": "seerr.response_approved",
+    "status": "draft",
+    "text": "Anfrage genehmigt.",
+    "source": "sha256:0d01722cd0b16364f49f3a2ae0d1ab76b8958366f45ab90f91608cf522ff9672"
+  },
+  {
+    "key": "seerr.response_declined",
+    "status": "draft",
+    "text": "Anfrage abgelehnt.",
+    "source": "sha256:577b169a436fea47d61967e282e4390528454603a3c4f54f230507f2ed7dff06"
+  },
+  {
+    "key": "seerr.response_retried",
+    "status": "draft",
+    "text": "Seerr hat den erneuten Versuch angenommen.",
+    "source": "sha256:c7e35b0103f8f32d3f7c76563a6a36b3662562cf4e78e8797fb8ebd127be71d5"
+  },
+  {
+    "key": "seerr.response_deleted",
+    "status": "draft",
+    "text": "Anfrage gelöscht. Die Bibliotheksdateien bleiben erhalten.",
+    "source": "sha256:0f75b8b0d0e3ef047fa4e82126959dfdd058a0517e7dba266c1711846893ab44"
+  },
+  {
+    "key": "seerr.response_files_removed",
+    "status": "draft",
+    "text": "Der Bibliotheksdienst hat den Eintrag entfernt. Die Seerr-Anfrage bleibt erhalten.",
+    "source": "sha256:3693a01c7202a1da4dbedc88b7878f287e77ebfb9b7c50bb8674580b247d52a9"
+  },
+  {
+    "key": "seerr.response_files_removed_legacy",
+    "status": "draft",
+    "text": "Der Bibliotheksdienst hat den Eintrag entfernt. Die Anfrage bleibt erhalten und Jellyseerr zeigt sie möglicherweise weiterhin als verfügbar an.",
+    "source": "sha256:01c0794d4be2e43968433b6bbd327eba4a7942fedd3e909f8da7baaf2415c471"
+  },
+  {
+    "key": "seerr.response_file_target_changed",
+    "status": "draft",
+    "text": "Das Bibliotheksziel konnte nicht geprüft werden. Prüfe die Anfrage erneut.",
+    "source": "sha256:f3dbf2b4a191522e6dcd979d7d3452e565122ab915264354664d91ed9afa0408"
+  },
+  {
+    "key": "seerr.response_edited",
+    "status": "draft",
+    "text": "Anfrage aktualisiert. Sie wartet weiterhin auf Genehmigung.",
+    "source": "sha256:174b32acd7cc461b9d64e941bac449d27f9bc6051b45d33572fdce8344783138"
+  },
+  {
+    "key": "seerr.response_observed_edited",
+    "status": "draft",
+    "text": "Seerr zeigt jetzt die gespeicherten Änderungen an. Die Anfrage wartet weiterhin auf Genehmigung.",
+    "source": "sha256:5ad39a7801490ec600e6ac7a8c6231fa6061954e9613af1a08ced629191783a3"
+  },
+  {
+    "key": "seerr.response_unchanged",
+    "status": "draft",
+    "text": "Keine Änderungen zu speichern.",
+    "source": "sha256:d5d0171867e41eb9fd2e9119700295023da5ac0c1458d0cdc26b41bcf3aa6f87"
+  },
+  {
+    "key": "seerr.response_stale_options",
+    "status": "draft",
+    "text": "Die Anfrage oder ihre verfügbaren Optionen haben sich geändert. Öffne den Editor erneut.",
+    "source": "sha256:e817de4aeed0dcead3a4d682fd180670ecc58a4ff2e5db0d0188bf696c0770ed"
+  },
+  {
+    "key": "seerr.response_invalid_edit",
+    "status": "draft",
+    "text": "Wähle eine oder mehrere verfügbare Staffeln und gültige Zieleinstellungen.",
+    "source": "sha256:2fe487d9421d3f35261f30e20ede373ea0faf1e95e541e7b574b53ec1eea89d0"
+  },
+  {
+    "key": "seerr.response_observed_approved",
+    "status": "draft",
+    "text": "Seerr zeigt jetzt eine genehmigte oder abgeschlossene Anfrage an.",
+    "source": "sha256:78948bf11dcf3b4c15319a26b482aa79d206ecedd29a9f7e120269884d587bc1"
+  },
+  {
+    "key": "seerr.response_observed_declined",
+    "status": "draft",
+    "text": "Seerr zeigt jetzt eine abgelehnte Anfrage an.",
+    "source": "sha256:79a1b5a36c89f54e6f839b1234c418c836e3d466c0d6c0cd2485dc47d2871b5b"
+  },
+  {
+    "key": "seerr.response_observed_deleted",
+    "status": "draft",
+    "text": "Die Anfrage ist jetzt nicht mehr vorhanden.",
+    "source": "sha256:0c0ec4557a4708e9b043305d80aba0c7bb29bb1c73271b27c834efeb9489401e"
+  },
+  {
+    "key": "seerr.response_missing",
+    "status": "draft",
+    "text": "Diese Anfrage ist nicht mehr in Seerr vorhanden.",
+    "source": "sha256:3e31f319a0ae667aba449efa4e2d153a4196315598b612245c199c8138e0dd94"
+  },
+  {
+    "key": "seerr.response_stale",
+    "status": "draft",
+    "text": "Diese Anfrage wurde geändert. Prüfe ihre aktuellen Details vor einem erneuten Versuch.",
+    "source": "sha256:71ad05e0f067558b939dfc9c09dc11181b4f0aeba06052e11935d322ad56d0c5"
+  },
+  {
+    "key": "seerr.response_refused",
+    "status": "draft",
+    "text": "Seerr hat die Aktion abgelehnt. Prüfe die aktuelle Anfrage.",
+    "source": "sha256:7f5699e35f21616a30e88e12573263ff827dc336bce0f738a983359632fa48fc"
+  },
+  {
+    "key": "seerr.response_unavailable",
+    "status": "draft",
+    "text": "Seerr hat keine aktuellen Anfragedetails bereitgestellt. Versuche es erneut, sobald sie verfügbar sind.",
+    "source": "sha256:b79ac9d6a29006a8191b17a0d257251273082b9d0f540f44c795495a821c8e83"
+  },
+  {
+    "key": "seerr.showing",
+    "status": "draft",
+    "text": "{range} von {total} angezeigt",
+    "source": "sha256:55625f4bb3576fada5e0061c473eddd1c9a105f5f7d6845e4a0559e921d312ff"
+  },
+  {
+    "key": "seerr.partial_count",
+    "status": "draft",
+    "text": "Teilweise verfügbar: {count}",
+    "source": "sha256:ead0ddd74cbbe3b5672d964a40cf78af95e2639bab6608e45a2c562485d307cd"
+  },
+  {
+    "key": "seerr.page_announcement",
+    "status": "draft",
+    "text": "{range}. Seite {page} von {pages}.",
+    "source": "sha256:6ffe2d095ac909ab8816feb429cdcf4032a8c50d210c8814c15b2fe7b25563ab"
+  },
+  {
+    "key": "seerr.notification_ready",
+    "status": "draft",
+    "text": "Seerr-Anfrage #{id} kann geöffnet werden.",
+    "source": "sha256:2472abb5b0b9c10933b4b3dcaccee9ea0caceae530a652251a01df090cfc9ced"
+  },
+  {
+    "key": "seerr.filter_all",
+    "status": "draft",
+    "text": "Alle Anfragen",
+    "source": "sha256:f0e62df01e1b1234d8e64da5c11379dc58b6af6d7f73867a8ac87753f21d2b89"
+  },
+  {
+    "key": "seerr.filter_pending",
+    "status": "draft",
+    "text": "Wartet auf Genehmigung",
+    "source": "sha256:680995b5e0e33a30b49e3b2402e511470984c92dfe608a639cd934fbb2be613f"
+  },
+  {
+    "key": "seerr.status_declined",
+    "status": "draft",
+    "text": "Abgelehnt",
+    "source": "sha256:39bc8186c3468303be097c1b12abe69e3e8cc94c9b33510458ee205811bdd43a"
+  },
+  {
+    "key": "seerr.status_pending",
+    "status": "draft",
+    "text": "Wartet auf Genehmigung",
+    "source": "sha256:680995b5e0e33a30b49e3b2402e511470984c92dfe608a639cd934fbb2be613f"
+  },
+  {
+    "key": "seerr.status_available",
+    "status": "draft",
+    "text": "Verfügbar",
+    "source": "sha256:796561be52d3df5b49383b4f4996897530006daee7383214254722a92f8497ea"
+  },
+  {
+    "key": "seerr.status_partial",
+    "status": "draft",
+    "text": "Teilweise verfügbar",
+    "source": "sha256:40e68fb60e8002560f01fe5294a85a5b7513288baaca19375ab0e745746e80f4"
+  },
+  {
+    "key": "seerr.status_blocked",
+    "status": "draft",
+    "text": "Blockiert",
+    "source": "sha256:0eaf57130fa91d519974781b81a1cbed023958c150a1715da1e33d085d89e466"
+  },
+  {
+    "key": "seerr.status_deleted",
+    "status": "draft",
+    "text": "Gelöscht",
+    "source": "sha256:4477b6f10b4a7a868f26fa307a9d39c90ae44a2f04e97dc86f3344a424e08c32"
+  },
+  {
+    "key": "seerr.status_requested",
+    "status": "draft",
+    "text": "Angefragt",
+    "source": "sha256:a896b058a472f60267b51caf752ea748a2de2e3331c88b7ec091ef9b38612818"
+  },
+  {
+    "key": "seerr.default_destination",
+    "status": "draft",
+    "text": "Seerr-Standard ({name})",
+    "source": "sha256:d70171a15928af9fa906e83567b44d7a17dbd845334c3d145e046e1f8bd656be"
+  },
+  {
+    "key": "seerr.default_profile",
+    "status": "draft",
+    "text": "Seerr-Einstellungen",
+    "source": "sha256:7645acd5dac9cf2e540cab555dcffb981274be192e636ba5e65bb674e9ff93f7"
+  },
+  {
+    "key": "seerr.keep_override",
+    "status": "draft",
+    "text": "Aktuelle Abweichung beibehalten",
+    "source": "sha256:095c69e43ad70b6c199a8341150b8faaaa8da3be95b2bf2347dd64f92401d16e"
+  }
+]

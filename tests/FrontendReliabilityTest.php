@@ -51,7 +51,12 @@ final class FrontendReliabilityTest extends TestCase
 
         $this->assertStringContainsString('for="history-search"', $history);
         $this->assertStringContainsString('id="history-search"', $history);
-        $this->assertStringContainsString('<h2>Viewing activity</h2>', $statistics);
+        $translator = new \Mk\Framework\I18n\Translator(new \Mk\Framework\I18n\Catalog(ROOT_DIR . '/locales'), 'en', 'UTC');
+        $twig = new \Twig\Environment(new \Twig\Loader\FilesystemLoader(TEMPLATES_DIR));
+        $twig->addFunction(new \Twig\TwigFunction('t', $translator->text(...)));
+        $twig->addFunction(new \Twig\TwigFunction('locale_number', $translator->number(...)));
+        $html = $twig->load('statistics/index.twig')->renderBlock('dashboard_content', ['stats' => ['totalWatch' => '0m', 'codecCoverage' => '', 'reasonCoverage' => '']]);
+        $this->assertStringContainsString('<h2>' . $translator->text('statistics.viewing_activity') . '</h2>', $html);
         $this->assertStringContainsString('class="visually-hidden"', $statistics);
         $this->assertStringContainsString('manageLink.hidden = true', $devices);
         $this->assertStringContainsString('.stats-devices-manage[hidden]', $css);

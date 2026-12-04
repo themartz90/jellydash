@@ -1,0 +1,56 @@
+[
+  {
+    "key": "login.title",
+    "params": {},
+    "text": "Sign in | Jellydash",
+    "note": "Browser title on the login screen."
+  },
+  {
+    "key": "login.heading",
+    "params": {},
+    "text": "Sign in to your dashboard",
+    "note": "Login screen introduction."
+  },
+  {
+    "key": "login.no_users",
+    "params": {},
+    "text": "No user account has been created yet. Set AUTH_ADMIN_USER and AUTH_ADMIN_PASSWORD in .env, using a password of at least 8 characters, then recreate the container. If the account still isn't created, check the container logs.",
+    "note": "First-run account setup notice. Keep environment names and .env unchanged."
+  },
+  {
+    "key": "login.username",
+    "params": {},
+    "text": "Username",
+    "note": "Login form field."
+  },
+  {
+    "key": "login.password",
+    "params": {},
+    "text": "Password",
+    "note": "Login form field."
+  },
+  {
+    "key": "login.remember",
+    "params": {},
+    "text": "Keep me signed in",
+    "note": "Checkbox label; neutral phrasing."
+  },
+  {
+    "key": "login.remember_help",
+    "params": {},
+    "text": "Stay signed in on this device for up to 90 days.",
+    "note": "Explanation of the remember-me option."
+  },
+  {
+    "key": "login.submit",
+    "params": {},
+    "text": "Sign in",
+    "note": "Login form submit button."
+  },
+  {
+    "key": "login.invalid_credentials",
+    "params": {},
+    "text": "Invalid username or password.",
+    "note": "Generic failure after login attempt, including denied admission."
+  }
+]

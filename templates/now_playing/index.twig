@@ -5,35 +5,43 @@
 {% endblock %}
 
 {% block dashboard_header %}
+    {% set loading = is_loading|default(false) %}
+    {% set active = streams|length %}
+    {% set live_summary = loading ? t('playback.loading_sessions_ellipsis') : (active > 0
+        ? t('playback.header_summary', {streams: t('now_playing.stream_count', {count: active}), users: t('playback.user_count', {count: stats.active_users})})
+        : t('now_playing.no_active_sessions')) %}
+    {% set collection_message = loading ? '' : (stats.collection_status|default('') == 'degraded'
+        ? t('playback.collection_delayed') : (stats.metadata_available is same as(false) ? t('playback.metadata_unavailable') : '')) %}
     <div class="header-copy">
-        <h1>Now Playing</h1>
-        <p><span class="live-dot {{ streams|length > 0 ? 'is-live' : 'is-idle' }}" data-live-dot></span><span data-live-label>{{ is_loading|default(false) ? 'Loading sessions...' : (streams|length > 0 ? streams|length ~ ' ' ~ (streams|length == 1 ? 'stream' : 'streams') ~ ' - ' ~ stats.active_users ~ ' ' ~ (stats.active_users == 1 ? 'user' : 'users') : 'No active sessions') }}</span><span class="now-playing-collection-status" data-collection-status role="status" aria-live="polite" hidden></span></p>
+        <h1>{{ t('playback.header') }}</h1>
+        <p><span class="live-dot {{ active > 0 ? 'is-live' : 'is-idle' }}" data-live-dot></span><span data-live-label>{{ live_summary }}</span><span class="now-playing-collection-status" data-collection-status role="status" aria-live="polite" {{ collection_message ? '' : 'hidden' }}>{{ collection_message }}</span></p>
     </div>
     {% if downloads_configured %}<a href="/downloads" data-download-indicator hidden></a>{% endif %}
     {% embed "_header_metrics.twig" %}
-        {% block metrics_attributes %}data-now-playing-telemetry aria-label="Playback telemetry"{% endblock %}
+        {% block metrics_attributes %}data-now-playing-telemetry aria-label="{{ t('playback.telemetry') }}"{% endblock %}
         {% block metrics %}
+            {% set display = playback_stats(stats) %}
             <div class="now-playing-metric">
-                <dt><i class="dot-purple"></i>Today</dt>
-                <dd data-stat="watch_today">{{ stats.watch_today }}</dd>
+                <dt><i class="dot-purple"></i>{{ t('playback.today') }}</dt>
+                <dd data-stat="watch_today">{{ display.watchToday }}</dd>
             </div>
             <div class="now-playing-metric">
-                <dt><i class="dot-blue"></i>Bandwidth</dt>
+                <dt><i class="dot-blue"></i>{{ t('playback.bandwidth') }}</dt>
                 <dd data-stat-block="bandwidth">
                     {% if stats.active_streams > 0 %}
-                        <span>{{ stats.bandwidth_mbps }}</span><small>Mbps</small>
+                        <span>{{ display.bandwidth }}</span><small>Mbps</small>
                     {% else %}
-                        <span class="stat-placeholder">Idle</span>
+                        <span class="stat-placeholder">{{ t('playback.idle') }}</span>
                     {% endif %}
                 </dd>
             </div>
             <div class="now-playing-metric">
-                <dt><i class="dot-amber"></i>Transcoding</dt>
+                <dt><i class="dot-amber"></i>{{ t('playback.transcoding') }}</dt>
                 <dd data-stat-block="transcoding">
                     {% if stats.active_streams > 0 %}
-                        <span>{{ stats.transcodes }}</span><small>/ {{ stats.active_streams }}</small>
+                        <span>{{ locale_number(stats.transcodes) }}</span><small>/ {{ locale_number(stats.active_streams) }}</small>
                     {% else %}
-                        <span class="stat-placeholder">None</span>
+                        <span class="stat-placeholder">{{ t('playback.none') }}</span>
                     {% endif %}
                 </dd>
             </div>
@@ -66,25 +74,62 @@
                         </svg>
                     </span>
                     <div>
-                        <h2 id="recently-added-title">Recently Added</h2>
-                        <p><span class="recently-added-source">Fresh from Jellyfin</span><span class="recently-added-count" data-recently-added-count></span></p>
+                        <h2 id="recently-added-title">{{ t('playback.recent_title') }}</h2>
+                        <p><span class="recently-added-source">{{ t('playback.recent_source') }}</span><span class="recently-added-count" data-recently-added-count></span></p>
                     </div>
-                    <span class="recently-added-window" data-recently-added-window>Last 14 days</span>
+                    <span class="recently-added-window" data-recently-added-window>{{ t('playback.recent_window', {count: 14}) }}</span>
                     <button class="recently-added-toggle" type="button" data-recently-added-toggle aria-expanded="true" aria-controls="recently-added-row" hidden>
-                        <span data-recently-added-toggle-label>Hide</span>
+                        <span data-recently-added-toggle-label>{{ t('playback.hide') }}</span>
                         <svg viewBox="0 0 24 24" role="img" focusable="false" aria-hidden="true"><path d="M6 9l6 6l6 -6"></path></svg>
                     </button>
                 </header>
-                <div class="recently-added-row" id="recently-added-row" data-recently-added-row tabindex="0" aria-label="Recently added media"></div>
+                <div class="recently-added-row" id="recently-added-row" data-recently-added-row tabindex="0" aria-label="{{ t('playback.recent_media') }}"></div>
             </section>
         {% endif %}
     </div>
 {% endblock %}
 
-{% block page_scripts %}
-    {% if downloads_configured %}<script src="/assets/js/download-indicator.js?v={{ asset_revision }}-compact-widget-1"></script>{% endif %}
-    <script src="/assets/js/now-playing.js?v={{ asset_revision }}"></script>
+{% block browser_i18n %}
+    {% set keys = shell_i18n_keys|merge([
+        'now_playing.stream_count', 'now_playing.no_active_sessions',
+        'playback.header_summary', 'playback.user_count', 'playback.unavailable', 'playback.collection_delayed',
+        'playback.metadata_unavailable', 'playback.idle', 'playback.none', 'playback.session_expired',
+        'playback.sign_in_again', 'playback.updates_paused', 'playback.updates_paused_since', 'playback.load_error',
+        'playback.empty_title', 'playback.empty_description', 'playback.checking_sessions', 'playback.load_error_description',
+        'playback.waiting_jellyfin', 'playback.transcode_summary', 'playback.output', 'playback.reason_count',
+        'playback.why_converted', 'playback.output_bitrate', 'playback.transcode_details_for', 'playback.close_transcode',
+        'playback.source', 'playback.video', 'playback.audio', 'playback.playback_details',
+        'playback.status_playing', 'playback.status_paused', 'playback.status_live', 'playback.transcoding',
+        'playback.direct_play', 'playback.direct_stream', 'playback.unknown', 'playback.unknown_title',
+        'playback.unknown_user', 'playback.unknown_remaining', 'playback.source_unknown', 'playback.output_unknown',
+    ]) %}
     {% if show_recently_added %}
-        <script src="/assets/js/recently-added.js?v={{ asset_revision }}"></script>
+        {% set keys = keys|merge([
+            'playback.show', 'playback.hide', 'playback.open_jellyfin', 'playback.media',
+            'playback.recent_window', 'playback.recent_count',
+        ]) %}
+    {% endif %}
+    {% if downloads_configured %}
+        {% set keys = keys|merge([
+            'navigation.downloads', 'playback.downloads_monitoring_off', 'playback.downloads_unavailable',
+            'playback.downloads_waiting', 'playback.downloads_delayed', 'playback.downloads_activity_unavailable',
+            'playback.downloads_idle', 'playback.downloading', 'playback.downloads_checking',
+            'playback.downloads_monitoring_off_short', 'playback.downloads_clients_unavailable',
+            'playback.downloads_activity_unavailable_short', 'playback.downloads_none_active',
+            'playback.downloads_first_update', 'playback.downloads_updates_delayed', 'playback.downloads_status_unavailable',
+            'playback.downloads_session_expired', 'playback.downloads_session_expired_short', 'playback.downloads_active_count',
+            'playback.downloads_offline_count', 'playback.downloads_open', 'playback.downloads_idle_offline',
+            'playback.downloads_with_offline', 'playback.downloads_with_speed', 'playback.downloads_last_response',
+            'playback.last_response_seconds', 'playback.last_response_minutes', 'playback.last_response_hours',
+        ]) %}
+    {% endif %}
+    {% include "_i18n_bootstrap.twig" with {i18n_keys: keys} only %}
+{% endblock %}
+
+{% block page_scripts %}
+    {% if downloads_configured %}<script src="/assets/js/download-indicator.js?v={{ asset_revision }}-compact-widget-1-cs-pilot-1"></script>{% endif %}
+    <script src="/assets/js/now-playing.js?v={{ asset_revision }}-cs-pilot-2"></script>
+    {% if show_recently_added %}
+        <script src="/assets/js/recently-added.js?v={{ asset_revision }}-cs-pilot-2"></script>
     {% endif %}
 {% endblock %}

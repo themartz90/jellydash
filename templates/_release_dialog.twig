@@ -1,6 +1,7 @@
-<dialog class="release-dialog" data-release-dialog aria-labelledby="release-dialog-title" aria-describedby="release-dialog-summary">
+{% set release_localized = layout.page|default('') in ['now-playing', 'history', 'libraries', 'statistics', 'settings', 'server-activity', 'jellyseerr', 'downloads'] %}
+<dialog class="release-dialog" data-release-dialog data-localized="{{ release_localized ? 'true' : 'false' }}"{% if release_localized and ui_locale != 'en' %} data-release-source="{{ release_i18n_payload(app_version) }}"{% endif %} aria-labelledby="release-dialog-title" aria-describedby="release-dialog-summary">
     <section class="release-dialog-card">
-        <button class="release-dialog-close" type="button" data-release-close aria-label="Close What's new">
+        <button class="release-dialog-close" type="button" data-release-close aria-label="{{ release_localized ? t('release_dialog.close_accessible') : "Close What's new" }}">
             <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
                 <path d="M18 6l-12 12"></path>
                 <path d="M6 6l12 12"></path>
@@ -14,6 +15,6 @@
 
         <div class="release-dialog-links" data-release-links></div>
 
-        <button class="release-dialog-dismiss" type="button" data-release-close>Close</button>
+        <button class="release-dialog-dismiss" type="button" data-release-close>{{ release_localized ? t('release_dialog.close') : 'Close' }}</button>
     </section>
 </dialog>

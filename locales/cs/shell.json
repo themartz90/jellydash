@@ -1,0 +1,784 @@
+[
+  {
+    "key": "shell.checking",
+    "status": "draft",
+    "text": "Kontroluje se",
+    "source": "sha256:b04170b2a931b3869be5bf078cdbe57a8417cba1fea7c5b351359b77927f6bec"
+  },
+  {
+    "key": "shell.healthy",
+    "status": "draft",
+    "text": "V pořádku",
+    "source": "sha256:bd5a5579ede125b333739eb6cc7ec4fce2ff1462ee76628d7ee04d6bb9137758"
+  },
+  {
+    "key": "shell.needs_attention",
+    "status": "draft",
+    "text": "Vyžaduje pozornost",
+    "source": "sha256:85fd819774917caea6670b6360e93eeb4b7d67d05bc27ccdc574def8953783ae"
+  },
+  {
+    "key": "shell.status_unknown",
+    "status": "draft",
+    "text": "Stav není známý",
+    "source": "sha256:c8711be458aba9040f045de2f43800597f94b2d9474838aea2215f0fddf7f184"
+  },
+  {
+    "key": "shell.status_unavailable",
+    "status": "draft",
+    "text": "Stav není dostupný",
+    "source": "sha256:004e64340c6a5c9cfb3a96b408276fc5c20d94d3cffa15ae399209503ac9238b"
+  },
+  {
+    "key": "shell.unavailable",
+    "status": "draft",
+    "text": "Nedostupné",
+    "source": "sha256:c5b06ffd52f9cbc9bd5fef3c1ee6fa6d443a19ed225e286e49fb07547be9b49d"
+  },
+  {
+    "key": "shell.on",
+    "status": "draft",
+    "text": "Zapnuto",
+    "source": "sha256:e57d04f5f9f71033670795c860629c062188df700aafad89d76cef8a657c5546"
+  },
+  {
+    "key": "shell.off",
+    "status": "draft",
+    "text": "Vypnuto",
+    "source": "sha256:08246c2b076b65d70b60711aa144b3e4d49a6fa1e2a436f1e3d9fd22b18356ac"
+  },
+  {
+    "key": "shell.working",
+    "status": "draft",
+    "text": "Probíhá…",
+    "source": "sha256:705c815f483fc9789870baa4a3e9a3aaa4cee8711c38d075cfe230d76e3c58fd"
+  },
+  {
+    "key": "shell.blocked",
+    "status": "draft",
+    "text": "Blokováno v prohlížeči",
+    "source": "sha256:7a50ffd4392c4606dc83b14e2824aa5e590dc13135cbd493c5c4c51ba799aeeb"
+  },
+  {
+    "key": "shell.unsupported",
+    "status": "draft",
+    "text": "Oznámení vyžadují podporu prohlížeče.",
+    "source": "sha256:111855271985c1bf0022bb52a01a3cf249ed6eab8b1c6783249ae2f37c4f5f11"
+  },
+  {
+    "key": "shell.push_timeout",
+    "status": "draft",
+    "text": "Nastavení vypršelo. Zkuste to znovu.",
+    "source": "sha256:97335073e14d6cf461f996968109d954acd6c7985ad8ae1599d76154bbfe093b"
+  },
+  {
+    "key": "shell.push_error",
+    "status": "draft",
+    "text": "Změnu se nepodařilo uložit. Zkuste to znovu.",
+    "source": "sha256:ba83dfaf1331cd6a538b3cbf177ae08ea86e276534b9e9954e3a4aeeee8e137b"
+  },
+  {
+    "key": "shell.push_blocked_help",
+    "status": "draft",
+    "text": "Oznámení jsou pro tento web blokována. Povolte je v nastavení prohlížeče.",
+    "source": "sha256:f06e24efc86430a645c15b4812611303e41dbc4dd348e4cc4ae1d67e5cf16dcd"
+  },
+  {
+    "key": "shell.server_session_expired",
+    "status": "draft",
+    "text": "Platnost přihlášení vypršela. Přihlaste se znovu.",
+    "source": "sha256:80a832772060077c11da6f60812ace8698390ba295854df978b4253a46d1ba05"
+  },
+  {
+    "key": "shell.update_available",
+    "status": "draft",
+    "text": "Je dostupná aktualizace",
+    "source": "sha256:0e2a16d9fe6d4931fb0a879e2c9778bd1b3557595383520edafe42cc08af708a"
+  },
+  {
+    "key": "shell.update_current",
+    "status": "draft",
+    "text": "Používáte nejnovější verzi",
+    "source": "sha256:13ba72eaf393df9bd779307e2c4409a8c2143d3158470116db197047f8e10ec7"
+  },
+  {
+    "key": "shell.see_changes",
+    "status": "draft",
+    "text": "Zobrazit změny",
+    "source": "sha256:7667a5c226d35c0248f234dab9dd2ee13bd7d20cb4df25e0800ccc7a014d1b73"
+  },
+  {
+    "key": "shell.dashboard_subtitle",
+    "status": "reviewed",
+    "text": "Přehled Jellyfinu",
+    "source": "sha256:3eb4755dda3c072e6350d40d9ea8a8a2d62796ffa94a1725cf4f28a0dd118ebf"
+  },
+  {
+    "key": "shell.system_checking",
+    "status": "draft",
+    "text": "Stav systému, kontroluje se",
+    "source": "sha256:f8aca316d875c9f86f6f8c090eab3da93b5e1e9dd45f22539eedd056c04d4f85"
+  },
+  {
+    "key": "shell.system_healthy",
+    "status": "draft",
+    "text": "Stav systému, v pořádku",
+    "source": "sha256:c3ef843066a0c26eeb1b9dddae2710f02b4469da238dd2fe6463d69e54f2c772"
+  },
+  {
+    "key": "shell.system_attention",
+    "status": "draft",
+    "text": "Stav systému, vyžaduje pozornost",
+    "source": "sha256:08ca578e627162fe787d6b246613fdf279f5d4fe2f48b1b1724dcf854e4e5697"
+  },
+  {
+    "key": "shell.system_unknown",
+    "status": "draft",
+    "text": "Stav systému není známý",
+    "source": "sha256:e0776d3db5aac634f075086edbf408f1c7b916a7f641a1bf7b349699d999561b"
+  },
+  {
+    "key": "shell.settings_poster_warning",
+    "status": "draft",
+    "text": "Nastavení, plakáty vyžadují kontrolu",
+    "source": "sha256:35007504acab9b6e896cc3e65a7ebb474cf67bc29e93b6f87b2ba528ac339e56"
+  },
+  {
+    "key": "shell.poster_review_count",
+    "status": "draft",
+    "forms": {
+      "one": "{count} shoda plakátu ke kontrole",
+      "few": "{count} shody plakátů ke kontrole",
+      "many": "{count} shody plakátu ke kontrole",
+      "other": "{count} shod plakátů ke kontrole"
+    },
+    "source": "sha256:868d6e5847b88b26dab22c0fbb6c9df9cb859eaf4caa691fe7f7fc43ea590f31"
+  },
+  {
+    "key": "shell.server_online",
+    "status": "draft",
+    "text": "Online",
+    "source": "sha256:a6e9e08acaa496af05967308fb61dda98b7e5d45971552e9aa8a5fdfde6aa2de"
+  },
+  {
+    "key": "shell.server_na",
+    "status": "draft",
+    "text": "Bez dat",
+    "source": "sha256:376089d1dec10bda5a6add925246a498e5d04127f5c7523fa63d53351efcfe47"
+  },
+  {
+    "key": "shell.see_version_changes",
+    "status": "draft",
+    "text": "Zobrazit změny ve verzi {version}",
+    "source": "sha256:0855003611114259a03b7e172ed4a164ddcd0785732143d3919f14b1ee517b29"
+  },
+  {
+    "key": "shell.nav_count_unavailable",
+    "status": "draft",
+    "text": "Počet aktuálních přehrávání není dostupný",
+    "source": "sha256:b682149065efb0578e29db31b237d48827cc73c30ef59593e05b5c4510c2d7c2"
+  },
+  {
+    "key": "shell.nav_count_failed",
+    "status": "draft",
+    "text": "Počet aktuálních přehrávání se nepodařilo načíst",
+    "source": "sha256:3b0374d9fd3811da4059df41c8b78fff031d05c9ae8aa66b423962f5d7f6f1ab"
+  },
+  {
+    "key": "shell.push_csrf",
+    "status": "draft",
+    "text": "Bezpečnostní token vypršel nebo chybí. Obnovte stránku a zkuste to znovu.",
+    "source": "sha256:8957c49120db97f9d5c3d75062b03ba50091f10827916e0490ab6d0e00fff344"
+  },
+  {
+    "key": "shell.push_account_limit",
+    "status": "draft",
+    "text": "Tento účet dosáhl limitu zařízení pro oznámení.",
+    "source": "sha256:e9342a522ae92b795dcb0747456b5cd47ca6dee8054c3a64ab59919a4667a5e5"
+  },
+  {
+    "key": "shell.push_install_limit",
+    "status": "draft",
+    "text": "Tato instalace Jellydash dosáhla limitu zařízení pro oznámení.",
+    "source": "sha256:baca55f9da0943282e6a19e08561d09df8d9281605f9f6708e7d19a034b391ab"
+  },
+  {
+    "key": "shell.push_ownership",
+    "status": "draft",
+    "text": "Toto zařízení pro oznámení se nepodařilo přiřadit k aktuálnímu účtu.",
+    "source": "sha256:b4274853e3f61e81bc651c21e1e532615be13c56581a946e3c18c76115a8cd63"
+  },
+  {
+    "key": "shell.push_key_unverified",
+    "status": "draft",
+    "text": "Nepodařilo se ověřit klíč odběru v prohlížeči. Zapněte oznámení znovu.",
+    "source": "sha256:65f646fbf7da100b361cfa8fc307b1f4a15d9cbb087d55fb4c2fa87a582802ed"
+  },
+  {
+    "key": "shell.forbidden",
+    "status": "draft",
+    "text": "Přístup odepřen",
+    "source": "sha256:d1133d5b3716258b83c323d8af005f8594c3e5f8a071c74384a17963fc7f4f86"
+  },
+  {
+    "key": "shell.language_method",
+    "status": "draft",
+    "text": "Pro změnu jazyka použijte POST.",
+    "source": "sha256:863cdad3e50e733a7ce184304b901a0c95cf9aa4d2074f0ad82a2b94adf594e6"
+  },
+  {
+    "key": "shell.language_invalid",
+    "status": "draft",
+    "text": "Vyberte dostupný jazyk.",
+    "source": "sha256:f41c6a1315960469c212dca66545891f4eccf85180dca09b39fc42062160ea7b"
+  },
+  {
+    "key": "shell.language_save_error",
+    "status": "draft",
+    "text": "Jazykovou předvolbu se nepodařilo uložit.",
+    "source": "sha256:b20ebf8ff1a307f3477c9898b085c6b3568fe300e548423d3a9c522eb20d4829"
+  },
+  {
+    "key": "shell.csrf_invalid",
+    "status": "draft",
+    "text": "Neplatný nebo chybějící token CSRF.",
+    "source": "sha256:a02773116acd091bc809c14e7c18a38fe1f4a1b27eb3887dee5927887db8be72"
+  },
+  {
+    "key": "shell.auth_required",
+    "status": "draft",
+    "text": "Je vyžadováno přihlášení.",
+    "source": "sha256:399bf5730ed50e0b9bc30f67ec025a26dd4e48c248a3b94c967426cef69d2471"
+  },
+  {
+    "key": "shell.internal_error",
+    "status": "draft",
+    "text": "500 Interní chyba serveru",
+    "source": "sha256:c6bb100dc66fd644e860fd575faf7ce76c16e5314581ea95fd16b9db66b8b830"
+  },
+  {
+    "key": "shell.push_replace_failed",
+    "status": "draft",
+    "text": "Odběr v prohlížeči se nepodařilo nahradit.",
+    "source": "sha256:144daee83133c9fdcc66a646aac1ab224176dbc23d96f01c7b6cbbf932305f7b"
+  },
+  {
+    "key": "shell.push_browser_remove_failed",
+    "status": "draft",
+    "text": "Odběr v prohlížeči se nepodařilo odebrat.",
+    "source": "sha256:ecf5182efa6daf60cc232187823621be9d33809c57f2d4e35347a1be3970a6b2"
+  },
+  {
+    "key": "shell.startup_error",
+    "status": "draft",
+    "text": "Nastavení požadavku Jellydash není platné. Zkontrolujte nastavení serveru.",
+    "source": "sha256:ecde33ba87e55985821490c3e8974b426e3c80460e176473871775aa31da1257"
+  },
+  {
+    "key": "shell.update_check_error",
+    "status": "draft",
+    "text": "Aktualizace se nepodařilo zkontrolovat.",
+    "source": "sha256:ae16afc5dc3049d3f7cb190d240b7ff13a3c5886fe1cbc797a0a48d079e240a6"
+  },
+  {
+    "key": "shell.push_method",
+    "status": "draft",
+    "text": "Metoda není povolena",
+    "source": "sha256:495a58b60f2ef4fb830453710465a3417e4f925248fccac42f4389ca942b4191"
+  },
+  {
+    "key": "shell.push_register_denied",
+    "status": "draft",
+    "text": "Tento účet nemůže registrovat zařízení pro upozornění.",
+    "source": "sha256:924f127ebfb466e46cbeccc0ecd55ec5d62293a57cb10f6b9601786872965025"
+  },
+  {
+    "key": "shell.push_manage_denied",
+    "status": "draft",
+    "text": "Tento účet nemůže spravovat zařízení pro upozornění.",
+    "source": "sha256:b49aeb207067b83f925a8569ec9d88b2b862b6c32989923751cc71a9158245cd"
+  },
+  {
+    "key": "shell.push_invalid_subscription",
+    "status": "draft",
+    "text": "Neplatný odběr",
+    "source": "sha256:717301736436bb2fd84ac7a4f972a5259b955c39ee856eae7a5c5c1a7cca0bbf"
+  },
+  {
+    "key": "shell.push_request_large",
+    "status": "draft",
+    "text": "Požadavek na upozornění je příliš velký.",
+    "source": "sha256:9c32dbf8b27381c13a6ba74ff722c63dea047fba42210b158051eb58af1ec4c5"
+  },
+  {
+    "key": "shell.push_json_invalid",
+    "status": "draft",
+    "text": "Neplatný požadavek JSON.",
+    "source": "sha256:e3c0efc80b8eef36596e481bc7c75f7f8bfe9707b19aa329a298b8261335d9a9"
+  },
+  {
+    "key": "shell.push_store_failed",
+    "status": "draft",
+    "text": "Odběr se nepodařilo uložit.",
+    "source": "sha256:ace8b0ff26297ea6b9a65f41200fdacfd855ac9e39b3c7a901734ad2d6856664"
+  },
+  {
+    "key": "shell.push_remove_failed",
+    "status": "draft",
+    "text": "Odběr se nepodařilo odebrat.",
+    "source": "sha256:c764004bba2d37ec6db5701568014d3e63523fd1f654b4a3d309377f046269d5"
+  },
+  {
+    "key": "shell.push_read_failed",
+    "status": "draft",
+    "text": "Požadavek na upozornění se nepodařilo přečíst.",
+    "source": "sha256:a9ba6689054f2656197de6efd561609f028b0d10ebf33981bc2d8899c3afb92c"
+  },
+  {
+    "key": "shell.push_scope_invalid",
+    "status": "draft",
+    "text": "Neplatný rozsah testu upozornění.",
+    "source": "sha256:34ae6acb100f56b5239304341e2e3b73c49162afeb9d3a1856694b4f5874774b"
+  },
+  {
+    "key": "shell.push_test_all_denied",
+    "status": "draft",
+    "text": "Test všech kanálů vyžaduje přihlášení správce. Na otevřené instalaci lze použít příkaz konzole serveru push:test.",
+    "source": "sha256:f04b21a735b39404aef42eacc64734705a2f92baa1af5ea8501f56137a917a7d"
+  },
+  {
+    "key": "shell.push_test_denied",
+    "status": "draft",
+    "text": "Tento účet nemůže odeslat tento test upozornění.",
+    "source": "sha256:2e30bf2652b0cedda3376106fd09ec3c6452d4b69ca1b69e54ee8706e8834965"
+  },
+  {
+    "key": "shell.push_no_device",
+    "status": "draft",
+    "text": "Aktuální zařízení pro upozornění nebylo nalezeno.",
+    "source": "sha256:8d27ca4335cb923fcba647be9b9c7868ff9ddc1a32d433bffbfc49f1134b1665"
+  },
+  {
+    "key": "shell.push_test_failed",
+    "status": "draft",
+    "text": "Testovací upozornění se nepodařilo odeslat.",
+    "source": "sha256:9c722f0835c8b94b7b7f63a07d9365f41e73ae42e877d69ef906bbe33bd6ec71"
+  },
+  {
+    "key": "shell.system_no_success",
+    "status": "draft",
+    "text": "Zatím žádná úspěšná kontrola",
+    "source": "sha256:b9dc0a33df1efda93484f85ae55cb989bba61fc94cbea9ff12ef51eb9d0bd733"
+  },
+  {
+    "key": "shell.system_last_check",
+    "status": "draft",
+    "text": "Poslední úspěšná kontrola {age}",
+    "source": "sha256:d09915859f5f3807b723447d2a243d710bd690a89e315a1d86ba0109eec6b34b"
+  },
+  {
+    "key": "shell.system_age_now",
+    "status": "draft",
+    "text": "právě teď",
+    "source": "sha256:a1451373cec2c90ab0b5e517f51e364a5a27f279c3246f035b258bca3b3b0c47"
+  },
+  {
+    "key": "shell.system_age_minutes",
+    "status": "draft",
+    "text": "před {count} min",
+    "source": "sha256:baa07f7802e02d631e94ec313f35b1c00d3a2606f7af0e30791924c1951c030b"
+  },
+  {
+    "key": "shell.system_age_hours",
+    "status": "draft",
+    "text": "před {count} h",
+    "source": "sha256:6c708c593c156aa2e1e220e9af243dd0aac6ce651ff3fb102aa6e0a60be0bb37"
+  },
+  {
+      "key": "shell.system_age_days",
+      "status": "draft",
+      "source": "sha256:774a9edffeff98078562082b728c050d8c73454ac3b40157ff1a03a9609a591d",
+      "forms": {
+          "one": "před {count} dnem",
+          "few": "před {count} dny",
+          "many": "před {count} dne",
+          "other": "před {count} dny"
+      }
+  },
+  {
+    "key": "shell.system_last_delivery",
+    "status": "draft",
+    "text": "Poslední pokus o doručení {age}",
+    "source": "sha256:1eff52ef32e0c446259d7066c81fb1719a96c56088b514bcb5efe9d9d5e777a6"
+  },
+  {
+    "key": "shell.system_component_unknown",
+    "status": "draft",
+    "text": "Neznámá součást",
+    "source": "sha256:165c7a3facfbc7378dc1a9a010f8d80702e4320b5cee40fb90482a99e31312e0"
+  },
+  {
+    "key": "shell.system_summary_healthy",
+    "status": "draft",
+    "text": "Kontroly na pozadí jsou v pořádku",
+    "source": "sha256:06ea02bbd244ae3ce3bec8907671efe6cc54040d1f0d6a1cd32395c2b19382cd"
+  },
+  {
+    "key": "shell.system_summary_attention",
+    "status": "draft",
+    "text": "Některé kontroly vyžadují pozornost",
+    "source": "sha256:41d5363ff6e9e20452960afeaef8d9d8d2e2ae29d27a1a6092ebf94ec25883f3"
+  },
+  {
+    "key": "shell.system_summary_unknown",
+    "status": "draft",
+    "text": "Stav systému není známý",
+    "source": "sha256:e798a2176bf436440f5946e202e3bab86a2adbf870345c093499e032f4a9ed7c"
+  },
+  {
+    "key": "shell.system_auth_expired",
+    "status": "draft",
+    "text": "Platnost relace vypršela",
+    "source": "sha256:c2128d900a79bbdd09ccd73078df3d68594b889865724f1fbeeeab005da46609"
+  },
+  {
+    "key": "shell.system_sign_in_again",
+    "status": "draft",
+    "text": "Přihlásit se znovu",
+    "source": "sha256:4c7a7a6e41fb426a4407df830677cf8aa486f20ed94f978d59cf2ed39bac8a9f"
+  },
+  {
+    "key": "shell.system_copied",
+    "status": "draft",
+    "text": "Diagnostika byla zkopírována.",
+    "source": "sha256:bd192029f5c7e214a6affbb1d0c83db34c2149e35786d23a820102fc8879fd1e"
+  },
+  {
+    "key": "shell.system_copy_manual",
+    "status": "draft",
+    "text": "Kopírování nebylo dostupné. Vyberte diagnostiku níže a zkopírujte ji ručně.",
+    "source": "sha256:70eb917a8e621cf87955623c8c71ba1b1ab9d0f558c7e8c69f1172f7c719565c"
+  },
+  {
+    "key": "shell.system_api_error",
+    "status": "draft",
+    "text": "Stav systému není dostupný.",
+    "source": "sha256:79a4038155fafd6baa5c2134066725115f431ae4ce1b3c678cb871c7600d7865"
+  },
+  {
+    "key": "shell.system_state_healthy",
+    "status": "draft",
+    "text": "V pořádku",
+    "source": "sha256:8a67c65e4f2977037618397b330286f816374a1b8f067f7da04615fd9a437e92"
+  },
+  {
+    "key": "shell.system_state_checking",
+    "status": "draft",
+    "text": "Kontrola",
+    "source": "sha256:9946be0966e9d6b28230b1c91b6ec11a3b54a6eed6593637875f23d5e85be288"
+  },
+  {
+    "key": "shell.system_state_delayed",
+    "status": "draft",
+    "text": "Zpožděno",
+    "source": "sha256:332d525ed36fdc12e56719e64fc315b684cc80f0d584c82d4acbfcde3217a3c0"
+  },
+  {
+    "key": "shell.system_state_failed",
+    "status": "draft",
+    "text": "Selhalo",
+    "source": "sha256:523723e4a9be94d3d6b940ea3bb0205b6e1baf4364a4b8a84c6474f3af6b62dd"
+  },
+  {
+    "key": "shell.system_state_disabled",
+    "status": "draft",
+    "text": "Vypnuto",
+    "source": "sha256:7a0aa2e1fbb06c91c859158c5dd01d36ba4d6e5ac03d0cc58955e17aa8d1b970"
+  },
+  {
+    "key": "shell.system_state_unknown",
+    "status": "draft",
+    "text": "Neznámé",
+    "source": "sha256:1f5e99b502cf98c9436228c435b6b809bc5428f2e2c56d53242087822f2b1412"
+  },
+  {
+    "key": "shell.worker_label_history",
+    "status": "draft",
+    "text": "Sběr dat z Jellyfin",
+    "source": "sha256:88a5230256bcb317ef391bc752de65b1296396f9fe6fbadcbb81813c8b332a2e"
+  },
+  {
+    "key": "shell.worker_label_jellyseerr",
+    "status": "draft",
+    "text": "Synchronizace Jellyseerr",
+    "source": "sha256:ed1f0316595d506684d314811e55d893afd5e307e0f0332c79564eae96e3616e"
+  },
+  {
+    "key": "shell.worker_label_libraries",
+    "status": "draft",
+    "text": "Aktualizace knihoven",
+    "source": "sha256:33524d0357736165721736038cffcbc1753352a357546b1ea8ba7a67999591f3"
+  },
+  {
+    "key": "shell.worker_label_downloads",
+    "status": "draft",
+    "text": "Sběr dat o stahování",
+    "source": "sha256:527d108109dc1ee67c28a34fb562f5e6c28709968840ecb3d45331a3cc101f06"
+  },
+  {
+    "key": "shell.worker_label_playback_notifications",
+    "status": "draft",
+    "text": "Upozornění na přehrávání",
+    "source": "sha256:b57e3a19155b8eb8933ad4f8e11590c6f737e25ed44cc76d445f2ea73319fcbe"
+  },
+  {
+    "key": "shell.worker_label_request_notifications",
+    "status": "draft",
+    "text": "Upozornění na žádosti",
+    "source": "sha256:2fbe8fbb8dd94272a4dddfaa2e62b82091f820c52f1a85a496f5b414349b3a1f"
+  },
+  {
+    "key": "shell.worker_poll_interval",
+    "status": "draft",
+    "text": "POLL_INTERVAL je 120 sekund nebo více, takže změřená doba sledování nemusí zachytit přehrávání mezi kontrolami. Nastavte méně než 120 sekund.",
+    "source": "sha256:ffa54ae559cc82c6050c2fe3a3a14c418b35515eeda7c1d75f634e94fb10ca43"
+  },
+  {
+    "key": "shell.worker_downloads_off",
+    "status": "draft",
+    "text": "Stahování je v Nastavení vypnuté.",
+    "source": "sha256:2aca8d52b652dd1ef6b60bacb941b89c4914aabee341dc755612d7fa082a3a0c"
+  },
+  {
+    "key": "shell.worker_downloads_disabled",
+    "status": "draft",
+    "text": "Všichni stahovací klienti jsou vypnuti.",
+    "source": "sha256:73b6d6afe1e19e223ff46c98857e3ccf84b0e540bdd63cb361a44fa5a10cf6e7"
+  },
+  {
+    "key": "shell.worker_downloads_some_outdated",
+    "status": "draft",
+    "text": "Někteří stahovací klienti nemají aktuální stav. Podrobnosti najdete ve Stahování.",
+    "source": "sha256:2dea6e6a01de69673feb4968bd6ae010f0c9442511602e5e43dbc2c775ebd5a1"
+  },
+  {
+    "key": "shell.worker_downloads_incomplete",
+    "status": "draft",
+    "text": "Některá aktuální stahování mohou chybět. Podrobnosti najdete ve Stahování.",
+    "source": "sha256:2ae7f184fbdfb1c249e446694d16afa6fb070e8b9b55e1616d01360af2822e15"
+  },
+  {
+    "key": "shell.worker_downloads_healthy",
+    "status": "draft",
+    "text": "Všichni zapnutí stahovací klienti mají aktuální stav.",
+    "source": "sha256:0800d7aa5a46e833fe6a2245fd8f8f6e989f7043d49d710008c493d7f42ec961"
+  },
+  {
+    "key": "shell.worker_downloads_outdated",
+    "status": "draft",
+    "text": "Stahovací klienti nemají aktuální stav. Podrobnosti najdete ve Stahování.",
+    "source": "sha256:a7e119327262fb95cc191319f52b8f086cfefc948c552fbcaea617d3711d23c8"
+  },
+  {
+    "key": "shell.worker_downloads_waiting",
+    "status": "draft",
+    "text": "Čeká se na první aktualizaci stahování. Pokud to trvá déle, zkontrolujte plán sběru dat.",
+    "source": "sha256:2d205b9bbca7be1a8647e1167e1eb737764a20010d9b3d80ba745ef2231b59e1"
+  },
+  {
+    "key": "shell.worker_downloads_read_failed",
+    "status": "draft",
+    "text": "Stav stahování se nepodařilo přečíst z databáze.",
+    "source": "sha256:c8c6cd0e99af9290742b6b406c2c0cdd14217decae9a1bdd3a220eb32d188c67"
+  },
+  {
+    "key": "shell.worker_no_channel",
+    "status": "draft",
+    "text": "Není nastaven žádný kanál upozornění.",
+    "source": "sha256:7b62bd32065e4bca08e4e8cec905656aaef348f37a2933724501bfd85f45f93e"
+  },
+  {
+    "key": "shell.worker_source_disabled",
+    "status": "draft",
+    "text": "Upozornění jsou pro tento zdroj vypnutá.",
+    "source": "sha256:6bad17f34758358caa02cc0dfb37e7763351ffa75b8021eb34737a0eeb5a2da6"
+  },
+  {
+    "key": "shell.worker_no_devices",
+    "status": "draft",
+    "text": "Web Push je nastaven, ale žádná zařízení nejsou přihlášena k odběru.",
+    "source": "sha256:9822f64385aa89a7150fadebf557e8fcfa61779e12e41b0bbe755b7622a94a81"
+  },
+  {
+    "key": "shell.worker_delivery_failed",
+    "status": "draft",
+    "text": "Poslední pokus o doručení selhal. Zkontrolujte nastavené kanály.",
+    "source": "sha256:3a084ad1f642858617e7747af2528df6e841d6dc8e58ba2728879a44a858be33"
+  },
+  {
+    "key": "shell.worker_delivery_stalled",
+    "status": "draft",
+    "text": "Pokus o doručení se zastavil před dokončením. Další spuštění jej může obnovit.",
+    "source": "sha256:38be7f9145de85505e67e120d475ae463aa92a478abb56b600492ab3e5501b46"
+  },
+  {
+    "key": "shell.worker_delivery_waiting",
+    "status": "draft",
+    "text": "Opakované pokusy o doručení čekají na další spuštění.",
+    "source": "sha256:53b3a7058c71690b30713c8af7f83cece41cc57767f438e03f6d7fadf1fb26e9"
+  },
+  {
+    "key": "shell.worker_delivery_healthy",
+    "status": "draft",
+    "text": "Proces upozornění běží. Žádné opakované pokusy o doručení nečekají.",
+    "source": "sha256:f9c5327ac3587e70044ede2f8cdfb1c8a33e25460f5e03a8692e47c21285e5b3"
+  },
+  {
+    "key": "shell.worker_missing_check",
+    "status": "draft",
+    "text": "Zatím nebyla zaznamenána žádná kontrola na pozadí. Pokud to trvá déle, zkontrolujte její plán.",
+    "source": "sha256:9b7a7317cda42d428293e48c9a8fbe9f809ccddd654086680d49f662c9bc7c8b"
+  },
+  {
+    "key": "shell.worker_missing_config",
+    "status": "draft",
+    "text": "Chybí URL služby nebo token API. Zkontrolujte nastavení.",
+    "source": "sha256:0d5d57b9470841de1bb8c0f620d80832dd8574d3c1ef286c2ab483d11ddd66bb"
+  },
+  {
+    "key": "shell.worker_unconfigured",
+    "status": "draft",
+    "text": "Tato služba není nastavena.",
+    "source": "sha256:7d2efaa1f60d6de81d906d49530fcb52a49ed9f6cb90084fc754dd9f37ffe71b"
+  },
+  {
+    "key": "shell.worker_disabled",
+    "status": "draft",
+    "text": "Vestavěné procesy jsou vypnuté. Tuto kontrolu může nadále spouštět externí plán.",
+    "source": "sha256:cacb2768f9c65f49aa3b4a0fb916336619692d903aec2d83f054e951784bd38e"
+  },
+  {
+    "key": "shell.worker_time_inconsistent",
+    "status": "draft",
+    "text": "Zaznamenané časy si odporují. Zkontrolujte hodiny procesu a serveru.",
+    "source": "sha256:ae44a4485195372d3747d199cd13fe4d9000a92dafe34d51a7428b8ce1fe49f5"
+  },
+  {
+    "key": "shell.worker_time_future",
+    "status": "draft",
+    "text": "Zaznamenaný čas je oproti hodinám tohoto serveru v budoucnosti. Zkontrolujte hodiny procesu a serveru.",
+    "source": "sha256:97e65169f16665e677e28f2e29f93d48104a5611c600c5fdebbb00b02c877121"
+  },
+  {
+    "key": "shell.worker_check_delayed",
+    "status": "draft",
+    "text": "Poslední kontrola se nedokončila. Zkontrolujte proces na pozadí.",
+    "source": "sha256:fd3cc0f43ab79c4e75e854db5cb3afe9e4581b558deca3fe4bd6666981238fab"
+  },
+  {
+    "key": "shell.worker_check_running",
+    "status": "draft",
+    "text": "Probíhá kontrola na pozadí.",
+    "source": "sha256:2126a8059a64d51552879242c910aeac66435ee16ef05fe279bfd3bb5e625e57"
+  },
+  {
+    "key": "shell.worker_service_denied",
+    "status": "draft",
+    "text": "Služba odmítla přístup. Zkontrolujte její token API a oprávnění.",
+    "source": "sha256:69b58fce507750da0db282d780675dab17beee7c530191f0e9ac650a7dbd32dc"
+  },
+  {
+    "key": "shell.worker_service_timeout",
+    "status": "draft",
+    "text": "Služba neodpověděla včas. Zkontrolujte připojení a protokoly procesu.",
+    "source": "sha256:f9cfdc3868e002ba65fefd97723fb84f0ee0a58b6876650148dffcb68a8d1760"
+  },
+  {
+    "key": "shell.worker_database_failed",
+    "status": "draft",
+    "text": "Proces nedokončil databázovou operaci. Zkontrolujte databázi a protokoly procesu.",
+    "source": "sha256:bc2394f4d0c18185bc9e2c007e78740455f5d605f187f71d2b686028f41373eb"
+  },
+  {
+    "key": "shell.worker_service_failed",
+    "status": "draft",
+    "text": "Poslední kontrola selhala. Zkontrolujte připojení ke službě a protokoly procesu.",
+    "source": "sha256:b76a3cf42e42156c571981816bd4fb5d068746ab2f8e2189195e21f8136b53d6"
+  },
+  {
+    "key": "shell.worker_no_recent_check",
+    "status": "draft",
+    "text": "Nedávno neproběhla kontrola na pozadí. Zkontrolujte, zda se proces spouští podle plánu.",
+    "source": "sha256:b08b511a522794b160ef81fe4945c772034c1e894256bba9c1925b91d8c3eb1f"
+  },
+  {
+    "key": "shell.worker_capture_deferred",
+    "status": "draft",
+    "text": "Historie byla zaneprázdněná, než kontrola mohla zachytit přehrávání. Další kontrola to zkusí znovu.",
+    "source": "sha256:aa3548ff3b0e575aaddbf61caa6484478b223290bc7821c555d5deb812ce4f5a"
+  },
+  {
+    "key": "shell.worker_drain_deferred",
+    "status": "draft",
+    "text": "Přehrávání bylo zachyceno a čeká na zápis do historie.",
+    "source": "sha256:b396040ad9735be213a0bc9c331bab4beafa22ec9fbe27c4df1453b392315762"
+  },
+  {
+    "key": "shell.worker_classification_deferred",
+    "status": "draft",
+    "text": "Přehrávání bylo zapsáno do historie. Klasifikace znělky byla odložena.",
+    "source": "sha256:ef3df8db4a84d1526132f50e8cb5208b11783f0fba006261d5e7d38e522121cd"
+  },
+  {
+    "key": "shell.worker_history_busy",
+    "status": "draft",
+    "text": "Historie byla během poslední kontroly zaneprázdněná. Další kontrola to zkusí znovu.",
+    "source": "sha256:c67b992e7cc050d27c8afdaa676556645e7f6ecfc1a706678e4936012283272d"
+  },
+  {
+    "key": "shell.worker_collection_healthy",
+    "status": "draft",
+    "text": "Jellyfin byl dostupný a sběr dat se dokončil, i když se nic nepřehrávalo.",
+    "source": "sha256:c6cb8066914af9d147f25c3268fb1194308f6c4ff7e325e41f4006d20bf93d9b"
+  },
+  {
+    "key": "shell.worker_check_healthy",
+    "status": "draft",
+    "text": "Poslední kontrola na pozadí byla úspěšná.",
+    "source": "sha256:a8b562cd75972c863cd7a231f239f284684ef84090dbc973a925ae5c74352052"
+  },
+  {
+    "key": "shell.worker_incomplete_channels",
+    "status": "draft",
+    "text": "Neúplné nebo neplatné nastavení upozornění: {channels}. Doplňte je, nebo je smažte, pokud se nepoužívají.",
+    "source": "sha256:864a1f58ff8aebc9671051cf29c110d2e2207439e2b551e272aba7608a913837"
+  },
+  {
+    "key": "shell.system_retries",
+    "status": "draft",
+    "forms": {
+      "one": "{count} čekající opakování",
+      "few": "{count} čekající opakování",
+      "many": "{count} čekajícího opakování",
+      "other": "{count} čekajících opakování"
+    },
+    "source": "sha256:cd4997270d3369438ca81f1c9eaa1a6f1da0c1ba3743b7827efa3a2ab9c7d4bf"
+  },
+  {
+    "key": "shell.worker_delivery_retry_count",
+    "status": "draft",
+    "forms": {
+      "one": "Probíhá pokus o doručení. Ve frontě je {count} opakování.",
+      "few": "Probíhá pokus o doručení. Ve frontě jsou {count} opakování.",
+      "many": "Probíhá pokus o doručení. Ve frontě je {count} opakování.",
+      "other": "Probíhá pokus o doručení. Ve frontě je {count} opakování."
+    },
+    "source": "sha256:c79ed4199ad475959c406b84078292a46bed91c10e3b981d8f8c5369c53f8b1c"
+  },
+  {
+    "key": "shell.unknown_module",
+    "status": "draft",
+    "text": "Neznámý modul.",
+    "source": "sha256:581b1b37f285f264549066a8d260eefb5be1d12a1d9bf24889a4d3cc57205323"
+  }
+]

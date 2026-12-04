@@ -14,10 +14,10 @@ final class StatisticsMostWatchedFrontendTest extends TestCase
         $this->assertStringContainsString('<details class="most-watched-disclosure" data-most-watched>', $template);
         $this->assertStringContainsString('<summary class="most-watched-summary">', $template);
         $this->assertStringNotContainsString('data-most-watched open', $template);
-        $this->assertStringContainsString('<strong>Most Watched</strong>', $template);
-        $this->assertStringContainsString('<small>Ranked by total plays</small>', $template);
-        $this->assertStringContainsString('<span>TV Shows</span>', $template);
-        $this->assertStringContainsString('<span>Movies</span>', $template);
+        $this->assertStringContainsString("<strong>{{ t('statistics.most_watched') }}</strong>", $template);
+        $this->assertStringContainsString("<small>{{ t('statistics.ranked_plays') }}</small>", $template);
+        $this->assertStringContainsString("<span>{{ t('statistics.tv_shows') }}</span>", $template);
+        $this->assertStringContainsString("<span>{{ t('statistics.movies') }}</span>", $template);
     }
 
     public function testMostWatchedPostersAreDeferredUntilTheDisclosureOpens(): void
