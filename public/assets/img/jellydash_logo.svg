@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256" role="img" aria-labelledby="drifting-glide-title">
+  <title id="drifting-glide-title">Jellydash jellyfish, smooth drift</title>
+  <defs>
+    <linearGradient id="glide-bell" x1="5%" y1="8%" x2="95%" y2="78%">
+      <stop stop-color="#dfbefa"/>
+      <stop offset=".44" stop-color="#c5c6fc"/>
+      <stop offset="1" stop-color="#8ee3fc"/>
+    </linearGradient>
+    <linearGradient id="glide-rim" x1="0%" y1="20%" x2="97%" y2="55%">
+      <stop stop-color="#9987e8"/>
+      <stop offset=".52" stop-color="#90b3f5"/>
+      <stop offset="1" stop-color="#58cbed"/>
+    </linearGradient>
+    <linearGradient id="glide-far-arm" x2="1" y2="1">
+      <stop stop-color="#8e8adf"/>
+      <stop offset="1" stop-color="#9daef0"/>
+    </linearGradient>
+    <linearGradient id="glide-middle-arm" x1="80%" y1="0%" x2="25%" y2="100%">
+      <stop stop-color="#8da5ed"/>
+      <stop offset=".54" stop-color="#a8befa"/>
+      <stop offset="1" stop-color="#bcccfb"/>
+    </linearGradient>
+    <linearGradient id="glide-near-arm" x1="36%" y1="0%" x2="65%" y2="100%">
+      <stop stop-color="#6ebeea"/>
+      <stop offset="1" stop-color="#93e1fa"/>
+    </linearGradient>
+    <linearGradient id="glide-wave-arm" x1="20%" y1="0%" x2="95%" y2="90%">
+      <stop stop-color="#6f9edb"/>
+      <stop offset="1" stop-color="#82d8ef"/>
+    </linearGradient>
+    <radialGradient id="glide-cheek">
+      <stop stop-color="#bf85d9" stop-opacity=".54"/>
+      <stop offset="1" stop-color="#bf85d9" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <g id="four-trailing-tentacles">
+    <path id="back-left" fill="url(#glide-far-arm)" d="M77 134 C77 157 55 172 29 172
+      C16 172 16 188 29 191 C61 198 94 174 106 140 Z"/>
+    <path id="small-wave" fill="url(#glide-wave-arm)" d="M179 129
+      C186 149 190 166 206 174
+      C221 182 239 174 242 159
+      C244 150 239 144 233 145
+      C227 146 228 154 222 156
+      C216 158 213 149 211 140
+      C209 131 207 125 202 118 Z"/>
+    <path id="long-trailer" fill="url(#glide-middle-arm)" d="M112 139 C111 171 84 198 49 207
+      C35 211 38 228 53 228 C99 227 142 184 147 142 Z"/>
+    <path id="front-curl" fill="url(#glide-near-arm)" d="M150 133 C167 165 147 198 126 217
+      C115 227 126 242 139 234 C172 214 197 167 181 126 Z"/>
+  </g>
+  <g id="bell-and-face" transform="rotate(-12 139 99)">
+    <path id="lower-bell" fill="url(#glide-rim)" d="M51 111
+      C48 132 58 147 79 151
+      C96 154 102 163 120 163
+      C138 163 147 156 164 156
+      C182 156 193 159 210 152
+      C226 145 234 131 231 115
+      C225 81 60 71 51 111 Z"/>
+    <path id="dome" fill="url(#glide-bell)" d="M48 113
+      C48 69 84 26 134 23
+      C185 20 227 57 234 105
+      C237 125 228 137 209 139
+      C183 142 165 130 138 130
+      C108 130 91 142 68 139
+      C55 137 48 129 48 113 Z"/>
+    <path id="crown-glint" fill="#fff" opacity=".38" d="M77 77
+      C83 60 97 45 115 38
+      C121 36 123 40 118 43
+      C103 51 91 63 81 78
+      C78 82 75 82 77 77 Z"/>
+    <g id="blush" fill="url(#glide-cheek)">
+      <ellipse cx="106" cy="106" rx="14" ry="8"/>
+      <ellipse cx="194" cy="102" rx="13" ry="7"/>
+    </g>
+    <g id="expression" fill="none" stroke="#333365" stroke-width="5.8" stroke-linecap="round">
+      <path d="M105 95 C108 86 117 84 122 92"/>
+      <path d="M172 91 C175 82 184 81 189 89"/>
+      <path d="M137 99 C142 106 151 106 157 97"/>
+    </g>
+  </g>
+</svg>

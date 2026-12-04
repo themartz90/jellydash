@@ -8,10 +8,9 @@
     <title>{{ document_title ? document_title ~ ' | Jellydash' : 'Jellydash' }}</title>
 
     {# Favicons + installable web-app icons #}
-    <link rel="icon" type="image/x-icon" sizes="16x16" href="/favicon_16.ico">
-    <link rel="icon" type="image/x-icon" sizes="32x32" href="/favicon_32.ico">
-    <link rel="icon" type="image/x-icon" sizes="48x48" href="/favicon_48.ico">
-    <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+    <link rel="icon" href="/favicon.ico?v=3" sizes="16x16 32x32 48x48">
+    <link rel="icon" href="/assets/img/jellydash_logo.svg" type="image/svg+xml" sizes="any">
+    <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png?v=3">
     <link rel="manifest" href="/site.webmanifest" crossorigin="use-credentials">
     <meta name="theme-color" content="#0a0910">
     <meta name="mobile-web-app-capable" content="yes">
@@ -46,7 +45,7 @@
         </button>
         <a class="mobile-brand" href="/now-playing" aria-label="Jellydash">
             <span class="brand-mark" aria-hidden="true">
-                <img src="/assets/img/jellydash_logo.png" alt="">
+                <img src="/assets/img/jellydash_logo.svg" alt="">
             </span>
             <strong>Jellydash</strong>
         </a>

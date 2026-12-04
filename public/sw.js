@@ -36,9 +36,9 @@ self.addEventListener('push', (event) => {
     const title = data.title || 'Jellydash';
     const options = {
         body: data.body || '',
-        icon: '/assets/img/icon-192.png',
+        icon: '/assets/img/icon-192.png?v=3',
         // Android masks this small status-bar image, so it needs transparency.
-        badge: '/assets/img/notification-badge.png?v=1',
+        badge: '/assets/img/notification-badge.png?v=2',
         tag: data.tag || 'jellydash',
         data: { url: data.url || '/now-playing' },
     };

@@ -28,4 +28,4 @@ To add Jellyseerr, create an API key under **Settings > General > API Key** in J
 
 For notification channels or a MariaDB setup, see the [main Jellydash README](https://github.com/themartz90/jellydash#readme). Ask for help in [Jellydash Discussions](https://github.com/themartz90/jellydash/discussions).
 
-The Jellydash mascot is based on a [jellyfish icon](https://www.flaticon.com/free-icon/jellyfish_2977310) by Magnific from [Flaticon](https://www.flaticon.com), modified for this project. The code is MIT licensed; the mascot artwork is covered by its separate Flaticon license.
+The previous Jellydash mascot, used in earlier releases, is based on a [jellyfish icon](https://www.flaticon.com/free-icon/jellyfish_2977310) by Magnific from [Flaticon](https://www.flaticon.com), modified for this project. The code is MIT licensed; the previous mascot artwork is covered by its separate Flaticon license.

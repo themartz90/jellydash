@@ -53,7 +53,7 @@ final class IconSystemTest extends TestCase
         $badgePath = ROOT_DIR . '/public/assets/img/notification-badge.png';
 
         $this->assertIsString($serviceWorker);
-        $this->assertStringContainsString("badge: '/assets/img/notification-badge.png?v=1'", $serviceWorker);
+        $this->assertStringContainsString("badge: '/assets/img/notification-badge.png?v=2'", $serviceWorker);
         $this->assertStringNotContainsString("badge: '/assets/img/icon-192.png'", $serviceWorker);
         $this->assertFileExists($badgePath);
 

@@ -7,7 +7,7 @@
   <Privileged>false</Privileged>
   <Icon>https://raw.githubusercontent.com/themartz90/jellydash/main/public/assets/img/icon-512.png</Icon>
   <WebUI>http://[IP]:[PORT:80]</WebUI>
-  <Overview>A Jellyfin dashboard for current streams, play history, statistics, and optional notifications. This template runs Jellydash with SQLite. The mascot is based on an icon by Magnific from Flaticon.</Overview>
+  <Overview>A Jellyfin dashboard for current streams, play history, statistics, and optional notifications. This template runs Jellydash with SQLite. Older screenshots show the previous mascot, based on an icon by Magnific from Flaticon.</Overview>
   <Category>MediaApp:Other</Category>
   <Requires>Jellyfin server and API key</Requires>
   <Support>https://github.com/themartz90/jellydash/discussions</Support>

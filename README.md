@@ -35,6 +35,8 @@ The project is still young and under active development.
 
 ## Screenshots
 
+The viewing activity is fictional. Movie and TV artwork comes from [TMDB](https://www.themoviedb.org).
+
 | Now Playing, actively streaming | Now Playing, all quiet |
 | --- | --- |
 | ![Now Playing with two active streams](docs/assets/now-playing-active.png) | ![Now Playing with no active streams](docs/assets/now-playing-idle.png) |
@@ -47,17 +49,15 @@ The project is still young and under active development.
 | --- | --- |
 | ![Trending](docs/assets/statistics-trending.png) | ![Statistics](docs/assets/statistics-overview.png) |
 
-![Downloads with active transfers, a waiting queue and recent activity](docs/assets/downloads.png)
-
-*Downloads with sample activity using Blender Open Movie titles.*
+![Downloads with a processing job and two waiting jobs](docs/assets/downloads.png)
 
 <p align="center">
-  <img src="docs/assets/mobile-idle.png" width="270" alt="Jellydash idle view on Android">
+  <img src="docs/assets/mobile-idle.png" width="270" alt="Jellydash idle view on a phone">
   &nbsp;&nbsp;
-  <img src="docs/assets/mobile-playing.png" width="270" alt="Jellydash active stream view on Android">
+  <img src="docs/assets/mobile-playing.png" width="270" alt="Jellydash active stream view on a phone">
 </p>
 <p align="center">
-  <sub>Installed as an app on Android, actively streaming or all quiet</sub>
+  <sub>Now Playing on a phone, idle and streaming</sub>
 </p>
 
 <details>
@@ -442,7 +442,7 @@ Jellydash is free and always will be. If you enjoy it and want to support its de
 
 ## Credits
 
-The Jellydash mascot is based on a [jellyfish icon](https://www.flaticon.com/free-icon/jellyfish_2977310) by Magnific from [Flaticon](https://www.flaticon.com), modified for this project.
+The previous Jellydash mascot, used in earlier releases, is based on a [jellyfish icon](https://www.flaticon.com/free-icon/jellyfish_2977310) by Magnific from [Flaticon](https://www.flaticon.com), modified for this project.
 
 Interface icons come from [Tabler Icons](https://tabler.io/icons), used under its [MIT license](THIRD_PARTY_NOTICES.md).
 
