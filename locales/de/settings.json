@@ -808,5 +808,11 @@
       "status": "draft",
       "text": "Bei Übersetzungen helfen",
       "source": "sha256:d2a4dda2b422202fcc2a149531767e95faba545c82112e289275de630d44a052"
+  },
+  {
+      "key": "settings.language_discussion",
+      "status": "draft",
+      "text": "Diskussion zu Sprachen",
+      "source": "sha256:4a1a2d5a1331f178e53fc1bdd457693408965b6acc6f18a6b3a1ff887a1241c5"
   }
 ]

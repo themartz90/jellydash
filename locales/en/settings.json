@@ -680,5 +680,11 @@
     "params": {},
     "text": "Help with translations",
     "note": "Settings link for requesting a language, suggesting wording or volunteering to check a translation."
+  },
+  {
+    "key": "settings.language_discussion",
+    "params": {},
+    "text": "Language discussion",
+    "note": "Settings link to the public GitHub discussion for language requests and wording suggestions."
   }
 ]

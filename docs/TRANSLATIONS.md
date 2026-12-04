@@ -1,6 +1,6 @@
 # Translating Jellydash
 
-You can ask for Jellydash in your language, suggest a better word or help check a screen you use. A comment in your own language is enough. I’ll take care of the files. [Ask about a language on GitHub](https://github.com/themartz90/jellydash/discussions/categories/general-discussions)
+You can ask for Jellydash in your language, suggest a better word or help check a screen you use. A comment in your own language is enough. I’ll take care of the files. [Jellydash language requests and translation feedback](https://github.com/themartz90/jellydash/discussions/40)
 
 **Missing your language?** Tell me its name and, if it matters for the wording, which regional variety you use. A request on its own is welcome. If you’d also like to try a draft, mention a screen you know well.
 
