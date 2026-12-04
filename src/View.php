@@ -19,7 +19,7 @@ use Twig\TwigFunction;
  */
 class View
 {
-    public const ASSET_REVISION = '20261204-language-picker';
+    public const ASSET_REVISION = '20261204-i18n';
 
     private Environment $twig;
     private Translator $translator;
@@ -36,7 +36,7 @@ class View
 
         $this->twig = new Environment($loader, [
             // No compiled cache in debug/dev (always fresh); file cache in production.
-            'cache' => Config::isDebug() ? false : CACHE_DIR,
+            'cache' => Config::isDebug() ? false : CACHE_DIR . '/twig/' . hash('sha256', self::version() . "\0" . self::ASSET_REVISION),
             'auto_reload' => Config::isDebug(),
             'debug' => Config::isDebug(),
         ]);

@@ -127,9 +127,9 @@
 {% endblock %}
 
 {% block page_scripts %}
-    {% if downloads_configured %}<script src="/assets/js/download-indicator.js?v={{ asset_revision }}-compact-widget-1-cs-pilot-1"></script>{% endif %}
-    <script src="/assets/js/now-playing.js?v={{ asset_revision }}-cs-pilot-2"></script>
+    {% if downloads_configured %}<script src="/assets/js/download-indicator.js?v={{ asset_revision }}"></script>{% endif %}
+    <script src="/assets/js/now-playing.js?v={{ asset_revision }}"></script>
     {% if show_recently_added %}
-        <script src="/assets/js/recently-added.js?v={{ asset_revision }}-cs-pilot-2"></script>
+        <script src="/assets/js/recently-added.js?v={{ asset_revision }}"></script>
     {% endif %}
 {% endblock %}

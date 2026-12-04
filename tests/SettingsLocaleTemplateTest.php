@@ -26,7 +26,7 @@ final class SettingsLocaleTemplateTest extends TestCase
         $translator = new Translator($catalog, 'fr', 'UTC');
         $loader = new \Twig\Loader\ChainLoader([
             new \Twig\Loader\ArrayLoader(['_shell.twig' => <<<'TWIG'
-                {% include '_language_picker.twig' with {language_return_page: 'settings'} %}
+                {% include '_sidebar.twig' %}
                 {% block dashboard_content %}{% endblock %}
                 TWIG]),
             new FilesystemLoader(TEMPLATES_DIR),
@@ -50,7 +50,8 @@ final class SettingsLocaleTemplateTest extends TestCase
             self::assertSame(0, (int) $xpath->evaluate('count(//form[ancestor::form])'));
             self::assertSame(1, (int) $xpath->evaluate('count(' . $row . ')'));
             self::assertSame($translator->text('settings.general'), $xpath->evaluate('string(//*[@id="settings-general-title"])'));
-            self::assertSame(1, (int) $xpath->evaluate('count(//*[@id="language-settings"])'));
+            self::assertSame(0, (int) $xpath->evaluate('count(//aside[@id="dashboard-sidebar"]//form[@action="?req=language"])'));
+            self::assertSame(0, (int) $xpath->evaluate('count(//*[@id="language-settings"])'));
             self::assertSame((int) $canManageGlobal, (int) $xpath->evaluate('count(//form[@id="settings-form"])'));
             self::assertSame('fixture-csrf', $xpath->evaluate('string(' . $personal . '/input[@name="csrf_token"]/@value)'));
             self::assertSame('settings', $xpath->evaluate('string(' . $personal . '/input[@name="return_page"]/@value)'));
@@ -66,12 +67,7 @@ final class SettingsLocaleTemplateTest extends TestCase
             foreach ($xpath->query($row . '/details/div/button[@type="submit" and @name="language" and @form="settings-language-form"]') as $button) {
                 $choices[] = $button->getAttribute('value');
             }
-            $sidebar = [];
-            foreach ($xpath->query('//*[@id="language-settings"]/option') as $option) {
-                $sidebar[] = $option->getAttribute('value');
-            }
             self::assertSame(array_keys($translator->selectableLocales()), $choices);
-            self::assertSame($choices, $sidebar);
             foreach (['en' => 'us', 'cs' => 'cz', 'de' => 'de', 'fr' => 'fr', 'qaa' => null] as $locale => $flag) {
                 $option = $row . '//button[@name="language" and @value="' . $locale . '"]';
                 self::assertSame($translator->selectableLocales()[$locale], $xpath->evaluate('string(' . $option . '/span[@lang="' . $locale . '"])'));

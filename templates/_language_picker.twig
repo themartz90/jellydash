@@ -25,7 +25,6 @@
     <form class="language-picker" action="?req=language" method="post">
         <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
         <input type="hidden" name="return_page" value="{{ language_return_page }}">
-        {% if layout.language_query|default('') %}<input type="hidden" name="return_query" value="{{ layout.language_query }}">{% endif %}
         {% if language_return_page == 'login' and seerr_request is not null %}<input type="hidden" name="seerr_request" value="{{ seerr_request }}">{% endif %}
         <label for="language-{{ language_return_page }}">{{ t('navigation.language') }}</label>
         <div class="language-picker-controls">

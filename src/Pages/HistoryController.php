@@ -51,7 +51,6 @@ final class HistoryController extends Controller
                 'title' => 'History',
                 'title_key' => 'history.title',
                 'page' => 'history',
-                'language_query' => (string) (parse_url($this->historyUrl($filters, $page), PHP_URL_QUERY) ?? ''),
             ]),
             'groups' => $this->groups($rows),
             'summary' => $summary,

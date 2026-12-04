@@ -143,7 +143,7 @@ final class RouterTest extends TestCase
         $this->assertStringContainsString('data-import-history-dialog', $output);
         $this->assertStringContainsString('id="import-history"', $output);
         $this->assertStringContainsString('/assets/js/history-library-upgrade.js?v=' . View::ASSET_REVISION, $output);
-        $this->assertStringContainsString('/assets/js/release-highlights.js?v=20260822-history-upgrade', $output);
+        $this->assertStringContainsString('/assets/js/release-highlights.js?v=' . View::ASSET_REVISION, $output);
         $this->assertStringContainsString('/assets/js/history-import.js?v=' . View::ASSET_REVISION, $output);
         $this->assertSame(200, http_response_code());
     }

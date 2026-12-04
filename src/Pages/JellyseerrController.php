@@ -93,7 +93,6 @@ final class JellyseerrController extends Controller
         $this->render('jellyseerr/index', [
             'layout' => $this->layout([
                 'title' => 'Seerr', 'page' => 'jellyseerr', 'hide_footer' => true, 'header_class' => 'seerr-header',
-                'language_query' => (string) parse_url($this->url($filter, $page, RequestLink::id($_GET['request'] ?? null)), PHP_URL_QUERY),
             ]),
             'configured' => $configured,
             'queue_url' => $this->url($filter, $page),

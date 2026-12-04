@@ -167,11 +167,6 @@
         </button>
     </div>
 
-    {% set language_return_page = layout.language_return_page|default(active_page) %}
-    {% if language_return_page in ['now-playing', 'settings', 'history', 'libraries', 'statistics', 'statistics-recap', 'server-activity', 'jellyseerr', 'downloads'] %}
-        {% include '_language_picker.twig' with {language_return_page: language_return_page} %}
-    {% endif %}
-
     {% if layout.user %}
         <form class="logout-form" action="?auth=logout" method="post">
             <input type="hidden" name="csrf_token" value="{{ csrf_token }}">

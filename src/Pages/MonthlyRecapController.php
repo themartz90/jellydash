@@ -23,8 +23,6 @@ final class MonthlyRecapController extends Controller
                 'title' => 'Monthly recap',
                 'title_key' => 'recap.title',
                 'page' => 'statistics',
-                'language_return_page' => 'statistics-recap',
-                'language_query' => http_build_query(['month' => $data['recap']['month'], 'viewer' => $data['viewer']]),
                 'hide_footer' => true,
             ]),
         ]));

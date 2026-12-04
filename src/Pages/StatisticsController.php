@@ -26,7 +26,6 @@ final class StatisticsController extends Controller
                 'title' => 'Statistics',
                 'title_key' => 'statistics.title',
                 'page' => 'statistics',
-                'language_query' => http_build_query(['range' => $range]),
                 'hide_footer' => true,
             ]),
             'stats' => $stats,

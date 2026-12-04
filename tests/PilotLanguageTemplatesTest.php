@@ -40,20 +40,33 @@ final class PilotLanguageTemplatesTest extends TestCase
         self::assertSame(2, substr_count($html, '</form>'));
     }
 
-    public function testSidebarChooserDoesNotRedirectOtherScreens(): void
+    public function testSidebarKeepsNavigationAndControlsWithoutALanguagePicker(): void
     {
         $base = ['ui_locale' => 'en', 'ui_language_choice_available' => true,
             'ui_language_choices' => ['en' => 'English', 'cs' => 'Čeština'], 'csrf_token' => 'token',
             'server_label' => '', 'app_version' => 'test', 'module_nav' => [],
-            'layout' => ['page' => 'history', 'language_query' => 'range=30&p=2'], 'streams' => [[], []]];
-        $history = $this->twig()->render('_sidebar.twig', $base);
-        self::assertStringContainsString('name="return_page" value="history"', $history);
-        self::assertStringContainsString('name="return_query" value="range=30&amp;p=2"', $history);
-        $base['layout']['page'] = 'now-playing';
-        $pilot = $this->twig()->render('_sidebar.twig', $base);
-        self::assertStringContainsString('name="return_page" value="now-playing"', $pilot);
-        self::assertStringContainsString('name="csrf_token" value="token"', $pilot);
-        self::assertStringContainsString('data-nav-count>2</span>', $pilot);
+            'downloads_configured' => true, 'seerr_enabled' => true, 'push_enabled' => true,
+            'push_enrollment_allowed' => true, 'vapid_public_key' => 'fixture', 'streams' => [[], []]];
+        $twig = $this->twig();
+        foreach (['now-playing', 'settings', 'history', 'libraries', 'statistics', 'statistics-recap', 'server-activity', 'jellyseerr', 'downloads', 'module-example'] as $page) {
+            $sidebar = $twig->render('_sidebar.twig', $base + [
+                'layout' => ['page' => $page, 'user' => ['name' => 'Fixture'], 'language_query' => 'range=30&p=2'],
+            ]);
+            self::assertStringNotContainsString('action="?req=language"', $sidebar, $page);
+            self::assertStringNotContainsString('name="language"', $sidebar, $page);
+            self::assertStringContainsString('href="/settings"', $sidebar);
+            self::assertStringContainsString('href="/downloads"', $sidebar);
+            self::assertStringContainsString('href="/jellyseerr"', $sidebar);
+            self::assertStringContainsString('data-nav-count>2</span>', $sidebar);
+            self::assertStringContainsString('data-update-status', $sidebar);
+            self::assertStringContainsString('data-push-toggle', $sidebar);
+            self::assertStringContainsString('action="?auth=logout"', $sidebar);
+            self::assertStringContainsString('name="csrf_token" value="token"', $sidebar);
+        }
+
+        $anonymous = $twig->render('_sidebar.twig', $base + ['layout' => ['page' => 'settings']]);
+        self::assertStringNotContainsString('action="?req=language"', $anonymous);
+        self::assertStringNotContainsString('action="?auth=logout"', $anonymous);
     }
     public function testCzechCatalogRendersLoginAndKeepsUnknownErrorsEscaped(): void
     {

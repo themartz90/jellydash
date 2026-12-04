@@ -1,6 +1,5 @@
 {% extends "_shell.twig" %}
-{% set recap_asset_revision = asset_revision ~ '-20261201-recap-i18n-1' %}
-{% block page_styles %}<link rel="stylesheet" href="/assets/css/recap.css?v={{ recap_asset_revision }}">{% endblock %}
+{% block page_styles %}<link rel="stylesheet" href="/assets/css/recap.css?v={{ asset_revision }}">{% endblock %}
 {% block dashboard_header %}
     <div class="header-copy">
         <h1>{{ t('recap.title') }}</h1><p>{{ t('recap.subtitle') }}</p>
@@ -127,4 +126,4 @@
     ]) %}
     {% include "_i18n_bootstrap.twig" with {i18n_keys: keys} only %}
 {% endblock %}
-{% block page_scripts %}<script src="/assets/js/recap.js?v={{ recap_asset_revision }}"></script><script src="/assets/js/recap-export.js?v={{ recap_asset_revision }}-compact-stats-1"></script>{% endblock %}
+{% block page_scripts %}<script src="/assets/js/recap.js?v={{ asset_revision }}"></script><script src="/assets/js/recap-export.js?v={{ asset_revision }}"></script>{% endblock %}

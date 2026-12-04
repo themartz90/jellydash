@@ -78,6 +78,7 @@ final class DockerPackagingTest extends TestCase
             'Thumbs.db',
             'project.iml',
             'docker-compose.override.yml',
+            'report.md',
             'composer.phar',
             'phpunit.xml',
             'phpstan.neon',

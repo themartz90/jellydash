@@ -221,7 +221,7 @@ docker compose -f docker-compose.yml -f docker-compose.build.yml up -d --build
 
 Updating then means `git pull` and running the same command again. For a source-built SQLite install, replace `docker-compose.yml` with `docker-compose.sqlite.yml`.
 
-Choose your language in **Settings → General → Language**. The selector lists languages alphabetically by their own names. You can also switch on the sign-in screen or in the sidebar. Jellydash remembers the choice in that browser. Media titles, server logs and messages sent to external notification channels keep their original wording.
+Choose your language in **Settings → General → Language** or on the sign-in screen. The selector lists languages alphabetically by their own names. Jellydash remembers the choice in that browser. Media titles, server logs and messages sent to external notification channels keep their original wording.
 
 To start new browsers in another language, set `APP_DEFAULT_LANGUAGE=cs` in `.env`. The available codes are `cs` (Čeština), `de` (Deutsch), `en` (English) and `fr` (Français). With Docker Compose, recreate the app container to apply the change. If you maintain your own Compose file, pass the variable to the app container. English is the default when the setting is empty or unsupported. Anyone who has already chosen a language keeps that choice.
 

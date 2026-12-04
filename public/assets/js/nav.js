@@ -112,21 +112,6 @@
         }
     });
 
-    sidebar.addEventListener('submit', function (event) {
-        const form = event.target;
-        if (!form.matches('.language-picker')) return;
-        const page = form.elements.return_page?.value;
-        if (!['server-activity', 'jellyseerr'].includes(page) || window.location.pathname !== '/' + page) return;
-        let query = form.elements.return_query;
-        if (!query) {
-            query = document.createElement('input');
-            query.type = 'hidden';
-            query.name = 'return_query';
-            form.appendChild(query);
-        }
-        query.value = window.location.search.slice(1);
-    });
-
     document.addEventListener('focusin', function (event) {
         const dialog = event.target.closest('dialog[open]');
         if (dialog && (!lastFocusedElement || !dialog.contains(lastFocusedElement))) {

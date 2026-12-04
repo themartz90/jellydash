@@ -24,6 +24,7 @@
 /HTML
 /landing
 /dev-router.php
+/report.md
 /docker-compose.override.yml
 /PlaybackReportingBackup-*.tsv
 /composer.phar

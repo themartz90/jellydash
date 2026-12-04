@@ -62,7 +62,7 @@ final class SettingsTemplateTest extends TestCase
         $this->assertStringContainsString('id="settings-form"', $template);
         $this->assertStringContainsString('data-settings-dirty-bar hidden', $template);
         $this->assertStringContainsString('form="settings-form"', $template);
-        $this->assertStringContainsString('settings-dirty.js?v=20260818', $template);
+        $this->assertStringContainsString('settings-dirty.js?v={{ asset_revision }}', $template);
         $this->assertStringContainsString("form.addEventListener('change', sync)", $script);
         $this->assertStringContainsString("window.addEventListener('beforeunload'", $script);
         $this->assertStringContainsString('.settings-dirty-bar[hidden]', $stylesheet);
