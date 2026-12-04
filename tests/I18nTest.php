@@ -294,6 +294,8 @@ final class I18nTest extends TestCase
                 self::assertTrue(proc_get_status($worker)['running']);
             }
         } finally {
+            // Workers can inherit the lock descriptor on POSIX.
+            flock($lock, LOCK_UN);
             fclose($lock);
             $results = [];
             foreach ($workers as [$worker, $errors]) {
