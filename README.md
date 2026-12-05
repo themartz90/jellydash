@@ -13,6 +13,12 @@
   <a href="https://jellydash.madebymartz.com">jellydash.madebymartz.com</a>
 </p>
 
+<p align="center">
+  <img src="public/assets/img/languages/us.svg" width="16" alt="">&nbsp;English &thinsp;<img src="public/assets/img/languages/cz.svg" width="16" alt="">&nbsp;Čeština &thinsp;<img src="public/assets/img/languages/de.svg" width="16" alt="">&nbsp;Deutsch &thinsp;<img src="public/assets/img/languages/fr.svg" width="16" alt="">&nbsp;Français
+  <br>
+  <sub>4 languages available · <a href="docs/TRANSLATIONS.md">Translation guide</a> · <a href="https://github.com/themartz90/jellydash/discussions/40">Translation discussion</a></sub>
+</p>
+
 ---
 
 ## What is Jellydash?
