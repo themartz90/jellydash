@@ -81,6 +81,7 @@ final class DockerPackagingTest extends TestCase
             'report.md',
             'composer.phar',
             'phpunit.xml',
+            'phpunit.xml.dist',
             'phpstan.neon',
             '.php-cs-fixer.dist.php',
             'AGENTS.md',

@@ -14,6 +14,7 @@
 /.gitignore
 /AGENTS.md
 /phpunit.xml
+/phpunit.xml.dist
 /phpstan.neon
 /phpstan-bootstrap.php
 /tests
