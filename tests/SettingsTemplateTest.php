@@ -120,4 +120,27 @@ final class SettingsTemplateTest extends TestCase
         $this->assertStringContainsString('.settings-layout > .settings-import .settings-import-sources', $stylesheet);
         $this->assertStringContainsString('grid-template-columns: 1fr;', $stylesheet);
     }
+
+    public function testSettingsNavigationLinksToVisibleSectionsWithoutBreakingAnchors(): void
+    {
+        $template = file_get_contents(TEMPLATES_DIR . '/settings/index.twig');
+        $nav = file_get_contents(TEMPLATES_DIR . '/settings/_navigation.twig');
+        $stylesheet = file_get_contents(ROOT_DIR . '/public/assets/css/dashboard.css');
+
+        $this->assertIsString($template);
+        $this->assertIsString($nav);
+        $this->assertIsString($stylesheet);
+        $this->assertStringContainsString("include 'settings/_navigation.twig'", $template);
+        $this->assertStringContainsString('id="settings-downloads"', $template);
+        $this->assertStringContainsString('id="settings-general"', $template);
+        $this->assertStringContainsString('id="settings-seerr"', $template);
+        $this->assertStringContainsString('id="settings-exclusions"', $template);
+        $this->assertStringContainsString('id="system-status"', $template);
+        $this->assertStringContainsString('id="import-history"', $template);
+        $this->assertStringContainsString('settings-nav.js?v={{ asset_revision }}', $template);
+        $this->assertStringContainsString('class="settings-section-nav"', $nav);
+        $this->assertStringContainsString('data-settings-nav', $nav);
+        $this->assertStringContainsString('.settings-section-nav {', $stylesheet);
+        $this->assertStringContainsString('overflow-x: auto;', $stylesheet);
+    }
 }

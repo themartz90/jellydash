@@ -26,6 +26,8 @@
             <div class="settings-saved" role="status">{{ t('settings.saved') }}</div>
         {% endif %}
 
+        {% include 'settings/_navigation.twig' %}
+
         {% if ui_language_choice_available %}
             <form id="settings-language-form" action="?req=language" method="post" hidden>
                 <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
@@ -37,7 +39,7 @@
             <form class="settings-form" id="settings-form" action="?req=settings" method="post" data-settings-form>
         <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
 
-        <section class="settings-card downloads-settings-card" aria-labelledby="downloads-settings-title">
+        <section class="settings-card downloads-settings-card" id="settings-downloads" aria-labelledby="downloads-settings-title">
             <header class="settings-card-head">
                 <span class="settings-card-mark" aria-hidden="true">
                     <svg viewBox="0 0 24 24" focusable="false"><path d="M12 3v12m-5 -5l5 5l5 -5M4 16v4h16v-4"></path></svg>
@@ -66,7 +68,7 @@
             {% endif %}
 
         {% if can_manage_global or ui_language_choice_available %}
-        <section class="settings-card" aria-labelledby="settings-general-title">
+        <section class="settings-card" id="settings-general" aria-labelledby="settings-general-title">
             <header class="settings-card-head">
                 <span class="settings-card-mark" aria-hidden="true">
                     <svg class="icon-filled" viewBox="0 0 24 24" focusable="false"><path d="M14.647 4.081a.724 .724 0 0 0 1.08 .448c2.439 -1.485 5.23 1.305 3.745 3.744a.724 .724 0 0 0 .447 1.08c2.775 .673 2.775 4.62 0 5.294a.724 .724 0 0 0 -.448 1.08c1.485 2.439 -1.305 5.23 -3.744 3.745a.724 .724 0 0 0 -1.08 .447c-.673 2.775 -4.62 2.775 -5.294 0a.724 .724 0 0 0 -1.08 -.448c-2.439 1.485 -5.23 -1.305 -3.745 -3.744a.724 .724 0 0 0 -.447 -1.08c-2.775 -.673 -2.775 -4.62 0 -5.294a.724 .724 0 0 0 .448 -1.08c-1.485 -2.439 1.305 -5.23 3.744 -3.745a.722 .722 0 0 0 1.08 -.447c.673 -2.775 4.62 -2.775 5.294 0zm-2.647 4.919a3 3 0 1 0 0 6a3 3 0 0 0 0 -6"></path></svg>
@@ -105,7 +107,7 @@
 
         {% if can_manage_global %}
         {% if seerr_configured %}
-        <section class="settings-card" aria-labelledby="seerr-settings-title">
+        <section class="settings-card" id="settings-seerr" aria-labelledby="seerr-settings-title">
             <header class="settings-card-head">
                 <span class="settings-card-mark" aria-hidden="true">
                     <svg viewBox="0 0 24 24" focusable="false"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"></path></svg>
@@ -147,7 +149,7 @@
         </section>
         {% endif %}
 
-        <section class="settings-card">
+        <section class="settings-card" id="settings-exclusions">
             <header class="settings-card-head">
                 <span class="settings-card-mark" aria-hidden="true">
                     <svg class="icon-filled" viewBox="0 0 24 24" focusable="false"><path d="M12 2a10 10 0 1 1 -7.071 2.929a10 10 0 0 1 7.071 -2.929zm0 2a8 8 0 0 0 -5.657 13.657l11.314 -11.314a7.963 7.963 0 0 0 -5.657 -2.343zm7.071 3.757l-11.314 11.314a8 8 0 0 0 11.314 -11.314z"></path></svg>
@@ -482,6 +484,7 @@
 {% endblock %}
 
 {% block page_scripts %}
+    <script src="/assets/js/settings-nav.js?v={{ asset_revision }}"></script>
     {% include "downloads/_dialogs.twig" %}
     <script src="/assets/js/downloads.js?v={{ asset_revision }}"></script>
     {% if can_manage_global %}

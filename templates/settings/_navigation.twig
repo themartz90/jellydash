@@ -1,0 +1,34 @@
+{% set nav_sections = [] %}
+{% if can_manage_global %}
+    {% set nav_sections = nav_sections|merge([{id: 'settings-downloads', label: t('settings.downloads')}]) %}
+{% endif %}
+{% if can_manage_global or ui_language_choice_available %}
+    {% set nav_sections = nav_sections|merge([{id: 'settings-general', label: t('settings.general')}]) %}
+{% endif %}
+{% if can_manage_global and seerr_configured %}
+    {% set nav_sections = nav_sections|merge([{id: 'settings-seerr', label: 'Seerr'}]) %}
+{% endif %}
+{% if can_manage_global %}
+    {% set nav_sections = nav_sections|merge([
+        {id: 'settings-exclusions', label: t('settings.exclusions')},
+        {id: 'artwork-recovery', label: t('settings.posters')},
+    ]) %}
+    {% if movie_recovery_allowed|default(false) %}
+        {% set nav_sections = nav_sections|merge([{id: 'movie-recovery', label: t('settings.movie_replacements')}]) %}
+    {% endif %}
+{% endif %}
+{% set nav_sections = nav_sections|merge([{id: 'system-status', label: t('settings.system_status')}]) %}
+{% if can_manage_push %}
+    {% set nav_sections = nav_sections|merge([{id: 'notification-devices', label: t('settings.devices')}]) %}
+{% endif %}
+{% if can_manage_global %}
+    {% set nav_sections = nav_sections|merge([{id: 'import-history', label: t('history.import_section')}]) %}
+{% endif %}
+
+{% if nav_sections|length > 1 %}
+<nav class="settings-section-nav" aria-label="{{ t('settings.title') }}" data-settings-nav>
+    {% for section in nav_sections %}
+        <a href="#{{ section.id }}"{{ loop.first ? ' aria-current="location"' : '' }}>{{ section.label }}</a>
+    {% endfor %}
+</nav>
+{% endif %}

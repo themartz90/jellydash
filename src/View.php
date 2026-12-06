@@ -19,7 +19,7 @@ use Twig\TwigFunction;
  */
 class View
 {
-    public const ASSET_REVISION = '20261204-language-discussion';
+    public const ASSET_REVISION = '20261206-settings-nav';
 
     private Environment $twig;
     private Translator $translator;
