@@ -95,8 +95,11 @@ final class SettingsTemplateTest extends TestCase
         $this->assertStringContainsString("AppSettings::get('ignore_users')", $controller);
         $this->assertStringContainsString("Config::get('IGNORE_USERS', '')", $controller);
         $this->assertStringContainsString('users(true)', $controller);
-        $this->assertStringContainsString("AppSettings::set('ignore_users', \$csv(\$monitoringIgnore, 'monitoring_ignore_extra'))", $request);
+        $this->assertStringContainsString("AppSettings::set('ignore_users', ExclusionList::storedValue(", $request);
+        $this->assertStringContainsString("ExclusionList::fromForm(\$monitoringIgnore, (string) (\$_POST['monitoring_ignore_extra'] ?? ''))", $request);
         $this->assertStringContainsString('IGNORE_USERS=', $environment);
+        $this->assertStringNotContainsString("requestIs('upload')", $request);
+        $this->assertFileDoesNotExist(ROOT_DIR . '/src/Upload.php');
     }
 
     public function testSettingsUseOneResponsiveWorkspace(): void

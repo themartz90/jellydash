@@ -6,6 +6,7 @@ use Mk\Framework\AppSettings;
 use Mk\Framework\Authorization;
 use Mk\Framework\Config;
 use Mk\Framework\Csrf;
+use Mk\Framework\ExclusionList;
 use Mk\Framework\I18n\LocalePreference;
 use Mk\Framework\Jellyseerr\JellyseerrClient;
 use Mk\Framework\Jellyseerr\RequestLink;
@@ -14,7 +15,6 @@ use Mk\Framework\Pager;
 use Mk\Framework\Pages\LoginController;
 use Mk\Framework\Push\NotificationLibraryExclusions;
 use Mk\Framework\Requests;
-use Mk\Framework\Upload;
 use Mk\Framework\View;
 
 {
@@ -73,27 +73,6 @@ use Mk\Framework\View;
         exit;
     }
 
-    // UPLOAD ----------------------------------------------------------------------------------------------------------
-    if ($requests->requestIs('upload') && $isPost) {
-        Csrf::check($translator);
-
-        $auth_class = new Authorization();
-        if (!$auth_class->can(Authorization::CAPABILITY_MANAGE_GLOBAL)) {
-            $reject(403, 'shell.forbidden', 'Forbidden');
-        }
-
-        $upload = new Upload();
-        $upload->uploadImage('photo', 'img');
-
-        if ($upload->getResult()) {
-            // Get filename
-            $filename = $upload->getFileName();
-        } else {
-            // Get exception - debug
-            // error
-        }
-    }
-
     // SETTINGS --------------------------------------------------------------------------------------------------------
     if ($requests->requestIs('settings') && $isPost) {
         Csrf::check($translator);
@@ -137,23 +116,6 @@ use Mk\Framework\View;
             }
         }
 
-        $csv = static function (array $checked, string $extraField): string {
-            $extra = array_filter(array_map(
-                static fn (string $s): string => trim($s, " \t\n\r\0\x0B\"'"),
-                explode(',', (string) ($_POST[$extraField] ?? ''))
-            ), static fn (string $s): bool => $s !== '');
-
-            $values = [];
-            foreach ([...$checked, ...$extra] as $value) {
-                $value = trim((string) $value);
-                if ($value !== '' && mb_strlen($value) <= 128 && !isset($values[mb_strtolower($value)])) {
-                    $values[mb_strtolower($value)] = $value;
-                }
-            }
-
-            return implode(',', array_values($values));
-        };
-
         $exclude = is_array($_POST['trending_exclude'] ?? null) ? $_POST['trending_exclude'] : [];
         $ignore = is_array($_POST['push_ignore'] ?? null) ? $_POST['push_ignore'] : [];
         $ignoreLibraries = is_array($_POST['push_ignore_library'] ?? null) ? $_POST['push_ignore_library'] : [];
@@ -171,12 +133,18 @@ use Mk\Framework\View;
         if ($seerrFileRemoval !== null) {
             AppSettings::set(AppSettings::seerrFileRemovalKey($authEnabled), $seerrFileRemoval);
         }
-        \Mk\Framework\AppSettings::set('trending_exclude_libraries', $csv($exclude, 'trending_exclude_extra'));
-        \Mk\Framework\AppSettings::set('push_ignore_users', $csv($ignore, 'push_ignore_extra'));
+        \Mk\Framework\AppSettings::set('trending_exclude_libraries', ExclusionList::storedValue(
+            ExclusionList::fromForm($exclude, (string) ($_POST['trending_exclude_extra'] ?? ''))
+        ));
+        \Mk\Framework\AppSettings::set('push_ignore_users', ExclusionList::storedValue(
+            ExclusionList::fromForm($ignore, (string) ($_POST['push_ignore_extra'] ?? ''))
+        ));
         \Mk\Framework\AppSettings::set('push_ignore_libraries', NotificationLibraryExclusions::storedValue(
             NotificationLibraryExclusions::fromForm($ignoreLibraries, (string) ($_POST['push_ignore_library_extra'] ?? ''))
         ));
-        \Mk\Framework\AppSettings::set('ignore_users', $csv($monitoringIgnore, 'monitoring_ignore_extra'));
+        \Mk\Framework\AppSettings::set('ignore_users', ExclusionList::storedValue(
+            ExclusionList::fromForm($monitoringIgnore, (string) ($_POST['monitoring_ignore_extra'] ?? ''))
+        ));
         if ($minimumViewingSeconds !== null) {
             \Mk\Framework\AppSettings::set('minimum_viewing_seconds', (string) $minimumViewingSeconds);
         }

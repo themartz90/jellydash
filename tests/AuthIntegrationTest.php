@@ -69,6 +69,57 @@ final class AuthIntegrationTest extends TestCase
         $this->assertFalse($auth->hasRole(Authorization::ROLE_OWNER));
     }
 
+    public function testSetUserRoleReturnsTrueWhenAssigningCurrentRoleAndFalseForMissingUser(): void
+    {
+        $this->assertTrue($this->db->setUserRole(self::USERNAME, Authorization::ROLE_ADMIN));
+        $this->assertTrue($this->db->setUserRole('  ' . strtoupper(self::USERNAME) . '  ', Authorization::ROLE_ADMIN));
+        $this->assertTrue($this->db->setUserRole(self::USERNAME, Authorization::ROLE_USER));
+        $this->assertSame(Authorization::ROLE_USER, (int) $this->db->getUser($this->userId)['role']);
+        $this->assertFalse($this->db->setUserRole('phpunit_nonexistent_user', Authorization::ROLE_USER));
+    }
+
+    public function testConsolePushVapidWorksWithoutDatabaseAndUserListEnsuresAuthSchema(): void
+    {
+        $unreachableDb = [
+            'DB_DRIVER' => 'mysqli',
+            'DB_HOST' => '127.0.0.1',
+            'DB_PORT' => '1',
+            'DB_NAME' => 'unreachable_db',
+            'DB_USER' => 'nobody',
+            'DB_PASS' => 'invalid',
+        ];
+        $usage = $this->runConsole([], $unreachableDb);
+        $this->assertSame(0, $usage['exitCode'], $usage['error']);
+        $this->assertStringContainsString('MK Framework console', $usage['output']);
+
+        $vapid = $this->runConsole(['push:vapid'], $unreachableDb);
+        $canGenerateEcKey = @openssl_pkey_new([
+            'curve_name' => 'prime256v1',
+            'private_key_type' => OPENSSL_KEYTYPE_EC,
+        ]) !== false;
+        if ($canGenerateEcKey) {
+            $this->assertSame(0, $vapid['exitCode'], $vapid['error']);
+            $this->assertStringContainsString('VAPID_PUBLIC_KEY=', $vapid['output']);
+            $this->assertStringContainsString('VAPID_PRIVATE_KEY=', $vapid['output']);
+        } else {
+            // Reached OpenSSL key generation without attempting a DB connection.
+            $this->assertStringContainsString('Unable to create the key', $vapid['error']);
+        }
+
+        $sqlitePath = tempnam(sys_get_temp_dir(), 'jellydash-user-list-');
+        $this->assertNotFalse($sqlitePath);
+        try {
+            $list = $this->runConsole(['user:list'], [
+                'DB_DRIVER' => 'sqlite3',
+                'DB_NAME' => $sqlitePath,
+            ]);
+            $this->assertSame(0, $list['exitCode'], $list['error']);
+            $this->assertSame('', trim($list['output']));
+        } finally {
+            @unlink($sqlitePath);
+        }
+    }
+
     public function testPasswordResetRevokesOrdinarySessionsAndKeepsOtherUsersValid(): void
     {
         $otherId = $this->db->addAuthUser(self::USER_USERNAME, self::PASSWORD, 'Other', Authorization::ROLE_USER);

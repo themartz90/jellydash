@@ -182,7 +182,9 @@ final class PushSubscriptionRepository
             $selection->where('user_id = %i', $userId);
         }
         $rows = $selection->orderBy('id DESC')->fetchAll();
-        $owners = $this->usersById();
+        $owners = $rows !== [] && ($authEnabled || $this->platform->tableExists('users'))
+            ? $this->usersById()
+            : [];
         $devices = [];
         foreach ($rows as $row) {
             $ownerId = $row['user_id'] !== null ? (int) $row['user_id'] : null;
@@ -381,7 +383,7 @@ final class PushSubscriptionRepository
 
     private function isEligibleAccount(?int $userId): bool
     {
-        if ($userId === null || $userId < 1) {
+        if ($userId === null || $userId < 1 || !$this->platform->tableExists('users')) {
             return false;
         }
         $role = $this->db->select('role')->from('users')->where('id = %i', $userId)->fetchSingle();
@@ -392,6 +394,9 @@ final class PushSubscriptionRepository
     /** @return array<int, true> */
     private function eligibleUserIds(): array
     {
+        if (!$this->platform->tableExists('users')) {
+            return [];
+        }
         $ids = [];
         foreach ($this->db->select('id, role')->from('users')->fetchAll() as $user) {
             $role = (int) $user['role'];
@@ -406,6 +411,9 @@ final class PushSubscriptionRepository
     /** @return array<int, array{name: string, role: int}> */
     private function usersById(): array
     {
+        if (!$this->platform->tableExists('users')) {
+            return [];
+        }
         $users = [];
         foreach ($this->db->select('id, name, role')->from('users')->fetchAll() as $user) {
             $users[(int) $user['id']] = ['name' => (string) $user['name'], 'role' => (int) $user['role']];

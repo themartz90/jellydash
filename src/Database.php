@@ -280,11 +280,21 @@ class Database
             throw new \InvalidArgumentException('Role must be between 1 and 4.');
         }
 
-        $this->dibi->update('users', ['role' => $role])
+        $userId = $this->dibi->select('id')
+            ->from('users')
             ->where('username = %s', trim(strtolower($username)))
+            ->limit(1)
+            ->fetchSingle();
+
+        if ($userId === null || $userId === false) {
+            return false;
+        }
+
+        $this->dibi->update('users', ['role' => $role])
+            ->where('id = %i', (int) $userId)
             ->execute();
 
-        return $this->dibi->getAffectedRows() > 0;
+        return true;
     }
 
     public function getUser($id): ?array

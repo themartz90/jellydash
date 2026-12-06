@@ -6,6 +6,7 @@ namespace Mk\Framework\Jellyfin;
 
 use Mk\Framework\AppSettings;
 use Mk\Framework\Config;
+use Mk\Framework\ExclusionList;
 
 final class PlaybackStatisticsService
 {
@@ -269,6 +270,24 @@ final class PlaybackStatisticsService
      */
     private function groupTitles(array $rows): array
     {
+        $seriesLibraries = [];
+        $episodeLibraries = [];
+        foreach ($rows as $row) {
+            $library = trim((string) ($row['library'] ?? ''));
+            if ((string) ($row['item_type'] ?? '') !== 'Episode'
+                || $library === '' || trim((string) ($row['library_resolved_at'] ?? '')) === '') {
+                continue;
+            }
+            $series = (string) ($row['series_name'] ?? '');
+            $id = ThemePlaybackExclusions::canonicalItemId(trim((string) ($row['resolved_item_id'] ?? $row['item_id'] ?? '')));
+            if ($series !== '') {
+                $seriesLibraries[$series][$library] = $library;
+            }
+            if ($id !== '') {
+                $episodeLibraries[$id][$library] = $library;
+            }
+        }
+
         /** @var array<string, array<string, mixed>> $groups */
         $groups = [];
 
@@ -282,13 +301,23 @@ final class PlaybackStatisticsService
             }
 
             $series = (string) ($row['series_name'] ?? '');
-            $name = (string) ($row['item_name'] ?? '');
+            $name = trim((string) ($row['item_name'] ?? ''));
             $isEpisode = $type === 'Episode' && $series !== '';
             $title = $isEpisode ? $series : ($name !== '' ? $name : 'Unknown title');
             $itemId = trim((string) ($row['resolved_item_id'] ?? $row['item_id'] ?? ''));
             $library = trim((string) ($row['library'] ?? ''));
             $resolvedAt = trim((string) ($row['library_resolved_at'] ?? ''));
             $libraryConfirmed = $library !== '' && $resolvedAt !== '';
+            if ($isEpisode && !$libraryConfirmed) {
+                // Adopt a confirmed library only when it uniquely identifies one
+                // library. Same-named shows in different libraries stay separate.
+                $canonicalId = ThemePlaybackExclusions::canonicalItemId($itemId);
+                $candidates = $episodeLibraries[$canonicalId] ?? $seriesLibraries[$series] ?? [];
+                if (count($candidates) === 1) {
+                    $library = array_values($candidates)[0];
+                    $libraryConfirmed = true;
+                }
+            }
             if ($isEpisode) {
                 $libraryKey = $libraryConfirmed ? $library . ':' : '';
                 $key = 'series:' . $libraryKey . $series;
@@ -313,6 +342,9 @@ final class PlaybackStatisticsService
                     'library' => '',
                     'libraryConfirmed' => false,
                 ];
+            } elseif (!$isEpisode && (bool) $groups[$key]['missingTitle'] && $name !== '') {
+                $groups[$key]['title'] = $name;
+                $groups[$key]['missingTitle'] = false;
             }
 
             $groups[$key]['plays']++;
@@ -329,10 +361,8 @@ final class PlaybackStatisticsService
                 $groups[$key]['latest'] = $startedAt;
                 $groups[$key]['itemId'] = $itemId;
                 $groups[$key]['type'] = $type;
-                $library = trim((string) ($row['library'] ?? ''));
-                $resolvedAt = trim((string) ($row['library_resolved_at'] ?? ''));
                 $groups[$key]['library'] = $library;
-                $groups[$key]['libraryConfirmed'] = $library !== '' && $resolvedAt !== '';
+                $groups[$key]['libraryConfirmed'] = $libraryConfirmed;
             }
         }
 
@@ -528,16 +558,11 @@ final class PlaybackStatisticsService
         // legacy TRENDING_EXCLUDE_LIBRARIES env var.
         $raw = AppSettings::get('trending_exclude_libraries')
             ?? (string) Config::get('TRENDING_EXCLUDE_LIBRARIES', '');
-        if (trim($raw) === '') {
-            return [];
-        }
 
-        // Strip surrounding quotes too; Docker Compose can pass a quoted .env
-        // value through to the container with the quotes intact.
-        return array_values(array_filter(array_map(
-            static fn (string $name): string => mb_strtolower(trim($name, " \t\n\r\0\x0B\"'")),
-            explode(',', $raw)
-        )));
+        return array_map(
+            static fn (string $name): string => mb_strtolower($name, 'UTF-8'),
+            ExclusionList::parse($raw),
+        );
     }
 
     private function cacheContextFingerprint(): string

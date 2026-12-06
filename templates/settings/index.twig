@@ -177,7 +177,7 @@
             {% else %}
                 <label class="settings-field">
                     <span>{{ t('settings.excluded_users') }}</span>
-                    <input type="text" name="monitoring_ignore_extra" value="{{ monitoring_ignored_users|join(', ') }}" placeholder="{{ t('settings.private_profile_example') }}">
+                    <input type="text" name="monitoring_ignore_extra" value="{{ monitoring_ignored_users_csv }}" placeholder="{{ t('settings.private_profile_example') }}">
                 </label>
             {% endif %}
             <small class="settings-note">{{ t('settings.monitoring_warning') }}</small>
@@ -212,7 +212,7 @@
             {% else %}
                 <label class="settings-field">
                     <span>{{ t('settings.ignored_users') }}</span>
-                    <input type="text" name="push_ignore_extra" value="{{ ignored_users|join(', ') }}" placeholder="{{ t('settings.own_user_example') }}">
+                    <input type="text" name="push_ignore_extra" value="{{ ignored_users_csv }}" placeholder="{{ t('settings.own_user_example') }}">
                 </label>
             {% endif %}
                 <p class="settings-note">{{ t('settings.ignored_libraries_help') }}</p>
@@ -260,7 +260,7 @@
             {% else %}
                 <label class="settings-field">
                     <span>{{ t('settings.excluded_libraries') }}</span>
-                    <input type="text" name="trending_exclude_extra" value="{{ excluded|join(', ') }}" placeholder="{{ t('settings.home_videos_example') }}">
+                    <input type="text" name="trending_exclude_extra" value="{{ excluded_csv }}" placeholder="{{ t('settings.home_videos_example') }}">
                     <small>{{ t('settings.libraries_manual') }}</small>
                 </label>
             {% endif %}

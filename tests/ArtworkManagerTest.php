@@ -76,4 +76,49 @@ final class ArtworkManagerTest extends TestCase
             }
         }
     }
+
+    public function testStatusGroupsCaseSensitivelyUnderOnlyFullGroupBy(): void
+    {
+        $database = Container::db();
+        $dibi = $database->getDibi();
+        $isSqlite = $database->getPlatform()->isSqlite();
+        $previousMode = $isSqlite ? null : (string) $dibi->query('SELECT @@SESSION.sql_mode')->fetchSingle();
+        $base = 'https://manager-strict-' . bin2hex(random_bytes(8)) . '.invalid';
+        $repository = new ArtworkRepository($database, ThemePlaybackExclusions::serverKey($base));
+        $repository->anchor('server-strict');
+        foreach ([
+            ['id' => 'strict-1', 'title' => 'Alien', 'library' => 'Movies'],
+            ['id' => 'strict-2', 'title' => 'alien', 'library' => 'Movies'],
+            ['id' => 'strict-3', 'title' => 'Alien', 'library' => 'movies'],
+        ] as $row) {
+            $repository->remember([
+                'item_id' => $row['id'],
+                'item_type' => 'Movie',
+                'title' => $row['title'],
+                'series_name' => '',
+                'library' => $row['library'],
+                'poster_id' => null,
+                'observed_at' => 0,
+                'evidence' => 'legacy',
+                'status' => 'review',
+                'next_attempt' => 0,
+            ]);
+        }
+
+        try {
+            if (!$isSqlite) {
+                $dibi->query("SET SESSION sql_mode = CONCAT(@@SESSION.sql_mode, ',ONLY_FULL_GROUP_BY')");
+            }
+            $manager = new ArtworkManager($database, new JellyfinClient($base, 'synthetic', true), $repository);
+            $status = $manager->status();
+            self::assertCount(3, $status['groups']);
+        } finally {
+            if ($previousMode !== null) {
+                $dibi->query('SET SESSION sql_mode = %s', $previousMode);
+            }
+            foreach (['artwork_images', 'artwork_posters', 'artwork_items', 'artwork_sources'] as $table) {
+                $dibi->delete($table)->where('source_key = %s', $repository->scope)->execute();
+            }
+        }
+    }
 }

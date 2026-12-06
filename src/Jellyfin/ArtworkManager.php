@@ -28,10 +28,11 @@ final class ArtworkManager
         $db = $this->database->getDibi();
         $scope = $this->repository->scope;
         $title = "CASE WHEN item_type = 'Episode' AND series_name <> '' THEN series_name ELSE title END";
-        $grouping = $this->database->getPlatform()->isSqlite()
-            ? 'item_type, group_title COLLATE BINARY, library COLLATE BINARY' : 'item_type, BINARY group_title, BINARY library';
-        $groupSql = 'SELECT item_type, ' . $title . ' AS group_title, library, COUNT(*) AS total FROM artwork_items '
-            . 'WHERE source_key = %s AND status = %s GROUP BY ' . $grouping;
+        $collate = $this->database->getPlatform()->isSqlite() ? 'COLLATE BINARY' : 'COLLATE utf8mb4_bin';
+        $groupSql = 'SELECT item_type, group_title, library, COUNT(*) AS total FROM ('
+            . 'SELECT item_type, (' . $title . ') ' . $collate . ' AS group_title, library ' . $collate . ' AS library '
+            . 'FROM artwork_items WHERE source_key = %s AND status = %s'
+            . ') review_items GROUP BY item_type, group_title, library';
         $groupCount = (int) $db->query('SELECT COUNT(*) FROM (' . $groupSql . ') grouped', $scope, 'review')->fetchSingle();
         $posterCount = (int) $db->select('COUNT(*)')->from('artwork_posters')->where('source_key = %s', $scope)->fetchSingle();
         $pages = max(1, (int) ceil(max($groupCount, $posterCount) / 10));
@@ -44,11 +45,14 @@ final class ArtworkManager
             10,
             ($page - 1) * 10
         )->fetchAll() as $group) {
-            $exactTitle = $this->database->getPlatform()->isSqlite() ? '(' . $title . ') COLLATE BINARY = %s' : 'BINARY (' . $title . ') = %s';
-            $exactLibrary = $this->database->getPlatform()->isSqlite() ? 'library COLLATE BINARY = %s' : 'BINARY library = %s';
+            $exactTitle = '(' . $title . ') ' . $collate . ' = %s';
+            $exactLibrary = 'library ' . $collate . ' = %s';
             $items = array_map(static fn (\Dibi\Row $row): array => $row->toArray(), $db->select('*')->from('artwork_items')
                 ->where('source_key = %s AND status = %s AND item_type = %s', $scope, 'review', $group['item_type'])
                 ->where($exactTitle, $group['group_title'])->where($exactLibrary, $group['library'])->orderBy('item_id')->limit(100)->fetchAll());
+            if ($items === []) {
+                continue;
+            }
             $groups[] = ['title' => (string) $group['group_title'], 'library' => (string) $group['library'],
                 'kind' => (string) $group['item_type'], 'count' => (int) $group['total'],
                 'ids' => array_map(static fn (array $item): string => (string) $item['item_id'], $items),

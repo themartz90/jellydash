@@ -33,10 +33,10 @@ $command = $argv[1] ?? '';
 
 try {
     Config::bool('AUTH_ENABLED', false);
-    $db = Container::db();
 
     switch ($command) {
         case 'user:add':
+            $db = Container::db();
             $db->ensureAuthSchema();
             $username = isset($argv[2]) ? trim(strtolower($argv[2])) : null;
             $password = $argv[3] ?? null;
@@ -74,6 +74,7 @@ try {
                 exit(1);
             }
 
+            $db = Container::db();
             $db->ensureAuthSchema();
             $exists = false;
             foreach ($db->getDibi()->select('username')->from('users')->fetchAll() as $account) {
@@ -98,6 +99,7 @@ try {
             break;
 
         case 'user:password':
+            $db = Container::db();
             $username = $argv[2] ?? null;
             $password = $argv[3] ?? null;
 
@@ -111,6 +113,7 @@ try {
             break;
 
         case 'user:role':
+            $db = Container::db();
             $username = $argv[2] ?? null;
             $role = isset($argv[3]) ? (int) $argv[3] : 0;
             if (!$username || !Authorization::isValidRole($role)) {
@@ -122,6 +125,8 @@ try {
             break;
 
         case 'user:list':
+            $db = Container::db();
+            $db->ensureAuthSchema();
             $rows = $db->getDibi()->select('id, username, name, role')->from('users')->fetchAll();
             foreach ($rows as $u) {
                 echo "#{$u['id']}\t{$u['username']}\t{$u['name']}\t(role {$u['role']})\n";
@@ -190,6 +195,7 @@ try {
             break;
 
         case 'artwork:expire':
+            $db = Container::db();
             $removed = (new Jellyfin\ArtworkRepository($db))->purgeExpiredExternal(time());
             Jellyfin\ExternalPosterCache::expire();
             echo "Expired external poster records: {$removed}\n";
@@ -276,6 +282,7 @@ try {
             break;
 
         case 'push:devices':
+            $db = Container::db();
             $devices = (new Push\PushSubscriptionRepository($db))->devices(
                 null,
                 true,
@@ -293,6 +300,7 @@ try {
             break;
 
         case 'push:revoke':
+            $db = Container::db();
             $deviceId = isset($argv[2]) ? (int) $argv[2] : 0;
             if ($deviceId < 1) {
                 exit("Usage: php bin/console.php push:revoke <device-id>\n");
@@ -323,6 +331,7 @@ try {
                 || array_diff($flags, ['--apply', '--confirm-same-movie']) !== []) {
                 throw new \InvalidArgumentException('Usage: php bin/console.php history:replace-movie <old-id> <current-id> [--apply --confirm-same-movie]');
             }
+            $db = Container::db();
             $service = new Jellyfin\MovieReplacementService($db);
             $apply = in_array('--apply', $flags, true);
             $preview = $apply
@@ -340,6 +349,7 @@ try {
             if ($oldId === '' || array_diff($flags, ['--apply']) !== []) {
                 throw new \InvalidArgumentException('Usage: php bin/console.php history:unlink-movie <old-id> [--apply]');
             }
+            $db = Container::db();
             $result = (new Jellyfin\MovieReplacementService($db))->unlink($oldId, in_array('--apply', $flags, true));
             echo json_encode($result, JSON_THROW_ON_ERROR | JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES) . "\n";
             echo $result['applied'] ? "Replacement mapping removed if present.\n" : "Preview only. Repeat with --apply to remove this mapping.\n";
@@ -363,6 +373,7 @@ try {
             }
             $destination = $directory . DIRECTORY_SEPARATOR . basename($requestedPath);
 
+            $db = Container::db();
             echo "Copying MariaDB into a new SQLite database. The MariaDB source will not be changed.\n";
             $counts = (new Migration\MariaDbToSqliteMigrator($db))->migrate($destination);
             foreach ($counts as $table => $count) {
@@ -374,13 +385,14 @@ try {
         case 'trending:debug':
             // Diagnose why a library is / isn't excluded from the Trending strip.
             $range = $argv[2] ?? 'week';
-            $raw = (string) Config::get('TRENDING_EXCLUDE_LIBRARIES', '');
+            $raw = AppSettings::get('trending_exclude_libraries')
+                ?? (string) Config::get('TRENDING_EXCLUDE_LIBRARIES', '');
             echo "TRENDING_EXCLUDE_LIBRARIES raw value: [{$raw}]\n";
 
-            $names = array_values(array_filter(array_map(
-                static fn (string $s): string => mb_strtolower(trim($s, " \t\n\r\0\x0B\"'")),
-                explode(',', $raw)
-            )));
+            $names = array_map(
+                static fn (string $s): string => mb_strtolower($s, 'UTF-8'),
+                ExclusionList::parse($raw),
+            );
             echo 'parsed exclude names: ' . (implode(' | ', $names) ?: '(none)') . "\n";
 
             $client = new Jellyfin\JellyfinClient();

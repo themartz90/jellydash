@@ -415,6 +415,85 @@ final class RequestSyncServiceTest extends TestCase
         });
     }
 
+    public function testOverlongMetadataAndRequesterStringsAreTruncatedOnWrite(): void
+    {
+        $longTitle = str_repeat('é', 260);
+        $longPosterPath = '/' . str_repeat('p', 260) . '.jpg';
+        $longRequester = str_repeat('ü', 140);
+
+        $request = $this->requests(950, 950)[0];
+        $request['requestedBy'] = ['displayName' => $longRequester];
+
+        $client = new FakePagedJellyseerrClient([0 => [$request]]);
+        $client->movieOverrides[10950] = [
+            'title' => $longTitle,
+            'releaseDate' => '2026-01-01',
+            'posterPath' => $longPosterPath,
+        ];
+
+        $this->assertSame(1, (new RequestSyncService($client, $this->repository))->sync());
+
+        $row = $this->repository->latest()[0];
+        $this->assertSame(mb_substr($longTitle, 0, 255, 'UTF-8'), (string) $row['title']);
+        $this->assertSame(mb_substr($longPosterPath, 0, 255, 'UTF-8'), (string) $row['poster_path']);
+        $this->assertSame(mb_substr($longRequester, 0, 128, 'UTF-8'), (string) $row['requested_by']);
+
+        $this->repository->insert([
+            'request_id' => 951,
+            'media_type' => 'movie',
+            'tmdb_id' => 10951,
+            'title' => $longTitle,
+            'year' => '2026',
+            'poster_path' => $longPosterPath,
+            'requested_by' => $longRequester,
+            'request_status' => 1,
+            'media_status' => 2,
+            'is_4k' => 0,
+            'season_count' => null,
+            'requested_at' => '2026-09-08 12:00:00',
+            'notified' => 1,
+            'created_at' => '2026-09-08 12:00:00',
+        ]);
+        $inserted = $this->database->getDibi()->select('title, poster_path, requested_by')
+            ->from('seerr_requests')->where('request_id = %i', 951)->fetch();
+        $this->assertNotFalse($inserted);
+        $this->assertSame(255, mb_strlen((string) $inserted['title'], 'UTF-8'));
+        $this->assertSame(255, mb_strlen((string) $inserted['poster_path'], 'UTF-8'));
+        $this->assertSame(128, mb_strlen((string) $inserted['requested_by'], 'UTF-8'));
+
+        $this->repository->insert([
+            'request_id' => 952,
+            'media_type' => 'movie',
+            'tmdb_id' => 10952,
+            'title' => 'Unknown title',
+            'year' => null,
+            'poster_path' => null,
+            'metadata_pending' => 1,
+            'metadata_attempts' => 1,
+            'metadata_retry_at_epoch' => 100,
+            'requested_by' => null,
+            'request_status' => 1,
+            'media_status' => 2,
+            'is_4k' => 0,
+            'season_count' => null,
+            'requested_at' => '2026-09-08 12:00:00',
+            'notified' => 1,
+            'created_at' => '2026-09-08 12:00:00',
+        ]);
+        $pending = $this->repository->pendingMetadata(5, 200)[0];
+        $this->repository->finishMetadataAttempt($pending, [
+            'title' => $longTitle,
+            'year' => '2026',
+            'posterPath' => $longPosterPath,
+        ], 200);
+        $repaired = $this->database->getDibi()->select('title, poster_path, metadata_pending')
+            ->from('seerr_requests')->where('request_id = %i', 952)->fetch();
+        $this->assertNotFalse($repaired);
+        $this->assertSame(0, (int) $repaired['metadata_pending']);
+        $this->assertSame(mb_substr($longTitle, 0, 255, 'UTF-8'), (string) $repaired['title']);
+        $this->assertSame(mb_substr($longPosterPath, 0, 255, 'UTF-8'), (string) $repaired['poster_path']);
+    }
+
     private function withTimezoneEnvironment(?string $appTimezone, ?string $dockerTimezone, callable $assertion): void
     {
         $originalTimezone = date_default_timezone_get();
@@ -532,6 +611,8 @@ final class FakePagedJellyseerrClient extends JellyseerrClient
     public array $requestedSkips = [];
     public bool $failDetails = false;
     public int $detailCalls = 0;
+    /** @var array<int, array<string, mixed>> */
+    public array $movieOverrides = [];
 
     /** @param array<int, array<int, array<string, mixed>>> $pages */
     public function __construct(public array $pages, private ?int $failingSkip = null)
@@ -573,6 +654,6 @@ final class FakePagedJellyseerrClient extends JellyseerrClient
         if ($this->failDetails) {
             throw new RuntimeException('Synthetic detail lookup failure.');
         }
-        return ['title' => 'Movie ' . $tmdbId, 'releaseDate' => '2026-01-01', 'posterPath' => '/' . $tmdbId . '.jpg'];
+        return $this->movieOverrides[$tmdbId] ?? ['title' => 'Movie ' . $tmdbId, 'releaseDate' => '2026-01-01', 'posterPath' => '/' . $tmdbId . '.jpg'];
     }
 }

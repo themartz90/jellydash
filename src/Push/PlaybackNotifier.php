@@ -6,6 +6,7 @@ namespace Mk\Framework\Push;
 
 use Mk\Framework\AppSettings;
 use Mk\Framework\Config;
+use Mk\Framework\ExclusionList;
 use Mk\Framework\Health\WorkerMonitor;
 use Mk\Framework\Jellyfin\PlayHistoryRepository;
 use Mk\Framework\Notifications\ClaimedNotificationDelivery;
@@ -120,10 +121,7 @@ final class PlaybackNotifier
         $raw = AppSettings::get('push_ignore_users')
             ?? (string) Config::get('PUSH_IGNORE_USERS', '');
 
-        return array_values(array_filter(array_map(
-            static fn (string $s): string => trim($s, " \t\n\r\0\x0B\"'"),
-            explode(',', $raw)
-        ), static fn (string $s): bool => $s !== ''));
+        return ExclusionList::parse($raw);
     }
 
     /**

@@ -3,8 +3,11 @@
 declare(strict_types=1);
 
 use Mk\Framework\AppSettings;
+use Mk\Framework\ExclusionList;
 use Mk\Framework\Jellyfin\MonitoringExclusions;
+use Mk\Framework\Jellyfin\MonthlyRecapService;
 use Mk\Framework\Jellyfin\PlaybackStatisticsService;
+use Mk\Framework\Push\PlaybackNotifier;
 use PHPUnit\Framework\TestCase;
 
 final class MonitoringExclusionsTest extends TestCase
@@ -53,6 +56,44 @@ final class MonitoringExclusionsTest extends TestCase
         } finally {
             AppSettings::set('ignore_users', $previous);
             putenv($environment === false ? 'IGNORE_USERS' : 'IGNORE_USERS=' . $environment);
+        }
+    }
+
+    public function testExclusionListsPreserveNamesContainingCommasAcrossSettingsAndConsumers(): void
+    {
+        $names = ExclusionList::fromForm(['Movies, 4K', 'Doe, Jane'], 'Kids,"Docs, Nature"');
+        self::assertSame(['Movies, 4K', 'Doe, Jane', 'Kids', 'Docs, Nature'], $names);
+        self::assertSame(
+            $names,
+            ExclusionList::fromForm([], ExclusionList::csvFieldValue($names)),
+        );
+        self::assertSame($names, ExclusionList::parse(ExclusionList::storedValue($names)));
+        self::assertSame(['Legacy One', 'Legacy Two'], ExclusionList::parse('Legacy One, Legacy Two'));
+        self::assertSame(['[BracketUser]'], ExclusionList::parse('[BracketUser]'));
+
+        $previousIgnore = AppSettings::get('ignore_users');
+        $previousPushIgnore = AppSettings::get('push_ignore_users');
+        $previousTrending = AppSettings::get('trending_exclude_libraries');
+        try {
+            AppSettings::set('ignore_users', ExclusionList::storedValue(['Doe, Jane', 'Admin']));
+            $monitoring = new MonitoringExclusions();
+            self::assertTrue($monitoring->excludes('doe, jane'));
+            self::assertFalse($monitoring->excludes('Doe'));
+            self::assertFalse($monitoring->excludes('Jane'));
+
+            AppSettings::set('push_ignore_users', ExclusionList::storedValue(['Doe, Jane']));
+            $ignoredUsers = (new ReflectionMethod(PlaybackNotifier::class, 'ignoredUsers'))->invoke(new PlaybackNotifier());
+            self::assertSame(['Doe, Jane'], $ignoredUsers);
+
+            AppSettings::set('trending_exclude_libraries', ExclusionList::storedValue(['Movies, 4K', 'Kids']));
+            $statsExcluded = (new ReflectionMethod(PlaybackStatisticsService::class, 'excludedLibraries'))->invoke(new PlaybackStatisticsService());
+            $recapExcluded = (new ReflectionMethod(MonthlyRecapService::class, 'excludedLibraries'))->invoke(new MonthlyRecapService());
+            self::assertSame(['movies, 4k', 'kids'], $statsExcluded);
+            self::assertSame(['movies, 4k', 'kids'], $recapExcluded);
+        } finally {
+            AppSettings::set('ignore_users', $previousIgnore);
+            AppSettings::set('push_ignore_users', $previousPushIgnore);
+            AppSettings::set('trending_exclude_libraries', $previousTrending);
         }
     }
 }

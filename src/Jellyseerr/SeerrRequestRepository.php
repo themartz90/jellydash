@@ -18,6 +18,13 @@ use Mk\Framework\DatabasePlatform;
 final class SeerrRequestRepository
 {
     private const FRESH_WINDOW_SECONDS = 600;
+    private const STRING_COLUMN_LIMITS = [
+        'media_type' => 16,
+        'title' => 255,
+        'year' => 4,
+        'poster_path' => 255,
+        'requested_by' => 128,
+    ];
 
     private \Dibi\Connection $db;
     private DatabasePlatform $platform;
@@ -68,7 +75,7 @@ final class SeerrRequestRepository
     public function insert(array $row): void
     {
         try {
-            $this->db->insert('seerr_requests', $row)->execute();
+            $this->db->insert('seerr_requests', $this->truncateRowStrings($row))->execute();
         } catch (\Dibi\UniqueConstraintViolationException) {
             // Another sync inserted it first; nothing to do.
         }
@@ -109,14 +116,14 @@ final class SeerrRequestRepository
             'metadata_pending' => 1,
             'metadata_attempts' => $attempts,
             'metadata_retry_at_epoch' => $nowEpoch + min(3600, 60 * (2 ** min(6, $attempts - 1))),
-        ] : [
+        ] : $this->truncateRowStrings([
             'title' => $details['title'],
             'year' => $details['year'],
             'poster_path' => $details['posterPath'],
             'metadata_pending' => 0,
             'metadata_attempts' => 0,
             'metadata_retry_at_epoch' => null,
-        ];
+        ]);
         $this->db->update('seerr_requests', $data)
             ->where('request_id = %i', (int) $pending['request_id'])
             ->where('(metadata_pending IS NULL OR metadata_pending = 1)')
@@ -142,7 +149,7 @@ final class SeerrRequestRepository
             }
             foreach ($inserts as $row) {
                 try {
-                    $this->db->insert('seerr_requests', $row)->execute();
+                    $this->db->insert('seerr_requests', $this->truncateRowStrings($row))->execute();
                     ++$inserted;
                 } catch (\Dibi\UniqueConstraintViolationException) {
                     // A concurrent completed sync already stored this request.
@@ -290,6 +297,21 @@ final class SeerrRequestRepository
         $expired = $nowEpoch - 300;
         $this->db->query('UPDATE `seerr_requests` SET `notified` = 1, `notification_claim_token` = NULL, `notification_claimed_at_epoch` = NULL, `notification_next_attempt_at_epoch` = NULL WHERE `notified` = 0 AND `notification_attempts` >= 3 AND `notification_claimed_at_epoch` IS NOT NULL AND `notification_claimed_at_epoch` <= %i', $expired);
         $this->db->query('UPDATE `seerr_requests` SET `notification_claim_token` = NULL, `notification_claimed_at_epoch` = NULL, `notification_next_attempt_at_epoch` = %i WHERE `notified` = 0 AND `notification_attempts` < 3 AND `notification_claimed_at_epoch` IS NOT NULL AND `notification_claimed_at_epoch` <= %i', $nowEpoch, $expired);
+    }
+
+    /**
+     * @param array<string, mixed> $row
+     * @return array<string, mixed>
+     */
+    private function truncateRowStrings(array $row): array
+    {
+        foreach (self::STRING_COLUMN_LIMITS as $column => $limit) {
+            if (isset($row[$column]) && is_string($row[$column])) {
+                $row[$column] = mb_substr($row[$column], 0, $limit, 'UTF-8');
+            }
+        }
+
+        return $row;
     }
 
     private function ensureSchema(): void

@@ -11,6 +11,7 @@ use Mk\Framework\Authorization;
 use Mk\Framework\Config;
 use Mk\Framework\Controller;
 use Mk\Framework\Downloads\Feature;
+use Mk\Framework\ExclusionList;
 use Mk\Framework\Jellyfin\JellyfinClient;
 use Mk\Framework\Jellyfin\MinimumViewingTime;
 use Mk\Framework\Jellyfin\PlayHistoryRepository;
@@ -77,16 +78,16 @@ final class SettingsController extends Controller
             }
         }
 
-        $excluded = $this->csvValues(
+        $excluded = ExclusionList::parse(
             AppSettings::get('trending_exclude_libraries')
                 ?? (string) Config::get('TRENDING_EXCLUDE_LIBRARIES', '')
         );
-        $ignoredUsers = $this->csvValues(
+        $ignoredUsers = ExclusionList::parse(
             AppSettings::get('push_ignore_users')
                 ?? (string) Config::get('PUSH_IGNORE_USERS', '')
         );
         $ignoredLibraries = NotificationLibraryExclusions::names();
-        $monitoringIgnoredUsers = $this->csvValues(
+        $monitoringIgnoredUsers = ExclusionList::parse(
             AppSettings::get('ignore_users')
                 ?? (string) Config::get('IGNORE_USERS', '')
         );
@@ -147,15 +148,18 @@ final class SettingsController extends Controller
             'seerr_auth_enabled' => $authEnabled,
             'libraries' => $libraries,
             'excluded' => $excluded,
-            'extra_excluded' => implode(', ', $extraExcluded),
+            'extra_excluded' => ExclusionList::csvFieldValue($extraExcluded),
+            'excluded_csv' => ExclusionList::csvFieldValue($excluded),
             'users' => $users,
             'ignored_users' => $ignoredUsers,
-            'extra_ignored' => implode(', ', $extraIgnored),
+            'extra_ignored' => ExclusionList::csvFieldValue($extraIgnored),
+            'ignored_users_csv' => ExclusionList::csvFieldValue($ignoredUsers),
             'ignored_libraries' => $ignoredLibraries,
             'extra_ignored_libraries' => NotificationLibraryExclusions::csvFieldValue($extraIgnoredLibraries),
             'ignored_libraries_csv' => NotificationLibraryExclusions::csvFieldValue($ignoredLibraries),
             'monitoring_ignored_users' => $monitoringIgnoredUsers,
-            'extra_monitoring_ignored' => implode(', ', $extraMonitoringIgnored),
+            'extra_monitoring_ignored' => ExclusionList::csvFieldValue($extraMonitoringIgnored),
+            'monitoring_ignored_users_csv' => ExclusionList::csvFieldValue($monitoringIgnoredUsers),
             'import' => [
                 'inserted' => max(0, (int) (Main::captureGetString('imported') ?? 0)),
                 'skipped' => max(0, (int) (Main::captureGetString('skipped') ?? 0)),
@@ -179,16 +183,5 @@ final class SettingsController extends Controller
         $epoch = $date->getTimestamp();
 
         return $translator->date($epoch) . ' ' . $translator->time($epoch);
-    }
-
-    /**
-     * @return array<int, string>
-     */
-    private function csvValues(string $raw): array
-    {
-        return array_values(array_filter(array_map(
-            static fn (string $s): string => trim($s, " \t\n\r\0\x0B\"'"),
-            explode(',', $raw)
-        ), static fn (string $s): bool => $s !== ''));
     }
 }

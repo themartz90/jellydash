@@ -6,6 +6,7 @@ namespace Mk\Framework\Jellyfin;
 
 use Mk\Framework\AppSettings;
 use Mk\Framework\Config;
+use Mk\Framework\ExclusionList;
 
 /** Shared username rules for playback collection and its history views. */
 final class MonitoringExclusions
@@ -16,7 +17,9 @@ final class MonitoringExclusions
     /** @param list<string>|null $usernames */
     public function __construct(?array $usernames = null)
     {
-        $usernames ??= explode(',', AppSettings::get('ignore_users', requireAvailable: true) ?? (string) Config::get('IGNORE_USERS', ''));
+        $usernames ??= ExclusionList::parse(
+            AppSettings::get('ignore_users', requireAvailable: true) ?? (string) Config::get('IGNORE_USERS', '')
+        );
         $normalized = [];
         foreach ($usernames as $username) {
             $name = mb_strtolower(trim($username));

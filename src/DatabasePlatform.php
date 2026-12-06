@@ -33,6 +33,12 @@ final class DatabasePlatform
     }
 
     /** @phpstan-impure */
+    public function tableExists(string $table): bool
+    {
+        return $this->connection->getDatabaseInfo()->hasTable($table);
+    }
+
+    /** @phpstan-impure */
     public function columnExists(string $table, string $column): bool
     {
         return $this->connection->getDatabaseInfo()

@@ -201,7 +201,7 @@ final class RequestSyncService
         foreach (['displayName', 'jellyfinUsername', 'username', 'email'] as $key) {
             $value = trim((string) ($by[$key] ?? ''));
             if ($value !== '') {
-                return mb_substr($value, 0, 128);
+                return mb_substr($value, 0, 128, 'UTF-8');
             }
         }
 

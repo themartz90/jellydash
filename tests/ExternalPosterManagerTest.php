@@ -231,6 +231,57 @@ final class ExternalPosterManagerTest extends TestCase
         }
     }
 
+    public function testStatusWorksUnderOnlyFullGroupByAndSkipsVanishedGroups(): void
+    {
+        $this->art->anchor($this->identity);
+        $this->addItem('strict-a', 'Alien');
+        $this->art->externalObserve('strict-a', 0);
+        $this->art->remember([
+            'item_id' => 'strict-b',
+            'item_type' => 'Movie',
+            'title' => 'alien',
+            'series_name' => '',
+            'library' => 'Movies',
+            'poster_id' => null,
+            'observed_at' => 1,
+            'evidence' => 'legacy',
+            'status' => 'review',
+            'next_attempt' => 0,
+        ]);
+        $this->art->externalObserve('strict-b', 0);
+
+        $database = Container::db();
+        $dibi = $database->getDibi();
+        $isSqlite = $database->getPlatform()->isSqlite();
+        $previousMode = $isSqlite ? null : (string) $dibi->query('SELECT @@SESSION.sql_mode')->fetchSingle();
+        try {
+            if (!$isSqlite) {
+                $dibi->query("SET SESSION sql_mode = CONCAT(@@SESSION.sql_mode, ',ONLY_FULL_GROUP_BY')");
+            }
+            $status = $this->manager->status();
+            self::assertCount(2, $status['review']);
+            self::assertSame(2, $status['noticeCount']);
+        } finally {
+            if ($previousMode !== null) {
+                $dibi->query('SET SESSION sql_mode = %s', $previousMode);
+            }
+        }
+
+        // If a review group vanishes between the grouped count query and row fetch,
+        // group() returns null rather than crashing on min([]) / $rows[0].
+        $groupMethod = new ReflectionMethod(ExternalPosterManager::class, 'group');
+        $missing = $groupMethod->invoke($this->manager, [
+            'kind' => 'Movie',
+            'poster_id' => null,
+            'verified_id' => null,
+            'group_title' => 'Vanished Film',
+            'library' => 'Movies',
+            'skipped' => 0,
+            'total' => 1,
+        ], true, time());
+        self::assertNull($missing);
+    }
+
     private function makeManager(): ExternalPosterManager
     {
         return new ExternalPosterManager(

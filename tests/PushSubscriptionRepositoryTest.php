@@ -504,6 +504,35 @@ final class PushSubscriptionRepositoryTest extends TestCase
         return [http_response_code(), json_decode($body, true, 512, JSON_THROW_ON_ERROR)];
     }
 
+    public function testDevicesAndDeliveryWorkWithoutUsersTableOnFreshOpenAccessDatabase(): void
+    {
+        $this->assertFalse($this->database->getPlatform()->tableExists('users'));
+
+        $repository = new PushSubscriptionRepository($this->database);
+        $this->assertSame([], $repository->devices(null, true, false, null));
+        $this->assertSame([], $repository->deliverySubscriptions(false));
+
+        $endpoint = $this->endpoint('fresh-open-access');
+        $capability = hash('sha256', 'fresh-open-access');
+        $repository->save(
+            $endpoint,
+            $this->encodedBytes(65, 'x'),
+            $this->encodedBytes(16, 'y'),
+            'Chrome/130',
+            $capability,
+            null,
+            false,
+        );
+
+        $devices = $repository->devices(null, true, false, $capability);
+        $this->assertCount(1, $devices);
+        $this->assertSame('Chrome', $devices[0]['label']);
+        $this->assertNull($devices[0]['owner']);
+        $this->assertSame('active', $devices[0]['state']);
+        $this->assertTrue($devices[0]['current']);
+        $this->assertCount(1, $repository->deliverySubscriptions(false));
+    }
+
     private function endpoint(string $token): string
     {
         return 'https://updates.push.services.mozilla.com/wpush/v2/' . $token;

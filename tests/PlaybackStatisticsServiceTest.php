@@ -583,6 +583,50 @@ final class PlaybackStatisticsServiceTest extends TestCase
         ], array_column($cards, 'href'));
     }
 
+    public function testMixedConfirmedAndUnresolvedSeriesMergeWhenLibraryIsUnambiguous(): void
+    {
+        $service = new PlaybackStatisticsService();
+        $groupTitles = new ReflectionMethod($service, 'groupTitles');
+        $merged = $groupTitles->invoke($service, [
+            $this->titleRow('2026-08-20 10:00:00', 'episode-1', '', '', 'Episode', 'Single Library Show', 'Episode 1'),
+            $this->titleRow('2026-08-21 10:00:00', 'episode-2', 'TV', '2026-08-21 10:00:00', 'Episode', 'Single Library Show', 'Episode 2'),
+            $this->titleRow('2026-08-22 10:00:00', 'episode-3', '', '', 'Episode', 'Single Library Show', 'Episode 3'),
+        ]);
+        $this->assertIsArray($merged);
+        $this->assertCount(1, $merged);
+        $single = array_values($merged)[0];
+        $this->assertSame(3, $single['plays']);
+        $this->assertSame('TV', $single['library']);
+        $this->assertTrue($single['libraryConfirmed']);
+
+        // When the same series name is confirmed in two libraries, an unresolved
+        // play must not be merged into either one arbitrarily.
+        $ambiguous = $groupTitles->invoke($service, [
+            $this->titleRow('2026-08-20 10:00:00', 'ep-tv', 'TV', '2026-08-20 10:00:00', 'Episode', 'Shared Show', 'Episode 1'),
+            $this->titleRow('2026-08-21 10:00:00', 'ep-kids', 'Kids TV', '2026-08-21 10:00:00', 'Episode', 'Shared Show', 'Episode 2'),
+            $this->titleRow('2026-08-22 10:00:00', 'ep-unknown', '', '', 'Episode', 'Shared Show', 'Episode 3'),
+        ]);
+        $this->assertIsArray($ambiguous);
+        $this->assertCount(3, $ambiguous);
+    }
+
+    public function testNonEpisodeGroupUpgradesMissingTitleWhenLaterRowHasName(): void
+    {
+        $service = new PlaybackStatisticsService();
+        $groupTitles = new ReflectionMethod($service, 'groupTitles');
+        $groups = $groupTitles->invoke($service, [
+            $this->titleRow('2026-08-20 10:00:00', 'movie-1', 'Movies', '2026-08-20 10:00:00', 'Movie', '', '   '),
+            $this->titleRow('2026-08-21 10:00:00', 'movie-1', 'Movies', '2026-08-21 10:00:00', 'Movie', '', 'Alien'),
+        ]);
+
+        $this->assertIsArray($groups);
+        $this->assertCount(1, $groups);
+        $group = array_values($groups)[0];
+        $this->assertSame('Alien', $group['title']);
+        $this->assertFalse($group['missingTitle']);
+        $this->assertSame(2, $group['plays']);
+    }
+
     public function testUnresolvedSeriesAndItemsWithoutIdsDoNotOfferBroadHistoryLinks(): void
     {
         $service = new PlaybackStatisticsService();

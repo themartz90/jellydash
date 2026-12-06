@@ -31,40 +31,51 @@ final class ExternalPosterManager
         return $this->cache ??= new ExternalPosterCache($this->art->scope);
     }
 
-    private function groupSql(): string
+    private function exactCollation(): string
     {
-        $skipped = 'CASE WHEN e.snoozed_until > ' . time() . ' THEN 1 ELSE 0 END';
-        $fields = ['e.kind', 'i.poster_id', 'e.verified_id', "CASE WHEN i.item_type = 'Episode' THEN i.series_name ELSE i.title END", 'i.library', $skipped];
-        $binary = $this->database->getPlatform()->isSqlite() ? static fn (string $field): string => '(' . $field . ') COLLATE BINARY'
-            : static fn (string $field): string => 'BINARY (' . $field . ')';
-        $grouping = implode(', ', array_map($binary, $fields));
-        return 'SELECT e.kind, i.poster_id, e.verified_id, ' . $fields[3] . ' AS group_title, i.library, ' . $skipped . ' AS skipped, COUNT(*) AS total, MIN(e.snoozed_until) AS snoozed_until '
+        return $this->database->getPlatform()->isSqlite() ? 'COLLATE BINARY' : 'COLLATE utf8mb4_bin';
+    }
+
+    private function groupSql(int $now): string
+    {
+        $skipped = 'CASE WHEN e.snoozed_until > ' . $now . ' THEN 1 ELSE 0 END';
+        $title = "CASE WHEN i.item_type = 'Episode' THEN i.series_name ELSE i.title END";
+        $collate = $this->exactCollation();
+        return 'SELECT kind, poster_id, verified_id, group_title, library, skipped, COUNT(*) AS total, MIN(snoozed_until) AS snoozed_until FROM ('
+            . 'SELECT e.kind ' . $collate . ' AS kind, i.poster_id ' . $collate . ' AS poster_id, e.verified_id ' . $collate . ' AS verified_id, '
+            . '(' . $title . ') ' . $collate . ' AS group_title, i.library ' . $collate . ' AS library, ' . $skipped . ' AS skipped, e.snoozed_until '
             . 'FROM artwork_external_bindings e JOIN artwork_items i ON i.source_key = e.source_key AND i.item_id = e.item_id '
-            . 'WHERE e.source_key = %s AND e.presence = 0 AND e.suppressed = 0 AND ' . $this->needsReviewSql() . ' GROUP BY ' . $grouping;
+            . 'WHERE e.source_key = %s AND e.presence = 0 AND e.suppressed = 0 AND ' . $this->needsReviewSql($now)
+            . ') review_rows GROUP BY kind, poster_id, verified_id, group_title, library, skipped';
     }
 
-    private function needsReviewSql(): string
+    private function needsReviewSql(int $now): string
     {
-        return "((e.state = 'review' OR (e.expires_at <= " . time() . " AND e.tmdb_id IS NOT NULL)) AND (e.origin = 'manual' OR e.verified_id IS NULL OR e.identity_conflict <> 0 OR COALESCE(e.last_error, '') IN ('no_exact_match', 'selection_changed', 'identity_conflict')))";
+        return "((e.state = 'review' OR (e.expires_at <= " . $now . " AND e.tmdb_id IS NOT NULL)) AND (e.origin = 'manual' OR e.verified_id IS NULL OR e.identity_conflict <> 0 OR COALESCE(e.last_error, '') IN ('no_exact_match', 'selection_changed', 'identity_conflict')))";
     }
 
-    /** @param array<string, mixed> $group @return array<string, mixed> */
-    private function group(array $group, bool $withDiscovery = false): array
+    /** @param array<string, mixed> $group @return array<string, mixed>|null */
+    private function group(array $group, bool $withDiscovery = false, ?int $now = null): ?array
     {
-        $sql = 'SELECT i.item_id, i.title, i.series_name, i.evidence, e.snoozed_until, e.origin, e.verified_id, e.identity_conflict FROM artwork_external_bindings e JOIN artwork_items i ON i.source_key = e.source_key AND i.item_id = e.item_id WHERE e.source_key = %s AND e.presence = 0 AND e.suppressed = 0 AND ' . $this->needsReviewSql() . ' AND e.kind = %s';
+        $now ??= time();
+        $collate = $this->exactCollation();
+        $sql = 'SELECT i.item_id, i.title, i.series_name, i.evidence, e.snoozed_until, e.origin, e.verified_id, e.identity_conflict FROM artwork_external_bindings e JOIN artwork_items i ON i.source_key = e.source_key AND i.item_id = e.item_id WHERE e.source_key = %s AND e.presence = 0 AND e.suppressed = 0 AND ' . $this->needsReviewSql($now) . ' AND e.kind = %s';
         $args = [$this->art->scope, $group['kind']];
         $sql .= (int) $group['skipped'] === 1 ? ' AND e.snoozed_until > %i' : ' AND e.snoozed_until <= %i';
-        $args[] = time();
+        $args[] = $now;
         foreach (['i.poster_id' => $group['poster_id'], 'e.verified_id' => $group['verified_id'],
             "CASE WHEN i.item_type = 'Episode' THEN i.series_name ELSE i.title END" => $group['group_title'], 'i.library' => $group['library']] as $field => $value) {
             if ($value === null) {
                 $sql .= ' AND ' . $field . ' IS NULL';
             } else {
-                $sql .= ' AND ' . ($this->database->getPlatform()->isSqlite() ? '(' . $field . ') COLLATE BINARY' : 'BINARY (' . $field . ')') . ' = %s';
+                $sql .= ' AND (' . $field . ') ' . $collate . ' = %s';
                 $args[] = $value;
             }
         }
         $rows = $this->database->getDibi()->query($sql . ' ORDER BY e.snoozed_until, i.item_id LIMIT 100', ...$args)->fetchAll();
+        if ($rows === []) {
+            return null;
+        }
         $ids = array_map(static fn (\Dibi\Row $row): string => (string) $row['item_id'], $rows);
         $total = (int) $group['total'];
         $limited = $total > count($ids);
@@ -77,21 +88,21 @@ final class ExternalPosterManager
             'reasonCode' => $limited ? 'batch_limited' : 'verify_title',
             'reason' => $limited ? 'Showing up to 100 items. Remaining items appear as these are reviewed or skipped.' : 'Choose the correct title before saving a poster.'];
         if ($withDiscovery) {
-            $result['discovery'] = $this->discoverySummary($rows);
+            $result['discovery'] = $this->discoverySummary($rows, $now);
         }
         return $result;
     }
 
-    /** @param list<\Dibi\Row> $rows @return array<string, mixed> */
-    private function discoverySummary(array $rows): array
+    /** @param non-empty-list<\Dibi\Row> $rows @return array<string, mixed> */
+    private function discoverySummary(array $rows, int $now): array
     {
         $input = $this->art->discoveryInput((string) $rows[0]['item_id']);
-        $record = $input === null ? null : $this->art->discoveryRecord($input['key'], time());
+        $record = $input === null ? null : $this->art->discoveryRecord($input['key'], $now);
         $eligible = false;
         $source = $this->art->source();
         foreach ($rows as $row) {
             if ($input !== null && $row['origin'] === 'automatic' && $row['verified_id'] === null && (int) $row['identity_conflict'] === 0
-                && (int) $row['snoozed_until'] <= time() && ((int) $source['legacy_confirmed'] !== 0 || in_array($row['evidence'], ['observed', 'manual'], true))) {
+                && (int) $row['snoozed_until'] <= $now && ((int) $source['legacy_confirmed'] !== 0 || in_array($row['evidence'], ['observed', 'manual'], true))) {
                 $eligible = true;
                 break;
             }
@@ -125,13 +136,14 @@ final class ExternalPosterManager
         return ['years' => $years, 'covered' => $covered, 'total' => count($ids)];
     }
 
-    public function noticeCount(): int
+    public function noticeCount(?int $now = null): int
     {
         $source = $this->art->source();
         if (!$this->art->externalEnabled() || $this->art->externalBlocked()) {
             return 0;
         }
-        return (int) $this->database->getDibi()->query('SELECT COUNT(*) FROM (' . $this->groupSql() . ') groups_to_review WHERE snoozed_until <= %i', $this->art->scope, time())->fetchSingle();
+        $now ??= time();
+        return (int) $this->database->getDibi()->query('SELECT COUNT(*) FROM (' . $this->groupSql($now) . ') groups_to_review WHERE snoozed_until <= %i', $this->art->scope, $now)->fetchSingle();
     }
 
     /** @return array<string, mixed> */
@@ -145,15 +157,20 @@ final class ExternalPosterManager
                 'source' => ['blocked' => true, 'confirmed' => false, 'error' => 'server_changed'], 'noticeCount' => 0,
                 'review' => [], 'jobs' => [], 'assets' => [], 'page' => 1, 'pages' => 1];
         }
-        $count = (int) $db->query('SELECT COUNT(*) FROM (' . $this->groupSql() . ') groups_to_review', $scope)->fetchSingle();
-        $jobsFilter = '(NOT ' . $this->needsReviewSql() . ' OR e.presence <> 0 OR e.suppressed <> 0) AND (e.tmdb_id IS NULL OR e.expires_at > ' . time() . ')';
+        $now = time();
+        $groupSql = $this->groupSql($now);
+        $count = (int) $db->query('SELECT COUNT(*) FROM (' . $groupSql . ') groups_to_review', $scope)->fetchSingle();
+        $jobsFilter = '(NOT ' . $this->needsReviewSql($now) . ' OR e.presence <> 0 OR e.suppressed <> 0) AND (e.tmdb_id IS NULL OR e.expires_at > ' . $now . ')';
         $jobsCount = (int) $db->select('COUNT(*)')->from('artwork_external_bindings')->as('e')->where('source_key = %s', $scope)->where($jobsFilter)->fetchSingle();
-        $assetCount = (int) $db->select('COUNT(*)')->from('artwork_external_assets')->where('source_key = %s AND expires_at > %i', $scope, time())->fetchSingle();
+        $assetCount = (int) $db->select('COUNT(*)')->from('artwork_external_assets')->where('source_key = %s AND expires_at > %i', $scope, $now)->fetchSingle();
         $pages = max(1, (int) ceil(max($count, $jobsCount, $assetCount) / 10));
         $page = max(1, min($pages, $page));
         $review = [];
-        foreach ($db->query($this->groupSql() . ' ORDER BY skipped, group_title, kind, library, poster_id, verified_id LIMIT %i OFFSET %i', $scope, 10, ($page - 1) * 10)->fetchAll() as $group) {
-            $review[] = $this->group($group->toArray(), true);
+        foreach ($db->query($groupSql . ' ORDER BY skipped, group_title, kind, library, poster_id, verified_id LIMIT %i OFFSET %i', $scope, 10, ($page - 1) * 10)->fetchAll() as $group) {
+            $entry = $this->group($group->toArray(), true, $now);
+            if ($entry !== null) {
+                $review[] = $entry;
+            }
         }
         $jobs = [];
         foreach ($db->query('SELECT e.*, i.title, i.series_name FROM artwork_external_bindings e JOIN artwork_items i ON e.source_key = i.source_key AND e.item_id = i.item_id WHERE e.source_key = %s AND ' . $jobsFilter . ' ORDER BY i.title, e.item_id LIMIT %i OFFSET %i', $scope, 10, ($page - 1) * 10)->fetchAll() as $row) {
@@ -168,7 +185,7 @@ final class ExternalPosterManager
                 'state' => $state, 'error' => $row['last_error']];
         }
         $assets = [];
-        foreach ($db->query('SELECT a.*, (SELECT COUNT(*) FROM artwork_external_bindings e WHERE e.source_key = a.source_key AND (e.asset_key = a.asset_key OR (e.kind = a.kind AND e.tmdb_id = a.provider_id AND e.poster_path = a.poster_path))) AS refs FROM artwork_external_assets a WHERE a.source_key = %s AND a.expires_at > %i ORDER BY a.title, a.asset_key LIMIT %i OFFSET %i', $scope, time(), 10, ($page - 1) * 10)->fetchAll() as $asset) {
+        foreach ($db->query('SELECT a.*, (SELECT COUNT(*) FROM artwork_external_bindings e WHERE e.source_key = a.source_key AND (e.asset_key = a.asset_key OR (e.kind = a.kind AND e.tmdb_id = a.provider_id AND e.poster_path = a.poster_path))) AS refs FROM artwork_external_assets a WHERE a.source_key = %s AND a.expires_at > %i ORDER BY a.title, a.asset_key LIMIT %i OFFSET %i', $scope, $now, 10, ($page - 1) * 10)->fetchAll() as $asset) {
             $assets[] = ['key' => $asset['asset_key'], 'title' => $asset['title'], 'kind' => $asset['kind'], 'providerId' => $asset['provider_id'],
                 'bodySize' => (int) $asset['body_size'], 'refCount' => (int) $asset['refs'], 'fingerprint' => $this->art->externalAssetFingerprint((string) $asset['asset_key']),
                 'imageUrl' => '/api/external-poster-preview.php?asset=' . $asset['asset_key']];
@@ -176,7 +193,7 @@ final class ExternalPosterManager
         $unconfirmed = (int) $source['legacy_confirmed'] === 0 && (int) $db->select('COUNT(*)')->from('artwork_items')->where('source_key = %s AND evidence IN %in', $scope, ['legacy', 'provisional'])->fetchSingle() > 0;
         return ['enabled' => $this->art->externalEnabled(), 'configRevision' => (int) $source['external_revision'],
             'source' => ['blocked' => (bool) $source['blocked'], 'confirmed' => !$unconfirmed && $source['server_id'] !== '',
-                'error' => $source['external_last_error'] ?? $source['last_error']], 'noticeCount' => $this->noticeCount(),
+                'error' => $source['external_last_error'] ?? $source['last_error']], 'noticeCount' => $this->noticeCount($now),
             'review' => $review, 'jobs' => $jobs, 'assets' => $assets, 'page' => $page, 'pages' => $pages];
     }
 
@@ -188,21 +205,23 @@ final class ExternalPosterManager
         if ($item === null || $binding === null) {
             throw new \RuntimeException('The poster selection changed.');
         }
-        $sql = 'SELECT * FROM (' . $this->groupSql() . ') grouped WHERE kind = %s AND skipped = %i';
-        $args = [$this->art->scope, $binding['kind'], (int) $binding['snoozed_until'] > time() ? 1 : 0];
+        $now = time();
+        $collate = $this->exactCollation();
+        $sql = 'SELECT * FROM (' . $this->groupSql($now) . ') grouped WHERE kind = %s AND skipped = %i';
+        $args = [$this->art->scope, $binding['kind'], (int) $binding['snoozed_until'] > $now ? 1 : 0];
         foreach (['poster_id' => $item['poster_id'], 'verified_id' => $binding['verified_id'],
             'group_title' => $item['item_type'] === 'Episode' ? $item['series_name'] : $item['title'], 'library' => $item['library']] as $field => $value) {
             if ($value === null) {
                 $sql .= ' AND ' . $field . ' IS NULL';
             } else {
-                $sql .= ' AND ' . ($this->database->getPlatform()->isSqlite() ? $field . ' COLLATE BINARY' : 'BINARY ' . $field) . ' = %s';
+                $sql .= ' AND ' . $field . ' ' . $collate . ' = %s';
                 $args[] = $value;
             }
         }
         $row = $this->database->getDibi()->query($sql . ' LIMIT 1', ...$args)->fetch();
         if ($row !== null) {
-            $group = $this->group($row->toArray());
-            if (hash_equals($group['fingerprint'], $fingerprint) && array_diff($ids, $group['ids']) === []) {
+            $group = $this->group($row->toArray(), false, $now);
+            if ($group !== null && hash_equals($group['fingerprint'], $fingerprint) && array_diff($ids, $group['ids']) === []) {
                 return $group;
             }
         }

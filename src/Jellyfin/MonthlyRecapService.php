@@ -6,6 +6,7 @@ namespace Mk\Framework\Jellyfin;
 
 use Mk\Framework\AppSettings;
 use Mk\Framework\Config;
+use Mk\Framework\ExclusionList;
 
 final class MonthlyRecapService
 {
@@ -497,14 +498,11 @@ final class MonthlyRecapService
     {
         $raw = AppSettings::get('trending_exclude_libraries')
             ?? (string) Config::get('TRENDING_EXCLUDE_LIBRARIES', '');
-        if (trim($raw) === '') {
-            return [];
-        }
 
-        return array_values(array_unique(array_filter(array_map(
-            static fn (string $name): string => mb_strtolower(trim($name, " \t\n\r\0\x0B\"'")),
-            explode(',', $raw),
-        ))));
+        return array_map(
+            static fn (string $name): string => mb_strtolower($name, 'UTF-8'),
+            ExclusionList::parse($raw),
+        );
     }
 
     private function normalizedItemId(string $itemId): string
