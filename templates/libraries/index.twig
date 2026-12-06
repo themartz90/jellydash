@@ -1,5 +1,9 @@
 {% extends "_shell.twig" %}
 
+{% block page_styles %}
+    <link rel="stylesheet" href="/assets/css/libraries.css?v={{ asset_revision }}">
+{% endblock %}
+
 {% block dashboard_header %}
     <div class="header-copy">
         <h1>{{ t('libraries.title') }}</h1>

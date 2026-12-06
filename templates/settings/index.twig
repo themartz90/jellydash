@@ -1,6 +1,7 @@
 {% extends "_shell.twig" %}
 
 {% block page_styles %}
+    <link rel="stylesheet" href="/assets/css/settings.css?v={{ asset_revision }}">
     <link rel="stylesheet" href="/assets/css/downloads.css?v={{ asset_revision }}-release-polish-1">
     <link rel="stylesheet" href="/assets/css/artwork.css?v={{ asset_revision }}">
     {% if can_manage_global %}

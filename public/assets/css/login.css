@@ -1,0 +1,102 @@
+/* Login page styles (loaded by templates/login.twig) */
+
+.login-body {
+    display: grid;
+    min-height: 100dvh;
+    place-items: center;
+    padding: 20px;
+    background:
+        radial-gradient(90% 55% at 50% -8%, rgba(124, 92, 255, .1), transparent 62%),
+        var(--color-bg);
+}
+
+.login-card {
+    width: min(360px, 100%);
+    padding: 28px 26px;
+    border: 1px solid var(--color-border);
+    border-radius: 18px;
+    background: var(--color-card);
+    box-shadow: 0 24px 60px -30px rgba(0, 0, 0, .9);
+}
+
+.login-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    justify-content: center;
+    color: var(--color-text);
+    font-size: 17px;
+}
+
+.login-hint {
+    margin: 10px 0 18px;
+    color: var(--color-muted);
+    font-size: 12.5px;
+    text-align: center;
+}
+
+.login-notice {
+    margin-bottom: 14px;
+    padding: 10px 13px;
+    color: #ffe3b0;
+    font-size: 12.5px;
+    line-height: 1.55;
+    border: 1px solid rgba(247, 185, 85, .5);
+    border-radius: 10px;
+    background: rgba(247, 185, 85, .14);
+}
+
+.login-error {
+    margin-bottom: 14px;
+    padding: 10px 13px;
+    color: #ffdcdc;
+    font-size: 12.5px;
+    font-weight: 700;
+    border: 1px solid rgba(255, 107, 107, .5);
+    border-radius: 10px;
+    background: rgba(255, 107, 107, .16);
+}
+
+.login-card .settings-field {
+    margin-top: 12px;
+}
+
+.login-remember {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-top: 16px;
+    padding: 10px 11px;
+    color: rgba(255, 255, 255, .72);
+    font-size: 12.5px;
+    border: 1px solid rgba(255, 255, 255, .08);
+    border-radius: 10px;
+    background: rgba(255, 255, 255, .025);
+    cursor: pointer;
+}
+
+.login-remember input {
+    margin-top: 2px;
+    accent-color: var(--color-purple);
+}
+
+.login-remember span {
+    display: grid;
+    gap: 2px;
+}
+
+.login-remember strong {
+    color: var(--color-text);
+    font-size: 12.5px;
+}
+
+.login-remember small {
+    color: var(--color-low);
+    font-size: 10.5px;
+    line-height: 1.4;
+}
+
+.login-submit {
+    width: 100%;
+    margin-top: 18px;
+}

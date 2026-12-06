@@ -54,7 +54,7 @@ final class SettingsTemplateTest extends TestCase
     {
         $template = file_get_contents(TEMPLATES_DIR . '/settings/index.twig');
         $script = file_get_contents(ROOT_DIR . '/public/assets/js/settings-dirty.js');
-        $stylesheet = file_get_contents(ROOT_DIR . '/public/assets/css/dashboard.css');
+        $stylesheet = file_get_contents(ROOT_DIR . '/public/assets/css/settings.css');
 
         $this->assertIsString($template);
         $this->assertIsString($script);
@@ -105,10 +105,11 @@ final class SettingsTemplateTest extends TestCase
     public function testSettingsUseOneResponsiveWorkspace(): void
     {
         $template = file_get_contents(TEMPLATES_DIR . '/settings/index.twig');
-        $stylesheet = file_get_contents(ROOT_DIR . '/public/assets/css/dashboard.css');
+        $stylesheet = file_get_contents(ROOT_DIR . '/public/assets/css/settings.css');
 
         $this->assertIsString($template);
         $this->assertIsString($stylesheet);
+        $this->assertStringContainsString('/assets/css/settings.css?v={{ asset_revision }}', $template);
         $this->assertStringContainsString('class="settings-page"', $template);
         $this->assertStringContainsString('class="settings-layout"', $template);
         $this->assertStringContainsString('class="settings-card-head"', $template);
@@ -125,11 +126,17 @@ final class SettingsTemplateTest extends TestCase
     {
         $template = file_get_contents(TEMPLATES_DIR . '/settings/index.twig');
         $nav = file_get_contents(TEMPLATES_DIR . '/settings/_navigation.twig');
-        $stylesheet = file_get_contents(ROOT_DIR . '/public/assets/css/dashboard.css');
+        $stylesheet = file_get_contents(ROOT_DIR . '/public/assets/css/settings.css');
+        $login = file_get_contents(TEMPLATES_DIR . '/login.twig');
+        $libraries = file_get_contents(TEMPLATES_DIR . '/libraries/index.twig');
 
         $this->assertIsString($template);
         $this->assertIsString($nav);
         $this->assertIsString($stylesheet);
+        $this->assertIsString($login);
+        $this->assertIsString($libraries);
+        $this->assertStringContainsString('/assets/css/login.css?v={{ asset_revision }}', $login);
+        $this->assertStringContainsString('/assets/css/libraries.css?v={{ asset_revision }}', $libraries);
         $this->assertStringContainsString("include 'settings/_navigation.twig'", $template);
         $this->assertStringContainsString('id="settings-downloads"', $template);
         $this->assertStringContainsString('id="settings-general"', $template);

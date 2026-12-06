@@ -1,0 +1,383 @@
+/* Libraries page styles (loaded by templates/libraries/index.twig) */
+
+.library-status-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    height: 34px;
+    padding: 0 12px;
+    color: rgba(255, 255, 255, .62);
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    font-weight: 700;
+    border: 1px solid rgba(255, 255, 255, .08);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, .04);
+}
+
+.library-status-chip i {
+    width: 8px;
+    height: 8px;
+    border-radius: 999px;
+    background: var(--color-green);
+    box-shadow: 0 0 14px rgba(52, 216, 166, .48);
+}
+
+.library-status-chip.is-error i {
+    background: #ff6b8f;
+    box-shadow: 0 0 14px rgba(255, 107, 143, .38);
+}
+
+.library-status-chip.is-warning i {
+    background: var(--color-amber);
+    box-shadow: 0 0 14px rgba(247, 185, 85, .4);
+}
+
+.libraries-page {
+    padding-bottom: 10px;
+}
+
+.library-summary-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 28px;
+}
+
+.library-summary-card {
+    min-width: 0;
+    padding: 17px 18px;
+    border: 1px solid rgba(255, 255, 255, .07);
+    border-radius: 14px;
+    background: #100f18;
+}
+
+.library-summary-card span {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    color: rgba(255, 255, 255, .45);
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: .6px;
+    text-transform: uppercase;
+}
+
+.library-summary-card span i {
+    width: 7px;
+    height: 7px;
+    border-radius: 999px;
+}
+
+.library-summary-card strong {
+    display: block;
+    margin-top: 11px;
+    overflow: hidden;
+    color: #f4f2fb;
+    font-size: 28px;
+    font-weight: 800;
+    letter-spacing: -.7px;
+    line-height: 1.05;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.library-summary-card small {
+    display: block;
+    margin-top: 8px;
+    overflow: hidden;
+    color: rgba(255, 255, 255, .42);
+    font-size: 11.5px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.library-summary-card.is-loading {
+    opacity: .72;
+}
+
+.library-summary-card.is-loading span i {
+    background: rgba(255, 255, 255, .22);
+}
+
+.library-summary-card.is-loading strong,
+.library-summary-card.is-loading small {
+    color: rgba(255, 255, 255, .32);
+}
+
+.library-summary-grid.is-loading,
+.library-grid.is-loading {
+    animation: pulse-soft 1.4s ease-in-out infinite;
+}
+
+.library-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(404px, 100%), 1fr));
+    gap: 20px;
+}
+
+.library-card {
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, .07);
+    border-radius: 18px;
+    background: #100f18;
+    box-shadow: 0 20px 44px -28px rgba(0, 0, 0, .85);
+}
+
+.library-card.is-unavailable,
+.library-card.is-playback-unavailable {
+    border-color: rgba(247, 185, 85, .18);
+}
+
+.library-banner {
+    position: relative;
+    min-height: 178px;
+    overflow: hidden;
+    background: #0f0e16;
+}
+
+.library-banner-art,
+.library-banner-overlay {
+    position: absolute;
+    inset: 0;
+}
+
+.library-banner-art {
+    background-position: center;
+    background-size: cover;
+    transform: scale(1.02);
+}
+
+.library-banner-overlay {
+    background:
+        linear-gradient(180deg, rgba(8, 7, 12, .12) 0%, rgba(8, 7, 12, .4) 52%, rgba(8, 7, 12, .94) 100%),
+        linear-gradient(90deg, rgba(8, 7, 12, .62), transparent 58%);
+}
+
+.library-type-chip {
+    position: absolute;
+    top: 13px;
+    right: 13px;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    max-width: calc(100% - 26px);
+    padding: 5px 11px;
+    overflow: hidden;
+    color: var(--library-accent);
+    font-size: 12px;
+    font-weight: 800;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    border: 1px solid var(--library-chip-border);
+    border-radius: 999px;
+    background: var(--library-chip-bg);
+    backdrop-filter: blur(8px);
+}
+
+.library-type-chip svg {
+    flex: 0 0 14px;
+    width: 14px;
+    height: 14px;
+}
+
+.library-title-block {
+    position: absolute;
+    right: 18px;
+    bottom: 18px;
+    left: 18px;
+    z-index: 1;
+    display: flex;
+    align-items: flex-end;
+    gap: 12px;
+    min-width: 0;
+}
+
+.library-glyph {
+    display: grid;
+    flex: 0 0 48px;
+    width: 48px;
+    height: 48px;
+    place-items: center;
+    color: #fff;
+    font-size: 15px;
+    font-weight: 900;
+    letter-spacing: -.2px;
+    border: 1px solid rgba(255, 255, 255, .18);
+    border-radius: 14px;
+    background: linear-gradient(135deg, var(--library-accent), rgba(255, 255, 255, .14));
+    box-shadow: 0 12px 26px -15px rgba(0, 0, 0, .9);
+}
+
+.library-title-block > div {
+    min-width: 0;
+}
+
+.library-title {
+    margin: 0;
+    overflow: hidden;
+    color: #f4f2fb;
+    font-size: 25px;
+    font-weight: 900;
+    letter-spacing: -.6px;
+    line-height: 1.05;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.library-title-block p {
+    margin: 6px 0 0;
+    overflow: hidden;
+    color: rgba(255, 255, 255, .58);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.library-body {
+    padding: 18px;
+}
+
+.library-stat-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 13px;
+    margin: 0;
+}
+
+.library-unavailable-note {
+    display: grid;
+    gap: 4px;
+    margin-bottom: 15px;
+    padding: 12px 13px;
+    color: rgba(255, 255, 255, .5);
+    font-size: 11.5px;
+    border: 1px solid rgba(247, 185, 85, .16);
+    border-radius: 12px;
+    background: rgba(247, 185, 85, .055);
+}
+
+.library-unavailable-note strong {
+    color: #f7c86e;
+    font-size: 12px;
+}
+
+.library-stat-grid div {
+    min-width: 0;
+    padding: 13px 12px;
+    border: 1px solid rgba(255, 255, 255, .06);
+    border-radius: 12px;
+    background: rgba(255, 255, 255, .025);
+}
+
+.library-stat-grid dt {
+    overflow: hidden;
+    color: rgba(255, 255, 255, .42);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: .65px;
+    text-overflow: ellipsis;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.library-stat-grid dd {
+    margin: 8px 0 0;
+    overflow: hidden;
+    color: #f4f2fb;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    font-weight: 800;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.library-last-played {
+    display: grid;
+    gap: 5px;
+    margin-top: 15px;
+    padding: 14px 15px;
+    border: 1px solid rgba(255, 255, 255, .06);
+    border-radius: 12px;
+    background: rgba(255, 255, 255, .025);
+}
+
+.library-last-played span {
+    color: rgba(255, 255, 255, .38);
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: .75px;
+    text-transform: uppercase;
+}
+
+.library-last-played strong,
+.library-last-played small {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.library-last-played strong {
+    color: #f4f2fb;
+    font-size: 13.5px;
+    font-weight: 800;
+}
+
+.library-last-played small {
+    color: rgba(255, 255, 255, .46);
+    font-size: 12px;
+}
+
+.library-breakdown {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 18px;
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1px solid rgba(255, 255, 255, .07);
+}
+
+.library-breakdown span {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 6px;
+    color: rgba(255, 255, 255, .55);
+    font-size: 13px;
+}
+
+.library-breakdown strong {
+    font-size: 14px;
+    font-weight: 900;
+}
+
+.library-empty-state {
+    display: grid;
+    gap: 7px;
+    padding: 22px;
+    color: rgba(255, 255, 255, .52);
+    border: 1px solid rgba(255, 255, 255, .07);
+    border-radius: 16px;
+    background: #100f18;
+}
+
+.library-empty-state strong {
+    color: #f4f2fb;
+    font-size: 15px;
+}
+
+@media (max-width: 900px) {
+    .library-summary-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .library-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .library-stat-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}

@@ -1,3 +1,199 @@
+/* Base Jellyseerr card and grid styles */
+
+.seerr-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 20px 16px;
+}
+
+.seerr-card {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    min-width: 0;
+}
+
+.seerr-poster {
+    position: relative;
+    aspect-ratio: 2 / 3;
+    overflow: hidden;
+    background-color: var(--color-card);
+    border: 1px solid var(--color-border);
+    border-radius: 14px;
+    box-shadow: 0 18px 34px -24px rgba(0, 0, 0, .9);
+}
+
+.seerr-poster img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.seerr-poster-fallback {
+    display: grid;
+    width: 100%;
+    height: 100%;
+    place-items: center;
+    color: rgba(255, 255, 255, .2);
+}
+
+.seerr-poster-fallback svg {
+    width: 30px;
+    height: 30px;
+}
+
+/* Scrim behind the status pill; bright or busy poster art would otherwise
+   wash the pill out. Clipped by the poster's radius + overflow, and kept
+   under the pill by the z-index below. */
+.seerr-poster::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    height: 46%;
+    pointer-events: none;
+    background: linear-gradient(
+        to top,
+        rgba(8, 7, 12, .92) 0%,
+        rgba(8, 7, 12, .58) 32%,
+        rgba(8, 7, 12, .2) 62%,
+        transparent 100%
+    );
+}
+
+/* Status pill sits on the poster so the card stays compact. */
+.seerr-status {
+    position: absolute;
+    z-index: 1;
+    right: 7px;
+    bottom: 7px;
+    left: 7px;
+    padding: 4px 7px;
+    overflow: hidden;
+    color: #fff;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 800;
+    text-align: center;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    border: 1px solid rgba(255, 255, 255, .12);
+    border-radius: 8px;
+    background: rgba(8, 7, 12, .74);
+    backdrop-filter: blur(6px);
+}
+
+.seerr-status.is-available {
+    color: var(--color-green-text);
+    border-color: rgba(52, 216, 166, .5);
+    background: rgba(52, 216, 166, .26);
+}
+
+/* Partially available reads as a dimmer version of the same green. */
+.seerr-status.is-partial {
+    color: var(--color-green-text);
+    border-color: rgba(52, 216, 166, .3);
+    background: rgba(52, 216, 166, .14);
+}
+
+.seerr-status.is-requested {
+    color: #dbeeff;
+    border-color: rgba(59, 158, 255, .5);
+    background: rgba(59, 158, 255, .28);
+}
+
+.seerr-status.is-pending {
+    color: #ffe3b0;
+    border-color: rgba(247, 185, 85, .5);
+    background: rgba(247, 185, 85, .26);
+}
+
+.seerr-status.is-declined,
+.seerr-status.is-failed {
+    color: #ffdcdc;
+    border-color: rgba(255, 107, 107, .5);
+    background: rgba(255, 107, 107, .3);
+}
+
+.seerr-4k {
+    position: absolute;
+    z-index: 1;
+    top: 7px;
+    right: 7px;
+    padding: 2px 6px;
+    color: #fff;
+    font-family: var(--font-mono);
+    font-size: 9.5px;
+    font-weight: 800;
+    border: 1px solid rgba(255, 255, 255, .16);
+    border-radius: 6px;
+    background: rgba(8, 7, 12, .7);
+    backdrop-filter: blur(6px);
+}
+
+.seerr-body {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+}
+
+.seerr-title {
+    overflow: hidden;
+    color: #f4f2fb;
+    font-size: 13px;
+    font-weight: 700;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.seerr-meta {
+    overflow: hidden;
+    color: rgba(255, 255, 255, .5);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.seerr-foot {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+    margin-top: 2px;
+}
+
+.seerr-avatar {
+    display: grid;
+    flex: 0 0 20px;
+    width: 20px;
+    height: 20px;
+    place-items: center;
+    color: var(--color-purple-soft);
+    font-size: 9.5px;
+    font-weight: 800;
+    border-radius: 999px;
+    background: rgba(124, 92, 255, .22);
+}
+
+.seerr-user {
+    overflow: hidden;
+    color: rgba(255, 255, 255, .62);
+    font-size: 11.5px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.seerr-time {
+    margin-left: auto;
+    color: rgba(255, 255, 255, .34);
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    white-space: nowrap;
+}
+
 .seerr-workspace {
     min-width: 0;
 }
