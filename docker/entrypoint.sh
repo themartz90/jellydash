@@ -1,12 +1,34 @@
 #!/bin/sh
 set -eu
 
-# A MariaDB-to-SQLite migration runs from a one-off container after the normal
-# app has stopped. Do not seed auth or start any background workers first: the
-# migration must only read from the MariaDB source.
+# One-off console commands (for example `docker compose run --rm app php bin/console.php ...`)
+# must not clear the live Twig cache, seed auth, or spawn background workers.
+is_console=0
+console_cmd=""
 if [ "${1:-}" = "php" ] \
-    && { [ "${2:-}" = "bin/console.php" ] || [ "${2:-}" = "/var/www/html/bin/console.php" ]; } \
-    && [ "${3:-}" = "database:migrate-to-sqlite" ]; then
+    && { [ "${2:-}" = "bin/console.php" ] || [ "${2:-}" = "./bin/console.php" ] || [ "${2:-}" = "/var/www/html/bin/console.php" ]; }; then
+    is_console=1
+    console_cmd="${3:-}"
+elif [ "${1:-}" = "bin/console.php" ] || [ "${1:-}" = "./bin/console.php" ] || [ "${1:-}" = "/var/www/html/bin/console.php" ]; then
+    is_console=1
+    console_cmd="${2:-}"
+fi
+
+if [ "$is_console" = "1" ]; then
+    # A MariaDB-to-SQLite migration runs from a one-off container after the normal
+    # app has stopped. Do not touch runtime directories, seed auth, or start any
+    # background workers: the migration must only read from the MariaDB source.
+    if [ "$console_cmd" = "database:migrate-to-sqlite" ]; then
+        exec "$@"
+    fi
+
+    if [ "$(id -u)" = "0" ]; then
+        for dir in /var/www/html/var/cache /var/www/html/var/data /var/www/html/var/log; do
+            mkdir -p "$dir"
+            gosu www-data test -w "$dir" || chown www-data:www-data "$dir"
+        done
+        exec gosu www-data "$@"
+    fi
     exec "$@"
 fi
 
