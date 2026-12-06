@@ -175,6 +175,35 @@ final class Modules
     }
 
     /**
+     * Fingerprint of loaded module templates so the production Twig cache
+     * invalidates when module templates are added, removed, or edited.
+     */
+    public static function templateFingerprint(): string
+    {
+        $paths = self::templatePaths();
+        if ($paths === []) {
+            return '';
+        }
+
+        $entries = [];
+        foreach ($paths as $namespace => $dir) {
+            $iterator = new \RecursiveIteratorIterator(
+                new \RecursiveDirectoryIterator($dir, \FilesystemIterator::SKIP_DOTS)
+            );
+            foreach ($iterator as $file) {
+                if (!$file instanceof \SplFileInfo || !$file->isFile()) {
+                    continue;
+                }
+                $relative = ltrim(str_replace('\\', '/', substr($file->getPathname(), strlen($dir))), '/');
+                $entries[] = $namespace . ':' . $relative . ':' . (int) $file->getMTime() . ':' . (int) $file->getSize();
+            }
+        }
+        sort($entries, SORT_STRING);
+
+        return hash('sha256', implode("\n", $entries));
+    }
+
+    /**
      * Globally-loaded asset URLs, cache-busted by each asset's own mtime.
      *
      * @return array{styles: array<int, string>, scripts: array<int, string>}

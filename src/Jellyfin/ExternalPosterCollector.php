@@ -150,10 +150,6 @@ final class ExternalPosterCollector
                         $result['error'] = $reason;
                         break;
                     }
-                    if (in_array($error->getCode(), [401, 403, 429, 503], true)) {
-                        $result['error'] = $reason;
-                        break;
-                    }
                 }
             }
         } catch (\Throwable $error) {

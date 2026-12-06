@@ -494,11 +494,11 @@ final class LibraryOverviewService
         $letters = '';
         foreach (preg_split('/\s+/', trim($name)) ?: [] as $part) {
             if ($part !== '') {
-                $letters .= strtoupper(mb_substr($part, 0, 1));
+                $letters .= mb_strtoupper(mb_substr($part, 0, 1, 'UTF-8'), 'UTF-8');
             }
         }
 
-        return mb_substr($letters !== '' ? $letters : strtoupper(mb_substr($name, 0, 1)), 0, 3);
+        return mb_substr($letters !== '' ? $letters : mb_strtoupper(mb_substr($name, 0, 1, 'UTF-8'), 'UTF-8'), 0, 3, 'UTF-8');
     }
 
     /** @return array{rows: array<int, \Dibi\Row>, available: bool} */

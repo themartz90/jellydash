@@ -36,7 +36,7 @@ class View
 
         $this->twig = new Environment($loader, [
             // No compiled cache in debug/dev (always fresh); file cache in production.
-            'cache' => Config::isDebug() ? false : CACHE_DIR . '/twig/' . hash('sha256', self::version() . "\0" . self::ASSET_REVISION),
+            'cache' => Config::isDebug() ? false : self::twigCachePath(),
             'auto_reload' => Config::isDebug(),
             'debug' => Config::isDebug(),
         ]);
@@ -123,6 +123,11 @@ class View
     public function exists(string $template): bool
     {
         return file_exists(TEMPLATES_DIR . $template . '.twig');
+    }
+
+    public static function twigCachePath(): string
+    {
+        return CACHE_DIR . '/twig/' . hash('sha256', self::version() . "\0" . self::ASSET_REVISION . "\0" . Modules::templateFingerprint());
     }
 
     public static function version(): string

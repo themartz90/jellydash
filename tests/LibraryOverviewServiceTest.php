@@ -83,6 +83,16 @@ final class LibraryOverviewServiceTest extends TestCase
         $this->assertSame('2 days ago', $relativeTime->invoke($service, new \DateTimeImmutable('@' . (time() - 172800))));
     }
 
+    public function testGlyphForUppercasesMultibyteInitials(): void
+    {
+        $service = new LibraryOverviewService();
+        $glyphFor = new \ReflectionMethod($service, 'glyphFor');
+
+        $this->assertSame('ČF', $glyphFor->invoke($service, 'české filmy'));
+        $this->assertSame('Š', $glyphFor->invoke($service, 'štáb'));
+        $this->assertSame('Ü', $glyphFor->invoke($service, 'über'));
+    }
+
     public function testLargeLibrariesUseCountsWithoutEnumeratingEveryItem(): void
     {
         $client = new FakeLibraryOverviewClient(

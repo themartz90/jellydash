@@ -265,6 +265,37 @@ final class HistoryLibraryBackfillServiceTest extends TestCase
         $this->assertSame(0, $calls);
     }
 
+    public function testCandidateLookupRespectsPlatformUnresolvedRepresentationWithoutSqlWarnings(): void
+    {
+        $this->seedPlay('candidate-null', 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa', 'Movies');
+        $this->seedPlay('candidate-resolved', 'bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb', 'Movies', true);
+        if ($this->database->getPlatform()->isSqlite()) {
+            $this->seedPlay('candidate-empty', 'cccccccccccccccccccccccccccccccc', 'Movies');
+            $this->connection->update('play_history', ['library_resolved_at' => ''])
+                ->where('session_key = %s', 'candidate-empty')
+                ->execute();
+        }
+
+        $service = $this->service(static function (array $ids): array {
+            $meta = [];
+            foreach ($ids as $id) {
+                $meta[$id] = ['runtime_sec' => 1800, 'library' => 'Backfilled'];
+            }
+
+            return $meta;
+        });
+
+        $expected = $this->database->getPlatform()->isSqlite() ? 2 : 1;
+        $status = $service->status();
+        $this->assertSame($expected, $status['total']);
+        $result = $service->runBatch();
+        $this->assertSame('complete', $result['state']);
+        $this->assertSame($expected, $result['processed']);
+        if (!$this->database->getPlatform()->isSqlite()) {
+            $this->assertSame([], $this->connection->query('SHOW WARNINGS')->fetchAll());
+        }
+    }
+
     /** @param callable(array<int, string>): array<string, array{runtime_sec: int, library: string}> $loader */
     private function service(callable $loader): HistoryLibraryBackfillService
     {

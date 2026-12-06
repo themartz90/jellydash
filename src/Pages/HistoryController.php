@@ -259,8 +259,12 @@ final class HistoryController extends Controller
         $completion = $runtimeSec > 0 ? min(100, (int) round(($watchedSec / $runtimeSec) * 100)) : 0;
         $positionKnown = $runtimeSec > 0 && !str_starts_with((string) ($row['session_key'] ?? ''), PlaybackReportingParser::SESSION_PREFIX);
         $positionFinished = $positionKnown && $watchedSec * 100 >= $runtimeSec * 95;
-        $seriesName = (string) ($row['series_name'] ?? '');
-        $itemName = (string) ($row['item_name'] ?? 'Unknown title');
+        $seriesName = trim((string) ($row['series_name'] ?? ''));
+        $itemName = trim((string) ($row['item_name'] ?? ''));
+        $itemNameMissing = $itemName === '';
+        if ($itemNameMissing) {
+            $itemName = 'Unknown title';
+        }
         $user = (string) ($row['user_name'] ?? '');
         if (trim($user) === '') {
             $user = 'Unknown user';
@@ -275,10 +279,10 @@ final class HistoryController extends Controller
             'avatarBg' => $this->avatarBg($userId !== '' ? $userId : $user),
             'avatarUrl' => $avatars->url($userId) ?? '',
             'title' => $itemType === 'Episode' && $seriesName !== '' ? $seriesName : $itemName,
-            'titleMissing' => !isset($row['item_name']) && !($itemType === 'Episode' && $seriesName !== ''),
+            'titleMissing' => $itemNameMissing && !($itemType === 'Episode' && $seriesName !== ''),
             'userMissing' => trim((string) ($row['user_name'] ?? '')) === '',
             'itemType' => $itemType,
-            'sub' => $this->itemDetail($itemType, (string) ($row['season_ep'] ?? ''), $itemName),
+            'sub' => $this->itemDetail($itemType, (string) ($row['season_ep'] ?? ''), $itemNameMissing ? '' : $itemName),
             'library' => $library,
             'methodLabel' => $isTranscode ? 'Transcoding' : 'Direct',
             'isTranscode' => $isTranscode,

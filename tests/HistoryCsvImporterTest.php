@@ -87,6 +87,56 @@ final class HistoryCsvImporterTest extends TestCase
         );
     }
 
+    public function testImportRefreshesLibraryOverviewOnlyWhenRowsAreInserted(): void
+    {
+        $path = $this->csvFile($this->csvRow([
+            'session_key' => 'phpunit-native-csv-refresh',
+            'item_id' => 'phpunit-native-refresh-item',
+        ]));
+
+        $refreshCalls = 0;
+        $importer = new HistoryCsvImporter(
+            Container::db(),
+            new HistoryCsvParser(),
+            $this->repository,
+            static function () use (&$refreshCalls): void {
+                ++$refreshCalls;
+            },
+        );
+
+        $preview = $importer->previewFile($path);
+        $this->assertSame(1, $preview['importable']);
+        $this->assertSame(0, $refreshCalls);
+
+        $firstImport = $importer->importFile($path);
+        $this->assertSame(['parsed' => 1, 'inserted' => 1, 'skipped' => 0], $firstImport);
+        $this->assertSame(1, $refreshCalls);
+
+        $secondImport = $importer->importFile($path);
+        $this->assertSame(['parsed' => 1, 'inserted' => 0, 'skipped' => 1], $secondImport);
+        $this->assertSame(1, $refreshCalls);
+    }
+
+    public function testImportIgnoresLibraryOverviewRefreshFailures(): void
+    {
+        $path = $this->csvFile($this->csvRow([
+            'session_key' => 'phpunit-native-csv-refresh-error',
+            'item_id' => 'phpunit-native-refresh-error-item',
+        ]));
+
+        $importer = new HistoryCsvImporter(
+            Container::db(),
+            new HistoryCsvParser(),
+            $this->repository,
+            static function (): void {
+                throw new RuntimeException('Jellyfin unavailable.');
+            },
+        );
+
+        $result = $importer->importFile($path);
+        $this->assertSame(['parsed' => 1, 'inserted' => 1, 'skipped' => 0], $result);
+    }
+
     public function testReplayRoundTripAndOlderBackupMergeKeepBothPlays(): void
     {
         $start = new DateTimeImmutable('2099-06-19 12:00:00');

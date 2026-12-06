@@ -15,15 +15,22 @@ final class HistoryCsvImporter
     private Database $database;
     private HistoryCsvParser $parser;
     private PlayHistoryRepository $repository;
+    /** @var callable(): void|null */
+    private $refreshLibraryOverview;
 
+    /**
+     * @param callable(): void|null $refreshLibraryOverview
+     */
     public function __construct(
         ?Database $database = null,
         ?HistoryCsvParser $parser = null,
         ?PlayHistoryRepository $repository = null,
+        ?callable $refreshLibraryOverview = null,
     ) {
         $this->database = $database ?? Container::db();
         $this->parser = $parser ?? new HistoryCsvParser();
         $this->repository = $repository ?? new PlayHistoryRepository($this->database);
+        $this->refreshLibraryOverview = $refreshLibraryOverview;
     }
 
     /** @return array{parsed: int, importable: int, skipped: int, kind: 'jellydash'} */
@@ -51,7 +58,7 @@ final class HistoryCsvImporter
         $this->emit($onProgress, 'preparing', 0, $total, 0, 0);
 
         $this->repository->prepareHistoryImport();
-        return (new HistoryWriteGuard($this->database))->run(function () use ($path, $onProgress, $total): array {
+        $stats = (new HistoryWriteGuard($this->database))->run(function () use ($path, $onProgress, $total): array {
             $connection = $this->database->getDibi();
             $connection->begin();
             try {
@@ -64,6 +71,27 @@ final class HistoryCsvImporter
 
             return $stats;
         });
+
+        if ($stats['inserted'] > 0) {
+            $this->refreshLibraryOverview();
+        }
+
+        return $stats;
+    }
+
+    private function refreshLibraryOverview(): void
+    {
+        try {
+            if ($this->refreshLibraryOverview !== null) {
+                ($this->refreshLibraryOverview)();
+
+                return;
+            }
+
+            (new LibraryOverviewService())->refreshCache();
+        } catch (\Throwable) {
+            // The background warmer will pick the new plays up on its next run.
+        }
     }
 
     /**

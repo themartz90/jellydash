@@ -167,9 +167,7 @@ final class HistoryLibraryBackfillService
                             'library_resolved_at' => $now,
                             'library_resolved_at_epoch' => $nowInstant->getTimestamp(),
                         ])->where('id = %i', (int) $row['id'])
-                            ->where($this->database->getPlatform()->isSqlite()
-                                ? "(library_resolved_at IS NULL OR library_resolved_at = '')"
-                                : 'library_resolved_at IS NULL')
+                            ->where($this->unresolvedLibrarySql())
                             ->execute();
                     }
 
@@ -236,8 +234,8 @@ final class HistoryLibraryBackfillService
             "SELECT COUNT(*) AS row_count, COALESCE(MAX(id), 0) AS maximum_id
              FROM play_history
              WHERE item_id <> '' AND item_type <> 'TvChannel'
-               AND (library_resolved_at IS NULL OR library_resolved_at = '')
-               AND " . $this->history->visibleHistorySql('play_history')
+               AND " . $this->unresolvedLibrarySql() . '
+               AND ' . $this->history->visibleHistorySql('play_history')
         )->fetch();
         if ($row === false) {
             return [0, 0];
@@ -255,11 +253,18 @@ final class HistoryLibraryBackfillService
             ->where('id <= %i', $highWatermark)
             ->where('item_id <> %s', '')
             ->where('item_type <> %s', 'TvChannel')
-            ->where('(library_resolved_at IS NULL OR library_resolved_at = %s)', '')
+            ->where($this->unresolvedLibrarySql())
             ->where($this->history->visibleHistorySql('play_history'))
             ->orderBy('id')
             ->limit($limit)
             ->fetchAll();
+    }
+
+    private function unresolvedLibrarySql(): string
+    {
+        return $this->database->getPlatform()->isSqlite()
+            ? "(library_resolved_at IS NULL OR library_resolved_at = '')"
+            : 'library_resolved_at IS NULL';
     }
 
     /**

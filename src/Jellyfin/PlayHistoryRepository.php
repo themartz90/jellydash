@@ -1974,7 +1974,9 @@ final class PlayHistoryRepository implements LibraryHistorySource
             ? 'library COLLATE BINARY = %s'
             : 'BINARY library = %s', $filters->mediaLibrary);
         $selection->where('library_resolved_at IS NOT NULL');
-        $selection->where('library_resolved_at <> %s', '');
+        if ($this->platform->isSqlite()) {
+            $selection->where('library_resolved_at <> %s', '');
+        }
     }
 
     private function applyMovieMediaIdFilter(\Dibi\Fluent $selection, string $itemId): void

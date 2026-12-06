@@ -135,6 +135,61 @@ final class HistoryPresentationTest extends TestCase
         self::assertSame('At least 95% position', $atThreshold['finishedLabel']);
     }
 
+    public function testEmptyItemNameTreatsMovieTitleAsMissingAndKeepsEpisodeSubtitleClean(): void
+    {
+        $controller = (new ReflectionClass(Mk\Framework\Pages\HistoryController::class))->newInstanceWithoutConstructor();
+        $method = new ReflectionMethod($controller, 'rowView');
+        $avatars = new Mk\Framework\Jellyfin\JellyfinUserAvatars();
+
+        foreach (['', '   '] as $emptyName) {
+            $movieRow = new Dibi\Row([
+                'item_type' => 'Movie',
+                'item_id' => 'empty-movie',
+                'play_method' => 'DirectPlay',
+                'watched_sec' => 600,
+                'watch_duration_sec' => 600,
+                'runtime_sec' => 3600,
+                'is_finished' => 0,
+                'series_name' => null,
+                'item_name' => $emptyName,
+                'user_name' => 'Synthetic viewer',
+                'user_id' => null,
+                'library' => 'Movies',
+                'client' => 'Web',
+                'device' => 'Browser',
+            ]);
+            $movie = $method->invoke($controller, $movieRow, new DateTimeImmutable('2026-08-22 12:00:00'), $avatars);
+            self::assertSame('Unknown title', $movie['title']);
+            self::assertTrue($movie['titleMissing']);
+            self::assertSame('Movie', $movie['sub']);
+
+            $html = $this->twig()->render('history/_history_row.twig', ['play' => $movie]);
+            self::assertStringContainsString('Unknown title', $html);
+        }
+
+        $episodeRow = new Dibi\Row([
+            'item_type' => 'Episode',
+            'item_id' => 'empty-episode',
+            'play_method' => 'DirectPlay',
+            'watched_sec' => 600,
+            'watch_duration_sec' => 600,
+            'runtime_sec' => 1800,
+            'is_finished' => 0,
+            'series_name' => 'Severance',
+            'season_ep' => 'S1 E2',
+            'item_name' => '',
+            'user_name' => 'Synthetic viewer',
+            'user_id' => null,
+            'library' => 'TV Shows',
+            'client' => 'Web',
+            'device' => 'Browser',
+        ]);
+        $episode = $method->invoke($controller, $episodeRow, new DateTimeImmutable('2026-08-22 12:00:00'), $avatars);
+        self::assertSame('Severance', $episode['title']);
+        self::assertFalse($episode['titleMissing']);
+        self::assertSame('S1 E2', $episode['sub']);
+    }
+
     private function twig(string $locale = 'en'): Environment
     {
         $translator = new \Mk\Framework\I18n\Translator(new \Mk\Framework\I18n\Catalog(ROOT_DIR . '/locales'), $locale, 'UTC');
