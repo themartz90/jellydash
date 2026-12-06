@@ -63,13 +63,11 @@ try {
     header('Content-Type: text/csv; charset=utf-8');
     header('Content-Disposition: attachment; filename="jellydash-history-' . date('Y-m-d') . '.csv"');
     header('Cache-Control: no-store, no-cache, must-revalidate');
-    if (is_array($size) && isset($size['size'])) {
+    if (is_array($size)) {
         header('Content-Length: ' . (int) $size['size']);
     }
 
-    if (fpassthru($output) === false) {
-        Log::logErrorMessage('History export output stopped before the response completed.', HistoryCsvExporter::class);
-    }
+    fpassthru($output);
 } catch (\Throwable $e) {
     Log::logException($e);
     http_response_code(500);

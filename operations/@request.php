@@ -8,12 +8,14 @@ use Mk\Framework\Config;
 use Mk\Framework\Csrf;
 use Mk\Framework\ExclusionList;
 use Mk\Framework\I18n\LocalePreference;
+use Mk\Framework\I18n\LocaleRegistry;
 use Mk\Framework\Jellyseerr\JellyseerrClient;
 use Mk\Framework\Jellyseerr\RequestLink;
 use Mk\Framework\Main;
 use Mk\Framework\Pager;
 use Mk\Framework\Pages\LoginController;
 use Mk\Framework\Push\NotificationLibraryExclusions;
+use Mk\Framework\RequestContext;
 use Mk\Framework\Requests;
 use Mk\Framework\View;
 
@@ -21,6 +23,8 @@ use Mk\Framework\View;
     // Init Requests Class
     $requests = new Requests();
     $translator ??= LocalePreference::translator();
+    $localeRegistry ??= new LocaleRegistry();
+    $requestContext ??= RequestContext::fromConfig();
     $reject = static function (int $status, string $key, string $fallback) use ($translator): never {
         http_response_code($status);
         header('Content-Type: text/plain; charset=utf-8');

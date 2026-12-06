@@ -62,8 +62,8 @@ if (session_status() === PHP_SESSION_ACTIVE) {
 
 try {
     $body = PushJsonRequest::decode();
-    $endpoint = is_array($body) ? (string) ($body['endpoint'] ?? '') : '';
-    $keys = is_array($body) && isset($body['keys']) && is_array($body['keys']) ? $body['keys'] : [];
+    $endpoint = (string) ($body['endpoint'] ?? '');
+    $keys = isset($body['keys']) && is_array($body['keys']) ? $body['keys'] : [];
     $p256dh = (string) ($keys['p256dh'] ?? '');
     $auth = (string) ($keys['auth'] ?? '');
 

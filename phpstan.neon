@@ -3,6 +3,9 @@ parameters:
     paths:
         - src
         - modules
+        - public/api
+        - operations
+        - bin
     bootstrapFiles:
         - phpstan-bootstrap.php
     reportUnmatchedIgnoredErrors: false

@@ -2,6 +2,8 @@
 
 declare(strict_types=1);
 
+namespace Mk\Framework\Api\HistoryCsv;
+
 use Dotenv\Dotenv;
 use Mk\Framework\Authorization;
 use Mk\Framework\Csrf;

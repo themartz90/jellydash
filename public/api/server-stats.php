@@ -38,7 +38,7 @@ if (is_readable('/proc/cpuinfo')) {
     $cores = preg_match_all('/^processor\s*:/m', $cpuInfo);
 }
 
-if ($load !== false && isset($load[0]) && $cores > 0) {
+if ($load !== false && $cores > 0) {
     $cpuPct = min(100, max(0, (int) round(((float) $load[0] / $cores) * 100)));
     $stats['available'] = true;
     $stats['status'] = 'Online';

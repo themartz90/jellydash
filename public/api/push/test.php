@@ -64,7 +64,7 @@ try {
 
     return;
 }
-$scope = is_array($body) ? (string) ($body['scope'] ?? 'current') : 'current';
+$scope = (string) ($body['scope'] ?? 'current');
 if (!in_array($scope, ['current', 'all'], true)) {
     http_response_code(400);
     echo json_encode(['error' => $text('push_scope_invalid', 'Invalid notification test scope.')]);
