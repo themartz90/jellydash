@@ -88,5 +88,41 @@
       "status": "draft",
       "text": "Pomozte s překlady",
       "source": "sha256:0382d1fede55701bace4d17eb1afeab3d14261ae20788d527510f30bc0bbbc45"
+  },
+  {
+      "key": "release_dialog.v2_0_1_title",
+      "status": "draft",
+      "text": "Navigace v Nastavení a opravy spolehlivosti",
+      "source": "sha256:23494952112ffe6b8b19bead6faf4a2bc4684bc6deeff45c2f780762b7059657"
+  },
+  {
+      "key": "release_dialog.v2_0_1_summary",
+      "status": "draft",
+      "text": "Jellydash 2.0.1 přidává rychlou navigaci po sekcích v Nastavení a opravuje okrajové chyby pro MariaDB, seznamy výjimek a jednorázové příkazy konzole v Dockeru.",
+      "source": "sha256:f9b1ed94a482f0b9098077f592690909425095044399b90863fc35ea8aa51f43"
+  },
+  {
+      "key": "release_dialog.v2_0_1_highlight_1",
+      "status": "draft",
+      "text": "Z nové navigační lišty v horní části Nastavení se dostanete přímo na jakoukoli sekci a diskuzi o jazycích otevřete přímo z Nastavení → Obecné.",
+      "source": "sha256:217edf191253aecf8beb181a961b85a7f5a015d1015a2ba46b89570dfab1a867"
+  },
+  {
+      "key": "release_dialog.v2_0_1_highlight_2",
+      "status": "draft",
+      "text": "Výjimky knihoven a uživatelů v Nastavení nyní správně zachovávají názvy obsahující čárky a import CSV automaticky obnovuje přehled Knihoven.",
+      "source": "sha256:38e5cec73f5a5e38f19ad7038989269a5eed190d06c9ce43b98a3dfedb684702"
+  },
+  {
+      "key": "release_dialog.v2_0_1_highlight_3",
+      "status": "draft",
+      "text": "Instalace s MariaDB se zapnutým ONLY_FULL_GROUP_BY, nové databáze bez přihlášení a jednorázové příkazy konzole v Dockeru nyní fungují bez chyb.",
+      "source": "sha256:4345556736c007b06c3582730e0e11880ba84b1883e328cdddcb3299d018cebb"
+  },
+  {
+      "key": "release_dialog.v2_0_1_link_1",
+      "status": "draft",
+      "text": "Úplné poznámky k vydání",
+      "source": "sha256:3e8f4737939424e809d5076403b70b7519c08a8c56fb3583a7a87ad2b2572789"
   }
 ]

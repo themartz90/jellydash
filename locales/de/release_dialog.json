@@ -88,5 +88,41 @@
         "status": "draft",
         "text": "Bei Übersetzungen helfen",
         "source": "sha256:0382d1fede55701bace4d17eb1afeab3d14261ae20788d527510f30bc0bbbc45"
+    },
+    {
+        "key": "release_dialog.v2_0_1_title",
+        "status": "draft",
+        "text": "Navigation in den Einstellungen und Fehlerbehebungen",
+        "source": "sha256:23494952112ffe6b8b19bead6faf4a2bc4684bc6deeff45c2f780762b7059657"
+    },
+    {
+        "key": "release_dialog.v2_0_1_summary",
+        "status": "draft",
+        "text": "Jellydash 2.0.1 ergänzt eine schnelle Bereichsnavigation in den Einstellungen und behebt Randfälle bei MariaDB, Ausschlusslisten und einmaligen Docker-Konsolenbefehlen.",
+        "source": "sha256:f9b1ed94a482f0b9098077f592690909425095044399b90863fc35ea8aa51f43"
+    },
+    {
+        "key": "release_dialog.v2_0_1_highlight_1",
+        "status": "draft",
+        "text": "Springe über die neue Navigationsleiste oben in den Einstellungen direkt zu jedem Bereich und öffne die Sprachdiskussion direkt unter Einstellungen → Allgemein.",
+        "source": "sha256:217edf191253aecf8beb181a961b85a7f5a015d1015a2ba46b89570dfab1a867"
+    },
+    {
+        "key": "release_dialog.v2_0_1_highlight_2",
+        "status": "draft",
+        "text": "Bibliotheks- und Benutzerausschlüsse in den Einstellungen behalten jetzt Namen mit Kommas bei, und CSV-Importe aktualisieren die Bibliotheksübersicht automatisch.",
+        "source": "sha256:38e5cec73f5a5e38f19ad7038989269a5eed190d06c9ce43b98a3dfedb684702"
+    },
+    {
+        "key": "release_dialog.v2_0_1_highlight_3",
+        "status": "draft",
+        "text": "MariaDB-Installationen mit aktiviertem ONLY_FULL_GROUP_BY, frische Datenbanken ohne Anmeldung und einmalige Docker-Konsolenbefehle laufen jetzt fehlerfrei.",
+        "source": "sha256:4345556736c007b06c3582730e0e11880ba84b1883e328cdddcb3299d018cebb"
+    },
+    {
+        "key": "release_dialog.v2_0_1_link_1",
+        "status": "draft",
+        "text": "Vollständige Versionshinweise",
+        "source": "sha256:3e8f4737939424e809d5076403b70b7519c08a8c56fb3583a7a87ad2b2572789"
     }
 ]

@@ -88,5 +88,41 @@
     "params": {},
     "text": "Help with translations",
     "note": "Jellydash 2.0.0 release dialog, link to the translation contributor guide."
+  },
+  {
+    "key": "release_dialog.v2_0_1_title",
+    "params": {},
+    "text": "Settings navigation and reliability fixes",
+    "note": "Jellydash 2.0.1 release dialog, dialog title."
+  },
+  {
+    "key": "release_dialog.v2_0_1_summary",
+    "params": {},
+    "text": "Jellydash 2.0.1 adds quick section navigation in Settings and fixes MariaDB, exclusion list and Docker console edge cases.",
+    "note": "Jellydash 2.0.1 release dialog, introductory sentence."
+  },
+  {
+    "key": "release_dialog.v2_0_1_highlight_1",
+    "params": {},
+    "text": "Jump straight to any section from the new navigation strip at the top of Settings, and open the language discussion directly from Settings → General.",
+    "note": "Jellydash 2.0.1 release dialog, first bullet, Settings navigation and language discussion link."
+  },
+  {
+    "key": "release_dialog.v2_0_1_highlight_2",
+    "params": {},
+    "text": "Library and user exclusions in Settings now preserve names containing commas, and CSV imports refresh the Libraries overview automatically.",
+    "note": "Jellydash 2.0.1 release dialog, second bullet, comma-safe exclusions and CSV cache refresh."
+  },
+  {
+    "key": "release_dialog.v2_0_1_highlight_3",
+    "params": {},
+    "text": "MariaDB installs with ONLY_FULL_GROUP_BY enabled, fresh open-access databases and one-off Docker console commands now work without errors.",
+    "note": "Jellydash 2.0.1 release dialog, third bullet, MariaDB, fresh install and Docker console fixes."
+  },
+  {
+    "key": "release_dialog.v2_0_1_link_1",
+    "params": {},
+    "text": "Full release notes",
+    "note": "Jellydash 2.0.1 release dialog, link to the GitHub release."
   }
 ]

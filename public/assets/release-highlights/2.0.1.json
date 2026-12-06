@@ -1,0 +1,17 @@
+{
+  "version": "2.0.1",
+  "auto_show": true,
+  "title": "Settings navigation and reliability fixes",
+  "summary": "Jellydash 2.0.1 adds quick section navigation in Settings and fixes MariaDB, exclusion list and Docker console edge cases.",
+  "highlights": [
+    "Jump straight to any section from the new navigation strip at the top of Settings, and open the language discussion directly from Settings → General.",
+    "Library and user exclusions in Settings now preserve names containing commas, and CSV imports refresh the Libraries overview automatically.",
+    "MariaDB installs with ONLY_FULL_GROUP_BY enabled, fresh open-access databases and one-off Docker console commands now work without errors."
+  ],
+  "links": [
+    {
+      "label": "Full release notes",
+      "url": "https://github.com/themartz90/jellydash/releases/tag/v2.0.1"
+    }
+  ]
+}

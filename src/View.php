@@ -19,7 +19,7 @@ use Twig\TwigFunction;
  */
 class View
 {
-    public const ASSET_REVISION = '20261206-split-page-css';
+    public const ASSET_REVISION = '20261206-v2.0.1';
 
     private Environment $twig;
     private Translator $translator;
