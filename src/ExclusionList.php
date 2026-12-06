@@ -68,7 +68,7 @@ final class ExclusionList
     }
 
     /** @return list<string> */
-    private static function parseCsv(string $raw): array
+    public static function parseCsv(string $raw): array
     {
         if (trim($raw) === '') {
             return [];
@@ -81,7 +81,7 @@ final class ExclusionList
      * @param array<int, mixed> $names
      * @return list<string>
      */
-    private static function normalize(array $names): array
+    public static function normalize(array $names): array
     {
         $unique = [];
         foreach ($names as $name) {
