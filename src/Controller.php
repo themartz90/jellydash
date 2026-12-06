@@ -4,8 +4,6 @@ declare(strict_types=1);
 
 namespace Mk\Framework;
 
-use Jenssegers\Agent\Agent;
-
 /**
  * Base page controller. Each page is a small Controller subclass with a
  * handle() method that builds its data and renders a template.
@@ -24,7 +22,7 @@ abstract class Controller
     }
 
     /**
-     * Shared layout data (current user, device info, page) merged with any
+     * Shared layout data (current user, page) merged with any
      * page-specific extras such as a title.
      *
      * @param array<string, mixed> $extra
@@ -33,7 +31,6 @@ abstract class Controller
     protected function layout(array $extra = []): array
     {
         $auth = new Authorization();
-        $agent = new Agent();
         $posterReviewCount = 0;
         if ($auth->can(Authorization::CAPABILITY_MANAGE_GLOBAL)) {
             try {
@@ -46,13 +43,6 @@ abstract class Controller
         $base = [
             'page' => PAGE,
             'user' => $auth->isUserLoggedIn() ? $auth->getUserData() : null,
-            'browser' => $agent->browser(),
-            'device' => $agent->device(),
-            'platform' => $agent->platform(),
-            'mobile' => $agent->isMobile(),
-            'desktop' => $agent->isDesktop(),
-            'phone' => $agent->isPhone(),
-            'iphone' => $agent->isiPhone(),
             'poster_review_count' => $posterReviewCount,
         ];
 
