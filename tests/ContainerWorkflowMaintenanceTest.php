@@ -110,6 +110,7 @@ final class ContainerWorkflowMaintenanceTest extends TestCase
         self::assertStringContainsString('/uploads/images/health-check.png', $workflow);
         self::assertStringContainsString('/uploads/blocked.php', $workflow);
         self::assertStringContainsString('= "403"', $workflow);
+        self::assertStringContainsString('ONLY_FULL_GROUP_BY', $workflow);
     }
 
     public function testComposePreservesEveryDocumentedCoreVariableAndModuleOverrides(): void

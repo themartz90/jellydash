@@ -59,6 +59,22 @@ jobs:
       - name: Check translation catalogs
         run: php bin/check-catalogs.php --complete-all
 
+      - name: Enable ONLY_FULL_GROUP_BY on MariaDB
+        run: |
+          php -r '
+          $mysqli = new mysqli(getenv("DB_HOST"), getenv("DB_USER"), getenv("DB_PASS"), getenv("DB_NAME"));
+          if ($mysqli->connect_errno !== 0) { exit(1); }
+          $current = (string) $mysqli->query("SELECT @@GLOBAL.sql_mode")->fetch_row()[0];
+          $modes = array_filter(array_map("trim", explode(",", $current)));
+          if (!in_array("ONLY_FULL_GROUP_BY", $modes, true)) {
+              $modes[] = "ONLY_FULL_GROUP_BY";
+              if (!$mysqli->query("SET GLOBAL sql_mode = \"" . $mysqli->real_escape_string(implode(",", $modes)) . "\"")) { exit(1); }
+          }
+          $verified = (string) $mysqli->query("SELECT @@GLOBAL.sql_mode")->fetch_row()[0];
+          echo "MariaDB GLOBAL sql_mode: " . $verified . "\n";
+          if (!str_contains($verified, "ONLY_FULL_GROUP_BY")) { exit(1); }
+          '
+
       - name: PHPUnit
         run: composer test
 
