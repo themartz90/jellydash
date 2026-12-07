@@ -148,13 +148,17 @@ try {
             break;
 
         case 'history:poll':
+            $jellyfin = Jellyfin\JellyfinRuntime::connection();
+            $collectJellyfin = $jellyfin->configured() || $jellyfin->source === 'unavailable';
             $monitor = new Health\WorkerMonitor();
             // Once a browser has introduced the one-time library repair, keep
             // advancing it in the background so closing the page cannot lose
             // progress. A missing task is deliberately not started here: the
             // user should see its upgrade dialog first.
             try {
-                (new Jellyfin\HistoryLibraryBackfillService())->continueStartedBatch();
+                if ($collectJellyfin) {
+                    (new Jellyfin\HistoryLibraryBackfillService())->continueStartedBatch();
+                }
             } catch (\Throwable $e) {
                 Log::logException($e);
             }
@@ -165,7 +169,9 @@ try {
             // Alert subscribed devices about plays that just started (skips the
             // users in PUSH_IGNORE_USERS). No-op unless VAPID keys are set.
             (new Console\HistoryPoll(
-                static fn (): int => $monitor->run('history', static fn (): int => (new Jellyfin\NowPlayingService())->recordActivePlays()),
+                static fn (): int => $collectJellyfin
+                    ? $monitor->run('history', static fn (): int => (new Jellyfin\NowPlayingService())->recordActivePlays())
+                    : 0,
                 static function () use ($monitor): int {
                     if (!Config::bool('PUSH_ENABLED', true)) {
                         return 0;
@@ -186,7 +192,7 @@ try {
                 },
             ))->run();
             try {
-                if (trim((string) Config::get('JELLYFIN_URL', '')) !== '') {
+                if ($jellyfin->configured()) {
                     (new Jellyfin\MovieRecoveryService())->runBatch();
                 }
             } catch (\Throwable $error) {
@@ -202,6 +208,10 @@ try {
             break;
 
         case 'artwork:poll':
+            $jellyfin = Jellyfin\JellyfinRuntime::connection();
+            if (!$jellyfin->configured() && $jellyfin->source !== 'unavailable') {
+                break;
+            }
             $result = (new Jellyfin\ArtworkCollector())->runBatch();
             if ($result['error'] !== null) {
                 echo 'Artwork collection paused: ' . $result['error'] . "\n";
@@ -311,6 +321,10 @@ try {
             break;
 
         case 'libraries:warm':
+            $jellyfin = Jellyfin\JellyfinRuntime::connection();
+            if (!$jellyfin->configured() && $jellyfin->source !== 'unavailable') {
+                break;
+            }
             // Refresh the cached library overview so the Libraries page never
             // triggers a cold multi-second scan inside a visitor's request.
             // Run on a timer by the entrypoint. Leaves the cache intact if

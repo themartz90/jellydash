@@ -5,10 +5,10 @@ declare(strict_types=1);
 namespace Mk\Framework\Pages;
 
 use Mk\Framework\Authorization;
-use Mk\Framework\Config;
 use Mk\Framework\Controller;
 use Mk\Framework\Jellyfin\JellyfinClient;
 use Mk\Framework\Jellyfin\JellyfinLinks;
+use Mk\Framework\Jellyfin\JellyfinRuntime;
 use Mk\Framework\Jellyseerr\JellyfinRequestLink;
 use Mk\Framework\Jellyseerr\JellyseerrClient;
 use Mk\Framework\Jellyseerr\LibraryFileRemoval;
@@ -63,7 +63,7 @@ final class JellyseerrController extends Controller
                 $detail['can_remove_files'] = $detail['can_manage'] && $detail['request'] !== null
                     && LibraryFileRemoval::available($detail['request']) && $this->canRemoveFiles($client);
                 $detail['check_jellyfin_link'] = $detail['state'] === 'current' && isset($detail['request']['jellyfinBinding'])
-                    && Config::get('JELLYFIN_URL', '') !== '';
+                    && JellyfinRuntime::connection()->configured();
                 if ($detail['request'] !== null) {
                     $detail['request'] = $this->localizeCard($detail['request']);
                 }
@@ -110,12 +110,13 @@ final class JellyseerrController extends Controller
         }
         $url = null;
         try {
-            $apiBase = JellyfinLinks::validatedBaseUrl((string) Config::get('JELLYFIN_URL', ''));
-            $linkBase = $apiBase === null ? null : JellyfinLinks::baseUrl($apiBase);
-            if ($id !== null && $apiBase !== null && $linkBase !== null) {
+            $jellyfin = new JellyfinClient();
+            $apiBase = JellyfinLinks::validatedBaseUrl($jellyfin->baseUrl());
+            $linkBase = $jellyfin->linkUrl();
+            if ($id !== null && $jellyfin->configured() && $apiBase !== null && $linkBase !== null) {
                 $binding = JellyfinRequestLink::binding($client->requestDetail($id));
                 if ($binding !== null) {
-                    $url = (new JellyfinRequestLink(new JellyfinClient($apiBase), $linkBase))->verifiedLink($binding);
+                    $url = (new JellyfinRequestLink($jellyfin, $linkBase))->verifiedLink($binding);
                 }
             }
         } catch (\RuntimeException | \InvalidArgumentException) {

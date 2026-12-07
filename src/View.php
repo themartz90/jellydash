@@ -9,6 +9,7 @@ use Mk\Framework\I18n\LocalePreference;
 use Mk\Framework\I18n\LocalizedImageUrl;
 use Mk\Framework\I18n\ReleaseCatalog;
 use Mk\Framework\I18n\Translator;
+use Mk\Framework\Jellyfin\JellyfinRuntime;
 use Twig\Environment;
 use Twig\Loader\FilesystemLoader;
 use Twig\TwigFunction;
@@ -94,7 +95,7 @@ class View
         $this->twig->addGlobal('downloads_configured', $downloadsConfigured);
         $this->twig->addGlobal('downloads_can_manage', Downloads\DownloadAccess::canManage());
         $this->twig->addGlobal('server_activity_allowed', (new Authorization())->can(Authorization::CAPABILITY_MANAGE_GLOBAL));
-        $this->twig->addGlobal('movie_recovery_allowed', trim((string) Config::get('JELLYFIN_URL', '')) !== ''
+        $this->twig->addGlobal('movie_recovery_allowed', trim(JellyfinRuntime::connection()->endpoint) !== ''
             && (new Authorization())->can(Authorization::CAPABILITY_MANAGE_GLOBAL));
 
         // App version (VERSION file at the repo root), shown in the sidebar.

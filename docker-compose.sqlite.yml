@@ -1,7 +1,7 @@
 # Optional SQLite setup for a new, small Jellydash install.
 #
-# Use this file without the MariaDB Compose file. Copy .env.example to .env,
-# set JELLYFIN_URL and JELLYFIN_API_TOKEN there, then start it:
+# With Docker Compose 2.24.0 or later, start here and connect Jellyfin in
+# the browser. Add a .env file alongside this file for optional settings.
 #   docker compose -f docker-compose.sqlite.yml up -d
 #
 # It deliberately does not include MariaDB. Existing MariaDB installs should
@@ -15,7 +15,8 @@ services:
     ports:
       - "${APP_PORT:-8080}:80"
     env_file:
-      - .env
+      - path: .env
+        required: false
     environment:
       APP_DEFAULT_LANGUAGE: "${APP_DEFAULT_LANGUAGE:-en}"
       DB_DRIVER: sqlite3

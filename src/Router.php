@@ -5,12 +5,14 @@ declare(strict_types=1);
 namespace Mk\Framework;
 
 use Mk\Framework\Jellyseerr\RequestLink;
+use Mk\Framework\Jellyfin\JellyfinRuntime;
 use Mk\Framework\Pages\HistoryController;
 use Mk\Framework\Pages\DownloadsController;
 use Mk\Framework\Pages\HomeController;
 use Mk\Framework\Pages\JellyseerrController;
 use Mk\Framework\Pages\LibrariesController;
 use Mk\Framework\Pages\LoginController;
+use Mk\Framework\Pages\JellyfinSetupController;
 use Mk\Framework\Pages\MonthlyRecapController;
 use Mk\Framework\Pages\NowPlayingController;
 use Mk\Framework\Pages\ServerActivityController;
@@ -37,6 +39,7 @@ final class Router
         'statistics/recap' => MonthlyRecapController::class,
         'settings' => SettingsController::class,
         'login' => LoginController::class,
+        'setup' => JellyfinSetupController::class,
     ];
 
     public function __construct(private View $view)
@@ -59,6 +62,16 @@ final class Router
                 ? RequestLink::id($_GET['request'] ?? null)
                 : null;
             Pager::login($requestId);
+        }
+
+        if (in_array($key, ['homepage', 'now-playing'], true)
+            && ($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'GET'
+            && (new Authorization())->can(Authorization::CAPABILITY_MANAGE_GLOBAL)) {
+            $connection = JellyfinRuntime::connection();
+            if ($connection->source !== 'unavailable' && !$connection->configured()) {
+                header('Location: /setup');
+                return;
+            }
         }
 
         // Core routes win; modules extend the table (see Modules).

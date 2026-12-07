@@ -130,6 +130,22 @@ jobs:
       - name: Build image
         run: docker build --tag jellydash:ci .
 
+      - name: Open Jellyfin setup on a fresh SQLite Compose install
+        run: |
+          docker tag jellydash:ci ghcr.io/themartz90/jellydash:latest
+          install_dir=$(mktemp -d)
+          cp docker-compose.sqlite.yml "$install_dir/compose.yaml"
+          cd "$install_dir"
+          export COMPOSE_PROJECT_NAME=jellydash-onboarding APP_PORT=18081
+          trap 'docker compose down --volumes' EXIT
+          docker compose up --pull never -d
+          url="http://127.0.0.1:$APP_PORT/now-playing"
+          setup_url=$(curl --fail --silent --show-error --location \
+            --retry 20 --retry-all-errors --retry-delay 1 --max-time 5 \
+            --output setup.html --write-out '%{url_effective}' "$url")
+          test "$setup_url" = "http://127.0.0.1:$APP_PORT/setup"
+          grep -q 'data-jellyfin-form' setup.html
+
       - name: Check Downloads across container replacement
         run: bash .github/scripts/check-downloads-persistence.sh
 

@@ -1,0 +1,26 @@
+.jellyfin-connection-heading h1, .jellyfin-connection-heading h2 { margin: 0; font-size: 1.1rem; }
+.jellyfin-connection-heading p, .jellyfin-source { color: var(--color-muted); font-size: .86rem; line-height: 1.5; }
+.jellyfin-connection .settings-field { margin-top: 14px; }
+.jellyfin-advanced { margin-top: 16px; }
+.jellyfin-advanced summary { cursor: pointer; }
+.jellyfin-tls { display: flex; align-items: center; gap: 8px; margin-top: 14px; }
+.jellyfin-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+.jellyfin-result { font-size: .86rem; margin: 14px 0 0; }
+.jellyfin-result.is-error { color: #ffaaaa; }
+.jellyfin-setup { width: min(520px, 100%); }
+.jellyfin-setup .login-brand { margin-bottom: 22px; }
+@media (max-width: 390px) { .jellyfin-actions button { width: 100%; } }
+
+.jellyfin-connection .settings-field input[type="url"] {
+    padding: 10px 12px;
+    color: var(--color-text);
+    font: inherit;
+    border: 1px solid var(--color-border);
+    border-radius: 10px;
+    background: rgba(255, 255, 255, .04);
+}
+.jellyfin-connection .settings-field input[type="url"]:focus {
+    outline: none;
+    border-color: rgba(124, 92, 255, .55);
+    background: rgba(124, 92, 255, .07);
+}

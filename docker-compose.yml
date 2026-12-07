@@ -18,9 +18,9 @@ services:
       DB_NAME: "${DB_NAME:-jellydash}"
       DB_USER: "${DB_USER:-jellydash}"
       DB_PASS: "${DB_PASS:-change-me}"
-      JELLYFIN_URL: "${JELLYFIN_URL}"
+      JELLYFIN_URL: "${JELLYFIN_URL:-}"
       JELLYFIN_LINK_URL: "${JELLYFIN_LINK_URL:-}"
-      JELLYFIN_API_TOKEN: "${JELLYFIN_API_TOKEN}"
+      JELLYFIN_API_TOKEN: "${JELLYFIN_API_TOKEN:-}"
       JELLYFIN_VERIFY_SSL: "${JELLYFIN_VERIFY_SSL:-true}"
       LIBRARIES_CACHE_TTL: "${LIBRARIES_CACHE_TTL:-300}"
       # Jellyseerr (optional; the page hides until these are set)

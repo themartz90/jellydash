@@ -107,6 +107,8 @@ The viewing activity is fictional. Movie and TV artwork comes from [TMDB](https:
 
 Use Docker Compose with MariaDB or SQLite, or install from Community Apps on Unraid. Choose your setup below.
 
+If you're using the 2.0.1 image or an earlier release, enter the Jellyfin URL and API key in `.env` or the Unraid template before starting the container. Browser setup is available in newer builds from source.
+
 ### MariaDB (default)
 
 The normal setup runs Jellydash and MariaDB together. Choose this if you want the default setup or already use MariaDB.
@@ -115,7 +117,7 @@ The normal setup runs Jellydash and MariaDB together. Choose this if you want th
 mkdir jellydash && cd jellydash
 curl -LO https://raw.githubusercontent.com/themartz90/jellydash/main/docker-compose.yml
 curl -L -o .env https://raw.githubusercontent.com/themartz90/jellydash/main/.env.example
-# edit .env, at minimum: JELLYFIN_URL, JELLYFIN_API_TOKEN, DB_PASS
+# edit .env and set DB_PASS
 docker compose up -d
 ```
 
@@ -126,14 +128,20 @@ The lighter setup runs only Jellydash and keeps its database in `./sqlite-data/j
 ```bash
 mkdir jellydash && cd jellydash
 curl -L -o docker-compose.yml https://raw.githubusercontent.com/themartz90/jellydash/main/docker-compose.sqlite.yml
-curl -L -o .env https://raw.githubusercontent.com/themartz90/jellydash/main/.env.example
-# edit .env, at minimum: JELLYFIN_URL and JELLYFIN_API_TOKEN
 docker compose up -d
 ```
 
-Open `http://your-host:8080`. Both setups create the database tables automatically; you don't need to import an SQL file.
+The SQLite file uses Docker Compose 2.24.0 or later. It starts with just the Compose file and reads `.env` when you supply one. If you're updating an existing install with an older Compose version, you can keep your current Compose file and `.env` when updating the image.
 
-If `JELLYFIN_URL` uses a Docker hostname or another address your browser cannot reach, set `JELLYFIN_LINK_URL` in `.env` to the browser-facing Jellyfin address. It can include a reverse-proxy base path, for example `https://media.example.com/jellyfin`, but should not end in `/web`. Leave it empty to use `JELLYFIN_URL`. An invalid nonempty URL disables Jellyfin links. This only changes links opened in your browser; Jellydash continues to use `JELLYFIN_URL` for its Jellyfin connection and images.
+Open `http://your-host:8080` and connect Jellyfin using its server URL and an API key from Jellyfin's Dashboard > API Keys. The server address must be reachable from the Jellydash container. Both setups create the database tables automatically; you don't need to import an SQL file.
+
+If you already set `JELLYFIN_URL` and `JELLYFIN_API_TOKEN` in `.env`, Jellydash uses them and skips the setup screen. You can also configure a new install this way.
+
+To switch an existing connection to browser management, enter the API key you want to use in Settings and save. Jellydash stores that connection in its database. Your `.env` file keeps its original values. To switch back, choose **Use environment settings**.
+
+Login is separate and optional. To enable it, set the initial admin credentials and `AUTH_ENABLED` in `.env` before starting, as described in [Optional login](#optional-login).
+
+If the Jellyfin server address uses a Docker hostname or another address your browser cannot reach, set **Browser URL** in the connection form. For environment-only connections, use `JELLYFIN_LINK_URL` in `.env`. The browser URL can include a reverse-proxy base path, for example `https://media.example.com/jellyfin`, but should not end in `/web`. Leave it empty to use the server address. This only changes links opened in your browser; Jellydash uses the server address for its connection and images.
 
 Set `APP_TIMEZONE` in `.env` to your local IANA timezone so History and Statistics use the right date boundaries. Custom `docker run` setups may pass the standard `TZ` variable instead. `APP_TIMEZONE` takes priority when both are present.
 
@@ -190,10 +198,16 @@ cp -n docker-compose.yml docker-compose.mariadb.yml
 cmp -s docker-compose.yml docker-compose.mariadb.yml && echo "MariaDB Compose backup verified"
 ```
 
-Then run:
+Download the SQLite file and check that Docker Compose can read it while MariaDB is still running.
 
 ```bash
 curl -LO https://raw.githubusercontent.com/themartz90/jellydash/main/docker-compose.sqlite.yml
+docker compose -f docker-compose.sqlite.yml config -q
+```
+
+Continue after the check succeeds. The new file requires Docker Compose 2.24.0 or later.
+
+```bash
 docker compose pull app
 docker compose stop app
 mkdir -p sqlite-data

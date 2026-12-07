@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace Mk\Framework\Jellyfin;
 
-use Mk\Framework\Config;
 use Mk\Framework\Container;
 use Mk\Framework\Database;
 
@@ -18,8 +17,8 @@ final class ArtworkManager
     public function __construct(?Database $database = null, ?JellyfinClient $client = null, ?ArtworkRepository $repository = null)
     {
         $this->database = $database ?? Container::db();
-        $this->client = $client ?? new JellyfinClient();
-        $this->repository = $repository ?? new ArtworkRepository($this->database, ThemePlaybackExclusions::serverKey($this->client->baseUrl()));
+        $this->client = $client ?? JellyfinClient::forDatabase($this->database);
+        $this->repository = $repository ?? new ArtworkRepository($this->database, $this->client->storageScope());
     }
 
     /** @return array<string, mixed> */
@@ -79,7 +78,7 @@ final class ArtworkManager
         return ['source' => ['blocked' => (bool) $source['blocked'], 'error' => $source['last_error'] ?? ($capacity > 0 ? 'capacity' : null),
             'identity' => hash('sha256', $scope . ':' . $source['server_id']),
             'legacyConfirmed' => (bool) $source['legacy_confirmed'],
-            'configured' => $this->client->baseUrl() !== '' && (string) Config::get('JELLYFIN_API_TOKEN', Config::get('JELLYFIN_API_KEY', '')) !== '',
+            'configured' => $this->client->configured(),
             'otherSources' => (int) $db->select('COUNT(DISTINCT source_key)')->from('artwork_images')->where('source_key <> %s', $scope)->fetchSingle()],
             'summary' => ['saved' => (int) $db->select('COUNT(*)')->from('artwork_images')->where('source_key = %s', $scope)->fetchSingle(),
                 'pending' => (int) $db->query('SELECT COUNT(*) FROM artwork_posters p LEFT JOIN artwork_images i ON p.source_key = i.source_key AND p.poster_id = i.poster_id '

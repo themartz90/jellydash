@@ -31,7 +31,7 @@ final class MovieRecoveryService
         ?\Closure $clock = null,
     ) {
         $this->database = $database ?? Container::db();
-        $this->client = $client ?? new JellyfinClient();
+        $this->client = $client ?? JellyfinClient::forDatabase($this->database);
         $this->identities = $identities ?? new MovieIdentityRepository($this->database);
         $this->replacements = $replacements ?? new MovieReplacements($this->database, $this->identities->serverKey());
         $this->matcher = new MovieIdentityMatcher();

@@ -6,6 +6,8 @@ use Mk\Framework\Config;
 use Mk\Framework\Database;
 use Mk\Framework\DatabasePlatform;
 use Mk\Framework\DatabaseSchemaInitializer;
+use Mk\Framework\Jellyfin\JellyfinConnectionRepository;
+use Mk\Framework\Jellyfin\JellyfinConnectionService;
 use Mk\Framework\Migration\MariaDbToSqliteMigrator;
 use PHPUnit\Framework\TestCase;
 
@@ -64,6 +66,28 @@ final class MariaDbToSqliteMigratorTest extends TestCase
     {
         $this->removeDestination();
         $this->dropTemporaryDatabase();
+    }
+
+    public function testMigratesVerifiedJellyfinConnectionIncludingItsCredentialAndScope(): void
+    {
+        $source = new JellyfinConnectionService(
+            new JellyfinConnectionRepository($this->source),
+            static fn (): string => 'c0123456789abcdef0123456789abcde',
+        );
+        $saved = $source->save('https://server.example.test/jellyfin', 'migration-fixture-key', true, 0, 'https://web.example.test');
+        $counts = (new MariaDbToSqliteMigrator($this->source))->migrate($this->destinationPath);
+        self::assertSame(1, $counts['jellyfin_connection']);
+
+        $destination = Database::sqlite($this->destinationPath);
+        try {
+            $migrated = (new JellyfinConnectionService(new JellyfinConnectionRepository($destination)))->resolve();
+            self::assertSame($saved->managementData(), $migrated->managementData());
+            self::assertSame($saved->storageScope, $migrated->storageScope);
+            self::assertSame($saved->boundServerId, $migrated->boundServerId);
+            self::assertSame('migration-fixture-key', $migrated->apiKey());
+        } finally {
+            $destination->getDibi()->disconnect();
+        }
     }
 
     public function testCopiesAndVerifiesEveryOwnedTableWithoutChangingMariaDb(): void

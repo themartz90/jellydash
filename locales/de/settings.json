@@ -814,5 +814,257 @@
       "status": "draft",
       "text": "Diskussion zu Sprachen",
       "source": "sha256:4a1a2d5a1331f178e53fc1bdd457693408965b6acc6f18a6b3a1ff887a1241c5"
+  },
+  {
+    "key": "settings.jellyfin_title",
+    "status": "draft",
+    "source": "sha256:66f3921a6a56cf346d8fd946ffeeeb59a84dbe6c12b761271947b820f465ebe5",
+    "text": "Jellyfin-Verbindung"
+  },
+  {
+    "key": "settings.jellyfin_intro",
+    "status": "draft",
+    "source": "sha256:eb904348d38b849ed4383a170c4151794e05e84a97a2914951708a5628429c99",
+    "text": "Verbinde Jellydash mit deinem Jellyfin-Server."
+  },
+  {
+    "key": "settings.jellyfin_source_environment",
+    "status": "draft",
+    "source": "sha256:8a4c222f5afcfe50200931c3f7cd288b26197e61124508a0dca5386e6f431796",
+    "text": "Umgebungseinstellungen werden verwendet."
+  },
+  {
+    "key": "settings.jellyfin_source_database",
+    "status": "draft",
+    "source": "sha256:4417a2f55fe88c052911d87f6afbf213d3d43e8a0d34c324e5dcc6b5035aa439",
+    "text": "Jellydash-Einstellungen werden verwendet."
+  },
+  {
+    "key": "settings.jellyfin_source_unconfigured",
+    "status": "draft",
+    "source": "sha256:d1205c690472a0ce4c2705bc233e8c0971b804a552aeddfe37618362e8f526e4",
+    "text": "Jellyfin ist nicht eingerichtet."
+  },
+  {
+    "key": "settings.jellyfin_url",
+    "status": "draft",
+    "source": "sha256:c985c74c0843a03a32169842c4ac9a349145caaa7f2206ceef1e87db6b01a3ce",
+    "text": "Server-URL"
+  },
+  {
+    "key": "settings.jellyfin_url_help",
+    "status": "draft",
+    "source": "sha256:e38e12b9df261f8bee089d71946058a1c5b86a93ac682036fd0023a5d4d8b466",
+    "text": "Verwende eine Adresse, die Jellydash erreichen kann. In Docker bezeichnet localhost den Jellydash-Container."
+  },
+  {
+    "key": "settings.jellyfin_api_key",
+    "status": "draft",
+    "source": "sha256:7f34f48d1387db0befca748548d0561601e287821f1dc346d19b86e45ffde65f",
+    "text": "API-Schlüssel"
+  },
+  {
+    "key": "settings.jellyfin_secret_help",
+    "status": "draft",
+    "source": "sha256:1d01da432b8516583c76754894ba93f91ae0ee0b9fe435952c7f170b171a4f21",
+    "text": "Erstelle einen Schlüssel in Jellyfin unter Dashboard > API Keys. Bei einer gespeicherten Verbindung leer lassen, um ihren Schlüssel zu behalten. Gib den Schlüssel erneut ein, um Umgebungseinstellungen zu überschreiben. Gespeicherte Schlüssel liegen in der Jellydash-Datenbank."
+  },
+  {
+    "key": "settings.jellyfin_advanced",
+    "status": "draft",
+    "source": "sha256:a5b31a2023fb56721ea002069490d96cb78359b6d6f43a1061ea6c99604120aa",
+    "text": "Erweitert"
+  },
+  {
+    "key": "settings.jellyfin_link_url",
+    "status": "draft",
+    "source": "sha256:f639677ac536cfd979aaf278b4b23e7f2777d4519a0ec4b2aae25ce75328a6fe",
+    "text": "Browser-URL (optional)"
+  },
+  {
+    "key": "settings.jellyfin_link_help",
+    "status": "draft",
+    "source": "sha256:8fdaa90bcf456b7c40c08cf1db7eb197af319f9370d466d90dece481b609ffc7",
+    "text": "Eine andere Adresse für Links im Browser verwenden. Leer lassen, um die Server-URL zu verwenden. /web nicht hinzufügen."
+  },
+  {
+    "key": "settings.jellyfin_verify_tls",
+    "status": "draft",
+    "source": "sha256:19226d8834e2a6c0dcb73d96b0b165d8f347254305294531d95cb3107f5b5c09",
+    "text": "TLS-Zertifikat prüfen"
+  },
+  {
+    "key": "settings.jellyfin_testing",
+    "status": "draft",
+    "source": "sha256:e1ca98d64c7613f3f32188ac9b1d11f3bd3a6214ac15f8882067e6a7e76de980",
+    "text": "Verbindung wird getestet…"
+  },
+  {
+    "key": "settings.jellyfin_test_ok",
+    "status": "draft",
+    "source": "sha256:7f36a14887659e7224521fd5ac811c50fa969eeea2aede10919c9c9ecd09c355",
+    "text": "Verbindung erfolgreich."
+  },
+  {
+    "key": "settings.jellyfin_saving",
+    "status": "draft",
+    "source": "sha256:e11ca3ab518c5fa15374a2829e675866649da5efcf0d0443beec25ff3fe804cb",
+    "text": "Wird gespeichert…"
+  },
+  {
+    "key": "settings.jellyfin_saved",
+    "status": "draft",
+    "source": "sha256:3c6c58d4276db5a6fd4e6e9dc66d26cb5eb164cb1520f3918368448517d84d98",
+    "text": "Jellyfin-Verbindung gespeichert."
+  },
+  {
+    "key": "settings.jellyfin_restored",
+    "status": "draft",
+    "source": "sha256:ba2d426e9cda01acdc8b778f539b70955f13e48aebdf0dee73b8df93bccee4f7",
+    "text": "Umgebungseinstellungen wiederhergestellt."
+  },
+  {
+    "key": "settings.jellyfin_error",
+    "status": "draft",
+    "source": "sha256:ff8eb3e4da8d976ba9dbd9c22040d363e89f14ad32555a13147a4254321bc954",
+    "text": "Die Anfrage konnte nicht abgeschlossen werden. Versuche es erneut."
+  },
+  {
+    "key": "settings.jellyfin_test",
+    "status": "draft",
+    "source": "sha256:9d6d78e970c7bf01da2bd01e623d5e9128b568c67d738ac9d15aace4375dd830",
+    "text": "Verbindung testen"
+  },
+  {
+    "key": "settings.jellyfin_save",
+    "status": "draft",
+    "source": "sha256:352c21ed252e4fc279f5ad8c351cb63040581eae953e98c5e1971eb258fa7641",
+    "text": "Verbindung speichern"
+  },
+  {
+    "key": "settings.jellyfin_restore",
+    "status": "draft",
+    "source": "sha256:6686bdc765171f01304c822fc753ca6b8b9e4882e90bb9e9a5109aac763e4716",
+    "text": "Umgebungseinstellungen verwenden"
+  },
+  {
+    "key": "settings.jellyfin_api_permission",
+    "status": "draft",
+    "source": "sha256:0f83c98176dddf45169358390859aa0ba69b0fca7138ebfcd7ec78e37f8b1533",
+    "text": "Du darfst die Jellyfin-Verbindung nicht verwalten."
+  },
+  {
+    "key": "settings.jellyfin_api_method",
+    "status": "draft",
+    "source": "sha256:c91078e6b389dfedeff780e2e4f551a46b116b31c9f1f242c0c2ef3b725e08c8",
+    "text": "Methode nicht erlaubt."
+  },
+  {
+    "key": "settings.jellyfin_api_csrf",
+    "status": "draft",
+    "source": "sha256:17e8fa28e1309311533d7913fe9c0a194112dd1fcf387b6277212532c8442054",
+    "text": "Das Sitzungstoken ist abgelaufen. Lade die Seite neu und versuche es erneut."
+  },
+  {
+    "key": "settings.jellyfin_api_request",
+    "status": "draft",
+    "source": "sha256:d3e6ab83ca617ad89de101096aa7c18e267fbcbc97592c5989cbd4117664010e",
+    "text": "Ungültige Verbindungsanfrage."
+  },
+  {
+    "key": "settings.jellyfin_api_no_environment",
+    "status": "draft",
+    "source": "sha256:4eb687f008122ab5ccbbfc650a0e94f0b072fbc24c54a31cb2380c05a00618d7",
+    "text": "Es ist keine verwendbare Umgebungsverbindung verfügbar."
+  },
+  {
+    "key": "settings.jellyfin_api_invalid_endpoint",
+    "status": "draft",
+    "source": "sha256:73429932a1faea62462c00929f56691b260836a5ecb0fed3cf0f69e237e16162",
+    "text": "Gib eine gültige Server-URL ohne Zugangsdaten, Abfrage oder Fragment ein."
+  },
+  {
+    "key": "settings.jellyfin_api_invalid_link_url",
+    "status": "draft",
+    "source": "sha256:3f1b0a31fe9b7d39ef78c8ab569487b0772f4f1401a0ae1656c801a71a9c880e",
+    "text": "Gib eine gültige Browser-URL ohne Zugangsdaten, Abfrage oder Fragment ein."
+  },
+  {
+    "key": "settings.jellyfin_api_invalid_api_key",
+    "status": "draft",
+    "source": "sha256:3851705ccca370a5fab1688b8fa5ec8b8900c8573fddf0a533c495d118f61eca",
+    "text": "Gib einen gültigen API-Schlüssel ein."
+  },
+  {
+    "key": "settings.jellyfin_api_api_key_required",
+    "status": "draft",
+    "source": "sha256:dc48c6a8438dc715e6d4e04fe9fe8f1b3efedd548fa2a53b19db85cf99660441",
+    "text": "Gib den API-Schlüssel für diese Verbindung ein."
+  },
+  {
+    "key": "settings.jellyfin_api_authentication_failed",
+    "status": "draft",
+    "source": "sha256:5be133e213d9119bceae7731073ce713ac779b23306a91a4f9b0fcea439a379c",
+    "text": "Jellyfin hat den API-Schlüssel oder dessen Berechtigungen abgelehnt."
+  },
+  {
+    "key": "settings.jellyfin_api_invalid_server_identity",
+    "status": "draft",
+    "source": "sha256:9d600b38c2ce3b21b931aaa74a0eab0fa265c024bf902f8f71eed43babf8d15e",
+    "text": "Jellyfin hat eine ungültige Serveridentität zurückgegeben."
+  },
+  {
+    "key": "settings.jellyfin_api_connection_failed",
+    "status": "draft",
+    "source": "sha256:60b6cc829bbb230dfbd4ac6afe99d6c12ee3777410bf1d3e7ed0181e5271e7e9",
+    "text": "Verbindung zu Jellyfin fehlgeschlagen. Prüfe die Adresse und versuche es erneut."
+  },
+  {
+    "key": "settings.jellyfin_api_different_server",
+    "status": "draft",
+    "source": "sha256:79c03e9fee7c8d9a5eca8e4bd27e5d768b1d76ccfe5162ed782a0c03d6514c43",
+    "text": "Dies ist ein anderer Jellyfin-Server. Der bestehende Verlauf kann ihm nicht zugeordnet werden."
+  },
+  {
+    "key": "settings.jellyfin_api_history_identity_unavailable",
+    "status": "draft",
+    "source": "sha256:c2726716b45b3d2f84817016a6296a0e9e01e3496a006d33addefe3cd2701c14",
+    "text": "Der Server des bestehenden Verlaufs konnte nicht überprüft werden. Prüfe die aktuelle Verbindung und versuche es erneut."
+  },
+  {
+    "key": "settings.jellyfin_api_history_busy",
+    "status": "draft",
+    "source": "sha256:b0b741f3fbd1a648b6a4edbf40c378232d68b18bc9f69708e94730325125ffd2",
+    "text": "Der Verlauf ist beschäftigt. Versuche es gleich erneut."
+  },
+  {
+    "key": "settings.jellyfin_api_storage_failed",
+    "status": "draft",
+    "source": "sha256:f95e0efa6198eda496c9c41a30a51f9262f18d4f35ce1d06436b021dcf5acb5d",
+    "text": "Die Verbindung konnte nicht gespeichert werden. Prüfe die Datenbank."
+  },
+  {
+    "key": "settings.jellyfin_api_stale_connection",
+    "status": "draft",
+    "source": "sha256:77020e571252187d52b86c2a690f437f386f7ada3e752a44c27f60991a2cbc55",
+    "text": "Die Verbindung wurde in einer anderen Sitzung geändert. Lade die Seite neu und versuche es erneut."
+  },
+  {
+    "key": "settings.jellyfin_api_general",
+    "status": "draft",
+    "source": "sha256:ff8eb3e4da8d976ba9dbd9c22040d363e89f14ad32555a13147a4254321bc954",
+    "text": "Die Anfrage konnte nicht abgeschlossen werden. Versuche es erneut."
+  },
+  {
+    "key": "settings.jellyfin_api_access_changed",
+    "status": "draft",
+    "source": "sha256:a037b1ebb5ac8919991293df150fea0830321d87f977d20da10806bbc07c53d8",
+    "text": "Deine Berechtigung hat sich geändert. Lade die Seite vor dem Speichern neu."
+  },
+  {
+    "key": "settings.jellyfin_api_environment_unavailable",
+    "status": "draft",
+    "source": "sha256:4eb687f008122ab5ccbbfc650a0e94f0b072fbc24c54a31cb2380c05a00618d7",
+    "text": "Es ist keine verwendbare Umgebungsverbindung verfügbar."
   }
 ]

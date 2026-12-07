@@ -22,7 +22,7 @@ final class JellyfinSessionMapper
         'radial-gradient(130% 120% at 24% 16%, #69411f 0%, #2d1c16 54%, #100b0c 100%)',
     ];
 
-    public function __construct(private string $baseUrl = '')
+    public function __construct(private string $baseUrl = '', private ?string $storageScope = null)
     {
         $this->baseUrl = rtrim($baseUrl, '/');
     }
@@ -225,7 +225,7 @@ final class JellyfinSessionMapper
                 : ($this->validArtworkId($session['ServerId'] ?? null) ? $session['ServerId'] : '');
             $stream['artworkServerId'] = $serverId;
             if ($this->baseUrl !== '') {
-                $stream['artworkSource'] = ThemePlaybackExclusions::serverKey($this->baseUrl);
+                $stream['artworkSource'] = $this->storageScope ?? ThemePlaybackExclusions::serverKey($this->baseUrl);
             }
             if ($type === 'Episode' && $this->validArtworkId($item['SeriesId'] ?? null)) {
                 $stream['seriesId'] = $item['SeriesId'];

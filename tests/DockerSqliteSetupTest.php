@@ -78,7 +78,7 @@ final class DockerSqliteSetupTest extends TestCase
         $compose = file_get_contents(ROOT_DIR . '/docker-compose.yml');
         $sqlite = file_get_contents(ROOT_DIR . '/docker-compose.sqlite.yml');
         $example = file_get_contents(ROOT_DIR . '/.env.example');
-        self::assertMatchesRegularExpression('/env_file:\s*\n\s*- \.env/', $sqlite);
+        self::assertMatchesRegularExpression('/env_file:\s*\n\s*- path: \.env\s*\n\s*required: false/', $sqlite);
         foreach (['NTFY_URL', 'NTFY_TOPIC', 'NTFY_TOKEN', 'GOTIFY_URL', 'GOTIFY_APP_TOKEN'] as $key) {
             self::assertStringContainsString($key . ': "${' . $key . ':-}"', $compose);
             self::assertStringContainsString($key . '=', $example);

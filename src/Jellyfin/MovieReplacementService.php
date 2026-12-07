@@ -20,7 +20,7 @@ final class MovieReplacementService
         ?MovieReplacements $replacements = null,
     ) {
         $this->database = $database ?? Container::db();
-        $this->client = $client ?? new JellyfinClient();
+        $this->client = $client ?? JellyfinClient::forDatabase($this->database);
         $this->replacements = $replacements ?? new MovieReplacements($this->database);
     }
 

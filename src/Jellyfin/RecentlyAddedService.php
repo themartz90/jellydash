@@ -437,7 +437,7 @@ final class RecentlyAddedService
 
     private function detailsUrl(string $itemId, ?string $serverId): string
     {
-        $baseUrl = JellyfinLinks::baseUrl(($this->client ?? new JellyfinClient())->baseUrl());
+        $baseUrl = ($this->client ?? new JellyfinClient())->linkUrl();
         if (
             !$this->safeIdentifier($itemId)
             || !$this->safeIdentifier((string) $serverId)

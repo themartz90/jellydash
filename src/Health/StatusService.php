@@ -8,6 +8,7 @@ use Mk\Framework\Config;
 use Mk\Framework\Downloads\Feature;
 use Mk\Framework\I18n\Translator;
 use Mk\Framework\Jellyfin\HistoryPollDeferredException;
+use Mk\Framework\Jellyfin\JellyfinRuntime;
 use Mk\Framework\Notifications\DiscordChannel;
 use Mk\Framework\Notifications\GotifyChannel;
 use Mk\Framework\Notifications\NotificationEndpoint;
@@ -43,10 +44,8 @@ final class StatusService
         $workersEnabled = Config::bool('POLLER_ENABLED', true);
         $historyInterval = Config::interval('POLL_INTERVAL', 30);
         $requestInterval = Config::interval('SEERR_POLL_INTERVAL', 120);
-        $jellyfin = $this->configuration(
-            Config::get('JELLYFIN_URL'),
-            Config::get('JELLYFIN_API_TOKEN', Config::get('JELLYFIN_API_KEY')),
-        );
+        $connection = JellyfinRuntime::connection();
+        $jellyfin = $this->configuration($connection->endpoint, $connection->apiKey());
         $jellyseerr = $this->configuration(Config::get('JELLYSEER_URL'), Config::get('JELLYSEER_API_TOKEN'));
         $components = [
             $this->worker('history', $this->text('worker_label_history', 'Jellyfin collection'), $rows, $jellyfin, $historyInterval, $workersEnabled, $now),

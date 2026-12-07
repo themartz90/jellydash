@@ -14,6 +14,7 @@ use Mk\Framework\Downloads\Feature;
 use Mk\Framework\ExclusionList;
 use Mk\Framework\Jellyfin\JellyfinClient;
 use Mk\Framework\Jellyfin\MinimumViewingTime;
+use Mk\Framework\JellyfinConnectionWeb;
 use Mk\Framework\Jellyfin\PlayHistoryRepository;
 use Mk\Framework\Jellyseerr\JellyseerrClient;
 use Mk\Framework\Log;
@@ -133,6 +134,7 @@ final class SettingsController extends Controller
             ]),
             'saved' => isset($_GET['saved']),
             'can_manage_global' => $canManageGlobal,
+            'jellyfin_connection' => $canManageGlobal ? JellyfinConnectionWeb::present(JellyfinConnectionWeb::service()->resolve()) : null,
             'can_manage_push' => $canManagePush,
             'can_manage_all_push' => $canManageAllPush,
             'push_devices' => $devices,

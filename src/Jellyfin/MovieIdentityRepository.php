@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace Mk\Framework\Jellyfin;
 
-use Mk\Framework\Config;
 use Mk\Framework\Container;
 use Mk\Framework\Database;
 use Mk\Framework\DatabasePlatform;
@@ -23,7 +22,7 @@ final class MovieIdentityRepository
         $database ??= Container::db();
         $this->db = $database->getDibi();
         $this->platform = $database->getPlatform();
-        $this->serverKey = $serverKey ?? ThemePlaybackExclusions::serverKey(Config::get('JELLYFIN_URL', ''));
+        $this->serverKey = $serverKey ?? JellyfinRuntime::connection($database)->storageScope;
         $this->validateId($this->serverKey);
         $this->ensureSchema();
     }

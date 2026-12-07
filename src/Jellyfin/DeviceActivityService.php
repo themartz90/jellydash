@@ -27,7 +27,8 @@ final class DeviceActivityService
             $range,
             translator: $translator,
         );
-        $payload['manageUrl'] = $this->devicesDashboardUrl($client->baseUrl());
+        $linkUrl = $client->linkUrl();
+        $payload['manageUrl'] = $linkUrl !== null ? $linkUrl . '/web/#/dashboard/devices' : null;
 
         return $payload;
     }

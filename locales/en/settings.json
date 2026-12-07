@@ -686,5 +686,215 @@
     "params": {},
     "text": "Language discussion",
     "note": "Settings link to the public GitHub discussion for language requests and wording suggestions."
+  },
+  {
+    "key": "settings.jellyfin_title",
+    "params": {},
+    "text": "Jellyfin connection"
+  },
+  {
+    "key": "settings.jellyfin_intro",
+    "params": {},
+    "text": "Connect Jellydash to your Jellyfin server."
+  },
+  {
+    "key": "settings.jellyfin_source_environment",
+    "params": {},
+    "text": "Using environment settings."
+  },
+  {
+    "key": "settings.jellyfin_source_database",
+    "params": {},
+    "text": "Using Jellydash settings."
+  },
+  {
+    "key": "settings.jellyfin_source_unconfigured",
+    "params": {},
+    "text": "Jellyfin is not configured."
+  },
+  {
+    "key": "settings.jellyfin_url",
+    "params": {},
+    "text": "Server URL"
+  },
+  {
+    "key": "settings.jellyfin_url_help",
+    "params": {},
+    "text": "Use an address Jellydash can reach. In Docker, localhost refers to the Jellydash container."
+  },
+  {
+    "key": "settings.jellyfin_api_key",
+    "params": {},
+    "text": "API key"
+  },
+  {
+    "key": "settings.jellyfin_secret_help",
+    "params": {},
+    "text": "Create a key in Jellyfin under Dashboard > API Keys. For a saved connection, leave blank to keep its key. To override environment settings, enter the key again. Saved keys are stored in the Jellydash database."
+  },
+  {
+    "key": "settings.jellyfin_advanced",
+    "params": {},
+    "text": "Advanced"
+  },
+  {
+    "key": "settings.jellyfin_link_url",
+    "params": {},
+    "text": "Browser URL (optional)"
+  },
+  {
+    "key": "settings.jellyfin_link_help",
+    "params": {},
+    "text": "Use a different address for links opened in your browser. Leave blank to use the server URL. Do not add /web."
+  },
+  {
+    "key": "settings.jellyfin_verify_tls",
+    "params": {},
+    "text": "Verify the TLS certificate"
+  },
+  {
+    "key": "settings.jellyfin_testing",
+    "params": {},
+    "text": "Testing connection…"
+  },
+  {
+    "key": "settings.jellyfin_test_ok",
+    "params": {},
+    "text": "Connection successful."
+  },
+  {
+    "key": "settings.jellyfin_saving",
+    "params": {},
+    "text": "Saving…"
+  },
+  {
+    "key": "settings.jellyfin_saved",
+    "params": {},
+    "text": "Jellyfin connection saved."
+  },
+  {
+    "key": "settings.jellyfin_restored",
+    "params": {},
+    "text": "Environment settings restored."
+  },
+  {
+    "key": "settings.jellyfin_error",
+    "params": {},
+    "text": "Could not complete the request. Try again."
+  },
+  {
+    "key": "settings.jellyfin_test",
+    "params": {},
+    "text": "Test connection"
+  },
+  {
+    "key": "settings.jellyfin_save",
+    "params": {},
+    "text": "Save connection"
+  },
+  {
+    "key": "settings.jellyfin_restore",
+    "params": {},
+    "text": "Use environment settings"
+  },
+  {
+    "key": "settings.jellyfin_api_permission",
+    "params": {},
+    "text": "You cannot manage the Jellyfin connection."
+  },
+  {
+    "key": "settings.jellyfin_api_method",
+    "params": {},
+    "text": "Method not allowed."
+  },
+  {
+    "key": "settings.jellyfin_api_csrf",
+    "params": {},
+    "text": "Your session token expired. Refresh the page and try again."
+  },
+  {
+    "key": "settings.jellyfin_api_request",
+    "params": {},
+    "text": "Invalid connection request."
+  },
+  {
+    "key": "settings.jellyfin_api_no_environment",
+    "params": {},
+    "text": "No usable environment connection is available."
+  },
+  {
+    "key": "settings.jellyfin_api_invalid_endpoint",
+    "params": {},
+    "text": "Enter a valid server URL without credentials, query, or fragment."
+  },
+  {
+    "key": "settings.jellyfin_api_invalid_link_url",
+    "params": {},
+    "text": "Enter a valid browser URL without credentials, query, or fragment."
+  },
+  {
+    "key": "settings.jellyfin_api_invalid_api_key",
+    "params": {},
+    "text": "Enter a valid API key."
+  },
+  {
+    "key": "settings.jellyfin_api_api_key_required",
+    "params": {},
+    "text": "Enter the API key for this connection."
+  },
+  {
+    "key": "settings.jellyfin_api_authentication_failed",
+    "params": {},
+    "text": "Jellyfin rejected the API key or its permissions."
+  },
+  {
+    "key": "settings.jellyfin_api_invalid_server_identity",
+    "params": {},
+    "text": "Jellyfin returned an invalid server identity."
+  },
+  {
+    "key": "settings.jellyfin_api_connection_failed",
+    "params": {},
+    "text": "Could not connect to Jellyfin. Check the address and try again."
+  },
+  {
+    "key": "settings.jellyfin_api_different_server",
+    "params": {},
+    "text": "This is a different Jellyfin server. Existing history cannot be assigned to it."
+  },
+  {
+    "key": "settings.jellyfin_api_history_identity_unavailable",
+    "params": {},
+    "text": "Could not verify which server owns the existing history. Check the current connection and try again."
+  },
+  {
+    "key": "settings.jellyfin_api_history_busy",
+    "params": {},
+    "text": "History is busy. Try again shortly."
+  },
+  {
+    "key": "settings.jellyfin_api_storage_failed",
+    "params": {},
+    "text": "Could not save the connection. Check the database."
+  },
+  {
+    "key": "settings.jellyfin_api_stale_connection",
+    "params": {},
+    "text": "The connection changed in another session. Refresh and try again."
+  },
+  {
+    "key": "settings.jellyfin_api_general",
+    "params": {},
+    "text": "Could not complete the request. Try again."
+  },
+  {
+    "key": "settings.jellyfin_api_access_changed",
+    "params": {},
+    "text": "Your access changed. Refresh the page before saving."
+  },
+  {
+    "key": "settings.jellyfin_api_environment_unavailable",
+    "params": {},
+    "text": "No usable environment connection is available."
   }
 ]

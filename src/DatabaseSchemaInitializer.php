@@ -8,6 +8,7 @@ use Mk\Framework\Downloads\DownloadRepository;
 use Mk\Framework\Health\WorkerStatusRepository;
 use Mk\Framework\Integrations\ConnectionRepository;
 use Mk\Framework\Jellyfin\ArtworkRepository;
+use Mk\Framework\Jellyfin\JellyfinConnectionRepository;
 use Mk\Framework\Jellyfin\MovieIdentityRepository;
 use Mk\Framework\Jellyfin\MovieReplacements;
 use Mk\Framework\Jellyfin\PlayHistoryRepository;
@@ -29,6 +30,7 @@ final class DatabaseSchemaInitializer
         new PushSubscriptionRepository($database);
         new SeerrRequestRepository($database);
         WorkerStatusRepository::ensureSchema($database);
+        JellyfinConnectionRepository::ensureSchema($database);
         ConnectionRepository::ensureSchema($database);
         DownloadRepository::ensureSchema($database);
     }

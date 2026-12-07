@@ -20,8 +20,8 @@ final class ExternalPosterManager
     public function __construct(?Database $database = null, ?ArtworkRepository $art = null, ?JellyfinClient $client = null, ?ExternalPosterCache $cache = null)
     {
         $this->database = $database ?? Container::db();
-        $this->client = $client ?? new JellyfinClient();
-        $this->art = $art ?? new ArtworkRepository($this->database, ThemePlaybackExclusions::serverKey($this->client->baseUrl()));
+        $this->client = $client ?? JellyfinClient::forDatabase($this->database);
+        $this->art = $art ?? new ArtworkRepository($this->database, $this->client->storageScope());
         $this->provider = new ExternalPosterProvider($this->client);
         $this->cache = $cache;
     }

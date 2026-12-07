@@ -1,10 +1,11 @@
 # Server Activity
 
 Open **Server Activity** in the sidebar to see your Jellyfin server details,
-scheduled tasks and recent activity. It uses the existing `JELLYFIN_URL` and
-`JELLYFIN_API_TOKEN` configuration. **Open Jellyfin** uses `JELLYFIN_LINK_URL`
-when set, or `JELLYFIN_URL` otherwise. No extra service or background collector
-is needed.
+scheduled tasks and recent activity. It uses the Jellyfin connection saved in
+Settings, or the `JELLYFIN_URL` and `JELLYFIN_API_TOKEN` environment settings
+when there is no saved connection. **Open Jellyfin** uses the connection’s
+Browser URL when set, or its server URL otherwise. No extra service or
+background collector is needed.
 
 With Jellydash login enabled, owners and admins can open the page. Access is
 checked again on each request, including after an account's role changes.
@@ -20,8 +21,9 @@ may still be available through Jellyfin's public system information endpoint.
 
 Server details include the name, version, package name and pending restart
 state when Jellyfin supplies them. **Open Jellyfin** opens the configured
-browser-facing address in another tab. If `JELLYFIN_LINK_URL` is invalid, the
-link is disabled; Jellydash's connection to Jellyfin is unaffected.
+browser-facing address in another tab. For an environment connection, this is
+`JELLYFIN_LINK_URL` when set. An invalid browser-facing address disables the
+link; Jellydash's connection to Jellyfin is unaffected.
 
 Running tasks show their reported progress. If Jellyfin does not report a
 percentage, the page shows the task's state. Recent results show the latest

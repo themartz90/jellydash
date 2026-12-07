@@ -11,15 +11,18 @@ final class ServerActivityClient
     private string $url;
     private string $token;
     private bool $verifySsl;
+    private readonly ?JellyfinConnection $connection;
     /** @var (\Closure(string): array<mixed>)|null */
     private ?\Closure $requester;
 
     /** @param (callable(string): array<mixed>)|null $requester */
-    public function __construct(?string $url = null, ?string $token = null, ?bool $verifySsl = null, ?callable $requester = null)
+    public function __construct(?string $url = null, #[\SensitiveParameter] ?string $token = null, ?bool $verifySsl = null, ?callable $requester = null)
     {
-        $this->url = rtrim($url ?? Config::get('JELLYFIN_URL', '') ?? '', '/');
-        $this->token = $token ?? Config::get('JELLYFIN_API_TOKEN', Config::get('JELLYFIN_API_KEY', '')) ?? '';
-        $this->verifySsl = $verifySsl ?? Config::bool('JELLYFIN_VERIFY_SSL', true);
+        $this->connection = $url === null && $token === null && $verifySsl === null && $requester === null
+            ? JellyfinRuntime::connection() : null;
+        $this->url = rtrim($url ?? $this->connection->endpoint ?? Config::get('JELLYFIN_URL', '') ?? '', '/');
+        $this->token = $token ?? $this->connection?->apiKey() ?? Config::get('JELLYFIN_API_TOKEN', Config::get('JELLYFIN_API_KEY', '')) ?? '';
+        $this->verifySsl = $verifySsl ?? $this->connection->verifyTls ?? Config::bool('JELLYFIN_VERIFY_SSL', true);
         $this->requester = $requester !== null ? $requester(...) : null;
     }
 
@@ -35,7 +38,7 @@ final class ServerActivityClient
 
     public function dashboardUrl(): ?string
     {
-        $baseUrl = JellyfinLinks::baseUrl($this->url);
+        $baseUrl = $this->connection === null ? JellyfinLinks::baseUrl($this->url) : $this->connection->browserBaseUrl();
 
         return $baseUrl !== null ? $baseUrl . '/web/' : null;
     }

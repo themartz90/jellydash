@@ -2,6 +2,7 @@
 
 {% block page_styles %}
     <link rel="stylesheet" href="/assets/css/settings.css?v={{ asset_revision }}">
+    <link rel="stylesheet" href="/assets/css/jellyfin-connection.css?v={{ asset_revision }}">
     <link rel="stylesheet" href="/assets/css/downloads.css?v={{ asset_revision }}-release-polish-1">
     <link rel="stylesheet" href="/assets/css/artwork.css?v={{ asset_revision }}">
     {% if can_manage_global %}
@@ -36,6 +37,11 @@
             </form>
         {% endif %}
         <div class="settings-layout">
+            {% if can_manage_global and jellyfin_connection is defined %}
+                <section class="settings-card" id="settings-jellyfin" aria-labelledby="jellyfin-connection-title">
+                    {% include "jellyfin/_connection_form.twig" with {connection_onboarding: false} %}
+                </section>
+            {% endif %}
             {% if can_manage_global %}
             <form class="settings-form" id="settings-form" action="?req=settings" method="post" data-settings-form>
         <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
@@ -489,6 +495,7 @@
     {% include "downloads/_dialogs.twig" %}
     <script src="/assets/js/downloads.js?v={{ asset_revision }}"></script>
     {% if can_manage_global %}
+        <script src="/assets/js/jellyfin-connection.js?v={{ asset_revision }}"></script>
         <script src="/assets/js/artwork.js?v={{ asset_revision }}"></script>
         <script src="/assets/js/external-posters.js?v={{ asset_revision }}"></script>
         {% include "_import_history_dialog.twig" %}

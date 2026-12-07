@@ -5,12 +5,18 @@ declare(strict_types=1);
 namespace Mk\Framework\Jellyfin;
 
 use Mk\Framework\Config;
+use Mk\Framework\Database;
 use Mk\Framework\Http\ImageContentType;
 
 /** Downloads a bounded Primary rendition from the configured Jellyfin only. */
 final class ArtworkFetcher
 {
-    public function __construct(private ?string $baseUrl = null, private ?string $token = null)
+    public function __construct(
+        private ?string $baseUrl = null,
+        #[\SensitiveParameter] private ?string $token = null,
+        private ?bool $verifyTls = null,
+        private ?Database $database = null,
+    )
     {
     }
 
@@ -18,8 +24,10 @@ final class ArtworkFetcher
     public function fetch(string $id, ?string $tag = null): array
     {
         ArtworkRepository::id($id);
-        $base = rtrim($this->baseUrl ?? (string) Config::get('JELLYFIN_URL', ''), '/');
-        $token = $this->token ?? (string) Config::get('JELLYFIN_API_TOKEN', Config::get('JELLYFIN_API_KEY', ''));
+        $connection = $this->baseUrl === null && $this->token === null && $this->verifyTls === null
+            ? JellyfinRuntime::connection($this->database) : null;
+        $base = rtrim($this->baseUrl ?? $connection->endpoint ?? (string) Config::get('JELLYFIN_URL', ''), '/');
+        $token = $this->token ?? $connection?->apiKey() ?? (string) Config::get('JELLYFIN_API_TOKEN', Config::get('JELLYFIN_API_KEY', ''));
         if ($base === '' || $token === '') {
             throw new \RuntimeException('configuration');
         }
@@ -29,13 +37,14 @@ final class ArtworkFetcher
         }
         $url = $base . '/Items/' . rawurlencode($id) . '/Images/Primary?' . $query;
         $started = hrtime(true);
-        [$body, $type] = $this->fetchRendition($url, $token, 5000);
+        $verifyTls = $this->verifyTls ?? $connection->verifyTls ?? Config::bool('JELLYFIN_VERIFY_SSL', true);
+        [$body, $type] = $this->fetchRendition($url, $token, $verifyTls, 5000);
         if (ImageContentType::normalize($type) === 'image/avif') {
             $remaining = 5000 - (int) ((hrtime(true) - $started) / 1_000_000);
             if ($remaining <= 0) {
                 throw new \RuntimeException('request_failed');
             }
-            [$body, $type] = $this->fetchRendition($url . '&format=Jpg', $token, $remaining, true);
+            [$body, $type] = $this->fetchRendition($url . '&format=Jpg', $token, $verifyTls, $remaining, true);
             if (ImageContentType::normalize($type) === 'image/avif') {
                 throw new \RuntimeException('unsupported_format');
             }
@@ -45,7 +54,7 @@ final class ArtworkFetcher
     }
 
     /** @return array{string, string} */
-    private function fetchRendition(string $url, string $token, int $timeoutMs, bool $converted = false): array
+    private function fetchRendition(string $url, #[\SensitiveParameter] string $token, bool $verifyTls, int $timeoutMs, bool $converted = false): array
     {
         $handle = curl_init($url);
         if ($handle === false) {
@@ -53,11 +62,10 @@ final class ArtworkFetcher
         }
         $body = '';
         $tooLarge = false;
-        $verify = Config::bool('JELLYFIN_VERIFY_SSL', true);
         curl_setopt_array($handle, [
             CURLOPT_HTTPHEADER => ['Authorization: MediaBrowser Token="' . $token . '"'],
             CURLOPT_CONNECTTIMEOUT_MS => min(2000, $timeoutMs), CURLOPT_TIMEOUT_MS => $timeoutMs, CURLOPT_FOLLOWLOCATION => false,
-            CURLOPT_SSL_VERIFYPEER => $verify, CURLOPT_SSL_VERIFYHOST => $verify ? 2 : 0,
+            CURLOPT_SSL_VERIFYPEER => $verifyTls, CURLOPT_SSL_VERIFYHOST => $verifyTls ? 2 : 0,
             CURLOPT_WRITEFUNCTION => static function ($curl, string $chunk) use (&$body, &$tooLarge): int {
                 if (strlen($body) + strlen($chunk) > ArtworkRepository::MAX_IMAGE_BYTES) {
                     $tooLarge = true;

@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace Mk\Framework\Jellyfin;
 
-use Mk\Framework\Config;
 use Mk\Framework\Container;
 use Mk\Framework\Database;
 use Mk\Framework\DatabasePlatform;
@@ -87,7 +86,7 @@ final class PlayHistoryRepository implements LibraryHistorySource
         $this->movieReplacements = $movieReplacements ?? new MovieReplacements($database);
         $this->themePlaybackExclusions = $themePlaybackExclusions ?? new ThemePlaybackExclusions(
             $database,
-            ThemePlaybackExclusions::serverKey((string) Config::get('JELLYFIN_URL', '')),
+            JellyfinRuntime::connection($this->database)->storageScope,
         );
     }
 
@@ -177,7 +176,7 @@ final class PlayHistoryRepository implements LibraryHistorySource
     /** @param list<array<string, mixed>> $streams */
     private function applyLegacySnapshot(array $streams, \DateTimeImmutable $at): void
     {
-        $source = $this->captureSourceKey ?? ThemePlaybackExclusions::serverKey((string) Config::get('JELLYFIN_URL', ''));
+        $source = $this->captureSourceKey ?? JellyfinRuntime::connection($this->database)->storageScope;
         foreach ($streams as $stream) {
             $state = $this->playbackState->connection($source, (string) $stream['id']);
             if ($state !== null) {
@@ -252,7 +251,7 @@ final class PlayHistoryRepository implements LibraryHistorySource
             }
         };
         $originalThemes = $this->themePlaybackExclusions;
-        $currentSource = $this->captureSourceKey ?? ThemePlaybackExclusions::serverKey((string) Config::get('JELLYFIN_URL', ''));
+        $currentSource = $this->captureSourceKey ?? JellyfinRuntime::connection($this->database)->storageScope;
         if ($capture['source'] !== $currentSource) {
             $this->themePlaybackExclusions = new ThemePlaybackExclusions($this->database, $capture['source']);
         }
@@ -751,7 +750,7 @@ final class PlayHistoryRepository implements LibraryHistorySource
             if ($sessionKey === '' || $itemId === '' || ($stream['isLive'] ?? false) === true) {
                 continue;
             }
-            $state = $this->playbackState->connection($this->captureSourceKey ?? ThemePlaybackExclusions::serverKey((string) Config::get('JELLYFIN_URL', '')), $sessionKey);
+            $state = $this->playbackState->connection($this->captureSourceKey ?? JellyfinRuntime::connection($this->database)->storageScope, $sessionKey);
             if ($state !== null) {
                 if ((int) $state['is_open'] !== 1 || $state['item_id'] !== $itemId || $state['owner_key'] !== ($stream['playbackOwner'] ?? null)
                     || ($state['server_key'] !== hash('sha256', '') && ($stream['playbackServer'] ?? hash('sha256', '')) !== hash('sha256', '') && $state['server_key'] !== $stream['playbackServer'])) {

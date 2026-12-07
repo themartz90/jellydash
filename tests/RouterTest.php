@@ -44,9 +44,19 @@ final class RouterTest extends TestCase
 
     public function testNowPlayingRouteRendersDashboardShell(): void
     {
-        ob_start();
-        (new Router(new View()))->dispatch('now-playing', null);
-        $output = (string) ob_get_clean();
+        // A configured but unreachable server must not trigger first-run setup.
+        $previousUrl = getenv('JELLYFIN_URL');
+        $previousToken = getenv('JELLYFIN_API_TOKEN');
+        putenv('JELLYFIN_URL=http://127.0.0.1:9');
+        putenv('JELLYFIN_API_TOKEN=synthetic-key');
+        try {
+            ob_start();
+            (new Router(new View()))->dispatch('now-playing', null);
+            $output = (string) ob_get_clean();
+        } finally {
+            putenv($previousUrl === false ? 'JELLYFIN_URL' : 'JELLYFIN_URL=' . $previousUrl);
+            putenv($previousToken === false ? 'JELLYFIN_API_TOKEN' : 'JELLYFIN_API_TOKEN=' . $previousToken);
+        }
 
         $this->assertStringContainsString('Now Playing', $output);
         $this->assertStringContainsString('app-shell', $output);

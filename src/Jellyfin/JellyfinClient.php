@@ -5,12 +5,16 @@ declare(strict_types=1);
 namespace Mk\Framework\Jellyfin;
 
 use Mk\Framework\Config;
+use Mk\Framework\Database;
 
 final class JellyfinClient implements LibraryOverviewClient
 {
     private string $baseUrl;
     private string $token;
     private bool $verifySsl;
+    private readonly ?JellyfinConnection $connection;
+    private readonly string $cacheContext;
+    private static ?string $metadataCacheContext = null;
 
     /** @var (\Closure(string, string, ?array, int): mixed)|null */
     private ?\Closure $requester;
@@ -27,14 +31,27 @@ final class JellyfinClient implements LibraryOverviewClient
     /** @param (\Closure(string, string, ?array, int): mixed)|null $requester */
     public function __construct(
         ?string $baseUrl = null,
-        ?string $token = null,
+        #[\SensitiveParameter] ?string $token = null,
         ?bool $verifySsl = null,
         ?\Closure $requester = null,
+        ?JellyfinConnection $connection = null,
     ) {
-        $this->baseUrl = rtrim((string) ($baseUrl ?? Config::get('JELLYFIN_URL', '')), '/');
-        $this->token = (string) ($token ?? Config::get('JELLYFIN_API_TOKEN', Config::get('JELLYFIN_API_KEY', '')));
-        $this->verifySsl = $verifySsl ?? Config::bool('JELLYFIN_VERIFY_SSL', true);
+        $this->connection = $connection ?? (
+            $baseUrl === null && $token === null && $verifySsl === null && $requester === null
+                ? JellyfinRuntime::connection() : null
+        );
+        $this->baseUrl = rtrim((string) ($baseUrl ?? $this->connection->endpoint ?? Config::get('JELLYFIN_URL', '')), '/');
+        $this->token = (string) ($token ?? $this->connection?->apiKey() ?? Config::get('JELLYFIN_API_TOKEN', Config::get('JELLYFIN_API_KEY', '')));
+        $this->verifySsl = $verifySsl ?? $this->connection->verifyTls ?? Config::bool('JELLYFIN_VERIFY_SSL', true);
         $this->requester = $requester;
+        $this->cacheContext = $requester !== null ? bin2hex(random_bytes(16)) : hash('sha256', serialize([
+            $this->baseUrl, $this->token, $this->verifySsl, $this->connection?->revision,
+        ]));
+    }
+
+    public static function forDatabase(Database $database): self
+    {
+        return new self(connection: JellyfinRuntime::connection($database));
     }
 
     /**
@@ -48,7 +65,21 @@ final class JellyfinClient implements LibraryOverviewClient
             throw new \RuntimeException('Jellyfin /Sessions returned an invalid payload.');
         }
 
-        return array_values(array_filter($payload, 'is_array'));
+        $sessions = array_values(array_filter($payload, 'is_array'));
+        $expectedServer = $this->connection?->boundServerId;
+        if ($expectedServer !== null) {
+            foreach ($sessions as $session) {
+                $item = $session['NowPlayingItem'] ?? null;
+                $serverIds = [$session['ServerId'] ?? null, is_array($item) ? ($item['ServerId'] ?? null) : null];
+                foreach ($serverIds as $server) {
+                    if (is_string($server) && $server !== '' && ThemePlaybackExclusions::canonicalItemId($server) !== $expectedServer) {
+                        throw new JellyfinConnectionException('different_server');
+                    }
+                }
+            }
+        }
+
+        return $sessions;
     }
 
     /**
@@ -109,6 +140,21 @@ final class JellyfinClient implements LibraryOverviewClient
         return $this->baseUrl;
     }
 
+    public function configured(): bool
+    {
+        return $this->baseUrl !== '' && $this->token !== '';
+    }
+
+    public function storageScope(): string
+    {
+        return $this->connection->storageScope ?? ThemePlaybackExclusions::serverKey($this->baseUrl);
+    }
+
+    public function linkUrl(): ?string
+    {
+        return $this->connection === null ? JellyfinLinks::baseUrl($this->baseUrl) : $this->connection->browserBaseUrl();
+    }
+
     /**
      * Jellyfin users (id + name). Needs an admin API token.
      *
@@ -145,6 +191,7 @@ final class JellyfinClient implements LibraryOverviewClient
      */
     public function libraryLocations(): array
     {
+        $this->useMetadataCache();
         if (self::$libraryLocations !== null) {
             return self::$libraryLocations;
         }
@@ -184,6 +231,7 @@ final class JellyfinClient implements LibraryOverviewClient
      */
     public function libraryNames(): array
     {
+        $this->useMetadataCache();
         if (self::$libraryNames === null) {
             $this->libraryLocations();
         }
@@ -396,6 +444,7 @@ final class JellyfinClient implements LibraryOverviewClient
             return '';
         }
 
+        $this->useMetadataCache();
         if (array_key_exists($itemId, self::$itemPathCache)) {
             return self::$itemPathCache[$itemId];
         }
@@ -412,6 +461,16 @@ final class JellyfinClient implements LibraryOverviewClient
             : '';
 
         return self::$itemPathCache[$itemId] = $path;
+    }
+
+    private function useMetadataCache(): void
+    {
+        if (self::$metadataCacheContext !== $this->cacheContext) {
+            self::$libraryLocations = null;
+            self::$libraryNames = null;
+            self::$itemPathCache = [];
+            self::$metadataCacheContext = $this->cacheContext;
+        }
     }
 
     /**
@@ -445,7 +504,7 @@ final class JellyfinClient implements LibraryOverviewClient
             return $value;
         }
 
-        if ($this->baseUrl === '' || $this->token === '') {
+        if (!$this->configured()) {
             throw new \RuntimeException('Jellyfin URL or API token is missing.');
         }
 

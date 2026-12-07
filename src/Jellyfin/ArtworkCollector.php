@@ -26,9 +26,9 @@ final class ArtworkCollector
         ?MonitoringExclusions $exclusions = null
     ) {
         $this->database = $database ?? Container::db();
-        $this->client = $client ?? new JellyfinClient();
-        $this->repository = $repository ?? new ArtworkRepository($this->database, ThemePlaybackExclusions::serverKey($this->client->baseUrl()));
-        $this->fetcher = $fetcher ?? (new ArtworkFetcher())->fetch(...);
+        $this->client = $client ?? JellyfinClient::forDatabase($this->database);
+        $this->repository = $repository ?? new ArtworkRepository($this->database, $this->client->storageScope());
+        $this->fetcher = $fetcher ?? (new ArtworkFetcher(database: $this->database))->fetch(...);
         $this->exclusions = $exclusions ?? new MonitoringExclusions();
         new PlayHistoryRepository($this->database);
     }

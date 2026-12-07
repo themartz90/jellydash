@@ -27,8 +27,8 @@ final class ExternalPosterCollector
         ?\Closure $fetcher = null
     ) {
         $this->database = $database ?? Container::db();
-        $this->client = $client ?? new JellyfinClient();
-        $this->art = $art ?? new ArtworkRepository($this->database, ThemePlaybackExclusions::serverKey($this->client->baseUrl()));
+        $this->client = $client ?? JellyfinClient::forDatabase($this->database);
+        $this->art = $art ?? new ArtworkRepository($this->database, $this->client->storageScope());
         $this->provider = $provider ?? new ExternalPosterProvider($this->client);
         $this->fetcher = $fetcher ?? $this->provider->fetch(...);
     }

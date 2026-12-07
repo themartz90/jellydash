@@ -3,12 +3,12 @@
 declare(strict_types=1);
 
 use Dotenv\Dotenv;
-use Mk\Framework\Config;
 use Mk\Framework\Http\ImageContentType;
 use Mk\Framework\Http\UserAvatarResponse;
 use Mk\Framework\I18n\LocalePreference;
 use Mk\Framework\Jellyfin\MovieReplacements;
 use Mk\Framework\Jellyfin\ArtworkResolver;
+use Mk\Framework\Jellyfin\JellyfinRuntime;
 use Mk\Framework\Log;
 
 define('ROOT_DIR', dirname(__DIR__, 2));
@@ -41,8 +41,9 @@ $maxWidth = (int) ($_GET['maxWidth'] ?? 1280);
 // series poster instead of the per-episode still.
 $kind = (string) ($_GET['kind'] ?? '');
 
-$baseUrl = rtrim((string) Config::get('JELLYFIN_URL', ''), '/');
-$token = (string) Config::get('JELLYFIN_API_TOKEN', Config::get('JELLYFIN_API_KEY', ''));
+$jellyfin = JellyfinRuntime::connection();
+$baseUrl = $jellyfin->endpoint;
+$token = $jellyfin->apiKey();
 $seriesResolved = false;
 $movieResolved = false;
 $direct = ($_GET['direct'] ?? '') === '1';
@@ -112,7 +113,7 @@ if ($baseUrl === '' || $token === '') {
     exit;
 }
 
-$verifySsl = Config::bool('JELLYFIN_VERIFY_SSL', true);
+$verifySsl = $jellyfin->verifyTls;
 
 if ($userId !== '') {
     if (!preg_match('/^[A-Za-z0-9_-]+$/', $userId)) {
@@ -243,7 +244,7 @@ function respondPosterPlaceholder(string $body, ?string $locale): never
 /**
  * @return array{body: string, contentType: string}|null
  */
-function fetchJellyfinImage(string $url, string $token, bool $verifySsl): ?array
+function fetchJellyfinImage(string $url, #[\SensitiveParameter] string $token, bool $verifySsl): ?array
 {
     $handle = curl_init($url);
     if ($handle === false) {

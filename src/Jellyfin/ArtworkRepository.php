@@ -26,7 +26,7 @@ final class ArtworkRepository
     {
         $this->database = $database ?? Container::db();
         $this->db = $this->database->getDibi();
-        $this->scope = $scope ?? ThemePlaybackExclusions::serverKey((string) Config::get('JELLYFIN_URL', ''));
+        $this->scope = $scope ?? JellyfinRuntime::connection($this->database)->storageScope;
         if (!preg_match('/^[a-f0-9]{64}$/D', $this->scope)) {
             throw new \InvalidArgumentException('Invalid artwork source.');
         }

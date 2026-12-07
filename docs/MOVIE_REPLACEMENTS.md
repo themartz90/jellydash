@@ -66,6 +66,6 @@ This removes only the mapping for that old ID. Its plays become a separate item 
 
 Replacement mappings do not rewrite original history IDs, delete plays, create playback alerts, or modify Jellyfin. Watch time and import deduplication still use the recorded playback data. Filtered History exports include all plays in the replacement group, while each CSV row keeps its original item ID.
 
-Mappings and saved movie metadata belong to the configured Jellyfin server. Keep the Jellyfin URL stable so the installation continues to use them. If a different Jellyfin server identity appears at that address, recovery pauses and existing mappings stop being applied.
+Mappings and saved movie metadata belong to the configured Jellyfin server. Use Settings to change its address; Jellydash checks the server identity and retains the existing scope when it can confirm the same server. Changing an environment-only URL before a connection is saved can create a separate scope. If a different Jellyfin server identity appears at the same address, recovery pauses and existing mappings stop being applied.
 
 Back up the full Jellydash database to preserve mappings, metadata and recovery decisions. MariaDB-to-SQLite migration preserves them. A History CSV alone does not include them, so importing that CSV into another installation does not restore replacement groups or saved identity evidence.

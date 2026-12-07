@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="{{ ui_locale }}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ t('settings.jellyfin_title') }} | Jellydash</title>
+    <link rel="icon" href="/assets/img/jellydash_logo.svg" type="image/svg+xml">
+    <meta name="theme-color" content="#0a0910">
+    <link rel="stylesheet" href="/assets/css/dashboard.css?v={{ asset_revision }}">
+    <link rel="stylesheet" href="/assets/css/login.css?v={{ asset_revision }}">
+    <link rel="stylesheet" href="/assets/css/settings.css?v={{ asset_revision }}">
+    <link rel="stylesheet" href="/assets/css/jellyfin-connection.css?v={{ asset_revision }}">
+</head>
+<body class="login-body">
+<main class="login-card jellyfin-setup">
+    <div class="login-brand"><span class="brand-mark" aria-hidden="true"><img src="/assets/img/jellydash_logo.svg" alt=""></span><strong>Jellydash</strong></div>
+    {% include 'jellyfin/_connection_form.twig' with {connection_onboarding: true} %}
+</main>
+<script src="/assets/js/jellyfin-connection.js?v={{ asset_revision }}"></script>
+</body>
+</html>

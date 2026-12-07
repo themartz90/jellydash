@@ -117,7 +117,7 @@ final class ContainerWorkflowMaintenanceTest extends TestCase
     {
         $environment = (string) file_get_contents(ROOT_DIR . '/.env.example');
         $mariaDb = (string) file_get_contents(ROOT_DIR . '/docker-compose.yml');
-        $sqlite = (string) file_get_contents(ROOT_DIR . '/docker-compose.sqlite.yml');
+        $sqlite = str_replace("\r\n", "\n", (string) file_get_contents(ROOT_DIR . '/docker-compose.sqlite.yml'));
         $moduleDocs = (string) file_get_contents(ROOT_DIR . '/docs/MODULES.md');
         preg_match_all('/^([A-Z][A-Z0-9_]*)=/m', $environment, $matches);
 
@@ -125,7 +125,7 @@ final class ContainerWorkflowMaintenanceTest extends TestCase
         foreach ($matches[1] as $variable) {
             self::assertStringContainsString($variable, $mariaDb, $variable . ' must reach the app container.');
         }
-        self::assertStringContainsString("env_file:\n      - .env", $sqlite);
+        self::assertStringContainsString("env_file:\n      - path: .env\n        required: false", $sqlite);
         self::assertStringContainsString('DB_DRIVER: sqlite3', $sqlite);
         self::assertStringContainsString('pass them through in your compose override', $moduleDocs);
     }

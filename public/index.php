@@ -7,6 +7,8 @@ use Mk\Framework\Config;
 use Mk\Framework\ErrorHandler;
 use Mk\Framework\I18n\Catalog;
 use Mk\Framework\I18n\LocalePreference;
+use Mk\Framework\Jellyfin\JellyfinLinks;
+use Mk\Framework\Jellyfin\JellyfinRuntime;
 use Mk\Framework\Router;
 use Mk\Framework\View;
 
@@ -37,7 +39,7 @@ include_once ROOT_DIR . '/utils/@settings.php';
 // on a failed login, so these must ship on every response path.
 // TMDB serves the request posters on the Jellyseerr page straight from its CDN.
 $imgSrc = "'self' data: https://image.tmdb.org";
-$jellyfinUrl = Config::get('JELLYFIN_URL');
+$jellyfinUrl = JellyfinLinks::validatedBaseUrl(JellyfinRuntime::connection()->endpoint);
 if ($jellyfinUrl !== null) {
     $parts = parse_url($jellyfinUrl);
     if (

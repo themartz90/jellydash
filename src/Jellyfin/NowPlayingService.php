@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace Mk\Framework\Jellyfin;
 
-use Mk\Framework\Config;
 use Mk\Framework\Log;
 
 final class NowPlayingService
@@ -25,7 +24,7 @@ final class NowPlayingService
     public function payload(): array
     {
         $client = $this->client ?? new JellyfinClient();
-        $mapper = $this->mapper ?? new JellyfinSessionMapper($client->baseUrl());
+        $mapper = $this->mapper ?? new JellyfinSessionMapper($client->baseUrl(), $client->storageScope());
         $history = null;
         try {
             $history = $this->history ?? new PlayHistoryRepository();
@@ -95,7 +94,7 @@ final class NowPlayingService
     public function recordActivePlays(): int
     {
         $client = $this->client ?? new JellyfinClient();
-        $mapper = $this->mapper ?? new JellyfinSessionMapper($client->baseUrl());
+        $mapper = $this->mapper ?? new JellyfinSessionMapper($client->baseUrl(), $client->storageScope());
         $history = $this->history ?? new PlayHistoryRepository();
         try {
             $observation = $this->observe($client, $mapper, $history, false);
@@ -135,7 +134,7 @@ final class NowPlayingService
             if ($history === null) {
                 throw new HistoryWriteBusyException('History storage is unavailable.');
             }
-            return $history->captureSnapshot(ThemePlaybackExclusions::serverKey($client->baseUrl()), function () use ($client, $mapper, $history, $exclusions, $context): array {
+            return $history->captureSnapshot($client->storageScope(), function () use ($client, $mapper, $history, $exclusions, $context): array {
                 try {
                     $all = $client->sessions();
                 } catch (\Throwable $error) {
@@ -200,7 +199,7 @@ final class NowPlayingService
     /** @param array<int, array<string, mixed>> $sessions */
     private function captureMovieIdentities(array $sessions, JellyfinClient $client): void
     {
-        if ($sessions === [] || ($this->movieIdentityCapture === null && trim((string) Config::get('JELLYFIN_URL', '')) === '')) {
+        if ($sessions === [] || ($this->movieIdentityCapture === null && $client->baseUrl() === '')) {
             return;
         }
         try {

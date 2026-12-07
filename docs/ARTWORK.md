@@ -149,7 +149,7 @@ publication. Keep the full database in your backups, including its binary fields
 The checked MariaDB-to-SQLite migration preserves poster bytes and associations.
 History CSV contains plays, not poster images or artwork matches.
 
-The default image-body budget is 512 MiB per configured Jellyfin address. You can
+The default image-body budget is 512 MiB per Jellyfin artwork scope. You can
 set a different budget in MiB:
 
 ```dotenv
@@ -162,8 +162,10 @@ reports the capacity problem. Existing images are kept. Increasing the limit or
 explicitly clearing unwanted copies makes room for later checks. Database files
 may remain larger than the retained image bodies.
 
-Keep the configured Jellyfin URL stable. Changing it creates a separate artwork
-scope; existing copies stay in the database and Settings reports the other scope.
-They are not automatically reassigned. If a different Jellyfin server identity
-appears at the same address, saved artwork is protected by pausing serving and
-updates. Automatic reassociation after a server identity change is not supported.
+To change the Jellyfin address, use Settings. Jellydash verifies the server
+identity and keeps the existing artwork scope when it can confirm the same
+server. Changing an environment-only URL before a connection is saved can create
+a separate scope; existing copies stay in the database and are not automatically
+reassigned. If a different Jellyfin server identity appears at the same address,
+saved artwork is protected by pausing serving and updates. Automatic
+reassociation after a server identity change is not supported.

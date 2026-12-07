@@ -1,5 +1,6 @@
 {% set nav_sections = [] %}
 {% if can_manage_global %}
+    {% if jellyfin_connection is defined %}{% set nav_sections = nav_sections|merge([{id: 'settings-jellyfin', label: 'Jellyfin'}]) %}{% endif %}
     {% set nav_sections = nav_sections|merge([{id: 'settings-downloads', label: t('settings.downloads')}]) %}
 {% endif %}
 {% if can_manage_global or ui_language_choice_available %}

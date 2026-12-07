@@ -26,7 +26,7 @@ final class HistorySampleQueue
     {
     }
 
-    public static function forDatabase(Database $database): self
+    public static function forDatabase(Database $database, ?string $storageScope = null): self
     {
         $db = $database->getDibi();
         $name = (string) $db->getConfig('database');
@@ -40,12 +40,41 @@ final class HistorySampleQueue
         }
         $profile = hash('sha256', serialize([
             $database->getPlatform()->isSqlite(), $db->getConfig('host'), $db->getConfig('port'), $name,
-            ThemePlaybackExclusions::serverKey((string) Config::get('JELLYFIN_URL', '')),
+            $storageScope ?? JellyfinRuntime::connection($database)->storageScope,
         ]));
         // Both bundled database profiles already persist this runtime directory.
         $root = (string) Config::get('HISTORY_SAMPLE_QUEUE_DIR', ROOT_DIR . '/var/cache/history-samples');
 
         return new self(rtrim($root, '/\\') . '/' . $profile);
+    }
+
+    public function hasPendingSamples(): bool
+    {
+        if (!is_dir($this->directory)) {
+            return false;
+        }
+
+        $captureLock = $this->directory . '/.capture.lock';
+        $lock = is_file($captureLock) ? @fopen($captureLock, 'rb') : null;
+        try {
+            if ($lock === false || ($lock !== null && !flock($lock, LOCK_SH | LOCK_NB))) {
+                return true;
+            }
+            $files = @scandir($this->directory);
+            if ($files === false) {
+                return true;
+            }
+            foreach ($files as $file) {
+                if (!str_starts_with($file, '.') && (str_ends_with($file, '.json') || str_ends_with($file, '.tmp'))) {
+                    return true;
+                }
+            }
+            return false;
+        } finally {
+            if (is_resource($lock)) {
+                fclose($lock);
+            }
+        }
     }
 
     /**
