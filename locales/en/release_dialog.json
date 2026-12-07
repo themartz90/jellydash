@@ -124,5 +124,41 @@
     "params": {},
     "text": "Full release notes",
     "note": "Jellydash 2.0.1 release dialog, link to the GitHub release."
+  },
+  {
+    "key": "release_dialog.v2_1_0_title",
+    "params": {},
+    "text": "Set up Jellyfin in the browser",
+    "note": "Release dialog title."
+  },
+  {
+    "key": "release_dialog.v2_1_0_summary",
+    "params": {},
+    "text": "You can now connect Jellydash to Jellyfin from the setup screen.",
+    "note": "Introduction to Jellyfin browser setup."
+  },
+  {
+    "key": "release_dialog.v2_1_0_highlight_1",
+    "params": {},
+    "text": "On a fresh install, enter your Jellyfin URL and API key, test the connection, then save to open Now Playing.",
+    "note": "First connection on a fresh install."
+  },
+  {
+    "key": "release_dialog.v2_1_0_highlight_2",
+    "params": {},
+    "text": "If your connection is already configured through the environment, Jellydash skips setup. You can switch to managing it in Settings whenever you like.",
+    "note": "Upgrade with environment credentials."
+  },
+  {
+    "key": "release_dialog.v2_1_0_highlight_3",
+    "params": {},
+    "text": "Settings saves the connection in the Jellydash database. Your .env file keeps its original values, and you can switch back to them.",
+    "note": "Saving and restoring environment settings."
+  },
+  {
+    "key": "release_dialog.v2_1_0_link_1",
+    "params": {},
+    "text": "Full release notes",
+    "note": "Link to the GitHub release."
   }
 ]

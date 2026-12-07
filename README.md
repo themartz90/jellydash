@@ -107,7 +107,7 @@ The viewing activity is fictional. Movie and TV artwork comes from [TMDB](https:
 
 Use Docker Compose with MariaDB or SQLite, or install from Community Apps on Unraid. Choose your setup below.
 
-If you're using the 2.0.1 image or an earlier release, enter the Jellyfin URL and API key in `.env` or the Unraid template before starting the container. Browser setup is available in newer builds from source.
+If you're using the 2.0.1 image or an earlier release, enter the Jellyfin URL and API key in `.env` or the Unraid template before starting the container. Starting with v2.1.0, you can enter both in the browser after starting Jellydash.
 
 ### MariaDB (default)
 

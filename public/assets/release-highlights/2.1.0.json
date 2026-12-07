@@ -1,0 +1,17 @@
+{
+  "version": "2.1.0",
+  "auto_show": true,
+  "title": "Set up Jellyfin in the browser",
+  "summary": "You can now connect Jellydash to Jellyfin from the setup screen.",
+  "highlights": [
+    "On a fresh install, enter your Jellyfin URL and API key, test the connection, then save to open Now Playing.",
+    "If your connection is already configured through the environment, Jellydash skips setup. You can switch to managing it in Settings whenever you like.",
+    "Settings saves the connection in the Jellydash database. Your .env file keeps its original values, and you can switch back to them."
+  ],
+  "links": [
+    {
+      "label": "Full release notes",
+      "url": "https://github.com/themartz90/jellydash/releases/tag/v2.1.0"
+    }
+  ]
+}

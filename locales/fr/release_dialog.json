@@ -124,5 +124,41 @@
         "status": "draft",
         "text": "Notes de version complètes",
         "source": "sha256:3e8f4737939424e809d5076403b70b7519c08a8c56fb3583a7a87ad2b2572789"
-    }
+    },
+  {
+      "key": "release_dialog.v2_1_0_title",
+      "status": "draft",
+      "text": "Configurer la connexion à Jellyfin dans le navigateur",
+      "source": "sha256:01376ce21dc330e8874864704a944ea1272972c29d9a483bab3733c8ef46db5c"
+  },
+  {
+      "key": "release_dialog.v2_1_0_summary",
+      "status": "draft",
+      "text": "Vous pouvez désormais connecter Jellydash à Jellyfin depuis l’écran de configuration.",
+      "source": "sha256:15a5bac1a3a2c1e53e023b38df721ff0e10353cc421d79f0c13d8ebd9de5c75a"
+  },
+  {
+      "key": "release_dialog.v2_1_0_highlight_1",
+      "status": "draft",
+      "text": "Après une nouvelle installation, saisissez l’URL de Jellyfin et la clé API, testez la connexion puis enregistrez-la pour voir les lectures en cours.",
+      "source": "sha256:c1dace1a66006720d5cbae0eb83b0b1e5b4cb0cb45f620833a321eab64fb527f"
+  },
+  {
+      "key": "release_dialog.v2_1_0_highlight_2",
+      "status": "draft",
+      "text": "Si la connexion est déjà configurée via les variables d’environnement, Jellydash ignore cette étape. Vous pouvez gérer la connexion dans les paramètres quand vous le souhaitez.",
+      "source": "sha256:4d5f2e89b48b24ea6626335386222b805f0352ea6d0da6c246e217ecbc726238"
+  },
+  {
+      "key": "release_dialog.v2_1_0_highlight_3",
+      "status": "draft",
+      "text": "La connexion enregistrée dans les paramètres est stockée dans la base de données de Jellydash. Le fichier .env conserve ses valeurs d’origine et vous pouvez les réutiliser.",
+      "source": "sha256:65e8b5998371e632b1720760b01f9e9392f4f1bdf4a055aabdb46db276de7d0d"
+  },
+  {
+      "key": "release_dialog.v2_1_0_link_1",
+      "status": "draft",
+      "text": "Notes de version complètes",
+      "source": "sha256:1cc947b1eb645d26f0caf0f4ee534598a4e600549dc506b8d40bc14c26629b17"
+  }
 ]

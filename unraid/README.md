@@ -6,7 +6,7 @@ This template installs the Jellydash Docker image with SQLite, so it runs as one
 
 With the 2.0.1 image or an earlier release, enter **Jellyfin URL** and **Jellyfin API key** in the Unraid template before starting the container.
 
-After starting Jellydash, open its web interface and connect Jellyfin using its URL and an API key created under **Dashboard > API Keys**. Use an address Jellydash can reach from its container, such as your server's LAN IP and Jellyfin port. `localhost` inside the container points back to Jellydash. You can also enter the URL and key in the template as environment settings. A connection saved in Jellydash takes precedence, and Settings can restore the environment values. Saved keys are stored in the Jellydash database.
+With v2.1.0 or later, start Jellydash, open its web interface and connect Jellyfin using its URL and an API key created under **Dashboard > API Keys**. Use an address Jellydash can reach from its container, such as your server's LAN IP and Jellyfin port. `localhost` inside the container points back to Jellydash. You can also enter the URL and key in the template as environment settings. A connection saved in Jellydash takes precedence, and Settings can restore the environment values. Saved keys are stored in the Jellydash database.
 
 If Jellydash should open Jellyfin through a different browser-facing address, set **Browser URL** in the connection form or **Jellyfin link URL** in the template. This is optional and can include a reverse-proxy base path, such as `https://media.example.com/jellyfin`. Leave it empty to use **Jellyfin URL**. Do not add `/web`.
 
