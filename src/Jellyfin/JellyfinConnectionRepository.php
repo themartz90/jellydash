@@ -195,7 +195,7 @@ final class JellyfinConnectionRepository
             return "CASE WHEN JSON_TYPE({$document}, {$path}) = 'text' THEN {$value} END COLLATE BINARY";
         }
 
-        return "CAST(CASE WHEN JSON_TYPE({$value}) = 'STRING' THEN JSON_UNQUOTE({$value}) END AS BINARY)";
+        return "CAST(CASE WHEN JSON_TYPE({$value}) = BINARY 'STRING' THEN JSON_UNQUOTE({$value}) END AS BINARY)";
     }
 
     private function capturedSessionIdentityMatches(string $scope, string $serverId): ?bool
