@@ -77,6 +77,8 @@ The viewing activity is fictional. Movie and TV artwork comes from [TMDB](https:
 
 - **Now Playing.** Live cards for every active stream: artwork, user, quality, progress and the playback method (Direct Play, Remux or Transcode, including the reason why). Live TV channels from tuners like Tunarr show up too, with real program progress and a red on-air badge.
 
+- **Multiple Jellyfin servers.** Connect additional Jellyfin servers from **Settings > Connections**. See active streams from every connected server together on **Now Playing > All servers**, or pick one server in the sidebar for its History, Statistics, Monthly recap, Libraries and Server Activity.
+
 - **History.** Jellydash records play history in the background, even when nobody has the dashboard open. Search it, filter by user or library, export the matching plays to CSV, and enjoy the poster art. Existing Jellyfin or Emby Playback Reporting backups can be imported from Settings. See [History and viewing time](docs/HISTORY.md) for how recorded time, position and separate viewings work.
 
 - **Saved posters.** Keep Jellyfin's selected posters, including custom artwork, with recorded History after media is deleted. Online recovery fills missing posters using verified TMDB IDs, with manager review for uncertain matches. It can also help older entries whose images were already lost. See [Saved posters](docs/ARTWORK.md).
@@ -137,7 +139,7 @@ Open `http://your-host:8080` and connect Jellyfin using its server URL and an AP
 
 If you already set `JELLYFIN_URL` and `JELLYFIN_API_TOKEN` in `.env`, Jellydash uses them and skips the setup screen. You can also configure a new install this way.
 
-To switch an existing connection to browser management, enter the API key you want to use in Settings and save. Jellydash stores that connection in its database. Your `.env` file keeps its original values. To switch back, choose **Use environment settings**.
+To switch an existing connection to browser management, open **Settings > Connections**, enter the API key you want to use and save. Jellydash stores that connection in its database. Your `.env` file keeps its original values. To switch back, choose **Use environment settings**.
 
 Login is separate and optional. To enable it, set the initial admin credentials and `AUTH_ENABLED` in `.env` before starting, as described in [Optional login](#optional-login).
 
@@ -153,11 +155,11 @@ To set up alerts, see [Notifications](#notifications).
 
 ### Connecting another Jellyfin server
 
-Open **Settings > Jellyfin servers > Add server**. Enter the URL and an API key from the other Jellyfin server. Choose **Test** to see its reported name, edit the label if you like, and save. Everyone who can view this Jellydash installation can see activity from both servers.
+Open **Settings > Connections > Jellyfin servers > Add server**. Enter the URL and an API key from the other Jellyfin server. Choose **Test** to see its reported name, edit the label if you like, and save. Everyone who can view this Jellydash installation can see activity from all connected servers.
 
-With two servers connected, **Now Playing > All servers** shows streams from both. Each card names its server. Pick an individual server in the sidebar or mobile menu to see its History, Statistics, monthly recap and Libraries. You can keep a different server open in each tab. When importing History, check the destination shown in the preview before confirming.
+With two or more servers connected, **Now Playing > All servers** shows streams from all of them. Each card names its server. Pick an individual server in the sidebar or mobile menu to see its History, Statistics, Monthly recap, Libraries and Server Activity. You can keep a different server open in each tab. When importing History, check the destination shown in the preview before confirming.
 
-Use **Disable** in Settings if you stop monitoring a server. Its saved History stays available for browsing and export. Downloads still shows the installation's download clients, and the Seerr queue stays associated with the original Jellyfin server.
+Use **Disable** under **Settings > Connections** if you stop monitoring a server. Its saved History stays available for browsing and export. Downloads still shows the installation's download clients, and the Seerr queue stays associated with the original Jellyfin server.
 
 ### Unraid
 
@@ -259,7 +261,7 @@ The Docker image includes PHP's Intl extension. For a direct PHP install, enable
 
 ## Downloads
 
-Open the Downloads card in Settings, then select **Manage clients** to add a client, test its connection and choose which categories, tags or labels to monitor. You can add up to ten clients. The Downloads page appears once a client is configured, and Now Playing shows a small activity indicator. With Jellydash login enabled, an owner or admin manages these settings.
+Open **Settings > Connections > Downloads**, then select **Manage clients** to add a client, test its connection and choose which categories, tags or labels to monitor. You can add up to ten clients. The Downloads page appears once a client is configured, and Now Playing shows a small activity indicator. With Jellydash login enabled, an owner or admin manages these settings.
 
 **Enable Downloads** is checked by default. Clear it in Settings to hide the page and stop collecting updates. Your saved connections and recorded results stay in Jellydash for when you turn it back on. Disabling one client affects only that client; removing a client also removes its locally stored download history.
 
@@ -271,7 +273,7 @@ Set `JELLYSEER_URL` and `JELLYSEER_API_TOKEN` in `.env` to connect Seerr or Jell
 
 Open **Seerr** in the sidebar. **All requests**, **Pending approval**, and **Failed** show the queue. Select a poster to see who requested that item, which edition they asked for, and the seasons for a series. Use **Pending approval** for quick approvals and declines, or **Failed** to retry a request. These actions are also available in the request details when they apply. **Delete request** removes that record from Seerr and leaves library files in place.
 
-- Jellydash login is off by default. Once Seerr is configured, anyone who can open the dashboard can manage requests without a Jellydash account. Turn off **Allow management on this open dashboard** under **Settings > Seerr** for a view-only queue.
+- Jellydash login is off by default. Once Seerr is configured, anyone who can open the dashboard can manage requests without a Jellydash account. Turn off **Allow management on this open dashboard** under **Settings > Connections > Seerr** for a view-only queue.
 - If you enable Jellydash login, owners and admins can manage requests by default. Turn off **Allow owners and admins to manage requests** for a view-only queue. Jellydash remembers your choice separately for each login mode.
 
 New request alerts link to the exact request. Sign in if prompted, then Jellydash opens the request. If a Web Push alert brings an existing Jellydash page forward, use **Open request** to leave that page when you're ready. A link only opens details. If Seerr is temporarily unavailable, Jellydash may show saved details with management disabled. Use **Try again** once Seerr is back.
@@ -280,7 +282,7 @@ New request alerts link to the exact request. Sign in if prompted, then Jellydas
 
 For a pending request, **Edit request** shows the seasons, destination, and quality profile choices Jellydash can verify. Saving keeps the request pending approval. Some requests only support a subset of those changes.
 
-**Allow library file removal** under **Settings > Seerr** is off by default. It also requires request management and has a separate preference for each login mode. On an open dashboard, enabling both settings gives every visitor access to file removal.
+**Allow library file removal** under **Settings > Connections > Seerr** is off by default. It also requires request management and has a separate preference for each login mode. On an open dashboard, enabling both settings gives every visitor access to file removal.
 
 Use **Review library file removal** in request details to check the edition and the Radarr or Sonarr instance. Confirming removes the whole movie or series edition, including its files and the service entry. This can affect other requests that share those files. Seerr keeps the request records, and the service can add the title again later. The review requires Jellydash to reach the configured library service and verify the entry. Seerr 3.5.2 supports verified Standard and 4K targets. Jellyseerr 2.7.3 supports verified Standard targets and can still show **Available** after removal.
 
@@ -406,7 +408,7 @@ Resetting an account's password signs out its existing sessions and remembered b
 
 ## Exclusions in Settings or the environment
 
-Open **Settings > Exclusions** to manage these options:
+Open **Settings > Tracking & Exclusions** to manage these options. When additional Jellyfin servers are connected, switch between servers above the Exclusions card to set per-server rules:
 
 | Option | What it excludes | Environment fallback |
 | --- | --- | --- |
@@ -420,10 +422,10 @@ Monitoring exclusions preserve existing database rows. Removing an exclusion mak
 
 Confirmed background theme songs and videos are excluded automatically. The history poller also checks older items and hides confirmed theme plays from History, Statistics and CSV exports while preserving the stored rows. Ordinary music stays monitored. See [Background theme media](docs/MONITORING_EXCLUSIONS.md#background-theme-media) for detection rules and limits.
 
-To silence music alerts without hiding music activity, select the library under **Settings > Exclusions > Notifications**. Library names match exactly, ignoring letter case. If Jellydash cannot identify a new play's library, it waits for that information before sending an alert. An unresolved play expires without an alert after 10 minutes.
+To silence music alerts without hiding music activity, select the library under **Settings > Tracking & Exclusions** (Notifications). Library names match exactly, ignoring letter case. If Jellydash cannot identify a new play's library, it waits for that information before sending an alert. An unresolved play expires without an alert after 10 minutes.
 For manually entered names or `PUSH_IGNORE_LIBRARIES`, put a library name containing a comma in double quotes.
 
-Under **Settings > Exclusions > Short plays**, set **Minimum viewing time** to hide brief playback checks from History, Statistics, Trending, Most Watched, library activity and CSV exports. The value is in seconds; 0 keeps every play visible. Try 60 or 120 seconds for encoding or HDR checks. The filter applies to all media, including music.
+Under **Settings > Tracking & Exclusions > Short plays**, set **Minimum viewing time** to hide brief playback checks from History, Statistics, Trending, Most Watched, library activity and CSV exports across all connected servers. The value is in seconds; 0 keeps every play visible. Try 60 or 120 seconds for encoding or HDR checks. The filter applies to all media, including music.
 
 Plays stay in the database, so lowering the value makes them visible again. The cutoff uses sampled viewing time rather than playback position; paused time and skipped portions do not count as time watched. Older plays without measured viewing time remain visible. Live sessions and playback-start notifications are unchanged. Set the value to 0 before exporting if you want to include short plays in a backup.
 
@@ -431,7 +433,7 @@ Plays stay in the database, so lowering the value makes them visible again. The 
 
 Use **Export CSV** on the History page to choose a search, user, library and time period before downloading. Jellydash shows the exact number of matching plays, and the export is never limited to the page you are viewing. You can import the exported file back into Jellydash. See [History CSV format](docs/HISTORY_CSV.md) for format versions and compatibility details.
 
-To restore that file, open **Settings → Import play history** and choose **Jellydash CSV**. Jellydash previews new and already-present plays before asking you to confirm. Imports are transactional, skip duplicates and never trigger playback notifications.
+To restore that file, open **Settings > Data & Media > Import play history** and choose **Jellydash CSV**. Jellydash previews new and already-present plays before asking you to confirm. Imports are transactional, skip duplicates and never trigger playback notifications.
 
 ## Importing Playback Reporting history
 

@@ -1,0 +1,17 @@
+{
+  "version": "2.2.0",
+  "auto_show": true,
+  "title": "Multiple Jellyfin servers and redesigned Settings",
+  "summary": "Monitor more than one Jellyfin server from the same dashboard, with Settings reorganized into clear sections.",
+  "highlights": [
+    "Add extra Jellyfin servers under Settings > Connections. Watch live streams together on Now Playing > All servers, or switch servers in the sidebar for History, Statistics, Monthly recap, Libraries and Server Activity.",
+    "Settings is now organized into five sections (General, Connections, Tracking & Exclusions, Data & Media, and System) with a section menu on mobile and separate save actions per card.",
+    "Also fixes concurrent MariaDB write locks, adds timeouts to multi-server background checks, and keeps primary-only notices out of secondary server views."
+  ],
+  "links": [
+    {
+      "label": "Full release notes",
+      "url": "https://github.com/themartz90/jellydash/releases/tag/v2.2.0"
+    }
+  ]
+}

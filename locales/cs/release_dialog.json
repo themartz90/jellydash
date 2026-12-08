@@ -1,164 +1,200 @@
 [
-  {
-      "key": "release_dialog.close_accessible",
-      "status": "draft",
-      "text": "Zavřít novinky",
-      "source": "sha256:99070f98df0991aca031276e2dbb14e71ff8acfc6e1082f0bff363b6c7f2c7e5"
-  },
-  {
-      "key": "release_dialog.close",
-      "status": "draft",
-      "text": "Zavřít",
-      "source": "sha256:f9a05a6ab0c3b967594682009dc91dec6c38e3a9136d7ce1d4ece75bf050ef77"
-  },
-  {
-      "key": "release_dialog.v1_19_0_title",
-      "status": "draft",
-      "text": "Denní historie a obrázky souhrnu",
-      "source": "sha256:a5fb676280622133e2f1c663b430a8a4a847f3bcfcce1c80cde01e7abdfb45d4"
-  },
-  {
-      "key": "release_dialog.v1_19_0_summary",
-      "status": "draft",
-      "text": "Vyberte den v měsíčním souhrnu a podívejte se, co se přehrávalo, nebo si uložte měsíc jako obrázek PNG.",
-      "source": "sha256:00b456290eb8c6b8aed5eb4d53f83232faccebad9bda7c2c8d57d40ced7f93d7"
-  },
-  {
-      "key": "release_dialog.v1_19_0_highlight_1",
-      "status": "draft",
-      "text": "Vyberte den v grafu aktivity a zobrazte jeho přehrání od nejnovějšího. Na telefonu použijte výběr dne pod grafem.",
-      "source": "sha256:baa348357e78430beb971601d32e023ddcbc37d7bf5ca9d1ae051992f246aab2"
-  },
-  {
-      "key": "release_dialog.v1_19_0_highlight_2",
-      "status": "draft",
-      "text": "Souhrn zobrazuje avatary z Jellyfinu, pokud jsou dostupné. Vyberte uživatele a zobrazte jeho samostatný měsíční souhrn.",
-      "source": "sha256:c43e88d4bb54219d15f4ee5c268f5dde1db7da2aa5a3139aee88048462bfd940"
-  },
-  {
-      "key": "release_dialog.v1_19_0_highlight_3",
-      "status": "draft",
-      "text": "Export PNG uloží obrázek o rozměrech 1080 × 1350 s dobou sledování, počtem přehrání, aktivními dny a nejsledovanějšími filmy a seriály. Pokud byla část doby sledování odhadnuta, obrázek ukáže její rozsah.",
-      "source": "sha256:8e0c99e5fc446f969528db81d906af495cfb97b0e205af3cb7a545974f915a13"
-  },
-  {
-      "key": "release_dialog.v1_19_0_link_1",
-      "status": "draft",
-      "text": "Úplné poznámky k vydání",
-      "source": "sha256:95d968475ae5e485f2e831fb14d448451cdd2265b60b0ba1c6af0077a30e527e"
-  },
-  {
-      "key": "release_dialog.v2_0_0_title",
-      "status": "draft",
-      "text": "Nové jazyky a nová medúza",
-      "source": "sha256:778efbdd8c199e0e4d0dc94acfd1294f4575efbd94140094bfa0eb3d2d23dd34"
-  },
-  {
-      "key": "release_dialog.v2_0_0_summary",
-      "status": "draft",
-      "text": "Jellydash je nyní dostupný v angličtině, češtině, francouzštině a němčině.",
-      "source": "sha256:a6898ac0f1deffcf2d88adbd1bc1217f2383e5dd33e1b1436feaab4034ef0091"
-  },
-  {
-      "key": "release_dialog.v2_0_0_highlight_1",
-      "status": "draft",
-      "text": "Jazyk vyberete na přihlašovací stránce nebo v Nastavení → Obecné. Jellydash si jej v tomto prohlížeči zapamatuje.",
-      "source": "sha256:dc582b78d0a11ba09b0cae450cd8ba47a53646fdd53654e048fc17b09cfe2fd0"
-  },
-  {
-      "key": "release_dialog.v2_0_0_highlight_2",
-      "status": "draft",
-      "text": "Data, počty a obrázky měsíčního souhrnu odpovídají zvolenému jazyku. Exporty historie do CSV zachovávají stejné sloupce a hodnoty.",
-      "source": "sha256:fd6446c8095af7b05b21fdf59aa14c9624f4d144d61cafd9fffaeb13859ec0eb"
-  },
-  {
-      "key": "release_dialog.v2_0_0_highlight_3",
-      "status": "draft",
-      "text": "Nová medúza se objevuje v přehledu, na kartě prohlížeče a v ikoně na domovské obrazovce.",
-      "source": "sha256:128ca9abad6d12fccc70c9453eb5297fa019561fc867f16ae85420a46906954a"
-  },
-  {
-      "key": "release_dialog.v2_0_0_link_1",
-      "status": "draft",
-      "text": "Úplné poznámky k vydání",
-      "source": "sha256:429e81987a64865a9028d0eb0f9c6fae2c5e8dd20c0f465f10f30fe8515d0e91"
-  },
-  {
-      "key": "release_dialog.v2_0_0_link_2",
-      "status": "draft",
-      "text": "Pomozte s překlady",
-      "source": "sha256:0382d1fede55701bace4d17eb1afeab3d14261ae20788d527510f30bc0bbbc45"
-  },
-  {
-      "key": "release_dialog.v2_0_1_title",
-      "status": "draft",
-      "text": "Navigace v Nastavení a opravy spolehlivosti",
-      "source": "sha256:23494952112ffe6b8b19bead6faf4a2bc4684bc6deeff45c2f780762b7059657"
-  },
-  {
-      "key": "release_dialog.v2_0_1_summary",
-      "status": "draft",
-      "text": "Jellydash 2.0.1 přidává rychlou navigaci po sekcích v Nastavení a opravuje okrajové chyby pro MariaDB, seznamy výjimek a jednorázové příkazy konzole v Dockeru.",
-      "source": "sha256:f9b1ed94a482f0b9098077f592690909425095044399b90863fc35ea8aa51f43"
-  },
-  {
-      "key": "release_dialog.v2_0_1_highlight_1",
-      "status": "draft",
-      "text": "Z nové navigační lišty v horní části Nastavení se dostanete přímo na jakoukoli sekci a diskuzi o jazycích otevřete přímo z Nastavení → Obecné.",
-      "source": "sha256:217edf191253aecf8beb181a961b85a7f5a015d1015a2ba46b89570dfab1a867"
-  },
-  {
-      "key": "release_dialog.v2_0_1_highlight_2",
-      "status": "draft",
-      "text": "Výjimky knihoven a uživatelů v Nastavení nyní správně zachovávají názvy obsahující čárky a import CSV automaticky obnovuje přehled Knihoven.",
-      "source": "sha256:38e5cec73f5a5e38f19ad7038989269a5eed190d06c9ce43b98a3dfedb684702"
-  },
-  {
-      "key": "release_dialog.v2_0_1_highlight_3",
-      "status": "draft",
-      "text": "Instalace s MariaDB se zapnutým ONLY_FULL_GROUP_BY, nové databáze bez přihlášení a jednorázové příkazy konzole v Dockeru nyní fungují bez chyb.",
-      "source": "sha256:4345556736c007b06c3582730e0e11880ba84b1883e328cdddcb3299d018cebb"
-  },
-  {
-      "key": "release_dialog.v2_0_1_link_1",
-      "status": "draft",
-      "text": "Úplné poznámky k vydání",
-      "source": "sha256:3e8f4737939424e809d5076403b70b7519c08a8c56fb3583a7a87ad2b2572789"
-  },
-  {
-      "key": "release_dialog.v2_1_0_title",
-      "status": "draft",
-      "text": "Nastavení připojení k Jellyfinu v prohlížeči",
-      "source": "sha256:01376ce21dc330e8874864704a944ea1272972c29d9a483bab3733c8ef46db5c"
-  },
-  {
-      "key": "release_dialog.v2_1_0_summary",
-      "status": "draft",
-      "text": "Jellydash teď můžete propojit s Jellyfinem přímo na úvodní obrazovce.",
-      "source": "sha256:15a5bac1a3a2c1e53e023b38df721ff0e10353cc421d79f0c13d8ebd9de5c75a"
-  },
-  {
-      "key": "release_dialog.v2_1_0_highlight_1",
-      "status": "draft",
-      "text": "Po nové instalaci zadejte adresu Jellyfinu a klíč API, vyzkoušejte připojení a uložte ho. Otevře se přehled přehrávání.",
-      "source": "sha256:c1dace1a66006720d5cbae0eb83b0b1e5b4cb0cb45f620833a321eab64fb527f"
-  },
-  {
-      "key": "release_dialog.v2_1_0_highlight_2",
-      "status": "draft",
-      "text": "Pokud už máte připojení nastavené pomocí proměnných prostředí, Jellydash úvodní obrazovku přeskočí. Připojení můžete kdykoli upravit v Nastavení.",
-      "source": "sha256:4d5f2e89b48b24ea6626335386222b805f0352ea6d0da6c246e217ecbc726238"
-  },
-  {
-      "key": "release_dialog.v2_1_0_highlight_3",
-      "status": "draft",
-      "text": "Připojení zadané v Nastavení se uloží do databáze Jellydash. V souboru .env zůstanou původní hodnoty a můžete se k nim vrátit.",
-      "source": "sha256:65e8b5998371e632b1720760b01f9e9392f4f1bdf4a055aabdb46db276de7d0d"
-  },
-  {
-      "key": "release_dialog.v2_1_0_link_1",
-      "status": "draft",
-      "text": "Úplné poznámky k vydání",
-      "source": "sha256:1cc947b1eb645d26f0caf0f4ee534598a4e600549dc506b8d40bc14c26629b17"
-  }
+    {
+        "key": "release_dialog.close_accessible",
+        "status": "draft",
+        "text": "Zavřít novinky",
+        "source": "sha256:99070f98df0991aca031276e2dbb14e71ff8acfc6e1082f0bff363b6c7f2c7e5"
+    },
+    {
+        "key": "release_dialog.close",
+        "status": "draft",
+        "text": "Zavřít",
+        "source": "sha256:f9a05a6ab0c3b967594682009dc91dec6c38e3a9136d7ce1d4ece75bf050ef77"
+    },
+    {
+        "key": "release_dialog.v1_19_0_title",
+        "status": "draft",
+        "text": "Denní historie a obrázky souhrnu",
+        "source": "sha256:a5fb676280622133e2f1c663b430a8a4a847f3bcfcce1c80cde01e7abdfb45d4"
+    },
+    {
+        "key": "release_dialog.v1_19_0_summary",
+        "status": "draft",
+        "text": "Vyberte den v měsíčním souhrnu a podívejte se, co se přehrávalo, nebo si uložte měsíc jako obrázek PNG.",
+        "source": "sha256:00b456290eb8c6b8aed5eb4d53f83232faccebad9bda7c2c8d57d40ced7f93d7"
+    },
+    {
+        "key": "release_dialog.v1_19_0_highlight_1",
+        "status": "draft",
+        "text": "Vyberte den v grafu aktivity a zobrazte jeho přehrání od nejnovějšího. Na telefonu použijte výběr dne pod grafem.",
+        "source": "sha256:baa348357e78430beb971601d32e023ddcbc37d7bf5ca9d1ae051992f246aab2"
+    },
+    {
+        "key": "release_dialog.v1_19_0_highlight_2",
+        "status": "draft",
+        "text": "Souhrn zobrazuje avatary z Jellyfinu, pokud jsou dostupné. Vyberte uživatele a zobrazte jeho samostatný měsíční souhrn.",
+        "source": "sha256:c43e88d4bb54219d15f4ee5c268f5dde1db7da2aa5a3139aee88048462bfd940"
+    },
+    {
+        "key": "release_dialog.v1_19_0_highlight_3",
+        "status": "draft",
+        "text": "Export PNG uloží obrázek o rozměrech 1080 × 1350 s dobou sledování, počtem přehrání, aktivními dny a nejsledovanějšími filmy a seriály. Pokud byla část doby sledování odhadnuta, obrázek ukáže její rozsah.",
+        "source": "sha256:8e0c99e5fc446f969528db81d906af495cfb97b0e205af3cb7a545974f915a13"
+    },
+    {
+        "key": "release_dialog.v1_19_0_link_1",
+        "status": "draft",
+        "text": "Úplné poznámky k vydání",
+        "source": "sha256:95d968475ae5e485f2e831fb14d448451cdd2265b60b0ba1c6af0077a30e527e"
+    },
+    {
+        "key": "release_dialog.v2_0_0_title",
+        "status": "draft",
+        "text": "Nové jazyky a nová medúza",
+        "source": "sha256:778efbdd8c199e0e4d0dc94acfd1294f4575efbd94140094bfa0eb3d2d23dd34"
+    },
+    {
+        "key": "release_dialog.v2_0_0_summary",
+        "status": "draft",
+        "text": "Jellydash je nyní dostupný v angličtině, češtině, francouzštině a němčině.",
+        "source": "sha256:a6898ac0f1deffcf2d88adbd1bc1217f2383e5dd33e1b1436feaab4034ef0091"
+    },
+    {
+        "key": "release_dialog.v2_0_0_highlight_1",
+        "status": "draft",
+        "text": "Jazyk vyberete na přihlašovací stránce nebo v Nastavení → Obecné. Jellydash si jej v tomto prohlížeči zapamatuje.",
+        "source": "sha256:dc582b78d0a11ba09b0cae450cd8ba47a53646fdd53654e048fc17b09cfe2fd0"
+    },
+    {
+        "key": "release_dialog.v2_0_0_highlight_2",
+        "status": "draft",
+        "text": "Data, počty a obrázky měsíčního souhrnu odpovídají zvolenému jazyku. Exporty historie do CSV zachovávají stejné sloupce a hodnoty.",
+        "source": "sha256:fd6446c8095af7b05b21fdf59aa14c9624f4d144d61cafd9fffaeb13859ec0eb"
+    },
+    {
+        "key": "release_dialog.v2_0_0_highlight_3",
+        "status": "draft",
+        "text": "Nová medúza se objevuje v přehledu, na kartě prohlížeče a v ikoně na domovské obrazovce.",
+        "source": "sha256:128ca9abad6d12fccc70c9453eb5297fa019561fc867f16ae85420a46906954a"
+    },
+    {
+        "key": "release_dialog.v2_0_0_link_1",
+        "status": "draft",
+        "text": "Úplné poznámky k vydání",
+        "source": "sha256:429e81987a64865a9028d0eb0f9c6fae2c5e8dd20c0f465f10f30fe8515d0e91"
+    },
+    {
+        "key": "release_dialog.v2_0_0_link_2",
+        "status": "draft",
+        "text": "Pomozte s překlady",
+        "source": "sha256:0382d1fede55701bace4d17eb1afeab3d14261ae20788d527510f30bc0bbbc45"
+    },
+    {
+        "key": "release_dialog.v2_0_1_title",
+        "status": "draft",
+        "text": "Navigace v Nastavení a opravy spolehlivosti",
+        "source": "sha256:23494952112ffe6b8b19bead6faf4a2bc4684bc6deeff45c2f780762b7059657"
+    },
+    {
+        "key": "release_dialog.v2_0_1_summary",
+        "status": "draft",
+        "text": "Jellydash 2.0.1 přidává rychlou navigaci po sekcích v Nastavení a opravuje okrajové chyby pro MariaDB, seznamy výjimek a jednorázové příkazy konzole v Dockeru.",
+        "source": "sha256:f9b1ed94a482f0b9098077f592690909425095044399b90863fc35ea8aa51f43"
+    },
+    {
+        "key": "release_dialog.v2_0_1_highlight_1",
+        "status": "draft",
+        "text": "Z nové navigační lišty v horní části Nastavení se dostanete přímo na jakoukoli sekci a diskuzi o jazycích otevřete přímo z Nastavení → Obecné.",
+        "source": "sha256:217edf191253aecf8beb181a961b85a7f5a015d1015a2ba46b89570dfab1a867"
+    },
+    {
+        "key": "release_dialog.v2_0_1_highlight_2",
+        "status": "draft",
+        "text": "Výjimky knihoven a uživatelů v Nastavení nyní správně zachovávají názvy obsahující čárky a import CSV automaticky obnovuje přehled Knihoven.",
+        "source": "sha256:38e5cec73f5a5e38f19ad7038989269a5eed190d06c9ce43b98a3dfedb684702"
+    },
+    {
+        "key": "release_dialog.v2_0_1_highlight_3",
+        "status": "draft",
+        "text": "Instalace s MariaDB se zapnutým ONLY_FULL_GROUP_BY, nové databáze bez přihlášení a jednorázové příkazy konzole v Dockeru nyní fungují bez chyb.",
+        "source": "sha256:4345556736c007b06c3582730e0e11880ba84b1883e328cdddcb3299d018cebb"
+    },
+    {
+        "key": "release_dialog.v2_0_1_link_1",
+        "status": "draft",
+        "text": "Úplné poznámky k vydání",
+        "source": "sha256:3e8f4737939424e809d5076403b70b7519c08a8c56fb3583a7a87ad2b2572789"
+    },
+    {
+        "key": "release_dialog.v2_1_0_title",
+        "status": "draft",
+        "text": "Nastavení připojení k Jellyfinu v prohlížeči",
+        "source": "sha256:01376ce21dc330e8874864704a944ea1272972c29d9a483bab3733c8ef46db5c"
+    },
+    {
+        "key": "release_dialog.v2_1_0_summary",
+        "status": "draft",
+        "text": "Jellydash teď můžete propojit s Jellyfinem přímo na úvodní obrazovce.",
+        "source": "sha256:15a5bac1a3a2c1e53e023b38df721ff0e10353cc421d79f0c13d8ebd9de5c75a"
+    },
+    {
+        "key": "release_dialog.v2_1_0_highlight_1",
+        "status": "draft",
+        "text": "Po nové instalaci zadejte adresu Jellyfinu a klíč API, vyzkoušejte připojení a uložte ho. Otevře se přehled přehrávání.",
+        "source": "sha256:c1dace1a66006720d5cbae0eb83b0b1e5b4cb0cb45f620833a321eab64fb527f"
+    },
+    {
+        "key": "release_dialog.v2_1_0_highlight_2",
+        "status": "draft",
+        "text": "Pokud už máte připojení nastavené pomocí proměnných prostředí, Jellydash úvodní obrazovku přeskočí. Připojení můžete kdykoli upravit v Nastavení.",
+        "source": "sha256:4d5f2e89b48b24ea6626335386222b805f0352ea6d0da6c246e217ecbc726238"
+    },
+    {
+        "key": "release_dialog.v2_1_0_highlight_3",
+        "status": "draft",
+        "text": "Připojení zadané v Nastavení se uloží do databáze Jellydash. V souboru .env zůstanou původní hodnoty a můžete se k nim vrátit.",
+        "source": "sha256:65e8b5998371e632b1720760b01f9e9392f4f1bdf4a055aabdb46db276de7d0d"
+    },
+    {
+        "key": "release_dialog.v2_1_0_link_1",
+        "status": "draft",
+        "text": "Úplné poznámky k vydání",
+        "source": "sha256:1cc947b1eb645d26f0caf0f4ee534598a4e600549dc506b8d40bc14c26629b17"
+    },
+    {
+        "key": "release_dialog.v2_2_0_title",
+        "status": "draft",
+        "text": "Více serverů Jellyfin a přehlednější Nastavení",
+        "source": "sha256:9be604e01a70d68d544943134591c635d288c2e45e404c1b67d2c05c87f69760"
+    },
+    {
+        "key": "release_dialog.v2_2_0_summary",
+        "status": "draft",
+        "text": "Sledujte více serverů Jellyfin z jednoho panelu. Nastavení je nově rozdělené do přehledných sekcí.",
+        "source": "sha256:d7888221aad0856e6a97ca54613e06f181ceb2ce8af77d10f388ec55fe06de13"
+    },
+    {
+        "key": "release_dialog.v2_2_0_highlight_1",
+        "status": "draft",
+        "text": "Další servery Jellyfin přidáte v Nastavení > Připojení. Aktivní streamy ze všech serverů uvidíte pohromadě v Přehrává se > Všechny servery, nebo můžete v postranním panelu přepínat jednotlivé servery pro historii, statistiky, měsíční přehled, knihovny a aktivitu serveru.",
+        "source": "sha256:62d5399771b14c48672de37131fa376e2bbc6eabbd6dbeb574cb57bf6ab39e3e"
+    },
+    {
+        "key": "release_dialog.v2_2_0_highlight_2",
+        "status": "draft",
+        "text": "Nastavení je teď rozdělené do pěti sekcí (Obecné, Připojení, Sledování a výjimky, Data a média, Systém) s rozbalovacím výběrem sekce na mobilu a samostatným ukládáním u jednotlivých karet.",
+        "source": "sha256:c8957c44da3bb02dc1ae6c6d84e8b3e1f9e83b999ac4f6ccf2b96c7e1921f04d"
+    },
+    {
+        "key": "release_dialog.v2_2_0_highlight_3",
+        "status": "draft",
+        "text": "Opravuje souběžné zápisy v MariaDB, přidává časové limity pro úlohy více serverů na pozadí a skrývá upozornění hlavního serveru na stránkách vedlejších serverů.",
+        "source": "sha256:b53cf6cd318cde364964440ab9579c10c845724429d8125d411a1b0f3522310c"
+    },
+    {
+        "key": "release_dialog.v2_2_0_link_1",
+        "status": "draft",
+        "text": "Úplné poznámky k vydání",
+        "source": "sha256:1cc947b1eb645d26f0caf0f4ee534598a4e600549dc506b8d40bc14c26629b17"
+    }
 ]
