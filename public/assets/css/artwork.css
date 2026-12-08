@@ -2,7 +2,6 @@
 .artwork-recovery * { box-sizing: border-box; }
 .artwork-recovery { min-width: 0; }
 .artwork-recovery [hidden] { display: none !important; }
-.artwork-recovery .settings-card-head { grid-template-columns: minmax(0, 1fr); }
 .artwork-status,
 .artwork-error,
 .artwork-notice,

@@ -5,6 +5,7 @@
     const form = root.querySelector('[data-jellyfin-form]');
     const status = root.querySelector('[data-jellyfin-result]');
     const source = root.querySelector('[data-jellyfin-source]');
+    const badge = root.querySelector('[data-jellyfin-badge]');
     const restore = root.querySelector('[data-jellyfin-restore]');
     const buttons = Array.from(form.querySelectorAll('button'));
     const field = (name) => form.elements.namedItem(name);
@@ -18,6 +19,10 @@
         root.dataset.revision = String(connection.revision);
         root.dataset.source = connection.source;
         source.textContent = source.dataset[connection.source] || '';
+        if (badge) {
+            badge.textContent = badge.dataset[connection.source] || '';
+            badge.className = 'jellyfin-source-pill is-' + connection.source;
+        }
         restore.hidden = !connection.canRestoreEnvironment;
     }
     async function send(action) {

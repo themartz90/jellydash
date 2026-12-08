@@ -1021,5 +1021,65 @@
     "key": "settings.server_reported_name",
     "params": {},
     "text": "Jellyfin server"
+  },
+  {
+    "key": "settings.section_connections",
+    "note": "Settings navigation tab for Jellyfin servers, Downloads, and Seerr integrations",
+    "params": {},
+    "text": "Connections"
+  },
+  {
+    "key": "settings.section_tracking",
+    "note": "Settings navigation tab for short play threshold and user/library exclusions",
+    "params": {},
+    "text": "Tracking & Exclusions"
+  },
+  {
+    "key": "settings.section_data",
+    "note": "Settings navigation tab for history import, saved posters, and movie replacement recovery",
+    "params": {},
+    "text": "Data & Media"
+  },
+  {
+    "key": "settings.section_system",
+    "note": "Settings navigation tab for background worker health and diagnostics",
+    "params": {},
+    "text": "System"
+  },
+  {
+    "key": "settings.exclusions_server_scope",
+    "note": "Accessible label for the server switcher above the Exclusions form when multiple Jellyfin servers are connected",
+    "params": {},
+    "text": "Choose a server"
+  },
+  {
+    "key": "settings.short_plays_help",
+    "note": "Subtitle on the Short plays card in Tracking & Exclusions clarifying it applies globally across all servers",
+    "params": {},
+    "text": "Applies to History, Statistics, and Monthly Recap across all connected servers."
+  },
+  {
+    "key": "settings.seerr_intro",
+    "note": "Subtitle on the Seerr settings card in Connections",
+    "params": {},
+    "text": "Request management and optional file removal for Seerr."
+  },
+  {
+    "key": "settings.jellyfin_badge_environment",
+    "note": "Compact status pill on the Jellyfin connection card when credentials come from environment variables",
+    "params": {},
+    "text": "From .env"
+  },
+  {
+    "key": "settings.jellyfin_badge_database",
+    "note": "Compact status pill on the Jellyfin connection card when credentials are saved in the database",
+    "params": {},
+    "text": "Saved in database"
+  },
+  {
+    "key": "settings.jellyfin_badge_unconfigured",
+    "note": "Compact status pill on the Jellyfin connection card when no Jellyfin server is configured yet",
+    "params": {},
+    "text": "Not connected"
   }
 ]

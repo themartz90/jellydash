@@ -1,14 +1,51 @@
 .jellyfin-connection-heading h1, .jellyfin-connection-heading h2 { margin: 0; font-size: 1.1rem; }
-.jellyfin-connection-heading p, .jellyfin-source { color: var(--color-muted); font-size: .86rem; line-height: 1.5; }
+.jellyfin-connection-heading p, .jellyfin-source { color: var(--color-muted); font-size: .84rem; line-height: 1.5; }
+.jellyfin-source { margin: 0 0 4px; }
+.settings-card-head.jellyfin-card-head { grid-template-columns: 38px minmax(0, 1fr) auto; }
+.jellyfin-source-pill {
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1.3;
+    white-space: nowrap;
+}
+.jellyfin-source-pill.is-environment {
+    color: #c8beff;
+    border: 1px solid rgba(146, 116, 237, .36);
+    background: rgba(124, 92, 255, .14);
+}
+.jellyfin-source-pill.is-database {
+    color: var(--color-green-text);
+    border: 1px solid rgba(52, 216, 166, .36);
+    background: rgba(52, 216, 166, .12);
+}
+.jellyfin-source-pill.is-unconfigured {
+    color: #ffdda1;
+    border: 1px solid rgba(247, 185, 85, .36);
+    background: rgba(247, 185, 85, .14);
+}
 .jellyfin-connection .settings-field { margin-top: 14px; }
 .jellyfin-advanced { margin-top: 16px; }
-.jellyfin-advanced summary { cursor: pointer; }
-.jellyfin-tls { display: flex; align-items: center; gap: 8px; margin-top: 14px; }
-.jellyfin-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+.jellyfin-advanced summary { cursor: pointer; font-size: .86rem; color: var(--color-muted); }
+.jellyfin-advanced summary:hover { color: var(--color-text); }
+.jellyfin-tls { display: flex; align-items: center; gap: 8px; margin-top: 14px; font-size: 13px; }
+.jellyfin-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px solid rgba(255, 255, 255, .07);
+}
 .jellyfin-result { font-size: .86rem; margin: 14px 0 0; }
 .jellyfin-result.is-error { color: #ffaaaa; }
 .jellyfin-setup { width: min(520px, 100%); }
 .jellyfin-setup .login-brand { margin-bottom: 22px; }
+@media (max-width: 620px) {
+    .settings-card-head.jellyfin-card-head { grid-template-columns: 38px minmax(0, 1fr); }
+    .jellyfin-source-pill { grid-column: 2; justify-self: start; margin-top: 4px; }
+}
 @media (max-width: 390px) { .jellyfin-actions button { width: 100%; } }
 
 .jellyfin-connection .settings-field input[type="url"] {

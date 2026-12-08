@@ -13,6 +13,7 @@
     const manualText = root && root.querySelector('[data-system-status-text]');
     const navLabel = document.querySelector('[data-system-status-nav-label]');
     const navDot = document.querySelector('[data-system-status-nav-dot]');
+    const settingsDot = document.querySelector('[data-settings-system-dot]');
     const i18n = window.JellydashI18n;
     const t = (key, fallback, params) => {
         const id = 'shell.' + key;
@@ -66,6 +67,7 @@
         const [label, accessible] = labels[known];
         if (navLabel && navLabel.textContent !== label) navLabel.textContent = label;
         if (navDot && navDot.className !== 'is-' + known) navDot.className = 'is-' + known;
+        if (settingsDot && settingsDot.className !== 'settings-nav-dot is-' + known) settingsDot.className = 'settings-nav-dot is-' + known;
         if (nav) nav.setAttribute('aria-label', accessible);
     }
 

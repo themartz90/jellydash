@@ -17,10 +17,10 @@
         return error && typeof error.message === 'string' && error.message ? error.message : fallback;
     }
     function reloadSettings() {
-        if (window.location?.pathname === '/settings' && window.location?.search === '?saved=1' && typeof window.location.reload === 'function') {
+        if (window.location?.pathname === '/settings' && window.location?.search === '?section=connections&saved=1' && typeof window.location.reload === 'function') {
             window.location.reload();
         } else if (typeof window.location?.assign === 'function') {
-            window.location.assign('/settings?saved=1');
+            window.location.assign('/settings?section=connections&saved=1');
         }
     }
     async function request(method, payload) {
@@ -47,7 +47,7 @@
             item.append(description, state, edit);
             if (row.enabled) {
                 const exclusions = document.createElement('a');
-                exclusions.href = '/settings?exclusions=' + encodeURIComponent(row.id) + '#server-exclusions';
+                exclusions.href = '/settings?section=tracking&exclusions=' + encodeURIComponent(row.id) + '#server-exclusions';
                 exclusions.textContent = root.dataset.exclusions;
                 description.append(exclusions);
                 const disable = document.createElement('button'); disable.type='button'; disable.className='settings-secondary-btn';

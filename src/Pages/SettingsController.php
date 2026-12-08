@@ -131,16 +131,24 @@ final class SettingsController extends Controller
         unset($device);
 
         $importServers = [];
+        $enabledSecondaryServers = [];
         $requireImportServer = false;
         if ($canManageGlobal) {
             $connections = JellyfinRuntime::connections(Container::db());
             $requireImportServer = count($connections) > 1;
             foreach ($connections as $connection) {
                 if ($connection->enabled && $connection->configured()) {
+                    $name = $connection->displayName($this->view->translator()->text('playback.multi_primary'));
                     $importServers[] = [
                         'id' => $connection->id,
-                        'name' => $connection->displayName($this->view->translator()->text('playback.multi_primary')),
+                        'name' => $name,
                     ];
+                    if ($connection->id !== JellyfinConnection::PRIMARY_ID) {
+                        $enabledSecondaryServers[] = [
+                            'id' => $connection->id,
+                            'name' => $name,
+                        ];
+                    }
                 }
             }
         }
@@ -164,6 +172,24 @@ final class SettingsController extends Controller
             }
         }
 
+        $allowedSections = $canManageGlobal
+            ? ['general', 'connections', 'tracking', 'data', 'system']
+            : ['general', 'system'];
+        $requestedSection = Main::captureGetString('section') ?? '';
+        if (in_array($requestedSection, $allowedSections, true)) {
+            $activeSection = $requestedSection;
+        } elseif ($canManageGlobal && $exclusionForm !== null) {
+            $activeSection = 'tracking';
+        } elseif ($canManageGlobal && ($selectedImportServer !== '' || isset($_GET['imported']) || isset($_GET['import_error']))) {
+            $activeSection = 'data';
+        } else {
+            $activeSection = 'general';
+        }
+
+        $primaryServerName = $canManageGlobal
+            ? JellyfinRuntime::connection()->displayName($this->view->translator()->text('playback.multi_primary'))
+            : null;
+
         $this->render('settings/index', [
             'layout' => $this->layout([
                 'title' => 'Settings',
@@ -172,12 +198,13 @@ final class SettingsController extends Controller
                 'hide_footer' => true,
             ]),
             'saved' => isset($_GET['saved']),
+            'active_section' => $activeSection,
             'can_manage_global' => $canManageGlobal,
             'secondary_server_management' => $canManageGlobal,
             'secondary_exclusion_form' => $exclusionForm,
-            'primary_exclusion_name' => $requireImportServer ? JellyfinRuntime::connection()->displayName(
-                $this->view->translator()->text('playback.multi_primary'),
-            ) : null,
+            'enabled_secondary_servers' => $enabledSecondaryServers,
+            'primary_server_name' => $primaryServerName,
+            'primary_exclusion_name' => $requireImportServer ? $primaryServerName : null,
             'import_servers' => $importServers,
             'require_import_server' => $requireImportServer,
             'selected_import_server' => $selectedImportServer,

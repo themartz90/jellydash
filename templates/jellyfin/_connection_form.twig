@@ -1,16 +1,29 @@
 <div class="jellyfin-connection" data-jellyfin-connection data-locale="{{ ui_locale }}" data-onboarding="{{ connection_onboarding ? 'true' : 'false' }}" data-revision="{{ jellyfin_connection.revision }}" data-source="{{ jellyfin_connection.source }}" data-has-secret="{{ jellyfin_connection.hasSecret ? 'true' : 'false' }}">
+    {% if connection_onboarding %}
     <header class="jellyfin-connection-heading">
-        {% if connection_onboarding %}<h1 id="jellyfin-connection-title">{{ t('settings.jellyfin_title') }}</h1>{% else %}<h2 id="jellyfin-connection-title">{{ t('settings.jellyfin_title') }}</h2>{% endif %}
+        <h1 id="jellyfin-connection-title">{{ t('settings.jellyfin_title') }}</h1>
         <p>{{ t('settings.jellyfin_intro') }}</p>
     </header>
+    {% else %}
+    <header class="settings-card-head jellyfin-card-head">
+        <span class="settings-card-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" focusable="false"><path d="M3 5a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v4a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2zM3 15a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v4a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2zM7 7h.01M7 17h.01"></path></svg>
+        </span>
+        <span class="settings-card-copy">
+            <strong id="jellyfin-connection-title">{{ t('settings.jellyfin_title') }}</strong>
+            <span>{{ t('settings.jellyfin_intro') }}</span>
+        </span>
+        <span class="jellyfin-source-pill is-{{ jellyfin_connection.source }}" data-jellyfin-badge data-environment="{{ t('settings.jellyfin_badge_environment') }}" data-database="{{ t('settings.jellyfin_badge_database') }}" data-unconfigured="{{ t('settings.jellyfin_badge_unconfigured') }}">{{ t('settings.jellyfin_badge_' ~ jellyfin_connection.source) }}</span>
+    </header>
+    {% endif %}
     <p class="jellyfin-source" data-jellyfin-source aria-live="polite" data-environment="{{ t('settings.jellyfin_source_environment') }}" data-database="{{ t('settings.jellyfin_source_database') }}" data-unconfigured="{{ t('settings.jellyfin_source_unconfigured') }}">{{ t('settings.jellyfin_source_' ~ jellyfin_connection.source) }}</p>
     <form method="post" action="/api/jellyfin-connection.php" data-jellyfin-form>
         <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
         {% include 'jellyfin/_connection_fields.twig' %}
         <p class="jellyfin-result" data-jellyfin-result role="status" aria-live="polite" data-testing="{{ t('settings.jellyfin_testing') }}" data-test-ok="{{ t('settings.jellyfin_test_ok') }}" data-saving="{{ t('settings.jellyfin_saving') }}" data-saved="{{ t('settings.jellyfin_saved') }}" data-restored="{{ t('settings.jellyfin_restored') }}" data-error="{{ t('settings.jellyfin_error') }}" hidden></p>
         <div class="jellyfin-actions">
-            <button type="button" class="settings-secondary-btn" data-jellyfin-test>{{ t('settings.jellyfin_test') }}</button>
             <button type="submit" class="settings-save-btn">{{ t('settings.jellyfin_save') }}</button>
+            <button type="button" class="settings-secondary-btn" data-jellyfin-test>{{ t('settings.jellyfin_test') }}</button>
             <button type="button" class="settings-secondary-btn" data-jellyfin-restore {{ jellyfin_connection.canRestoreEnvironment ? '' : 'hidden' }}>{{ t('settings.jellyfin_restore') }}</button>
         </div>
     </form>

@@ -9,7 +9,6 @@
 }
 .movie-recovery [hidden], .movie-recovery-notice[hidden] { display: none !important; }
 .movie-recovery { min-width: 0; }
-.movie-recovery .settings-card-head { grid-template-columns: minmax(0, 1fr); }
 .movie-recovery-status { color: #b9b8c3; font-size: .9rem; line-height: 1.5; }
 .movie-recovery-error { color: #ffb7ba; line-height: 1.5; }
 .movie-recovery-item { padding: 1rem 0; border-top: 1px solid rgba(255, 255, 255, .08); }

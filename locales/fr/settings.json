@@ -1216,5 +1216,65 @@
     "status": "draft",
     "source": "sha256:6abc0e13a6de6b0c7873fd0d5f6c781a1b5e8829ee89c64db651db56df2c625e",
     "text": "Serveur Jellyfin"
+  },
+  {
+      "key": "settings.section_connections",
+      "status": "draft",
+      "source": "sha256:d3cfda0cfc1d8a2782df061076afe910e593949f27c55274e48e6c48797c1b2e",
+      "text": "Connexions"
+  },
+  {
+      "key": "settings.section_tracking",
+      "status": "draft",
+      "source": "sha256:d6b606f54fe4806105da36b7b635af1fb54ad0718ced10f3a306b0e853679e25",
+      "text": "Suivi et exclusions"
+  },
+  {
+      "key": "settings.section_data",
+      "status": "draft",
+      "source": "sha256:e39db3a0c583f74edccd360e51eab039af318cf290f1803f439f9ef9b85c9b1e",
+      "text": "Données et médias"
+  },
+  {
+      "key": "settings.section_system",
+      "status": "draft",
+      "source": "sha256:59848cc880a16f9ec8dc8eb7f5646069c74c41e4d3d0b71f5ebccab15551c71d",
+      "text": "Système"
+  },
+  {
+      "key": "settings.exclusions_server_scope",
+      "status": "draft",
+      "source": "sha256:37c924ad03593380ca27b639b40e2e42da5a749c29a00f02e5bdad61f5a4ac65",
+      "text": "Choisir un serveur"
+  },
+  {
+      "key": "settings.short_plays_help",
+      "status": "draft",
+      "source": "sha256:0e02ed17ce98bf41afa806dd135cef5ce93d86479178b7521b4d795588f12d86",
+      "text": "S'applique à l'historique, aux statistiques et au récapitulatif mensuel sur tous les serveurs connectés."
+  },
+  {
+      "key": "settings.seerr_intro",
+      "status": "draft",
+      "source": "sha256:88d7f5f302dd78517d6e512e9b122353b363ce7521032ade6a9e7b2e05754b51",
+      "text": "Gestion des demandes et suppression facultative de fichiers pour Seerr."
+  },
+  {
+      "key": "settings.jellyfin_badge_environment",
+      "status": "draft",
+      "source": "sha256:a08fd1c51fbabea91be4ab1ce35dda67a5b06aa0e48eb1951f6162dccb94c888",
+      "text": "Depuis .env"
+  },
+  {
+      "key": "settings.jellyfin_badge_database",
+      "status": "draft",
+      "source": "sha256:b8129baec5335e81b4a6a5649faf9097fbb4a3480fdcab12117500a74afd8810",
+      "text": "Enregistré en base"
+  },
+  {
+      "key": "settings.jellyfin_badge_unconfigured",
+      "status": "draft",
+      "source": "sha256:21f7bd99ae33a8bd216478b07553e3dff02abc6d96e8b48dd4155c5c90f3ed68",
+      "text": "Non connecté"
   }
 ]

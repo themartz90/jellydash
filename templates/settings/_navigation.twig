@@ -1,35 +1,61 @@
 {% set nav_sections = [] %}
-{% if can_manage_global %}
-    {% if jellyfin_connection is defined %}{% set nav_sections = nav_sections|merge([{id: 'settings-jellyfin', label: 'Jellyfin'}]) %}{% endif %}
-    {% set nav_sections = nav_sections|merge([{id: 'settings-downloads', label: t('settings.downloads')}]) %}
-{% endif %}
-{% if can_manage_global or ui_language_choice_available %}
-    {% set nav_sections = nav_sections|merge([{id: 'settings-general', label: t('settings.general')}]) %}
-{% endif %}
-{% if can_manage_global and seerr_configured %}
-    {% set nav_sections = nav_sections|merge([{id: 'settings-seerr', label: 'Seerr'}]) %}
+{% if can_manage_global or ui_language_choice_available or can_manage_push %}
+    {% set nav_sections = nav_sections|merge([{id: 'general', label: t('settings.general'), icon: 'general'}]) %}
 {% endif %}
 {% if can_manage_global %}
     {% set nav_sections = nav_sections|merge([
-        {id: 'settings-exclusions', label: t('settings.exclusions')},
-        {id: 'artwork-recovery', label: t('settings.posters')},
+        {id: 'connections', label: t('settings.section_connections'), icon: 'connections'},
+        {id: 'tracking', label: t('settings.section_tracking'), icon: 'tracking'},
+        {id: 'data', label: t('settings.section_data'), icon: 'data', badge: layout.poster_review_count|default(0)},
     ]) %}
-    {% if movie_recovery_allowed|default(false) %}
-        {% set nav_sections = nav_sections|merge([{id: 'movie-recovery', label: t('settings.movie_replacements')}]) %}
+{% endif %}
+{% set nav_sections = nav_sections|merge([{id: 'system', label: t('settings.section_system'), icon: 'system', status_dot: true}]) %}
+
+{% macro section_icon(icon) %}
+    {% if icon == 'general' %}
+        <svg viewBox="0 0 24 24" focusable="false"><path d="M4 6h16M4 12h16M4 18h16M8 6a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0 -3 0M14 12a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0 -3 0M9 18a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0 -3 0"></path></svg>
+    {% elseif icon == 'connections' %}
+        <svg viewBox="0 0 24 24" focusable="false"><path d="M9.785 6l8.215 8.215l-2.054 2.054a5.81 5.81 0 1 1 -8.215 -8.215l2.054 -2.054zM4 20l3.5 -3.5M15 4l-3.5 3.5M20 9l-3.5 3.5"></path></svg>
+    {% elseif icon == 'tracking' %}
+        <svg viewBox="0 0 24 24" focusable="false"><path d="M4 4h16v2.172a2 2 0 0 1 -.586 1.414l-4.414 4.414v7l-6 2v-8.5l-4.48 -4.928a2 2 0 0 1 -.52 -1.345v-2.227z"></path></svg>
+    {% elseif icon == 'data' %}
+        <svg viewBox="0 0 24 24" focusable="false"><path d="M12 6m-8 0a8 3 0 1 0 16 0a8 3 0 1 0 -16 0M4 6v6a8 3 0 0 0 16 0v-6M4 12v6a8 3 0 0 0 16 0v-6"></path></svg>
+    {% else %}
+        <svg viewBox="0 0 24 24" focusable="false"><path d="M3 12h4l2 -7l4 14l2 -7h6"></path></svg>
     {% endif %}
-{% endif %}
-{% set nav_sections = nav_sections|merge([{id: 'system-status', label: t('settings.system_status')}]) %}
-{% if can_manage_push %}
-    {% set nav_sections = nav_sections|merge([{id: 'notification-devices', label: t('settings.devices')}]) %}
-{% endif %}
-{% if can_manage_global %}
-    {% set nav_sections = nav_sections|merge([{id: 'import-history', label: t('history.import_section')}]) %}
-{% endif %}
+{% endmacro %}
 
 {% if nav_sections|length > 1 %}
+{% set active_key = active_section|default(nav_sections[0].id) %}
+{% set active_item = nav_sections[0] %}
+{% for section in nav_sections %}
+    {% if section.id == active_key %}
+        {% set active_item = section %}
+    {% endif %}
+{% endfor %}
 <nav class="settings-section-nav" aria-label="{{ t('settings.title') }}" data-settings-nav>
-    {% for section in nav_sections %}
-        <a href="#{{ section.id }}"{{ loop.first ? ' aria-current="location"' : '' }}>{{ section.label }}</a>
-    {% endfor %}
+    <button class="settings-nav-trigger" type="button" aria-expanded="false" aria-controls="settings-section-menu" data-settings-nav-toggle>
+        <span class="settings-nav-trigger-current">
+            <span class="settings-nav-icon" data-settings-nav-current-icon aria-hidden="true">{{ _self.section_icon(active_item.icon) }}</span>
+            <span class="settings-nav-label" data-settings-nav-current-label>{{ active_item.label }}</span>
+        </span>
+        <span class="settings-nav-chevron" aria-hidden="true">
+            <svg viewBox="0 0 24 24" focusable="false"><path d="M6 9l6 6l6 -6"></path></svg>
+        </span>
+    </button>
+    <div class="settings-nav-list" id="settings-section-menu" data-settings-nav-menu>
+        {% for section in nav_sections %}
+            <a href="/settings?section={{ section.id }}" data-settings-tab="{{ section.id }}"{{ section.id == active_item.id ? ' aria-current="page"' : '' }}>
+                <span class="settings-nav-icon" data-settings-tab-icon aria-hidden="true">{{ _self.section_icon(section.icon) }}</span>
+                <span class="settings-nav-label" data-settings-tab-label>{{ section.label }}</span>
+                {% if section.badge|default(0) > 0 %}
+                    <span class="settings-nav-badge" aria-hidden="true">{{ section.badge }}</span>
+                {% endif %}
+                {% if section.status_dot|default(false) %}
+                    <span class="settings-nav-dot is-unknown" data-settings-system-dot aria-hidden="true"></span>
+                {% endif %}
+            </a>
+        {% endfor %}
+    </div>
 </nav>
 {% endif %}

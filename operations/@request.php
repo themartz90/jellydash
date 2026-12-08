@@ -104,7 +104,7 @@ use Mk\Framework\View;
             [$status, $key] = JellyfinConnectionWeb::failure($error->reason);
             $reject($status, 'settings.jellyfin_api_' . $key, 'Could not save exclusions.');
         }
-        header('Location: /settings?saved=1&exclusions=' . $id . '#server-exclusions', true, 303);
+        header('Location: /settings?section=tracking&saved=1&exclusions=' . $id . '#server-exclusions', true, 303);
         exit;
     }
 
@@ -115,10 +115,16 @@ use Mk\Framework\View;
             $reject(403, 'shell.forbidden', 'Forbidden');
         }
 
+        $section = Main::capturePostString('settings_section') ?? '';
+        $all = $section === '';
+        if (!$all && !in_array($section, ['general', 'downloads', 'seerr', 'short-plays', 'exclusions'], true)) {
+            $reject(400, 'settings.jellyfin_api_request', 'Invalid request.');
+        }
+
         $seerrManagement = null;
         $seerrFileRemoval = null;
         $authEnabled = Config::bool('AUTH_ENABLED', false);
-        if (array_key_exists('seerr_management_mode', $_POST)) {
+        if (($all || $section === 'seerr') && array_key_exists('seerr_management_mode', $_POST)) {
             $mode = $authEnabled ? 'authenticated' : 'open';
             if ($_POST['seerr_management_mode'] !== $mode || !(new JellyseerrClient())->isConfigured()) {
                 $reject(409, 'settings.seerr_changed', 'Seerr settings changed. Reload Settings and try again.');
@@ -143,22 +149,19 @@ use Mk\Framework\View;
         }
 
         $minimumViewingSeconds = null;
-        if (array_key_exists('minimum_viewing_seconds', $_POST)) {
+        if (($all || $section === 'short-plays' || $section === 'exclusions') && array_key_exists('minimum_viewing_seconds', $_POST)) {
             $minimumViewingSeconds = \Mk\Framework\Jellyfin\MinimumViewingTime::parse($_POST['minimum_viewing_seconds']);
             if ($minimumViewingSeconds === null) {
                 $reject(400, 'settings.minimum_viewing_invalid', 'Minimum viewing time must be a whole number from 0 to 2147483647 seconds.');
             }
         }
 
-        $exclude = is_array($_POST['trending_exclude'] ?? null) ? $_POST['trending_exclude'] : [];
-        $ignore = is_array($_POST['push_ignore'] ?? null) ? $_POST['push_ignore'] : [];
-        $ignoreLibraries = is_array($_POST['push_ignore_library'] ?? null) ? $_POST['push_ignore_library'] : [];
-        $monitoringIgnore = is_array($_POST['monitoring_ignore'] ?? null) ? $_POST['monitoring_ignore'] : [];
-
-        \Mk\Framework\AppSettings::set('server_label', mb_substr(trim((string) ($_POST['server_label'] ?? '')), 0, 64));
-        \Mk\Framework\AppSettings::set('show_server_stats', isset($_POST['show_server_stats']) ? '1' : '0');
-        \Mk\Framework\AppSettings::set('show_recently_added', isset($_POST['show_recently_added']) ? '1' : '0');
-        if (($_POST['downloads_settings_present'] ?? null) === '1') {
+        if ($all || $section === 'general') {
+            \Mk\Framework\AppSettings::set('server_label', mb_substr(trim((string) ($_POST['server_label'] ?? '')), 0, 64));
+            \Mk\Framework\AppSettings::set('show_server_stats', isset($_POST['show_server_stats']) ? '1' : '0');
+            \Mk\Framework\AppSettings::set('show_recently_added', isset($_POST['show_recently_added']) ? '1' : '0');
+        }
+        if (($all || $section === 'downloads') && ($_POST['downloads_settings_present'] ?? null) === '1') {
             \Mk\Framework\AppSettings::set('downloads_enabled', isset($_POST['downloads_enabled']) ? '1' : '0');
         }
         if ($seerrManagement !== null) {
@@ -167,23 +170,38 @@ use Mk\Framework\View;
         if ($seerrFileRemoval !== null) {
             AppSettings::set(AppSettings::seerrFileRemovalKey($authEnabled), $seerrFileRemoval);
         }
-        \Mk\Framework\AppSettings::set('trending_exclude_libraries', ExclusionList::storedValue(
-            ExclusionList::fromForm($exclude, (string) ($_POST['trending_exclude_extra'] ?? ''))
-        ));
-        \Mk\Framework\AppSettings::set('push_ignore_users', ExclusionList::storedValue(
-            ExclusionList::fromForm($ignore, (string) ($_POST['push_ignore_extra'] ?? ''))
-        ));
-        \Mk\Framework\AppSettings::set('push_ignore_libraries', NotificationLibraryExclusions::storedValue(
-            NotificationLibraryExclusions::fromForm($ignoreLibraries, (string) ($_POST['push_ignore_library_extra'] ?? ''))
-        ));
-        \Mk\Framework\AppSettings::set('ignore_users', ExclusionList::storedValue(
-            ExclusionList::fromForm($monitoringIgnore, (string) ($_POST['monitoring_ignore_extra'] ?? ''))
-        ));
+        if ($all || $section === 'exclusions') {
+            $exclude = is_array($_POST['trending_exclude'] ?? null) ? $_POST['trending_exclude'] : [];
+            $ignore = is_array($_POST['push_ignore'] ?? null) ? $_POST['push_ignore'] : [];
+            $ignoreLibraries = is_array($_POST['push_ignore_library'] ?? null) ? $_POST['push_ignore_library'] : [];
+            $monitoringIgnore = is_array($_POST['monitoring_ignore'] ?? null) ? $_POST['monitoring_ignore'] : [];
+
+            \Mk\Framework\AppSettings::set('trending_exclude_libraries', ExclusionList::storedValue(
+                ExclusionList::fromForm($exclude, (string) ($_POST['trending_exclude_extra'] ?? ''))
+            ));
+            \Mk\Framework\AppSettings::set('push_ignore_users', ExclusionList::storedValue(
+                ExclusionList::fromForm($ignore, (string) ($_POST['push_ignore_extra'] ?? ''))
+            ));
+            \Mk\Framework\AppSettings::set('push_ignore_libraries', NotificationLibraryExclusions::storedValue(
+                NotificationLibraryExclusions::fromForm($ignoreLibraries, (string) ($_POST['push_ignore_library_extra'] ?? ''))
+            ));
+            \Mk\Framework\AppSettings::set('ignore_users', ExclusionList::storedValue(
+                ExclusionList::fromForm($monitoringIgnore, (string) ($_POST['monitoring_ignore_extra'] ?? ''))
+            ));
+        }
         if ($minimumViewingSeconds !== null) {
             \Mk\Framework\AppSettings::set('minimum_viewing_seconds', (string) $minimumViewingSeconds);
         }
 
-        header('Location: /settings?saved=1');
+        $redirect = match ($section) {
+            'general' => '/settings?section=general&saved=1',
+            'downloads' => '/settings?section=connections&saved=1#settings-downloads',
+            'seerr' => '/settings?section=connections&saved=1#settings-seerr',
+            'short-plays' => '/settings?section=tracking&saved=1#settings-short-plays',
+            'exclusions' => '/settings?section=tracking&saved=1#settings-exclusions',
+            default => '/settings?saved=1',
+        };
+        header('Location: ' . $redirect);
         exit;
     }
 
@@ -225,7 +243,7 @@ use Mk\Framework\View;
         (new \Mk\Framework\Push\PushSubscriptionRepository())
             ->revokeById($deviceId, $userId, $canManageAll, $authEnabled);
 
-        header('Location: /settings#notification-devices');
+        header('Location: /settings?section=general#notification-devices');
         exit;
     }
 

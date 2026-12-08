@@ -216,6 +216,7 @@ function redirectImport(array $result, Translator $translator): never
     }
 
     $query = [
+        'section' => 'data',
         'imported' => $result['inserted'],
         'skipped' => $result['skipped'],
         'conflicts' => $result['conflicts'],
@@ -224,14 +225,15 @@ function redirectImport(array $result, Translator $translator): never
         $query['unresolved'] = $result['unresolved'];
     }
 
-    header('Location: /settings?' . http_build_query($query));
+    header('Location: /settings?' . http_build_query($query) . '#import-history');
     exit;
 }
 
 function redirectImportError(string $message): never
 {
     header('Location: /settings?' . http_build_query([
+        'section' => 'data',
         'import_error' => mb_substr($message, 0, 180),
-    ]));
+    ]) . '#import-history');
     exit;
 }

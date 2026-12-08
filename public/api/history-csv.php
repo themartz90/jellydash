@@ -127,16 +127,18 @@ function streamImport(Translator $translator, HistoryCsvImporter $importer, stri
 function redirectImport(array $result): never
 {
     header('Location: /settings?' . http_build_query([
+        'section' => 'data',
         'imported' => $result['inserted'],
         'skipped' => $result['skipped'],
-    ]));
+    ]) . '#import-history');
     exit;
 }
 
 function redirectImportError(string $message): never
 {
     header('Location: /settings?' . http_build_query([
+        'section' => 'data',
         'import_error' => mb_substr($message, 0, 180),
-    ]));
+    ]) . '#import-history');
     exit;
 }

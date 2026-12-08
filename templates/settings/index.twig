@@ -17,19 +17,15 @@
             <h1>{{ t('settings.title') }}</h1>
             <p>{{ t('settings.subtitle') }}</p>
         </div>
-        {% if can_manage_global %}
-            <button type="submit" class="settings-save-btn settings-header-save" form="settings-form">{{ t('settings.save') }}</button>
-        {% endif %}
     </div>
 {% endblock %}
 
 {% block dashboard_content %}
+    {% set current_section = active_section|default('general') %}
     <div class="settings-page">
         {% if saved and can_manage_global %}
             <div class="settings-saved" role="status">{{ t('settings.saved') }}</div>
         {% endif %}
-
-        {% include 'settings/_navigation.twig' %}
 
         {% if ui_language_choice_available %}
             <form id="settings-language-form" action="?req=language" method="post" hidden>
@@ -37,407 +33,466 @@
                 <input type="hidden" name="return_page" value="settings">
             </form>
         {% endif %}
-        <div class="settings-layout">
-            {% if can_manage_global and jellyfin_connection is defined %}
-                <section class="settings-card" id="settings-jellyfin" aria-labelledby="jellyfin-connection-title">
-                    {% include "jellyfin/_connection_form.twig" with {connection_onboarding: false} %}
-                </section>
-            {% endif %}
-            {% if secondary_server_management|default(false) %}
-                <div class="jellyfin-servers-workspace" data-secondary-servers data-locale="{{ ui_locale }}" data-csrf="{{ csrf_token }}" data-exclusions="{{ t('settings.exclusions') }}">
-                    {% include 'jellyfin/_server_list.twig' with {servers: []} %}
-                    {% include 'jellyfin/_server_add_form.twig' %}
-                </div>
-                {% if secondary_exclusion_form|default(null) %}
-                    {% include 'settings/_secondary_exclusions.twig' with {server: secondary_exclusion_form} %}
-                {% endif %}
-            {% endif %}
-            {% if can_manage_global %}
-            <form class="settings-form" id="settings-form" action="?req=settings" method="post" data-settings-form>
-        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
 
-        <section class="settings-card downloads-settings-card" id="settings-downloads" aria-labelledby="downloads-settings-title">
-            <header class="settings-card-head">
-                <span class="settings-card-mark" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" focusable="false"><path d="M12 3v12m-5 -5l5 5l5 -5M4 16v4h16v-4"></path></svg>
-                </span>
-                <span class="settings-card-copy">
-                    <strong id="downloads-settings-title">{{ t('settings.downloads') }}</strong>
-                    <span>{{ t('settings.downloads_intro') }}</span>
-                </span>
-            </header>
-            <input type="hidden" name="downloads_settings_present" value="1">
-            <label class="settings-check settings-check-toggle">
-                <input type="checkbox" name="downloads_enabled" value="1" {{ downloads_enabled ? 'checked' : '' }} aria-describedby="downloads-settings-help">
-                <span>{{ t('settings.downloads_enable') }}</span>
-            </label>
-            <p class="settings-note" id="downloads-settings-help">{{ t('settings.downloads_help') }}</p>
-            <div class="downloads-settings-providers" aria-label="{{ t('settings.supported_clients') }}">
-                {% for provider, name in {qbittorrent: 'qBittorrent', sabnzbd: 'SABnzbd', transmission: 'Transmission', deluge: 'Deluge', nzbget: 'NZBGet'} %}
-                    <span><img src="/assets/img/download-clients/{{ provider }}.svg" alt="" width="20" height="20">{{ name }}</span>
-                {% endfor %}
-            </div>
-            <div class="downloads-settings-actions">
-                <button type="button" class="settings-secondary-btn" data-downloads-manage>{{ t('settings.manage_clients') }}</button>
-                {% if downloads_enabled and downloads_configured %}<a class="downloads-text-button" href="/downloads">{{ t('settings.view_downloads') }} <span aria-hidden="true">→</span></a>{% endif %}
-            </div>
-        </section>
-            {% endif %}
+        <div class="settings-workspace">
+            {% include 'settings/_navigation.twig' %}
 
-        {% if can_manage_global or ui_language_choice_available %}
-        <section class="settings-card" id="settings-general" aria-labelledby="settings-general-title">
-            <header class="settings-card-head">
-                <span class="settings-card-mark" aria-hidden="true">
-                    <svg class="icon-filled" viewBox="0 0 24 24" focusable="false"><path d="M14.647 4.081a.724 .724 0 0 0 1.08 .448c2.439 -1.485 5.23 1.305 3.745 3.744a.724 .724 0 0 0 .447 1.08c2.775 .673 2.775 4.62 0 5.294a.724 .724 0 0 0 -.448 1.08c1.485 2.439 -1.305 5.23 -3.744 3.745a.724 .724 0 0 0 -1.08 .447c-.673 2.775 -4.62 2.775 -5.294 0a.724 .724 0 0 0 -1.08 -.448c-2.439 1.485 -5.23 -1.305 -3.745 -3.744a.724 .724 0 0 0 -.447 -1.08c-2.775 -.673 -2.775 -4.62 0 -5.294a.724 .724 0 0 0 .448 -1.08c-1.485 -2.439 1.305 -5.23 3.744 -3.745a.722 .722 0 0 0 1.08 -.447c.673 -2.775 4.62 -2.775 5.294 0zm-2.647 4.919a3 3 0 1 0 0 6a3 3 0 0 0 0 -6"></path></svg>
-                </span>
-                <span class="settings-card-copy">
-                    <strong id="settings-general-title">{{ t('settings.general') }}</strong>
-                    {% if can_manage_global %}<span>{{ t('settings.branding') }}</span>{% endif %}
-                </span>
-            </header>
-            {% include '_language_picker.twig' with {language_picker_style: 'settings'} %}
-            {% if can_manage_global %}
-            <label class="settings-field">
-                <span>{{ t('settings.server_label') }}</span>
-                <input type="text" name="server_label" maxlength="64" value="{{ server_label_value }}" placeholder="{{ t('settings.server_example') }}">
-                <small>{{ t('settings.server_label_help') }}</small>
-            </label>
-            <div class="settings-toggle-grid">
-                <div class="settings-toggle-option">
-                    <label class="settings-check settings-check-toggle">
-                        <input type="checkbox" name="show_server_stats" value="1" {{ show_server_stats ? 'checked' : '' }}>
-                        <span>{{ t('settings.show_server_stats') }}</span>
-                    </label>
-                    <small class="settings-note">{{ t('settings.show_server_stats_help') }}</small>
-                </div>
-                <div class="settings-toggle-option">
-                    <label class="settings-check settings-check-toggle">
-                        <input type="checkbox" name="show_recently_added" value="1" {{ show_recently_added ? 'checked' : '' }}>
-                        <span>{{ t('settings.show_recent') }}</span>
-                    </label>
-                    <small class="settings-note">{{ t('settings.show_recent_help') }}</small>
-                </div>
-            </div>
-            {% endif %}
-        </section>
-        {% endif %}
-
-        {% if can_manage_global %}
-        {% if seerr_configured %}
-        <section class="settings-card" id="settings-seerr" aria-labelledby="seerr-settings-title">
-            <header class="settings-card-head">
-                <span class="settings-card-mark" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" focusable="false"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"></path></svg>
-                </span>
-                <span class="settings-card-copy">
-                    <strong id="seerr-settings-title">Seerr</strong>
-                </span>
-            </header>
-            {% if seerr_management is not null %}
-                <input type="hidden" name="seerr_management_mode" value="{{ seerr_auth_enabled ? 'authenticated' : 'open' }}">
-            {% endif %}
-            <label class="settings-check settings-check-toggle">
-                <input type="checkbox" name="seerr_management_enabled" value="1" aria-describedby="seerr-management-help"
-                    {{ seerr_management ? 'checked' : '' }} {{ seerr_management is null ? 'disabled' : '' }}>
-                <span>{{ seerr_auth_enabled ? t('settings.seerr_manage_auth') : t('settings.seerr_manage_open') }}</span>
-            </label>
-            <p class="settings-note" id="seerr-management-help">
-                {% if seerr_management is null %}
-                    {{ t('settings.seerr_load_unavailable') }}
-                {% elseif seerr_auth_enabled %}
-                    {{ t('settings.seerr_view_only') }}
-                {% else %}
-                    {{ t('settings.seerr_open_help') }}
-                {% endif %}
-            </p>
-            {% if seerr_management is not null and seerr_file_removal is not null %}
-                <input type="hidden" name="seerr_file_removal_present" value="1">
-            {% endif %}
-            <label class="settings-check settings-check-toggle">
-                <input type="checkbox" name="seerr_file_removal_enabled" value="1" aria-describedby="seerr-file-removal-help"
-                    {{ seerr_file_removal ? 'checked' : '' }} {{ seerr_management is null or seerr_file_removal is null ? 'disabled' : '' }}>
-                <span>{{ t('settings.seerr_files') }}</span>
-            </label>
-            <p class="settings-note" id="seerr-file-removal-help">
-                {% if seerr_auth_enabled %}{{ t('settings.seerr_files_auth') }}
-                {% else %}{{ t('settings.seerr_files_open') }}{% endif %}
-                {{ t('settings.seerr_files_scope') }}
-            </p>
-        </section>
-        {% endif %}
-
-        <section class="settings-card" id="settings-exclusions">
-            <header class="settings-card-head">
-                <span class="settings-card-mark" aria-hidden="true">
-                    <svg class="icon-filled" viewBox="0 0 24 24" focusable="false"><path d="M12 2a10 10 0 1 1 -7.071 2.929a10 10 0 0 1 7.071 -2.929zm0 2a8 8 0 0 0 -5.657 13.657l11.314 -11.314a7.963 7.963 0 0 0 -5.657 -2.343zm7.071 3.757l-11.314 11.314a8 8 0 0 0 11.314 -11.314z"></path></svg>
-                </span>
-                <span class="settings-card-copy">
-                    <strong>{{ t('settings.exclusions') }}{% if primary_exclusion_name|default('') %} · {{ primary_exclusion_name }}{% endif %}</strong>
-                    <span>{{ t('settings.exclusions_help') }}</span>
-                </span>
-            </header>
-            <fieldset class="settings-exclusion-group">
-                <legend>{{ t('settings.monitoring') }}</legend>
-            <p class="settings-note">{{ t('settings.monitoring_help') }}</p>
-            {% if users is not empty %}
-                <div class="settings-checks">
-                    {% for user in users %}
-                        <label class="settings-check">
-                            <input type="checkbox" name="monitoring_ignore[]" value="{{ user }}"
-                                {{ user|lower in monitoring_ignored_users|map(u => u|lower) ? 'checked' : '' }}>
-                            <span>{{ user }}</span>
-                        </label>
-                    {% endfor %}
-                </div>
-                <label class="settings-field">
-                    <span>{{ t('settings.additional_excluded_users') }}</span>
-                    <input type="text" name="monitoring_ignore_extra" value="{{ extra_monitoring_ignored }}" placeholder="{{ t('settings.optional') }}">
-                </label>
-            {% else %}
-                <label class="settings-field">
-                    <span>{{ t('settings.excluded_users') }}</span>
-                    <input type="text" name="monitoring_ignore_extra" value="{{ monitoring_ignored_users_csv }}" placeholder="{{ t('settings.private_profile_example') }}">
-                </label>
-            {% endif %}
-            <small class="settings-note">{{ t('settings.monitoring_warning') }}</small>
-            </fieldset>
-            <fieldset class="settings-exclusion-group">
-                <legend>{{ t('settings.short_plays') }}</legend>
-                <label class="settings-field">
-                    <span>{{ t('settings.minimum_viewing') }}</span>
-                    <input type="number" name="minimum_viewing_seconds" min="0" max="2147483647" step="1" required value="{{ minimum_viewing_seconds }}" aria-describedby="minimum-viewing-help">
-                    <small id="minimum-viewing-help">{{ t('settings.minimum_viewing_help') }}</small>
-                </label>
-                <p class="settings-note">{{ t('settings.minimum_viewing_detail') }}</p>
-            </fieldset>
-            <fieldset class="settings-exclusion-group">
-                <legend>{{ t('settings.notifications') }}</legend>
-                <p class="settings-note">{{ t('settings.ignored_users_help') }}</p>
-            {% if users is not empty %}
-                <div class="settings-checks">
-                    {% for user in users %}
-                        <label class="settings-check">
-                            <input type="checkbox" name="push_ignore[]" value="{{ user }}"
-                                {{ user|lower in ignored_users|map(u => u|lower) ? 'checked' : '' }}>
-                            <span>{{ user }}</span>
-                        </label>
-                    {% endfor %}
-                </div>
-                <label class="settings-field">
-                    <span>{{ t('settings.additional_ignored_users') }}</span>
-                    <input type="text" name="push_ignore_extra" value="{{ extra_ignored }}" placeholder="{{ t('settings.optional') }}">
-                </label>
-                <small class="settings-note">{{ t('settings.users_history_help') }}</small>
-            {% else %}
-                <label class="settings-field">
-                    <span>{{ t('settings.ignored_users') }}</span>
-                    <input type="text" name="push_ignore_extra" value="{{ ignored_users_csv }}" placeholder="{{ t('settings.own_user_example') }}">
-                </label>
-            {% endif %}
-                <p class="settings-note">{{ t('settings.ignored_libraries_help') }}</p>
-            {% if libraries is not null and libraries is not empty %}
-                <div class="settings-checks">
-                    {% for library in libraries %}
-                        <label class="settings-check">
-                            <input type="checkbox" name="push_ignore_library[]" value="{{ library }}"
-                                {{ library|lower in ignored_libraries|map(l => l|lower) ? 'checked' : '' }}>
-                            <span>{{ library }}</span>
-                        </label>
-                    {% endfor %}
-                </div>
-                <label class="settings-field">
-                    <span>{{ t('settings.additional_ignored_libraries') }}</span>
-                    <input type="text" name="push_ignore_library_extra" value="{{ extra_ignored_libraries }}" placeholder="{{ t('settings.optional') }}">
-                    <small>{{ t('settings.missing_libraries_quotes') }}</small>
-                </label>
-            {% else %}
-                <label class="settings-field">
-                    <span>{{ t('settings.ignored_libraries') }}</span>
-                    <input type="text" name="push_ignore_library_extra" value="{{ ignored_libraries_csv }}" placeholder="{{ t('settings.music_example') }}">
-                    <small>{{ t('settings.libraries_manual_quotes') }}</small>
-                </label>
-            {% endif %}
-            </fieldset>
-            <fieldset class="settings-exclusion-group">
-                <legend>{{ t('settings.statistics') }}</legend>
-                <p class="settings-note">{{ t('settings.trending_excluded') }}</p>
-            {% if libraries is not null and libraries is not empty %}
-                <div class="settings-checks">
-                    {% for library in libraries %}
-                        <label class="settings-check">
-                            <input type="checkbox" name="trending_exclude[]" value="{{ library }}"
-                                {{ library|lower in excluded|map(l => l|lower) ? 'checked' : '' }}>
-                            <span>{{ library }}</span>
-                        </label>
-                    {% endfor %}
-                </div>
-                <label class="settings-field">
-                    <span>{{ t('settings.additional_excluded_libraries') }}</span>
-                    <input type="text" name="trending_exclude_extra" value="{{ extra_excluded }}" placeholder="{{ t('settings.optional') }}">
-                    <small>{{ t('settings.missing_libraries') }}</small>
-                </label>
-            {% else %}
-                <label class="settings-field">
-                    <span>{{ t('settings.excluded_libraries') }}</span>
-                    <input type="text" name="trending_exclude_extra" value="{{ excluded_csv }}" placeholder="{{ t('settings.home_videos_example') }}">
-                    <small>{{ t('settings.libraries_manual') }}</small>
-                </label>
-            {% endif %}
-            </fieldset>
-        </section>
-
-            </form>
-            {% else %}
-                <section class="settings-card">
-                    <header class="settings-card-head">
-                        <span class="settings-card-copy">
-                            <strong>{{ t('settings.readonly') }}</strong>
-                            <span>{{ t('settings.readonly_help') }}</span>
-                        </span>
-                    </header>
-                </section>
-            {% endif %}
-
-            {% if can_manage_global %}
-                {% include "settings/_artwork.twig" %}
-            {% endif %}
-
-            {% if can_manage_global and movie_recovery_allowed|default(false) %}
-                {% include "settings/_movie_recovery.twig" %}
-            {% endif %}
-
-            <section class="settings-card system-status-card" id="system-status" data-system-status aria-labelledby="system-status-title">
-                <header class="settings-card-head system-status-head">
-                    <span class="settings-card-mark" aria-hidden="true">
-                        <svg viewBox="0 0 24 24" focusable="false"><path d="M3 12h4l2 -7l4 14l2 -7h6"></path></svg>
-                    </span>
-                    <span class="settings-card-copy">
-                        <strong id="system-status-title">{{ t('settings.system_status') }}</strong>
-                        <span data-system-status-summary>{{ t('settings.checking_status') }}</span>
-                    </span>
-                    <button class="settings-save-btn system-status-copy" type="button" data-system-status-copy disabled>{{ t('settings.copy_diagnostics') }}</button>
-                </header>
-                <div class="system-status-components" data-system-status-components aria-live="polite">
-                    <div class="system-status-row is-checking">
-                        <span class="system-status-state">{{ t('settings.checking') }}</span>
-                        <span><strong>{{ t('settings.loading_checks') }}</strong><small>{{ t('settings.please_wait') }}</small></span>
-                    </div>
-                </div>
-                <p class="system-status-feedback" data-system-status-feedback role="status" aria-live="polite"></p>
-                <div class="system-status-manual" data-system-status-manual hidden>
-                    <label for="system-status-diagnostics">{{ t('settings.manual_diagnostics') }}</label>
-                    <textarea id="system-status-diagnostics" data-system-status-text readonly></textarea>
-                </div>
-            </section>
-
-            {% if can_manage_push %}
-                <section class="settings-card" id="notification-devices" aria-labelledby="notification-devices-title">
-                    <header class="settings-card-head">
-                        <span class="settings-card-copy">
-                            <strong id="notification-devices-title">{{ t('settings.devices') }}</strong>
-                            <span>{{ can_manage_all_push ? t('settings.devices_all') : t('settings.devices_account') }}</span>
-                        </span>
-                    </header>
-                    {% if push_devices_error %}
-                        <p class="settings-note" role="alert">{{ t('settings.devices_error') }}</p>
-                    {% elseif push_devices is empty %}
-                        <p class="settings-note">{{ t('settings.devices_empty') }}</p>
-                    {% else %}
-                    {% for device in push_devices %}
-                        <div class="system-status-row">
-                            <span class="system-status-state">{{ device.state == 'needs_reenrollment' ? t('settings.device_reenroll') : (device.state == 'active' ? t('settings.device_active') : (device.state == 'ineligible' ? t('settings.device_ineligible') : device.state|capitalize)) }}</span>
-                            <span>
-                                <strong>{{ device.current ? t('settings.current_browser') : device.label }}</strong>
-                                <small>{% if device.owner %}{{ device.owner }}{% if device.created_at_label|default('') or device.last_success_at_label|default('') or device.failure_count > 0 %} · {% endif %}{% endif %}{% if device.created_at_label|default('') %}{{ t('settings.device_added', {date: device.created_at_label}) }}{% endif %}{% if device.last_success_at_label|default('') %}{% if device.created_at_label|default('') %} · {% endif %}{{ t('settings.device_delivered', {date: device.last_success_at_label}) }}{% endif %}{% if device.failure_count > 0 %}{% if device.created_at_label|default('') or device.last_success_at_label|default('') %} · {% endif %}{{ t('settings.device_failures', {count: device.failure_count}) }}{% endif %}</small>
-                            </span>
-                            <form action="?req=push-revoke" method="post">
+            <div class="settings-layout">
+                {% if can_manage_global or ui_language_choice_available or can_manage_push %}
+                <div class="settings-panel" data-settings-panel="general"{{ current_section != 'general' ? ' hidden' : '' }}>
+                    {% if can_manage_global or ui_language_choice_available %}
+                        {% if can_manage_global %}
+                            <form class="settings-form" id="settings-form" action="?req=settings" method="post" data-settings-form>
                                 <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
-                                <input type="hidden" name="device_id" value="{{ device.id }}">
-                                <button class="settings-secondary-btn" type="submit">{{ t('settings.remove') }}</button>
+                                <input type="hidden" name="settings_section" value="general">
+                        {% endif %}
+                        <section class="settings-card" id="settings-general" aria-labelledby="settings-general-title">
+                            <header class="settings-card-head">
+                                <span class="settings-card-mark" aria-hidden="true">
+                                    <svg class="icon-filled" viewBox="0 0 24 24" focusable="false"><path d="M14.647 4.081a.724 .724 0 0 0 1.08 .448c2.439 -1.485 5.23 1.305 3.745 3.744a.724 .724 0 0 0 .447 1.08c2.775 .673 2.775 4.62 0 5.294a.724 .724 0 0 0 -.448 1.08c1.485 2.439 -1.305 5.23 -3.744 3.745a.724 .724 0 0 0 -1.08 .447c-.673 2.775 -4.62 2.775 -5.294 0a.724 .724 0 0 0 -1.08 -.448c-2.439 1.485 -5.23 -1.305 -3.745 -3.744a.724 .724 0 0 0 -.447 -1.08c-2.775 -.673 -2.775 -4.62 0 -5.294a.724 .724 0 0 0 .448 -1.08c-1.485 -2.439 1.305 -5.23 3.744 -3.745a.722 .722 0 0 0 1.08 -.447c.673 -2.775 4.62 -2.775 5.294 0zm-2.647 4.919a3 3 0 1 0 0 6a3 3 0 0 0 0 -6"></path></svg>
+                                </span>
+                                <span class="settings-card-copy">
+                                    <strong id="settings-general-title">{{ t('settings.general') }}</strong>
+                                    {% if can_manage_global %}<span>{{ t('settings.branding') }}</span>{% endif %}
+                                </span>
+                            </header>
+                            {% include '_language_picker.twig' with {language_picker_style: 'settings'} %}
+                            {% if can_manage_global %}
+                                <label class="settings-field">
+                                    <span>{{ t('settings.server_label') }}</span>
+                                    <input type="text" name="server_label" maxlength="64" value="{{ server_label_value }}" placeholder="{{ t('settings.server_example') }}">
+                                    <small>{{ t('settings.server_label_help') }}</small>
+                                </label>
+                                <div class="settings-toggle-grid">
+                                    <div class="settings-toggle-option">
+                                        <label class="settings-check settings-check-toggle">
+                                            <input type="checkbox" name="show_server_stats" value="1" {{ show_server_stats ? 'checked' : '' }}>
+                                            <span>{{ t('settings.show_server_stats') }}</span>
+                                        </label>
+                                        <small class="settings-note">{{ t('settings.show_server_stats_help') }}</small>
+                                    </div>
+                                    <div class="settings-toggle-option">
+                                        <label class="settings-check settings-check-toggle">
+                                            <input type="checkbox" name="show_recently_added" value="1" {{ show_recently_added ? 'checked' : '' }}>
+                                            <span>{{ t('settings.show_recent') }}</span>
+                                        </label>
+                                        <small class="settings-note">{{ t('settings.show_recent_help') }}</small>
+                                    </div>
+                                </div>
+                                <div class="settings-card-actions">
+                                    <button type="submit" class="settings-save-btn">{{ t('settings.save') }}</button>
+                                </div>
+                            {% endif %}
+                        </section>
+                        {% if can_manage_global %}
                             </form>
+                        {% endif %}
+                    {% endif %}
+
+                    {% if can_manage_push %}
+                        <section class="settings-card" id="notification-devices" aria-labelledby="notification-devices-title">
+                            <header class="settings-card-head">
+                                <span class="settings-card-mark" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24" focusable="false"><path d="M10 5a2 2 0 1 1 4 0a7 7 0 0 1 4 6v3a4 4 0 0 0 2 3h-16a4 4 0 0 0 2 -3v-3a7 7 0 0 1 4 -6M9 17v1a3 3 0 0 0 6 0v-1"></path></svg>
+                                </span>
+                                <span class="settings-card-copy">
+                                    <strong id="notification-devices-title">{{ t('settings.devices') }}</strong>
+                                    <span>{{ can_manage_all_push ? t('settings.devices_all') : t('settings.devices_account') }}</span>
+                                </span>
+                            </header>
+                            {% if push_devices_error %}
+                                <p class="settings-note" role="alert">{{ t('settings.devices_error') }}</p>
+                            {% elseif push_devices is empty %}
+                                <p class="settings-note">{{ t('settings.devices_empty') }}</p>
+                            {% else %}
+                                {% for device in push_devices %}
+                                    <div class="system-status-row">
+                                        <span class="system-status-state">{{ device.state == 'needs_reenrollment' ? t('settings.device_reenroll') : (device.state == 'active' ? t('settings.device_active') : (device.state == 'ineligible' ? t('settings.device_ineligible') : device.state|capitalize)) }}</span>
+                                        <span>
+                                            <strong>{{ device.current ? t('settings.current_browser') : device.label }}</strong>
+                                            <small>{% if device.owner %}{{ device.owner }}{% if device.created_at_label|default('') or device.last_success_at_label|default('') or device.failure_count > 0 %} · {% endif %}{% endif %}{% if device.created_at_label|default('') %}{{ t('settings.device_added', {date: device.created_at_label}) }}{% endif %}{% if device.last_success_at_label|default('') %}{% if device.created_at_label|default('') %} · {% endif %}{{ t('settings.device_delivered', {date: device.last_success_at_label}) }}{% endif %}{% if device.failure_count > 0 %}{% if device.created_at_label|default('') or device.last_success_at_label|default('') %} · {% endif %}{{ t('settings.device_failures', {count: device.failure_count}) }}{% endif %}</small>
+                                        </span>
+                                        <form action="?req=push-revoke" method="post">
+                                            <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                                            <input type="hidden" name="device_id" value="{{ device.id }}">
+                                            <button class="settings-secondary-btn" type="submit">{{ t('settings.remove') }}</button>
+                                        </form>
+                                    </div>
+                                {% endfor %}
+                            {% endif %}
+                            {% if can_manage_all_push and push_devices|filter(device => device.state == 'needs_reenrollment') is not empty %}
+                                <p class="settings-note">{{ t('settings.reenroll_help') }}</p>
+                            {% endif %}
+                        </section>
+                    {% endif %}
+                </div>
+                {% endif %}
+
+                {% if can_manage_global %}
+                <div class="settings-panel" data-settings-panel="connections"{{ current_section != 'connections' ? ' hidden' : '' }}>
+                    {% if jellyfin_connection is defined %}
+                        <section class="settings-card" id="settings-jellyfin" aria-labelledby="jellyfin-connection-title">
+                            {% include "jellyfin/_connection_form.twig" with {connection_onboarding: false} %}
+                        </section>
+                    {% endif %}
+
+                    {% if secondary_server_management|default(false) %}
+                        <div class="jellyfin-servers-workspace" data-secondary-servers data-locale="{{ ui_locale }}" data-csrf="{{ csrf_token }}" data-exclusions="{{ t('settings.exclusions') }}">
+                            {% include 'jellyfin/_server_list.twig' with {servers: []} %}
+                            {% include 'jellyfin/_server_add_form.twig' %}
                         </div>
-                    {% endfor %}
                     {% endif %}
-                    {% if can_manage_all_push and push_devices|filter(device => device.state == 'needs_reenrollment') is not empty %}
-                        <p class="settings-note">{{ t('settings.reenroll_help') }}</p>
+
+                    <form class="settings-form" id="settings-downloads-form" action="?req=settings" method="post" data-settings-form>
+                        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                        <input type="hidden" name="settings_section" value="downloads">
+                        <section class="settings-card downloads-settings-card" id="settings-downloads" aria-labelledby="downloads-settings-title">
+                            <header class="settings-card-head">
+                                <span class="settings-card-mark" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24" focusable="false"><path d="M12 3v12m-5 -5l5 5l5 -5M4 16v4h16v-4"></path></svg>
+                                </span>
+                                <span class="settings-card-copy">
+                                    <strong id="downloads-settings-title">{{ t('settings.downloads') }}</strong>
+                                    <span>{{ t('settings.downloads_intro') }}</span>
+                                </span>
+                            </header>
+                            <input type="hidden" name="downloads_settings_present" value="1">
+                            <label class="settings-check settings-check-toggle">
+                                <input type="checkbox" name="downloads_enabled" value="1" {{ downloads_enabled ? 'checked' : '' }} aria-describedby="downloads-settings-help">
+                                <span>{{ t('settings.downloads_enable') }}</span>
+                            </label>
+                            <p class="settings-note" id="downloads-settings-help">{{ t('settings.downloads_help') }}</p>
+                            <div class="downloads-settings-providers" aria-label="{{ t('settings.supported_clients') }}">
+                                {% for provider, name in {qbittorrent: 'qBittorrent', sabnzbd: 'SABnzbd', transmission: 'Transmission', deluge: 'Deluge', nzbget: 'NZBGet'} %}
+                                    <span><img src="/assets/img/download-clients/{{ provider }}.svg" alt="" width="20" height="20">{{ name }}</span>
+                                {% endfor %}
+                            </div>
+                            <div class="settings-card-actions downloads-settings-actions">
+                                <button type="submit" class="settings-save-btn">{{ t('settings.save') }}</button>
+                                <button type="button" class="settings-secondary-btn" data-downloads-manage>{{ t('settings.manage_clients') }}</button>
+                                {% if downloads_enabled and downloads_configured %}<a class="downloads-text-button" href="/downloads">{{ t('settings.view_downloads') }} <span aria-hidden="true">→</span></a>{% endif %}
+                            </div>
+                        </section>
+                    </form>
+
+                    {% if seerr_configured %}
+                        <form class="settings-form" id="settings-seerr-form" action="?req=settings" method="post" data-settings-form>
+                            <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                            <input type="hidden" name="settings_section" value="seerr">
+                            <section class="settings-card" id="settings-seerr" aria-labelledby="seerr-settings-title">
+                                <header class="settings-card-head">
+                                    <span class="settings-card-mark" aria-hidden="true">
+                                        <svg viewBox="0 0 24 24" focusable="false"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"></path></svg>
+                                    </span>
+                                    <span class="settings-card-copy">
+                                        <strong id="seerr-settings-title">Seerr</strong>
+                                        <span>{{ t('settings.seerr_intro') }}</span>
+                                    </span>
+                                </header>
+                                {% if seerr_management is not null %}
+                                    <input type="hidden" name="seerr_management_mode" value="{{ seerr_auth_enabled ? 'authenticated' : 'open' }}">
+                                {% endif %}
+                                <label class="settings-check settings-check-toggle">
+                                    <input type="checkbox" name="seerr_management_enabled" value="1" aria-describedby="seerr-management-help"
+                                        {{ seerr_management ? 'checked' : '' }} {{ seerr_management is null ? 'disabled' : '' }}>
+                                    <span>{{ seerr_auth_enabled ? t('settings.seerr_manage_auth') : t('settings.seerr_manage_open') }}</span>
+                                </label>
+                                <p class="settings-note" id="seerr-management-help">
+                                    {% if seerr_management is null %}
+                                        {{ t('settings.seerr_load_unavailable') }}
+                                    {% elseif seerr_auth_enabled %}
+                                        {{ t('settings.seerr_view_only') }}
+                                    {% else %}
+                                        {{ t('settings.seerr_open_help') }}
+                                    {% endif %}
+                                </p>
+                                {% if seerr_management is not null and seerr_file_removal is not null %}
+                                    <input type="hidden" name="seerr_file_removal_present" value="1">
+                                {% endif %}
+                                <label class="settings-check settings-check-toggle">
+                                    <input type="checkbox" name="seerr_file_removal_enabled" value="1" aria-describedby="seerr-file-removal-help"
+                                        {{ seerr_file_removal ? 'checked' : '' }} {{ seerr_management is null or seerr_file_removal is null ? 'disabled' : '' }}>
+                                    <span>{{ t('settings.seerr_files') }}</span>
+                                </label>
+                                <p class="settings-note" id="seerr-file-removal-help">
+                                    {% if seerr_auth_enabled %}{{ t('settings.seerr_files_auth') }}
+                                    {% else %}{{ t('settings.seerr_files_open') }}{% endif %}
+                                    {{ t('settings.seerr_files_scope') }}
+                                </p>
+                                <div class="settings-card-actions">
+                                    <button type="submit" class="settings-save-btn">{{ t('settings.save') }}</button>
+                                </div>
+                            </section>
+                        </form>
                     {% endif %}
-                </section>
-            {% endif %}
-
-            {% if can_manage_global %}
-            <section class="settings-card settings-import" id="import-history">
-        <header class="settings-card-head">
-            <span class="settings-card-mark" aria-hidden="true">
-                <svg class="icon-filled" viewBox="0 0 24 24" focusable="false"><path d="M12 2l.117 .007a1 1 0 0 1 .876 .876l.007 .117v4l.005 .15a2 2 0 0 0 1.838 1.844l.157 .006h4l.117 .007a1 1 0 0 1 .876 .876l.007 .117v9a3 3 0 0 1 -2.824 2.995l-.176 .005h-10a3 3 0 0 1 -2.995 -2.824l-.005 -.176v-14a3 3 0 0 1 2.824 -2.995l.176 -.005zm0 9l-.09 .004l-.058 .007l-.118 .025l-.105 .035l-.113 .054l-.111 .071a1 1 0 0 0 -.112 .097l-2.5 2.5a1 1 0 0 0 0 1.414l.094 .083a1 1 0 0 0 1.32 -.083l.793 -.793v3.586a1 1 0 0 0 2 0v-3.585l.793 .792a1 1 0 0 0 1.414 -1.414l-2.5 -2.5l-.082 -.073l-.104 -.074l-.098 -.052l-.11 -.044l-.112 -.03l-.126 -.017z"></path><path d="M19 7h-4l-.001 -4.001z"></path></svg>
-            </span>
-            <span class="settings-card-copy">
-                <strong>{{ t('history.import_section') }}</strong>
-                <span>{{ t('history.import_section_help') }}</span>
-            </span>
-        </header>
-        {% if import.error %}
-            <div class="settings-error" role="alert">{{ import.error }}</div>
-        {% elseif import.inserted or import.skipped or import.conflicts %}
-            <div class="settings-saved" role="status">{{ t('history.import_result', {count: import.inserted}) }}{% if import.skipped %} {{ t('history.import_result_skipped', {count: import.skipped}) }}{% endif %}{% if import.conflicts %} {{ t('history.import_result_conflicts', {count: import.conflicts}) }}{% endif %}{% if import.unresolved %} {{ t('history.import_unresolved', {count: import.unresolved}) }}{% endif %}</div>
-        {% endif %}
-        <div class="settings-import-sources">
-            <article class="settings-import-source is-jellydash">
-                <div class="settings-import-source-head">
-                    <span class="settings-import-source-mark" aria-hidden="true">
-                        <svg class="icon-filled" viewBox="0 0 24 24" focusable="false"><path d="M14 2a1 1 0 0 1 .707 .293l5 5a1 1 0 0 1 .293 .707v11a3 3 0 0 1 -3 3h-10a3 3 0 0 1 -3 -3v-14a3 3 0 0 1 3 -3zm-2 8a1 1 0 0 0 -1 1v3.585l-1.293 -1.292a1 1 0 0 0 -1.414 1.414l3 3a1 1 0 0 0 1.414 0l3 -3a1 1 0 0 0 -1.414 -1.414l-1.293 1.292v-3.585a1 1 0 0 0 -1 -1"></path></svg>
-                    </span>
-                    <span><strong>Jellydash CSV</strong><small>{{ t('history.import_native_help') }}</small></span>
-                    <em>{{ t('history.import_native') }}</em>
                 </div>
-                <form class="settings-import-form" action="/api/history-csv.php" method="post" enctype="multipart/form-data" data-import-drop data-import-endpoint="/api/history-csv.php" data-import-source="jellydash">
-                    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
-                    <input type="hidden" name="commit" value="1">
-                    {% include 'settings/_import_server.twig' %}
-                    <label class="settings-drop" data-import-dropzone>
-                        <input type="file" name="jellydash_history" accept=".csv,text/csv">
-                        <svg class="icon-filled" viewBox="0 0 24 24" role="img" focusable="false" aria-hidden="true"><path d="M12 2l.117 .007a1 1 0 0 1 .876 .876l.007 .117v4l.005 .15a2 2 0 0 0 1.838 1.844l.157 .006h4l.117 .007a1 1 0 0 1 .876 .876l.007 .117v9a3 3 0 0 1 -2.824 2.995l-.176 .005h-10a3 3 0 0 1 -2.995 -2.824l-.005 -.176v-14a3 3 0 0 1 2.824 -2.995l.176 -.005zm0 9l-.09 .004l-.058 .007l-.118 .025l-.105 .035l-.113 .054l-.111 .071a1 1 0 0 0 -.112 .097l-2.5 2.5a1 1 0 0 0 0 1.414l.094 .083a1 1 0 0 0 1.32 -.083l.793 -.793v3.586a1 1 0 0 0 2 0v-3.585l.793 .792a1 1 0 0 0 1.414 -1.414l-2.5 -2.5l-.082 -.073l-.104 -.074l-.098 -.052l-.11 -.044l-.112 -.03l-.126 -.017z"></path><path d="M19 7h-4l-.001 -4.001z"></path></svg>
-                        <strong>{{ t('history.import_choose_csv') }}</strong>
-                        <span>{{ t('history.import_drop_here') }}</span>
-                    </label>
-                    {% if require_import_server %}<button type="submit" class="settings-secondary-btn">{{ t('history.import_preview') }}</button>{% endif %}
-                </form>
-            </article>
 
-            <article class="settings-import-source is-playback-reporting">
-                <div class="settings-import-source-head">
-                    <span class="settings-import-source-mark" aria-hidden="true">
-                        <svg class="icon-filled" viewBox="0 0 24 24" focusable="false"><path d="M11 4a1 1 0 0 1 2 0v5h5a1 1 0 0 1 0 2h-5v5a1 1 0 0 1 -2 0v-5h-5a1 1 0 0 1 0 -2h5z"></path><path d="M5 2h14a3 3 0 0 1 3 3v14a3 3 0 0 1 -3 3h-14a3 3 0 0 1 -3 -3v-14a3 3 0 0 1 3 -3m0 2a1 1 0 0 0 -1 1v14a1 1 0 0 0 1 1h14a1 1 0 0 0 1 -1v-14a1 1 0 0 0 -1 -1z"></path></svg>
-                    </span>
-                    <span><strong>Playback Reporting</strong><small>{{ t('history.import_plugin_help') }}</small></span>
+                <div class="settings-panel" data-settings-panel="tracking"{{ current_section != 'tracking' ? ' hidden' : '' }}>
+                    <form class="settings-form" id="settings-short-plays-form" action="?req=settings" method="post" data-settings-form>
+                        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                        <input type="hidden" name="settings_section" value="short-plays">
+                        <section class="settings-card" id="settings-short-plays" aria-labelledby="settings-short-plays-title">
+                            <header class="settings-card-head">
+                                <span class="settings-card-mark" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24" focusable="false"><path d="M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0M12 7v5l3 3"></path></svg>
+                                </span>
+                                <span class="settings-card-copy">
+                                    <strong id="settings-short-plays-title">{{ t('settings.short_plays') }}</strong>
+                                    <span>{{ t('settings.short_plays_help') }}</span>
+                                </span>
+                            </header>
+                            <label class="settings-field">
+                                <span>{{ t('settings.minimum_viewing') }}</span>
+                                <input type="number" name="minimum_viewing_seconds" min="0" max="2147483647" step="1" required value="{{ minimum_viewing_seconds }}" aria-describedby="minimum-viewing-help">
+                                <small id="minimum-viewing-help">{{ t('settings.minimum_viewing_help') }}</small>
+                            </label>
+                            <p class="settings-note">{{ t('settings.minimum_viewing_detail') }}</p>
+                            <div class="settings-card-actions">
+                                <button type="submit" class="settings-save-btn">{{ t('settings.save') }}</button>
+                            </div>
+                        </section>
+                    </form>
+
+                    {% if enabled_secondary_servers|default([]) is not empty %}
+                        <nav class="settings-server-tabs" aria-label="{{ t('settings.exclusions_server_scope') }}">
+                            <a href="/settings?section=tracking#settings-exclusions"{{ not secondary_exclusion_form|default(null) ? ' aria-current="page"' : '' }}>{{ primary_server_name }}</a>
+                            {% for server in enabled_secondary_servers %}
+                                <a href="/settings?section=tracking&amp;exclusions={{ server.id }}#server-exclusions"{{ secondary_exclusion_form|default(null) and secondary_exclusion_form.id == server.id ? ' aria-current="page"' : '' }}>{{ server.name }}</a>
+                            {% endfor %}
+                        </nav>
+                    {% endif %}
+
+                    {% if secondary_exclusion_form|default(null) %}
+                        {% include 'settings/_secondary_exclusions.twig' with {server: secondary_exclusion_form} %}
+                    {% else %}
+                        <form class="settings-form" id="settings-exclusions-form" action="?req=settings" method="post" data-settings-form>
+                            <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                            <input type="hidden" name="settings_section" value="exclusions">
+                            <section class="settings-card" id="settings-exclusions">
+                                <header class="settings-card-head">
+                                    <span class="settings-card-mark" aria-hidden="true">
+                                        <svg class="icon-filled" viewBox="0 0 24 24" focusable="false"><path d="M12 2a10 10 0 1 1 -7.071 2.929a10 10 0 0 1 7.071 -2.929zm0 2a8 8 0 0 0 -5.657 13.657l11.314 -11.314a7.963 7.963 0 0 0 -5.657 -2.343zm7.071 3.757l-11.314 11.314a8 8 0 0 0 11.314 -11.314z"></path></svg>
+                                    </span>
+                                    <span class="settings-card-copy">
+                                        <strong>{{ t('settings.exclusions') }}{% if primary_exclusion_name|default('') %} · {{ primary_exclusion_name }}{% endif %}</strong>
+                                        <span>{{ t('settings.exclusions_help') }}</span>
+                                    </span>
+                                </header>
+                                <fieldset class="settings-exclusion-group">
+                                    <legend>{{ t('settings.monitoring') }}</legend>
+                                    <p class="settings-note">{{ t('settings.monitoring_help') }}</p>
+                                    {% if users is not empty %}
+                                        <div class="settings-checks">
+                                            {% for user in users %}
+                                                <label class="settings-check">
+                                                    <input type="checkbox" name="monitoring_ignore[]" value="{{ user }}"
+                                                        {{ user|lower in monitoring_ignored_users|map(u => u|lower) ? 'checked' : '' }}>
+                                                    <span>{{ user }}</span>
+                                                </label>
+                                            {% endfor %}
+                                        </div>
+                                        <label class="settings-field">
+                                            <span>{{ t('settings.additional_excluded_users') }}</span>
+                                            <input type="text" name="monitoring_ignore_extra" value="{{ extra_monitoring_ignored }}" placeholder="{{ t('settings.optional') }}">
+                                        </label>
+                                    {% else %}
+                                        <label class="settings-field">
+                                            <span>{{ t('settings.excluded_users') }}</span>
+                                            <input type="text" name="monitoring_ignore_extra" value="{{ monitoring_ignored_users_csv }}" placeholder="{{ t('settings.private_profile_example') }}">
+                                        </label>
+                                    {% endif %}
+                                    <small class="settings-note">{{ t('settings.monitoring_warning') }}</small>
+                                </fieldset>
+                                <fieldset class="settings-exclusion-group">
+                                    <legend>{{ t('settings.notifications') }}</legend>
+                                    <p class="settings-note">{{ t('settings.ignored_users_help') }}</p>
+                                    {% if users is not empty %}
+                                        <div class="settings-checks">
+                                            {% for user in users %}
+                                                <label class="settings-check">
+                                                    <input type="checkbox" name="push_ignore[]" value="{{ user }}"
+                                                        {{ user|lower in ignored_users|map(u => u|lower) ? 'checked' : '' }}>
+                                                    <span>{{ user }}</span>
+                                                </label>
+                                            {% endfor %}
+                                        </div>
+                                        <label class="settings-field">
+                                            <span>{{ t('settings.additional_ignored_users') }}</span>
+                                            <input type="text" name="push_ignore_extra" value="{{ extra_ignored }}" placeholder="{{ t('settings.optional') }}">
+                                        </label>
+                                        <small class="settings-note">{{ t('settings.users_history_help') }}</small>
+                                    {% else %}
+                                        <label class="settings-field">
+                                            <span>{{ t('settings.ignored_users') }}</span>
+                                            <input type="text" name="push_ignore_extra" value="{{ ignored_users_csv }}" placeholder="{{ t('settings.own_user_example') }}">
+                                        </label>
+                                    {% endif %}
+                                    <p class="settings-note">{{ t('settings.ignored_libraries_help') }}</p>
+                                    {% if libraries is not null and libraries is not empty %}
+                                        <div class="settings-checks">
+                                            {% for library in libraries %}
+                                                <label class="settings-check">
+                                                    <input type="checkbox" name="push_ignore_library[]" value="{{ library }}"
+                                                        {{ library|lower in ignored_libraries|map(l => l|lower) ? 'checked' : '' }}>
+                                                    <span>{{ library }}</span>
+                                                </label>
+                                            {% endfor %}
+                                        </div>
+                                        <label class="settings-field">
+                                            <span>{{ t('settings.additional_ignored_libraries') }}</span>
+                                            <input type="text" name="push_ignore_library_extra" value="{{ extra_ignored_libraries }}" placeholder="{{ t('settings.optional') }}">
+                                            <small>{{ t('settings.missing_libraries_quotes') }}</small>
+                                        </label>
+                                    {% else %}
+                                        <label class="settings-field">
+                                            <span>{{ t('settings.ignored_libraries') }}</span>
+                                            <input type="text" name="push_ignore_library_extra" value="{{ ignored_libraries_csv }}" placeholder="{{ t('settings.music_example') }}">
+                                            <small>{{ t('settings.libraries_manual_quotes') }}</small>
+                                        </label>
+                                    {% endif %}
+                                </fieldset>
+                                <fieldset class="settings-exclusion-group">
+                                    <legend>{{ t('settings.statistics') }}</legend>
+                                    <p class="settings-note">{{ t('settings.trending_excluded') }}</p>
+                                    {% if libraries is not null and libraries is not empty %}
+                                        <div class="settings-checks">
+                                            {% for library in libraries %}
+                                                <label class="settings-check">
+                                                    <input type="checkbox" name="trending_exclude[]" value="{{ library }}"
+                                                        {{ library|lower in excluded|map(l => l|lower) ? 'checked' : '' }}>
+                                                    <span>{{ library }}</span>
+                                                </label>
+                                            {% endfor %}
+                                        </div>
+                                        <label class="settings-field">
+                                            <span>{{ t('settings.additional_excluded_libraries') }}</span>
+                                            <input type="text" name="trending_exclude_extra" value="{{ extra_excluded }}" placeholder="{{ t('settings.optional') }}">
+                                            <small>{{ t('settings.missing_libraries') }}</small>
+                                        </label>
+                                    {% else %}
+                                        <label class="settings-field">
+                                            <span>{{ t('settings.excluded_libraries') }}</span>
+                                            <input type="text" name="trending_exclude_extra" value="{{ excluded_csv }}" placeholder="{{ t('settings.home_videos_example') }}">
+                                            <small>{{ t('settings.libraries_manual') }}</small>
+                                        </label>
+                                    {% endif %}
+                                </fieldset>
+                                <div class="settings-card-actions">
+                                    <button type="submit" class="settings-save-btn">{{ t('settings.save') }}</button>
+                                </div>
+                            </section>
+                        </form>
+                    {% endif %}
                 </div>
-                <form class="settings-import-form" action="/api/playback-reporting.php" method="post" enctype="multipart/form-data" data-import-drop data-import-endpoint="/api/playback-reporting.php" data-import-source="playback-reporting">
-                    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
-                    <input type="hidden" name="commit" value="1">
-                    {% include 'settings/_import_server.twig' %}
-                    <label class="settings-drop" data-import-dropzone>
-                        <input type="file" name="playback_reporting" accept=".tsv,.txt,.db,.sqlite,.sqlite3,text/tab-separated-values,text/plain">
-                        <svg class="icon-filled" viewBox="0 0 24 24" role="img" focusable="false" aria-hidden="true"><path d="M12 2l.117 .007a1 1 0 0 1 .876 .876l.007 .117v4l.005 .15a2 2 0 0 0 1.838 1.844l.157 .006h4l.117 .007a1 1 0 0 1 .876 .876l.007 .117v9a3 3 0 0 1 -2.824 2.995l-.176 .005h-10a3 3 0 0 1 -2.995 -2.824l-.005 -.176v-14a3 3 0 0 1 2.824 -2.995l.176 -.005zm0 9l-.09 .004l-.058 .007l-.118 .025l-.105 .035l-.113 .054l-.111 .071a1 1 0 0 0 -.112 .097l-2.5 2.5a1 1 0 0 0 0 1.414l.094 .083a1 1 0 0 0 1.32 -.083l.793 -.793v3.586a1 1 0 0 0 2 0v-3.585l.793 .792a1 1 0 0 0 1.414 -1.414l-2.5 -2.5l-.082 -.073l-.104 -.074l-.098 -.052l-.11 -.044l-.112 -.03l-.126 -.017z"></path><path d="M19 7h-4l-.001 -4.001z"></path></svg>
-                        <strong>{{ t('history.import_choose_plugin') }}</strong>
-                        <span>{{ t('history.import_plugin_format') }}</span>
-                    </label>
-                    {% if require_import_server %}<button type="submit" class="settings-secondary-btn">{{ t('history.import_preview') }}</button>{% endif %}
-                    <div class="settings-import-alt" data-import-alt hidden>
-                        <span class="settings-import-or">{{ t('history.import_or') }}</span>
-                        <button type="submit" name="import_source" value="plugin" class="settings-secondary-btn" data-import-plugin>{{ t('history.import_server_plugin') }}</button>
-                    </div>
-                </form>
-            </article>
-        </div>
-        <small class="settings-note" data-import-plugin-broken-note hidden>{{ t('history.import_plugin_broken_before') }} (<a href="https://github.com/jellyfin/jellyfin-plugin-playbackreporting/pull/131" target="_blank" rel="noopener noreferrer">PR #131</a>). {{ t('history.import_plugin_broken_after') }}</small>
-        <small class="settings-note" data-import-plugin-ok-note>{{ t('history.import_reimport_help') }}</small>
-            </section>
-            {% endif %}
+
+                <div class="settings-panel" data-settings-panel="data"{{ current_section != 'data' ? ' hidden' : '' }}>
+                    <section class="settings-card settings-import" id="import-history">
+                        <header class="settings-card-head">
+                            <span class="settings-card-mark" aria-hidden="true">
+                                <svg class="icon-filled" viewBox="0 0 24 24" focusable="false"><path d="M12 2l.117 .007a1 1 0 0 1 .876 .876l.007 .117v4l.005 .15a2 2 0 0 0 1.838 1.844l.157 .006h4l.117 .007a1 1 0 0 1 .876 .876l.007 .117v9a3 3 0 0 1 -2.824 2.995l-.176 .005h-10a3 3 0 0 1 -2.995 -2.824l-.005 -.176v-14a3 3 0 0 1 2.824 -2.995l.176 -.005zm0 9l-.09 .004l-.058 .007l-.118 .025l-.105 .035l-.113 .054l-.111 .071a1 1 0 0 0 -.112 .097l-2.5 2.5a1 1 0 0 0 0 1.414l.094 .083a1 1 0 0 0 1.32 -.083l.793 -.793v3.586a1 1 0 0 0 2 0v-3.585l.793 .792a1 1 0 0 0 1.414 -1.414l-2.5 -2.5l-.082 -.073l-.104 -.074l-.098 -.052l-.11 -.044l-.112 -.03l-.126 -.017z"></path><path d="M19 7h-4l-.001 -4.001z"></path></svg>
+                            </span>
+                            <span class="settings-card-copy">
+                                <strong>{{ t('history.import_section') }}</strong>
+                                <span>{{ t('history.import_section_help') }}</span>
+                            </span>
+                        </header>
+                        {% if import.error %}
+                            <div class="settings-error" role="alert">{{ import.error }}</div>
+                        {% elseif import.inserted or import.skipped or import.conflicts %}
+                            <div class="settings-saved" role="status">{{ t('history.import_result', {count: import.inserted}) }}{% if import.skipped %} {{ t('history.import_result_skipped', {count: import.skipped}) }}{% endif %}{% if import.conflicts %} {{ t('history.import_result_conflicts', {count: import.conflicts}) }}{% endif %}{% if import.unresolved %} {{ t('history.import_unresolved', {count: import.unresolved}) }}{% endif %}</div>
+                        {% endif %}
+                        <div class="settings-import-sources">
+                            <article class="settings-import-source is-jellydash">
+                                <div class="settings-import-source-head">
+                                    <span class="settings-import-source-mark" aria-hidden="true">
+                                        <svg class="icon-filled" viewBox="0 0 24 24" focusable="false"><path d="M14 2a1 1 0 0 1 .707 .293l5 5a1 1 0 0 1 .293 .707v11a3 3 0 0 1 -3 3h-10a3 3 0 0 1 -3 -3v-14a3 3 0 0 1 3 -3zm-2 8a1 1 0 0 0 -1 1v3.585l-1.293 -1.292a1 1 0 0 0 -1.414 1.414l3 3a1 1 0 0 0 1.414 0l3 -3a1 1 0 0 0 -1.414 -1.414l-1.293 1.292v-3.585a1 1 0 0 0 -1 -1"></path></svg>
+                                    </span>
+                                    <span><strong>Jellydash CSV</strong><small>{{ t('history.import_native_help') }}</small></span>
+                                    <em>{{ t('history.import_native') }}</em>
+                                </div>
+                                <form class="settings-import-form" action="/api/history-csv.php" method="post" enctype="multipart/form-data" data-import-drop data-import-endpoint="/api/history-csv.php" data-import-source="jellydash">
+                                    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                                    <input type="hidden" name="commit" value="1">
+                                    {% include 'settings/_import_server.twig' %}
+                                    <label class="settings-drop" data-import-dropzone>
+                                        <input type="file" name="jellydash_history" accept=".csv,text/csv">
+                                        <svg class="icon-filled" viewBox="0 0 24 24" role="img" focusable="false" aria-hidden="true"><path d="M12 2l.117 .007a1 1 0 0 1 .876 .876l.007 .117v4l.005 .15a2 2 0 0 0 1.838 1.844l.157 .006h4l.117 .007a1 1 0 0 1 .876 .876l.007 .117v9a3 3 0 0 1 -2.824 2.995l-.176 .005h-10a3 3 0 0 1 -2.995 -2.824l-.005 -.176v-14a3 3 0 0 1 2.824 -2.995l.176 -.005zm0 9l-.09 .004l-.058 .007l-.118 .025l-.105 .035l-.113 .054l-.111 .071a1 1 0 0 0 -.112 .097l-2.5 2.5a1 1 0 0 0 0 1.414l.094 .083a1 1 0 0 0 1.32 -.083l.793 -.793v3.586a1 1 0 0 0 2 0v-3.585l.793 .792a1 1 0 0 0 1.414 -1.414l-2.5 -2.5l-.082 -.073l-.104 -.074l-.098 -.052l-.11 -.044l-.112 -.03l-.126 -.017z"></path><path d="M19 7h-4l-.001 -4.001z"></path></svg>
+                                        <strong>{{ t('history.import_choose_csv') }}</strong>
+                                        <span>{{ t('history.import_drop_here') }}</span>
+                                    </label>
+                                    {% if require_import_server %}<button type="submit" class="settings-secondary-btn">{{ t('history.import_preview') }}</button>{% endif %}
+                                </form>
+                            </article>
+
+                            <article class="settings-import-source is-playback-reporting">
+                                <div class="settings-import-source-head">
+                                    <span class="settings-import-source-mark" aria-hidden="true">
+                                        <svg class="icon-filled" viewBox="0 0 24 24" focusable="false"><path d="M11 4a1 1 0 0 1 2 0v5h5a1 1 0 0 1 0 2h-5v5a1 1 0 0 1 -2 0v-5h-5a1 1 0 0 1 0 -2h5z"></path><path d="M5 2h14a3 3 0 0 1 3 3v14a3 3 0 0 1 -3 3h-14a3 3 0 0 1 -3 -3v-14a3 3 0 0 1 3 -3m0 2a1 1 0 0 0 -1 1v14a1 1 0 0 0 1 1h14a1 1 0 0 0 1 -1v-14a1 1 0 0 0 -1 -1z"></path></svg>
+                                    </span>
+                                    <span><strong>Playback Reporting</strong><small>{{ t('history.import_plugin_help') }}</small></span>
+                                </div>
+                                <form class="settings-import-form" action="/api/playback-reporting.php" method="post" enctype="multipart/form-data" data-import-drop data-import-endpoint="/api/playback-reporting.php" data-import-source="playback-reporting">
+                                    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                                    <input type="hidden" name="commit" value="1">
+                                    {% include 'settings/_import_server.twig' %}
+                                    <label class="settings-drop" data-import-dropzone>
+                                        <input type="file" name="playback_reporting" accept=".tsv,.txt,.db,.sqlite,.sqlite3,text/tab-separated-values,text/plain">
+                                        <svg class="icon-filled" viewBox="0 0 24 24" role="img" focusable="false" aria-hidden="true"><path d="M12 2l.117 .007a1 1 0 0 1 .876 .876l.007 .117v4l.005 .15a2 2 0 0 0 1.838 1.844l.157 .006h4l.117 .007a1 1 0 0 1 .876 .876l.007 .117v9a3 3 0 0 1 -2.824 2.995l-.176 .005h-10a3 3 0 0 1 -2.995 -2.824l-.005 -.176v-14a3 3 0 0 1 2.824 -2.995l.176 -.005zm0 9l-.09 .004l-.058 .007l-.118 .025l-.105 .035l-.113 .054l-.111 .071a1 1 0 0 0 -.112 .097l-2.5 2.5a1 1 0 0 0 0 1.414l.094 .083a1 1 0 0 0 1.32 -.083l.793 -.793v3.586a1 1 0 0 0 2 0v-3.585l.793 .792a1 1 0 0 0 1.414 -1.414l-2.5 -2.5l-.082 -.073l-.104 -.074l-.098 -.052l-.11 -.044l-.112 -.03l-.126 -.017z"></path><path d="M19 7h-4l-.001 -4.001z"></path></svg>
+                                        <strong>{{ t('history.import_choose_plugin') }}</strong>
+                                        <span>{{ t('history.import_plugin_format') }}</span>
+                                    </label>
+                                    {% if require_import_server %}<button type="submit" class="settings-secondary-btn">{{ t('history.import_preview') }}</button>{% endif %}
+                                    <div class="settings-import-alt" data-import-alt hidden>
+                                        <span class="settings-import-or">{{ t('history.import_or') }}</span>
+                                        <button type="submit" name="import_source" value="plugin" class="settings-secondary-btn" data-import-plugin>{{ t('history.import_server_plugin') }}</button>
+                                    </div>
+                                </form>
+                            </article>
+                        </div>
+                        <small class="settings-note" data-import-plugin-broken-note hidden>{{ t('history.import_plugin_broken_before') }} (<a href="https://github.com/jellyfin/jellyfin-plugin-playbackreporting/pull/131" target="_blank" rel="noopener noreferrer">PR #131</a>). {{ t('history.import_plugin_broken_after') }}</small>
+                        <small class="settings-note" data-import-plugin-ok-note>{{ t('history.import_reimport_help') }}</small>
+                    </section>
+
+                    {% include "settings/_artwork.twig" %}
+
+                    {% if movie_recovery_allowed|default(false) %}
+                        {% include "settings/_movie_recovery.twig" %}
+                    {% endif %}
+                </div>
+                {% endif %}
+
+                <div class="settings-panel" data-settings-panel="system"{{ current_section != 'system' ? ' hidden' : '' }}>
+                    <section class="settings-card system-status-card" id="system-status" data-system-status aria-labelledby="system-status-title">
+                        <header class="settings-card-head system-status-head">
+                            <span class="settings-card-mark" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" focusable="false"><path d="M3 12h4l2 -7l4 14l2 -7h6"></path></svg>
+                            </span>
+                            <span class="settings-card-copy">
+                                <strong id="system-status-title">{{ t('settings.system_status') }}</strong>
+                                <span data-system-status-summary>{{ t('settings.checking_status') }}</span>
+                            </span>
+                            <button class="settings-save-btn system-status-copy" type="button" data-system-status-copy disabled>{{ t('settings.copy_diagnostics') }}</button>
+                        </header>
+                        <div class="system-status-components" data-system-status-components aria-live="polite">
+                            <div class="system-status-row is-checking">
+                                <span class="system-status-state">{{ t('settings.checking') }}</span>
+                                <span><strong>{{ t('settings.loading_checks') }}</strong><small>{{ t('settings.please_wait') }}</small></span>
+                            </div>
+                        </div>
+                        <p class="system-status-feedback" data-system-status-feedback role="status" aria-live="polite"></p>
+                        <div class="system-status-manual" data-system-status-manual hidden>
+                            <label for="system-status-diagnostics">{{ t('settings.manual_diagnostics') }}</label>
+                            <textarea id="system-status-diagnostics" data-system-status-text readonly></textarea>
+                        </div>
+                    </section>
+                </div>
+            </div>
         </div>
 
         {% if can_manage_global %}
         <div class="settings-dirty-bar" data-settings-dirty-bar hidden>
             <span aria-live="polite"><i aria-hidden="true"></i>{{ t('settings.unsaved') }}</span>
-            <button type="submit" class="settings-save-btn" form="settings-form">{{ t('settings.save_changes') }}</button>
+            <button type="submit" class="settings-save-btn" form="settings-form" data-settings-dirty-submit>{{ t('settings.save_changes') }}</button>
         </div>
         {% endif %}
     </div>

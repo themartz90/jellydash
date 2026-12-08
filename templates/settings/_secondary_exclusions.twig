@@ -1,8 +1,16 @@
-<form class="settings-card" id="server-exclusions" method="post" action="/settings?req=server-exclusions">
+<form class="settings-card" id="server-exclusions" method="post" action="/settings?req=server-exclusions" data-settings-form>
     <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
     <input type="hidden" name="server" value="{{ server.id }}">
     <input type="hidden" name="revision" value="{{ server.revision }}">
-    <h2>{{ t('settings.exclusions') }} · {{ server.name }}</h2>
+    <header class="settings-card-head">
+        <span class="settings-card-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" focusable="false"><path d="M12 2a10 10 0 1 0 10 10a10 10 0 0 0 -10 -10m-7 10a7 7 0 0 1 11.9 -4.95l-9.95 9.95a6.97 6.97 0 0 1 -1.95 -5m7 7a6.97 6.97 0 0 1 -4.95 -1.95l9.95 -9.95a7 7 0 0 1 -5 11.9"></path></svg>
+        </span>
+        <span class="settings-card-copy">
+            <strong>{{ t('settings.exclusions') }} · {{ server.name }}</strong>
+            <span>{{ t('settings.exclusions_help') }}</span>
+        </span>
+    </header>
     {% for group, fields in {
         monitoring: {monitoring_users: 'excluded_users'},
         notifications: {notification_users: 'ignored_users', notification_libraries: 'ignored_libraries'},
@@ -19,5 +27,7 @@
             {% if group == 'monitoring' %}<p class="settings-note">{{ t('settings.monitoring_warning') }}</p>{% endif %}
         </fieldset>
     {% endfor %}
-    <button class="settings-secondary-btn" type="submit">{{ t('settings.save') }}</button>
+    <div class="settings-card-actions">
+        <button class="settings-save-btn" type="submit">{{ t('settings.save') }}</button>
+    </div>
 </form>

@@ -112,15 +112,20 @@ final class SettingsTemplateTest extends TestCase
         $this->assertIsString($stylesheet);
         $this->assertStringContainsString('/assets/css/settings.css?v={{ asset_revision }}', $template);
         $this->assertStringContainsString('class="settings-page"', $template);
+        $this->assertStringContainsString('class="settings-workspace"', $template);
         $this->assertStringContainsString('class="settings-layout"', $template);
         $this->assertStringContainsString('class="settings-card-head"', $template);
         $this->assertStringContainsString('class="settings-card-mark"', $template);
-        $this->assertStringContainsString('class="settings-save-btn settings-header-save" form="settings-form"', $template);
+        $this->assertStringContainsString('class="settings-card-actions"', $template);
+        $this->assertStringContainsString('name="settings_section" value="general"', $template);
+        $this->assertStringContainsString('name="settings_section" value="downloads"', $template);
+        $this->assertStringContainsString('name="settings_section" value="short-plays"', $template);
+        $this->assertStringContainsString('name="settings_section" value="exclusions"', $template);
+        $this->assertStringNotContainsString('settings-header-save', $template);
         $this->assertStringNotContainsString('class="settings-actions"', $template);
-        $this->assertStringContainsString('.settings-layout {', $stylesheet);
-        $this->assertStringContainsString('grid-template-columns: minmax(0, 760px) minmax(400px, 1fr);', $stylesheet);
-        $this->assertStringContainsString('.settings-layout > .settings-import .settings-import-sources', $stylesheet);
-        $this->assertStringContainsString('grid-template-columns: 1fr;', $stylesheet);
+        $this->assertStringContainsString('.settings-workspace {', $stylesheet);
+        $this->assertStringContainsString('.settings-panel[hidden]', $stylesheet);
+        $this->assertStringContainsString('.settings-server-tabs {', $stylesheet);
     }
 
     public function testSettingsNavigationLinksToVisibleSectionsWithoutBreakingAnchors(): void
@@ -148,7 +153,8 @@ final class SettingsTemplateTest extends TestCase
         $this->assertStringContainsString('settings-nav.js?v={{ asset_revision }}', $template);
         $this->assertStringContainsString('class="settings-section-nav"', $nav);
         $this->assertStringContainsString('data-settings-nav', $nav);
+        $this->assertStringContainsString('data-settings-nav-toggle', $nav);
         $this->assertStringContainsString('.settings-section-nav {', $stylesheet);
-        $this->assertStringContainsString('overflow-x: auto;', $stylesheet);
+        $this->assertStringContainsString('.settings-nav-trigger {', $stylesheet);
     }
 }
