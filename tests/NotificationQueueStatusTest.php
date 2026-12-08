@@ -44,6 +44,8 @@ final class NotificationQueueStatusTest extends TestCase
         $this->insertPlay('untried', 0, null, null, 0, $active);
         $this->insertPlay('retired', 2, null, null, 0, $retired);
         $this->insertPlay('terminal', 2, null, null, 1, $active);
+        $this->insertPlay('secondary-pending', 1, null, null, 0, $active, 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa');
+        $this->insertPlay('secondary-stalled', 2, 'sec-claim', $now - 300, 0, $active, 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa');
         $this->insertRequest(1, null, null, 0);
         $this->insertRequest(2, 'request-claim', $now - 301, 0);
 
@@ -61,9 +63,10 @@ final class NotificationQueueStatusTest extends TestCase
         );
     }
 
-    private function insertPlay(string $suffix, int $attempts, ?string $claim, ?int $claimedAt, int $notified, string $startedAt): void
+    private function insertPlay(string $suffix, int $attempts, ?string $claim, ?int $claimedAt, int $notified, string $startedAt, string $serverId = 'jellyfin-primary'): void
     {
         $this->database->getDibi()->insert('play_history', [
+            'server_id' => $serverId,
             'session_key' => 'health-' . $suffix, 'item_id' => 'health-item-' . $suffix,
             'item_type' => 'Movie', 'play_method' => 'DirectPlay', 'watched_sec' => 0,
             'runtime_sec' => 0, 'started_at' => $startedAt, 'updated_at' => $startedAt,

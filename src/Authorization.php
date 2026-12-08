@@ -187,7 +187,17 @@ class Authorization
         if ($lock && !$this->db->getPlatform()->isSqlite()) {
             $sql .= ' FOR UPDATE';
         }
-        $row = $this->dibi->query($sql, $id)->fetch();
+        try {
+            $row = $this->dibi->query($sql, $id)->fetch();
+        } catch (\Dibi\DriverException $error) {
+            if ($lock && !$this->db->getPlatform()->isSqlite() && (int) $error->getCode() === 1020) {
+                // MariaDB 11.6+ (innodb_snapshot_isolation = ON) raises ER_CHECKREAD (1020)
+                // when FOR UPDATE encounters a row updated after this transaction's snapshot began.
+                $this->clearLoginSession();
+                return null;
+            }
+            throw $error;
+        }
         if (!$row || !self::isValidRole((int) $row['role'])
             || (int) $row['auth_generation'] !== $sessionUser['auth_generation']) {
             $this->clearLoginSession();

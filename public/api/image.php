@@ -11,6 +11,7 @@ use Mk\Framework\Jellyfin\ArtworkResolver;
 use Mk\Framework\Jellyfin\ArtworkRepository;
 use Mk\Framework\Jellyfin\JellyfinClient;
 use Mk\Framework\Jellyfin\JellyfinConnection;
+use Mk\Framework\Jellyfin\JellyfinConnectionException;
 use Mk\Framework\Jellyfin\JellyfinRuntime;
 use Mk\Framework\Log;
 
@@ -130,7 +131,14 @@ $verifySsl = $jellyfin->verifyTls;
 if ($jellyfin->boundServerId !== null) {
     try {
         (new JellyfinClient(connection: $jellyfin))->verifyBoundIdentity();
+    } catch (JellyfinConnectionException) {
+        header('Cache-Control: no-store');
+        http_response_code(404);
+        exit;
     } catch (\RuntimeException) {
+        if ($placeholder !== null) {
+            respondPosterPlaceholder($placeholder, $placeholderLocale);
+        }
         header('Cache-Control: no-store');
         http_response_code(404);
         exit;

@@ -170,7 +170,7 @@ try {
             }
             if ($scheduledGroup || ($option === '--all-servers' && count($argv) === 3)) {
                 $ids = Jellyfin\JellyfinRuntime::enabledIds(Container::db());
-                exit((new Console\JellyfinWorkerGroup())->run('history:poll', $ids) ? 0 : 1);
+                exit((new Console\JellyfinWorkerGroup())->run('history:poll', $ids, 30.0) ? 0 : 1);
             }
             if ($option !== '' && (!str_starts_with($option, '--server=') || count($argv) !== 3)) {
                 throw new \InvalidArgumentException('Use history:poll with one explicit server or an all-server pass.');
@@ -257,7 +257,7 @@ try {
             $db = Container::db();
             $scheduledGroup = $option === '' && Jellyfin\JellyfinRuntime::hasEnabledSecondary($db);
             if ($scheduledGroup || ($option === '--all-servers' && count($argv) === 3)) {
-                exit((new Console\JellyfinWorkerGroup())->run('artwork:poll', Jellyfin\JellyfinRuntime::enabledIds($db)) ? 0 : 1);
+                exit((new Console\JellyfinWorkerGroup())->run('artwork:poll', Jellyfin\JellyfinRuntime::enabledIds($db), 180.0) ? 0 : 1);
             }
             if ($option !== '' && (!str_starts_with($option, '--server=') || count($argv) !== 3)) {
                 throw new \InvalidArgumentException('Use artwork:poll with one explicit server or an all-server pass.');
@@ -389,7 +389,7 @@ try {
             $multiple = $option === '' && count(Jellyfin\JellyfinRuntime::connections($db)) > 1;
             if ($multiple || ($option === '--all-servers' && count($argv) === 3)) {
                 $ids = Jellyfin\JellyfinRuntime::enabledIds($db);
-                exit((new Console\JellyfinWorkerGroup())->run('libraries:warm', $ids) ? 0 : 1);
+                exit((new Console\JellyfinWorkerGroup())->run('libraries:warm', $ids, 180.0) ? 0 : 1);
             }
             if ($option !== '' && (!str_starts_with($option, '--server=') || count($argv) !== 3)) {
                 throw new \InvalidArgumentException('Use libraries:warm with one explicit server or an all-server pass.');

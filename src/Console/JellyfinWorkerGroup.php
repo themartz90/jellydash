@@ -9,18 +9,23 @@ final class JellyfinWorkerGroup
 {
     private const MAX_RUNNING = 4;
     private const WORKER_TIMEOUT_SECONDS = 25.0;
-    /** @var array<string,array{process:resource,deadline:float}> */
+    private const TERMINATE_GRACE_SECONDS = 3.0;
+    /** @var array<string,array{process:resource,deadline:float,killAt:?float}> */
     private array $running = [];
 
+    public function __construct(private readonly float $graceSeconds = self::TERMINATE_GRACE_SECONDS)
+    {
+    }
+
     /** @param list<string> $serverIds */
-    public function run(string $command, array $serverIds): bool
+    public function run(string $command, array $serverIds, float $timeoutSeconds = self::WORKER_TIMEOUT_SECONDS): bool
     {
         $succeeded = true;
         try {
             while ($serverIds !== [] || $this->running !== []) {
                 while ($serverIds !== [] && count($this->running) < self::MAX_RUNNING) {
                     $id = array_shift($serverIds);
-                    $succeeded = $this->start($command, $id) && $succeeded;
+                    $succeeded = $this->start($command, $id, $timeoutSeconds) && $succeeded;
                 }
                 $succeeded = $this->reap($command) && $succeeded;
                 if ($this->running !== []) {
@@ -56,7 +61,7 @@ final class JellyfinWorkerGroup
                         break;
                     }
                     if (!isset($this->running[$id])) {
-                        $this->start('history:poll', $id);
+                        $this->start('history:poll', $id, self::WORKER_TIMEOUT_SECONDS);
                         $due[$id] = $now + $interval;
                     }
                 }
@@ -69,7 +74,7 @@ final class JellyfinWorkerGroup
         }
     }
 
-    private function start(string $command, string $id): bool
+    private function start(string $command, string $id, float $timeoutSeconds): bool
     {
         $process = proc_open([PHP_BINARY, ROOT_DIR . '/bin/console.php', $command, '--server=' . $id],
             [0 => STDIN, 1 => STDOUT, 2 => STDERR], $pipes, ROOT_DIR);
@@ -77,21 +82,36 @@ final class JellyfinWorkerGroup
             fwrite(STDERR, "Could not start {$command} for {$id}.\n");
             return false;
         }
-        $this->running[$id] = ['process' => $process, 'deadline' => hrtime(true) / 1e9 + self::WORKER_TIMEOUT_SECONDS];
+        $this->running[$id] = [
+            'process' => $process,
+            'deadline' => hrtime(true) / 1e9 + max(0.1, $timeoutSeconds),
+            'killAt' => null,
+        ];
         return true;
     }
 
     private function reap(string $command): bool
     {
         $succeeded = true;
+        $now = hrtime(true) / 1e9;
         foreach ($this->running as $id => $worker) {
             $status = proc_get_status($worker['process']);
-            if ($status['running'] && hrtime(true) / 1e9 < $worker['deadline']) {
-                continue;
-            }
             if ($status['running']) {
-                fwrite(STDERR, "{$command} timed out for {$id}.\n");
+                if ($now < $worker['deadline']) {
+                    continue;
+                }
+                if ($worker['killAt'] === null) {
+                    fwrite(STDERR, "{$command} timed out for {$id}.\n");
+                    proc_terminate($worker['process'], 15);
+                    $this->running[$id]['killAt'] = $now + max(0.0, $this->graceSeconds);
+                    continue;
+                }
+                if ($now < $worker['killAt']) {
+                    continue;
+                }
                 proc_terminate($worker['process'], 9);
+                $succeeded = false;
+            } elseif ($worker['killAt'] !== null) {
                 $succeeded = false;
             }
             $exitCode = proc_close($worker['process']);

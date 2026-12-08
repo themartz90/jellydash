@@ -78,7 +78,7 @@
         </header>
 
         <section class="dashboard-content{{ layout.content_class|default('') ? ' ' ~ layout.content_class : '' }}">
-            {% if movie_recovery_allowed|default(false) and layout.page in ['history', 'statistics'] %}
+            {% if movie_recovery_allowed|default(false) and layout.page in ['history', 'statistics'] and jellyfin_server_id|default('') in ['', 'jellyfin-primary'] %}
                 <a class="movie-recovery-notice" href="/settings#movie-recovery" data-movie-recovery-notice hidden></a>
             {% endif %}
             {% block dashboard_content %}{% endblock %}

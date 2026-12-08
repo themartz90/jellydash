@@ -22,6 +22,27 @@
         return;
     }
 
+    function isSelectedServerDisabled() {
+        const serverId = document.body?.dataset?.jellyfinServerId || '';
+        if (!serverId) {
+            return false;
+        }
+        try {
+            const known = JSON.parse(document.body?.dataset?.jellyfinKnownServers || '[]');
+            return Array.isArray(known) && known.some((server) => server && server.id === serverId && server.enabled === false);
+        } catch (_) {
+            return false;
+        }
+    }
+
+    if (isSelectedServerDisabled()) {
+        navCount.textContent = '-';
+        navCount.classList.remove('is-loading');
+        navCount.classList.remove('is-stale');
+        navCount.removeAttribute('title');
+        return;
+    }
+
     function resume() {
         pageSuspended = false;
         if (refreshInFlight) resumePending = true;

@@ -37,8 +37,8 @@ header('Cache-Control: no-store, no-cache, must-revalidate');
 try {
     $server = JellyfinReadWeb::resolve($_GET);
     echo json_encode((new LibraryOverviewService(source: $server->source))->cachedPayload(), JSON_THROW_ON_ERROR);
-} catch (JellyfinConnectionException) {
-    http_response_code(404);
+} catch (JellyfinConnectionException $e) {
+    http_response_code($e->reason === 'unknown_server' ? 404 : 502);
     $translator = LocalePreference::apiTranslator();
     echo json_encode(['error' => $translator->textOr('libraries.load_error_title', 'Could not load Jellyfin libraries.')], JSON_THROW_ON_ERROR);
 } catch (\Throwable $e) {

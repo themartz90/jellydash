@@ -26,6 +26,7 @@
                     <form action="?req=statistics-default" method="post">
                         <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
                         <input type="hidden" name="range" value="{{ stats.range }}">
+                        {% if jellyfin_server_id|default('') %}<input type="hidden" name="server" value="{{ jellyfin_server_id }}">{% endif %}
                         <button class="statistics-default-action" type="submit" aria-label="{{ t('statistics.set_default', {range: stats.rangeLabel}) }}">
                             <svg viewBox="0 0 24 24" role="img" focusable="false" aria-hidden="true"><path d="M12 17v5"></path><path d="M9 10.5v-6.5a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v6.5l3 3.5h-12z"></path></svg>
                             {{ t('statistics.make_default') }}

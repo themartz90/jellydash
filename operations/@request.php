@@ -202,7 +202,10 @@ use Mk\Framework\View;
 
         \Mk\Framework\AppSettings::set('statistics_default_range', $range);
 
-        header('Location: /statistics?range=' . rawurlencode($range));
+        $serverId = Pager::playbackServerId($_POST['server'] ?? null);
+        $destination = '/statistics?range=' . rawurlencode($range)
+            . ($serverId !== null ? '&server=' . rawurlencode($serverId) : '');
+        header('Location: ' . $destination);
         exit;
     }
 

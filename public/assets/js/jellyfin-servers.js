@@ -12,6 +12,17 @@
     let rows = [];
     let editing = null;
     let busy = false;
+    function errorMessage(error, fallback) {
+        if (error instanceof TypeError || error instanceof SyntaxError) return fallback;
+        return error && typeof error.message === 'string' && error.message ? error.message : fallback;
+    }
+    function reloadSettings() {
+        if (window.location?.pathname === '/settings' && window.location?.search === '?saved=1' && typeof window.location.reload === 'function') {
+            window.location.reload();
+        } else if (typeof window.location?.assign === 'function') {
+            window.location.assign('/settings?saved=1');
+        }
+    }
     async function request(method, payload) {
         const response = await fetch('/api/jellyfin-servers.php', {method, credentials:'same-origin', cache:'no-store',
             headers:{'Content-Type':'application/json', 'X-CSRF-Token':root.dataset.csrf, 'X-Jellydash-Locale':root.dataset.locale},
@@ -20,9 +31,9 @@
         if (!response.ok || !data.ok) throw new Error(typeof data.error === 'string' ? data.error : listStatus.dataset.error);
         return data;
     }
-    function draw() {
+    function draw(notice = '') {
         list.replaceChildren();
-        listStatus.textContent = rows.length ? '' : listStatus.dataset.empty;
+        listStatus.textContent = notice || (rows.length ? '' : listStatus.dataset.empty);
         for (const row of rows) {
             const item = document.createElement('li'); item.className = 'jellyfin-server-row';
             const description = document.createElement('div');
@@ -46,8 +57,8 @@
                     if (busy || !window.confirm(listStatus.dataset.confirm)) return;
                     busy = true;
                     disable.disabled = true;
-                    try { await request('POST', {action:'disable', id:row.id, revision:row.revision}); editor.hidden=true; await load(); }
-                    catch (error) { listStatus.textContent = error.message || listStatus.dataset.error; disable.disabled = false; }
+                    try { await request('POST', {action:'disable', id:row.id, revision:row.revision}); editor.hidden=true; reloadSettings(); }
+                    catch (error) { listStatus.textContent = errorMessage(error, listStatus.dataset.error); disable.disabled = false; }
                     finally { busy = false; }
                 });
                 item.append(disable);
@@ -55,10 +66,10 @@
             list.append(item);
         }
     }
-    async function load() {
+    async function load(notice = '') {
         listStatus.textContent = listStatus.dataset.loading;
-        try { const data = await request('GET'); rows = data.servers; draw(); }
-        catch (error) { listStatus.textContent = error.message || listStatus.dataset.error; }
+        try { const data = await request('GET'); rows = data.servers; draw(notice); }
+        catch (error) { listStatus.textContent = errorMessage(error, listStatus.dataset.error); }
     }
     function open(row) {
         if (busy) return;
@@ -95,8 +106,14 @@
             result.textContent = action === 'test' ? result.dataset.testOk : result.dataset.saved;
             if (action === 'test' && data.name) result.textContent += ` ${result.dataset.reported}: ${data.name}`;
             if (action === 'test' && !field('name').value.trim() && data.name) field('name').value = data.name;
-            if (action === 'save') { field('secret').value = ''; editor.hidden = true; await load(); }
-        } catch (error) { result.classList.add('is-error'); result.textContent = error.message || result.dataset.error; }
+            if (action === 'save') {
+                const navigationChanged = !editing || editing.enabled !== payload.enabled || editing.name !== payload.name;
+                field('secret').value = '';
+                editor.hidden = true;
+                if (navigationChanged) { reloadSettings(); }
+                else { await load(result.dataset.saved); }
+            }
+        } catch (error) { result.classList.add('is-error'); result.textContent = errorMessage(error, result.dataset.error); }
         finally { busy = false; controls.forEach(button => { button.disabled = false; }); }
     }
     root.querySelector('[data-server-add]').addEventListener('click', () => open(null));

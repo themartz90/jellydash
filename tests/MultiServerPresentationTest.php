@@ -49,6 +49,14 @@ final class MultiServerPresentationTest extends TestCase
             $navigation['servers'] = [$navigation['servers'][0]];
             self::assertSame('', trim($twig->render('jellyfin/_server_selector.twig', ['server_navigation' => $navigation])));
 
+            self::assertStringContainsString(
+                'poster-review-notice',
+                $twig->render('_poster_review_notice.twig', ['layout' => ['poster_review_count' => 2], 'jellyfin_server_id' => 'jellyfin-primary']),
+            );
+            self::assertSame(
+                '',
+                trim($twig->render('_poster_review_notice.twig', ['layout' => ['poster_review_count' => 2], 'jellyfin_server_id' => str_repeat('a', 32)])),
+            );
         }
     }
 }

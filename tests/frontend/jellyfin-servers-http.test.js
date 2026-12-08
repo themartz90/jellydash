@@ -107,6 +107,13 @@ const path = require('node:path');
         assert.equal((await saveExclusions(exclusionFields)).status, 409);
         const reloaded = await (await fetch(exclusionsUrl, {headers:{cookie}})).text();
         assert.ok(reloaded.includes('name="notification_libraries" value="&quot;TV, HD&quot;"'));
+        response = await fetch(base + '/statistics?req=statistics-default', {
+            method:'POST', headers:{cookie},
+            body:new URLSearchParams({csrf_token:csrf, range:'month', server:created.id}),
+            redirect:'manual',
+        });
+        assert.equal(response.status, 302);
+        assert.equal(response.headers.get('location'), '/statistics?range=month&server=' + created.id);
         for (const [id, streams] of [['jellyfin-primary', 1], [created.id, 0]]) {
             const playback = await (await fetch(base + '/api/now-playing.php?server=' + id, {headers:{cookie}})).json();
             assert.equal(playback.streams.length, streams);
@@ -118,6 +125,9 @@ const path = require('node:path');
             assert.ok((await response.text()).includes('data-server-id="' + created.id + '"'));
         }
         await new Promise(resolve => mock.close(resolve));
+        const offlinePoster = await fetch(base + '/api/image.php?item=same-item&type=Primary&retained=1&server=' + created.id, {headers:{cookie}});
+        assert.equal(offlinePoster.status, 200);
+        assert.match(offlinePoster.headers.get('content-type') || '', /^image\/svg\+xml/);
         assert.equal((await post({action:'disable',id:created.id,revision:1})).status,409);
         assert.equal((await post({action:'disable',id:created.id,revision:3})).status,200);
         response = await fetch(base + '/now-playing', {headers:{cookie}, redirect:'manual'});

@@ -6,6 +6,7 @@ namespace Mk\Framework\Health;
 
 use Mk\Framework\Container;
 use Mk\Framework\Database;
+use Mk\Framework\Jellyfin\JellyfinConnection;
 use Mk\Framework\Jellyfin\PlayHistoryRepository;
 use Mk\Framework\Jellyseerr\SeerrRequestRepository;
 
@@ -56,6 +57,7 @@ final class NotificationQueueStatus
             ->where('notified = 0')
             ->where('notification_attempts > 0');
         if ($activeSince !== null) {
+            $selection->where('server_id = %s', JellyfinConnection::PRIMARY_ID);
             $selection->where('started_at >= %s', $activeSince);
         }
         $row = $selection->fetch();

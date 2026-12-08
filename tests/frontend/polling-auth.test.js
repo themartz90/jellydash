@@ -5,7 +5,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
 
-function fixture(script, status = 401, locale = null, serverId = '') {
+function fixture(script, status = 401, locale = null, serverId = '', bodyDataset = null) {
     const documentListeners = {};
     const windowListeners = {};
     const intervals = [];
@@ -37,7 +37,8 @@ function fixture(script, status = 401, locale = null, serverId = '') {
         return nodes.get(selector);
     }
     const document = {
-        hidden: true, documentElement: { lang: locale }, querySelector: lookup, querySelectorAll() { return []; },
+        hidden: true, documentElement: { lang: locale }, body: bodyDataset ? { dataset: bodyDataset } : undefined,
+        querySelector: lookup, querySelectorAll() { return []; },
         createElement: node, createElementNS: node, createDocumentFragment: node, createTextNode: (text) => ({ textContent: text }),
         addEventListener(type, callback) { documentListeners[type] = callback; },
     };
@@ -148,5 +149,16 @@ const settle = () => new Promise((resolve) => setImmediate(resolve));
     responses[1]({ ok: false, status: 403 });
     await settle();
     assert.equal(saved.nodes.get('[data-downloads-root]').children[0].children[1].href, '/login');
+
+    const disabledNav = fixture('nav-count', 404, 'en', '', {
+        jellyfinServerId: 'a'.repeat(32),
+        jellyfinKnownServers: JSON.stringify([
+            { id: 'jellyfin-primary', enabled: true },
+            { id: 'a'.repeat(32), enabled: false },
+        ]),
+    });
+    assert.equal(disabledNav.calls(), 0, 'Disabled secondary server view must not poll /api/now-playing.php.');
+    assert.equal(disabledNav.intervals.length, 0, 'Disabled secondary server view must not schedule nav-count polling.');
+    assert.equal(disabledNav.nodes.get('[data-nav-count]').textContent, '-');
     console.log('Polling authentication lifecycle tests passed.');
 })().catch((error) => { console.error(error); process.exitCode = 1; });
