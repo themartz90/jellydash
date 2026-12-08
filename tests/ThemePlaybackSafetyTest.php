@@ -89,8 +89,8 @@ final class ThemePlaybackSafetyTest extends TestCase
     {
         $database = Database::sqlite(':memory:');
         $db = $database->getDibi();
-        $db->query('CREATE TABLE play_history (id INTEGER PRIMARY KEY, item_id TEXT, item_type TEXT)');
-        $db->query("INSERT INTO play_history VALUES (1, 'missing', 'Audio'), (2, '123', 'Audio')");
+        $db->query("CREATE TABLE play_history (id INTEGER PRIMARY KEY, server_id TEXT NOT NULL DEFAULT 'jellyfin-primary', item_id TEXT, item_type TEXT)");
+        $db->query("INSERT INTO play_history (id, item_id, item_type) VALUES (1, 'missing', 'Audio'), (2, '123', 'Audio')");
         $before = $db->select('*')->from('play_history')->fetchAll();
         $exclusions = new ThemePlaybackExclusions($database, 'test');
         $calls = [];

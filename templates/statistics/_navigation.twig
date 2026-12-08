@@ -1,4 +1,4 @@
 <nav class="statistics-view-nav" aria-label="{{ t('statistics.views') }}">
-    <a href="/statistics"{{ current_view == 'overview' ? ' aria-current="page"' : '' }}>{{ t('statistics.overview') }}</a>
-    <a href="/statistics/recap"{{ current_view == 'recap' ? ' aria-current="page"' : '' }}>{{ t('statistics.monthly_recap') }}</a>
+    <a href="{{ jellyfin_page_urls.statistics|default('/statistics') }}"{{ current_view == 'overview' ? ' aria-current="page"' : '' }}>{{ t('statistics.overview') }}</a>
+    <a href="{{ jellyfin_page_urls.recap|default('/statistics/recap') }}"{{ current_view == 'recap' ? ' aria-current="page"' : '' }}>{{ t('statistics.monthly_recap') }}</a>
 </nav>

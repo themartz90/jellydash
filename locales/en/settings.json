@@ -896,5 +896,130 @@
     "key": "settings.jellyfin_api_environment_unavailable",
     "params": {},
     "text": "No usable environment connection is available."
+  },
+  {
+    "key": "settings.servers_title",
+    "params": {},
+    "text": "Jellyfin servers"
+  },
+  {
+    "key": "settings.servers_intro",
+    "params": {},
+    "text": "Manage the Jellyfin servers connected to this dashboard."
+  },
+  {
+    "key": "settings.server_enabled",
+    "params": {},
+    "text": "Enabled"
+  },
+  {
+    "key": "settings.server_disabled",
+    "params": {},
+    "text": "Disabled"
+  },
+  {
+    "key": "settings.server_edit",
+    "params": {},
+    "text": "Edit"
+  },
+  {
+    "key": "settings.server_add",
+    "params": {},
+    "text": "Add server"
+  },
+  {
+    "key": "settings.server_audience",
+    "params": {},
+    "text": "Everyone who can view this dashboard can see activity from connected servers."
+  },
+  {
+    "key": "settings.server_name",
+    "params": {},
+    "text": "Server name"
+  },
+  {
+    "key": "settings.server_name_help",
+    "params": {},
+    "text": "You can change this name after testing the connection."
+  },
+  {
+    "key": "settings.server_key_help",
+    "params": {},
+    "text": "Create an API key in Jellyfin under Dashboard > API Keys. Saved keys are stored in the Jellydash database."
+  },
+  {
+    "key": "settings.server_select",
+    "params": {},
+    "text": "Server"
+  },
+  {
+    "key": "settings.server_all",
+    "params": {},
+    "text": "All servers"
+  },
+  {
+    "key": "settings.server_loading",
+    "params": {},
+    "text": "Loading servers…"
+  },
+  {
+    "key": "settings.server_empty",
+    "params": {},
+    "text": "No additional servers have been added."
+  },
+  {
+    "key": "settings.server_load_error",
+    "params": {},
+    "text": "Could not load servers. Try again."
+  },
+  {
+    "key": "settings.server_disable",
+    "params": {},
+    "text": "Disable"
+  },
+  {
+    "key": "settings.server_disable_confirm",
+    "params": {},
+    "text": "Disable this server? Collection stops, but its history stays saved."
+  },
+  {
+    "key": "settings.server_edit_title",
+    "params": {},
+    "text": "Edit server"
+  },
+  {
+    "key": "settings.server_cancel",
+    "params": {},
+    "text": "Cancel"
+  },
+  {
+    "key": "settings.jellyfin_api_invalid_name",
+    "params": {},
+    "text": "Enter a server name of up to 80 characters."
+  },
+  {
+    "key": "settings.jellyfin_api_unknown_server",
+    "params": {},
+    "text": "This server no longer exists. Refresh and try again."
+  },
+  {
+    "key": "settings.jellyfin_api_primary_identity_unavailable",
+    "params": {},
+    "text": "Could not verify the primary Jellyfin server. Check its connection and try again."
+  },
+  {
+    "key": "settings.jellyfin_api_duplicate_server",
+    "params": {},
+    "text": "This Jellyfin server is already connected."
+  },
+  {
+    "key": "settings.server_key_edit_help",
+    "params": {},
+    "text": "Leave blank to keep the saved key. Enter it again if you change the server URL or turn off TLS verification."
+  },
+  {
+    "key": "settings.server_reported_name",
+    "params": {},
+    "text": "Jellyfin server"
   }
 ]

@@ -750,5 +750,71 @@
     "key": "playback.recent_load_error",
     "params": {},
     "text": "Could not load recently added media."
+  },
+  {
+    "key": "playback.multi_primary",
+    "params": {},
+    "text": "Primary server"
+  },
+  {
+    "key": "playback.multi_checking",
+    "params": {},
+    "text": "Checking servers…"
+  },
+  {
+    "key": "playback.multi_idle",
+    "params": {},
+    "text": "No active sessions"
+  },
+  {
+    "key": "playback.multi_active",
+    "params": {},
+    "text": "Playing"
+  },
+  {
+    "key": "playback.multi_offline",
+    "params": {},
+    "text": "Unavailable"
+  },
+  {
+    "key": "playback.multi_updated",
+    "params": {
+      "time": "text"
+    },
+    "text": "Updated {time}"
+  },
+  {
+    "key": "playback.multi_summary",
+    "params": {
+      "streams": "number",
+      "users": "number",
+      "reported": "number",
+      "total": "number"
+    },
+    "text": "Streams: {streams} · Viewers: {users} · Servers reporting: {reported} of {total}"
+  },
+  {
+    "key": "playback.multi_no_reports",
+    "params": {},
+    "text": "No servers are reporting."
+  },
+  {
+    "key": "playback.multi_paused",
+    "params": {},
+    "text": "Display paused while details are open."
+  },
+  {
+    "key": "playback.multi_offline_last",
+    "params": {
+      "time": "text"
+    },
+    "text": "Unavailable · Last observed {time}"
+  },
+  {
+    "key": "playback.multi_stale",
+    "params": {
+      "time": "text"
+    },
+    "text": "Last observed {time}"
   }
 ]

@@ -3,6 +3,8 @@
 declare(strict_types=1);
 
 use Mk\Framework\Jellyfin\JellyfinClient;
+use Mk\Framework\Jellyfin\JellyfinConnection;
+use Mk\Framework\Jellyfin\JellyfinConnectionException;
 use Mk\Framework\Jellyseerr\JellyfinRequestLink;
 use PHPUnit\Framework\TestCase;
 
@@ -71,5 +73,30 @@ final class SeerrJellyfinLinkTest extends TestCase
         }
         $item['MediaSources'][0]['MediaStreams'][0]['Width'] = 1920;
         self::assertNull($resolver->verifiedLink($binding));
+    }
+
+    public function testRequestLinkStaysBoundToTheOriginalServer(): void
+    {
+        $paths = [];
+        $client = new JellyfinClient(
+            requester: static function (string $path) use (&$paths): array {
+                $paths[] = $path;
+                return ['Id' => self::OTHER];
+            },
+            connection: new JellyfinConnection('database', 'https://original.test', 'fixture', true, 1, 'scope', self::SERVER),
+        );
+        $resolver = new JellyfinRequestLink($client, 'https://watch.test');
+        $binding = ['item' => self::ITEM, 'server' => self::OTHER, 'type' => 'Movie',
+            'tmdb' => 567, 'tvdb' => null, 'is4k' => false, 'seasons' => []];
+        self::assertNull($resolver->verifiedLink($binding));
+        self::assertSame([], $paths);
+        $binding['server'] = self::SERVER;
+        try {
+            $resolver->verifiedLink($binding);
+            self::fail('A different upstream returned a link.');
+        } catch (JellyfinConnectionException $error) {
+            self::assertSame('different_server', $error->reason);
+        }
+        self::assertSame(['/System/Info'], $paths);
     }
 }

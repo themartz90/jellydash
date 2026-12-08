@@ -13,6 +13,8 @@ Jellydash also skips new background collection and history imports for that user
 
 Open **Settings > Exclusions > Monitoring** to select users that Jellydash has already seen. You can enter additional usernames in the comma-separated field. Saving an empty selection overrides an `IGNORE_USERS` value from the environment, so the Settings page remains the active source after you save it.
 
+With several Jellyfin servers, **Settings > Exclusions** shows the original server's rules. For another server, choose **Exclusions** beside its name in **Settings > Jellyfin servers**. You can exclude users from monitoring, mute alerts for users or libraries, and exclude libraries from rankings there. A username on one server can have different rules on another.
+
 For an initial environment-based setup, use a comma-separated list:
 
 ```env

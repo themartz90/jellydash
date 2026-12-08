@@ -65,9 +65,11 @@ final class JellyfinRequestLink
     public function verifiedLink(array $binding): ?string
     {
         $base = JellyfinLinks::validatedBaseUrl($this->linkBase);
-        if ($base === null) {
+        $boundServer = $this->client->boundServerId();
+        if ($base === null || ($boundServer !== null && $binding['server'] !== $boundServer)) {
             return null;
         }
+        $this->client->verifyBoundIdentity();
         $items = $this->items(['Ids' => $binding['item'], 'IncludeItemTypes' => $binding['type']], 2);
         $item = $items[0] ?? null;
         if (count($items) !== 1 || $item === null || !self::isItem($item, $binding['type'], $binding['server'])

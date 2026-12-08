@@ -7,18 +7,29 @@ namespace Mk\Framework\Pages;
 use Mk\Framework\Controller;
 use Mk\Framework\I18n\LocalizedImageUrl;
 use Mk\Framework\Jellyfin\HistoryFilters;
+use Mk\Framework\Jellyfin\JellyfinConnectionException;
 use Mk\Framework\Jellyfin\JellyfinUserAvatars;
 use Mk\Framework\Jellyfin\PlaybackReportingParser;
 use Mk\Framework\Jellyfin\PlaybackStatisticsService;
 use Mk\Framework\Jellyfin\PlayHistoryRepository;
+use Mk\Framework\JellyfinReadWeb;
 use Mk\Framework\Main;
 
 final class HistoryController extends Controller
 {
+    private ?JellyfinReadWeb $server = null;
+
     public function handle(): void
     {
+        try {
+            $this->server = JellyfinReadWeb::resolve($_GET);
+        } catch (JellyfinConnectionException) {
+            http_response_code(404);
+            $this->render('_404');
+            return;
+        }
         $filters = $this->filters();
-        $repository = new PlayHistoryRepository();
+        $repository = $this->server->source?->history() ?? new PlayHistoryRepository();
         $aggregate = $repository->historyAggregate($filters);
         $totalFiltered = $aggregate['plays'];
         $page = $this->currentPage($totalFiltered, $filters->limit);
@@ -78,7 +89,7 @@ final class HistoryController extends Controller
                 'media_clear_url' => $this->mediaClearUrl($filters),
                 'metadata_scopes' => $this->metadataScopes($filters),
             ],
-        ]);
+        ] + $this->server->viewData($this->view->translator(), '/history'));
     }
 
     private function filters(): HistoryFilters
@@ -119,7 +130,7 @@ final class HistoryController extends Controller
             $query['p'] = (string) $page;
         }
 
-        return '/history' . ($query === [] ? '' : '?' . http_build_query($query));
+        return $this->sourcePath('/history' . ($query === [] ? '' : '?' . http_build_query($query)));
     }
 
     private function mediaClearUrl(HistoryFilters $filters): string
@@ -133,7 +144,7 @@ final class HistoryController extends Controller
             $query['media_library'],
         );
 
-        return '/history' . ($query === [] ? '' : '?' . http_build_query($query));
+        return $this->sourcePath('/history' . ($query === [] ? '' : '?' . http_build_query($query)));
     }
 
     /** @return list<array{key: string, label: string, label_key: string, values: list<string>, clear_url: string}> */
@@ -149,7 +160,7 @@ final class HistoryController extends Controller
             $scopes[] = [
                 'key' => $key, 'label' => $label, 'values' => $values,
                 'label_key' => 'history.scope_' . $key,
-                'clear_url' => '/history' . ($query === [] ? '' : '?' . http_build_query($query)),
+                'clear_url' => $this->sourcePath('/history' . ($query === [] ? '' : '?' . http_build_query($query))),
             ];
         }
 
@@ -195,7 +206,7 @@ final class HistoryController extends Controller
      */
     private function groups(array $rows): array
     {
-        $avatars = new JellyfinUserAvatars();
+        $avatars = new JellyfinUserAvatars($this->server?->source);
         $groups = [];
         $today = (new \DateTimeImmutable('today'))->format('Y-m-d');
         $yesterday = (new \DateTimeImmutable('yesterday'))->format('Y-m-d');
@@ -392,7 +403,12 @@ final class HistoryController extends Controller
             $url .= '&kind=series';
         }
 
-        return 'url("' . $url . '"), ' . $gradient;
+        return 'url("' . $this->sourcePath($url) . '"), ' . $gradient;
+    }
+
+    private function sourcePath(string $path): string
+    {
+        return $this->server?->path($path) ?? $path;
     }
 
     private function posterGradient(string $seed): string

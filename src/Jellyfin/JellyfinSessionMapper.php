@@ -22,7 +22,13 @@ final class JellyfinSessionMapper
         'radial-gradient(130% 120% at 24% 16%, #69411f 0%, #2d1c16 54%, #100b0c 100%)',
     ];
 
-    public function __construct(private string $baseUrl = '', private ?string $storageScope = null)
+    public function __construct(
+        private string $baseUrl = '',
+        private ?string $storageScope = null,
+        private string $serverId = JellyfinConnection::PRIMARY_ID,
+        private readonly ?string $browserBaseUrl = null,
+        private readonly ?string $boundServerId = null,
+    )
     {
         $this->baseUrl = rtrim($baseUrl, '/');
     }
@@ -136,6 +142,7 @@ final class JellyfinSessionMapper
             'itemId' => $itemId,
             'itemType' => $type,
             'itemName' => $itemName,
+            'jellyfinUrl' => $isLive ? '' : $this->itemDetails($itemId, $item['ServerId'] ?? null, $session['ServerId'] ?? null),
             'seriesName' => $seriesName !== '' ? $seriesName : null,
             'seasonEp' => $type === 'Episode' ? $this->seasonEpisodeLabel($item) : null,
             'library' => $this->libraryLabel($type),
@@ -252,6 +259,28 @@ final class JellyfinSessionMapper
         return is_string($value) && preg_match('/^[A-Za-z0-9_-]{1,64}$/D', $value) === 1;
     }
 
+    private function itemDetails(string $itemId, mixed $itemServer, mixed $sessionServer): string
+    {
+        $server = '';
+        $expected = $this->boundServerId;
+        foreach ([$itemServer, $sessionServer] as $observed) {
+            if ($observed === null || $observed === '') {
+                continue;
+            }
+            if (!is_string($observed) || preg_match('/^[A-Za-z0-9_-]{1,128}$/D', $observed) !== 1) {
+                return '';
+            }
+            $canonical = ThemePlaybackExclusions::canonicalItemId($observed);
+            if ($expected !== null && $canonical !== $expected) {
+                return '';
+            }
+            $expected = $canonical;
+            $server = $server !== '' ? $server : $observed;
+        }
+
+        return JellyfinLinks::itemDetails($this->browserBaseUrl, $itemId, $server !== '' ? $server : ($expected ?? '')) ?? '';
+    }
+
     private function validArtworkTag(mixed $value): bool
     {
         return is_string($value) && preg_match('/^[A-Za-z0-9._-]{1,255}$/D', $value) === 1;
@@ -345,7 +374,8 @@ final class JellyfinSessionMapper
             return $fallback;
         }
 
-        return 'url("/api/image.php?item=' . rawurlencode($imageId) . '&type=Primary&maxWidth=1280"), ' . $fallback;
+        $url = JellyfinLinks::scopedPath('/api/image.php?item=' . rawurlencode($imageId) . '&type=Primary&maxWidth=1280', $this->serverId);
+        return 'url("' . $url . '"), ' . $fallback;
     }
 
     private function utcTimestamp(string $isoDate): int
@@ -759,7 +789,8 @@ final class JellyfinSessionMapper
             return $fallback;
         }
 
-        return 'url("/api/image.php?item=' . rawurlencode($itemId) . '&type=Backdrop&maxWidth=1280"), ' . $fallback;
+        $url = JellyfinLinks::scopedPath('/api/image.php?item=' . rawurlencode($itemId) . '&type=Backdrop&maxWidth=1280', $this->serverId);
+        return 'url("' . $url . '"), ' . $fallback;
     }
 
     /**
@@ -833,7 +864,7 @@ final class JellyfinSessionMapper
             return '';
         }
 
-        return JellyfinUserAvatars::proxyUrl($userId, $imageTag) ?? '';
+        return JellyfinLinks::scopedPath(JellyfinUserAvatars::proxyUrl($userId, $imageTag) ?? '', $this->serverId);
     }
 
     private function initials(string $name): string

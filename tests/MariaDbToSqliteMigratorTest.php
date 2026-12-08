@@ -6,8 +6,11 @@ use Mk\Framework\Config;
 use Mk\Framework\Database;
 use Mk\Framework\DatabasePlatform;
 use Mk\Framework\DatabaseSchemaInitializer;
+use Mk\Framework\Jellyfin\JellyfinConnection;
 use Mk\Framework\Jellyfin\JellyfinConnectionRepository;
 use Mk\Framework\Jellyfin\JellyfinConnectionService;
+use Mk\Framework\Jellyfin\MonitoringExclusions;
+use Mk\Framework\Jellyfin\PlayHistoryRepository;
 use Mk\Framework\Migration\MariaDbToSqliteMigrator;
 use PHPUnit\Framework\TestCase;
 
@@ -85,6 +88,45 @@ final class MariaDbToSqliteMigratorTest extends TestCase
             self::assertSame($saved->storageScope, $migrated->storageScope);
             self::assertSame($saved->boundServerId, $migrated->boundServerId);
             self::assertSame('migration-fixture-key', $migrated->apiKey());
+        } finally {
+            $destination->getDibi()->disconnect();
+        }
+    }
+
+    public function testMigratesRegisteredServersAndCollidingHistoryWithoutRetargetingRows(): void
+    {
+        $source = new JellyfinConnectionService(
+            new JellyfinConnectionRepository($this->source),
+            static fn (JellyfinConnection $connection): array => $connection->id === JellyfinConnection::PRIMARY_ID
+                ? ['serverId' => 'original-migration-fixture', 'serverName' => 'Main collection']
+                : ['serverId' => 'secondary-migration-fixture', 'serverName' => 'Unused remote label'],
+        );
+        $source->save('https://primary.example.test', 'fixture-original-key', true, 0);
+        $secondary = $source->saveSecondary(null, 'Second', 'https://other.example.test', 'fixture-second-key', true, 0);
+        $history = new PlayHistoryRepository($this->source, new MonitoringExclusions([]));
+        $otherHistory = new PlayHistoryRepository($this->source, connection: $secondary);
+        $row = [
+            'session_key' => 'same-session', 'item_id' => 'same-item', 'item_type' => 'Movie',
+            'play_method' => 'DirectPlay', 'started_at' => '2026-01-02 00:00:00', 'updated_at' => '2026-01-02 00:40:00',
+        ];
+        self::assertSame(1, $history->importNativeHistoricalPlays([$row])['inserted']);
+        self::assertSame(1, $otherHistory->importNativeHistoricalPlays([$row])['inserted']);
+        $counts = (new MariaDbToSqliteMigrator($this->source))->migrate($this->destinationPath);
+        self::assertSame(1, $counts['jellyfin_secondary_connections']);
+        self::assertSame(2, $counts['play_history']);
+        $destination = Database::sqlite($this->destinationPath);
+        try {
+            $registry = new JellyfinConnectionService(new JellyfinConnectionRepository($destination));
+            self::assertSame('Main collection', $registry->resolve()->name);
+            $migrated = $registry->find($secondary->id);
+            self::assertNotNull($migrated);
+            self::assertSame('Second', $migrated->name);
+            self::assertSame('fixture-second-key', $migrated->apiKey());
+            self::assertSame($secondary->storageScope, $migrated->storageScope);
+            $rows = $destination->getDibi()->select('id, server_id, notified')->from('play_history')->orderBy('id')->fetchAll();
+            self::assertSame([1, 2], array_map('intval', array_column($rows, 'id')));
+            self::assertSame([JellyfinConnection::PRIMARY_ID, $migrated->id], array_column($rows, 'server_id'));
+            self::assertSame([1, 1], array_map('intval', array_column($rows, 'notified')));
         } finally {
             $destination->getDibi()->disconnect();
         }

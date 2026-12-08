@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use Mk\Framework\Jellyfin\ServerActivityCache;
+use Mk\Framework\Jellyfin\JellyfinConnection;
 use Mk\Framework\Jellyfin\ServerActivityClient;
 use Mk\Framework\Jellyfin\ServerActivityException;
 use Mk\Framework\Jellyfin\ServerActivityFilters;
@@ -12,6 +13,29 @@ use PHPUnit\Framework\TestCase;
 final class ServerActivityServiceTest extends TestCase
 {
     private const NOW = 1791374430;
+
+    public function testServerActivityReadsOnlyTheBoundSource(): void
+    {
+        $paths = [];
+        $remote = 'home';
+        $request = static function (string $path) use (&$paths, &$remote): array {
+            $paths[] = $path;
+            return ['Id' => $remote];
+        };
+        $connection = new JellyfinConnection('database', 'https://cabin.example.test', 'fixture-key', true,
+            1, 'fixture-scope', 'cabin', 'https://watch.example.test', id: str_repeat('a', 32));
+        $client = new ServerActivityClient(requester: $request, connection: $connection);
+        try {
+            $client->get('/ScheduledTasks');
+            self::fail('A different server supplied task data.');
+        } catch (ServerActivityException) {
+            self::assertSame(['/System/Info/Public'], $paths);
+        }
+        $remote = 'cabin';
+        $client->get('/ScheduledTasks');
+        self::assertSame(['/System/Info/Public', '/System/Info/Public', '/ScheduledTasks'], $paths);
+        self::assertSame('https://watch.example.test/web/', $client->dashboardUrl());
+    }
 
     public function testTaskWindowsAndMissingProgressRemainTruthful(): void
     {

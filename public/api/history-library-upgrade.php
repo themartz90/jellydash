@@ -7,6 +7,7 @@ use Mk\Framework\Authorization;
 use Mk\Framework\Config;
 use Mk\Framework\Csrf;
 use Mk\Framework\Jellyfin\HistoryLibraryBackfillService;
+use Mk\Framework\Jellyfin\JellyfinConnection;
 use Mk\Framework\Log;
 
 define('ROOT_DIR', dirname(__DIR__, 2));
@@ -39,6 +40,11 @@ if ($method === 'POST' && !Csrf::validateHeader()) {
 if (!(new Authorization())->can(Authorization::CAPABILITY_MANAGE_GLOBAL)) {
     http_response_code(403);
     echo json_encode(['error' => 'Forbidden.'], JSON_THROW_ON_ERROR);
+    exit;
+}
+if ((isset($_GET['server']) && $_GET['server'] !== JellyfinConnection::PRIMARY_ID)
+    || (isset($_POST['server']) && $_POST['server'] !== JellyfinConnection::PRIMARY_ID)) {
+    http_response_code(404);
     exit;
 }
 

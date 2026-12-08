@@ -268,7 +268,7 @@
     }
 
     async function loadLibraries() {
-        const response = await boundedFetch('/api/libraries.php');
+        const response = await boundedFetch(root.dataset.apiUrl || '/api/libraries.php');
 
         if (!response.ok) {
             const error = new Error('Libraries request failed with HTTP ' + response.status);

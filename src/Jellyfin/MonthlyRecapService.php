@@ -17,6 +17,7 @@ final class MonthlyRecapService
         private ?PlayHistoryRepository $repository = null,
         private ?JellyfinClient $client = null,
         private ?JellyfinUserAvatars $avatars = null,
+        private readonly ?JellyfinReadContext $source = null,
     ) {
     }
 
@@ -34,7 +35,7 @@ final class MonthlyRecapService
         $defaultMonth = $currentMonth->modify('-1 month');
         $start = $this->validCompletedMonth($month, $currentMonth) ?? $defaultMonth;
         $end = $start->modify('+1 month');
-        $repository = $this->repository ?? new PlayHistoryRepository();
+        $repository = $this->source?->history() ?? $this->repository ?? new PlayHistoryRepository();
 
         // Fetch the whole month before applying a viewer filter. This keeps the
         // available viewer choices stable while switching between accounts.
@@ -92,7 +93,7 @@ final class MonthlyRecapService
             throw new \InvalidArgumentException('Choose a valid page.');
         }
 
-        $repository = $this->repository ?? new PlayHistoryRepository();
+        $repository = $this->source?->history() ?? $this->repository ?? new PlayHistoryRepository();
         $viewer = $viewer ?? '';
         $dayStart = $start->setDate((int) $start->format('Y'), (int) $start->format('m'), $dayNumber);
         $filters = new HistoryFilters(
@@ -411,7 +412,7 @@ final class MonthlyRecapService
 
     private function avatars(): JellyfinUserAvatars
     {
-        return $this->avatars ??= new JellyfinUserAvatars();
+        return $this->avatars ??= new JellyfinUserAvatars($this->source);
     }
 
     private function initials(string $name): string
@@ -466,7 +467,8 @@ final class MonthlyRecapService
         $lookupFailed = false;
         if ($unresolved !== []) {
             try {
-                foreach (($this->client ?? new JellyfinClient())->itemImportMeta(array_values($unresolved)) as $itemId => $itemMeta) {
+                $client = $this->source?->verifiedClient() ?? $this->client ?? new JellyfinClient();
+                foreach ($client->verifiedRead()->itemImportMeta(array_values($unresolved)) as $itemId => $itemMeta) {
                     $meta[$this->normalizedItemId((string) $itemId)] = $itemMeta;
                 }
             } catch (\Throwable) {
@@ -496,6 +498,10 @@ final class MonthlyRecapService
     /** @return list<string> */
     private function excludedLibraries(): array
     {
+        if ($this->source?->isSecondary() === true) {
+            return array_map(mb_strtolower(...), $this->source->history()->secondaryExclusions()['ranking_libraries']);
+        }
+
         $raw = AppSettings::get('trending_exclude_libraries')
             ?? (string) Config::get('TRENDING_EXCLUDE_LIBRARIES', '');
 
@@ -611,7 +617,10 @@ final class MonthlyRecapService
         }
         $url = '/api/image.php?item=' . rawurlencode($itemId) . '&type=Primary&maxWidth=320&retained=1';
 
-        return $series ? $url . '&kind=series' : $url;
+        if ($series) {
+            $url .= '&kind=series';
+        }
+        return $this->source?->path($url) ?? $url;
     }
 
     private function duration(int $seconds): string

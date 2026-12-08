@@ -31,6 +31,7 @@ Opening the dashboard does not mark a background worker healthy. The checks
 come from `history:poll`, `seerr:poll`, and `libraries:warm` in
 `bin/console.php`. Docker starts these workers by default. If you schedule
 them yourself, keep the interval settings consistent with that schedule.
+With several Jellyfin servers, Docker uses `history:watch` to poll each active server independently. For a cron job, `history:poll` still runs one pass and exits. The Jellyfin collection and library checks in this panel describe the original server. Now Playing shows which servers answered its most recent live checks.
 `POLLER_ENABLED=false` disables the built-in Docker loops; recorded checks
 from an external schedule can still appear.
 

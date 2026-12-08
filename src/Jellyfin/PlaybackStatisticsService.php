@@ -23,6 +23,7 @@ final class PlaybackStatisticsService
         private ?PlayHistoryRepository $repository = null,
         private ?JellyfinClient $client = null,
         private ?StatisticsPayloadCache $payloadCache = null,
+        private readonly ?JellyfinReadContext $source = null,
     ) {
     }
 
@@ -40,7 +41,8 @@ final class PlaybackStatisticsService
         $range = StatisticsPeriod::normalizeRange($range);
         $now ??= new \DateTimeImmutable('now');
 
-        return ($this->payloadCache ?? new StatisticsPayloadCache())->remember(
+        $cacheDirectory = $this->source === null ? null : CACHE_DIR . '/statistics/' . $this->source->cacheKey();
+        return ($this->payloadCache ?? new StatisticsPayloadCache($cacheDirectory))->remember(
             $range,
             $now,
             $this->cacheContextFingerprint(),
@@ -55,7 +57,7 @@ final class PlaybackStatisticsService
     {
         $range = array_key_exists($range, self::RANGES) ? $range : 'week';
         $now ??= new \DateTimeImmutable('now');
-        $repository = $this->repository ?? new PlayHistoryRepository();
+        $repository = $this->source?->history() ?? $this->repository ?? new PlayHistoryRepository();
         $periodStart = StatisticsPeriod::currentStart($range, $now);
         $periodEnd = $periodStart === null ? null : $now->setTime(0, 0)->modify('+1 day');
         $rows = $repository->statisticsRowsForPeriod($periodStart, $periodEnd);
@@ -446,12 +448,11 @@ final class PlaybackStatisticsService
             return $rows;
         }
 
-        $client = $this->client ?? new JellyfinClient();
-
         return $this->withoutExcludedLibraryRows(
             $rows,
             $excluded,
-            static fn (array $itemIds): array => $client->itemImportMeta($itemIds),
+            fn (array $itemIds): array => ($this->source?->verifiedClient() ?? $this->client ?? new JellyfinClient())
+                ->verifiedRead()->itemImportMeta($itemIds),
         );
     }
 
@@ -554,6 +555,10 @@ final class PlaybackStatisticsService
      */
     private function excludedLibraries(): array
     {
+        if ($this->source?->isSecondary() === true) {
+            return array_map(mb_strtolower(...), $this->source->history()->secondaryExclusions()['ranking_libraries']);
+        }
+
         // Settings-page value wins; a never-saved setting falls back to the
         // legacy TRENDING_EXCLUDE_LIBRARIES env var.
         $raw = AppSettings::get('trending_exclude_libraries')
@@ -567,16 +572,19 @@ final class PlaybackStatisticsService
 
     private function cacheContextFingerprint(): string
     {
-        $repository = $this->repository ?? new PlayHistoryRepository();
-
-        return hash('sha256', json_encode([
+        $repository = $this->source?->history() ?? $this->repository ?? new PlayHistoryRepository();
+        $context = [
             'timezone' => date_default_timezone_get(),
             'minimumViewingSeconds' => MinimumViewingTime::seconds(),
             'excludedLibraries' => $this->excludedLibraries(),
-            'excludedUsers' => (new MonitoringExclusions())->fingerprint(),
+            'excludedUsers' => $repository->exclusions()->fingerprint(),
             'themeClassificationContext' => $repository->themePlaybackExclusions()->fingerprint(),
             'movieReplacements' => $repository->movieReplacements()->fingerprint(),
-        ], JSON_THROW_ON_ERROR));
+        ];
+        if ($this->source !== null) {
+            $context['connectionRevision'] = $this->source->connection->revision;
+        }
+        return hash('sha256', json_encode($context, JSON_THROW_ON_ERROR));
     }
 
     private function poster(string $itemId, bool $isEpisode): string
@@ -592,7 +600,7 @@ final class PlaybackStatisticsService
             $url .= '&kind=series';
         }
 
-        return 'url("' . $url . '"), ' . $gradient;
+        return 'url("' . ($this->source?->path($url) ?? $url) . '"), ' . $gradient;
     }
 
     /**
@@ -679,7 +687,8 @@ final class PlaybackStatisticsService
             $query['end'] = $end->format('Y-m-d');
         }
 
-        return '/history?' . http_build_query($query, '', '&', PHP_QUERY_RFC3986);
+        $path = '/history?' . http_build_query($query, '', '&', PHP_QUERY_RFC3986);
+        return $this->source?->path($path) ?? $path;
     }
 
     /**
@@ -737,10 +746,11 @@ final class PlaybackStatisticsService
     {
         $ranges = [];
         foreach (self::RANGES as $key => $range) {
+            $path = '/statistics?range=' . $key;
             $ranges[] = [
                 'key' => $key,
                 'label' => (string) $range['label'],
-                'href' => '/statistics?range=' . $key,
+                'href' => $this->source?->path($path) ?? $path,
                 'active' => $key === $active,
             ];
         }
@@ -1432,7 +1442,7 @@ final class PlaybackStatisticsService
 
     private function avatars(): JellyfinUserAvatars
     {
-        return $this->avatars ??= new JellyfinUserAvatars();
+        return $this->avatars ??= new JellyfinUserAvatars($this->source);
     }
 
     private function initials(string $name): string

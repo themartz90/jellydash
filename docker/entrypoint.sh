@@ -83,7 +83,7 @@ if [ "$workers_enabled" = "1" ]; then
     # the dashboard open.
     (
         while true; do
-            gosu www-data php /var/www/html/bin/console.php history:poll || true
+            gosu www-data php /var/www/html/bin/console.php history:watch || true
             sleep "${POLL_INTERVAL}"
         done
     ) &

@@ -31,9 +31,12 @@
     {% for href in module_styles %}
         <link rel="stylesheet" href="{{ href }}">
     {% endfor %}
+    {% if server_navigation is defined %}<link rel="stylesheet" href="/assets/css/jellyfin-servers.css?v={{ asset_revision }}">{% endif %}
     {% block page_styles %}{% endblock %}
 </head>
-<body>
+<body data-multi-server-navigation="{{ multi_server_navigation_enabled|default(false) ? 'true' : 'false' }}"
+      data-jellyfin-server-id="{{ jellyfin_server_id|default(now_playing_server_id|default('')) }}"
+      data-jellyfin-known-servers="{{ navigation_servers|default([])|json_encode|e('html_attr') }}">
 <div class="app-shell">
     <header class="mobile-topbar">
         <button class="nav-toggle" type="button" aria-label="{{ t('navigation.open_menu') }}" aria-controls="dashboard-sidebar" aria-expanded="false" data-nav-toggle>
@@ -129,6 +132,7 @@
 <script src="/assets/js/pwa.js?v={{ asset_revision }}"></script>
 <script src="/assets/js/push.js?v={{ asset_revision }}"></script>
 <script src="/assets/js/nav.js?v={{ asset_revision }}"></script>
+{% if multi_server_navigation_enabled|default(false) %}<script src="/assets/js/server-navigation.js?v={{ asset_revision }}"></script>{% endif %}
 <script src="/assets/js/dashboard-scroll.js?v=20260910-scroll-restore"></script>
 <script src="/assets/js/server-stats.js?v={{ asset_revision }}"></script>
 <script src="/assets/js/nav-count.js?v={{ asset_revision }}"></script>

@@ -1,0 +1,67 @@
+.jellyfin-servers-workspace { display: grid; gap: 18px; }
+.jellyfin-server-list { list-style: none; margin: 16px 0; padding: 0; }
+.jellyfin-server-row { display: flex; gap: 12px; align-items: center; padding: 12px 0; border-top: 1px solid var(--color-border); }
+.jellyfin-server-row > div { min-width: 0; flex: 1; }
+.jellyfin-server-row strong, .jellyfin-server-row small { display: block; overflow-wrap: anywhere; }
+.jellyfin-server-row small, .jellyfin-server-state { color: var(--color-muted); font-size: .8rem; }
+.jellyfin-add-fields { min-width: 0; padding: 0; border: 0; margin: 0; }
+.jellyfin-server-selector { display: grid; gap: 6px; margin: 14px 0; font-size: .8rem; }
+.jellyfin-server-selector > span { color: var(--color-muted); }
+.jellyfin-server-selector details { position: relative; min-width: 0; }
+.jellyfin-server-selector summary { display: flex; justify-content: space-between; gap: 8px; padding: 9px; color: var(--color-text); border: 1px solid var(--color-border); border-radius: 9px; background: var(--color-card); cursor: pointer; overflow-wrap: anywhere; }
+.jellyfin-server-selector summary::after { content: "▾"; }
+.jellyfin-server-selector summary:focus-visible, .jellyfin-server-options a:focus-visible { outline: 2px solid #c3b2ff; outline-offset: 2px; }
+.jellyfin-server-options { display: grid; gap: 2px; margin-top: 4px; padding: 4px; border: 1px solid var(--color-border); border-radius: 9px; background: var(--color-card); }
+.jellyfin-server-options a { padding: 9px; color: var(--color-text); border-radius: 6px; text-decoration: none; overflow-wrap: anywhere; }
+.jellyfin-server-options a:hover, .jellyfin-server-options a[aria-current="page"] { background: rgba(124, 92, 255, .18); }
+@media (max-width: 390px) { .jellyfin-server-row { flex-wrap: wrap; } .jellyfin-server-row > div { flex-basis: 100%; } }
+
+@media (max-width: 900px) {
+    .dashboard-sidebar .jellyfin-server-selector {
+        grid-template-columns: auto minmax(0, 1fr);
+        align-items: center;
+        gap: 12px;
+        margin: 0;
+    }
+    .dashboard-sidebar .jellyfin-server-selector summary { min-height: 44px; align-items: center; }
+    #jellyfin-server-current { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+    .dashboard-sidebar .jellyfin-server-options {
+        position: absolute;
+        z-index: 3;
+        right: 0;
+        width: min(230px, 72vw);
+        max-height: 54dvh;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        background: var(--color-sidebar);
+    }
+    .dashboard-sidebar .jellyfin-server-options a { display: flex; align-items: center; min-height: 44px; }
+}
+
+@media (max-width: 900px) and (max-height: 800px) {
+    .dashboard-sidebar:has(.jellyfin-server-selector) { width: min(356px, 94vw); padding: 8px 10px; gap: 3px 8px; }
+    .dashboard-sidebar:has(.jellyfin-server-selector) :is(.dashboard-nav, .sidebar-settings) {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 2px;
+    }
+    .dashboard-sidebar:has(.jellyfin-server-selector) .nav-section { grid-column: 1 / -1; }
+    .dashboard-sidebar:has(.jellyfin-server-selector) .nav-item { padding: 6px; gap: 6px; }
+}
+
+@media (max-width: 900px) and (min-width: 560px) and (max-height: 500px) {
+    .dashboard-sidebar:has(.jellyfin-server-selector) {
+        display: grid;
+        width: min(680px, 94vw);
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        align-content: space-between;
+        align-items: start;
+    }
+    .dashboard-sidebar:has(.jellyfin-server-selector) > .sidebar-spacer { display: none; }
+    .dashboard-sidebar:has(.jellyfin-server-selector) > .dashboard-nav { grid-column: 1; grid-row: 3 / span 4; }
+    .dashboard-sidebar:has(.jellyfin-server-selector) > :is(.server-card, .push-row, .sidebar-settings, .logout-form) { grid-column: 2; }
+}
+
+@media (min-width: 560px) and (max-width: 900px) and (max-height: 500px) {
+    .dashboard-sidebar > .jellyfin-server-selector { grid-column: 1; grid-row: 2; }
+}

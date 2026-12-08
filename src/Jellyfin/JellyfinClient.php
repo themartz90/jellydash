@@ -13,6 +13,7 @@ final class JellyfinClient implements LibraryOverviewClient
     private string $token;
     private bool $verifySsl;
     private readonly ?JellyfinConnection $connection;
+    private bool $verifiedForRead = false;
     private readonly string $cacheContext;
     private static ?string $metadataCacheContext = null;
 
@@ -45,7 +46,7 @@ final class JellyfinClient implements LibraryOverviewClient
         $this->verifySsl = $verifySsl ?? $this->connection->verifyTls ?? Config::bool('JELLYFIN_VERIFY_SSL', true);
         $this->requester = $requester;
         $this->cacheContext = $requester !== null ? bin2hex(random_bytes(16)) : hash('sha256', serialize([
-            $this->baseUrl, $this->token, $this->verifySsl, $this->connection?->revision,
+            $this->baseUrl, $this->token, $this->verifySsl, $this->connection?->id, $this->connection?->revision,
         ]));
     }
 
@@ -68,18 +69,50 @@ final class JellyfinClient implements LibraryOverviewClient
         $sessions = array_values(array_filter($payload, 'is_array'));
         $expectedServer = $this->connection?->boundServerId;
         if ($expectedServer !== null) {
+            $identityObserved = false;
             foreach ($sessions as $session) {
                 $item = $session['NowPlayingItem'] ?? null;
                 $serverIds = [$session['ServerId'] ?? null, is_array($item) ? ($item['ServerId'] ?? null) : null];
                 foreach ($serverIds as $server) {
-                    if (is_string($server) && $server !== '' && ThemePlaybackExclusions::canonicalItemId($server) !== $expectedServer) {
-                        throw new JellyfinConnectionException('different_server');
+                    if (is_string($server) && $server !== '') {
+                        if (ThemePlaybackExclusions::canonicalItemId($server) !== $expectedServer) {
+                            throw new JellyfinConnectionException('different_server');
+                        }
+                        $identityObserved = true;
                     }
                 }
+            }
+            if (!$identityObserved) {
+                $this->verifyBoundIdentity();
             }
         }
 
         return $sessions;
+    }
+
+    public function verifyBoundIdentity(): void
+    {
+        $expectedServer = $this->connection?->boundServerId;
+        if ($expectedServer === null) {
+            return;
+        }
+        $info = $this->getJson('/System/Info', 4, 65536);
+        $server = is_array($info) ? ($info['Id'] ?? null) : null;
+        if (!is_string($server) || $server === '') {
+            throw new JellyfinConnectionException('invalid_server_identity');
+        }
+        if (ThemePlaybackExclusions::canonicalItemId($server) !== $expectedServer) {
+            throw new JellyfinConnectionException('different_server');
+        }
+    }
+
+    public function verifiedRead(): self
+    {
+        if (!$this->verifiedForRead) {
+            $this->verifyBoundIdentity();
+            $this->verifiedForRead = true;
+        }
+        return $this;
     }
 
     /**
@@ -153,6 +186,11 @@ final class JellyfinClient implements LibraryOverviewClient
     public function linkUrl(): ?string
     {
         return $this->connection === null ? JellyfinLinks::baseUrl($this->baseUrl) : $this->connection->browserBaseUrl();
+    }
+
+    public function boundServerId(): ?string
+    {
+        return $this->connection?->boundServerId;
     }
 
     /**

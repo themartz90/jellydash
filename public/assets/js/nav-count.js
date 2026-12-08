@@ -39,7 +39,9 @@
         const timer = window.setTimeout ? window.setTimeout(() => controller?.abort(), 8000) : null;
 
         try {
-        const response = await fetch('/api/now-playing.php', {
+        const serverId = document.body?.dataset?.jellyfinServerId || '';
+        const endpoint = '/api/now-playing.php' + (serverId ? '?server=' + encodeURIComponent(serverId) : '');
+        const response = await fetch(endpoint, {
             headers: { Accept: 'application/json' },
             cache: 'no-store',
             signal: controller?.signal,

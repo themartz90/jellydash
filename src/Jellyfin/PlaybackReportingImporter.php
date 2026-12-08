@@ -13,19 +13,20 @@ final class PlaybackReportingImporter
 {
     private PlaybackReportingParser $parser;
     private PlayHistoryRepository $repository;
-    private JellyfinClient $client;
-    private PlaybackReportingClient $plugin;
+    private ?JellyfinClient $client;
+    private ?PlaybackReportingClient $plugin;
 
     public function __construct(
         ?PlaybackReportingParser $parser = null,
         ?PlayHistoryRepository $repository = null,
         ?JellyfinClient $client = null,
         ?PlaybackReportingClient $plugin = null,
+        private readonly ?JellyfinReadContext $source = null,
     ) {
         $this->parser = $parser ?? new PlaybackReportingParser();
-        $this->repository = $repository ?? new PlayHistoryRepository();
-        $this->client = $client ?? new JellyfinClient();
-        $this->plugin = $plugin ?? new PlaybackReportingClient($this->client);
+        $this->repository = $source?->history() ?? $repository ?? new PlayHistoryRepository();
+        $this->client = $client;
+        $this->plugin = $plugin;
     }
 
     /**
@@ -85,7 +86,8 @@ final class PlaybackReportingImporter
      */
     public function importFromPlugin(bool $dryRun = false, ?callable $onProgress = null): array
     {
-        $boundary = $this->plugin->activityBoundary();
+        $plugin = $this->source === null && $this->plugin !== null ? $this->plugin : new PlaybackReportingClient($this->jellyfin());
+        $boundary = $plugin->activityBoundary();
         $total = $boundary['count'];
         $userNames = $this->userNames();
         $this->emitPreparing($onProgress, $total);
@@ -95,7 +97,7 @@ final class PlaybackReportingImporter
         $cursor = 0;
 
         while (true) {
-            $chunk = $this->plugin->activityPage($this->parser, $cursor, $boundary['lastRowId']);
+            $chunk = $plugin->activityPage($this->parser, $cursor, $boundary['lastRowId']);
             if ($chunk['fetched'] === 0) {
                 break;
             }
@@ -335,7 +337,7 @@ final class PlaybackReportingImporter
         if ($dryRun) {
             $result = $this->repository->importHistoricalPlays($enriched, true, $progress, $dryRunSeen);
         } else {
-            $result = $this->repository->importHistoricalPlays($enriched, false, $progress);
+            $result = $this->repository->withCurrentPlayback(fn (): array => $this->repository->importHistoricalPlays($enriched, false, $progress));
         }
 
         return [
@@ -491,7 +493,7 @@ final class PlaybackReportingImporter
         }
 
         try {
-            return $this->client->itemImportMeta(array_values($ids));
+            return $this->jellyfin()->itemImportMeta(array_values($ids));
         } catch (\Throwable) {
             return [];
         }
@@ -534,7 +536,7 @@ final class PlaybackReportingImporter
     private function refreshLibraryOverview(): void
     {
         try {
-            (new LibraryOverviewService())->refreshCache();
+            (new LibraryOverviewService(source: $this->source))->refreshCache();
         } catch (\Throwable) {
             // The background warmer will pick the new plays up on its next run.
         }
@@ -561,7 +563,7 @@ final class PlaybackReportingImporter
     private function userNames(): array
     {
         try {
-            $users = $this->client->users();
+            $users = $this->jellyfin()->users();
         } catch (\Throwable) {
             return [];
         }
@@ -576,6 +578,11 @@ final class PlaybackReportingImporter
         }
 
         return $map;
+    }
+
+    private function jellyfin(): JellyfinClient
+    {
+        return $this->source?->verifiedClient() ?? ($this->client ??= new JellyfinClient())->verifiedRead();
     }
 
     private function readablePath(string $path): string

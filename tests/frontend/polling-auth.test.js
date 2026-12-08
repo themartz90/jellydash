@@ -5,7 +5,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
 
-function fixture(script, status = 401, locale = null) {
+function fixture(script, status = 401, locale = null, serverId = '') {
     const documentListeners = {};
     const windowListeners = {};
     const intervals = [];
@@ -30,7 +30,10 @@ function fixture(script, status = 401, locale = null) {
     function lookup(selector) {
         if (selector.includes('manager') || selector.includes('editor') || selector.includes('dialog')) return null;
         if (selector === '[data-now-playing-root]' && script !== 'now-playing') return null;
-        if (!nodes.has(selector)) nodes.set(selector, node());
+        if (!nodes.has(selector)) {
+            nodes.set(selector, node());
+            if (selector === '[data-now-playing-root]' || selector === '[data-now-playing-page]') nodes.get(selector).dataset.serverId = serverId;
+        }
         return nodes.get(selector);
     }
     const document = {
@@ -66,9 +69,15 @@ const settle = () => new Promise((resolve) => setImmediate(resolve));
     assert.equal(liveRoot.children.length, 0, 'First auth failure clears stale loading.');
     assert.equal(expiredOnLoad.nodes.get('[data-live-label]').children[0].href, '/login');
     assert.equal(expiredOnLoad.requests[0].options.headers['X-Jellydash-Locale'], 'cs');
-    const recent = fixture('recently-added', 401, 'en');
+    const scoped = fixture('now-playing', 401, 'en', 'fixture-source');
+    scoped.document.hidden = false;
+    scoped.documentListeners.visibilitychange();
+    await settle();
+    assert.equal(scoped.requests[0].url, '/api/now-playing.php?server=fixture-source');
+    const recent = fixture('recently-added', 401, 'en', 'fixture-source');
     await settle();
     assert.equal(recent.requests[0].options.headers['X-Jellydash-Locale'], 'en');
+    assert.equal(recent.requests[0].url, '/api/recently-added.php?server=fixture-source');
 
     for (const script of ['now-playing', 'system-status', 'nav-count', 'server-stats', 'downloads', 'download-indicator']) {
         for (const status of [401, 403]) {

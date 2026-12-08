@@ -14,6 +14,7 @@
         <p id="history-export-summary" class="release-dialog-summary">{{ t('history.export_description') }}</p>
 
         <form class="history-export-form" action="/api/history-export.php" method="get" target="history-export-download-frame" data-history-export-form>
+            {% if jellyfin_server_id|default('') %}<input type="hidden" name="server" value="{{ jellyfin_server_id }}">{% endif %}
             {% include 'history/_metadata_fields.twig' %}
             {% for scope in filters.metadata_scopes %}
                 <p class="history-export-scope" data-history-export-metadata-scope><strong>{{ t('history.scope', {label: t(scope.label_key), value: scope.values|join(', ')}) }}</strong></p>

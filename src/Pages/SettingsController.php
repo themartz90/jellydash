@@ -9,16 +9,21 @@ use DateTimeZone;
 use Mk\Framework\AppSettings;
 use Mk\Framework\Authorization;
 use Mk\Framework\Config;
+use Mk\Framework\Container;
 use Mk\Framework\Controller;
 use Mk\Framework\Downloads\Feature;
 use Mk\Framework\ExclusionList;
 use Mk\Framework\Jellyfin\JellyfinClient;
+use Mk\Framework\Jellyfin\JellyfinRuntime;
+use Mk\Framework\Jellyfin\JellyfinConnection;
+use Mk\Framework\Jellyfin\SecondaryServerExclusions;
 use Mk\Framework\Jellyfin\MinimumViewingTime;
 use Mk\Framework\JellyfinConnectionWeb;
 use Mk\Framework\Jellyfin\PlayHistoryRepository;
 use Mk\Framework\Jellyseerr\JellyseerrClient;
 use Mk\Framework\Log;
 use Mk\Framework\Main;
+use Mk\Framework\JellyfinReadWeb;
 use Mk\Framework\Push\NotificationLibraryExclusions;
 use Mk\Framework\Push\PushDeviceCapability;
 use Mk\Framework\Push\PushSubscriptionRepository;
@@ -125,6 +130,40 @@ final class SettingsController extends Controller
         }
         unset($device);
 
+        $importServers = [];
+        $requireImportServer = false;
+        if ($canManageGlobal) {
+            $connections = JellyfinRuntime::connections(Container::db());
+            $requireImportServer = count($connections) > 1;
+            foreach ($connections as $connection) {
+                if ($connection->enabled && $connection->configured()) {
+                    $importServers[] = [
+                        'id' => $connection->id,
+                        'name' => $connection->displayName($this->view->translator()->text('playback.multi_primary')),
+                    ];
+                }
+            }
+        }
+        $requestedImportServer = Main::captureGetString('server') ?? '';
+        $selectedImportServer = '';
+        foreach ($importServers as $server) {
+            if ($server['id'] === $requestedImportServer) {
+                $selectedImportServer = $requestedImportServer;
+                break;
+            }
+        }
+
+        $exclusionForm = null;
+        $exclusionId = $_GET['exclusions'] ?? null;
+        if ($canManageGlobal && is_string($exclusionId)) {
+            $target = JellyfinReadWeb::activeConnection($exclusionId);
+            if ($target !== null && $target->id !== JellyfinConnection::PRIMARY_ID) {
+                $rules = (new SecondaryServerExclusions(Container::db(), $target->id))->read();
+                $exclusionForm = ['id' => $target->id, 'name' => $target->name, 'revision' => $target->revision,
+                    'fields' => array_map(ExclusionList::csvFieldValue(...), $rules)];
+            }
+        }
+
         $this->render('settings/index', [
             'layout' => $this->layout([
                 'title' => 'Settings',
@@ -134,6 +173,14 @@ final class SettingsController extends Controller
             ]),
             'saved' => isset($_GET['saved']),
             'can_manage_global' => $canManageGlobal,
+            'secondary_server_management' => $canManageGlobal,
+            'secondary_exclusion_form' => $exclusionForm,
+            'primary_exclusion_name' => $requireImportServer ? JellyfinRuntime::connection()->displayName(
+                $this->view->translator()->text('playback.multi_primary'),
+            ) : null,
+            'import_servers' => $importServers,
+            'require_import_server' => $requireImportServer,
+            'selected_import_server' => $selectedImportServer,
             'jellyfin_connection' => $canManageGlobal ? JellyfinConnectionWeb::present(JellyfinConnectionWeb::service()->resolve()) : null,
             'can_manage_push' => $canManagePush,
             'can_manage_all_push' => $canManageAllPush,

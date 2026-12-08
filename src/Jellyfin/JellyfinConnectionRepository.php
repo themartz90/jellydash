@@ -8,7 +8,8 @@ use Mk\Framework\Database;
 use Mk\Framework\Integrations\CredentialStore;
 
 /**
- * @phpstan-type ConnectionRow array{endpoint:?string,link_url:?string,credential_envelope:?string,verify_tls:bool,verified_server_id:?string,storage_scope:string,config_revision:int}
+ * @phpstan-type ConnectionRow array{endpoint:?string,link_url:?string,credential_envelope:?string,verify_tls:bool,verified_server_id:?string,storage_scope:string,config_revision:int,display_name:string}
+ * @phpstan-type SecondaryRow array{id:string,display_name:string,endpoint:string,link_url:?string,credential_envelope:string,verify_tls:bool,verified_server_id:string,storage_scope:string,config_revision:int,enabled:bool}
  */
 final class JellyfinConnectionRepository
 {
@@ -35,6 +36,7 @@ final class JellyfinConnectionRepository
                 `credential_envelope` mediumtext DEFAULT NULL,
                 `verify_tls` tinyint NOT NULL,
                 `verified_server_id` varchar(128) CHARACTER SET ascii COLLATE ascii_bin DEFAULT NULL,
+                `display_name` varchar(80) DEFAULT NULL,
                 `storage_scope` char(64) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
                 `config_revision` bigint NOT NULL,
                 CHECK (`id` = \'jellyfin-primary\')
@@ -46,9 +48,34 @@ final class JellyfinConnectionRepository
                 `credential_envelope` TEXT DEFAULT NULL,
                 `verify_tls` INTEGER NOT NULL,
                 `verified_server_id` TEXT DEFAULT NULL,
+                `display_name` TEXT DEFAULT NULL,
                 `storage_scope` TEXT NOT NULL,
                 `config_revision` INTEGER NOT NULL
             )'
+        );
+        $platform = $database->getPlatform();
+        if (!$platform->columnExists('jellyfin_connection', 'display_name')) {
+            try {
+                $platform->addColumn('jellyfin_connection', 'display_name varchar(80) DEFAULT NULL', 'display_name TEXT DEFAULT NULL');
+            } catch (\Dibi\DriverException $error) {
+                if (!$platform->columnExists('jellyfin_connection', 'display_name')) {
+                    throw $error;
+                }
+            }
+        }
+        $database->getPlatform()->createTable(
+            'CREATE TABLE IF NOT EXISTS jellyfin_secondary_connections (
+                id char(32) CHARACTER SET ascii COLLATE ascii_bin NOT NULL PRIMARY KEY,
+                display_name varchar(80) NOT NULL, endpoint varchar(2048) NOT NULL, link_url varchar(2048) DEFAULT NULL,
+                credential_envelope mediumtext NOT NULL, verify_tls tinyint NOT NULL, enabled tinyint NOT NULL,
+                verified_server_id varchar(128) CHARACTER SET ascii COLLATE ascii_bin NOT NULL UNIQUE,
+                storage_scope char(64) CHARACTER SET ascii COLLATE ascii_bin NOT NULL UNIQUE, config_revision bigint NOT NULL
+            ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci',
+            'CREATE TABLE IF NOT EXISTS jellyfin_secondary_connections (
+                id TEXT NOT NULL PRIMARY KEY, display_name TEXT NOT NULL, endpoint TEXT NOT NULL, link_url TEXT DEFAULT NULL,
+                credential_envelope TEXT NOT NULL, verify_tls INTEGER NOT NULL, enabled INTEGER NOT NULL,
+                verified_server_id TEXT NOT NULL UNIQUE, storage_scope TEXT NOT NULL UNIQUE, config_revision INTEGER NOT NULL
+            )',
         );
     }
 
@@ -70,11 +97,42 @@ final class JellyfinConnectionRepository
             'verified_server_id' => $data['verified_server_id'] !== null ? (string) $data['verified_server_id'] : null,
             'storage_scope' => (string) $data['storage_scope'],
             'config_revision' => (int) $data['config_revision'],
+            'display_name' => (string) ($data['display_name'] ?? ''),
         ];
     }
 
-    /** @param ConnectionRow $row */
-    public function apiKey(#[\SensitiveParameter] array $row): string
+    /** @return SecondaryRow|null */
+    public function readSecondary(string $id): ?array
+    {
+        $row = $this->db->select('*')->from('jellyfin_secondary_connections')->where('id = %s', $id)->fetch();
+        return $row instanceof \Dibi\Row ? self::secondaryData($row) : null;
+    }
+
+    /** @return list<SecondaryRow> */
+    public function secondaryRows(): array
+    {
+        $result = [];
+        foreach ($this->db->select('*')->from('jellyfin_secondary_connections')->orderBy('display_name')->orderBy('id')->fetchAll() as $row) {
+            $result[] = self::secondaryData($row);
+        }
+        return $result;
+    }
+
+    /** @return SecondaryRow */
+    private static function secondaryData(\Dibi\Row $row): array
+    {
+        $data = $row->toArray();
+        return [
+            'id' => (string) $data['id'], 'display_name' => (string) $data['display_name'],
+            'endpoint' => (string) $data['endpoint'], 'link_url' => $data['link_url'] !== null ? (string) $data['link_url'] : null,
+            'credential_envelope' => (string) $data['credential_envelope'], 'verify_tls' => (bool) $data['verify_tls'],
+            'verified_server_id' => (string) $data['verified_server_id'], 'storage_scope' => (string) $data['storage_scope'],
+            'config_revision' => (int) $data['config_revision'], 'enabled' => (bool) $data['enabled'],
+        ];
+    }
+
+    /** @param ConnectionRow|SecondaryRow $row */
+    public function apiKey(#[\SensitiveParameter] array $row, string $id = JellyfinConnection::PRIMARY_ID): string
     {
         if ($row['endpoint'] === null || $row['credential_envelope'] === null) {
             return '';
@@ -83,7 +141,7 @@ final class JellyfinConnectionRepository
         try {
             return $this->credentials->decode(
                 $row['credential_envelope'],
-                self::credentialContext($row['endpoint'], $row['verify_tls']),
+                self::credentialContext($row['endpoint'], $row['verify_tls'], $id),
             );
         } catch (\RuntimeException|\InvalidArgumentException) {
             return '';
@@ -97,25 +155,34 @@ final class JellyfinConnectionRepository
      * @param callable(): T $operation
      * @return T
      */
-    public function change(callable $operation): mixed
+    public function change(callable $operation, ?string $secondaryId = null): mixed
     {
-        return (new HistoryWriteGuard($this->database))->run(function () use ($operation): mixed {
-            if ($this->database->getPlatform()->isSqlite()) {
-                $this->db->query('BEGIN IMMEDIATE');
-            } else {
-                $this->db->begin();
-            }
+        try {
+            $write = fn (): mixed => (new HistoryWriteGuard($this->database))->run(function () use ($operation): mixed {
+                if ($this->database->getPlatform()->isSqlite()) {
+                    $this->db->query('BEGIN IMMEDIATE');
+                } else {
+                    $this->db->begin();
+                }
 
-            try {
-                $result = $operation();
-                $this->db->commit();
-                JellyfinRuntime::invalidate($this->db);
-                return $result;
-            } catch (\Throwable $e) {
-                $this->db->rollback();
-                throw $e;
-            }
-        });
+                try {
+                    $result = $operation();
+                    $this->db->commit();
+                    JellyfinRuntime::invalidate($this->db);
+                    return $result;
+                } catch (\Throwable $e) {
+                    $this->db->rollback();
+                    throw $e;
+                }
+            });
+            return $secondaryId === null
+                ? $write()
+                : (new JellyfinSecondaryActivity($this->database, $secondaryId))->run($write);
+        } catch (HistoryWriteBusyException) {
+            throw new JellyfinConnectionException('history_busy');
+        } catch (\Dibi\Exception $error) {
+            throw $this->databaseFailure($error);
+        }
     }
 
     public function hasHistory(): bool
@@ -248,6 +315,7 @@ final class JellyfinConnectionRepository
             'verified_server_id' => $connection->boundServerId,
             'storage_scope' => $connection->storageScope,
             'config_revision' => $connection->revision,
+            'display_name' => $connection->name !== '' ? $connection->name : null,
         ];
 
         try {
@@ -256,14 +324,61 @@ final class JellyfinConnectionRepository
             } else {
                 $this->db->update('jellyfin_connection', $row)->where('id = %s', $connection->id)->execute();
             }
-        } catch (\Dibi\Exception) {
+        } catch (\Dibi\Exception $error) {
             // Driver exceptions can carry SQL containing the credential envelope.
-            throw new JellyfinConnectionException('storage_failed');
+            throw $this->databaseFailure($error);
         }
     }
 
-    private static function credentialContext(string $endpoint, bool $verifyTls): string
+    public function assertRemoteAvailable(string $serverId, string $exceptId): void
     {
-        return 'jellyfin:' . JellyfinConnection::PRIMARY_ID . ':' . (int) $verifyTls . ':' . $endpoint;
+        if ($this->database->getPlatform()->tableExists('jellyfin_secondary_connections')
+            && $this->db->select('1')->from('jellyfin_secondary_connections')
+                ->where('verified_server_id = %s AND id <> %s', $serverId, $exceptId)->fetchSingle() !== null) {
+            throw new JellyfinConnectionException('duplicate_server');
+        }
+    }
+
+    /** Call under change() after the revision and verified identity have been checked. */
+    public function writeSecondary(JellyfinConnection $connection): void
+    {
+        $row = [
+            'display_name' => $connection->name, 'endpoint' => $connection->endpoint,
+            'link_url' => $connection->linkUrl, 'verify_tls' => (int) $connection->verifyTls,
+            'enabled' => (int) $connection->enabled, 'verified_server_id' => $connection->boundServerId,
+            'storage_scope' => $connection->storageScope, 'config_revision' => $connection->revision,
+            'credential_envelope' => $this->credentials->encode(
+                $connection->apiKey(), self::credentialContext($connection->endpoint, $connection->verifyTls, $connection->id),
+            ),
+        ];
+        try {
+            if ($connection->revision === 1) {
+                $this->db->insert('jellyfin_secondary_connections', ['id' => $connection->id] + $row)->execute();
+            } else {
+                $this->db->update('jellyfin_secondary_connections', $row)->where('id = %s', $connection->id)->execute();
+            }
+        } catch (\Dibi\Exception $error) {
+            throw $this->databaseFailure($error);
+        }
+    }
+
+    public function disableSecondary(string $id, int $revision): void
+    {
+        $this->db->update('jellyfin_secondary_connections', ['enabled' => 0, 'config_revision' => $revision + 1])
+            ->where('id = %s AND config_revision = %i', $id, $revision)->execute();
+    }
+
+    private static function credentialContext(string $endpoint, bool $verifyTls, string $id = JellyfinConnection::PRIMARY_ID): string
+    {
+        return 'jellyfin:' . $id . ':' . (int) $verifyTls . ':' . $endpoint;
+    }
+
+    private function databaseFailure(\Dibi\Exception $error): JellyfinConnectionException
+    {
+        $code = (int) $error->getCode();
+        $locked = $this->database->getPlatform()->isSqlite()
+            ? in_array($code & 255, [5, 6], true)
+            : in_array($code, [1205, 1213], true);
+        return new JellyfinConnectionException($locked ? 'history_busy' : 'storage_failed');
     }
 }

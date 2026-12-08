@@ -78,6 +78,34 @@ final class HistorySampleQueue
     }
 
     /**
+     * @template T
+     * @param callable(): T $operation
+     * @return T
+     */
+    public function withActivityLock(callable $operation): mixed
+    {
+        if (!is_dir($this->directory) && !@mkdir($this->directory, 0700, true) && !is_dir($this->directory)) {
+            throw new \RuntimeException('Could not create the playback activity lock directory.');
+        }
+        $lock = @fopen($this->directory . '/.activity.lock', 'c');
+        if ($lock === false) {
+            throw new \RuntimeException('Could not open the playback activity lock.');
+        }
+        try {
+            $deadline = hrtime(true) + 5_000_000_000;
+            do {
+                if (flock($lock, LOCK_EX | LOCK_NB)) {
+                    return $operation();
+                }
+                usleep(25_000);
+            } while (hrtime(true) < $deadline);
+            throw new HistoryWriteBusyException('Playback for this Jellyfin server is being updated.');
+        } finally {
+            fclose($lock);
+        }
+    }
+
+    /**
      * @param list<array<string, mixed>> $streams
      * @param \Closure(list<array<string, mixed>>, \DateTimeImmutable): void $write
      */
@@ -99,7 +127,7 @@ final class HistorySampleQueue
      * @param \Closure(): array<string, mixed> $prepare
      * @return array<string, mixed>
      */
-    public function capture(string $source, \Closure $prepare, ?\Closure $storedOrder = null): array
+    public function capture(string $source, \Closure $prepare, ?\Closure $storedOrder = null, ?\Closure $publish = null): array
     {
         if (!is_dir($this->directory) && !@mkdir($this->directory, 0700, true) && !is_dir($this->directory)) {
             throw new \RuntimeException('Could not create the pending History sample directory.');
@@ -113,69 +141,76 @@ final class HistorySampleQueue
                 throw new HistoryWriteBusyException('Another playback observation is being captured.');
             }
             $prepared = $prepare();
-            $counterPath = $this->directory . '/.capture-order.json';
-            $counter = is_file($counterPath) ? json_decode((string) @file_get_contents($counterPath), true) : null;
-            if (!is_array($counter) || !is_string($counter['journal'] ?? null) || !preg_match('/^[a-f0-9]{32}$/D', $counter['journal']) || !is_int($counter['order'] ?? null)) {
-                $counter = null;
-            }
-            if ($counter === null) {
-                // Recover the journal from published pending frames after counter loss.
-                $pending = glob($this->directory . '/capture-*.json') ?: [];
-                rsort($pending, SORT_STRING);
-                foreach ($pending as $file) {
-                    $json = @file_get_contents($file);
-                    if ($json !== false) {
-                        $counter = json_decode($json, true, flags: JSON_THROW_ON_ERROR)['capture'] ?? null;
-                        break;
-                    }
-                }
-            }
-            $counter ??= ['journal' => bin2hex(random_bytes(16)), 'order' => 0];
-            if (!is_string($counter['journal'] ?? null) || !preg_match('/^[a-f0-9]{32}$/D', $counter['journal']) || !is_int($counter['order'] ?? null)) {
-                throw new \RuntimeException('Invalid playback capture counter.');
-            }
-            $pendingFiles = glob($this->directory . '/capture-*.json') ?: [];
-            foreach ($pendingFiles as $file) {
-                if (preg_match('/capture-([0-9]{20})-/', basename($file), $match)) {
-                    $counter['order'] = max($counter['order'], (int) $match[1]);
-                }
-            }
-            $receipt = null;
-            if ($storedOrder !== null) {
-                try {
-                    $counter['order'] = max($counter['order'], $storedOrder($counter['journal']));
-                } catch (\Throwable) {
-                    $receipt = bin2hex(random_bytes(16));
-                }
-            }
-            $capture = ['source' => $source, 'journal' => $counter['journal'], 'order' => $counter['order'] + 1, 'connections' => $prepared['connections'], 'receipt_id' => $receipt];
-            $counterTemporary = $counterPath . '.' . bin2hex(random_bytes(8)) . '.tmp';
-            $counterFile = fopen($counterTemporary, 'xb');
-            if ($counterFile === false) {
-                throw new \RuntimeException('Could not retain the playback capture order.');
-            }
-            try {
-                $json = json_encode(['journal' => $capture['journal'], 'order' => $capture['order']], JSON_THROW_ON_ERROR);
-                if (fwrite($counterFile, $json) !== strlen($json) || !fflush($counterFile) || !fsync($counterFile)) {
-                    throw new \RuntimeException('Could not retain the playback capture order.');
-                }
-                @chmod($counterTemporary, 0600);
-            } catch (\Throwable $error) {
-                fclose($counterFile);
-                @unlink($counterTemporary);
-                throw $error;
-            }
-            fclose($counterFile);
-            if (!rename($counterTemporary, $counterPath)) {
-                @unlink($counterTemporary);
-                throw new \RuntimeException('Could not publish the playback capture order.');
-            }
-            $this->append($prepared['streams'], $prepared['at'], $capture);
-            return $prepared + ['capture' => $capture];
+            $commit = fn (): array => $this->publishCapture($source, $prepared, $storedOrder);
+            return $publish !== null ? $publish($commit) : $commit();
         } finally {
             flock($lock, LOCK_UN);
             fclose($lock);
         }
+    }
+
+    /** @param array<string,mixed> $prepared @return array<string,mixed> */
+    private function publishCapture(string $source, array $prepared, ?\Closure $storedOrder): array
+    {
+        $counterPath = $this->directory . '/.capture-order.json';
+        $counter = is_file($counterPath) ? json_decode((string) @file_get_contents($counterPath), true) : null;
+        if (!is_array($counter) || !is_string($counter['journal'] ?? null) || !preg_match('/^[a-f0-9]{32}$/D', $counter['journal']) || !is_int($counter['order'] ?? null)) {
+            $counter = null;
+        }
+        if ($counter === null) {
+            // Recover the journal from published pending frames after counter loss.
+            $pending = glob($this->directory . '/capture-*.json') ?: [];
+            rsort($pending, SORT_STRING);
+            foreach ($pending as $file) {
+                $json = @file_get_contents($file);
+                if ($json !== false) {
+                    $counter = json_decode($json, true, flags: JSON_THROW_ON_ERROR)['capture'] ?? null;
+                    break;
+                }
+            }
+        }
+        $counter ??= ['journal' => bin2hex(random_bytes(16)), 'order' => 0];
+        if (!is_string($counter['journal'] ?? null) || !preg_match('/^[a-f0-9]{32}$/D', $counter['journal']) || !is_int($counter['order'] ?? null)) {
+            throw new \RuntimeException('Invalid playback capture counter.');
+        }
+        $pendingFiles = glob($this->directory . '/capture-*.json') ?: [];
+        foreach ($pendingFiles as $file) {
+            if (preg_match('/capture-([0-9]{20})-/', basename($file), $match)) {
+                $counter['order'] = max($counter['order'], (int) $match[1]);
+            }
+        }
+        $receipt = null;
+        if ($storedOrder !== null) {
+            try {
+                $counter['order'] = max($counter['order'], $storedOrder($counter['journal']));
+            } catch (\Throwable) {
+                $receipt = bin2hex(random_bytes(16));
+            }
+        }
+        $capture = ['source' => $source, 'journal' => $counter['journal'], 'order' => $counter['order'] + 1, 'connections' => $prepared['connections'], 'receipt_id' => $receipt];
+        $counterTemporary = $counterPath . '.' . bin2hex(random_bytes(8)) . '.tmp';
+        $counterFile = fopen($counterTemporary, 'xb');
+        if ($counterFile === false) {
+            throw new \RuntimeException('Could not retain the playback capture order.');
+        }
+        try {
+            $json = json_encode(['journal' => $capture['journal'], 'order' => $capture['order']], JSON_THROW_ON_ERROR);
+            if (fwrite($counterFile, $json) !== strlen($json) || !fflush($counterFile) || !fsync($counterFile)) {
+                throw new \RuntimeException('Could not retain the playback capture order.');
+            }
+            @chmod($counterTemporary, 0600);
+        } catch (\Throwable $error) {
+            fclose($counterFile);
+            @unlink($counterTemporary);
+            throw $error;
+        }
+        fclose($counterFile);
+        if (!rename($counterTemporary, $counterPath)) {
+            @unlink($counterTemporary);
+            throw new \RuntimeException('Could not publish the playback capture order.');
+        }
+        $this->append($prepared['streams'], $prepared['at'], $capture);
+        return $prepared + ['capture' => $capture];
     }
 
     /** @param list<array<string, mixed>> $streams @param array<string, mixed>|null $capture */

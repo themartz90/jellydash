@@ -6,6 +6,7 @@ use Dotenv\Dotenv;
 use Mk\Framework\Authorization;
 use Mk\Framework\Csrf;
 use Mk\Framework\I18n\LocalePreference;
+use Mk\Framework\Jellyfin\JellyfinConnection;
 use Mk\Framework\Jellyfin\MovieRecoveryService;
 use Mk\Framework\Log;
 
@@ -43,6 +44,9 @@ if (session_status() === PHP_SESSION_ACTIVE) {
 
 try {
     $page = max(1, min(1000000, (int) (is_string($_GET['page'] ?? null) ? $_GET['page'] : 1)));
+    if (isset($_GET['server']) && $_GET['server'] !== JellyfinConnection::PRIMARY_ID) {
+        $respond(404, ['error' => $text('api_invalid_selection', 'This movie selection is invalid. Refresh the page and try again.')]);
+    }
     $input = [];
     if ($method === 'POST') {
         $body = file_get_contents('php://input', length: 4097);
@@ -52,6 +56,9 @@ try {
         $input = json_decode($body, true, flags: JSON_THROW_ON_ERROR);
         if (!is_array($input) || !is_string($input['action'] ?? null)) {
             $respond(400, ['error' => $text('api_action', 'Choose a movie replacement action.')]);
+        }
+        if (array_key_exists('server', $input) && $input['server'] !== JellyfinConnection::PRIMARY_ID) {
+            $respond(404, ['error' => $text('api_invalid_selection', 'This movie selection is invalid. Refresh the page and try again.')]);
         }
         $action = $input['action'];
         if (!in_array($action, ['check', 'confirm', 'dismiss', 'undo', 'remove', 'resume'], true)) {

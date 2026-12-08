@@ -135,7 +135,8 @@
             const headers = { Accept: 'application/json' };
             const locale = document.documentElement?.lang;
             if (locale) headers['X-Jellydash-Locale'] = locale;
-            response = await fetch('/api/recently-added.php', {
+            const endpoint = '/api/recently-added.php' + (page.dataset.serverId ? '?server=' + encodeURIComponent(page.dataset.serverId) : '');
+            response = await fetch(endpoint, {
                 headers,
                 cache: 'no-store',
                 signal: controller?.signal,

@@ -10,7 +10,7 @@
 {% block dashboard_header %}
     <div class="header-copy">
         <h1>Seerr</h1>
-        <p>{{ t('seerr.requests_heading') }}{% if configured %} <span data-seerr-stat-scope hidden><span aria-hidden="true">·</span> <span id="seerr-stat-scope">{{ t('seerr.on_this_page') }}</span></span>{% endif %}</p>
+        <p>{{ t('seerr.requests_heading') }}{% if seerr_server_name|default('') %} <span>· Jellyfin ({{ seerr_server_name }})</span>{% endif %}{% if configured %} <span data-seerr-stat-scope hidden><span aria-hidden="true">·</span> <span id="seerr-stat-scope">{{ t('seerr.on_this_page') }}</span></span>{% endif %}</p>
     </div>
     {% if configured %}
         {% embed "_header_metrics.twig" with {two_metrics: true} %}

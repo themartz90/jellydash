@@ -5,7 +5,9 @@ declare(strict_types=1);
 use Dotenv\Dotenv;
 use Mk\Framework\I18n\LocalePreference;
 use Mk\Framework\I18n\MonthlyRecapPresentation;
+use Mk\Framework\Jellyfin\JellyfinConnectionException;
 use Mk\Framework\Jellyfin\MonthlyRecapService;
+use Mk\Framework\JellyfinReadWeb;
 use Mk\Framework\Log;
 
 define('ROOT_DIR', dirname(__DIR__, 2));
@@ -34,9 +36,13 @@ if (session_status() === PHP_SESSION_ACTIVE) {
 $query = static fn (string $name): ?string => isset($_GET[$name]) && is_string($_GET[$name]) ? $_GET[$name] : null;
 
 try {
-    $payload = (new MonthlyRecapService())->dayHistory($query('month'), $query('day'), $query('viewer'), $query('page'));
+    $server = JellyfinReadWeb::resolve($_GET);
+    $payload = (new MonthlyRecapService(source: $server->source))->dayHistory($query('month'), $query('day'), $query('viewer'), $query('page'));
     $payload = (new MonthlyRecapPresentation($translator))->day($payload);
     echo json_encode($payload, JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+} catch (JellyfinConnectionException) {
+    http_response_code(404);
+    echo json_encode(['error' => $translator->text('recap.day_load_error')], JSON_THROW_ON_ERROR);
 } catch (InvalidArgumentException $error) {
     http_response_code(422);
     $key = match ($error->getMessage()) {

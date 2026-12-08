@@ -1066,5 +1066,155 @@
     "status": "draft",
     "source": "sha256:4eb687f008122ab5ccbbfc650a0e94f0b072fbc24c54a31cb2380c05a00618d7",
     "text": "Es ist keine verwendbare Umgebungsverbindung verfügbar."
+  },
+  {
+    "key": "settings.servers_title",
+    "status": "draft",
+    "source": "sha256:9eab4e417c3490e2ec95a2079317b941e3d350daf92bd90ec146e371ab93c80b",
+    "text": "Jellyfin-Server"
+  },
+  {
+    "key": "settings.servers_intro",
+    "status": "draft",
+    "source": "sha256:d41513f22d87010f298187353009cca22cea458add18b0c0f2cc968e5a5c04cc",
+    "text": "Verwalte die mit diesem Dashboard verbundenen Jellyfin-Server."
+  },
+  {
+    "key": "settings.server_enabled",
+    "status": "draft",
+    "source": "sha256:cf31cf42e6a56c84b310404a77dd1740431f6b55cbf897107016103de8e1b1d5",
+    "text": "Aktiviert"
+  },
+  {
+    "key": "settings.server_disabled",
+    "status": "draft",
+    "source": "sha256:7a0aa2e1fbb06c91c859158c5dd01d36ba4d6e5ac03d0cc58955e17aa8d1b970",
+    "text": "Deaktiviert"
+  },
+  {
+    "key": "settings.server_edit",
+    "status": "draft",
+    "source": "sha256:262f6cb0d8afc02d8ee6192cbcb9a2c1a37c5022541e76dd3285c9bde440f613",
+    "text": "Bearbeiten"
+  },
+  {
+    "key": "settings.server_add",
+    "status": "draft",
+    "source": "sha256:2bb8376225b352f127dcde5dcdb336a8bb6507c2c69840424832a6dd4f05f1d2",
+    "text": "Server hinzufügen"
+  },
+  {
+    "key": "settings.server_audience",
+    "status": "draft",
+    "source": "sha256:7b4889f00affbe61b51d46adbc22eb3711ed8ec1402235aea98365eb19b3602c",
+    "text": "Alle, die dieses Dashboard sehen können, sehen auch die Aktivität der verbundenen Server."
+  },
+  {
+    "key": "settings.server_name",
+    "status": "draft",
+    "source": "sha256:130504952d493ba68e3295e537cad251813cbc62c5c0468a786084d65f693931",
+    "text": "Servername"
+  },
+  {
+    "key": "settings.server_name_help",
+    "status": "draft",
+    "source": "sha256:3f992371942140b991e27aad5b4b91150a03e25abfd20264e81d30973c1b7f81",
+    "text": "Du kannst diesen Namen nach dem Verbindungstest ändern."
+  },
+  {
+    "key": "settings.server_key_help",
+    "status": "draft",
+    "source": "sha256:03d2a1050f46bec3994b11a58fe25843b3ce039ee69452453d4790a2d018fe8c",
+    "text": "Erstelle einen API-Schlüssel in Jellyfin unter Dashboard > API Keys. Gespeicherte Schlüssel liegen in der Jellydash-Datenbank."
+  },
+  {
+    "key": "settings.server_select",
+    "status": "draft",
+    "source": "sha256:b6cbe7445f336bf73c66c1abc9564301b5c35a871ff8a47b6aa9b2e2772b60c7",
+    "text": "Server"
+  },
+  {
+    "key": "settings.server_all",
+    "status": "draft",
+    "source": "sha256:88959d0b6344b0d3c07d99e6dc13b9b1a9156ef36a728106bad38a2e7d3d4cb0",
+    "text": "Alle Server"
+  },
+  {
+    "key": "settings.server_loading",
+    "status": "draft",
+    "source": "sha256:cbd3a13009a077bf67499b704df2c4eb83c81c0477a33e95ffc888431d10a147",
+    "text": "Server werden geladen…"
+  },
+  {
+    "key": "settings.server_empty",
+    "status": "draft",
+    "source": "sha256:4b55f33e31f5b4d488f345352129359fb6da387f3ee22d54c29638f6d1e74623",
+    "text": "Es wurden noch keine weiteren Server hinzugefügt."
+  },
+  {
+    "key": "settings.server_load_error",
+    "status": "draft",
+    "source": "sha256:d74931cc0963c98627102fd2193749736f64faa4a73e0da155e8b8caf97943f3",
+    "text": "Server konnten nicht geladen werden. Versuche es erneut."
+  },
+  {
+    "key": "settings.server_disable",
+    "status": "draft",
+    "source": "sha256:ae39dabc7ac82d8685208ea92790781e792d58a4f548290d737b81354dab7663",
+    "text": "Deaktivieren"
+  },
+  {
+    "key": "settings.server_disable_confirm",
+    "status": "draft",
+    "source": "sha256:218526130f82a9f9b4ed589b849c27ec4d53f8cf2f62f1dc00aeefe494f4aa09",
+    "text": "Diesen Server deaktivieren? Die Erfassung stoppt, aber sein Verlauf bleibt gespeichert."
+  },
+  {
+    "key": "settings.server_edit_title",
+    "status": "draft",
+    "source": "sha256:307b6df534647e02d97aa629379f8f328018afcda33a2d4c6781c9055c8926f8",
+    "text": "Server bearbeiten"
+  },
+  {
+    "key": "settings.server_cancel",
+    "status": "draft",
+    "source": "sha256:c0228cf1ef67f609f6b24bade8d5199e803ed85e4f043e1203dc1934404ae158",
+    "text": "Abbrechen"
+  },
+  {
+    "key": "settings.jellyfin_api_invalid_name",
+    "status": "draft",
+    "source": "sha256:d25a1a80a9eb091532239e34367c626d26f1364e2edf636d1d049210e1e25c54",
+    "text": "Gib einen Servernamen mit höchstens 80 Zeichen ein."
+  },
+  {
+    "key": "settings.jellyfin_api_unknown_server",
+    "status": "draft",
+    "source": "sha256:09a45768a87561c284616ec449a6ba50677c03dc0167367608d7fd28c971e675",
+    "text": "Dieser Server existiert nicht mehr. Lade die Seite neu und versuche es erneut."
+  },
+  {
+    "key": "settings.jellyfin_api_primary_identity_unavailable",
+    "status": "draft",
+    "source": "sha256:c963191fddac9167686bffc7ff05d2b1830397eb9f4805d25369f5eaaf17eccd",
+    "text": "Der primäre Jellyfin-Server konnte nicht überprüft werden. Prüfe seine Verbindung und versuche es erneut."
+  },
+  {
+    "key": "settings.jellyfin_api_duplicate_server",
+    "status": "draft",
+    "source": "sha256:b736856375310d88a784df00d8444ebd12254a96c3d9ac2fb55ba9e37da0962d",
+    "text": "Dieser Jellyfin-Server ist bereits verbunden."
+  },
+  {
+    "key": "settings.server_key_edit_help",
+    "status": "draft",
+    "source": "sha256:e04ca13536179117d49598c581850d530cfd98a25985d656712825d10101461b",
+    "text": "Leer lassen, um den gespeicherten Schlüssel zu behalten. Gib ihn erneut ein, wenn du die Server-URL änderst oder die TLS-Prüfung ausschaltest."
+  },
+  {
+    "key": "settings.server_reported_name",
+    "status": "draft",
+    "source": "sha256:6abc0e13a6de6b0c7873fd0d5f6c781a1b5e8829ee89c64db651db56df2c625e",
+    "text": "Jellyfin-Server"
   }
 ]

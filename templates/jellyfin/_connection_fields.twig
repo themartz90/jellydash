@@ -1,0 +1,6 @@
+        <label class="settings-field"><span>{{ t('settings.jellyfin_url') }}</span><input type="url" name="url" value="{{ jellyfin_connection.url }}" placeholder="http://192.168.1.10:8096" maxlength="2048" required><small>{{ t('settings.jellyfin_url_help') }}</small></label>
+        <label class="settings-field"><span>{{ t('settings.jellyfin_api_key') }}</span><input type="password" name="secret" autocomplete="new-password" maxlength="4096" {{ jellyfin_connection.hasSecret ? '' : 'required' }}><small data-connection-secret-help>{{ t(connection_secret_help|default('settings.jellyfin_secret_help')) }}</small></label>
+        <details class="jellyfin-advanced"><summary>{{ t('settings.jellyfin_advanced') }}</summary>
+            <label class="settings-field"><span>{{ t('settings.jellyfin_link_url') }}</span><input type="url" name="linkUrl" value="{{ jellyfin_connection.linkUrl }}" maxlength="2048"><small>{{ t('settings.jellyfin_link_help') }}</small></label>
+            <label class="jellyfin-tls"><input type="checkbox" name="verifyTls" {{ jellyfin_connection.verifyTls ? 'checked' : '' }}> {{ t('settings.jellyfin_verify_tls') }}</label>
+        </details>

@@ -2,11 +2,13 @@
 
 declare(strict_types=1);
 
+use Mk\Framework\AppSettings;
 use Mk\Framework\Container;
 use Mk\Framework\Database;
 use Mk\Framework\DatabasePlatform;
 use Mk\Framework\Jellyfin\ArtworkRepository;
 use Mk\Framework\Jellyfin\ArtworkObservation;
+use Mk\Framework\Jellyfin\HistoryFilters;
 use Mk\Framework\Jellyfin\HistorySampleQueue;
 use Mk\Framework\Jellyfin\JellyfinClient;
 use Mk\Framework\Jellyfin\JellyfinConnection;
@@ -18,6 +20,8 @@ use Mk\Framework\Jellyfin\MovieIdentityRepository;
 use Mk\Framework\Jellyfin\PlaybackSessionState;
 use Mk\Framework\Jellyfin\PlaybackSnapshot;
 use Mk\Framework\Jellyfin\PlayHistoryRepository;
+use Mk\Framework\Jellyfin\PlayHistorySchema;
+use Mk\Framework\Jellyfin\SecondaryServerExclusions;
 use Mk\Framework\Jellyfin\ThemePlaybackExclusions;
 use PHPUnit\Framework\TestCase;
 
@@ -543,6 +547,405 @@ final class JellyfinConnectionServiceTest extends TestCase
         self::assertSame(2, $restored->revision);
         self::assertSame('environment', $restored->source);
         self::assertSame(self::SERVER, $restored->boundServerId);
+    }
+
+    public function testServerHistoryKeepsCollidingNativeImportsAndRetriesSeparate(): void
+    {
+        $db = $this->database;
+        Container::set('db', $db);
+        $this->configureEnvironment();
+        $this->servers = [self::ENV_ENDPOINT => self::SERVER, 'https://other.example.test' => self::OTHER_SERVER];
+        $service = $this->service();
+        $secondary = $service->saveSecondary(null, 'Fixture secondary', 'https://other.example.test', 'fixture-key', true, 0);
+        $original = new PlayHistoryRepository($db);
+        $other = new PlayHistoryRepository($db, connection: $secondary);
+        $key = 'server-history-test-' . bin2hex(random_bytes(6));
+        $row = [
+            'session_key' => $key, 'item_id' => $key, 'item_type' => 'Movie', 'item_name' => 'Fixture',
+            'play_method' => 'DirectPlay', 'user_id' => $key, 'user_name' => 'Fixture user',
+            'watched_sec' => 80, 'runtime_sec' => 120, 'started_at' => '2098-01-01 03:00:00',
+            'updated_at' => '2098-01-01 03:01:20', 'is_finished' => 1,
+        ];
+        try {
+            self::assertSame(1, $original->importNativeHistoricalPlays([$row])['inserted']);
+            self::assertSame(1, $other->importNativeHistoricalPlays([array_replace($row, ['item_name' => 'Second server'])])['inserted']);
+            self::assertSame(0, $other->importNativeHistoricalPlays([$row])['inserted']);
+            $stored = $db->getDibi()->select('server_id, item_name, notified')->from('play_history')
+                ->where('session_key = %s', $key)->orderBy('id')->fetchAll();
+            self::assertSame([JellyfinConnection::PRIMARY_ID, $secondary->id], array_column($stored, 'server_id'));
+            self::assertSame(['Fixture', 'Second server'], array_column($stored, 'item_name'));
+            self::assertSame([1, 1], array_map('intval', array_column($stored, 'notified')));
+            self::assertSame(['Second server'], array_column($other->historyRows(new HistoryFilters(range: 'all')), 'item_name'));
+        } finally {
+            $db->getDibi()->delete('play_history')->where('session_key = %s', $key)->execute();
+            $db->getDibi()->delete('jellyfin_secondary_connections')->where('id = %s', $secondary->id)->execute();
+        }
+    }
+
+    public function testSecondaryKeepsASameNamedViewerAndClassifiesOnlyItsOwnItems(): void
+    {
+        Container::set('db', $this->database);
+        $previous = AppSettings::get('ignore_users');
+        try {
+            AppSettings::set('ignore_users', '["Fixture viewer"]');
+            $this->configureEnvironment();
+            $this->servers = [self::ENV_ENDPOINT => self::SERVER, self::NEW_ENDPOINT => self::OTHER_SERVER];
+            $server = $this->service()->saveSecondary(null, 'Second', self::NEW_ENDPOINT, 'other-key', true, 0);
+            $primary = new PlayHistoryRepository($this->database);
+            $secondary = new PlayHistoryRepository($this->database, connection: $server);
+            $time = new DateTimeImmutable('2026-01-02T00:00:00Z');
+            $stream = [
+                'id' => 'same-session', 'itemId' => 'other-live-item', 'itemType' => 'Movie', 'itemName' => 'Other live',
+                'userId' => 'same-user', 'user' => 'Fixture viewer', 'watchedSec' => 80, 'runtimeSec' => 120,
+                'playMethod' => 'DirectPlay',
+            ];
+            $primary->logActiveStreams([$stream], $time);
+            $secondary->logActiveStreams([$stream], $time);
+            self::assertSame(0, $primary->totalRows());
+            self::assertSame(1, $secondary->totalRows());
+
+            $row = $this->legacyPlay() + ['user_name' => 'Fixture viewer'];
+            $row = array_replace($row, ['item_id' => 'other-audio-only', 'item_type' => 'Audio']);
+            self::assertSame(0, $primary->importNativeHistoricalPlays([$row])['inserted']);
+            self::assertSame(1, $secondary->importNativeHistoricalPlays([$row])['inserted']);
+
+            $requests = [];
+            $client = new JellyfinClient(requester: static function (string $path) use (&$requests): array {
+                $requests[] = $path;
+                return ['Items' => []];
+            });
+            self::assertSame(0, $primary->themePlaybackExclusions()->classifyHistoryBatch($client));
+            self::assertSame([], $requests);
+            $secondary->themePlaybackExclusions()->classifyHistoryBatch($client);
+            self::assertCount(1, $requests);
+            self::assertStringContainsString('other-audio-only', $requests[0]);
+        } finally {
+            AppSettings::set('ignore_users', $previous);
+        }
+    }
+
+    public function testIdenticalLivePlaybackKeysAndRestartsRemainPerServer(): void
+    {
+        Container::set('db', $this->database);
+        $this->configureEnvironment();
+        $this->servers = [self::ENV_ENDPOINT => self::SERVER, self::NEW_ENDPOINT => self::OTHER_SERVER];
+        $second = $this->service()->saveSecondary(null, 'Other', self::NEW_ENDPOINT, 'other-key', true, 0);
+        $db = $this->database->getDibi();
+        $a = new PlayHistoryRepository($this->database);
+        $b = new PlayHistoryRepository($this->database, connection: $second);
+        $first = new DateTimeImmutable('2026-01-02T00:00:00Z');
+        $stream = [
+            'id' => 'same-stream-key', 'itemId' => 'same-film-key', 'itemType' => 'Movie',
+            'userId' => 'same-user-key', 'user' => 'Same name', 'runtimeSec' => 3600, 'playMethod' => 'DirectPlay',
+        ];
+        $a->logActiveStreams([$stream + ['itemName' => 'Primary', 'watchedSec' => 3500]], $first);
+        $b->logActiveStreams([$stream + ['itemName' => 'Other', 'watchedSec' => 3500]], $first);
+        $later = $first->modify('+3 hours');
+        for ($retry = 0; $retry < 2; $retry++) {
+            $a->logActiveStreams([$stream + ['itemName' => 'Primary', 'watchedSec' => 120]], $later);
+            $b->logActiveStreams([$stream + ['itemName' => 'Other', 'watchedSec' => 180]], $later);
+        }
+        $rows = $db->select('server_id, item_name, watched_sec')->from('play_history')->orderBy('id')->fetchAll();
+        self::assertSame([JellyfinConnection::PRIMARY_ID, $second->id, JellyfinConnection::PRIMARY_ID, $second->id], array_column($rows, 'server_id'));
+        self::assertSame(['Primary', 'Other', 'Primary', 'Other'], array_column($rows, 'item_name'));
+        self::assertSame([3500, 3500, 120, 180], array_map('intval', array_column($rows, 'watched_sec')));
+    }
+
+    public function testSecondaryExclusionEditsPreserveScopeAndRejectStaleWriters(): void
+    {
+        $this->configureEnvironment();
+        $this->servers = [self::ENV_ENDPOINT => self::SERVER, self::NEW_ENDPOINT => self::OTHER_SERVER];
+        $service = $this->service();
+        $server = $service->saveSecondary(null, 'Cabin', self::NEW_ENDPOINT, 'other-key', true, 0);
+        $store = new SecondaryServerExclusions($this->database, $server->id);
+        $fields = ['monitoring_users' => 'Casey', 'notification_users' => 'Morgan', 'notification_libraries' => '"TV, HD"',
+            'ranking_libraries' => 'Family'];
+        $this->rejects('access_changed', fn () => $store->save($fields, 1, static fn () => throw new JellyfinConnectionException('access_changed')));
+        self::assertSame([], $store->read()['monitoring_users']);
+        $store->save($fields, 1, static fn () => null);
+        self::assertSame(['TV, HD'], $store->read()['notification_libraries']);
+        $this->rejects('stale_connection', fn () => $store->save(array_fill_keys(SecondaryServerExclusions::FIELDS, ''), 1, static fn () => null));
+        $oldWorker = new PlayHistoryRepository($this->database, connection: $server);
+        $this->rejects('stale_connection', $oldWorker->assertPlaybackCurrent(...));
+        $current = $service->find($server->id);
+        self::assertNotNull($current);
+        $fresh = new PlayHistoryRepository($this->database, connection: $current);
+        self::assertTrue($fresh->exclusions()->excludes('CASEY'));
+        $service->disableSecondary($server->id, $current->revision);
+        self::assertSame(['Casey'], $store->read()['monitoring_users']);
+        $this->rejects('stale_connection', fn () => $store->save($fields, $current->revision + 1, static fn () => null));
+    }
+
+    public function testAddingSecondaryPinsOriginalAndRetiresOfflineWithoutCopyingEnvironmentKey(): void
+    {
+        $service = $this->service();
+        $this->servers['https://other.example.test'] = self::OTHER_SERVER;
+        $this->rejects('primary_identity_unavailable', fn () => $service->saveSecondary(null, 'Second', 'https://other.example.test', 'other-key', true, 0));
+        $this->configureEnvironment();
+        $this->servers[self::ENV_ENDPOINT] = self::SERVER;
+        $other = $service->saveSecondary(null, 'Second', 'https://other.example.test', 'other-key', true, 0);
+        $this->assertSame(self::SERVER, $service->resolve()->boundServerId);
+        $this->assertSame('environment', $service->resolve()->source);
+        $this->assertNull($this->database->getDibi()->select('credential_envelope')->from('jellyfin_connection')->fetchSingle());
+        $this->assertSame([JellyfinConnection::PRIMARY_ID, $other->id], array_column($service->connections(), 'id'));
+        $this->assertStringNotContainsString('other-key', json_encode($service->connections(), JSON_THROW_ON_ERROR));
+        $this->rejects('duplicate_server', fn () => $service->saveSecondary(null, 'Duplicate', self::ENV_URL, 'new-key', true, 0));
+        $this->rejects('duplicate_server', fn () => $service->test('https://other.example.test', 'new-key', true, 1));
+        $this->rejects('unknown_server', fn () => $service->disableSecondary(JellyfinConnection::PRIMARY_ID, 1));
+        $before = count($this->probes);
+        unset($this->servers['https://other.example.test']);
+        $service->disableSecondary($other->id, $other->revision);
+        $this->rejects('stale_connection', fn () => $service->disableSecondary($other->id, $other->revision));
+        $disabled = $service->find($other->id);
+        self::assertNotNull($disabled);
+        self::assertFalse($disabled->enabled);
+        self::assertSame($other->storageScope, $disabled->storageScope);
+        self::assertSame('other-key', $disabled->apiKey());
+        self::assertSame($before, count($this->probes));
+    }
+
+    public function testSqliteRegistryWriterContentionReturnsAConflictAndCanBeRetried(): void
+    {
+        if ($this->sqlitePath === '') {
+            self::markTestSkipped('Exercises SQLite writer contention.');
+        }
+
+        $this->configureEnvironment();
+        $this->servers[self::ENV_ENDPOINT] = self::SERVER;
+        $this->servers['https://other.example.test'] = self::OTHER_SERVER;
+        $service = $this->service();
+        $second = $service->saveSecondary(null, 'Second', 'https://other.example.test', 'other-key', true, 0);
+        $save = fn () => $service->saveSecondary($second->id, 'Renamed', $second->endpoint, null, true, $second->revision);
+        $this->database->getDibi()->query('PRAGMA busy_timeout = 0');
+        $peer = Database::sqlite($this->sqlitePath)->getDibi();
+        $peer->query('BEGIN IMMEDIATE');
+        try {
+            $this->rejects('history_busy', $save);
+            $this->rejects('history_busy', fn () => $service->disableSecondary($second->id, $second->revision));
+            self::assertSame([409, 'history_busy'], \Mk\Framework\JellyfinConnectionWeb::failure('history_busy'));
+            self::assertSame($second->revision, $service->find($second->id)?->revision);
+            self::assertSame('Second', $service->find($second->id)?->name);
+            self::assertTrue($service->find($second->id)?->enabled);
+            self::assertSame(1, $service->resolve()->revision);
+        } finally {
+            $peer->rollback();
+            $peer->disconnect();
+        }
+
+        $renamed = $save();
+        self::assertSame('Renamed', $renamed->name);
+        $service->disableSecondary($renamed->id, $renamed->revision);
+        self::assertFalse($service->find($renamed->id)?->enabled);
+    }
+
+    public function testLegacyHistoryUpgradeKeepsIdsFlagsIndexesAndSequenceOnRetry(): void
+    {
+        $this->createLegacyHistory();
+        $db = $this->database->getDibi();
+        $db->query('CREATE INDEX fixture_item_name ON play_history (item_name' . ($this->database->getPlatform()->isSqlite() ? '' : '(40)') . ')');
+        $row = $this->legacyPlay();
+        $db->insert('play_history', $row + ['id' => 17])->execute();
+        $db->insert('play_history', ['id' => 900, 'session_key' => 'deleted-fixture'] + $row)->execute();
+        $db->delete('play_history')->where('id = 900')->execute();
+        PlayHistorySchema::ensure($this->database);
+        PlayHistorySchema::ensure($this->database);
+        $kept = $db->select('id, server_id, notified, notification_attempts, notification_claim_token')->from('play_history')->fetch();
+        self::assertNotNull($kept);
+        self::assertSame(17, (int) $kept['id']);
+        self::assertSame(JellyfinConnection::PRIMARY_ID, $kept['server_id']);
+        self::assertSame(0, (int) $kept['notified']);
+        self::assertSame(2, (int) $kept['notification_attempts']);
+        self::assertSame(str_repeat('b', 64), $kept['notification_claim_token']);
+        $indexes = $this->database->getPlatform()->isSqlite()
+            ? $db->query('PRAGMA index_list(play_history)')->fetchPairs(null, 'name')
+            : $db->query('SHOW INDEX FROM play_history')->fetchPairs(null, 'Key_name');
+        self::assertContains('fixture_item_name', $indexes);
+        $db->insert('play_history', ['server_id' => str_repeat('e', 32)] + $row)->execute();
+        self::assertGreaterThan(900, (int) $db->getInsertId());
+        self::assertSame(2, (int) $db->select('COUNT(*)')->from('play_history')->fetchSingle());
+    }
+
+    public function testSqliteUpgradeRollsBackWhenAChildDependsOnLegacyUniqueness(): void
+    {
+        if (!$this->database->getPlatform()->isSqlite()) {
+            self::markTestSkipped('This regression exercises the SQLite rebuild.');
+        }
+        $this->createLegacyHistory();
+        $db = $this->database->getDibi();
+        $db->query('PRAGMA foreign_keys = ON');
+        $db->query('CREATE TABLE fixture_history_child (session_key TEXT, item_id TEXT, FOREIGN KEY (session_key, item_id) REFERENCES play_history (session_key, item_id))');
+        $db->insert('play_history', $this->legacyPlay() + ['id' => 17])->execute();
+        $db->insert('fixture_history_child', ['session_key' => 'legacy-fixture', 'item_id' => 'legacy-item'])->execute();
+        try {
+            PlayHistorySchema::ensure($this->database);
+            self::fail('An incompatible child reference must prevent the schema replacement.');
+        } catch (RuntimeException $error) {
+            self::assertStringContainsString('foreign key', $error->getMessage());
+        }
+        self::assertFalse($this->database->getPlatform()->columnExists('play_history', 'server_id'));
+        self::assertSame(1, (int) $db->query('PRAGMA foreign_keys')->fetchSingle());
+        self::assertSame([], $db->query('PRAGMA foreign_key_check')->fetchAll());
+        self::assertSame(17, (int) $db->select('id')->from('play_history')->fetchSingle());
+        $db->insert('fixture_history_child', ['session_key' => 'legacy-fixture', 'item_id' => 'legacy-item'])->execute();
+        $db->query('DROP TABLE fixture_history_child');
+        PlayHistorySchema::ensure($this->database);
+        self::assertSame(JellyfinConnection::PRIMARY_ID, $db->select('server_id')->from('play_history')->fetchSingle());
+    }
+
+    public function testMariaDbReaderDoesNotAcquireTheHistoryWriteLockAfterUpgrade(): void
+    {
+        if ($this->database->getPlatform()->isSqlite()) {
+            self::markTestSkipped('This regression exercises MariaDB advisory locks.');
+        }
+        PlayHistorySchema::ensure($this->database);
+        $db = $this->database->getDibi();
+        $holder = new \Dibi\Connection($db->getConfig());
+        $lock = 'jellydash:history:' . substr(hash('sha256', (string) $db->getConfig('database')), 0, 46);
+        self::assertSame(1, (int) $holder->query('SELECT GET_LOCK(%s, 0)', $lock)->fetchSingle());
+        try {
+            $history = new PlayHistoryRepository($this->database, new \Mk\Framework\Jellyfin\MonitoringExclusions([]));
+            self::assertSame(0, $history->totalRows());
+        } finally {
+            $holder->query('SELECT RELEASE_LOCK(%s)', $lock);
+            $holder->disconnect();
+        }
+    }
+
+    public function testPinnedEnvironmentRejectsTheWrongServerEvenIfSessionsDoNotReportAnId(): void
+    {
+        $this->configureEnvironment();
+        $this->servers = [self::ENV_ENDPOINT => self::SERVER, self::NEW_ENDPOINT => self::OTHER_SERVER];
+        $service = $this->service();
+        $service->saveSecondary(null, 'Second', self::NEW_ENDPOINT, 'other-key', true, 0);
+        $client = new JellyfinClient(
+            connection: $service->resolve(),
+            requester: static fn (string $path): array => $path === '/Sessions' ? [] : ['Id' => self::OTHER_SERVER],
+        );
+        $this->rejects('different_server', $client->sessions(...));
+    }
+
+    public function testVerifiedSecondaryChecksIdentityBeforeReturningPlaybackWithoutServerIds(): void
+    {
+        $this->configureEnvironment();
+        $this->servers = [self::ENV_ENDPOINT => self::SERVER, self::NEW_ENDPOINT => self::OTHER_SERVER];
+        $second = $this->service()->saveSecondary(null, 'Second', self::NEW_ENDPOINT, 'other-key', true, 0);
+        $paths = [];
+        $identity = self::SERVER;
+        $playing = [['Id' => 'same-session', 'NowPlayingItem' => ['Id' => 'same-item', 'Type' => 'Movie']]];
+        $client = new JellyfinClient(
+            connection: $second,
+            requester: static function (string $path) use (&$paths, &$identity, $playing): array {
+                $paths[] = $path;
+                return $path === '/Sessions' ? $playing : ['Id' => $identity];
+            },
+        );
+        $this->rejects('different_server', $client->sessions(...));
+        $identity = self::OTHER_SERVER;
+        self::assertSame($playing, $client->sessions());
+        self::assertSame(['/Sessions', '/System/Info', '/Sessions', '/System/Info'], $paths);
+    }
+
+    public function testPlaybackReportingPreviewAndRetriesUseTheScopedKey(): void
+    {
+        Container::set('db', $this->database);
+        $this->configureEnvironment();
+        $this->servers = [self::ENV_ENDPOINT => self::SERVER, self::NEW_ENDPOINT => self::OTHER_SERVER];
+        $second = $this->service()->saveSecondary(null, 'Second', self::NEW_ENDPOINT, 'other-key', true, 0);
+        $a = new PlayHistoryRepository($this->database);
+        $b = new PlayHistoryRepository($this->database, connection: $second);
+        $row = $this->legacyPlay() + ['legacy_session_key' => 'legacy-playback-reporting', 'user_id' => 'same-user'];
+        $seen = [];
+        self::assertSame(1, $a->importHistoricalPlays([$row], dryRun: true, dryRunSeen: $seen)['inserted']);
+        self::assertSame(1, $b->importHistoricalPlays([$row], dryRun: true, dryRunSeen: $seen)['inserted']);
+        self::assertSame(0, $a->importHistoricalPlays([$row], dryRun: true, dryRunSeen: $seen)['inserted']);
+        self::assertSame(1, $a->importHistoricalPlays([$row])['inserted']);
+        self::assertSame(1, $b->importHistoricalPlays([$row])['inserted']);
+        self::assertSame(0, $b->importHistoricalPlays([$row])['inserted']);
+    }
+
+    public function testSecondaryConnectionTestReportsASafeNameWithoutRegisteringOrPinning(): void
+    {
+        $this->configureEnvironment();
+        $reported = "  Fixture\tsecondary\x01 ";
+        $service = new JellyfinConnectionService(
+            new JellyfinConnectionRepository($this->database),
+            static function (JellyfinConnection $connection) use (&$reported): array {
+                return $connection->endpoint === self::ENV_ENDPOINT
+                    ? ['serverId' => self::SERVER, 'serverName' => 'Original']
+                    : ['serverId' => self::OTHER_SERVER, 'serverName' => $reported];
+            },
+        );
+        self::assertSame(
+            ['serverId' => self::OTHER_SERVER, 'serverName' => 'Fixture secondary'],
+            $service->testSecondary(null, self::NEW_ENDPOINT, 'fixture-other-key', true, 0),
+        );
+        $reported = 'Echoing fixture-other-key is unsafe';
+        self::assertSame('', $service->testSecondary(null, self::NEW_ENDPOINT, 'fixture-other-key', true, 0)['serverName']);
+        self::assertSame(0, $this->rowCount());
+        self::assertCount(1, $service->connections());
+        $this->rejects('duplicate_server', fn () => $service->testSecondary(null, self::ENV_URL, 'fixture-other-key', true, 0));
+        $saved = $service->saveSecondary(null, 'Second', self::NEW_ENDPOINT, 'fixture-other-key', true, 0);
+        self::assertSame(self::OTHER_SERVER, $service->testSecondary($saved->id, self::NEW_ENDPOINT, '', true, $saved->revision)['serverId']);
+        self::assertSame($saved->revision, $service->find($saved->id)?->revision);
+        $this->rejects('api_key_required', fn () => $service->testSecondary($saved->id, 'https://other.example.test', '', true, $saved->revision));
+    }
+
+    public function testPreNotificationHistoryBecomesSilentAndNewRowsStillDefaultToUnnotified(): void
+    {
+        $this->createLegacyHistory(withNotified: false);
+        $db = $this->database->getDibi();
+        $row = $this->legacyPlay();
+        unset($row['notified']);
+        $db->insert('play_history', ['id' => 17] + $row)->execute();
+        PlayHistorySchema::ensure($this->database);
+        PlayHistorySchema::ensure($this->database);
+        $db->insert('play_history', ['id' => 18, 'session_key' => 'new-fixture'] + $row)->execute();
+        self::assertSame([1, 0], array_map('intval', $db->select('notified')->from('play_history')->orderBy('id')->fetchPairs(null, 'notified')));
+    }
+
+    public function testMariaDbInterruptedNotificationUpgradeKeepsOldRowsSilentOnRetry(): void
+    {
+        if ($this->database->getPlatform()->isSqlite()) {
+            self::markTestSkipped('MariaDB has a restartable DDL boundary between the old and new defaults.');
+        }
+        $this->createLegacyHistory(withNotified: false);
+        $db = $this->database->getDibi();
+        $row = $this->legacyPlay();
+        unset($row['notified']);
+        $db->insert('play_history', ['id' => 17] + $row)->execute();
+        $db->query('ALTER TABLE play_history ADD COLUMN notified tinyint(1) NOT NULL DEFAULT 1 AFTER is_finished');
+        $db->insert('play_history', ['id' => 18, 'session_key' => 'already-live', 'notified' => 0] + $row)->execute();
+        PlayHistorySchema::ensure($this->database);
+        $db->insert('play_history', ['id' => 19, 'session_key' => 'next-play'] + $row)->execute();
+        self::assertSame([1, 0, 0], array_map('intval', $db->select('notified')->from('play_history')->orderBy('id')->fetchPairs(null, 'notified')));
+    }
+
+    private function createLegacyHistory(bool $withNotified = true): void
+    {
+        $db = $this->database->getDibi();
+        $base = '
+            session_key VARCHAR(128) NOT NULL, item_id VARCHAR(64) NOT NULL, item_type VARCHAR(16) NOT NULL,
+            item_name TEXT, series_name TEXT, user_name TEXT, library TEXT, client TEXT, device TEXT,
+            play_method VARCHAR(32) NOT NULL, started_at VARCHAR(32) NOT NULL, updated_at VARCHAR(32) NOT NULL,
+            ' . ($withNotified ? 'notified INTEGER NOT NULL DEFAULT 0,' : '') . '
+            is_finished INTEGER NOT NULL DEFAULT 0,
+            notification_attempts INTEGER NOT NULL DEFAULT 0, notification_claim_token VARCHAR(64),
+            UNIQUE (session_key, item_id)';
+        $this->database->getPlatform()->createTable(
+            'CREATE TABLE play_history (id BIGINT NOT NULL AUTO_INCREMENT PRIMARY KEY,' . $base . ') ENGINE=InnoDB',
+            'CREATE TABLE play_history (id INTEGER PRIMARY KEY AUTOINCREMENT,' . $base . ')',
+        );
+    }
+
+    /** @return array<string,int|string> */
+    private function legacyPlay(): array
+    {
+        return [
+            'session_key' => 'legacy-fixture', 'item_id' => 'legacy-item', 'item_type' => 'Movie',
+            'item_name' => 'Legacy fixture', 'play_method' => 'DirectPlay',
+            'started_at' => '2026-01-01 01:00:00', 'updated_at' => '2026-01-01 01:00:30',
+            'notified' => 0, 'notification_attempts' => 2, 'notification_claim_token' => str_repeat('b', 64),
+        ];
     }
 
     private function service(): JellyfinConnectionService

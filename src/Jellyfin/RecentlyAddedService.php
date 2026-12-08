@@ -21,7 +21,11 @@ final class RecentlyAddedService
         private ?JellyfinClient $client = null,
         private ?\DateTimeImmutable $now = null,
         private ?string $cachePath = null,
+        private ?JellyfinConnection $connection = null,
     ) {
+        if ($connection !== null) {
+            $this->client ??= new JellyfinClient(connection: $connection);
+        }
     }
 
     /**
@@ -104,8 +108,9 @@ final class RecentlyAddedService
     private function data(): array
     {
         $client = $this->client ?? new JellyfinClient();
+        $client->verifyBoundIdentity();
         $rawItems = $this->rawItems($client);
-        $serverId = $this->serverId($client);
+        $serverId = $this->connection->boundServerId ?? $this->serverId($client);
 
         try {
             $locations = $client->libraryLocations();
@@ -477,7 +482,8 @@ final class RecentlyAddedService
             return '';
         }
 
-        return '/api/image.php?item=' . rawurlencode($itemId) . '&type=Primary&maxWidth=320';
+        $url = '/api/image.php?item=' . rawurlencode($itemId) . '&type=Primary&maxWidth=320';
+        return JellyfinLinks::scopedPath($url, $this->connection->id ?? JellyfinConnection::PRIMARY_ID);
     }
 
     private function clock(): \DateTimeImmutable
@@ -515,7 +521,11 @@ final class RecentlyAddedService
 
     private function cacheFile(): string
     {
-        return $this->cachePath ?? dirname(__DIR__, 2) . '/var/cache/recently-added.json';
+        $directory = dirname(__DIR__, 2) . '/var/cache';
+        if ($this->connection !== null) {
+            $directory .= '/jellyfin/' . hash('sha256', $this->connection->id);
+        }
+        return $this->cachePath ?? $directory . '/recently-added.json';
     }
 
     /**

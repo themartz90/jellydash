@@ -38,6 +38,7 @@ final class MovieReplacementService
         // The explicit CLI source still has to select its recorded spelling or an
         // existing alias group. Equivalent GUID rows add safety evidence only.
         $exactPlays = $this->database->getDibi()->select('COUNT(*)')->from('play_history')
+            ->where('server_id = %s', JellyfinConnection::PRIMARY_ID)
             ->where($this->database->getPlatform()->isSqlite()
                 ? 'item_id COLLATE BINARY IN %in' : 'BINARY item_id IN %in', $this->replacements->members($oldId))->fetchSingle();
         if ((int) $exactPlays === 0) {
@@ -45,7 +46,7 @@ final class MovieReplacementService
         }
         $sourceIds = $this->replacements->historyMembers($oldId);
         $selection = $this->database->getDibi()->select('item_id, item_type, item_name, COUNT(*) AS plays')
-            ->from('play_history');
+            ->from('play_history')->where('server_id = %s', JellyfinConnection::PRIMARY_ID);
         $selection->where($this->replacements->historyCondition($sourceIds));
         $sourceRows = $selection->groupBy('item_id, item_type, item_name')->fetchAll();
         $titles = [];
@@ -63,13 +64,14 @@ final class MovieReplacementService
         if ($plays === 0) {
             throw new \RuntimeException('No recorded movie plays were found for the old ID.');
         }
+        $this->client->verifyBoundIdentity();
         $target = $this->lookup($currentId);
         if ($target === null || ($target['Type'] ?? null) !== 'Movie') {
             throw new \RuntimeException('The current ID must identify an existing Jellyfin movie.');
         }
         $currentId = $this->validId((string) $target['Id']);
         $targetRows = $this->database->getDibi()->select('item_type')->from('play_history')
-            ->where($this->replacements->historyCondition([$currentId]))->fetchAll();
+            ->where('server_id = %s', JellyfinConnection::PRIMARY_ID)->where($this->replacements->historyCondition([$currentId]))->fetchAll();
         foreach ($targetRows as $row) {
             if ((string) $row['item_type'] !== 'Movie') {
                 throw new \RuntimeException('The current ID also has non-movie history. No replacement was saved.');
@@ -122,7 +124,7 @@ final class MovieReplacementService
                 $members = $this->replacements->historyMembers($preview['sourceId']);
                 sort($members, SORT_STRING);
                 $rows = $this->database->getDibi()->select('item_type')->from('play_history')
-                    ->where($this->replacements->historyCondition($members))->fetchAll();
+                    ->where('server_id = %s', JellyfinConnection::PRIMARY_ID)->where($this->replacements->historyCondition($members))->fetchAll();
                 if ($rows === []) {
                     throw new \RuntimeException('No recorded movie plays were found for the old ID.');
                 }

@@ -1,0 +1,37 @@
+{% extends "_shell.twig" %}
+
+{% block page_styles %}
+<link rel="stylesheet" href="/assets/css/multi-now-playing.css?v={{ asset_revision }}">
+{% if downloads_configured %}<link rel="stylesheet" href="/assets/css/downloads.css?v={{ asset_revision }}-compact-widget-1">{% endif %}
+{% endblock %}
+
+{% block dashboard_header %}
+<div class="header-copy">
+    <h1>{{ t('playback.header') }}</h1>
+    <p><span class="live-dot is-idle" data-live-dot></span><span data-live-label aria-live="polite">{{ t('playback.multi_checking') }}</span></p>
+</div>
+{% if downloads_configured %}<a href="/downloads" data-download-indicator hidden></a>{% endif %}
+{% endblock %}
+
+{% block dashboard_content %}
+<div class="multi-now-playing" data-multi-now-playing data-now-playing-root
+     data-sources="{{ multi_servers|json_encode|e('html_attr') }}">
+    {% for server in multi_servers %}
+        <section class="multi-source" data-source-id="{{ server.id }}" aria-labelledby="multi-source-title-{{ loop.index }}">
+            <header><h2 id="multi-source-title-{{ loop.index }}" tabindex="-1">{{ server.name }}</h2><p data-source-status role="status" aria-live="polite">{{ t('playback.multi_checking') }}</p></header>
+            <div class="stream-grid" data-source-streams></div>
+        </section>
+    {% endfor %}
+</div>
+{% endblock %}
+
+{% block browser_i18n %}
+    {% set keys = shell_i18n_keys|merge(i18n_domain_keys('playback'))|merge(['navigation.downloads']) %}
+    {% include "_i18n_bootstrap.twig" with {i18n_keys: keys} only %}
+{% endblock %}
+
+{% block page_scripts %}
+    {% if downloads_configured %}<script src="/assets/js/download-indicator.js?v={{ asset_revision }}"></script>{% endif %}
+    <script src="/assets/js/now-playing.js?v={{ asset_revision }}"></script>
+    <script src="/assets/js/multi-now-playing.js?v={{ asset_revision }}"></script>
+{% endblock %}

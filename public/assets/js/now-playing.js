@@ -1,5 +1,6 @@
 (function () {
     const root = document.querySelector('[data-now-playing-root]');
+    const multiView = root?.hasAttribute?.('data-multi-now-playing') === true;
     const label = document.querySelector('[data-live-label]');
     const dot = document.querySelector('[data-live-dot]');
     const i18n = window.JellydashI18n;
@@ -161,8 +162,21 @@
             : '';
     }
 
+    function safeJellyfinUrl(value) {
+        try {
+            const url = new URL(String(value ?? ''));
+            if (!['http:', 'https:'].includes(url.protocol) || url.username || url.password || !url.hash.startsWith('#/details?')) return '';
+            return url.href;
+        } catch (_) {
+            return '';
+        }
+    }
+
     function card(stream) {
         stream = { ...stream, ...stream.display };
+        const itemUrl = safeJellyfinUrl(stream.jellyfinUrl);
+        const title = stream.title || t('unknown_title', 'Unknown title');
+        const titleHtml = itemUrl ? `<a class="stream-title-link" href="${escapeAttr(itemUrl)}" target="_blank" rel="noopener noreferrer" title="${escapeAttr(t('open_jellyfin', 'Open ' + title + ' in Jellyfin', {title}))}">${escapeHtml(title)}</a>` : escapeHtml(title);
         const status = stream.isPaused ? t('status_paused', 'Paused')
             : (stream.isLive ? t('status_live', 'Live') : t('status_playing', 'Now Playing'));
         return `
@@ -184,7 +198,7 @@
 
                     <div>
                         <div class="kind-label">${escapeHtml(stream.kindLabel || '')}</div>
-                        <h3>${escapeHtml(stream.title || t('unknown_title', 'Unknown title'))}</h3>
+                        <h3>${titleHtml}</h3>
                         <p>${escapeHtml(stream.subtitle || '')}</p>
                     </div>
 
@@ -568,7 +582,8 @@
             const headers = { Accept: 'application/json' };
             const locale = document.documentElement?.lang;
             if (locale) headers['X-Jellydash-Locale'] = locale;
-            const response = await fetch('/api/now-playing.php', {
+            const endpoint = '/api/now-playing.php' + (root.dataset.serverId ? '?server=' + encodeURIComponent(root.dataset.serverId) : '');
+            const response = await fetch(endpoint, {
                 headers,
                 cache: 'no-store',
                 signal: controller?.signal,
@@ -607,7 +622,12 @@
         }
     }
 
+    if (multiView) {
+        window.JellydashMultiCard = card;
+    }
+
     if (window.JellydashFrontendTestHooks) {
+        window.JellydashFrontendTestHooks.renderNowPlayingCard = card;
         window.JellydashFrontendTestHooks.refreshNowPlaying = refreshNowPlaying;
         window.JellydashFrontendTestHooks.renderNowPlayingError = renderError;
     }
@@ -639,6 +659,8 @@
             setDiagnosticsOpen(openCard, false);
         }
     });
+
+    if (multiView) return;
 
     refreshNowPlaying().catch(renderError);
     window.setInterval(() => {

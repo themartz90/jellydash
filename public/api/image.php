@@ -8,6 +8,9 @@ use Mk\Framework\Http\UserAvatarResponse;
 use Mk\Framework\I18n\LocalePreference;
 use Mk\Framework\Jellyfin\MovieReplacements;
 use Mk\Framework\Jellyfin\ArtworkResolver;
+use Mk\Framework\Jellyfin\ArtworkRepository;
+use Mk\Framework\Jellyfin\JellyfinClient;
+use Mk\Framework\Jellyfin\JellyfinConnection;
 use Mk\Framework\Jellyfin\JellyfinRuntime;
 use Mk\Framework\Log;
 
@@ -26,7 +29,7 @@ if (session_status() === PHP_SESSION_ACTIVE) {
     session_write_close();
 }
 
-foreach (['item', 'user', 'type', 'maxWidth', 'kind', 'tag', 'retained', 'direct', 'locale'] as $field) {
+foreach (['item', 'user', 'type', 'maxWidth', 'kind', 'tag', 'retained', 'direct', 'locale', 'server'] as $field) {
     if (isset($_GET[$field]) && !is_string($_GET[$field])) {
         header('Cache-Control: no-store');
         http_response_code(400);
@@ -41,7 +44,17 @@ $maxWidth = (int) ($_GET['maxWidth'] ?? 1280);
 // series poster instead of the per-episode still.
 $kind = (string) ($_GET['kind'] ?? '');
 
-$jellyfin = JellyfinRuntime::connection();
+try {
+    $jellyfin = JellyfinRuntime::find((string) ($_GET['server'] ?? JellyfinConnection::PRIMARY_ID));
+} catch (\Dibi\Exception $error) {
+    Log::logException($error);
+    $jellyfin = null;
+}
+if ($jellyfin === null) {
+    header('Cache-Control: no-store');
+    http_response_code(404);
+    exit;
+}
 $baseUrl = $jellyfin->endpoint;
 $token = $jellyfin->apiKey();
 $seriesResolved = false;
@@ -63,7 +76,7 @@ if ($retained) {
 if (($_GET['retained'] ?? '') === '1' && $userId === '' && $type === 'Primary'
     && preg_match('/^[A-Za-z0-9_-]{1,64}$/D', $itemId)) {
     try {
-        $resolver = new ArtworkResolver();
+        $resolver = new ArtworkResolver(artwork: new ArtworkRepository(scope: $jellyfin->storageScope));
         if ($resolver->blocked()) {
             header('Cache-Control: no-store');
             http_response_code(404);
@@ -105,7 +118,7 @@ if (($_GET['retained'] ?? '') === '1' && $userId === '' && $type === 'Primary'
     }
 }
 
-if ($baseUrl === '' || $token === '') {
+if (!$jellyfin->enabled || $baseUrl === '' || $token === '') {
     if ($placeholder !== null) {
         respondPosterPlaceholder($placeholder, $placeholderLocale);
     }
@@ -114,6 +127,15 @@ if ($baseUrl === '' || $token === '') {
 }
 
 $verifySsl = $jellyfin->verifyTls;
+if ($jellyfin->boundServerId !== null) {
+    try {
+        (new JellyfinClient(connection: $jellyfin))->verifyBoundIdentity();
+    } catch (\RuntimeException) {
+        header('Cache-Control: no-store');
+        http_response_code(404);
+        exit;
+    }
+}
 
 if ($userId !== '') {
     if (!preg_match('/^[A-Za-z0-9_-]+$/', $userId)) {
@@ -149,7 +171,7 @@ if ($itemId === '' || !preg_match('/^[A-Za-z0-9_-]+$/', $itemId)) {
 // Old History links can still request the deleted copy's artwork.
 if ($kind !== 'series' && !$direct && !$movieResolved) {
     try {
-        $itemId = (new MovieReplacements())->resolve($itemId);
+        $itemId = (new MovieReplacements(serverKey: $jellyfin->storageScope))->resolve($itemId);
     } catch (\Throwable $error) {
         Log::logException($error);
     }

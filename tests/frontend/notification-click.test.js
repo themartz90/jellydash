@@ -112,6 +112,16 @@ async function click(openClients, target) {
     await click([settings], '/jellyseerr?request=92&auth=logout');
     await click([settings], '/jellyseerr?request=9007199254740992');
     assert.equal(settings.messages.length, 1);
+    const cabin = '/now-playing?server=' + 'a'.repeat(32);
+    const cabinWindow = windowClient('https://jellydash.example.test' + cabin);
+    await click([settings, destination, cabinWindow], cabin);
+    assert.equal(cabinWindow.focused, 1);
+    await click([settings, destination], cabin);
+    assert.deepEqual(destination.navigated, ['https://jellydash.example.test' + cabin]);
+    await click([settings], cabin);
+    assert.deepEqual(settings.messages.at(-1), { type: 'jellydash:playback', url: cabin });
+    assert.deepEqual(settings.navigated, []);
+    assert.deepEqual(await click([], cabin), ['https://jellydash.example.test' + cabin]);
     process.stdout.write('Notification click tests passed.\n');
 })().catch((error) => {
     console.error(error);

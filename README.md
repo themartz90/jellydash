@@ -151,6 +151,14 @@ If you want to use your own MariaDB server or mount modules, copy [docker-compos
 
 To set up alerts, see [Notifications](#notifications).
 
+### Connecting another Jellyfin server
+
+Open **Settings > Jellyfin servers > Add server**. Enter the URL and an API key from the other Jellyfin server. Choose **Test** to see its reported name, edit the label if you like, and save. Everyone who can view this Jellydash installation can see activity from both servers.
+
+With two servers connected, **Now Playing > All servers** shows streams from both. Each card names its server. Pick an individual server in the sidebar or mobile menu to see its History, Statistics, monthly recap and Libraries. You can keep a different server open in each tab. When importing History, check the destination shown in the preview before confirming.
+
+Use **Disable** in Settings if you stop monitoring a server. Its saved History stays available for browsing and export. Downloads still shows the installation's download clients, and the Seerr queue stays associated with the original Jellyfin server.
+
 ### Unraid
 
 Jellydash is [listed in Unraid Community Apps](https://ca.unraid.net/apps/jellydash-1vybjoi0yy69ry). On your Unraid server, open Apps, search for Jellydash, and select Install.
@@ -158,6 +166,8 @@ Jellydash is [listed in Unraid Community Apps](https://ca.unraid.net/apps/jellyd
 The [Unraid template](unraid/jellydash.xml) uses the SQLite setup for a new, single-container install. See the [Unraid setup notes](unraid/README.md) for the required fields and persistent data paths. If you already run Jellydash through Compose on Unraid, keep that installation; adding the template does not move its data.
 
 ### Updating
+
+When upgrading from a single-server version, stop the old Jellydash web process and background workers before starting the new version. Back up the database and Jellydash's persistent data first. Once a second server has recorded plays, restore that backup if you need to return to a single-server version. Older versions can treat plays from different servers as the same session.
 
 For both MariaDB and SQLite:
 
@@ -433,7 +443,7 @@ Use **Import history** on the History page, or open the importer directly from S
 
 Jellydash looks up user names through the connected server's `/Users` API and media runtime through `/Items` (`RunTimeTicks`). As with live history, a play is marked finished at 95% of the item's runtime. If the item no longer exists, runtime stays empty and the play is left unfinished.
 
-`PlayDuration` is elapsed session time, not playback position. When an Emby backup includes `PauseDuration`, Jellydash subtracts that paused time from the watched total. Dates stay in the server's local time, as recorded by the plugin.
+`PlayDuration` is elapsed session time, not playback position. When an Emby backup includes `PauseDuration`, Jellydash subtracts that paused time from the watched total. Playback Reporting stores local dates without a time zone. Jellydash keeps the recorded time and uses its own configured time zone for daily and monthly reports. If a source server uses a different time zone, an imported play near midnight can appear on a different day from a live capture.
 
 Each play is assigned to the item's current library using its file path. If the item is gone, Jellydash falls back to its media type, such as Movies for a Movie or TV Shows for an Episode.
 

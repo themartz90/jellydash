@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Mk\Framework\Jellyfin;
 
+use Mk\Framework\Database;
 use Mk\Framework\Log;
 
 final class NowPlayingService
@@ -18,13 +19,29 @@ final class NowPlayingService
     ) {
     }
 
+    public static function forConnection(Database $database, JellyfinConnection $connection, ?PlayHistoryRepository $history = null): self
+    {
+        if (!$connection->enabled) {
+            throw new JellyfinConnectionException('unconfigured');
+        }
+        $client = new JellyfinClient(connection: $connection);
+        return new self(
+            client: $client,
+            mapper: self::mapperFor($client, $connection->id),
+            history: $history ?? new PlayHistoryRepository($database, connection: $connection),
+            movieIdentityCapture: static fn (array $sessions) => (new MovieRecoveryService(
+                $database, $client, new MovieIdentityRepository($database, $connection->storageScope), serverId: $connection->id,
+            ))->captureSessions($sessions),
+        );
+    }
+
     /**
      * @return array<string, mixed>
      */
     public function payload(): array
     {
         $client = $this->client ?? new JellyfinClient();
-        $mapper = $this->mapper ?? new JellyfinSessionMapper($client->baseUrl(), $client->storageScope());
+        $mapper = $this->mapper ?? self::mapperFor($client);
         $history = null;
         try {
             $history = $this->history ?? new PlayHistoryRepository();
@@ -35,7 +52,7 @@ final class NowPlayingService
         }
         $observation = $this->observe($client, $mapper, $history, true);
         $sessions = $observation['sessions'];
-        $this->captureMovieIdentities($sessions, $client);
+        $this->captureMovieIdentities($sessions, $client, $history);
         $mapped = $observation['mapped'];
         /** @var array<int, array<string, mixed>> $streams */
         $streams = $mapped['streams'];
@@ -94,7 +111,7 @@ final class NowPlayingService
     public function recordActivePlays(): int
     {
         $client = $this->client ?? new JellyfinClient();
-        $mapper = $this->mapper ?? new JellyfinSessionMapper($client->baseUrl(), $client->storageScope());
+        $mapper = $this->mapper ?? self::mapperFor($client);
         $history = $this->history ?? new PlayHistoryRepository();
         try {
             $observation = $this->observe($client, $mapper, $history, false);
@@ -102,7 +119,7 @@ final class NowPlayingService
             throw new HistoryPollDeferredException(HistoryPollDeferredException::CAPTURE, $error);
         }
         $sessions = $observation['sessions'];
-        $this->captureMovieIdentities($sessions, $client);
+        $this->captureMovieIdentities($sessions, $client, $history);
         /** @var array<int, array<string, mixed>> $streams */
         $streams = $observation['mapped']['streams'];
         try {
@@ -119,10 +136,15 @@ final class NowPlayingService
         return count($streams);
     }
 
+    private static function mapperFor(JellyfinClient $client, string $localId = JellyfinConnection::PRIMARY_ID): JellyfinSessionMapper
+    {
+        return new JellyfinSessionMapper($client->baseUrl(), $client->storageScope(), $localId, $client->linkUrl(), $client->boundServerId());
+    }
+
     /** @return array<string, mixed> */
     private function observe(JellyfinClient $client, JellyfinSessionMapper $mapper, ?PlayHistoryRepository $history, bool $displayFallback): array
     {
-        $exclusions = $this->exclusions ?? new MonitoringExclusions();
+        $exclusions = $this->exclusions ?? $history?->exclusions() ?? new MonitoringExclusions();
         $context = new class () {
             /** @var list<array<string, mixed>>|null */
             public ?array $raw = null;
@@ -135,12 +157,14 @@ final class NowPlayingService
                 throw new HistoryWriteBusyException('History storage is unavailable.');
             }
             return $history->captureSnapshot($client->storageScope(), function () use ($client, $mapper, $history, $exclusions, $context): array {
+                $history->assertPlaybackCurrent();
                 try {
                     $all = $client->sessions();
                 } catch (\Throwable $error) {
                     $context->fetchError = $error;
                     throw $error;
                 }
+                $history->assertPlaybackCurrent();
                 $at = new \DateTimeImmutable('now');
                 $counts = [];
                 foreach ($all as $session) {
@@ -165,7 +189,7 @@ final class NowPlayingService
                     'connections' => $snapshot['connections'], 'at' => $at, 'captured' => true];
             });
         } catch (\Throwable $error) {
-            if (!$displayFallback || $context->fetchError !== null) {
+            if (!$displayFallback || $context->fetchError !== null || $error instanceof JellyfinConnectionException) {
                 throw $error;
             }
             Log::logException($error);
@@ -197,14 +221,19 @@ final class NowPlayingService
     }
 
     /** @param array<int, array<string, mixed>> $sessions */
-    private function captureMovieIdentities(array $sessions, JellyfinClient $client): void
+    private function captureMovieIdentities(array $sessions, JellyfinClient $client, ?PlayHistoryRepository $history): void
     {
         if ($sessions === [] || ($this->movieIdentityCapture === null && $client->baseUrl() === '')) {
             return;
         }
         try {
             if ($this->movieIdentityCapture !== null) {
-                ($this->movieIdentityCapture)($sessions);
+                $capture = fn () => ($this->movieIdentityCapture)($sessions);
+                if ($history !== null) {
+                    $history->withCurrentPlayback($capture);
+                } else {
+                    $capture();
+                }
             } else {
                 (new MovieRecoveryService(client: $client))->captureSessions($sessions);
             }

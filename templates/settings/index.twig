@@ -3,6 +3,7 @@
 {% block page_styles %}
     <link rel="stylesheet" href="/assets/css/settings.css?v={{ asset_revision }}">
     <link rel="stylesheet" href="/assets/css/jellyfin-connection.css?v={{ asset_revision }}">
+    {% if secondary_server_management|default(false) %}<link rel="stylesheet" href="/assets/css/jellyfin-servers.css?v={{ asset_revision }}">{% endif %}
     <link rel="stylesheet" href="/assets/css/downloads.css?v={{ asset_revision }}-release-polish-1">
     <link rel="stylesheet" href="/assets/css/artwork.css?v={{ asset_revision }}">
     {% if can_manage_global %}
@@ -41,6 +42,15 @@
                 <section class="settings-card" id="settings-jellyfin" aria-labelledby="jellyfin-connection-title">
                     {% include "jellyfin/_connection_form.twig" with {connection_onboarding: false} %}
                 </section>
+            {% endif %}
+            {% if secondary_server_management|default(false) %}
+                <div class="jellyfin-servers-workspace" data-secondary-servers data-locale="{{ ui_locale }}" data-csrf="{{ csrf_token }}" data-exclusions="{{ t('settings.exclusions') }}">
+                    {% include 'jellyfin/_server_list.twig' with {servers: []} %}
+                    {% include 'jellyfin/_server_add_form.twig' %}
+                </div>
+                {% if secondary_exclusion_form|default(null) %}
+                    {% include 'settings/_secondary_exclusions.twig' with {server: secondary_exclusion_form} %}
+                {% endif %}
             {% endif %}
             {% if can_manage_global %}
             <form class="settings-form" id="settings-form" action="?req=settings" method="post" data-settings-form>
@@ -162,7 +172,7 @@
                     <svg class="icon-filled" viewBox="0 0 24 24" focusable="false"><path d="M12 2a10 10 0 1 1 -7.071 2.929a10 10 0 0 1 7.071 -2.929zm0 2a8 8 0 0 0 -5.657 13.657l11.314 -11.314a7.963 7.963 0 0 0 -5.657 -2.343zm7.071 3.757l-11.314 11.314a8 8 0 0 0 11.314 -11.314z"></path></svg>
                 </span>
                 <span class="settings-card-copy">
-                    <strong>{{ t('settings.exclusions') }}</strong>
+                    <strong>{{ t('settings.exclusions') }}{% if primary_exclusion_name|default('') %} · {{ primary_exclusion_name }}{% endif %}</strong>
                     <span>{{ t('settings.exclusions_help') }}</span>
                 </span>
             </header>
@@ -382,12 +392,14 @@
                 <form class="settings-import-form" action="/api/history-csv.php" method="post" enctype="multipart/form-data" data-import-drop data-import-endpoint="/api/history-csv.php" data-import-source="jellydash">
                     <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
                     <input type="hidden" name="commit" value="1">
+                    {% include 'settings/_import_server.twig' %}
                     <label class="settings-drop" data-import-dropzone>
                         <input type="file" name="jellydash_history" accept=".csv,text/csv">
                         <svg class="icon-filled" viewBox="0 0 24 24" role="img" focusable="false" aria-hidden="true"><path d="M12 2l.117 .007a1 1 0 0 1 .876 .876l.007 .117v4l.005 .15a2 2 0 0 0 1.838 1.844l.157 .006h4l.117 .007a1 1 0 0 1 .876 .876l.007 .117v9a3 3 0 0 1 -2.824 2.995l-.176 .005h-10a3 3 0 0 1 -2.995 -2.824l-.005 -.176v-14a3 3 0 0 1 2.824 -2.995l.176 -.005zm0 9l-.09 .004l-.058 .007l-.118 .025l-.105 .035l-.113 .054l-.111 .071a1 1 0 0 0 -.112 .097l-2.5 2.5a1 1 0 0 0 0 1.414l.094 .083a1 1 0 0 0 1.32 -.083l.793 -.793v3.586a1 1 0 0 0 2 0v-3.585l.793 .792a1 1 0 0 0 1.414 -1.414l-2.5 -2.5l-.082 -.073l-.104 -.074l-.098 -.052l-.11 -.044l-.112 -.03l-.126 -.017z"></path><path d="M19 7h-4l-.001 -4.001z"></path></svg>
                         <strong>{{ t('history.import_choose_csv') }}</strong>
                         <span>{{ t('history.import_drop_here') }}</span>
                     </label>
+                    {% if require_import_server %}<button type="submit" class="settings-secondary-btn">{{ t('history.import_preview') }}</button>{% endif %}
                 </form>
             </article>
 
@@ -401,12 +413,14 @@
                 <form class="settings-import-form" action="/api/playback-reporting.php" method="post" enctype="multipart/form-data" data-import-drop data-import-endpoint="/api/playback-reporting.php" data-import-source="playback-reporting">
                     <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
                     <input type="hidden" name="commit" value="1">
+                    {% include 'settings/_import_server.twig' %}
                     <label class="settings-drop" data-import-dropzone>
                         <input type="file" name="playback_reporting" accept=".tsv,.txt,.db,.sqlite,.sqlite3,text/tab-separated-values,text/plain">
                         <svg class="icon-filled" viewBox="0 0 24 24" role="img" focusable="false" aria-hidden="true"><path d="M12 2l.117 .007a1 1 0 0 1 .876 .876l.007 .117v4l.005 .15a2 2 0 0 0 1.838 1.844l.157 .006h4l.117 .007a1 1 0 0 1 .876 .876l.007 .117v9a3 3 0 0 1 -2.824 2.995l-.176 .005h-10a3 3 0 0 1 -2.995 -2.824l-.005 -.176v-14a3 3 0 0 1 2.824 -2.995l.176 -.005zm0 9l-.09 .004l-.058 .007l-.118 .025l-.105 .035l-.113 .054l-.111 .071a1 1 0 0 0 -.112 .097l-2.5 2.5a1 1 0 0 0 0 1.414l.094 .083a1 1 0 0 0 1.32 -.083l.793 -.793v3.586a1 1 0 0 0 2 0v-3.585l.793 .792a1 1 0 0 0 1.414 -1.414l-2.5 -2.5l-.082 -.073l-.104 -.074l-.098 -.052l-.11 -.044l-.112 -.03l-.126 -.017z"></path><path d="M19 7h-4l-.001 -4.001z"></path></svg>
                         <strong>{{ t('history.import_choose_plugin') }}</strong>
                         <span>{{ t('history.import_plugin_format') }}</span>
                     </label>
+                    {% if require_import_server %}<button type="submit" class="settings-secondary-btn">{{ t('history.import_preview') }}</button>{% endif %}
                     <div class="settings-import-alt" data-import-alt hidden>
                         <span class="settings-import-or">{{ t('history.import_or') }}</span>
                         <button type="submit" name="import_source" value="plugin" class="settings-secondary-btn" data-import-plugin>{{ t('history.import_server_plugin') }}</button>
@@ -471,7 +485,7 @@
         {% set keys = keys|merge(i18n_domain_keys('artwork'))|merge(i18n_domain_keys('external_posters')) %}
         {% set keys = keys|merge([
             'history.cancel', 'history.close', 'history.hide_progress',
-            'history.import_action', 'history.import_already_present', 'history.import_analysis_failed',
+            'history.import_action', 'history.import_already_present', 'history.import_analysis_failed', 'history.import_destination_selected',
             'history.import_backup_count', 'history.import_checked', 'history.import_checking',
             'history.import_choose_backup_first', 'history.import_choose_csv_first', 'history.import_complete',
             'history.import_conflicts', 'history.import_counting', 'history.import_csv_skipped',
@@ -496,6 +510,7 @@
     <script src="/assets/js/downloads.js?v={{ asset_revision }}"></script>
     {% if can_manage_global %}
         <script src="/assets/js/jellyfin-connection.js?v={{ asset_revision }}"></script>
+        {% if secondary_server_management|default(false) %}<script src="/assets/js/jellyfin-servers.js?v={{ asset_revision }}"></script>{% endif %}
         <script src="/assets/js/artwork.js?v={{ asset_revision }}"></script>
         <script src="/assets/js/external-posters.js?v={{ asset_revision }}"></script>
         {% include "_import_history_dialog.twig" %}

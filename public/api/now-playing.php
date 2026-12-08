@@ -4,10 +4,12 @@ declare(strict_types=1);
 
 use Dotenv\Dotenv;
 use Mk\Framework\Config;
+use Mk\Framework\Container;
 use Mk\Framework\I18n\LocalePreference;
 use Mk\Framework\Jellyfin\NowPlayingPresentation;
 use Mk\Framework\Jellyfin\NowPlayingService;
 use Mk\Framework\Log;
+use Mk\Framework\JellyfinReadWeb;
 
 define('ROOT_DIR', dirname(__DIR__, 2));
 
@@ -31,7 +33,17 @@ $translator = LocalePreference::apiTranslator();
 
 try {
     $presentation = new NowPlayingPresentation($translator);
-    $payload = (new NowPlayingService())->payload();
+    $service = new NowPlayingService();
+    if (array_key_exists('server', $_GET)) {
+        $connection = JellyfinReadWeb::activeConnection($_GET['server']);
+        if ($connection === null) {
+            http_response_code(404);
+            echo json_encode(['error' => $translator->text('playback.sessions_load_error')], JSON_THROW_ON_ERROR);
+            return;
+        }
+        $service = NowPlayingService::forConnection(Container::db(), $connection);
+    }
+    $payload = $service->payload();
     foreach ($payload['streams'] as &$stream) {
         $stream['display'] = $presentation->stream($stream);
         unset($stream['displayFacts']);

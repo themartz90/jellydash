@@ -161,6 +161,19 @@ class Authorization
     /** @return array{id: int, username: string, name: string, role: int, auth_generation: int}|null */
     public function verifiedUser(): ?array
     {
+        return $this->verifiedUserWithLock(false);
+    }
+
+    /** @return array{id: int, username: string, name: string, role: int, auth_generation: int}|null */
+    public function verifiedUserForWrite(): ?array
+    {
+        $this->enforceTimeouts();
+        return $this->verifiedUserWithLock(true);
+    }
+
+    /** @return array{id: int, username: string, name: string, role: int, auth_generation: int}|null */
+    private function verifiedUserWithLock(bool $lock): ?array
+    {
         $sessionUser = $_SESSION[self::SESSION_USER] ?? null;
         if (!is_array($sessionUser) || !is_int($sessionUser['id'] ?? null)
             || $sessionUser['id'] < 1 || !is_int($sessionUser['auth_generation'] ?? null)
@@ -170,8 +183,11 @@ class Authorization
         }
         $id = $sessionUser['id'];
 
-        $row = $this->dibi->select('id, username, name, role, auth_generation')->from('users')
-            ->where('id = %i', $id)->limit(1)->fetch();
+        $sql = 'SELECT id, username, name, role, auth_generation FROM users WHERE id = %i LIMIT 1';
+        if ($lock && !$this->db->getPlatform()->isSqlite()) {
+            $sql .= ' FOR UPDATE';
+        }
+        $row = $this->dibi->query($sql, $id)->fetch();
         if (!$row || !self::isValidRole((int) $row['role'])
             || (int) $row['auth_generation'] !== $sessionUser['auth_generation']) {
             $this->clearLoginSession();

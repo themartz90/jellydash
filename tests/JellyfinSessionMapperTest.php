@@ -101,6 +101,25 @@ final class JellyfinSessionMapperTest extends TestCase
         $this->assertNotSame($streams[0]['id'], $streams[1]['id']);
     }
 
+    public function testDetailsLinkUsesTheBrowserEndpointAndMatchingServerIdentity(): void
+    {
+        $mapper = new JellyfinSessionMapper('http://internal.test:8096', browserBaseUrl: 'https://watch.test/media',
+            boundServerId: 'original');
+        $valid = $this->movieSession();
+        $valid['ServerId'] = 'original';
+        $conflict = $valid;
+        $conflict['NowPlayingItem']['ServerId'] = 'other';
+        $badId = $valid;
+        $badId['NowPlayingItem']['Id'] = 'bad&id=another';
+        $live = $valid;
+        $live['NowPlayingItem']['Type'] = 'TvChannel';
+        $missing = $this->movieSession();
+        $streams = $mapper->map([$valid, $conflict, $badId, $live, $missing])['streams'];
+        $expected = 'https://watch.test/media/web/#/details?id=item-2&serverId=original';
+        self::assertSame([$expected, '', '', '', $expected], array_column($streams, 'jellyfinUrl'));
+        self::assertSame('', (new JellyfinSessionMapper(browserBaseUrl: 'https://watch.test'))->map([$missing])['streams'][0]['jellyfinUrl']);
+    }
+
     public function testMissingRuntimeUsesUnknownEndpointAndRemainingTime(): void
     {
         $session = $this->movieSession();

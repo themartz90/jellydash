@@ -725,6 +725,31 @@ final class MovieRecoveryServiceTest extends TestCase
         self::assertSame(['Alpha', 'alpha', 'bravo', 'zulu'], $method->invoke($this->service));
     }
 
+    public function testAutomaticRecoveryIgnoresAnotherServersCollidingHistory(): void
+    {
+        $this->seed('old');
+        foreach ([
+            ['old', 'Movie', 'Secondary copy'],
+            ['new', 'Episode', 'Secondary episode'],
+            ['secondary-only', 'Movie', 'Secondary-only copy'],
+        ] as [$id, $type, $title]) {
+            $this->connection->insert('play_history', [
+                'server_id' => str_repeat('b', 32), 'session_key' => 'secondary-' . $id, 'item_id' => $id,
+                'item_type' => $type, 'item_name' => $title, 'library' => 'Secondary library',
+                'library_resolved_at' => '2026-10-11 12:00:00', 'play_method' => 'DirectPlay',
+                'started_at' => '2026-10-11 12:00:00', 'updated_at' => '2026-10-11 12:05:00',
+            ])->execute();
+        }
+        $this->live = ['old' => $this->movie('old')];
+        $this->settle();
+        self::assertNull($this->identities->get('secondary-only'));
+        $this->live = ['new' => $this->movie('new')];
+        $this->now += 301;
+        $this->settle();
+        self::assertSame(['old' => 'new'], $this->replacements->all());
+        self::assertNull($this->identities->get('secondary-only'));
+    }
+
     public function testInterruptedQueueResumesAndNextCycleRevisitsEarlierNewIds(): void
     {
         foreach (['z', 'm', 'a'] as $id) {

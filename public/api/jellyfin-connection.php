@@ -23,17 +23,13 @@ $fail = static function (int $status, string $key) use ($translator): void {
     echo json_encode(['error' => $translator->text('settings.jellyfin_api_' . $key)], JSON_THROW_ON_ERROR);
 };
 try {
-    if (!(new Authorization())->can(Authorization::CAPABILITY_MANAGE_GLOBAL)) {
+    $auth = new Authorization();
+    if (!$auth->can(Authorization::CAPABILITY_MANAGE_GLOBAL)) {
         $fail(403, 'permission');
         return;
     }
-    $actor = (int) ((new Authorization())->verifiedUser()['id'] ?? 0);
-    $beforeWrite = static function () use ($actor): void {
-        $auth = new Authorization();
-        if (!$auth->can(Authorization::CAPABILITY_MANAGE_GLOBAL) || (int) ($auth->verifiedUser()['id'] ?? 0) !== $actor) {
-            throw new JellyfinConnectionException('access_changed');
-        }
-    };
+    $actor = (int) ($auth->verifiedUser()['id'] ?? 0);
+    $beforeWrite = JellyfinConnectionWeb::beforeWrite($auth, $actor);
     if (($_SERVER['REQUEST_METHOD'] ?? 'GET') !== 'POST') {
         header('Allow: POST');
         $fail(405, 'method');
@@ -85,19 +81,7 @@ try {
 } catch (JsonException) {
     $fail(400, 'request');
 } catch (JellyfinConnectionException $error) {
-    $key = match ($error->reason) {
-        'invalid_endpoint', 'invalid_link_url', 'invalid_api_key', 'api_key_required', 'authentication_failed',
-        'invalid_server_identity', 'connection_failed', 'different_server', 'history_identity_unavailable',
-        'history_busy', 'storage_failed', 'stale_connection', 'access_changed', 'environment_unavailable' => $error->reason,
-        default => 'general',
-    };
-    $status = match ($key) {
-        'stale_connection', 'different_server', 'history_identity_unavailable', 'history_busy', 'environment_unavailable' => 409,
-        'access_changed' => 403,
-        'connection_failed', 'authentication_failed', 'invalid_server_identity' => 502,
-        'storage_failed', 'general' => 500,
-        default => 422,
-    };
+    [$status, $key] = JellyfinConnectionWeb::failure($error->reason);
     $fail($status, $key);
 } catch (Throwable) {
     $fail(500, 'general');

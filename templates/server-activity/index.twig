@@ -22,7 +22,7 @@
 
 {% block dashboard_content %}
 {% if can_view_activity %}
-<div class="activity-page" data-server-activity-root>
+<div class="activity-page" data-server-activity-root{% if jellyfin_server_id|default('') %} data-server-id="{{ jellyfin_server_id }}"{% endif %}>
     <noscript><p class="activity-notice">{{ t('server_activity.javascript') }}</p></noscript>
     <section class="activity-identity" aria-label="{{ t('server_activity.server') }}" data-activity-server aria-busy="true">
         <div class="activity-server-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="7" rx="2"></rect><rect x="3" y="14" width="18" height="7" rx="2"></rect><path d="M7 6.5h.01M7 17.5h.01M15 6.5h3M15 17.5h3"></path></svg></div>

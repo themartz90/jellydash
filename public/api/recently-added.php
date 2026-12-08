@@ -8,6 +8,7 @@ use Mk\Framework\I18n\LocalePreference;
 use Mk\Framework\Jellyfin\NowPlayingPresentation;
 use Mk\Framework\Jellyfin\RecentlyAddedService;
 use Mk\Framework\Log;
+use Mk\Framework\JellyfinReadWeb;
 
 define('ROOT_DIR', dirname(__DIR__, 2));
 
@@ -31,7 +32,16 @@ $translator = LocalePreference::apiTranslator();
 
 try {
     $presentation = new NowPlayingPresentation($translator);
-    $payload = (new RecentlyAddedService())->cachedPayload();
+    $connection = null;
+    if (array_key_exists('server', $_GET)) {
+        $connection = JellyfinReadWeb::activeConnection($_GET['server']);
+        if ($connection === null) {
+            http_response_code(404);
+            echo json_encode(['error' => $translator->text('playback.recent_load_error')], JSON_THROW_ON_ERROR);
+            return;
+        }
+    }
+    $payload = (new RecentlyAddedService(connection: $connection))->cachedPayload();
     foreach ($payload['items'] as &$item) {
         $item['display'] = $presentation->recent($item);
         unset($item['displayFacts']);

@@ -98,7 +98,8 @@
         if (document.documentElement?.lang) headers['X-Jellydash-Locale'] = document.documentElement.lang;
         let response;
         try {
-            response = await fetch(`/api/recap-day.php?${params}`, { headers, cache: 'no-store', signal: controller.signal });
+            const endpoint = panel.dataset.apiUrl || '/api/recap-day.php';
+            response = await fetch(`${endpoint}${endpoint.includes('?') ? '&' : '?'}${params}`, { headers, cache: 'no-store', signal: controller.signal });
         } catch (error) {
             if (error?.name === 'AbortError') throw error;
             throw new Error(tr('offline', 'History for this day could not be loaded. Check your connection and try again.'));

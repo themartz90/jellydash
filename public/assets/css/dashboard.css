@@ -5782,3 +5782,7 @@ dialog:modal .seerr-notification:not([hidden]) {
 .language-picker button { cursor: pointer; }
 .language-picker select:focus-visible,
 .language-picker button:focus-visible { outline: 2px solid var(--color-purple); outline-offset: 2px; }
+
+.stream-title-link { color: inherit; text-decoration: none; }
+.stream-title-link:hover { text-decoration: underline; }
+.stream-title-link:focus-visible { outline: 2px solid #c3b2ff; outline-offset: 3px; border-radius: 2px; }

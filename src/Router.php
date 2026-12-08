@@ -61,14 +61,17 @@ final class Router
             $requestId = $key === 'jellyseerr' && ($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'GET' && !isset($_GET['fragment'])
                 ? RequestLink::id($_GET['request'] ?? null)
                 : null;
-            Pager::login($requestId);
+            $serverId = $key === 'now-playing' && ($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'GET'
+                ? Pager::playbackServerId($_GET['server'] ?? null) : null;
+            Pager::login($requestId, $serverId);
         }
 
         if (in_array($key, ['homepage', 'now-playing'], true)
             && ($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'GET'
             && (new Authorization())->can(Authorization::CAPABILITY_MANAGE_GLOBAL)) {
             $connection = JellyfinRuntime::connection();
-            if ($connection->source !== 'unavailable' && !$connection->configured()) {
+            if ($connection->source !== 'unavailable' && !$connection->configured()
+                && !JellyfinRuntime::hasEnabledSecondary(Container::db())) {
                 header('Location: /setup');
                 return;
             }

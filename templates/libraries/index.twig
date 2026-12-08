@@ -18,7 +18,7 @@
 {% endblock %}
 
 {% block dashboard_content %}
-    <div class="libraries-page" data-libraries-root>
+    <div class="libraries-page" data-libraries-root data-api-url="{{ jellyfin_page_urls.libraries_api|default('/api/libraries.php') }}">
         <section class="library-summary-grid is-loading" aria-label="{{ t('libraries.summary') }}" data-library-summary>
             {% for label in ['title', 'total_items', 'total_playback', 'total_plays'] %}
                 <article class="library-summary-card is-loading">

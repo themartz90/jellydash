@@ -6,7 +6,9 @@ use Dotenv\Dotenv;
 use Mk\Framework\I18n\LocalePreference;
 use Mk\Framework\Jellyfin\HistoryCsvExporter;
 use Mk\Framework\Jellyfin\HistoryFilters;
+use Mk\Framework\Jellyfin\JellyfinConnectionException;
 use Mk\Framework\Jellyfin\PlayHistoryRepository;
+use Mk\Framework\JellyfinReadWeb;
 use Mk\Framework\Log;
 
 define('ROOT_DIR', dirname(__DIR__, 2));
@@ -31,13 +33,24 @@ if (session_status() === PHP_SESSION_ACTIVE) {
 }
 
 $filters = HistoryFilters::fromQuery($_GET);
-if (isset($_GET['preview']) && (string) $_GET['preview'] === '1') {
+$preview = ($_GET['preview'] ?? '') === '1';
+try {
+    $server = JellyfinReadWeb::resolve($_GET);
+} catch (JellyfinConnectionException) {
+    http_response_code(404);
+    header('Cache-Control: no-store');
+    $translator = LocalePreference::apiTranslator();
+    $error = $translator->textOr('history.export_failed', 'Could not prepare the History export.');
+    header('Content-Type: ' . ($preview ? 'application/json' : 'text/plain') . '; charset=utf-8');
+    exit($preview ? json_encode(['error' => $error], JSON_THROW_ON_ERROR) : $error);
+}
+if ($preview) {
     header('Content-Type: application/json; charset=utf-8');
     header('Cache-Control: no-store, no-cache, must-revalidate');
 
     try {
         echo json_encode([
-            'plays' => (new PlayHistoryRepository())->historyTotal($filters),
+            'plays' => ($server->source?->history() ?? new PlayHistoryRepository())->historyTotal($filters),
         ], JSON_THROW_ON_ERROR);
     } catch (\Throwable $e) {
         Log::logException($e);
@@ -56,7 +69,7 @@ if ($output === false) {
 }
 
 try {
-    (new HistoryCsvExporter())->write($filters, $output);
+    (new HistoryCsvExporter($server->source?->history()))->write($filters, $output);
     rewind($output);
 
     $size = fstat($output);

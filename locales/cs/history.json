@@ -1134,21 +1134,45 @@
     "source": "sha256:e41705bb4ec5dce2b1148c1ab956ed208dc5476bb764ec73e58c4dd9cd990544"
   },
   {
-      "key": "history.export_method",
-      "status": "draft",
-      "text": "Metoda není povolena.",
-      "source": "sha256:c91078e6b389dfedeff780e2e4f551a46b116b31c9f1f242c0c2ef3b725e08c8"
+    "key": "history.export_method",
+    "status": "draft",
+    "text": "Metoda není povolena.",
+    "source": "sha256:c91078e6b389dfedeff780e2e4f551a46b116b31c9f1f242c0c2ef3b725e08c8"
   },
   {
-      "key": "history.export_count_failed",
-      "status": "draft",
-      "text": "Odpovídající přehrání v historii se nepodařilo spočítat.",
-      "source": "sha256:f7cd88b31a2e1628dbe996e0c4f655abe4a4dfdf8430c2bf13afc922d2e52b76"
+    "key": "history.export_count_failed",
+    "status": "draft",
+    "text": "Odpovídající přehrání v historii se nepodařilo spočítat.",
+    "source": "sha256:f7cd88b31a2e1628dbe996e0c4f655abe4a4dfdf8430c2bf13afc922d2e52b76"
   },
   {
-      "key": "history.export_write_failed",
+    "key": "history.export_write_failed",
+    "status": "draft",
+    "text": "Historii se nepodařilo exportovat.",
+    "source": "sha256:2fa4f226f57b77f8542eb35d03e172df6427c24f3220f053e2a0dd2eef21f452"
+  },
+  {
+    "key": "history.import_destination",
+    "status": "draft",
+    "text": "Cíl importu",
+    "source": "sha256:b19ac298b5daccc3a5f37a828ec8a9e2141825978e147462ffc89306e6b0a567"
+  },
+  {
+    "key": "history.import_choose_destination",
+    "status": "draft",
+    "text": "Vyberte server",
+    "source": "sha256:8a2a9ad2480aacf47b9659cff55453b69177f8db2e2a6efce62c9bef70eb4e2d"
+  },
+  {
+    "key": "history.import_destination_selected",
+    "status": "draft",
+    "text": "Cíl: {server}.",
+    "source": "sha256:3c322026bb2f181da186c41a70201595395046fd4bf37259b92c65eb46d23e21"
+  },
+  {
+      "key": "history.import_preview",
       "status": "draft",
-      "text": "Historii se nepodařilo exportovat.",
-      "source": "sha256:2fa4f226f57b77f8542eb35d03e172df6427c24f3220f053e2a0dd2eef21f452"
+      "text": "Náhled importu",
+      "source": "sha256:fe819a6376824cd26ff2711316bb3e6345a474d3295897c32ae30df960a770e0"
   }
 ]

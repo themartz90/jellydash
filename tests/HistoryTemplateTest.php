@@ -25,7 +25,8 @@ final class HistoryTemplateTest extends TestCase
             $template
         );
         $this->assertStringContainsString('history/_pager.twig', $template);
-        $this->assertStringContainsString('href="/settings#import-history"', $template);
+        $this->assertStringContainsString('#import-history"', $template);
+        $this->assertStringContainsString('?server={{ jellyfin_server_id|url_encode }}', $template);
         $this->assertStringContainsString("t('history.import')", $template);
         $this->assertStringContainsString("t('history.export_csv')", $template);
         $this->assertStringContainsString('data-history-export-open', $template);
@@ -51,7 +52,8 @@ final class HistoryTemplateTest extends TestCase
         $this->assertIsString($empty);
         $this->assertStringContainsString('{% if summary.total == 0 %}', $empty);
         $this->assertStringContainsString("t('history.import_existing')", $empty);
-        $this->assertStringContainsString('href="/settings#import-history"', $empty);
+        $this->assertStringContainsString('#import-history"', $empty);
+        $this->assertStringContainsString('?server={{ jellyfin_server_id|url_encode }}', $empty);
     }
 
     public function testHistoryExportDialogOffersClearCompleteHistoryFilters(): void

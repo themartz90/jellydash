@@ -13,6 +13,7 @@ use Mk\Framework\Jellyfin\ImportFailure;
 use Mk\Framework\Jellyfin\ImportValidationException;
 use Mk\Framework\Jellyfin\HistoryCsvImporter;
 use Mk\Framework\Jellyfin\HistoryCsvUpload;
+use Mk\Framework\Jellyfin\HistoryImportWeb;
 
 define('ROOT_DIR', dirname(__DIR__, 2));
 
@@ -43,32 +44,38 @@ if (!Csrf::validateHeader() && !Csrf::validate(is_string($csrfToken) ? $csrfToke
     exit('Invalid or missing CSRF token.');
 }
 
-if (session_status() === PHP_SESSION_ACTIVE) {
-    session_write_close();
-}
-
-$commit = isset($_POST['commit']) && (string) $_POST['commit'] === '1';
+$commit = ($_POST['commit'] ?? '') === '1';
 $wantsStream = str_contains((string) ($_SERVER['HTTP_ACCEPT'] ?? ''), 'ndjson');
 $translator = LocalePreference::translator($_SERVER['HTTP_X_JELLYDASH_LOCALE'] ?? null);
 header('Content-Language: ' . $translator->locale);
 header('Vary: X-Jellydash-Locale, Cookie');
 
 try {
+    try {
+        $target = HistoryImportWeb::forPost($_POST, 'jellydash-csv');
+    } finally {
+        if (session_status() === PHP_SESSION_ACTIVE) {
+            session_write_close();
+        }
+    }
+    $file = HistoryCsvUpload::path();
+    $importer = new HistoryCsvImporter(source: $target->source);
     if (!$commit) {
         header('Content-Type: application/json; charset=utf-8');
         echo json_encode(
-            (new HistoryCsvImporter())->previewFile(HistoryCsvUpload::path()),
+            $importer->previewFile($file) + $target->previewFields($file),
             JSON_THROW_ON_ERROR,
         );
         return;
     }
 
+    $target->verify($_POST['preview_token'] ?? null, $file);
     if ($wantsStream) {
-        streamImport($translator);
+        streamImport($translator, $importer, $file);
         return;
     }
 
-    redirectImport((new HistoryCsvImporter())->importFile(HistoryCsvUpload::path()));
+    redirectImport($importer->importFile($file));
 } catch (\Throwable $e) {
     $message = ImportFailure::message($e, $translator);
     if ($commit && !$wantsStream) {
@@ -79,7 +86,7 @@ try {
     echo json_encode(['error' => $message]);
 }
 
-function streamImport(Translator $translator): void
+function streamImport(Translator $translator, HistoryCsvImporter $importer, string $file): void
 {
     set_time_limit(300);
     header('Content-Type: application/x-ndjson; charset=utf-8');
@@ -94,7 +101,7 @@ function streamImport(Translator $translator): void
     };
 
     try {
-        $result = (new HistoryCsvImporter())->importFile(HistoryCsvUpload::path(), $emit);
+        $result = $importer->importFile($file, $emit);
     } catch (\Throwable $e) {
         $emit([
             'phase' => 'error',

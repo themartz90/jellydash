@@ -147,6 +147,7 @@
     }
 
     async function request(params, controller) {
+        if (root.dataset?.serverId) params.set('server', root.dataset.serverId);
         const timer = window.setTimeout(() => controller.abort(), 13000);
         try {
             const response = await fetch(`/api/server-activity.php?${params}`, { headers, cache: 'no-store', signal: controller.signal });

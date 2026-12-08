@@ -116,6 +116,22 @@ self.addEventListener('notificationclick', (event) => {
         if (existing) {
             if (requestPath) {
                 existing.postMessage({ type: 'jellydash:seerr-request', url: requestPath });
+            } else if (targetUrl.pathname === '/now-playing' && !targetUrl.hash
+                && /^\?server=(?:jellyfin-primary|[a-f0-9]{32})$/.test(targetUrl.search)) {
+                const playback = appWindows.find(client => new URL(client.url).pathname === '/now-playing');
+                if (playback) {
+                    try {
+                        const destination = await playback.navigate(targetUrl.href);
+                        await (destination || playback).focus();
+                        return;
+                    } catch {
+                        if (existing === playback && self.clients.openWindow) {
+                            await self.clients.openWindow(targetUrl.href);
+                            return;
+                        }
+                    }
+                }
+                existing.postMessage({ type: 'jellydash:playback', url: targetUrl.pathname + targetUrl.search });
             }
             await existing.focus();
             return;

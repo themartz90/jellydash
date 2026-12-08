@@ -3,13 +3,14 @@
 {% block dashboard_header %}
     <div class="header-copy">
         <h1>{{ t('recap.title') }}</h1><p>{{ t('recap.subtitle') }}</p>
-        {% include 'statistics/_navigation.twig' with {current_view: 'recap'} only %}
+        {% include 'statistics/_navigation.twig' with {current_view: 'recap', jellyfin_page_urls: jellyfin_page_urls|default({})} only %}
     </div>
 {% endblock %}
 {% block dashboard_content %}
 {% include '_poster_review_notice.twig' %}
 <div class="recap-page">
     <form class="recap-controls" action="/statistics/recap" method="get">
+        {% if jellyfin_server_id|default('') %}<input type="hidden" name="server" value="{{ jellyfin_server_id }}">{% endif %}
         <label><span>{{ t('recap.completed_month') }}</span><select name="month">{% for value, label in months %}<option value="{{ value }}"{{ recap.month == value ? ' selected' : '' }}>{{ label }}</option>{% endfor %}</select></label>
         <label><span>{{ t('recap.viewing_activity') }}</span><select name="viewer">{% for value, label in viewerOptions %}<option value="{{ value }}"{{ (value ~ '') is same as(viewer) ? ' selected' : '' }}>{{ label }}</option>{% endfor %}</select></label>
         <button class="recap-apply" type="submit">{{ t('recap.show_recap') }}</button>
@@ -75,7 +76,7 @@
         </div>
         <label class="recap-day-picker">{{ t('recap.day_details') }}<select data-day-picker><option value="">{{ t('recap.choose_day') }}</option>{% for day in recap.days %}<option value="{{ loop.index0 }}">{{ day.label }} · {{ day.known ? day.duration : t('recap.no_recorded_viewing') }}</option>{% endfor %}</select></label>
         <p class="recap-chart-detail" data-chart-detail aria-live="polite">{{ t('recap.select_day_help') }}</p>
-        <div class="recap-day-history" data-day-history data-month="{{ recap.month }}" data-viewer="{{ viewer }}" hidden>
+        <div class="recap-day-history" data-day-history data-api-url="{{ jellyfin_page_urls.recap_day|default('/api/recap-day.php') }}" data-month="{{ recap.month }}" data-viewer="{{ viewer }}" hidden>
             <div class="recap-day-history-head"><strong data-day-history-label></strong><span data-day-history-summary></span><button type="button" class="recap-day-history-close" data-day-history-close aria-label="{{ t('recap.close_day_history') }}">&times;</button></div>
             <p class="recap-day-history-status" data-day-history-status aria-live="polite" hidden></p>
             <ol class="recap-day-plays" data-day-plays></ol>

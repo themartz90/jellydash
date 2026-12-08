@@ -6,7 +6,10 @@ use Dotenv\Dotenv;
 use Mk\Framework\Authorization;
 use Mk\Framework\I18n\LocalePreference;
 use Mk\Framework\Jellyfin\ServerActivityFilters;
+use Mk\Framework\Jellyfin\ServerActivityClient;
 use Mk\Framework\Jellyfin\ServerActivityService;
+use Mk\Framework\Jellyfin\JellyfinConnectionException;
+use Mk\Framework\JellyfinReadWeb;
 
 define('ROOT_DIR', dirname(__DIR__, 2));
 require_once ROOT_DIR . '/utils/@constants.php';
@@ -40,7 +43,8 @@ try {
     if (!is_string($section) || !in_array($section, ['overview', 'activity'], true)) {
         throw new InvalidArgumentException('Choose a valid Server Activity section.');
     }
-    $service = new ServerActivityService();
+    $connection = JellyfinReadWeb::resolve($_GET, enabledOnly: true)->source?->connection;
+    $service = new ServerActivityService(new ServerActivityClient(connection: $connection));
     $payload = $section === 'overview' ? $service->overview() : $service->activity(ServerActivityFilters::fromQuery($_GET));
     if (($payload['state'] ?? null) === 'expired') {
         http_response_code(409);
@@ -86,6 +90,9 @@ try {
     $payload['timezone_offset'] = $zone->getOffset(new DateTimeImmutable('now'));
     $payload['timezone_offsets'] = (object) $offsets;
     echo json_encode($payload, JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+} catch (JellyfinConnectionException) {
+    http_response_code(404);
+    echo json_encode(['error' => $text('section_unavailable', 'Server Activity is unavailable.')], JSON_THROW_ON_ERROR);
 } catch (InvalidArgumentException $error) {
     http_response_code(422);
     $message = $error->getMessage();

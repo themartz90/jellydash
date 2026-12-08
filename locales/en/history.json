@@ -1121,5 +1121,28 @@
     "key": "history.export_write_failed",
     "params": {},
     "text": "Could not export History."
+  },
+  {
+    "key": "history.import_destination",
+    "params": {},
+    "text": "Import destination"
+  },
+  {
+    "key": "history.import_choose_destination",
+    "params": {},
+    "text": "Choose a server"
+  },
+  {
+    "key": "history.import_destination_selected",
+    "params": {
+      "server": "text"
+    },
+    "text": "Destination: {server}.",
+    "note": "Shown in the import confirmation with the selected Jellyfin server name."
+  },
+  {
+    "key": "history.import_preview",
+    "params": {},
+    "text": "Preview import"
   }
 ]

@@ -26,10 +26,11 @@ final class HistoryCsvImporter
         ?HistoryCsvParser $parser = null,
         ?PlayHistoryRepository $repository = null,
         ?callable $refreshLibraryOverview = null,
+        private readonly ?JellyfinReadContext $source = null,
     ) {
-        $this->database = $database ?? Container::db();
+        $this->database = $source->database ?? $database ?? Container::db();
         $this->parser = $parser ?? new HistoryCsvParser();
-        $this->repository = $repository ?? new PlayHistoryRepository($this->database);
+        $this->repository = $source?->history() ?? $repository ?? new PlayHistoryRepository($this->database);
         $this->refreshLibraryOverview = $refreshLibraryOverview;
     }
 
@@ -58,7 +59,7 @@ final class HistoryCsvImporter
         $this->emit($onProgress, 'preparing', 0, $total, 0, 0);
 
         $this->repository->prepareHistoryImport();
-        $stats = (new HistoryWriteGuard($this->database))->run(function () use ($path, $onProgress, $total): array {
+        $write = fn (): array => (new HistoryWriteGuard($this->database))->run(function () use ($path, $onProgress, $total): array {
             $connection = $this->database->getDibi();
             $connection->begin();
             try {
@@ -71,6 +72,7 @@ final class HistoryCsvImporter
 
             return $stats;
         });
+        $stats = $this->repository->withCurrentPlayback($write);
 
         if ($stats['inserted'] > 0) {
             $this->refreshLibraryOverview();
@@ -88,7 +90,7 @@ final class HistoryCsvImporter
                 return;
             }
 
-            (new LibraryOverviewService())->refreshCache();
+            (new LibraryOverviewService(source: $this->source))->refreshCache();
         } catch (\Throwable) {
             // The background warmer will pick the new plays up on its next run.
         }

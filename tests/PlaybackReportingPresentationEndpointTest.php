@@ -32,6 +32,9 @@ final class PlaybackReportingPresentationEndpointTest extends TestCase
         $code = <<<'PHP'
             namespace Mk\Framework\Jellyfin {
                 class PlaybackReportingImporter {
+                    public function __construct(?JellyfinReadContext $source = null) {
+                        if ($source !== null) throw new \LogicException('The single-server fixture must use the original import path.');
+                    }
                     public function previewPlugin(): array { return ['parsed' => 9, 'kind' => 'plugin', 'importable' => 3, 'skipped' => 4, 'conflicts' => 2]; }
                     public function importFromPlugin(bool $dryRun = false, ?callable $progress = null): array {
                         $result = ['parsed' => 9, 'inserted' => 3, 'skipped' => 4, 'conflicts' => 2, 'unresolved' => 1];

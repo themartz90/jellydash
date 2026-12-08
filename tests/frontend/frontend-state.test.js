@@ -81,7 +81,7 @@ async function testHistoryStreams() {
 
 function element(initialClasses = []) {
     return {
-        textContent: '', innerHTML: '', classList: classList(initialClasses), children: [], attributes: {},
+        textContent: '', innerHTML: '', dataset: {}, classList: classList(initialClasses), children: [], attributes: {},
         addEventListener() {}, querySelectorAll() { return []; },
         appendChild(child) { this.children.push(child); },
         setAttribute(name, value) { this.attributes[name] = value; },
@@ -116,10 +116,16 @@ async function testNowPlayingTransitions() {
     };
     runScript('public/assets/js/now-playing.js', {
         window, document, fetch: async () => response,
-        CustomEvent: function () {}, Element: function () {}, Date, Array, Number,
+        CustomEvent: function () {}, Element: function () {}, Date, Array, Number, URL,
     });
     await new Promise((resolve) => setImmediate(resolve));
     assert.equal(nav.textContent, '2');
+    for (const base of ['https://home.example.test', 'https://cabin.example.test']) {
+        const html = hooks.renderNowPlayingCard({title:'Same item', jellyfinUrl:base + '/web/#/details?id=same-item', display:{}});
+        assert.ok(html.includes('href="' + base + '/web/#/details?id=same-item"'));
+    }
+    assert.doesNotMatch(hooks.renderNowPlayingCard({title:'Same item', jellyfinUrl:'javascript:alert(1)', display:{}}), /stream-title-link/);
+    assert.doesNotMatch(hooks.renderNowPlayingCard({title:'Same item', jellyfinUrl:'https://user:pass@example.test/#/details?id=x', display:{}}), /stream-title-link/);
 
     response = { ok: false, status: 503 };
     await hooks.refreshNowPlaying().catch(hooks.renderNowPlayingError);

@@ -5,7 +5,9 @@ declare(strict_types=1);
 use Dotenv\Dotenv;
 use Mk\Framework\Config;
 use Mk\Framework\I18n\LocalePreference;
+use Mk\Framework\Jellyfin\JellyfinConnectionException;
 use Mk\Framework\Jellyfin\LibraryOverviewService;
+use Mk\Framework\JellyfinReadWeb;
 use Mk\Framework\Log;
 
 define('ROOT_DIR', dirname(__DIR__, 2));
@@ -33,7 +35,12 @@ header('Cache-Control: no-store, no-cache, must-revalidate');
 // (bin/console.php libraries:warm) and this endpoint stay in sync. A warm cache
 // means this normally returns instantly.
 try {
-    echo json_encode((new LibraryOverviewService())->cachedPayload(), JSON_THROW_ON_ERROR);
+    $server = JellyfinReadWeb::resolve($_GET);
+    echo json_encode((new LibraryOverviewService(source: $server->source))->cachedPayload(), JSON_THROW_ON_ERROR);
+} catch (JellyfinConnectionException) {
+    http_response_code(404);
+    $translator = LocalePreference::apiTranslator();
+    echo json_encode(['error' => $translator->textOr('libraries.load_error_title', 'Could not load Jellyfin libraries.')], JSON_THROW_ON_ERROR);
 } catch (\Throwable $e) {
     Log::logException($e);
 

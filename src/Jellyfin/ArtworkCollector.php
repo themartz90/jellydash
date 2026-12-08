@@ -14,6 +14,7 @@ final class ArtworkCollector
     private JellyfinClient $client;
     private ArtworkRepository $repository;
     private MonitoringExclusions $exclusions;
+    private ?JellyfinSecondaryActivity $activity;
     /** @var \Closure(string, ?string): array{body: string, contentType: string} */
     private \Closure $fetcher;
 
@@ -23,14 +24,19 @@ final class ArtworkCollector
         ?JellyfinClient $client = null,
         ?ArtworkRepository $repository = null,
         ?\Closure $fetcher = null,
-        ?MonitoringExclusions $exclusions = null
+        ?MonitoringExclusions $exclusions = null,
+        private readonly ?JellyfinConnection $connection = null,
     ) {
         $this->database = $database ?? Container::db();
-        $this->client = $client ?? JellyfinClient::forDatabase($this->database);
+        $this->client = $client ?? ($connection === null ? JellyfinClient::forDatabase($this->database) : new JellyfinClient(connection: $connection));
         $this->repository = $repository ?? new ArtworkRepository($this->database, $this->client->storageScope());
-        $this->fetcher = $fetcher ?? (new ArtworkFetcher(database: $this->database))->fetch(...);
-        $this->exclusions = $exclusions ?? new MonitoringExclusions();
-        new PlayHistoryRepository($this->database);
+        $this->fetcher = $fetcher ?? (new ArtworkFetcher(
+            $connection?->endpoint, $connection?->apiKey(), $connection?->verifyTls, $this->database,
+        ))->fetch(...);
+        $this->activity = $connection !== null && $connection->id !== JellyfinConnection::PRIMARY_ID
+            ? new JellyfinSecondaryActivity($this->database, $connection->id) : null;
+        $history = new PlayHistoryRepository($this->database, connection: $connection);
+        $this->exclusions = $exclusions ?? $history->exclusions();
     }
 
     /** @return array{saved: int, checked: int, error: ?string} */
@@ -43,18 +49,20 @@ final class ArtworkCollector
         if ((int) $source['blocked'] !== 0) {
             return $result;
         }
-        if ($this->client->baseUrl() === '' || (int) ($source['next_attempt'] ?? 0) > $now) {
+        if ($this->connection?->enabled === false || $this->client->baseUrl() === '' || (int) ($source['next_attempt'] ?? 0) > $now) {
             return $result;
         }
         $lease = null;
         try {
             $this->verifySource();
-            $lease = $this->repository->claim($now, 60);
+            $lease = $this->write(fn (): ?string => $this->repository->claim($now, 60));
             if ($lease === null) {
                 return $result;
             }
-            $this->repository->defer(null, 0);
-            $this->intake();
+            $this->write(function (): void {
+                $this->repository->defer(null, 0);
+                $this->intake();
+            });
             foreach ($this->repository->pendingItems($now, 1) as $item) {
                 if ((hrtime(true) - $start) / 1e9 >= 6) {
                     break;
@@ -68,7 +76,7 @@ final class ArtworkCollector
                     }
                     $item['status'] = in_array($reason, ['missing_item', 'metadata'], true) ? 'review' : 'pending';
                     $item['next_attempt'] = $now + 3600;
-                    $this->repository->remember($item);
+                    $this->write(fn () => $this->repository->remember($item));
                 }
             }
             foreach ($this->repository->jobs($now, max(1, min(8, $limit))) as $job) {
@@ -84,15 +92,24 @@ final class ArtworkCollector
                     $reason = self::reason($error);
                     $delay = in_array($reason, ['missing_item', 'missing_image', 'metadata', 'unsupported_format'], true)
                         ? 86400 : min(21600, 60 * (2 ** min(8, (int) $job['attempts'])));
-                    $this->repository->retry($job, $reason, $lease, $now, $delay);
+                    $this->write(fn () => $this->repository->retry($job, $reason, $lease, $now, $delay));
                     if (in_array($reason, ['authentication', 'throttled', 'decoder_missing'], true)) {
                         throw $error;
                     }
                 }
             }
+        } catch (HistoryWriteBusyException) {
+            return $result;
         } catch (\Throwable $error) {
+            if ($error instanceof JellyfinConnectionException && $error->reason === 'stale_connection') {
+                return $result;
+            }
             $result['error'] = self::reason($error);
-            $this->repository->defer($result['error'], $now + 900);
+            try {
+                $this->write(fn () => $this->repository->defer($result['error'], $now + 900));
+            } catch (HistoryWriteBusyException|JellyfinConnectionException) {
+                // The next active worker can retry after a registry change.
+            }
         } finally {
             if ($lease !== null) {
                 $this->repository->release($lease);
@@ -103,9 +120,14 @@ final class ArtworkCollector
 
     public function verifySource(): void
     {
+        $this->assertCurrent();
+        if ($this->activity !== null && $this->connection->boundServerId === null) {
+            throw new \RuntimeException('server_changed');
+        }
+        $this->client->verifyBoundIdentity();
         $known = (new MovieIdentityRepository($this->database, $this->repository->scope))->state();
         if (is_string($known['serverId'] ?? null) && $known['serverId'] !== '') {
-            if (!$this->repository->anchor($known['serverId'])) {
+            if (!$this->write(fn (): bool => $this->repository->anchor($known['serverId']))) {
                 throw new \RuntimeException('server_changed');
             }
         }
@@ -113,7 +135,10 @@ final class ArtworkCollector
         if (!is_array($info) || !is_string($info['Id'] ?? null)) {
             throw new \RuntimeException('request_failed');
         }
-        if (!$this->repository->anchor($info['Id'])) {
+        if ($this->connection?->boundServerId !== null && self::canonical($info['Id']) !== $this->connection->boundServerId) {
+            throw new \RuntimeException('server_changed');
+        }
+        if (!$this->write(fn (): bool => $this->repository->anchor($info['Id']))) {
             throw new \RuntimeException('server_changed');
         }
     }
@@ -121,10 +146,12 @@ final class ArtworkCollector
     private function intake(): void
     {
         $db = $this->database->getDibi();
+        $serverId = $this->connection->id ?? JellyfinConnection::PRIMARY_ID;
         $freshCursor = (int) $this->repository->source()['fresh_cursor'];
         $equal = $this->database->getPlatform()->isSqlite() ? 'h.item_id COLLATE BINARY = a.item_id' : 'BINARY h.item_id = BINARY a.item_id';
         $freshQuery = $db->select('h.*')->from('play_history')->as('h')->leftJoin('artwork_items')->as('a')
             ->on('a.source_key = %s AND ' . $equal, $this->repository->scope)
+            ->where('h.server_id = %s', $serverId)
             ->where('h.artwork_observed_at IS NOT NULL AND (a.observed_at IS NULL OR a.observed_at < h.artwork_observed_at)')
             ->where('h.id > %i', $freshCursor)
             ->where('h.artwork_observation LIKE %s', '%"source":"' . $this->repository->scope . '"%')
@@ -139,7 +166,8 @@ final class ArtworkCollector
         }
         $this->repository->freshCursor(count($fresh) < 50 ? 0 : $freshCursor);
         $source = $this->repository->source();
-        $rows = $db->select('*')->from('play_history')->where('id > %i', (int) $source['backfill_cursor'])
+        $rows = $db->select('*')->from('play_history')->where('server_id = %s', $serverId)
+            ->where('id > %i', (int) $source['backfill_cursor'])
             ->orderBy('id')->limit(50)->fetchAll();
         foreach ($rows as $row) {
             $this->intakeRow($row->toArray());
@@ -201,7 +229,7 @@ final class ArtworkCollector
         ArtworkRepository::id($posterId);
         $item['poster_id'] = $posterId;
         $item['status'] = 'ready';
-        $this->repository->rememberWithPoster($item);
+        $this->write(fn () => $this->repository->rememberWithPoster($item));
     }
 
     /** @param array<string, mixed> $job */
@@ -211,7 +239,7 @@ final class ArtworkCollector
         if (($meta['Type'] ?? null) !== $job['kind']) {
             throw new \RuntimeException('metadata');
         }
-        $this->repository->notePosterMetadata((string) $job['poster_id'], $meta, $lease, $now);
+        $this->write(fn () => $this->repository->notePosterMetadata((string) $job['poster_id'], $meta, $lease, $now));
         if ((int) ($this->repository->poster((string) $job['poster_id'])['provider_conflict'] ?? 0) !== 0) {
             throw new \RuntimeException('metadata');
         }
@@ -227,29 +255,31 @@ final class ArtworkCollector
             }
             $tag = $primary;
         }
-        $this->repository->enqueue((string) $job['poster_id'], (string) $job['kind'], $tag, (int) (microtime(true) * 1000000));
+        $this->write(fn () => $this->repository->enqueue((string) $job['poster_id'], (string) $job['kind'], $tag, (int) (microtime(true) * 1000000)));
         $current = $this->repository->poster((string) $job['poster_id']);
         if ($current === null || (int) $current['suppressed'] !== 0) {
             return false;
         }
         $job = $current;
         if ($tag !== null && $current['last_error'] === 'unsupported_format') {
-            $this->repository->retry($current, 'unsupported_format', $lease, $now, 86400);
+            $this->write(fn () => $this->repository->retry($current, 'unsupported_format', $lease, $now, 86400));
             return false;
         }
         $old = $this->repository->image((string) $job['poster_id']);
         if ($tag !== null && $old !== null && $tag === $old['tag']) {
-            $this->repository->retry($current, null, $lease, $now, 86400);
+            $this->write(fn () => $this->repository->retry($current, null, $lease, $now, 86400));
             return false;
         }
+        $this->assertCurrent();
         $image = ($this->fetcher)((string) $job['poster_id'], $tag);
         $image = ArtworkFetcher::validate($image['body'], $image['contentType']);
-        return $this->repository->publish($current, $image['body'], $image['contentType'], $lease, $now, ArtworkRepository::budget());
+        return $this->write(fn (): bool => $this->repository->publish($current, $image['body'], $image['contentType'], $lease, $now, ArtworkRepository::budget()));
     }
 
     /** @return array<string, mixed> */
     public function lookup(string $id): array
     {
+        $this->assertCurrent();
         ArtworkRepository::id($id);
         $payload = $this->client->getJson('/Items?' . http_build_query(['Ids' => $id, 'Fields' => 'ProviderIds',
             'CollapseBoxSetItems' => 'false', 'Limit' => 2], '', '&', PHP_QUERY_RFC3986), 4, 524288);
@@ -269,6 +299,29 @@ final class ArtworkCollector
         return $item;
     }
 
+    private function assertCurrent(): void
+    {
+        if ($this->activity !== null && $this->connection !== null) {
+            $this->activity->assertCurrent($this->connection);
+        }
+    }
+
+    /**
+     * @template T
+     * @param callable(): T $operation
+     * @return T
+     */
+    private function write(callable $operation): mixed
+    {
+        if ($this->activity === null) {
+            return $operation();
+        }
+        return $this->activity->run(function () use ($operation): mixed {
+            $this->assertCurrent();
+            return $operation();
+        });
+    }
+
     private static function canonical(string $id): string
     {
         $guid = strtolower(str_replace('-', '', $id));
@@ -277,6 +330,9 @@ final class ArtworkCollector
 
     private static function reason(\Throwable $error): string
     {
+        if ($error instanceof JellyfinConnectionException && $error->reason === 'different_server') {
+            return 'server_changed';
+        }
         if (in_array($error->getCode(), [401, 403], true)) {
             return 'authentication';
         }

@@ -20,7 +20,7 @@ use Twig\TwigFunction;
  */
 class View
 {
-    public const ASSET_REVISION = '20261207-v2.1.0';
+    public const ASSET_REVISION = '20261207-multiple-servers';
 
     private Environment $twig;
     private Translator $translator;
@@ -62,6 +62,16 @@ class View
         $this->twig->addFunction(new TwigFunction('playback_stats', $playback->stats(...)));
 
         // Expose the CSRF token to every template (for forms).
+        $navigationServers = [];
+        try {
+            foreach (JellyfinRuntime::connections(Container::db()) as $connection) {
+                $navigationServers[] = ['id' => $connection->id, 'enabled' => $connection->enabled && $connection->configured()];
+            }
+        } catch (\Throwable) {
+            // Leave destinations unqualified if the registry cannot be read.
+        }
+        $this->twig->addGlobal('multi_server_navigation_enabled', count($navigationServers) > 1);
+        $this->twig->addGlobal('navigation_servers', $navigationServers);
         $this->twig->addGlobal('csrf_token', Csrf::token());
         $this->twig->addGlobal('asset_revision', self::ASSET_REVISION);
 

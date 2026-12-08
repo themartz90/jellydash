@@ -45,6 +45,7 @@ final class PlayHistoryRepository implements LibraryHistorySource
     private MovieReplacements $movieReplacements;
     private PlaybackSessionState $playbackState;
     private ?string $captureSourceKey = null;
+    private readonly string $serverId;
     /** @var \WeakMap<\Dibi\Connection, true>|null */
     private static ?\WeakMap $schemaConnections = null;
 
@@ -75,19 +76,51 @@ final class PlayHistoryRepository implements LibraryHistorySource
         ?ThemePlaybackExclusions $themePlaybackExclusions = null,
         ?MovieReplacements $movieReplacements = null,
         private ?HistorySampleQueue $sampleQueue = null,
+        private readonly ?JellyfinConnection $connection = null,
     ) {
         $database ??= Container::db();
         $this->database = $database;
         $this->db = $database->getDibi();
         $this->platform = $database->getPlatform();
         $this->monitoringExclusions = $monitoringExclusions;
+        $this->serverId = $this->connection->id ?? JellyfinConnection::PRIMARY_ID;
         $this->ensureSchema();
         $this->playbackState = new PlaybackSessionState($database);
-        $this->movieReplacements = $movieReplacements ?? new MovieReplacements($database);
+        $this->movieReplacements = $movieReplacements ?? new MovieReplacements($database, $this->connection?->storageScope);
         $this->themePlaybackExclusions = $themePlaybackExclusions ?? new ThemePlaybackExclusions(
             $database,
-            JellyfinRuntime::connection($this->database)->storageScope,
+            $this->storageScope(),
+            serverId: $this->serverId,
+            beforePlaybackWrite: $this->serverId === JellyfinConnection::PRIMARY_ID ? null : $this->withCurrentPlayback(...),
         );
+    }
+
+    public function assertPlaybackCurrent(): void
+    {
+        if ($this->connection !== null && $this->serverId !== JellyfinConnection::PRIMARY_ID) {
+            (new JellyfinSecondaryActivity($this->database, $this->serverId))->assertCurrent($this->connection);
+        }
+    }
+
+    /**
+     * @template T
+     * @param callable(): T $operation
+     * @return T
+     */
+    public function withCurrentPlayback(callable $operation): mixed
+    {
+        if ($this->serverId === JellyfinConnection::PRIMARY_ID) {
+            return $operation();
+        }
+        return (new JellyfinSecondaryActivity($this->database, $this->serverId))->run(function () use ($operation): mixed {
+            $this->assertPlaybackCurrent();
+            return $operation();
+        });
+    }
+
+    private function storageScope(): string
+    {
+        return $this->connection->storageScope ?? JellyfinRuntime::connection($this->database)->storageScope;
     }
 
     public function themePlaybackExclusions(): ThemePlaybackExclusions
@@ -116,7 +149,8 @@ final class PlayHistoryRepository implements LibraryHistorySource
 
     public function visibleHistorySql(string $historyAlias = 'play_history', bool $alsoPending = false): string
     {
-        return $this->themePlaybackExclusions->visibilitySql($historyAlias, $alsoPending);
+        return '(' . $this->db->translate('%n.%n = %s', $historyAlias, 'server_id', $this->serverId)
+            . ' AND ' . $this->themePlaybackExclusions->visibilitySql($historyAlias, $alsoPending) . ')';
     }
 
     /**
@@ -139,24 +173,29 @@ final class PlayHistoryRepository implements LibraryHistorySource
                 Log::logException($e);
             }
         }
-        ($this->sampleQueue ??= HistorySampleQueue::forDatabase($this->database))->record(
+        $queue = $this->sampleQueue ??= HistorySampleQueue::forDatabase($this->database, $this->storageScope());
+        $this->withCurrentPlayback(fn () => $queue->record(
             $valid,
             $now,
             function (array $pending, \DateTimeImmutable $observedAt, ?array $capture = null) use ($guard): void {
                 $this->prepareHistoryImport();
                 $guard->runSample(fn () => $capture === null ? $this->applyLegacySnapshot($pending, $observedAt) : $this->applyCapturedSnapshot($pending, $observedAt, $capture));
             }
-        );
+        ));
     }
 
     /** @param \Closure(): array<string, mixed> $prepare @return array<string, mixed> */
     public function captureSnapshot(string $source, \Closure $prepare): array
     {
+        if ($this->connection !== null && $source !== $this->connection->storageScope) {
+            throw new \InvalidArgumentException('Playback capture does not belong to this Jellyfin server.');
+        }
         $this->captureSourceKey = $source;
-        return ($this->sampleQueue ??= HistorySampleQueue::forDatabase($this->database))->capture(
+        return ($this->sampleQueue ??= HistorySampleQueue::forDatabase($this->database, $this->storageScope()))->capture(
             $source,
             $prepare,
-            fn (string $journal): int => $this->playbackState->captureOrder($source, $journal)
+            fn (string $journal): int => $this->playbackState->captureOrder($source, $journal),
+            $this->serverId === JellyfinConnection::PRIMARY_ID ? null : $this->withCurrentPlayback(...),
         );
     }
 
@@ -164,19 +203,21 @@ final class PlayHistoryRepository implements LibraryHistorySource
     public function drainSnapshots(\Closure $enrich): void
     {
         $guard = new HistoryWriteGuard($this->database);
-        ($this->sampleQueue ??= HistorySampleQueue::forDatabase($this->database))->drain(function (array $pending, \DateTimeImmutable $at, ?array $capture = null) use ($guard, $enrich): void {
+        ($this->sampleQueue ??= HistorySampleQueue::forDatabase($this->database, $this->storageScope()))->drain(function (array $pending, \DateTimeImmutable $at, ?array $capture = null) use ($guard, $enrich): void {
             $this->prepareHistoryImport();
             if ($capture === null || $capture['source'] === $this->captureSourceKey) {
                 $pending = $enrich($pending);
             }
-            $guard->runSample(fn () => $capture === null ? $this->applyLegacySnapshot($pending, $at) : $this->applyCapturedSnapshot($pending, $at, $capture));
+            $this->withCurrentPlayback(fn () => $guard->runSample(
+                fn () => $capture === null ? $this->applyLegacySnapshot($pending, $at) : $this->applyCapturedSnapshot($pending, $at, $capture),
+            ));
         });
     }
 
     /** @param list<array<string, mixed>> $streams */
     private function applyLegacySnapshot(array $streams, \DateTimeImmutable $at): void
     {
-        $source = $this->captureSourceKey ?? JellyfinRuntime::connection($this->database)->storageScope;
+        $source = $this->captureSourceKey ?? $this->storageScope();
         foreach ($streams as $stream) {
             $state = $this->playbackState->connection($source, (string) $stream['id']);
             if ($state !== null) {
@@ -192,6 +233,9 @@ final class PlayHistoryRepository implements LibraryHistorySource
     /** @param list<array<string, mixed>> $streams @param array<string, mixed> $capture */
     private function applyCapturedSnapshot(array $streams, \DateTimeImmutable $at, array $capture): void
     {
+        if ($this->connection !== null && $capture['source'] !== $this->connection->storageScope) {
+            throw new \RuntimeException('Pending playback does not belong to this Jellyfin server.');
+        }
         $operation = function () use ($streams, $at, $capture): void {
             if (($capture['receipt_id'] ?? null) !== null && $this->playbackState->hasReceipt($capture['source'], $capture['receipt_id'])) {
                 return;
@@ -251,9 +295,9 @@ final class PlayHistoryRepository implements LibraryHistorySource
             }
         };
         $originalThemes = $this->themePlaybackExclusions;
-        $currentSource = $this->captureSourceKey ?? JellyfinRuntime::connection($this->database)->storageScope;
+        $currentSource = $this->captureSourceKey ?? $this->storageScope();
         if ($capture['source'] !== $currentSource) {
-            $this->themePlaybackExclusions = new ThemePlaybackExclusions($this->database, $capture['source']);
+            $this->themePlaybackExclusions = new ThemePlaybackExclusions($this->database, $capture['source'], serverId: $this->serverId);
         }
         try {
             if ($this->platform->isSqlite()) {
@@ -437,7 +481,7 @@ final class PlayHistoryRepository implements LibraryHistorySource
             }
 
             $update = $this->db->update('play_history', $data)
-                ->where('id = %i', (int) $existing['id']);
+                ->where('id = %i AND server_id = %s', (int) $existing['id'], $this->serverId);
             if ($previousSampleEpoch === null) {
                 $update->where('last_sample_epoch IS NULL');
             } else {
@@ -458,6 +502,7 @@ final class PlayHistoryRepository implements LibraryHistorySource
             ? self::replayPrefix($sessionKey, $itemId) . $now->getTimestamp() . '-' . bin2hex(random_bytes(8))
             : $sessionKey;
         $data['item_id'] = $itemId;
+        $data['server_id'] = $this->serverId;
         $data['started_at'] = $nowSql;
         $data['started_at_epoch'] = $now->getTimestamp();
         $data['notified'] = 0;
@@ -494,7 +539,7 @@ final class PlayHistoryRepository implements LibraryHistorySource
         $this->db->update('play_history', [
             'artwork_observation' => $observation,
             'artwork_observed_at' => $observedAt,
-        ])->where('id = %i', $id)
+        ])->where('id = %i AND server_id = %s', $id, $this->serverId)
             ->where('(artwork_observed_at IS NULL OR artwork_observed_at < %i)', $observedAt)
             ->execute();
     }
@@ -522,7 +567,7 @@ final class PlayHistoryRepository implements LibraryHistorySource
 
     private function activePlaySelection(string $sessionKey, string $itemId, string $columns): \Dibi\Fluent
     {
-        return $this->db->select($columns)->from('play_history')
+        return $this->db->select($columns)->from('play_history')->where('server_id = %s', $this->serverId)
             ->where('(session_key = %s OR session_key LIKE %s)', $sessionKey, self::replayPrefix($sessionKey, $itemId) . '%')
             ->where('item_id = %s', $itemId)
             ->orderBy('started_at_epoch')->desc()
@@ -567,7 +612,7 @@ final class PlayHistoryRepository implements LibraryHistorySource
      * @param array<int, string> $ignoreLibraries
      * @return array<int, \Dibi\Row>
      */
-    public function claimUnnotifiedPlays(array $ignoreUsers, int $withinSeconds, ?\DateTimeImmutable $now = null, array $ignoreLibraries = []): array
+    public function claimUnnotifiedPlays(array $ignoreUsers, int $withinSeconds, ?\DateTimeImmutable $now = null, array $ignoreLibraries = [], ?int $claimLimit = null): array
     {
         $now ??= new \DateTimeImmutable('now');
         $nowEpoch = $now->getTimestamp();
@@ -583,7 +628,7 @@ final class PlayHistoryRepository implements LibraryHistorySource
             'notification_claimed_at_epoch' => null,
             'notification_next_attempt_at_epoch' => null,
         ])
-            ->where('notified = 0')
+            ->where('server_id = %s AND notified = 0', $this->serverId)
             ->where('started_at < %s', $since)
             ->execute();
 
@@ -595,12 +640,12 @@ final class PlayHistoryRepository implements LibraryHistorySource
             'notification_claimed_at_epoch' => null,
             'notification_next_attempt_at_epoch' => null,
         ])
-            ->where('notified = 0')
+            ->where('server_id = %s AND notified = 0', $this->serverId)
             ->where('NOT (' . $this->visibleHistorySql() . ')')
             ->execute();
 
         $rows = $this->db->select('*')
-            ->from('play_history')
+            ->from('play_history')->where('server_id = %s', $this->serverId)
             ->where('notified = 0')
             ->where('started_at >= %s', $since)
             ->where('notification_attempts < %i', 3)
@@ -641,10 +686,11 @@ final class PlayHistoryRepository implements LibraryHistorySource
 
             $token = bin2hex(random_bytes(32));
             $this->db->query(
-                'UPDATE `play_history` SET `notification_attempts` = `notification_attempts` + 1, `notification_claim_token` = %s, `notification_claimed_at_epoch` = %i, `notification_next_attempt_at_epoch` = NULL WHERE `id` = %i AND `started_at` = %s AND `notified` = 0 AND `notification_attempts` < 3 AND `notification_claim_token` IS NULL AND (`notification_next_attempt_at_epoch` IS NULL OR `notification_next_attempt_at_epoch` <= %i)',
+                'UPDATE `play_history` SET `notification_attempts` = `notification_attempts` + 1, `notification_claim_token` = %s, `notification_claimed_at_epoch` = %i, `notification_next_attempt_at_epoch` = NULL WHERE `id` = %i AND `server_id` = %s AND `started_at` = %s AND `notified` = 0 AND `notification_attempts` < 3 AND `notification_claim_token` IS NULL AND (`notification_next_attempt_at_epoch` IS NULL OR `notification_next_attempt_at_epoch` <= %i)',
                 $token,
                 $nowEpoch,
                 (int) $row['id'],
+                $this->serverId,
                 (string) $row['started_at'],
                 $nowEpoch,
             );
@@ -657,6 +703,9 @@ final class PlayHistoryRepository implements LibraryHistorySource
                     continue;
                 }
                 $claimed[] = $row;
+                if ($claimLimit !== null && count($claimed) >= $claimLimit) {
+                    break;
+                }
             }
         }
 
@@ -675,7 +724,7 @@ final class PlayHistoryRepository implements LibraryHistorySource
 
     private function finishNotificationClaim(int $id, string $token, bool $delivered, int $nowEpoch): void
     {
-        $attempts = (int) $this->db->select('notification_attempts')->from('play_history')
+        $attempts = (int) $this->db->select('notification_attempts')->from('play_history')->where('server_id = %s', $this->serverId)
             ->where('id = %i', $id)->where('notification_claim_token = %s', $token)->fetchSingle();
         if ($attempts < 1) {
             return;
@@ -686,14 +735,14 @@ final class PlayHistoryRepository implements LibraryHistorySource
             'notification_claim_token' => null,
             'notification_claimed_at_epoch' => null,
             'notification_next_attempt_at_epoch' => $terminal ? null : $nowEpoch + ($attempts === 1 ? 60 : 300),
-        ])->where('id = %i', $id)->where('notification_claim_token = %s', $token)->execute();
+        ])->where('id = %i AND server_id = %s', $id, $this->serverId)->where('notification_claim_token = %s', $token)->execute();
     }
 
     private function recoverExpiredNotificationClaims(int $nowEpoch): void
     {
         $expired = $nowEpoch - 300;
-        $this->db->query('UPDATE `play_history` SET `notified` = 1, `notification_claim_token` = NULL, `notification_claimed_at_epoch` = NULL, `notification_next_attempt_at_epoch` = NULL WHERE `notified` = 0 AND `notification_attempts` >= 3 AND `notification_claimed_at_epoch` IS NOT NULL AND `notification_claimed_at_epoch` <= %i', $expired);
-        $this->db->query('UPDATE `play_history` SET `notification_claim_token` = NULL, `notification_claimed_at_epoch` = NULL, `notification_next_attempt_at_epoch` = %i WHERE `notified` = 0 AND `notification_attempts` < 3 AND `notification_claimed_at_epoch` IS NOT NULL AND `notification_claimed_at_epoch` <= %i', $nowEpoch, $expired);
+        $this->db->query('UPDATE `play_history` SET `notified` = 1, `notification_claim_token` = NULL, `notification_claimed_at_epoch` = NULL, `notification_next_attempt_at_epoch` = NULL WHERE `server_id` = %s AND `notified` = 0 AND `notification_attempts` >= 3 AND `notification_claimed_at_epoch` IS NOT NULL AND `notification_claimed_at_epoch` <= %i', $this->serverId, $expired);
+        $this->db->query('UPDATE `play_history` SET `notification_claim_token` = NULL, `notification_claimed_at_epoch` = NULL, `notification_next_attempt_at_epoch` = %i WHERE `server_id` = %s AND `notified` = 0 AND `notification_attempts` < 3 AND `notification_claimed_at_epoch` IS NOT NULL AND `notification_claimed_at_epoch` <= %i', $nowEpoch, $this->serverId, $expired);
     }
 
     public function watchTimeToday(?\DateTimeImmutable $now = null): int
@@ -703,7 +752,7 @@ final class PlayHistoryRepository implements LibraryHistorySource
         $end = $now->setTime(23, 59, 59)->format('Y-m-d H:i:s');
 
         $selection = $this->db->select('COALESCE(SUM(COALESCE(watch_duration_sec, watched_sec)), 0)')
-            ->from('play_history');
+            ->from('play_history')->where('server_id = %s', $this->serverId);
         $this->excludeConfiguredUsers($selection);
         $this->excludeHiddenPlayback($selection);
 
@@ -718,7 +767,7 @@ final class PlayHistoryRepository implements LibraryHistorySource
         $start = $now->setTime(0, 0)->format('Y-m-d H:i:s');
         $end = $now->setTime(23, 59, 59)->format('Y-m-d H:i:s');
 
-        $selection = $this->db->select('COUNT(*)')->from('play_history');
+        $selection = $this->db->select('COUNT(*)')->from('play_history')->where('server_id = %s', $this->serverId);
         $this->excludeConfiguredUsers($selection);
         $this->excludeHiddenPlayback($selection);
 
@@ -750,7 +799,7 @@ final class PlayHistoryRepository implements LibraryHistorySource
             if ($sessionKey === '' || $itemId === '' || ($stream['isLive'] ?? false) === true) {
                 continue;
             }
-            $state = $this->playbackState->connection($this->captureSourceKey ?? JellyfinRuntime::connection($this->database)->storageScope, $sessionKey);
+            $state = $this->playbackState->connection($this->captureSourceKey ?? $this->storageScope(), $sessionKey);
             if ($state !== null) {
                 if ((int) $state['is_open'] !== 1 || $state['item_id'] !== $itemId || $state['owner_key'] !== ($stream['playbackOwner'] ?? null)
                     || ($state['server_key'] !== hash('sha256', '') && ($stream['playbackServer'] ?? hash('sha256', '')) !== hash('sha256', '') && $state['server_key'] !== $stream['playbackServer'])) {
@@ -895,7 +944,7 @@ final class PlayHistoryRepository implements LibraryHistorySource
 
     public function totalRows(): int
     {
-        $selection = $this->db->select('COUNT(*)')->from('play_history');
+        $selection = $this->db->select('COUNT(*)')->from('play_history')->where('server_id = %s', $this->serverId);
         $this->excludeConfiguredUsers($selection);
         $this->excludeHiddenPlayback($selection);
 
@@ -948,7 +997,7 @@ final class PlayHistoryRepository implements LibraryHistorySource
      */
     public function statisticsRowsForPeriod(?\DateTimeImmutable $start, ?\DateTimeImmutable $end): array
     {
-        $selection = $this->db->select(implode(', ', self::STATISTICS_COLUMNS))->from('play_history');
+        $selection = $this->db->select(implode(', ', self::STATISTICS_COLUMNS))->from('play_history')->where('server_id = %s', $this->serverId);
         $this->excludeConfiguredUsers($selection);
         $this->excludeHiddenPlayback($selection);
 
@@ -989,7 +1038,7 @@ final class PlayHistoryRepository implements LibraryHistorySource
 
     public function firstStatisticsStartedAt(): ?\DateTimeImmutable
     {
-        $selection = $this->db->select('MIN(started_at)')->from('play_history');
+        $selection = $this->db->select('MIN(started_at)')->from('play_history')->where('server_id = %s', $this->serverId);
         $this->excludeConfiguredUsers($selection);
         $this->excludeHiddenPlayback($selection);
         $value = trim((string) $selection->fetchSingle());
@@ -1068,7 +1117,7 @@ final class PlayHistoryRepository implements LibraryHistorySource
             $sessionKey = (string) ($row['session_key'] ?? '');
             $itemId = (string) ($row['item_id'] ?? '');
             $legacyKey = (string) ($row['legacy_session_key'] ?? '');
-            $identity = $sessionKey . "\0" . $itemId;
+            $identity = $this->serverId . "\0" . $sessionKey . "\0" . $itemId;
             if ($this->exclusions()->excludes($this->nullableString($row['user_name'] ?? null))) {
                 $skipped++;
             } elseif ($sessionKey === '' || $itemId === '') {
@@ -1093,7 +1142,7 @@ final class PlayHistoryRepository implements LibraryHistorySource
                 $conflicts++;
             } elseif ($dryRun) {
                 $exists = $legacyKey === '' && $this->db->select('id')
-                    ->from('play_history')->where('session_key = %s', $sessionKey)
+                    ->from('play_history')->where('server_id = %s', $this->serverId)->where('session_key = %s', $sessionKey)
                     ->where('item_id = %s', $itemId)->fetch();
                 if ($exists) {
                     $skipped++;
@@ -1107,6 +1156,8 @@ final class PlayHistoryRepository implements LibraryHistorySource
                 }
                 try {
                     unset($row['legacy_session_key']);
+                    $row['server_id'] = $this->serverId;
+                    $row['notified'] = 1;
                     $this->db->insert('play_history', $row)->execute();
                     $inserted++;
                 } catch (\Dibi\UniqueConstraintViolationException) {
@@ -1147,7 +1198,7 @@ final class PlayHistoryRepository implements LibraryHistorySource
 
         $exact = [];
         foreach (array_chunk(array_keys($keys), 300) as $chunk) {
-            foreach ($this->db->select('session_key, item_id')->from('play_history')
+            foreach ($this->db->select('session_key, item_id')->from('play_history')->where('server_id = %s', $this->serverId)
                 ->where('session_key IN %in', $chunk)->fetchAll() as $row) {
                 $exact[(string) $row['session_key'] . "\0" . (string) $row['item_id']] = true;
             }
@@ -1155,7 +1206,7 @@ final class PlayHistoryRepository implements LibraryHistorySource
 
         $legacy = [];
         foreach (array_chunk(array_keys($seconds), 300) as $chunk) {
-            foreach ($this->db->select('session_key, item_id, user_id, started_at')->from('play_history')
+            foreach ($this->db->select('session_key, item_id, user_id, started_at')->from('play_history')->where('server_id = %s', $this->serverId)
                 ->where('started_at IN %in', $chunk)
                 ->where('session_key LIKE %s', PlaybackReportingParser::SESSION_PREFIX . '%')
                 ->fetchAll() as $row) {
@@ -1244,7 +1295,7 @@ final class PlayHistoryRepository implements LibraryHistorySource
                 $skipped++;
             } elseif ($dryRun) {
                 $exists = $this->db->select('id')
-                    ->from('play_history')
+                    ->from('play_history')->where('server_id = %s', $this->serverId)
                     ->where('session_key = %s', $sessionKey)
                     ->where('item_id = %s', $itemId)
                     ->fetch();
@@ -1255,6 +1306,8 @@ final class PlayHistoryRepository implements LibraryHistorySource
                 }
             } else {
                 try {
+                    $row['server_id'] = $this->serverId;
+                    $row['notified'] = 1;
                     $this->db->insert('play_history', $row)->execute();
                     $inserted++;
                 } catch (\Dibi\UniqueConstraintViolationException) {
@@ -1305,7 +1358,7 @@ final class PlayHistoryRepository implements LibraryHistorySource
     private function repairImportedRow(string $sessionKey, string $itemId, array $row): bool
     {
         $existing = $this->db->select('id, runtime_sec, watch_duration_sec, library, library_resolved_at, started_at, started_at_epoch, updated_at, updated_at_epoch, ended_at, ended_at_epoch')
-            ->from('play_history')
+            ->from('play_history')->where('server_id = %s', $this->serverId)
             ->where('session_key = %s', $sessionKey)
             ->where('item_id = %s', $itemId)
             ->fetch();
@@ -1450,7 +1503,7 @@ final class PlayHistoryRepository implements LibraryHistorySource
             ->format('Y-m-d H:i:s');
 
         $liveRows = $this->db->select('user_id, item_id, started_at')
-            ->from('play_history')
+            ->from('play_history')->where('server_id = %s', $this->serverId)
             ->where('started_at >= %s', $min)
             ->where('started_at <= %s', $max)
             ->where('session_key NOT LIKE %s', PlaybackReportingParser::SESSION_PREFIX . '%')
@@ -1528,7 +1581,7 @@ final class PlayHistoryRepository implements LibraryHistorySource
         $pairs = $this->db->select($this->platform->isSqlite()
             ? 'DISTINCT user_name COLLATE BINARY AS user_name'
             : 'DISTINCT BINARY user_name AS user_name')
-            ->from('play_history')
+            ->from('play_history')->where('server_id = %s', $this->serverId)
             ->where('user_name IS NOT NULL')
             ->orderBy('user_name');
         $pairs->where($this->visibleHistorySql());
@@ -1552,7 +1605,7 @@ final class PlayHistoryRepository implements LibraryHistorySource
         $pairs = $this->db->select($this->platform->isSqlite()
             ? 'DISTINCT library COLLATE BINARY AS library'
             : 'DISTINCT BINARY library AS library')
-            ->from('play_history')
+            ->from('play_history')->where('server_id = %s', $this->serverId)
             ->where('library IS NOT NULL')
             ->where('library <> %s', '')
             ->orderBy('library');
@@ -1574,7 +1627,7 @@ final class PlayHistoryRepository implements LibraryHistorySource
         $selection = $this->db->select($this->platform->isSqlite()
             ? 'DISTINCT client COLLATE BINARY AS client'
             : 'DISTINCT BINARY client AS client')
-            ->from('play_history');
+            ->from('play_history')->where('server_id = %s', $this->serverId);
         $this->excludeConfiguredUsers($selection);
         $this->excludeHiddenPlayback($selection);
 
@@ -1595,7 +1648,7 @@ final class PlayHistoryRepository implements LibraryHistorySource
             return;
         }
 
-        PlayHistorySchema::ensure($this->db, $this->platform);
+        PlayHistorySchema::ensure($this->database);
         self::$schemaConnections[$this->db] = true;
     }
 
@@ -1621,7 +1674,7 @@ final class PlayHistoryRepository implements LibraryHistorySource
 
     private function filteredSelection(HistoryFilters $filters, ?\DateTimeImmutable $now, string $columns = '*'): \Dibi\Fluent
     {
-        $selection = $this->db->select($columns)->from('play_history');
+        $selection = $this->db->select($columns)->from('play_history')->where('server_id = %s', $this->serverId);
         $this->excludeConfiguredUsers($selection);
         $this->excludeHiddenPlayback($selection);
 
@@ -1629,9 +1682,17 @@ final class PlayHistoryRepository implements LibraryHistorySource
             ->apply($selection, $filters, $now);
     }
 
-    private function exclusions(): MonitoringExclusions
+    public function exclusions(): MonitoringExclusions
     {
-        return $this->monitoringExclusions ??= new MonitoringExclusions();
+        return $this->monitoringExclusions ??= new MonitoringExclusions(
+            $this->serverId === JellyfinConnection::PRIMARY_ID ? null : $this->secondaryExclusions()['monitoring_users'],
+        );
+    }
+
+    /** @return array<string,list<string>> */
+    public function secondaryExclusions(): array
+    {
+        return (new SecondaryServerExclusions($this->database, $this->serverId))->read();
     }
 
     /** @return list<string> */
@@ -1642,7 +1703,7 @@ final class PlayHistoryRepository implements LibraryHistorySource
         }
         $names = $this->db->select($this->platform->isSqlite()
             ? 'DISTINCT user_name COLLATE BINARY AS user_name'
-            : 'DISTINCT BINARY user_name AS user_name')->from('play_history')
+            : 'DISTINCT BINARY user_name AS user_name')->from('play_history')->where('server_id = %s', $this->serverId)
             ->where('user_name IS NOT NULL')->fetchPairs(null, 'user_name');
 
         return array_values(array_filter(

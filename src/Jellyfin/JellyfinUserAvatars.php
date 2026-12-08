@@ -13,9 +13,14 @@ namespace Mk\Framework\Jellyfin;
  */
 final class JellyfinUserAvatars
 {
+    public function __construct(private readonly ?JellyfinReadContext $source = null)
+    {
+    }
+
     public function url(?string $userId, int $maxWidth = 80): ?string
     {
-        return self::proxyUrl((string) $userId, '', $maxWidth);
+        $url = self::proxyUrl((string) $userId, '', $maxWidth);
+        return $url === null ? null : ($this->source?->path($url) ?? $url);
     }
 
     public static function proxyUrl(string $userId, string $imageTag = '', int $maxWidth = 80): ?string

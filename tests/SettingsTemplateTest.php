@@ -73,7 +73,8 @@ final class SettingsTemplateTest extends TestCase
         $template = file_get_contents(TEMPLATES_DIR . '/settings/index.twig');
 
         $this->assertIsString($template);
-        $this->assertStringContainsString("<strong>{{ t('settings.exclusions') }}</strong>", $template);
+        $this->assertStringContainsString("<strong>{{ t('settings.exclusions') }}", $template);
+        $this->assertStringContainsString('{{ primary_exclusion_name }}', $template);
         $this->assertStringContainsString("<legend>{{ t('settings.monitoring') }}</legend>", $template);
         $this->assertStringContainsString('name="monitoring_ignore[]"', $template);
         $this->assertStringContainsString('name="monitoring_ignore_extra"', $template);

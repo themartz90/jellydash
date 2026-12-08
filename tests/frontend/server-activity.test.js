@@ -23,7 +23,7 @@ const ready = (data) => ({ state: 'ready', stale: false, updated_at: NOW / 1000,
 const overview = { timezone: 'UTC', server: ready({ name: 'Studio', version: '10.11.0', url: 'http://jellyfin.test/web/' }), tasks: ready({ running: [], recent: [] }) };
 const events = (overrides = {}) => ready({ anchor: NOW / 1000, page: 1, pages: 3, items: [{ timestamp: NOW / 1000 - 30, name: '<img src=x onerror=alert(1)>', type: 'TaskCompleted', severity: 'Information', has_user: false }], types: ['TaskCompleted', 'PluginUpdated'], total: 70, timezone: 'UTC', ...overrides });
 
-function harness({ locale, i18n, formats = Intl } = {}) {
+function harness({ locale, i18n, formats = Intl, serverId = '' } = {}) {
     const nodes = {};
     for (const name of ['filters', 'refresh', 'type', 'server-name', 'server-meta', 'open-jellyfin', 'server-state', 'running', 'recent-tasks', 'events', 'pagination', 'coverage', 'tasks-message', 'events-message', 'task-count', 'event-count', 'event-summary', 'server', 'server-message', 'task-results', 'page-label', 'prev', 'next', 'updated', 'range', 'custom-dates']) nodes[name] = node();
     for (const name of ['server', 'running', 'events']) nodes[name].attrs['aria-busy'] = 'true';
@@ -33,7 +33,8 @@ function harness({ locale, i18n, formats = Intl } = {}) {
     const requests = [];
     const timers = [];
     let now = NOW;
-    const document = { ...(locale ? { documentElement: { lang: locale } } : {}), hidden: false, listeners: {}, querySelector(selector) { return selector === '[data-server-activity-root]' ? node() : nodes[selector.slice(15, -1)]; }, createElement: node, createElementNS: (_, tag) => node(tag), createTextNode: (text) => node('#text', text), addEventListener(name, callback) { this.listeners[name] = callback; } };
+    const root = Object.assign(node(), { dataset: { serverId } });
+    const document = { ...(locale ? { documentElement: { lang: locale } } : {}), hidden: false, listeners: {}, querySelector(selector) { return selector === '[data-server-activity-root]' ? root : nodes[selector.slice(15, -1)]; }, createElement: node, createElementNS: (_, tag) => node(tag), createTextNode: (text) => node('#text', text), addEventListener(name, callback) { this.listeners[name] = callback; } };
     const window = { JellydashI18n: i18n, location: { href: 'http://dashboard.test/server-activity', search: '' }, listeners: {}, setTimeout: () => 1, clearTimeout() {}, setInterval: (callback) => timers.push(callback), addEventListener(name, callback) { this.listeners[name] = callback; }, history: { pushState() {}, replaceState() {} } };
     class TestDate extends Date { static now() { return now; } }
     const context = { document, window, Date: TestDate, Intl: formats, URL, URLSearchParams, AbortController, Error, Number, JSON, Option: function (text, value) { return Object.assign(node('option', text), { value }); }, FormData: function () { return Object.entries(controls).filter(([, control]) => !control.disabled).map(([name, control]) => [name, control.value]); }, fetch(url, options) { return new Promise((resolve, reject) => { const request = { url, options, reject, resolve: (payload, status = 200) => resolve({ status, ok: status === 200, json: async () => payload }) }; requests.push(request); options.signal.addEventListener('abort', () => reject(Object.assign(new Error('Aborted'), { name: 'AbortError' }))); }); } };
@@ -82,7 +83,8 @@ function harness({ locale, i18n, formats = Intl } = {}) {
     await flush();
     assert.match(staleEvents.nodes.updated.textContent, /^Checked /, 'A recovered page clears the incomplete-refresh label.');
 
-    const h = harness();
+    const selectedServer = 'e'.repeat(32);
+    const h = harness({ serverId: selectedServer });
     assert.equal(h.requests.length, 2);
     h.tick(5000);
     assert.equal(h.requests.length, 2, 'Polling must allow a slow initial request to finish.');
@@ -130,6 +132,10 @@ function harness({ locale, i18n, formats = Intl } = {}) {
     assert.equal(h.nodes['event-count'].textContent, '');
     const count = h.requests.length; h.tick(60000);
     assert.equal(h.requests.length, count, 'Access denial stops polling.');
+    for (const request of h.requests) {
+        assert.equal(new URL(request.url, 'http://dashboard.test').searchParams.get('server'), selectedServer);
+    }
+    assert.ok(cached.requests.every((request) => !new URL(request.url, 'http://dashboard.test').searchParams.has('server')));
     const expired = harness();
     expired.requests[0].resolve({}, 401);
     await flush();

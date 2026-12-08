@@ -233,7 +233,7 @@ final class HistoryCsvExporterTest extends TestCase
         $this->assertStringContainsString('Content-Disposition: attachment;', $endpoint);
         $this->assertStringContainsString('php://temp/maxmemory:5242880', $endpoint);
         $this->assertStringContainsString("\$_SERVER['REQUEST_METHOD']", $endpoint);
-        $this->assertStringContainsString("(string) \$_GET['preview'] === '1'", $endpoint);
+        $this->assertStringContainsString("(\$_GET['preview'] ?? '') === '1'", $endpoint);
         $this->assertStringContainsString('historyTotal($filters)', $endpoint);
         $this->assertStringContainsString("'plays' =>", $endpoint);
         $this->assertStringContainsString('Content-Type: application/json; charset=utf-8', $endpoint);

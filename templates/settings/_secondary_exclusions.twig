@@ -1,0 +1,23 @@
+<form class="settings-card" id="server-exclusions" method="post" action="/settings?req=server-exclusions">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    <input type="hidden" name="server" value="{{ server.id }}">
+    <input type="hidden" name="revision" value="{{ server.revision }}">
+    <h2>{{ t('settings.exclusions') }} · {{ server.name }}</h2>
+    {% for group, fields in {
+        monitoring: {monitoring_users: 'excluded_users'},
+        notifications: {notification_users: 'ignored_users', notification_libraries: 'ignored_libraries'},
+        statistics: {ranking_libraries: 'excluded_libraries'}
+    } %}
+        <fieldset class="settings-exclusion-group">
+            <legend>{{ t('settings.' ~ group) }}</legend>
+            {% for field, label in fields %}
+                <label class="settings-field">
+                    <span>{{ t('settings.' ~ label) }}</span>
+                    <input type="text" name="{{ field }}" value="{{ server.fields[field] }}">
+                </label>
+            {% endfor %}
+            {% if group == 'monitoring' %}<p class="settings-note">{{ t('settings.monitoring_warning') }}</p>{% endif %}
+        </fieldset>
+    {% endfor %}
+    <button class="settings-secondary-btn" type="submit">{{ t('settings.save') }}</button>
+</form>

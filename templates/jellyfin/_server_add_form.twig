@@ -1,0 +1,29 @@
+<section class="settings-card jellyfin-connection" aria-labelledby="jellyfin-add-server-title"
+         data-server-editor data-add-secret-help="{{ t('settings.server_key_help') }}"
+         data-edit-secret-help="{{ t('settings.server_key_edit_help') }}" hidden>
+    <header class="jellyfin-connection-heading">
+        <h2 id="jellyfin-add-server-title" data-server-editor-title
+            data-add="{{ t('settings.server_add') }}" data-edit="{{ t('settings.server_edit_title') }}">{{ t('settings.server_add') }}</h2>
+        <p>{{ t('settings.server_audience') }}</p>
+    </header>
+    <form data-server-form>
+        <fieldset class="jellyfin-add-fields">
+            <label class="settings-field">
+                <span>{{ t('settings.server_name') }}</span>
+                <input name="name" type="text" maxlength="80" value="{{ server_name|default('') }}" required>
+                <small>{{ t('settings.server_name_help') }}</small>
+            </label>
+            {% include 'jellyfin/_connection_fields.twig' with {jellyfin_connection: {url: '', linkUrl: '', verifyTls: true, hasSecret: false}, connection_secret_help: 'settings.server_key_help'} %}
+            <label class="jellyfin-tls"><input type="checkbox" name="enabled" checked> {{ t('settings.server_enabled') }}</label>
+            <p class="jellyfin-result" data-server-result role="status" aria-live="polite"
+               data-testing="{{ t('settings.jellyfin_testing') }}" data-test-ok="{{ t('settings.jellyfin_test_ok') }}"
+               data-saving="{{ t('settings.jellyfin_saving') }}" data-saved="{{ t('settings.jellyfin_saved') }}"
+               data-error="{{ t('settings.jellyfin_error') }}" data-reported="{{ t('settings.server_reported_name') }}" hidden></p>
+            <div class="jellyfin-actions">
+                <button class="settings-secondary-btn" type="button" data-server-test>{{ t('settings.jellyfin_test') }}</button>
+                <button class="settings-save-btn" type="submit">{{ t('settings.jellyfin_save') }}</button>
+                <button class="settings-secondary-btn" type="button" data-server-cancel>{{ t('settings.server_cancel') }}</button>
+            </div>
+        </fieldset>
+    </form>
+</section>

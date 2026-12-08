@@ -30,6 +30,11 @@ final class LocalizedBrowseNavigationTest extends TestCase
         self::assertSame('/now-playing', LocalePreference::returnPath('//outside.invalid', 'x=1'));
         self::assertSame('/history', LocalePreference::returnPath('history', str_repeat('x', 5000)));
         self::assertSame('/login?seerr_request=42', LocalePreference::returnPath('login', 'page=outside', 42));
+        $server = str_repeat('a', 32);
+        self::assertSame('/login?playback_server=' . $server, LocalePreference::returnPath('login', null, null, $server));
+        self::assertSame('/login', LocalePreference::returnPath('login', null, null, '//other.example'));
+        self::assertSame('/history?server=' . $server, LocalePreference::returnPath('history', 'server=' . $server));
+        self::assertSame('/downloads', LocalePreference::returnPath('downloads', 'server=' . $server));
         $filters = ['reason' => array_map(static fn (int $i): string => str_repeat('Valid-transcode-reason-', 4) . $i, range(1, 56)), 'p' => 2];
         $encoded = http_build_query($filters);
         self::assertGreaterThan(4096, strlen($encoded));

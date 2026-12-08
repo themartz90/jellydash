@@ -11,8 +11,6 @@ final readonly class JellyfinConnection implements \JsonSerializable
 {
     public const PRIMARY_ID = 'jellyfin-primary';
 
-    public string $id;
-
     /** @param 'database'|'environment'|'unconfigured'|'unavailable' $source */
     public function __construct(
         public string $source,
@@ -24,11 +22,13 @@ final readonly class JellyfinConnection implements \JsonSerializable
         public ?string $boundServerId = null,
         public ?string $linkUrl = null,
         public bool $canRestoreEnvironment = false,
+        public string $id = self::PRIMARY_ID,
+        public string $name = '',
+        public bool $enabled = true,
     ) {
-        $this->id = self::PRIMARY_ID;
     }
 
-    public static function fromEnvironment(?string $storageScope = null, int $revision = 0, ?string $boundServerId = null): self
+    public static function fromEnvironment(?string $storageScope = null, int $revision = 0, ?string $boundServerId = null, string $name = ''): self
     {
         $endpoint = rtrim((string) Config::get('JELLYFIN_URL', ''), '/');
         $key = (string) Config::get('JELLYFIN_API_TOKEN', Config::get('JELLYFIN_API_KEY', ''));
@@ -46,6 +46,7 @@ final readonly class JellyfinConnection implements \JsonSerializable
         return new self(
             $source, $endpoint, $key, $verifyTls, $revision,
             $storageScope ?? ThemePlaybackExclusions::serverKey($endpoint), $boundServerId, Config::get('JELLYFIN_LINK_URL'),
+            name: $name,
         );
     }
 
@@ -64,6 +65,11 @@ final readonly class JellyfinConnection implements \JsonSerializable
         return $this->endpoint !== '' && $this->key !== '';
     }
 
+    public function displayName(string $fallback): string
+    {
+        return $this->name !== '' ? $this->name : $fallback;
+    }
+
     public function browserBaseUrl(): ?string
     {
         if ($this->source === 'unavailable') {
@@ -73,10 +79,10 @@ final readonly class JellyfinConnection implements \JsonSerializable
         return JellyfinLinks::validatedBaseUrl($linkUrl !== '' ? $linkUrl : $this->endpoint);
     }
 
-    /** @return array{id:string,source:string,credential_source:string,endpoint:string,link_url:?string,verify_tls:bool,has_api_key:bool,configured:bool,revision:int,can_restore_environment:bool} */
+    /** @return array{id:string,source:string,credential_source:string,endpoint:string,link_url:?string,verify_tls:bool,has_api_key:bool,configured:bool,revision:int,can_restore_environment:bool,name?:string,enabled?:bool} */
     public function managementData(): array
     {
-        return [
+        $data = [
             'id' => $this->id,
             'source' => $this->source,
             'credential_source' => $this->key === '' ? 'none' : ($this->source === 'database' ? 'stored' : 'environment'),
@@ -88,6 +94,10 @@ final readonly class JellyfinConnection implements \JsonSerializable
             'revision' => $this->revision,
             'can_restore_environment' => $this->canRestoreEnvironment,
         ];
+        if ($this->id !== self::PRIMARY_ID) {
+            return $data + ['name' => $this->name, 'enabled' => $this->enabled];
+        }
+        return $this->name === '' ? $data : $data + ['name' => $this->name];
     }
 
     /** @return array<string,mixed> */

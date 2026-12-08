@@ -147,8 +147,49 @@ try {
             }, 'request_failed');
             break;
 
+        case 'history:watch':
+            $database = Container::db();
+            if (Jellyfin\JellyfinRuntime::hasEnabledSecondary($database)) {
+                (new Console\JellyfinWorkerGroup())->watchHistory(static function () use ($database): array {
+                    $ids = Jellyfin\JellyfinRuntime::enabledIds($database);
+                    return array_diff($ids, [Jellyfin\JellyfinConnection::PRIMARY_ID]) === [] ? [] : $ids;
+                }, Config::interval('POLL_INTERVAL', 30));
+                break;
+            }
+            // The entrypoint repeats the original one-shot poll on a single-server installation.
+            // Fall through.
         case 'history:poll':
-            $jellyfin = Jellyfin\JellyfinRuntime::connection();
+            $option = $argv[2] ?? '';
+            $scheduledGroup = false;
+            if ($option === '') {
+                try {
+                    $scheduledGroup = Jellyfin\JellyfinRuntime::hasEnabledSecondary(Container::db());
+                } catch (\Dibi\Exception $error) {
+                    Log::logException($error);
+                }
+            }
+            if ($scheduledGroup || ($option === '--all-servers' && count($argv) === 3)) {
+                $ids = Jellyfin\JellyfinRuntime::enabledIds(Container::db());
+                exit((new Console\JellyfinWorkerGroup())->run('history:poll', $ids) ? 0 : 1);
+            }
+            if ($option !== '' && (!str_starts_with($option, '--server=') || count($argv) !== 3)) {
+                throw new \InvalidArgumentException('Use history:poll with one explicit server or an all-server pass.');
+            }
+            $selected = $option === '' ? Jellyfin\JellyfinConnection::PRIMARY_ID : substr($option, strlen('--server='));
+            $jellyfin = Jellyfin\JellyfinRuntime::find($selected);
+            if ($jellyfin === null) {
+                throw new \InvalidArgumentException('The Jellyfin server is unknown.');
+            }
+            if (!$jellyfin->enabled) {
+                break;
+            }
+            $primary = $selected === Jellyfin\JellyfinConnection::PRIMARY_ID;
+            if (!$primary && !$jellyfin->configured()) {
+                break;
+            }
+            $source = $primary ? 'default' : $jellyfin->id;
+            $history = $primary ? null : new Jellyfin\PlayHistoryRepository(Container::db(), connection: $jellyfin);
+            $nowPlaying = $primary ? new Jellyfin\NowPlayingService() : Jellyfin\NowPlayingService::forConnection(Container::db(), $jellyfin, $history);
             $collectJellyfin = $jellyfin->configured() || $jellyfin->source === 'unavailable';
             $monitor = new Health\WorkerMonitor();
             // Once a browser has introduced the one-time library repair, keep
@@ -156,7 +197,7 @@ try {
             // progress. A missing task is deliberately not started here: the
             // user should see its upgrade dialog first.
             try {
-                if ($collectJellyfin) {
+                if ($primary && $collectJellyfin) {
                     (new Jellyfin\HistoryLibraryBackfillService())->continueStartedBatch();
                 }
             } catch (\Throwable $e) {
@@ -170,19 +211,23 @@ try {
             // users in PUSH_IGNORE_USERS). No-op unless VAPID keys are set.
             (new Console\HistoryPoll(
                 static fn (): int => $collectJellyfin
-                    ? $monitor->run('history', static fn (): int => (new Jellyfin\NowPlayingService())->recordActivePlays())
+                    ? $monitor->run('history', $nowPlaying->recordActivePlays(...), $source)
                     : 0,
-                static function () use ($monitor): int {
+                static function () use ($monitor, $history, $jellyfin, $source): int {
                     if (!Config::bool('PUSH_ENABLED', true)) {
                         return 0;
                     }
-                    return $monitor->run('playback_notifications', static function (): int {
+                    return $monitor->run('playback_notifications', static function () use ($history, $jellyfin): int {
                         $dispatcher = new Notifications\NotificationDispatcher();
 
                         return $dispatcher->hasAnyChannel()
-                            ? (new Push\PlaybackNotifier(null, $dispatcher))->dispatch()
+                            ? (new Push\PlaybackNotifier(
+                                $history, $dispatcher, connection: $jellyfin,
+                                qualifyPrimary: $jellyfin->id === Jellyfin\JellyfinConnection::PRIMARY_ID
+                                    && $jellyfin->configured() && Jellyfin\JellyfinRuntime::hasEnabledSecondary(Container::db()),
+                            ))->dispatch()
                             : 0;
-                    });
+                    }, $source);
                 },
                 static function (\Throwable $error): void {
                     Log::logException($error);
@@ -192,7 +237,7 @@ try {
                 },
             ))->run();
             try {
-                if ($jellyfin->configured()) {
+                if ($primary && $jellyfin->configured()) {
                     (new Jellyfin\MovieRecoveryService())->runBatch();
                 }
             } catch (\Throwable $error) {
@@ -208,17 +253,35 @@ try {
             break;
 
         case 'artwork:poll':
-            $jellyfin = Jellyfin\JellyfinRuntime::connection();
+            $option = $argv[2] ?? '';
+            $db = Container::db();
+            $scheduledGroup = $option === '' && Jellyfin\JellyfinRuntime::hasEnabledSecondary($db);
+            if ($scheduledGroup || ($option === '--all-servers' && count($argv) === 3)) {
+                exit((new Console\JellyfinWorkerGroup())->run('artwork:poll', Jellyfin\JellyfinRuntime::enabledIds($db)) ? 0 : 1);
+            }
+            if ($option !== '' && (!str_starts_with($option, '--server=') || count($argv) !== 3)) {
+                throw new \InvalidArgumentException('Use artwork:poll with one explicit server or an all-server pass.');
+            }
+            $id = $option === '' ? Jellyfin\JellyfinConnection::PRIMARY_ID : substr($option, strlen('--server='));
+            $jellyfin = Jellyfin\JellyfinRuntime::find($id, $db);
+            if ($jellyfin === null) {
+                throw new \InvalidArgumentException('The Jellyfin server is unknown.');
+            }
+            if (!$jellyfin->enabled) {
+                break;
+            }
             if (!$jellyfin->configured() && $jellyfin->source !== 'unavailable') {
                 break;
             }
-            $result = (new Jellyfin\ArtworkCollector())->runBatch();
+            $result = (new Jellyfin\ArtworkCollector($db, connection: $jellyfin))->runBatch();
             if ($result['error'] !== null) {
                 echo 'Artwork collection paused: ' . $result['error'] . "\n";
             }
-            $external = (new Jellyfin\ExternalPosterCollector())->runBatch();
-            if ($external['error'] !== null) {
-                echo 'External poster recovery paused: ' . $external['error'] . "\n";
+            if ($id === Jellyfin\JellyfinConnection::PRIMARY_ID) {
+                $external = (new Jellyfin\ExternalPosterCollector())->runBatch();
+                if ($external['error'] !== null) {
+                    echo 'External poster recovery paused: ' . $external['error'] . "\n";
+                }
             }
             break;
 
@@ -321,7 +384,24 @@ try {
             break;
 
         case 'libraries:warm':
-            $jellyfin = Jellyfin\JellyfinRuntime::connection();
+            $option = $argv[2] ?? '';
+            $db = Container::db();
+            $multiple = $option === '' && count(Jellyfin\JellyfinRuntime::connections($db)) > 1;
+            if ($multiple || ($option === '--all-servers' && count($argv) === 3)) {
+                $ids = Jellyfin\JellyfinRuntime::enabledIds($db);
+                exit((new Console\JellyfinWorkerGroup())->run('libraries:warm', $ids) ? 0 : 1);
+            }
+            if ($option !== '' && (!str_starts_with($option, '--server=') || count($argv) !== 3)) {
+                throw new \InvalidArgumentException('Use libraries:warm with one explicit server or an all-server pass.');
+            }
+            $id = $option === '' ? Jellyfin\JellyfinConnection::PRIMARY_ID : substr($option, strlen('--server='));
+            $jellyfin = Jellyfin\JellyfinRuntime::find($id, $db);
+            if ($jellyfin === null) {
+                throw new \InvalidArgumentException('The Jellyfin server is unknown.');
+            }
+            if (!$jellyfin->enabled) {
+                break;
+            }
             if (!$jellyfin->configured() && $jellyfin->source !== 'unavailable') {
                 break;
             }
@@ -330,7 +410,11 @@ try {
             // Run on a timer by the entrypoint. Leaves the cache intact if
             // Jellyfin is unavailable.
             try {
-                (new Health\WorkerMonitor())->run('libraries', static fn () => (new Jellyfin\LibraryOverviewService())->refreshCache());
+                $source = $option === '' ? null : new Jellyfin\JellyfinReadContext(
+                    $db, $jellyfin, requireBoundIdentity: count(Jellyfin\JellyfinRuntime::connections($db)) > 1,
+                );
+                (new Health\WorkerMonitor())->run('libraries', static fn () => (new Jellyfin\LibraryOverviewService(source: $source))->refreshCache(),
+                    $id === Jellyfin\JellyfinConnection::PRIMARY_ID ? 'default' : $id);
                 echo date('c') . " libraries:warm - cache refreshed\n";
             } catch (\Throwable $e) {
                 fwrite(STDERR, date('c') . ' libraries:warm skipped: ' . $e->getMessage() . "\n");
@@ -444,13 +528,13 @@ try {
             echo "  php bin/console.php user:password <username> <new-password>\n";
             echo "  php bin/console.php user:role <username> <role 1-4>\n";
             echo "  php bin/console.php user:list\n";
-            echo "  php bin/console.php history:poll   (record currently-playing sessions)\n";
-            echo "  php bin/console.php artwork:poll   (save and refresh historical posters)\n";
+            echo "  php bin/console.php history:poll [--server=ID|--all-servers] (record currently-playing sessions)\n";
+            echo "  php bin/console.php artwork:poll [--server=ID|--all-servers] (save and refresh historical posters)\n";
             echo "  php bin/console.php artwork:expire (remove expired online poster data without network requests)\n";
             echo "  php bin/console.php history:replace-movie <old-id> <current-id> [--apply --confirm-same-movie]\n";
             echo "  php bin/console.php history:unlink-movie <old-id> [--apply]\n";
             echo "  php bin/console.php downloads:poll (refresh configured download clients)\n";
-            echo "  php bin/console.php libraries:warm (refresh the cached library overview)\n";
+            echo "  php bin/console.php libraries:warm [--server=ID|--all-servers] (refresh the cached library overview)\n";
             echo "  php bin/console.php database:migrate-to-sqlite <file> --confirm-stopped\n";
             echo "  php bin/console.php seerr:poll     (sync Jellyseerr requests + alert on new ones)\n";
             echo "  php bin/console.php push:vapid     (generate a Web Push VAPID keypair)\n";

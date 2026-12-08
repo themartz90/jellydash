@@ -5,12 +5,14 @@
         <div class="history-title-row">
             <h1>{{ t('history.title') }}</h1>
             <span class="history-title-actions">
-                <a class="history-action-link" href="/settings#import-history">
+                {% set import_available = not jellyfin_server_id|default('') %}
+                {% for server in server_navigation.servers|default([]) %}{% if server.id == jellyfin_server_id|default('') and server.enabled %}{% set import_available = true %}{% endif %}{% endfor %}
+                {% if import_available %}<a class="history-action-link" href="/settings{% if jellyfin_server_id|default('') %}?server={{ jellyfin_server_id|url_encode }}{% endif %}#import-history">
                     <svg class="icon-filled" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
                         <path d="M20 16a1 1 0 0 1 1 1v2a3 3 0 0 1 -3 3h-12a3 3 0 0 1 -3 -3v-2a1 1 0 0 1 2 0v2a1 1 0 0 0 1 1h12a1 1 0 0 0 1 -1v-2a1 1 0 0 1 1 -1m-8 -13a1 1 0 0 1 1 1v9.585l3.293 -3.292a1 1 0 0 1 1.414 1.414l-5 5a1 1 0 0 1 -.09 .08l.09 -.08a1 1 0 0 1 -.674 .292l-.033 .001h-.032l-.054 -.004l.086 .004a1 1 0 0 1 -.617 -.213a1 1 0 0 1 -.09 -.08l-5 -5a1 1 0 0 1 1.414 -1.414l3.293 3.292v-9.585a1 1 0 0 1 1 -1"></path>
                     </svg>
                     <span>{{ t('history.import') }}</span>
-                </a>
+                </a>{% endif %}
                 {% if summary.total > 0 %}
                     <button class="history-action-link is-export" type="button" data-history-export-open>
                         <svg class="icon-filled" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
@@ -38,6 +40,7 @@
         </div>
     </div>
     <form class="filter-bar" method="get" action="/history" data-history-filter-form>
+        {% if jellyfin_server_id|default('') %}<input type="hidden" name="server" value="{{ jellyfin_server_id }}">{% endif %}
         {% include 'history/_metadata_fields.twig' %}
         {% if filters.is_exact %}
             <input type="hidden" name="start" value="{{ filters.start }}">
@@ -87,7 +90,7 @@
         </select>
         <button type="submit" class="filter-submit">{{ t('history.apply') }}</button>
         {% if filters.search or filters.user or filters.library or filters.client or filters.method or filters.is_exact or filters.has_media or filters.metadata_scopes %}
-            <a class="history-clear-filters" href="/history?range=all">{{ t('history.clear_filters') }}</a>
+            <a class="history-clear-filters" href="/history?range=all{% if jellyfin_server_id|default('') %}&amp;server={{ jellyfin_server_id|url_encode }}{% endif %}">{{ t('history.clear_filters') }}</a>
         {% endif %}
     </form>
 {% endblock %}

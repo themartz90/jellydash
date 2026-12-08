@@ -6,14 +6,23 @@ namespace Mk\Framework\Pages;
 
 use Mk\Framework\Controller;
 use Mk\Framework\I18n\MonthlyRecapPresentation;
+use Mk\Framework\Jellyfin\JellyfinConnectionException;
 use Mk\Framework\Jellyfin\MonthlyRecapService;
+use Mk\Framework\JellyfinReadWeb;
 use Mk\Framework\Main;
 
 final class MonthlyRecapController extends Controller
 {
     public function handle(): void
     {
-        $data = (new MonthlyRecapService())->data(
+        try {
+            $server = JellyfinReadWeb::resolve($_GET);
+        } catch (JellyfinConnectionException) {
+            http_response_code(404);
+            $this->render('_404');
+            return;
+        }
+        $data = (new MonthlyRecapService(source: $server->source))->data(
             Main::captureGetString('month'),
             Main::captureGetString('viewer'),
         );
@@ -25,6 +34,6 @@ final class MonthlyRecapController extends Controller
                 'page' => 'statistics',
                 'hide_footer' => true,
             ]),
-        ]));
+        ], $server->viewData($this->view->translator(), '/statistics/recap?month=' . rawurlencode((string) $data['recap']['month']))));
     }
 }

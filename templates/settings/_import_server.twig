@@ -1,0 +1,9 @@
+{% if require_import_server|default(false) %}
+    <label class="settings-field">
+        <span>{{ t('history.import_destination') }}</span>
+        <select name="server" data-import-server required>
+            <option value="">{{ t('history.import_choose_destination') }}</option>
+            {% for server in import_servers %}<option value="{{ server.id }}"{% if server.id == selected_import_server %} selected{% endif %}>{{ server.name }}</option>{% endfor %}
+        </select>
+    </label>
+{% endif %}

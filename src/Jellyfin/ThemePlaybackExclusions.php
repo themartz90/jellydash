@@ -25,6 +25,8 @@ final class ThemePlaybackExclusions
         ?Database $database = null,
         private readonly string $serverKey = '',
         ?ThemePlaybackClassifier $classifier = null,
+        private readonly string $serverId = JellyfinConnection::PRIMARY_ID,
+        private readonly ?\Closure $beforePlaybackWrite = null,
     ) {
         $database ??= Container::db();
         $this->db = $database->getDibi();
@@ -182,13 +184,14 @@ final class ThemePlaybackExclusions
              FROM play_history AS ph
              LEFT JOIN theme_item_classifications AS tc
                ON tc.server_key = %s AND ' . $idMatch . '
-             WHERE ph.item_id <> %s
+             WHERE ph.server_id = %s AND ph.item_id <> %s
                AND (LOWER(ph.item_type) = %s OR LOWER(ph.item_type) = %s)
                AND (tc.item_id IS NULL OR (tc.classification = %s AND (tc.next_retry_epoch IS NULL OR tc.next_retry_epoch <= %i)))
              GROUP BY ph.item_id, ph.item_type, tc.item_id, tc.next_retry_epoch
              ORDER BY CASE WHEN tc.item_id IS NULL THEN 0 ELSE 1 END, COALESCE(tc.next_retry_epoch, 0), first_id
              LIMIT %i',
             $this->effectiveServerKey(),
+            $this->serverId,
             '',
             'audio',
             'video',
@@ -263,7 +266,11 @@ final class ThemePlaybackExclusions
     private function persistClassification(callable $write, bool $optional): void
     {
         try {
-            $write();
+            if ($this->beforePlaybackWrite !== null) {
+                ($this->beforePlaybackWrite)($write);
+            } else {
+                $write();
+            }
         } catch (\Throwable $e) {
             if (!$optional) {
                 throw $e;

@@ -1,0 +1,30 @@
+.multi-now-playing { display: grid; gap: 20px; }
+.multi-source > header { display: flex; align-items: baseline; flex-wrap: wrap; gap: 8px 14px; margin-bottom: 12px; }
+.multi-source h2 { margin: 0; color: var(--color-text); font-size: 1.05rem; overflow-wrap: anywhere; }
+.multi-source header p { margin: 0; color: var(--color-muted); font-size: .85rem; }
+.multi-source.is-offline header p { color: #ffb4b4; }
+.multi-source .stream-grid:empty { display: none; }
+.multi-status-stack {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5px;
+    min-width: 0;
+    grid-column: 1;
+    grid-row: 1;
+}
+.multi-source-badge {
+    box-sizing: border-box;
+    max-width: 100%;
+    padding: 3px 9px;
+    border: 1px solid #36658a;
+    border-radius: 999px;
+    background: #10273d;
+    color: #a8ddff;
+    font-size: .68rem;
+    line-height: 1.25;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+.multi-source.is-stale .stream-card, .multi-source.is-offline .stream-card { opacity: .7; }

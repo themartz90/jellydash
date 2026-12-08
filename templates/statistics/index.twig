@@ -6,7 +6,7 @@
     <div class="header-copy">
         <h1>{{ t('statistics.title') }}</h1>
         <p>{{ stats.subLabel }}</p>
-        {% include 'statistics/_navigation.twig' with {current_view: 'overview'} only %}
+        {% include 'statistics/_navigation.twig' with {current_view: 'overview', jellyfin_page_urls: jellyfin_page_urls|default({})} only %}
     </div>
     <div class="header-actions statistics-header-actions">
         <div class="statistics-range-picker">

@@ -1,0 +1,24 @@
+{% set items = server_navigation.servers|default([]) %}
+{% set chosen = server_navigation.selected|default('') %}
+{% set all_href = allow_all|default(false) ? server_navigation.all_href|default('') : '' %}
+{% set valid = items|length > 1 %}
+{% set current_name = '' %}
+{% for server in items %}
+    {% set url = server.href|default('') %}
+    {% if not (url matches '~^/(?!/)[^\\x00-\\x20\\x7f\\\\]*$~D') %}{% set valid = false %}{% endif %}
+    {% if server.id == chosen %}{% set current_name = server.name %}{% endif %}
+{% endfor %}
+{% if chosen == 'all' and all_href %}{% set current_name = t('settings.server_all') %}{% endif %}
+{% if all_href and not (all_href matches '~^/(?!/)[^\\x00-\\x20\\x7f\\\\]*$~D') %}{% set valid = false %}{% endif %}
+{% if valid and current_name %}
+<div class="jellyfin-server-selector">
+    <span id="jellyfin-server-label">{{ t('settings.server_select') }}</span>
+    <details>
+        <summary aria-labelledby="jellyfin-server-label jellyfin-server-current"><span id="jellyfin-server-current">{{ current_name }}</span></summary>
+        <nav class="jellyfin-server-options" aria-label="{{ t('settings.server_select') }}">
+            {% if all_href %}<a href="{{ all_href }}"{{ chosen == 'all' ? ' aria-current="page"' : '' }}>{{ t('settings.server_all') }}</a>{% endif %}
+            {% for server in items %}<a href="{{ server.href }}"{{ chosen == server.id ? ' aria-current="page"' : '' }}>{{ server.name }}</a>{% endfor %}
+        </nav>
+    </details>
+</div>
+{% endif %}

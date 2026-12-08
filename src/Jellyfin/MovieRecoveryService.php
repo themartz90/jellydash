@@ -29,6 +29,7 @@ final class MovieRecoveryService
         ?MovieIdentityRepository $identities = null,
         ?MovieReplacements $replacements = null,
         ?\Closure $clock = null,
+        private readonly string $serverId = JellyfinConnection::PRIMARY_ID,
     ) {
         $this->database = $database ?? Container::db();
         $this->client = $client ?? JellyfinClient::forDatabase($this->database);
@@ -662,6 +663,7 @@ final class MovieRecoveryService
         if ($state['blocked']) {
             throw new \RuntimeException('The configured Jellyfin server has changed. Movie recovery is blocked.');
         }
+        $this->client->verifyBoundIdentity();
         $info = $this->client->getJson('/System/Info/Public', 4);
         if (!is_array($info) || !is_string($info['Id'] ?? null) || $info['Id'] === '') {
             throw new \RuntimeException('Could not verify the Jellyfin server identity.');
@@ -730,7 +732,9 @@ final class MovieRecoveryService
         $aliases = $this->replacements->all();
         $column = $this->database->getPlatform()->isSqlite()
             ? 'DISTINCT item_id COLLATE BINARY AS item_id' : 'DISTINCT BINARY item_id AS item_id';
-        foreach ($this->database->getDibi()->select($column)->from('play_history')->where('item_type = %s', 'Movie')->fetchAll() as $row) {
+        $rows = $this->database->getDibi()->select($column)->from('play_history')
+            ->where('server_id = %s AND item_type = %s', $this->serverId, 'Movie')->fetchAll();
+        foreach ($rows as $row) {
             $id = (string) $row['item_id'];
             $ids[$aliases[$id] ?? $id] = true;
         }
@@ -751,7 +755,7 @@ final class MovieRecoveryService
     private function historyEvidence(array $ids): array
     {
         $rows = $this->database->getDibi()->select('item_type, item_name, library, library_resolved_at, COUNT(*) AS plays')
-            ->from('play_history')->where($this->replacements->historyCondition($ids))
+            ->from('play_history')->where('server_id = %s', $this->serverId)->where($this->replacements->historyCondition($ids))
             ->groupBy('item_type, item_name, library, library_resolved_at')->fetchAll();
         $plays = 0;
         $title = '';
@@ -773,7 +777,7 @@ final class MovieRecoveryService
     private function hasNonMovieHistory(string $id): bool
     {
         $rows = $this->database->getDibi()->select('item_type')->from('play_history')
-            ->where($this->replacements->historyCondition([$id]))->fetchAll();
+            ->where('server_id = %s', $this->serverId)->where($this->replacements->historyCondition([$id]))->fetchAll();
         foreach ($rows as $row) {
             if ((string) $row['item_type'] !== 'Movie') {
                 return true;

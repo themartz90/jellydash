@@ -142,6 +142,31 @@ final class ArtworkCollectorRegressionTest extends TestCase
         self::assertSame('series-pre-anchor', $this->repository->item($itemId)['poster_id']);
     }
 
+    public function testIntakeScopesBothFreshObservationsAndLegacyBackfillToOriginalHistory(): void
+    {
+        $secondaryId = str_repeat('b', 32);
+        $firstId = (int) $this->db->query('SELECT MAX(id) FROM play_history')->fetchSingle();
+        $this->repository->cursor($firstId);
+        $this->repository->freshCursor($firstId);
+        $this->repository->anchor('server-art-regression');
+        $this->recordObservation('shared-id', 'Movie', 'Original', new DateTimeImmutable('@1200'), 'shared-id', 'server-art-regression');
+        $this->recordObservation('foreign-observation', 'Movie', 'Secondary', new DateTimeImmutable('@1250'), 'foreign-observation', 'wrong-server');
+        $this->db->update('play_history', ['server_id' => $secondaryId])
+            ->where('session_key = %s', $this->sessionPrefix . 'foreign-observation')->execute();
+        $this->db->insert('play_history', [
+            'server_id' => $secondaryId, 'session_key' => $this->sessionPrefix . 'foreign-legacy', 'item_id' => 'foreign-legacy',
+            'item_type' => 'Movie', 'item_name' => 'Foreign legacy', 'play_method' => 'DirectPlay',
+            'started_at' => '2026-01-01 10:00:00', 'updated_at' => '2026-01-01 10:01:00',
+        ])->execute();
+        $this->metadata['shared-id'] = ['Id' => 'shared-id', 'Type' => 'Movie', 'Name' => 'Original', 'ImageTags' => ['Primary' => 'tag']];
+
+        self::assertNull($this->collector()->runBatch(1300)['error']);
+        self::assertSame('shared-id', $this->repository->item('shared-id')['title']);
+        self::assertNull($this->repository->item('foreign-observation'));
+        self::assertNull($this->repository->item('foreign-legacy'));
+        self::assertSame(0, (int) $this->repository->source()['blocked']);
+    }
+
     public function testFailedTagRefreshKeepsLastGoodImageAndRecordsRetryForCurrentRevision(): void
     {
         $this->repository->anchor('server-art-regression');

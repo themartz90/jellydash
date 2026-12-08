@@ -44,6 +44,7 @@ final class LibraryOverviewService
         private ?MonitoringExclusions $exclusions = null,
         private ?\Closure $clock = null,
         private int $failureBackoff = 30,
+        private readonly ?JellyfinReadContext $source = null,
     ) {
         $this->failureBackoff = max(1, $this->failureBackoff);
     }
@@ -54,7 +55,10 @@ final class LibraryOverviewService
     public function data(): array
     {
         try {
-            $client = $this->client ?? new JellyfinClient();
+            $client = $this->source?->verifiedClient() ?? $this->client ?? new JellyfinClient();
+            if ($client instanceof JellyfinClient) {
+                $client->verifiedRead();
+            }
             $folders = $this->targetFolders($client->mediaFolders());
         } catch (\Throwable) {
             return [
@@ -116,6 +120,12 @@ final class LibraryOverviewService
     public function cachedPayload(): array
     {
         $cached = $this->readCache();
+        if ($this->source !== null && !$this->source->connection->enabled) {
+            if ($cached !== null) {
+                return $this->stalePayload($cached);
+            }
+            throw new \RuntimeException('Jellyfin unavailable; no library cache is available.');
+        }
 
         if ($cached !== null && ($this->now() - (int) ($cached['generated_at'] ?? 0)) < $this->ttl()) {
             $cached['cached'] = true;
@@ -231,7 +241,7 @@ final class LibraryOverviewService
             'generated_at' => $this->now(),
             'cached' => false,
             'partial' => !$data['complete'],
-            'monitoring_context' => ($this->exclusions ?? new MonitoringExclusions())->fingerprint(),
+            'monitoring_context' => $this->monitoringExclusions()->fingerprint(),
             'theme_classification_context' => $this->themeClassificationContext(),
             'minimum_viewing_seconds' => MinimumViewingTime::seconds(),
         ];
@@ -291,7 +301,7 @@ final class LibraryOverviewService
         try {
             $this->failureCache()->write([
                 'retry_after' => $this->now() + $this->failureBackoff,
-                'monitoring_context' => ($this->exclusions ?? new MonitoringExclusions())->fingerprint(),
+                'monitoring_context' => $this->monitoringExclusions()->fingerprint(),
                 'theme_classification_context' => $this->themeClassificationContext(),
                 'minimum_viewing_seconds' => MinimumViewingTime::seconds(),
                 'message' => $message,
@@ -311,7 +321,7 @@ final class LibraryOverviewService
         }
 
         $context = (string) ($failure['monitoring_context'] ?? '');
-        $expected = ($this->exclusions ?? new MonitoringExclusions())->fingerprint();
+        $expected = $this->monitoringExclusions()->fingerprint();
         $themeContext = $this->themeClassificationContext();
 
         return $context !== ''
@@ -376,7 +386,8 @@ final class LibraryOverviewService
 
     private function cacheFile(): string
     {
-        return $this->cachePath ?? dirname(__DIR__, 2) . '/var/cache/libraries.json';
+        $name = $this->source === null ? 'libraries.json' : 'libraries-' . $this->source->cacheKey() . '.json';
+        return $this->cachePath ?? dirname(__DIR__, 2) . '/var/cache/' . $name;
     }
 
     /**
@@ -385,7 +396,7 @@ final class LibraryOverviewService
     private function readCache(): ?array
     {
         $cached = $this->cache()->read();
-        $policy = $this->exclusions ?? new MonitoringExclusions();
+        $policy = $this->monitoringExclusions();
         // Old cache files predate monitoring exclusions and represent an empty
         // rule set. Never reuse their viewing summaries with active exclusions.
         $context = $cached['monitoring_context'] ?? (new MonitoringExclusions([]))->fingerprint();
@@ -405,17 +416,20 @@ final class LibraryOverviewService
     private function themeClassificationContext(): ?string
     {
         try {
-            if ($this->history instanceof PlayHistoryRepository) {
-                return $this->history->themePlaybackExclusions()->fingerprint();
-            }
-            if ($this->history === null) {
-                return (new PlayHistoryRepository())->themePlaybackExclusions()->fingerprint();
+            $history = $this->source?->history() ?? $this->history ?? new PlayHistoryRepository();
+            if ($history instanceof PlayHistoryRepository) {
+                return $history->themePlaybackExclusions()->fingerprint();
             }
         } catch (\Throwable) {
             return null;
         }
 
         return '';
+    }
+
+    private function monitoringExclusions(): MonitoringExclusions
+    {
+        return $this->exclusions ?? $this->source?->history()->exclusions() ?? new MonitoringExclusions();
     }
 
     /**
@@ -506,7 +520,7 @@ final class LibraryOverviewService
     {
         try {
             return [
-                'rows' => ($this->history ?? new PlayHistoryRepository())->itemPlaySummaries(),
+                'rows' => ($this->source?->history() ?? $this->history ?? new PlayHistoryRepository())->itemPlaySummaries(),
                 'available' => true,
             ];
         } catch (\Throwable $e) {
@@ -848,7 +862,8 @@ final class LibraryOverviewService
             return $fallback;
         }
 
-        return 'url("/api/image.php?item=' . rawurlencode($id) . '&type=Primary&maxWidth=900"), ' . $fallback;
+        $url = '/api/image.php?item=' . rawurlencode($id) . '&type=Primary&maxWidth=900';
+        return 'url("' . ($this->source?->path($url) ?? $url) . '"), ' . $fallback;
     }
 
     private function typeLabel(string $kind): string

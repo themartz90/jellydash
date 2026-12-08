@@ -50,8 +50,8 @@
 {% endblock %}
 
 {% block dashboard_content %}
-    <div class="now-playing-page" data-now-playing-page>
-        <div class="now-playing-live{{ streams is not empty ? ' has-streams' : '' }}" data-now-playing-root>
+    <div class="now-playing-page" data-now-playing-page data-server-id="{{ now_playing_server_id|default('') }}">
+        <div class="now-playing-live{{ streams is not empty ? ' has-streams' : '' }}" data-now-playing-root data-server-id="{{ now_playing_server_id|default('') }}">
             {% if is_loading|default(false) %}
                 {% include "now_playing/_loading.twig" %}
             {% elseif streams is empty %}
@@ -101,7 +101,7 @@
         'playback.source', 'playback.video', 'playback.audio', 'playback.playback_details',
         'playback.status_playing', 'playback.status_paused', 'playback.status_live', 'playback.transcoding',
         'playback.direct_play', 'playback.direct_stream', 'playback.unknown', 'playback.unknown_title',
-        'playback.unknown_user', 'playback.unknown_remaining', 'playback.source_unknown', 'playback.output_unknown',
+        'playback.unknown_user', 'playback.unknown_remaining', 'playback.source_unknown', 'playback.output_unknown', 'playback.open_jellyfin',
     ]) %}
     {% if show_recently_added %}
         {% set keys = keys|merge([

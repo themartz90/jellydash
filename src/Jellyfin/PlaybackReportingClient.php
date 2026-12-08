@@ -116,7 +116,7 @@ class PlaybackReportingClient
     public function available(): bool
     {
         try {
-            $payload = $this->jellyfin->getJson('/user_usage_stats/type_filter_list', 4);
+            $payload = $this->jellyfin->verifiedRead()->getJson('/user_usage_stats/type_filter_list', 4);
 
             return is_array($payload);
         } catch (\Throwable) {
@@ -161,7 +161,7 @@ class PlaybackReportingClient
     protected function customQuery(string $sql, int $timeout): array
     {
         try {
-            $payload = $this->jellyfin->postJson(
+            $payload = $this->jellyfin->verifiedRead()->postJson(
                 self::QUERY_PATH,
                 [
                     'CustomQueryString' => $sql,

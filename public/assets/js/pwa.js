@@ -11,6 +11,10 @@ if ('serviceWorker' in navigator) {
         const notice = host.querySelector('[data-seerr-notification]');
         const link = notice.querySelector('a');
         const status = host.querySelector('[data-seerr-notification-status]');
+        const label = notice.querySelector('span');
+        const requestLabel = label.textContent;
+        const requestLink = link.textContent;
+        const requestAria = notice.getAttribute('aria-label');
         let previousFocus = null;
 
         const currentRequest = () => document.querySelector('[data-seerr-dialog][open]')
@@ -32,17 +36,23 @@ if ('serviceWorker' in navigator) {
                 event.ports[0].postMessage(currentRequest());
                 return;
             }
-            if (event.data?.type !== 'jellydash:seerr-request') return;
-            const url = event.data.url;
+            const url = event.data?.url;
+            const playback = event.data?.type === 'jellydash:playback' && typeof url === 'string'
+                && /^\/now-playing\?server=(?:jellyfin-primary|[a-f0-9]{32})$/.test(url);
+            if (!playback && event.data?.type !== 'jellydash:seerr-request') return;
             const id = typeof url === 'string' && /^\/jellyseerr\?request=([1-9]\d{0,15})$/.exec(url)?.[1];
-            if (!id || !Number.isSafeInteger(Number(id)) || id === currentRequest()) return;
+            if (!playback && (!id || !Number.isSafeInteger(Number(id)) || id === currentRequest())) return;
 
             if (notice.hidden) previousFocus = document.activeElement;
             link.setAttribute('href', url);
+            label.textContent = playback ? host.dataset.playbackLabel : requestLabel;
+            link.textContent = playback ? host.dataset.playbackLink : requestLink;
+            notice.setAttribute('aria-label', playback ? host.dataset.playbackLabel : requestAria);
             notice.hidden = false;
             placeNotice();
             const fallback = 'Seerr request #' + id + ' is ready to open.';
-            status.textContent = window.JellydashI18n?.tOr?.('seerr.notification_ready', fallback, { id }) ?? fallback;
+            status.textContent = playback ? host.dataset.playbackLabel
+                : (window.JellydashI18n?.tOr?.('seerr.notification_ready', fallback, { id }) ?? fallback);
         });
         notice.querySelector('button').addEventListener('click', () => {
             notice.hidden = true;

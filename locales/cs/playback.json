@@ -746,5 +746,71 @@
       "status": "draft",
       "text": "Nedávno přidaná média se nepodařilo načíst.",
       "source": "sha256:9b1549113759961d2ab231d1c8ec9bd12db5e30cc419762ecfa6f2437914dd2d"
+  },
+  {
+    "key": "playback.multi_primary",
+    "status": "draft",
+    "source": "sha256:1db0269b3c58ce17c241698b9951bceaaa08ffe001c105b15ee8c446e294d10d",
+    "text": "Hlavní server"
+  },
+  {
+    "key": "playback.multi_checking",
+    "status": "draft",
+    "source": "sha256:45ba44737e537d971c1afffe65d48e4aa7023f2b805a562c00318652b77f15de",
+    "text": "Kontrola serverů…"
+  },
+  {
+    "key": "playback.multi_idle",
+    "status": "draft",
+    "source": "sha256:22ad3b5c79616795c75969e15b6c1bce8d6f7b6476f0b72047fbf3b8050c3db8",
+    "text": "Žádná aktivní přehrávání"
+  },
+  {
+    "key": "playback.multi_active",
+    "status": "draft",
+    "source": "sha256:fcd95a6ebc276d5536a3da57fd44fb5f5c7762a0dfee36f82fb411d6ca1cbf1c",
+    "text": "Přehrává se"
+  },
+  {
+    "key": "playback.multi_offline",
+    "status": "draft",
+    "source": "sha256:e8cf20a5e378616e0845d2bd688733a0630214869a60e735eb2d6a78e43e7215",
+    "text": "Nedostupný"
+  },
+  {
+    "key": "playback.multi_updated",
+    "status": "draft",
+    "source": "sha256:5e9230a430d05601b1b11fab4dd2d78f975b3b7fdf3424e3d2532e9575cd74e7",
+    "text": "Aktualizováno {time}"
+  },
+  {
+    "key": "playback.multi_summary",
+    "status": "draft",
+    "source": "sha256:c696a5acaebda31edbf3c9948aefbd1b00e24568204c9e40744b5079db107435",
+    "text": "Přehrávání: {streams} · Diváci: {users} · Odpovídající servery: {reported} z {total}"
+  },
+  {
+    "key": "playback.multi_no_reports",
+    "status": "draft",
+    "source": "sha256:a82878c7de6052b12892c83ffd98dbdf18ebeba663f5bb9c7208774960336b33",
+    "text": "Žádný server neodpovídá."
+  },
+  {
+    "key": "playback.multi_paused",
+    "status": "draft",
+    "source": "sha256:43f72362f822bbb233469e23751a72cb512cceb4b9f2d7b6b3236cbbf98bab29",
+    "text": "Zobrazení je pozastavené, dokud jsou otevřené podrobnosti."
+  },
+  {
+    "key": "playback.multi_offline_last",
+    "status": "draft",
+    "source": "sha256:cbb32eb8e7c3958e04a016a5d13b0ab6c9003a43164de042201777dde65f2f94",
+    "text": "Nedostupný · Naposledy zaznamenáno {time}"
+  },
+  {
+    "key": "playback.multi_stale",
+    "status": "draft",
+    "source": "sha256:d0d824a4f4637ab8ab3dd604a5ee9c40a44fcf5efb5ea3642427067afcfee133",
+    "text": "Naposledy zaznamenáno {time}"
   }
 ]

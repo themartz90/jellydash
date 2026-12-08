@@ -9,6 +9,7 @@ use Mk\Framework\Controller;
 use Mk\Framework\Jellyfin\JellyfinClient;
 use Mk\Framework\Jellyfin\JellyfinLinks;
 use Mk\Framework\Jellyfin\JellyfinRuntime;
+use Mk\Framework\JellyfinReadWeb;
 use Mk\Framework\Jellyseerr\JellyfinRequestLink;
 use Mk\Framework\Jellyseerr\JellyseerrClient;
 use Mk\Framework\Jellyseerr\LibraryFileRemoval;
@@ -95,6 +96,9 @@ final class JellyseerrController extends Controller
                 'title' => 'Seerr', 'page' => 'jellyseerr', 'hide_footer' => true, 'header_class' => 'seerr-header',
             ]),
             'configured' => $configured,
+            'seerr_server_name' => $configured ? JellyfinReadWeb::resolve([])->source?->connection->displayName(
+                $this->view->translator()->text('playback.multi_primary'),
+            ) : null,
             'queue_url' => $this->url($filter, $page),
             'filter' => $filter,
             'views' => $views,

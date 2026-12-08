@@ -5,10 +5,14 @@ declare(strict_types=1);
 use Mk\Framework\AppSettings;
 use Mk\Framework\Authorization;
 use Mk\Framework\Config;
+use Mk\Framework\Container;
 use Mk\Framework\Csrf;
 use Mk\Framework\ExclusionList;
 use Mk\Framework\I18n\LocalePreference;
 use Mk\Framework\I18n\LocaleRegistry;
+use Mk\Framework\Jellyfin\JellyfinConnectionException;
+use Mk\Framework\Jellyfin\SecondaryServerExclusions;
+use Mk\Framework\JellyfinConnectionWeb;
 use Mk\Framework\Jellyseerr\JellyseerrClient;
 use Mk\Framework\Jellyseerr\RequestLink;
 use Mk\Framework\Main;
@@ -49,6 +53,7 @@ use Mk\Framework\View;
             $_POST['return_page'] ?? null,
             $_POST['return_query'] ?? null,
             $_POST['seerr_request'] ?? null,
+            $_POST['playback_server'] ?? null,
         );
         if (!setcookie(LocalePreference::COOKIE, $language, LocalePreference::cookieOptions($requestContext->secureCookies($_SERVER), time()))) {
             $reject(500, 'shell.language_save_error', 'Could not save your language preference.');
@@ -69,7 +74,7 @@ use Mk\Framework\View;
         $remember = isset($_POST['remember_me']) && $_POST['remember_me'] === '1';
 
         if ($auth_class->userLogin($username, $password, $remember)) {
-            Pager::afterLogin(RequestLink::id($_POST['seerr_request'] ?? null));
+            Pager::afterLogin(RequestLink::id($_POST['seerr_request'] ?? null), Pager::playbackServerId($_POST['playback_server'] ?? null));
         }
 
         // Bad credentials -> generic message (DB errors propagate to ErrorHandler).
@@ -78,6 +83,31 @@ use Mk\Framework\View;
     }
 
     // SETTINGS --------------------------------------------------------------------------------------------------------
+    if ($requests->requestIs('server-exclusions') && $isPost) {
+        Csrf::check($translator);
+        $auth = new Authorization();
+        if (!$auth->can(Authorization::CAPABILITY_MANAGE_GLOBAL)) {
+            $reject(403, 'settings.jellyfin_api_permission', 'Permission denied.');
+        }
+        $id = $_POST['server'] ?? null;
+        $revision = filter_var($_POST['revision'] ?? null, FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);
+        if (!is_string($id) || preg_match('/^[a-f0-9]{32}$/D', $id) !== 1 || $revision === false) {
+            $reject(422, 'settings.jellyfin_api_request', 'Invalid request.');
+        }
+        try {
+            $rules = new SecondaryServerExclusions(Container::db(), $id);
+            $rules->save($_POST, $revision, JellyfinConnectionWeb::beforeWrite($auth, (int) ($auth->verifiedUser()['id'] ?? 0)));
+        } catch (JellyfinConnectionException $error) {
+            if ($error->reason === 'invalid_input') {
+                $reject(422, 'settings.jellyfin_api_request', 'Invalid request.');
+            }
+            [$status, $key] = JellyfinConnectionWeb::failure($error->reason);
+            $reject($status, 'settings.jellyfin_api_' . $key, 'Could not save exclusions.');
+        }
+        header('Location: /settings?saved=1&exclusions=' . $id . '#server-exclusions', true, 303);
+        exit;
+    }
+
     if ($requests->requestIs('settings') && $isPost) {
         Csrf::check($translator);
 

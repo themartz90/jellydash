@@ -1,0 +1,14 @@
+<section class="settings-card jellyfin-servers" aria-labelledby="jellyfin-servers-title">
+    <header class="settings-card-head"><span class="settings-card-mark" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M4 5h16v6H4zM4 13h16v6H4zM7 8h.01M7 16h.01"></path></svg></span><span class="settings-card-copy"><strong id="jellyfin-servers-title">{{ t('settings.servers_title') }}</strong><span>{{ t('settings.servers_intro') }}</span></span></header>
+    <ul class="jellyfin-server-list" data-server-list aria-live="polite">
+        {% for server in servers %}
+            <li class="jellyfin-server-row">
+                <div><strong>{{ server.name }}</strong><small>{{ server.url }}</small></div>
+                <span class="jellyfin-server-state">{{ server.enabled ? t('settings.server_enabled') : t('settings.server_disabled') }}</span>
+                <button class="settings-secondary-btn" type="button" disabled>{{ t('settings.server_edit') }}</button>
+            </li>
+        {% endfor %}
+    </ul>
+    <p data-server-list-status role="status" aria-live="polite" data-loading="{{ t('settings.server_loading') }}" data-empty="{{ t('settings.server_empty') }}" data-error="{{ t('settings.server_load_error') }}" data-enabled="{{ t('settings.server_enabled') }}" data-disabled="{{ t('settings.server_disabled') }}" data-edit="{{ t('settings.server_edit') }}" data-disable="{{ t('settings.server_disable') }}" data-confirm="{{ t('settings.server_disable_confirm') }}"></p>
+    <button class="settings-secondary-btn" type="button" data-server-add>{{ t('settings.server_add') }}</button>
+</section>

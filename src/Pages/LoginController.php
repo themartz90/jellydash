@@ -23,8 +23,9 @@ final class LoginController extends Controller
     public function handle(): void
     {
         $requestId = RequestLink::id($_POST['seerr_request'] ?? $_GET['seerr_request'] ?? null);
+        $serverId = Pager::playbackServerId($_POST['playback_server'] ?? $_GET['playback_server'] ?? null);
         if ((new Authorization())->isUserLoggedIn()) {
-            Pager::afterLogin($requestId);
+            Pager::afterLogin($requestId, $serverId);
         }
 
         $this->render('login', [
@@ -32,6 +33,7 @@ final class LoginController extends Controller
             'error_msg' => $this->errorMessage,
             'no_users' => $this->noUsersExist(),
             'seerr_request' => $requestId,
+            'playback_server' => $serverId,
         ]);
     }
 

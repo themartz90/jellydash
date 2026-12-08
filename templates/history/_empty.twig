@@ -8,10 +8,12 @@
     {% if summary.total == 0 %}
         <h2>{{ t('history.no_plays') }}</h2>
         <p>{{ t('history.empty_description') }}</p>
-        <a class="empty-state-action" href="/settings#import-history">{{ t('history.import_existing') }}</a>
+        {% set import_available = not jellyfin_server_id|default('') %}
+        {% for server in server_navigation.servers|default([]) %}{% if server.id == jellyfin_server_id|default('') and server.enabled %}{% set import_available = true %}{% endif %}{% endfor %}
+        {% if import_available %}<a class="empty-state-action" href="/settings{% if jellyfin_server_id|default('') %}?server={{ jellyfin_server_id|url_encode }}{% endif %}#import-history">{{ t('history.import_existing') }}</a>{% endif %}
     {% else %}
         <h2>{{ t('history.no_matches') }}</h2>
         <p>{{ t('history.no_matches_description') }}</p>
-        <a class="empty-state-action" href="/history?range=all">{{ t('history.clear_filters') }}</a>
+        <a class="empty-state-action" href="/history?range=all{% if jellyfin_server_id|default('') %}&amp;server={{ jellyfin_server_id|url_encode }}{% endif %}">{{ t('history.clear_filters') }}</a>
     {% endif %}
 </div>

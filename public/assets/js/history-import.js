@@ -26,8 +26,9 @@
         return new Error(recovery ? (i18n?.t(recovery[0]) ?? recovery[1]) : fallback);
     }
 
-    function probe(forSettings) {
+    function probe(forSettings, server) {
         var url = '/api/playback-reporting.php' + (forSettings ? '?probe=1' : '');
+        if (server) url += (url.includes('?') ? '&' : '?') + 'server=' + encodeURIComponent(server);
         return fetch(url, {
             headers: { Accept: 'application/json' },
             cache: 'no-store',
@@ -260,6 +261,7 @@
         var input = form.querySelector('input[type="file"]');
         var pluginBtn = form.querySelector('[data-import-plugin]');
         var alt = form.querySelector('[data-import-alt]');
+        var serverSelect = form.querySelector('[data-import-server]');
         var endpoint = form.getAttribute('data-import-endpoint') || form.action;
         var sourceType = form.getAttribute('data-import-source') || 'playback-reporting';
         if (!zone || !input) {
@@ -296,6 +298,11 @@
             }
             event.preventDefault();
 
+            if (serverSelect && !serverSelect.value) {
+                serverSelect.reportValidity();
+                return;
+            }
+
             var submitter = event.submitter;
             var fromPlugin = !!(submitter && submitter.getAttribute('name') === 'import_source' && submitter.value === 'plugin');
             var nativeCsv = sourceType === 'jellydash';
@@ -311,6 +318,11 @@
             }
 
             var body = new FormData();
+            var server = serverSelect ? serverSelect.value : '';
+            var serverName = serverSelect ? serverSelect.options[serverSelect.selectedIndex].text : '';
+            var selectedFile = input.files && input.files[0];
+            var previewToken = '';
+            if (server) body.append('server', server);
             if (fromPlugin) {
                 body.append('import_source', 'plugin');
             } else if (!input.files || !input.files.length) {
@@ -318,7 +330,7 @@
                 dialog.setState('error', { error: nativeCsv ? t('import_choose_csv_first', 'Choose a Jellydash History CSV first.') : t('import_choose_backup_first', 'Drop a Playback Reporting TSV backup or playback_reporting.db first.') });
                 return;
             } else {
-                body.append(input.name, input.files[0]);
+                body.append(input.name, selectedFile);
             }
 
             var gen = dialog.openConfirm({
@@ -326,10 +338,14 @@
                 kind: nativeCsv ? 'jellydash' : 'tsv',
                 onConfirm: function () {
                     var importBody = new FormData();
+                    if (server) {
+                        importBody.append('server', server);
+                        importBody.append('preview_token', previewToken);
+                    }
                     if (fromPlugin) {
                         importBody.append('import_source', 'plugin');
-                    } else if (input.files && input.files[0]) {
-                        importBody.append(input.name, input.files[0]);
+                    } else if (selectedFile) {
+                        importBody.append(input.name, selectedFile);
                     }
                     runImport(importBody, dialog, gen, endpoint);
                 },
@@ -339,6 +355,11 @@
                 if (!dialog.isCurrent(gen)) {
                     return;
                 }
+                if (server && (typeof payload.previewToken !== 'string' || !payload.previewToken || payload.server !== server)) {
+                    dialog.setState('error', { error: t('import_analysis_failed', 'Could not analyze the import.') });
+                    return;
+                }
+                previewToken = payload.previewToken || '';
                 var count = payload && typeof payload.parsed === 'number' ? payload.parsed : 0;
                 var kind = payload && payload.kind ? payload.kind : (fromPlugin ? 'plugin' : 'tsv');
                 if (count <= 0) {
@@ -352,6 +373,7 @@
                     importable: payload && typeof payload.importable === 'number' ? payload.importable : count,
                     skipped: payload && typeof payload.skipped === 'number' ? payload.skipped : 0,
                     conflicts: payload && typeof payload.conflicts === 'number' ? payload.conflicts : 0,
+                    serverName: serverName,
                 });
             }).catch(function (error) {
                 if (!dialog.isCurrent(gen)) {
@@ -364,23 +386,27 @@
         if (pluginBtn) {
             var brokenNote = document.querySelector('[data-import-plugin-broken-note]');
             var okNote = document.querySelector('[data-import-plugin-ok-note]');
-            probe(true).then(function (payload) {
-                if (!payload) {
-                    return;
-                }
-                if (payload.broken) {
-                    if (brokenNote) {
-                        brokenNote.hidden = false;
+            function probeSelected() {
+                if (alt) alt.hidden = true;
+                if (brokenNote) brokenNote.hidden = true;
+                if (okNote) okNote.hidden = false;
+                if (serverSelect && !serverSelect.value) return;
+                var probedServer = serverSelect ? serverSelect.value : '';
+                probe(true, probedServer).then(function (payload) {
+                    if (serverSelect && serverSelect.value !== probedServer) return;
+                    if (!payload) return;
+                    if (payload.broken) {
+                        if (brokenNote) brokenNote.hidden = false;
+                        if (okNote) okNote.hidden = true;
+                        return;
                     }
-                    if (okNote) {
-                        okNote.hidden = true;
+                    if ((payload.importable || payload.available) && alt) {
+                        alt.hidden = false;
                     }
-                    return;
-                }
-                if ((payload.importable || payload.available) && alt) {
-                    alt.hidden = false;
-                }
-            }).catch(function () {});
+                }).catch(function () {});
+            }
+            if (serverSelect) serverSelect.addEventListener('change', probeSelected);
+            probeSelected();
         }
     }
 
@@ -561,6 +587,7 @@
                     + (conflicts ? ' ' + t('import_conflicts', conflicts + ' need review and will not be imported.', { count: conflicts }) : '')
                     + ' ' + t('import_no_notifications', 'Imported plays never trigger notifications.');
             }
+            if (options.serverName) summary.textContent += ' ' + t('import_destination_selected', 'Destination: ' + options.serverName + '.', {server: options.serverName});
             confirmBtn.hidden = false;
             confirmBtn.disabled = false;
             confirmBtn.textContent = t('import_action', 'Import ' + plays, { count: importable });

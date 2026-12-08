@@ -6,12 +6,7 @@
     <p class="jellyfin-source" data-jellyfin-source aria-live="polite" data-environment="{{ t('settings.jellyfin_source_environment') }}" data-database="{{ t('settings.jellyfin_source_database') }}" data-unconfigured="{{ t('settings.jellyfin_source_unconfigured') }}">{{ t('settings.jellyfin_source_' ~ jellyfin_connection.source) }}</p>
     <form method="post" action="/api/jellyfin-connection.php" data-jellyfin-form>
         <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
-        <label class="settings-field"><span>{{ t('settings.jellyfin_url') }}</span><input type="url" name="url" value="{{ jellyfin_connection.url }}" placeholder="http://192.168.1.10:8096" maxlength="2048" required><small>{{ t('settings.jellyfin_url_help') }}</small></label>
-        <label class="settings-field"><span>{{ t('settings.jellyfin_api_key') }}</span><input type="password" name="secret" autocomplete="new-password" maxlength="4096" {{ jellyfin_connection.hasSecret ? '' : 'required' }}><small>{{ t('settings.jellyfin_secret_help') }}</small></label>
-        <details class="jellyfin-advanced"><summary>{{ t('settings.jellyfin_advanced') }}</summary>
-            <label class="settings-field"><span>{{ t('settings.jellyfin_link_url') }}</span><input type="url" name="linkUrl" value="{{ jellyfin_connection.linkUrl }}" maxlength="2048"><small>{{ t('settings.jellyfin_link_help') }}</small></label>
-            <label class="jellyfin-tls"><input type="checkbox" name="verifyTls" {{ jellyfin_connection.verifyTls ? 'checked' : '' }}> {{ t('settings.jellyfin_verify_tls') }}</label>
-        </details>
+        {% include 'jellyfin/_connection_fields.twig' %}
         <p class="jellyfin-result" data-jellyfin-result role="status" aria-live="polite" data-testing="{{ t('settings.jellyfin_testing') }}" data-test-ok="{{ t('settings.jellyfin_test_ok') }}" data-saving="{{ t('settings.jellyfin_saving') }}" data-saved="{{ t('settings.jellyfin_saved') }}" data-restored="{{ t('settings.jellyfin_restored') }}" data-error="{{ t('settings.jellyfin_error') }}" hidden></p>
         <div class="jellyfin-actions">
             <button type="button" class="settings-secondary-btn" data-jellyfin-test>{{ t('settings.jellyfin_test') }}</button>

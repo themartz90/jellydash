@@ -42,8 +42,11 @@ final class HistoryLibraryBackfillService
         if ($metaLoader !== null) {
             $this->metaLoader = \Closure::fromCallable($metaLoader);
         } else {
-            $client = new JellyfinClient();
-            $this->metaLoader = static fn (array $ids): array => $client->itemImportMeta($ids);
+            $client = JellyfinClient::forDatabase($this->database);
+            $this->metaLoader = static function (array $ids) use ($client): array {
+                $client->verifyBoundIdentity();
+                return $client->itemImportMeta($ids);
+            };
         }
 
         $this->lockPath = $lockPath ?? dirname(__DIR__, 2) . '/var/cache/history-library-backfill.lock';
@@ -166,7 +169,7 @@ final class HistoryLibraryBackfillService
                             'library' => $libraries[$itemId],
                             'library_resolved_at' => $now,
                             'library_resolved_at_epoch' => $nowInstant->getTimestamp(),
-                        ])->where('id = %i', (int) $row['id'])
+                        ])->where('id = %i AND server_id = %s', (int) $row['id'], JellyfinConnection::PRIMARY_ID)
                             ->where($this->unresolvedLibrarySql())
                             ->execute();
                     }

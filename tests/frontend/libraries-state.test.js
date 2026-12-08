@@ -10,7 +10,7 @@ const script = fs.readFileSync(path.resolve(__dirname, '..', '..', 'public', 'as
 function element(initialClasses = []) {
     const classes = new Set(initialClasses);
     return {
-        innerHTML: '', textContent: '',
+        innerHTML: '', textContent: '', dataset: {},
         classList: {
             contains(name) { return classes.has(name); },
             remove(name) { classes.delete(name); },
