@@ -166,7 +166,7 @@ jobs:
             --env LIBRARIES_CACHE_TTL=invalid \
             --env SEERR_POLL_INTERVAL=-5 \
             jellydash:ci sh -c 'sleep 2' 2>&1)
-          printf '%s\n' "$output" | grep -F '[entrypoint] starting background workers (history every 30s, libraries every 300s, jellyseerr every 120s)'
+          printf '%s\n' "$output" | grep -F '[entrypoint] starting background workers (history every 10s, libraries every 300s, jellyseerr every 120s)'
           output=$(docker run --rm --env POLLER_ENABLED=OFF jellydash:ci sh -c 'sleep 1' 2>&1)
           printf '%s\n' "$output" | grep -F '[entrypoint] network polling disabled (POLLER_ENABLED is false or invalid); local poster expiry remains active'
 
