@@ -53,6 +53,8 @@ final class PlayHistorySchema
                 `last_sample_position_sec` int DEFAULT NULL,
                 `last_sample_paused` tinyint(1) DEFAULT NULL,
                 `last_sample_rate` decimal(6,3) DEFAULT NULL,
+                `last_position_epoch` bigint DEFAULT NULL,
+                `last_checkin_epoch` bigint DEFAULT NULL,
                 `artwork_observation` text DEFAULT NULL,
                 `artwork_observed_at` bigint DEFAULT NULL,
                 `runtime_sec` int NOT NULL DEFAULT 0,
@@ -103,6 +105,8 @@ final class PlayHistorySchema
                 `last_sample_position_sec` INTEGER DEFAULT NULL,
                 `last_sample_paused` INTEGER DEFAULT NULL,
                 `last_sample_rate` REAL DEFAULT NULL,
+                `last_position_epoch` INTEGER DEFAULT NULL,
+                `last_checkin_epoch` INTEGER DEFAULT NULL,
                 `artwork_observation` TEXT DEFAULT NULL,
                 `artwork_observed_at` INTEGER DEFAULT NULL,
                 `runtime_sec` INTEGER NOT NULL DEFAULT 0,
@@ -142,6 +146,8 @@ final class PlayHistorySchema
         self::ensureColumn($platform, 'last_sample_position_sec', '`last_sample_position_sec` int DEFAULT NULL', '`last_sample_position_sec` INTEGER DEFAULT NULL');
         self::ensureColumn($platform, 'last_sample_paused', '`last_sample_paused` tinyint(1) DEFAULT NULL', '`last_sample_paused` INTEGER DEFAULT NULL');
         self::ensureColumn($platform, 'last_sample_rate', '`last_sample_rate` decimal(6,3) DEFAULT NULL', '`last_sample_rate` REAL DEFAULT NULL');
+        self::ensureColumn($platform, 'last_position_epoch', '`last_position_epoch` bigint DEFAULT NULL', '`last_position_epoch` INTEGER DEFAULT NULL');
+        self::ensureColumn($platform, 'last_checkin_epoch', '`last_checkin_epoch` bigint DEFAULT NULL', '`last_checkin_epoch` INTEGER DEFAULT NULL');
         foreach (['started_at', 'updated_at', 'ended_at', 'library_resolved_at'] as $timestamp) {
             $column = $timestamp . '_epoch';
             self::ensureColumn($platform, $column, '`' . $column . '` bigint DEFAULT NULL', '`' . $column . '` INTEGER DEFAULT NULL');

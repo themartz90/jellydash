@@ -100,7 +100,6 @@
     {% if groups is empty %}
         {% include "history/_empty.twig" %}
     {% else %}
-        <p class="history-time-help">{{ t('history.time_help') }}</p>
         {% include "history/_pager.twig" %}
         {% for group in groups %}
             {% include "history/_day_group.twig" with { group: group } %}

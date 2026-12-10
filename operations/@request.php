@@ -155,6 +155,13 @@ use Mk\Framework\View;
                 $reject(400, 'settings.minimum_viewing_invalid', 'Minimum viewing time must be a whole number from 0 to 2147483647 seconds.');
             }
         }
+        $completionThresholdPct = null;
+        if (($all || $section === 'short-plays' || $section === 'exclusions') && array_key_exists('completion_threshold_pct', $_POST)) {
+            $completionThresholdPct = \Mk\Framework\Jellyfin\CompletionThreshold::parse($_POST['completion_threshold_pct']);
+            if ($completionThresholdPct === null) {
+                $reject(400, 'settings.completion_threshold_invalid', 'Completion threshold must be a whole number from 50 to 100 percent.');
+            }
+        }
 
         if ($all || $section === 'general') {
             \Mk\Framework\AppSettings::set('server_label', mb_substr(trim((string) ($_POST['server_label'] ?? '')), 0, 64));
@@ -191,6 +198,9 @@ use Mk\Framework\View;
         }
         if ($minimumViewingSeconds !== null) {
             \Mk\Framework\AppSettings::set('minimum_viewing_seconds', (string) $minimumViewingSeconds);
+        }
+        if ($completionThresholdPct !== null) {
+            \Mk\Framework\AppSettings::set('completion_threshold_pct', (string) $completionThresholdPct);
         }
 
         $redirect = match ($section) {

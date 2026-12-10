@@ -47,10 +47,15 @@ final class PlaybackSnapshot
                 && (new ThemePlaybackClassifier())->classify($item) !== ThemePlaybackClassifier::ORDINARY
                 && !in_array($stream['itemId'], $ordinaryIds, true));
             $server = is_array($item) ? ($item['ServerId'] ?? $session['ServerId'] ?? '') : ($session['ServerId'] ?? '');
+            $rawPlaySessionId = is_array($session['PlayState'] ?? null)
+                ? ($session['PlayState']['PlaySessionId'] ?? $session['PlaySessionId'] ?? null)
+                : ($session['PlaySessionId'] ?? null);
+            $playSessionId = !$idle && self::identifier($rawPlaySessionId, 128) ? $rawPlaySessionId : null;
             $connections[] = ['id' => $id, 'owner' => hash('sha256', json_encode([
                 (string) ($session['UserId'] ?? ''), (string) ($session['DeviceId'] ?? ''), (string) ($session['Client'] ?? ''),
             ], JSON_THROW_ON_ERROR)), 'server' => is_string($server) ? hash('sha256', $server) : hash('sha256', ''),
-                'idle' => $idle, 'eligible' => $eligible, 'item' => $idle ? null : (string) $stream['itemId']];
+                'idle' => $idle, 'eligible' => $eligible, 'item' => $idle ? null : (string) $stream['itemId'],
+                'playSessionId' => $playSessionId];
         }
         return ['streams' => $streams, 'connections' => $connections];
     }

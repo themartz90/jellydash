@@ -18,7 +18,7 @@ final class HistorySampleQueue
         'library', 'libraryResolved', 'playMethod', 'methodLabel', 'client', 'device',
         'sourceVideoCodec', 'sourceAudioCodec', 'sourceContainer', 'targetVideoCodec',
         'targetAudioCodec', 'targetContainer', 'isVideoDirect', 'isAudioDirect',
-        'transcodeReasons', 'watchedSec', 'runtimeSec', 'isPaused', 'playbackRate', 'themeClassification', 'themeClassificationEpoch', 'themeClassificationVersion',
+        'transcodeReasons', 'watchedSec', 'runtimeSec', 'isPaused', 'playbackRate', 'playSessionId', 'lastPlaybackCheckIn', 'themeClassification', 'themeClassificationEpoch', 'themeClassificationVersion',
         'playbackOwner', 'playbackServer',
     ];
 

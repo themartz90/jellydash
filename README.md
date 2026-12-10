@@ -443,7 +443,7 @@ The plugin backup is a TSV file with no header row. You can also provide `playba
 
 Use **Import history** on the History page, or open the importer directly from Settings. Drop a TSV backup or `playback_reporting.db` (20 MB max) there. The file type is detected automatically. Jellydash counts the plays first, then asks you to confirm before writing anything. If the plugin is still installed, **Import from server plugin** appears too.
 
-Jellydash looks up user names through the connected server's `/Users` API and media runtime through `/Items` (`RunTimeTicks`). As with live history, a play is marked finished at 95% of the item's runtime. If the item no longer exists, runtime stays empty and the play is left unfinished.
+Jellydash looks up user names through the connected server's `/Users` API and media runtime through `/Items` (`RunTimeTicks`). As with live history, a play is marked finished once it reaches your configured completion threshold (90% by default). If the item no longer exists, runtime stays empty and the play is left unfinished.
 
 `PlayDuration` is elapsed session time, not playback position. When an Emby backup includes `PauseDuration`, Jellydash subtracts that paused time from the watched total. Playback Reporting stores local dates without a time zone. Jellydash keeps the recorded time and uses its own configured time zone for daily and monthly reports. If a source server uses a different time zone, an imported play near midnight can appear on a different day from a live capture.
 

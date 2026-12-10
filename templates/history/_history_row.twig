@@ -4,8 +4,8 @@
 {% set item_key = item_keys[play.itemType|default('')] ?? null %}
 {% set item_detail = item_key ? t(item_key) : play.sub %}
 {% set method = play.itemType is defined ? t(play.isTranscode ? 'playback.transcoding' : 'history.direct_short') : play.methodLabel %}
-{% set watched = play.watchSeconds is defined ? t(play.watchEstimated ? 'history.duration_estimated' : 'history.duration_recorded', {duration: locale_duration(play.watchSeconds)}) : play.watchedLabel %}
-{% set finished = play.positionFinished is defined ? t(play.positionFinished ? 'history.position_95' : 'history.marked_complete') : play.finishedLabel|default(t('history.marked_complete')) %}
+{% set watched = play.watchSeconds is defined ? (play.watchEstimated ? t('history.duration_estimated', {duration: locale_duration(play.watchSeconds)}) : locale_duration(play.watchSeconds)) : play.watchedLabel %}
+{% set finished = play.positionFinished is defined ? (play.positionFinished ? t('history.position_threshold', {percent: play.completionThreshold|default(90)}) : t('history.marked_complete')) : play.finishedLabel|default(t('history.marked_complete')) %}
 <article class="history-row">
     <div class="history-time">{{ play.time }}</div>
     <div class="history-user">
@@ -26,7 +26,7 @@
     <div class="history-mono">{{ play.client }}</div>
     <div class="history-mono is-muted">{{ play.device }}</div>
     <div class="history-watched">
-        <strong>{{ watched }}{% if play.finished %}<span aria-label="{{ finished }}" title="{{ t('history.completion_help') }}">&#10003;</span>{% endif %}</strong>
+        <strong>{{ watched }}{% if play.finished %}<span aria-label="{{ finished }}" title="{{ finished }}">&#10003;</span>{% endif %}</strong>
         {% if play.positionKnown ?? true %}
             <div class="mini-track" role="progressbar" aria-label="{{ t('history.position_accessible') }}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ play.completionPct }}"><span style="width: {{ play.completionPct }}%"></span></div>
             <small class="history-position-label">{{ t('history.position', {percent: play.completionPct}) }}</small>

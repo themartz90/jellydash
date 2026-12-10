@@ -762,58 +762,58 @@
     "source": "sha256:8915d2c3548ed253cdf071c61181054b72d0dc9521cc3a9e6d72115b675989d6"
   },
   {
-      "key": "settings.seerr_changed",
-      "status": "draft",
-      "text": "Nastavení Seerr se změnilo. Obnovte Nastavení a zkuste to znovu.",
-      "source": "sha256:f61f99309c883e0d152f90e3a9ab0979fc3e027ad7e03bdf0b705ecafd27c784"
+    "key": "settings.seerr_changed",
+    "status": "draft",
+    "text": "Nastavení Seerr se změnilo. Obnovte Nastavení a zkuste to znovu.",
+    "source": "sha256:f61f99309c883e0d152f90e3a9ab0979fc3e027ad7e03bdf0b705ecafd27c784"
   },
   {
-      "key": "settings.seerr_unavailable",
-      "status": "draft",
-      "text": "Nastavení Seerr není dostupné. Zkuste to později.",
-      "source": "sha256:a043d1b55a26890abe95af37874bb9abbc320f940fdb2880baa4575abf2f5ee1"
+    "key": "settings.seerr_unavailable",
+    "status": "draft",
+    "text": "Nastavení Seerr není dostupné. Zkuste to později.",
+    "source": "sha256:a043d1b55a26890abe95af37874bb9abbc320f940fdb2880baa4575abf2f5ee1"
   },
   {
-      "key": "settings.seerr_management_invalid",
-      "status": "draft",
-      "text": "Neplatné nastavení správy Seerr.",
-      "source": "sha256:ff61e114b424aec2b6ff0dc188cd29b21b5c48ce1c16b54f252d338dd0310993"
+    "key": "settings.seerr_management_invalid",
+    "status": "draft",
+    "text": "Neplatné nastavení správy Seerr.",
+    "source": "sha256:ff61e114b424aec2b6ff0dc188cd29b21b5c48ce1c16b54f252d338dd0310993"
   },
   {
-      "key": "settings.seerr_removal_invalid",
-      "status": "draft",
-      "text": "Neplatné nastavení mazání souborů Seerr.",
-      "source": "sha256:588843926d36266c8e938db78a1fedbbb42477c347a65bb48e608c1a642d3c36"
+    "key": "settings.seerr_removal_invalid",
+    "status": "draft",
+    "text": "Neplatné nastavení mazání souborů Seerr.",
+    "source": "sha256:588843926d36266c8e938db78a1fedbbb42477c347a65bb48e608c1a642d3c36"
   },
   {
-      "key": "settings.minimum_viewing_invalid",
-      "status": "draft",
-      "text": "Minimální doba sledování musí být celé číslo od 0 do 2147483647 sekund.",
-      "source": "sha256:9b1273b705e2714baaba889bd87c36cc9887d7ae109b19101db24c4cdcec0d03"
+    "key": "settings.minimum_viewing_invalid",
+    "status": "draft",
+    "text": "Minimální doba sledování musí být celé číslo od 0 do 2147483647 sekund.",
+    "source": "sha256:9b1273b705e2714baaba889bd87c36cc9887d7ae109b19101db24c4cdcec0d03"
   },
   {
-      "key": "settings.statistics_range_invalid",
-      "status": "draft",
-      "text": "Neplatné období statistik.",
-      "source": "sha256:9b4dab91f39ffb87eb6ec620240cf545ee300f8d89040967ffbd328f841b5c08"
+    "key": "settings.statistics_range_invalid",
+    "status": "draft",
+    "text": "Neplatné období statistik.",
+    "source": "sha256:9b4dab91f39ffb87eb6ec620240cf545ee300f8d89040967ffbd328f841b5c08"
   },
   {
-      "key": "settings.browser_device",
-      "status": "draft",
-      "text": "Zařízení pro upozornění v prohlížeči",
-      "source": "sha256:35d0ad21a1bc87cdd5851075980a1df6f6ce0d7d73ce4b4a4f473f347a95fb44"
+    "key": "settings.browser_device",
+    "status": "draft",
+    "text": "Zařízení pro upozornění v prohlížeči",
+    "source": "sha256:35d0ad21a1bc87cdd5851075980a1df6f6ce0d7d73ce4b4a4f473f347a95fb44"
   },
   {
-      "key": "settings.help_with_translations",
-      "status": "draft",
-      "text": "Pomozte s překlady",
-      "source": "sha256:d2a4dda2b422202fcc2a149531767e95faba545c82112e289275de630d44a052"
+    "key": "settings.help_with_translations",
+    "status": "draft",
+    "text": "Pomozte s překlady",
+    "source": "sha256:d2a4dda2b422202fcc2a149531767e95faba545c82112e289275de630d44a052"
   },
   {
-      "key": "settings.language_discussion",
-      "status": "draft",
-      "text": "Diskuse o jazycích",
-      "source": "sha256:4a1a2d5a1331f178e53fc1bdd457693408965b6acc6f18a6b3a1ff887a1241c5"
+    "key": "settings.language_discussion",
+    "status": "draft",
+    "text": "Diskuse o jazycích",
+    "source": "sha256:4a1a2d5a1331f178e53fc1bdd457693408965b6acc6f18a6b3a1ff887a1241c5"
   },
   {
     "key": "settings.jellyfin_title",
@@ -1218,63 +1218,81 @@
     "text": "Server Jellyfin"
   },
   {
-      "key": "settings.section_connections",
-      "status": "draft",
-      "source": "sha256:d3cfda0cfc1d8a2782df061076afe910e593949f27c55274e48e6c48797c1b2e",
-      "text": "Připojení"
+    "key": "settings.section_connections",
+    "status": "draft",
+    "source": "sha256:d3cfda0cfc1d8a2782df061076afe910e593949f27c55274e48e6c48797c1b2e",
+    "text": "Připojení"
   },
   {
-      "key": "settings.section_tracking",
-      "status": "draft",
-      "source": "sha256:d6b606f54fe4806105da36b7b635af1fb54ad0718ced10f3a306b0e853679e25",
-      "text": "Sledování a výjimky"
+    "key": "settings.section_tracking",
+    "status": "draft",
+    "source": "sha256:d6b606f54fe4806105da36b7b635af1fb54ad0718ced10f3a306b0e853679e25",
+    "text": "Sledování a výjimky"
   },
   {
-      "key": "settings.section_data",
-      "status": "draft",
-      "source": "sha256:e39db3a0c583f74edccd360e51eab039af318cf290f1803f439f9ef9b85c9b1e",
-      "text": "Data a média"
+    "key": "settings.section_data",
+    "status": "draft",
+    "source": "sha256:e39db3a0c583f74edccd360e51eab039af318cf290f1803f439f9ef9b85c9b1e",
+    "text": "Data a média"
   },
   {
-      "key": "settings.section_system",
-      "status": "draft",
-      "source": "sha256:59848cc880a16f9ec8dc8eb7f5646069c74c41e4d3d0b71f5ebccab15551c71d",
-      "text": "Systém"
+    "key": "settings.section_system",
+    "status": "draft",
+    "source": "sha256:59848cc880a16f9ec8dc8eb7f5646069c74c41e4d3d0b71f5ebccab15551c71d",
+    "text": "Systém"
   },
   {
-      "key": "settings.exclusions_server_scope",
-      "status": "draft",
-      "source": "sha256:37c924ad03593380ca27b639b40e2e42da5a749c29a00f02e5bdad61f5a4ac65",
-      "text": "Vyberte server"
+    "key": "settings.exclusions_server_scope",
+    "status": "draft",
+    "source": "sha256:37c924ad03593380ca27b639b40e2e42da5a749c29a00f02e5bdad61f5a4ac65",
+    "text": "Vyberte server"
   },
   {
-      "key": "settings.short_plays_help",
-      "status": "draft",
-      "source": "sha256:0e02ed17ce98bf41afa806dd135cef5ce93d86479178b7521b4d795588f12d86",
-      "text": "Platí pro historii, statistiky a měsíční přehled napříč všemi připojenými servery."
+    "key": "settings.short_plays_help",
+    "status": "draft",
+    "source": "sha256:0e02ed17ce98bf41afa806dd135cef5ce93d86479178b7521b4d795588f12d86",
+    "text": "Platí pro historii, statistiky a měsíční přehled napříč všemi připojenými servery."
   },
   {
-      "key": "settings.seerr_intro",
-      "status": "draft",
-      "source": "sha256:88d7f5f302dd78517d6e512e9b122353b363ce7521032ade6a9e7b2e05754b51",
-      "text": "Správa žádostí a volitelné mazání souborů pro Seerr."
+    "key": "settings.seerr_intro",
+    "status": "draft",
+    "source": "sha256:88d7f5f302dd78517d6e512e9b122353b363ce7521032ade6a9e7b2e05754b51",
+    "text": "Správa žádostí a volitelné mazání souborů pro Seerr."
   },
   {
-      "key": "settings.jellyfin_badge_environment",
-      "status": "draft",
-      "source": "sha256:a08fd1c51fbabea91be4ab1ce35dda67a5b06aa0e48eb1951f6162dccb94c888",
-      "text": "Z .env"
+    "key": "settings.jellyfin_badge_environment",
+    "status": "draft",
+    "source": "sha256:a08fd1c51fbabea91be4ab1ce35dda67a5b06aa0e48eb1951f6162dccb94c888",
+    "text": "Z .env"
   },
   {
-      "key": "settings.jellyfin_badge_database",
-      "status": "draft",
-      "source": "sha256:b8129baec5335e81b4a6a5649faf9097fbb4a3480fdcab12117500a74afd8810",
-      "text": "Uloženo v databázi"
+    "key": "settings.jellyfin_badge_database",
+    "status": "draft",
+    "source": "sha256:b8129baec5335e81b4a6a5649faf9097fbb4a3480fdcab12117500a74afd8810",
+    "text": "Uloženo v databázi"
   },
   {
-      "key": "settings.jellyfin_badge_unconfigured",
+    "key": "settings.jellyfin_badge_unconfigured",
+    "status": "draft",
+    "source": "sha256:21f7bd99ae33a8bd216478b07553e3dff02abc6d96e8b48dd4155c5c90f3ed68",
+    "text": "Nepřipojeno"
+  },
+  {
+      "key": "settings.completion_threshold",
       "status": "draft",
-      "source": "sha256:21f7bd99ae33a8bd216478b07553e3dff02abc6d96e8b48dd4155c5c90f3ed68",
-      "text": "Nepřipojeno"
+      "text": "Práh dokončení (%)",
+      "source": "sha256:0e15f811204089abd4ffb3a1d477770d48d4ee6765666f1951cf77f7214c07d2"
+  },
+  {
+      "key": "settings.completion_threshold_help",
+      "status": "draft",
+      "text": "Označí přehrání jako dokončené, jakmile pozice dosáhne tohoto procenta délky (50 až 100 %, výchozí 90 % stejně jako Jellyfin).",
+      "source": "sha256:0491789b1972c0775cdbd7d044423804d264e1bc1988c5729acc79b30c729517"
+  },
+  {
+      "key": "settings.completion_threshold_invalid",
+      "status": "draft",
+      "text": "Práh dokončení musí být celé číslo od 50 do 100 procent.",
+      "source": "sha256:f6069ed7a26180268aa60fcfad722c46782129d354d80ea47f85bf0e63d0f464"
   }
 ]

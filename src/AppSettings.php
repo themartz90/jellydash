@@ -41,6 +41,11 @@ final class AppSettings
         return self::get($key, $default, $requireAvailable);
     }
 
+    public static function clearCache(): void
+    {
+        self::$cache = null;
+    }
+
     public static function set(string $key, ?string $value): void
     {
         $database = Container::db();

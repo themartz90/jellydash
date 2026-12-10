@@ -66,7 +66,7 @@ final class HistoryPresentationTest extends TestCase
             'time' => '20:45', 'initials' => 'MJ', 'avatarBg' => '#302040', 'avatarUrl' => '',
             'user' => 'Mártin & Jane', 'title' => 'An <unusually long> title', 'sub' => 'S1 E2',
             'poster' => 'none', 'library' => 'Movies & TV', 'client' => 'Web <client>',
-            'device' => 'Living room & television', 'watchedLabel' => '2h 45m recorded',
+            'device' => 'Living room & television', 'watchedLabel' => '2h 45m',
             'methodLabel' => 'Direct Stream', 'isTranscode' => false,
             'finished' => true, 'completionPct' => 100,
         ];
@@ -84,7 +84,8 @@ final class HistoryPresentationTest extends TestCase
             self::assertStringContainsString($play[$field], $details->textContent);
         }
         self::assertSame(0, $xpath->query('//unusually | //client')->length);
-        self::assertStringContainsString('2h 45m recorded', $html);
+        self::assertStringContainsString('2h 45m', $html);
+        self::assertStringNotContainsString('recorded', $html);
         self::assertStringNotContainsString('Watched</span>', $html);
         self::assertSame(1, $xpath->query('//*[@aria-label="Marked complete"]')->length);
     }
@@ -98,14 +99,15 @@ final class HistoryPresentationTest extends TestCase
             'series_name' => null, 'item_name' => 'Synthetic movie', 'user_name' => 'Synthetic viewer',
             'user_id' => null, 'library' => '', 'client' => 'Findroid', 'device' => 'Synthetic phone']);
         $play = $method->invoke($controller, $row, new DateTimeImmutable('2000-01-01'), new Mk\Framework\Jellyfin\JellyfinUserAvatars());
-        self::assertSame('13m recorded', $play['watchedLabel']);
+        self::assertSame('13m', $play['watchedLabel']);
         self::assertSame(100, $play['completionPct']);
         self::assertTrue($play['finished']);
         $html = $this->twig()->render('history/_history_row.twig', ['play' => $play]);
         $xpath = $this->xpath($html);
         self::assertSame(1, $xpath->query('//*[@role="progressbar" and @aria-valuenow="100" and @aria-label="Furthest playback position"]')->length);
-        self::assertStringContainsString('Position 100%', $html);
-        self::assertSame(1, $xpath->query('//*[@aria-label="At least 95% position"]')->length);
+        self::assertStringContainsString('100%', $html);
+        self::assertStringNotContainsString('recorded', $html);
+        self::assertSame(1, $xpath->query('//*[@aria-label="Reached 90% of runtime"]')->length);
         $row['watch_duration_sec'] = null;
         $row['runtime_sec'] = 0;
         $legacy = $method->invoke($controller, $row, new DateTimeImmutable('2000-01-01'), new Mk\Framework\Jellyfin\JellyfinUserAvatars());
@@ -120,19 +122,19 @@ final class HistoryPresentationTest extends TestCase
         $imported = $method->invoke($controller, $row, new DateTimeImmutable('2000-01-01'), new Mk\Framework\Jellyfin\JellyfinUserAvatars());
         self::assertFalse($imported['positionKnown']);
         self::assertSame('Marked complete', $imported['finishedLabel']);
-        self::assertSame('13m recorded', $imported['watchedLabel']);
+        self::assertSame('13m', $imported['watchedLabel']);
         self::assertStringContainsString('Position unavailable', $this->twig()->render('history/_history_row.twig', ['play' => $imported]));
         $row['session_key'] = 'synthetic-live';
         $row['runtime_sec'] = 10000;
-        $row['watched_sec'] = 9460;
+        $row['watched_sec'] = 8960;
         $row['is_finished'] = 0;
         $belowThreshold = $method->invoke($controller, $row, new DateTimeImmutable('2000-01-01'), new Mk\Framework\Jellyfin\JellyfinUserAvatars());
-        self::assertSame(95, $belowThreshold['completionPct']);
+        self::assertSame(90, $belowThreshold['completionPct']);
         self::assertFalse($belowThreshold['finished']);
-        $row['watched_sec'] = 9500;
+        $row['watched_sec'] = 9000;
         $atThreshold = $method->invoke($controller, $row, new DateTimeImmutable('2000-01-01'), new Mk\Framework\Jellyfin\JellyfinUserAvatars());
         self::assertTrue($atThreshold['finished']);
-        self::assertSame('At least 95% position', $atThreshold['finishedLabel']);
+        self::assertSame('Reached 90% of runtime', $atThreshold['finishedLabel']);
     }
 
     public function testEmptyItemNameTreatsMovieTitleAsMissingAndKeepsEpisodeSubtitleClean(): void

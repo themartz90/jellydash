@@ -320,6 +320,72 @@ final class PlaybackBoundaryTest extends TestCase
         self::assertSame(1, $this->rowCount('movie'));
     }
 
+    public function testDifferentPlaySessionIdSplitsConsecutivePlaysAndFinalizesPreviousEndedAt(): void
+    {
+        $first = $this->session('movie', 120);
+        $first['PlayState']['PlaySessionId'] = 'play-session-1';
+        $this->sessions = [$first];
+        $this->service->recordActivePlays();
+
+        $second = $this->session('movie', 10);
+        $second['PlayState']['PlaySessionId'] = 'play-session-2';
+        $this->sessions = [$second];
+        $this->service->recordActivePlays();
+
+        $rows = Container::db()->getDibi()->select('watched_sec, ended_at, ended_at_epoch')
+            ->from('play_history')->where('item_id = %s', $this->prefix . '-movie')->orderBy('id')->fetchAll();
+        self::assertCount(2, $rows);
+        self::assertSame(120, (int) $rows[0]['watched_sec']);
+        self::assertNotNull($rows[0]['ended_at']);
+        self::assertNotNull($rows[0]['ended_at_epoch']);
+        self::assertSame(10, (int) $rows[1]['watched_sec']);
+        self::assertNull($rows[1]['ended_at']);
+    }
+
+    public function testVanishedSessionFinalizesEndedAtAfterThreeConsecutiveHealthyMisses(): void
+    {
+        $this->sessions = [$this->session('movie', 300)];
+        $this->service->recordActivePlays();
+        self::assertTrue($this->history->hasOpenPlaybackSessions());
+
+        // First two empty healthy polls keep the play open against brief blips.
+        $this->sessions = [];
+        $this->service->recordActivePlays();
+        $this->service->recordActivePlays();
+        self::assertTrue($this->history->hasOpenPlaybackSessions());
+        $beforeClose = Container::db()->getDibi()->select('ended_at')
+            ->from('play_history')->where('item_id = %s', $this->prefix . '-movie')->fetch();
+        self::assertNull($beforeClose['ended_at']);
+
+        // Third consecutive healthy miss closes the session and finalizes ended_at.
+        $this->service->recordActivePlays();
+        self::assertFalse($this->history->hasOpenPlaybackSessions());
+        $afterClose = Container::db()->getDibi()->select('ended_at, ended_at_epoch')
+            ->from('play_history')->where('item_id = %s', $this->prefix . '-movie')->fetch();
+        self::assertNotNull($afterClose['ended_at']);
+        self::assertNotNull($afterClose['ended_at_epoch']);
+
+        // Returning later starts a brand-new viewing row.
+        $this->sessions = [$this->session('movie', 310)];
+        $this->service->recordActivePlays();
+        self::assertSame(2, $this->rowCount('movie'));
+    }
+
+    public function testIdleTransitionFinalizesEndedAtForPartialPlay(): void
+    {
+        $this->sessions = [$this->session('movie', 1800)];
+        $this->service->recordActivePlays();
+
+        $this->sessions = [$this->session(null)];
+        $this->service->recordActivePlays();
+
+        $row = Container::db()->getDibi()->select('is_finished, ended_at, ended_at_epoch')
+            ->from('play_history')->where('item_id = %s', $this->prefix . '-movie')->fetch();
+        self::assertSame(0, (int) $row['is_finished']);
+        self::assertNotNull($row['ended_at']);
+        self::assertNotNull($row['ended_at_epoch']);
+    }
+
     private function session(?string $item, int $position = 0): array
     {
         return ['Id' => $this->prefix, 'UserId' => 'viewer', 'UserName' => 'Synthetic viewer', 'DeviceId' => 'device',

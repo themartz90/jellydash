@@ -1,6 +1,6 @@
 <section class="history-day">
     {% set day_label = locale_calendar_date(group.day, 'weekday') %}
-    {% set duration = t(group.estimated ? 'history.duration_estimated' : 'history.duration_recorded', {duration: locale_duration(group.watch_sec)}) %}
+    {% set duration = group.estimated ? t('history.duration_estimated', {duration: locale_duration(group.watch_sec)}) : locale_duration(group.watch_sec) %}
     <header class="history-day-header">
         <div>
             <h2>{{ group.relativeDay ? t(group.relativeDay) : day_label }}</h2>

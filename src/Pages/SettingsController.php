@@ -17,6 +17,7 @@ use Mk\Framework\Jellyfin\JellyfinClient;
 use Mk\Framework\Jellyfin\JellyfinRuntime;
 use Mk\Framework\Jellyfin\JellyfinConnection;
 use Mk\Framework\Jellyfin\SecondaryServerExclusions;
+use Mk\Framework\Jellyfin\CompletionThreshold;
 use Mk\Framework\Jellyfin\MinimumViewingTime;
 use Mk\Framework\JellyfinConnectionWeb;
 use Mk\Framework\Jellyfin\PlayHistoryRepository;
@@ -217,6 +218,7 @@ final class SettingsController extends Controller
             'show_server_stats' => AppSettings::bool('show_server_stats', true),
             'show_recently_added' => AppSettings::bool('show_recently_added', true),
             'minimum_viewing_seconds' => MinimumViewingTime::seconds(),
+            'completion_threshold_pct' => CompletionThreshold::percent(),
             'downloads_enabled' => Feature::enabled(),
             'seerr_configured' => $seerrConfigured,
             'seerr_management' => $seerrManagement,

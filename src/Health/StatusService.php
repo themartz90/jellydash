@@ -42,7 +42,7 @@ final class StatusService
         $now ??= time();
         $rows = ($this->readWorkers ?? static fn (): array => (new WorkerStatusRepository())->all())();
         $workersEnabled = Config::bool('POLLER_ENABLED', true);
-        $historyInterval = Config::interval('POLL_INTERVAL', 30);
+        $historyInterval = Config::interval('POLL_INTERVAL', \Mk\Framework\Console\HistoryWatcher::DEFAULT_IDLE_INTERVAL);
         $requestInterval = Config::interval('SEERR_POLL_INTERVAL', 120);
         $connection = JellyfinRuntime::connection();
         $jellyfin = $this->configuration($connection->endpoint, $connection->apiKey());

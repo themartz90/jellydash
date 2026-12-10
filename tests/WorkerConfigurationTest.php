@@ -42,7 +42,7 @@ final class WorkerConfigurationTest extends TestCase
     /** @return iterable<string, array{string, string, string, string, string}> */
     public static function configurations(): iterable
     {
-        yield 'defaults' => ['', '', '', '', '1 30 300 120'];
+        yield 'defaults' => ['', '', '', '', '1 10 300 120'];
         yield 'documented disabled' => ['false', '30', '300', '120', '0 30 300 120'];
         yield 'php true aliases' => ['TRUE', '1', 'yes', 'on', '1 1 300 120'];
         yield 'yes enabled' => ['yes', '30', '300', '120', '1 30 300 120'];
@@ -50,8 +50,8 @@ final class WorkerConfigurationTest extends TestCase
         yield 'numeric enabled' => ['1', '60', '180', '90', '1 60 180 90'];
         yield 'php false aliases' => ['OFF', '30', '300', '120', '0 30 300 120'];
         yield 'unrecognized disabled' => ['maybe', '30', '300', '120', '0 30 300 120'];
-        yield 'invalid and zero intervals' => ['true', '0', 'abc', '-5', '1 30 300 120'];
-        yield 'out of range intervals' => ['true', '86401', '030', '999999999999999999999', '1 30 300 120'];
+        yield 'invalid and zero intervals' => ['true', '0', 'abc', '-5', '1 10 300 120'];
+        yield 'out of range intervals' => ['true', '86401', '030', '999999999999999999999', '1 10 300 120'];
         yield 'valid upper bound' => ['true', '86400', '86400', '86400', '1 86400 86400 86400'];
     }
 

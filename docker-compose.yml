@@ -35,7 +35,7 @@ services:
       SAB_VERIFY_SSL: "${SAB_VERIFY_SSL:-true}"
       # Background poller (history recording, cache warming, alerts)
       POLLER_ENABLED: "${POLLER_ENABLED:-true}"
-      POLL_INTERVAL: "${POLL_INTERVAL:-30}"
+      POLL_INTERVAL: "${POLL_INTERVAL:-10}"
       HISTORY_SAMPLE_QUEUE_DIR: "${HISTORY_SAMPLE_QUEUE_DIR:-/var/www/html/var/cache/history-samples}"
       ARTWORK_STORAGE_LIMIT_MB: "${ARTWORK_STORAGE_LIMIT_MB:-512}"
       ARTWORK_EXTERNAL_RECOVERY: "${ARTWORK_EXTERNAL_RECOVERY:-true}"

@@ -148,16 +148,169 @@ try {
             break;
 
         case 'history:watch':
-            $database = Container::db();
-            if (Jellyfin\JellyfinRuntime::hasEnabledSecondary($database)) {
-                (new Console\JellyfinWorkerGroup())->watchHistory(static function () use ($database): array {
-                    $ids = Jellyfin\JellyfinRuntime::enabledIds($database);
-                    return array_diff($ids, [Jellyfin\JellyfinConnection::PRIMARY_ID]) === [] ? [] : $ids;
-                }, Config::interval('POLL_INTERVAL', 30));
-                break;
+            $idleInterval = Config::interval('POLL_INTERVAL', Console\HistoryWatcher::DEFAULT_IDLE_INTERVAL);
+            $cachedClient = null;
+            $cachedSignature = null;
+            $lastMaintenanceAt = 0.0;
+            $resetConnections = static function () use (&$cachedClient, &$cachedSignature): void {
+                try {
+                    Container::db()->getDibi()->disconnect();
+                } catch (\Throwable) {
+                }
+                Container::reset();
+                AppSettings::clearCache();
+                $cachedClient = null;
+                $cachedSignature = null;
+            };
+            while (true) {
+                $hasSecondary = false;
+                try {
+                    $hasSecondary = Jellyfin\JellyfinRuntime::hasEnabledSecondary(Container::db());
+                } catch (\Dibi\Exception $error) {
+                    Log::logException($error);
+                    $resetConnections();
+                }
+                if ($hasSecondary) {
+                    $group = new Console\JellyfinWorkerGroup();
+                    $group->watchHistory(
+                        static function (): array {
+                            AppSettings::clearCache();
+                            $database = Container::db();
+                            $ids = Jellyfin\JellyfinRuntime::enabledIds($database);
+                            return array_diff($ids, [Jellyfin\JellyfinConnection::PRIMARY_ID]) === [] ? [] : $ids;
+                        },
+                        $idleInterval,
+                        static function (string $id): bool {
+                            try {
+                                $database = Container::db();
+                                $connection = Jellyfin\JellyfinRuntime::find($id, $database);
+                                if ($connection === null || !$connection->enabled) {
+                                    return false;
+                                }
+                                return (new Jellyfin\PlaybackSessionState($database))->hasOpenSessions($connection->storageScope);
+                            } catch (\Throwable) {
+                                return false;
+                            }
+                        },
+                    );
+                    if ($group->stopped()) {
+                        break;
+                    }
+                    continue;
+                }
+
+                $watcher = new Console\HistoryWatcher(
+                    static function () use (&$cachedClient, &$cachedSignature, &$lastMaintenanceAt, $resetConnections): bool {
+                        AppSettings::clearCache();
+                        $database = Container::db();
+                        $jellyfin = Jellyfin\JellyfinRuntime::find(Jellyfin\JellyfinConnection::PRIMARY_ID, $database);
+                        if ($jellyfin === null || !$jellyfin->enabled) {
+                            return false;
+                        }
+                        $collectJellyfin = $jellyfin->configured() || $jellyfin->source === 'unavailable';
+                        $signature = hash('sha256', serialize([
+                            $jellyfin->endpoint,
+                            $jellyfin->apiKey(),
+                            $jellyfin->verifyTls,
+                            $jellyfin->revision,
+                            $jellyfin->boundServerId,
+                            $jellyfin->storageScope,
+                        ]));
+                        if ($cachedClient === null || $cachedSignature !== $signature) {
+                            $cachedClient = new Jellyfin\JellyfinClient(connection: $jellyfin);
+                            $cachedSignature = $signature;
+                        }
+                        $history = new Jellyfin\PlayHistoryRepository($database, connection: $jellyfin);
+                        $nowPlaying = new Jellyfin\NowPlayingService(
+                            client: $cachedClient,
+                            history: $history,
+                        );
+                        $monitor = new Health\WorkerMonitor();
+                        $nowMono = hrtime(true) / 1e9;
+                        $runMaintenance = $lastMaintenanceAt === 0.0 || ($nowMono - $lastMaintenanceAt) >= 30.0;
+                        if ($runMaintenance) {
+                            $lastMaintenanceAt = $nowMono;
+                            try {
+                                if ($collectJellyfin) {
+                                    (new Jellyfin\HistoryLibraryBackfillService())->continueStartedBatch();
+                                }
+                            } catch (\Throwable $e) {
+                                Log::logException($e);
+                            }
+                        }
+
+                        $loggedStreams = 0;
+                        (new Console\HistoryPoll(
+                            static function () use ($collectJellyfin, $monitor, $nowPlaying, &$loggedStreams): int {
+                                if (!$collectJellyfin) {
+                                    return 0;
+                                }
+                                $loggedStreams = $monitor->run('history', $nowPlaying->recordActivePlays(...), 'default');
+                                return $loggedStreams;
+                            },
+                            static function () use ($monitor, $jellyfin): int {
+                                if (!Config::bool('PUSH_ENABLED', true)) {
+                                    return 0;
+                                }
+                                return $monitor->run('playback_notifications', static function () use ($jellyfin): int {
+                                    $dispatcher = new Notifications\NotificationDispatcher();
+
+                                    return $dispatcher->hasAnyChannel()
+                                        ? (new Push\PlaybackNotifier(
+                                            null,
+                                            $dispatcher,
+                                            connection: $jellyfin,
+                                            qualifyPrimary: false,
+                                        ))->dispatch()
+                                        : 0;
+                                }, 'default');
+                            },
+                            static function (\Throwable $error) use ($resetConnections): void {
+                                Log::logException($error);
+                                if ($error instanceof \Dibi\Exception || $error instanceof \PDOException) {
+                                    $resetConnections();
+                                }
+                            },
+                            static function (string $message): void {
+                                echo date('c') . $message . "\n";
+                            },
+                        ))->run();
+
+                        if ($runMaintenance) {
+                            try {
+                                if ($jellyfin->configured()) {
+                                    (new Jellyfin\MovieRecoveryService(client: $cachedClient))->runBatch();
+                                }
+                            } catch (\Throwable $error) {
+                                Log::logException($error);
+                            }
+                        }
+
+                        return $loggedStreams > 0 || ($collectJellyfin && $history->hasOpenPlaybackSessions());
+                    },
+                    static function (): bool {
+                        try {
+                            return Jellyfin\JellyfinRuntime::hasEnabledSecondary(Container::db());
+                        } catch (\Throwable) {
+                            return false;
+                        }
+                    },
+                    static function (int $seconds): void {
+                        sleep($seconds);
+                    },
+                    static function (\Throwable $error): void {
+                        Log::logException($error);
+                    },
+                    $resetConnections,
+                    $idleInterval,
+                );
+                $watcher->run();
+                if ($watcher->stopped()) {
+                    break;
+                }
             }
-            // The entrypoint repeats the original one-shot poll on a single-server installation.
-            // Fall through.
+            break;
+
         case 'history:poll':
             $option = $argv[2] ?? '';
             $scheduledGroup = false;

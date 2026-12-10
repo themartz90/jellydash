@@ -244,10 +244,13 @@ final class PlayHistoryRepository implements LibraryHistorySource
             foreach ($streams as $stream) {
                 $remaining[(string) $stream['id']] = $stream;
             }
+            $observedIds = [];
             foreach ($capture['connections'] as $connection) {
                 $id = $connection['id'];
+                $observedIds[] = $id;
                 $stream = $remaining[$id] ?? null;
                 unset($remaining[$id]);
+                $previous = $this->playbackState->connection($capture['source'], $id);
                 $next = $this->playbackState->next($capture, $connection, $at);
                 if ($next === null) {
                     continue;
@@ -282,6 +285,15 @@ final class PlayHistoryRepository implements LibraryHistorySource
                     }
                 }
                 $this->playbackState->save($next);
+                if ($previous !== null && (int) $previous['is_open'] === 1
+                    && ((int) $next['is_open'] === 0 || $next['stream_key'] !== $previous['stream_key'])
+                    && is_string($previous['stream_key'] ?? null) && $previous['stream_key'] !== ''
+                    && is_string($previous['item_id'] ?? null) && $previous['item_id'] !== '') {
+                    $this->finalizeEndedPlay($previous['stream_key'], $previous['item_id']);
+                }
+            }
+            foreach ($this->playbackState->closeVanished($capture, $observedIds) as $ended) {
+                $this->finalizeEndedPlay($ended['stream_key'], $ended['item_id']);
             }
             foreach ($remaining as $stream) {
                 $tracked = $this->playbackState->connection($capture['source'], (string) $stream['id']);
@@ -362,7 +374,7 @@ final class PlayHistoryRepository implements LibraryHistorySource
         $existing = $this->activePlaySelection(
             $sessionKey,
             $itemId,
-            'id, watched_sec, watch_duration_sec, runtime_sec, is_finished, last_sample_epoch, last_sample_position_sec, last_sample_paused, last_sample_rate, updated_at_epoch, artwork_observation, artwork_observed_at',
+            'id, watched_sec, watch_duration_sec, runtime_sec, is_finished, last_sample_epoch, last_sample_position_sec, last_sample_paused, last_sample_rate, last_position_epoch, last_checkin_epoch, updated_at_epoch, artwork_observation, artwork_observed_at',
         )->fetch();
 
         $previousObservation = $existing && is_string($existing['artwork_observation'] ?? null)
@@ -375,6 +387,10 @@ final class PlayHistoryRepository implements LibraryHistorySource
         $runtimeSec = max(0, (int) ($stream['runtimeSec'] ?? 0));
         $paused = ($stream['isPaused'] ?? false) === true;
         $playbackRate = self::playbackRate($stream['playbackRate'] ?? 1.0);
+        $checkInEpoch = isset($stream['lastPlaybackCheckIn']) && is_int($stream['lastPlaybackCheckIn']) && $stream['lastPlaybackCheckIn'] > 0
+            ? $stream['lastPlaybackCheckIn']
+            : null;
+        $completionThreshold = CompletionThreshold::percent();
 
         // Continuation of the existing row, or a brand-new play?
         $isNewPlay = false;
@@ -403,7 +419,7 @@ final class PlayHistoryRepository implements LibraryHistorySource
             $shortRestart = $runtimeSec > 0 && $runtimeSec <= 60 && $runtimeSec === (int) $existing['runtime_sec']
                 && $previousSampleEpoch !== null && !$paused && $existing['last_sample_paused'] !== null
                 && (int) $existing['last_sample_paused'] === 0
-                && (int) $existing['last_sample_position_sec'] >= intdiv($runtimeSec * 95 + 99, 100)
+                && CompletionThreshold::reached((int) $existing['last_sample_position_sec'], $runtimeSec, $completionThreshold)
                 && $position <= min(5, intdiv($runtimeSec, 10));
             $restarted = (bool) $existing['is_finished']
                 && ($position + 60 < (int) $existing['watched_sec'] || $shortRestart);
@@ -413,7 +429,7 @@ final class PlayHistoryRepository implements LibraryHistorySource
 
         $previousWatchedSec = ($existing && !$isNewPlay) ? (int) $existing['watched_sec'] : 0;
         $watchedSec = max($position, $previousWatchedSec);
-        $isFinished = self::isPlayFinished($watchedSec, $runtimeSec);
+        $isFinished = self::isPlayFinished($watchedSec, $runtimeSec, $completionThreshold);
         $library = $this->nullableString($stream['library'] ?? null);
         $libraryResolved = ($stream['libraryResolved'] ?? false) === true;
 
@@ -461,21 +477,31 @@ final class PlayHistoryRepository implements LibraryHistorySource
         }
 
         if ($existing && !$isNewPlay) {
+            $nextPositionEpoch = $now->getTimestamp();
             if ($existing['watch_duration_sec'] !== null && $previousSampleEpoch !== null) {
-                $data['watch_duration_sec'] = (int) $existing['watch_duration_sec'] + self::sampledViewingSeconds(
+                $previousPositionEpoch = $existing['last_position_epoch'] === null
+                    ? $previousSampleEpoch
+                    : (int) $existing['last_position_epoch'];
+                $transition = self::sampleViewingTransition(
                     $previousSampleEpoch,
+                    $previousPositionEpoch,
                     (int) ($existing['last_sample_position_sec'] ?? 0),
                     (bool) ($existing['last_sample_paused'] ?? false),
                     $now->getTimestamp(),
                     $position,
                     $paused,
                     (float) ($existing['last_sample_rate'] ?? $playbackRate),
+                    $playbackRate,
                 );
+                $data['watch_duration_sec'] = (int) $existing['watch_duration_sec'] + $transition['seconds'];
+                $nextPositionEpoch = $transition['position_epoch'];
             }
             $data['last_sample_epoch'] = $now->getTimestamp();
             $data['last_sample_position_sec'] = $position;
             $data['last_sample_paused'] = $paused ? 1 : 0;
             $data['last_sample_rate'] = $playbackRate;
+            $data['last_position_epoch'] = $nextPositionEpoch;
+            $data['last_checkin_epoch'] = $checkInEpoch ?? ($existing['last_checkin_epoch'] === null ? null : (int) $existing['last_checkin_epoch']);
             if (!$libraryResolved) {
                 unset($data['library'], $data['library_resolved_at'], $data['library_resolved_at_epoch']);
             }
@@ -515,6 +541,8 @@ final class PlayHistoryRepository implements LibraryHistorySource
         $data['last_sample_position_sec'] = $position;
         $data['last_sample_paused'] = $paused ? 1 : 0;
         $data['last_sample_rate'] = $playbackRate;
+        $data['last_position_epoch'] = $now->getTimestamp();
+        $data['last_checkin_epoch'] = $checkInEpoch;
         $data['artwork_observation'] = $artworkObservation;
         $data['artwork_observed_at'] = $artworkObservation === null ? null : $artworkObservedAt;
 
@@ -583,23 +611,80 @@ final class PlayHistoryRepository implements LibraryHistorySource
         return $rate >= 0.1 && $rate <= 16.0 ? $rate : 1.0;
     }
 
-    private static function sampledViewingSeconds(
-        int $previousEpoch,
+    public function hasOpenPlaybackSessions(): bool
+    {
+        return $this->playbackState->hasOpenSessions($this->captureSourceKey ?? $this->storageScope());
+    }
+
+    private function finalizeEndedPlay(string $streamKey, string $itemId): void
+    {
+        $row = $this->activePlaySelection($streamKey, $itemId, 'id, updated_at, updated_at_epoch, last_sample_epoch, ended_at')->fetch();
+        if (!$row || $row['ended_at'] !== null) {
+            return;
+        }
+
+        $endedAt = $row['updated_at'] instanceof \DateTimeInterface
+            ? $row['updated_at']->format('Y-m-d H:i:s')
+            : (string) $row['updated_at'];
+        $endedEpoch = $row['last_sample_epoch'] !== null
+            ? (int) $row['last_sample_epoch']
+            : ($row['updated_at_epoch'] !== null ? (int) $row['updated_at_epoch'] : null);
+
+        $this->db->update('play_history', [
+            'ended_at' => $endedAt,
+            'ended_at_epoch' => $endedEpoch,
+        ])->where('id = %i AND server_id = %s AND ended_at IS NULL', (int) $row['id'], $this->serverId)->execute();
+    }
+
+    /**
+     * Calculate newly observed viewing seconds and the next position-anchor epoch.
+     *
+     * Keeps the anchor epoch fixed while an active (unpaused) stream reports an
+     * unchanged PositionTicks (common when polling faster than a client checks in),
+     * up to MAX_SAMPLE_GAP_SECONDS. Credits real progress on pause/resume edges
+     * instead of dropping both boundary intervals.
+     *
+     * @return array{seconds: int, position_epoch: int}
+     */
+    private static function sampleViewingTransition(
+        int $previousSampleEpoch,
+        int $previousPositionEpoch,
         int $previousPosition,
         bool $previousPaused,
         int $epoch,
         int $position,
         bool $paused,
         float $previousRate,
-    ): int {
-        $elapsed = $epoch - $previousEpoch;
+        float $currentRate,
+    ): array {
+        $sampleGap = $epoch - $previousSampleEpoch;
         $positionAdvance = $position - $previousPosition;
-        if ($elapsed <= 0 || $elapsed > self::MAX_SAMPLE_GAP_SECONDS
-            || $previousPaused || $paused || $positionAdvance <= 0) {
-            return 0;
+        if ($sampleGap <= 0 || $sampleGap > self::MAX_SAMPLE_GAP_SECONDS) {
+            return ['seconds' => 0, 'position_epoch' => $epoch];
+        }
+        if ($previousPaused && $paused) {
+            return ['seconds' => 0, 'position_epoch' => $epoch];
+        }
+        if ($positionAdvance < 0) {
+            return ['seconds' => 0, 'position_epoch' => $epoch];
+        }
+        if ($positionAdvance === 0) {
+            if (!$previousPaused && !$paused && ($epoch - $previousPositionEpoch) <= self::MAX_SAMPLE_GAP_SECONDS) {
+                return ['seconds' => 0, 'position_epoch' => $previousPositionEpoch];
+            }
+
+            return ['seconds' => 0, 'position_epoch' => $epoch];
         }
 
-        return min($elapsed, (int) ceil($positionAdvance / self::playbackRate($previousRate)));
+        $effectiveElapsed = $previousPaused ? $sampleGap : ($epoch - $previousPositionEpoch);
+        if ($effectiveElapsed <= 0 || $effectiveElapsed > self::MAX_SAMPLE_GAP_SECONDS) {
+            return ['seconds' => 0, 'position_epoch' => $epoch];
+        }
+
+        $rate = self::playbackRate($previousPaused ? $currentRate : $previousRate);
+        $seconds = min($effectiveElapsed, (int) ceil($positionAdvance / $rate));
+
+        return ['seconds' => $seconds, 'position_epoch' => $epoch];
     }
 
     /**
@@ -1053,9 +1138,9 @@ final class PlayHistoryRepository implements LibraryHistorySource
         }
     }
 
-    public static function isPlayFinished(int $watchedSec, int $runtimeSec): bool
+    public static function isPlayFinished(int $watchedSec, int $runtimeSec, ?int $thresholdPercent = null): bool
     {
-        return $runtimeSec > 0 && $watchedSec >= (int) floor($runtimeSec * 0.95);
+        return CompletionThreshold::reached($watchedSec, $runtimeSec, $thresholdPercent);
     }
 
     /**

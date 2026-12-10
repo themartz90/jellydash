@@ -210,6 +210,16 @@
     "text": "Plays stay saved and reappear when you lower this value. The cutoff uses sampled viewing time, excluding pauses and skipped portions. Older plays without measured viewing time remain visible. Live sessions and playback alerts are unaffected."
   },
   {
+    "key": "settings.completion_threshold",
+    "params": {},
+    "text": "Completion threshold (%)"
+  },
+  {
+    "key": "settings.completion_threshold_help",
+    "params": {},
+    "text": "Mark a play complete once playback reaches this percentage of the runtime (50 to 100%, default 90% to match Jellyfin)."
+  },
+  {
     "key": "settings.notifications",
     "params": {},
     "text": "Notifications"
@@ -664,6 +674,11 @@
     "key": "settings.minimum_viewing_invalid",
     "params": {},
     "text": "Minimum viewing time must be a whole number from 0 to 2147483647 seconds."
+  },
+  {
+    "key": "settings.completion_threshold_invalid",
+    "params": {},
+    "text": "Completion threshold must be a whole number from 50 to 100 percent."
   },
   {
     "key": "settings.statistics_range_invalid",

@@ -247,6 +247,11 @@
                                 <small id="minimum-viewing-help">{{ t('settings.minimum_viewing_help') }}</small>
                             </label>
                             <p class="settings-note">{{ t('settings.minimum_viewing_detail') }}</p>
+                            <label class="settings-field">
+                                <span>{{ t('settings.completion_threshold') }}</span>
+                                <input type="number" name="completion_threshold_pct" min="50" max="100" step="1" required value="{{ completion_threshold_pct }}" aria-describedby="completion-threshold-help">
+                                <small id="completion-threshold-help">{{ t('settings.completion_threshold_help') }}</small>
+                            </label>
                             <div class="settings-card-actions">
                                 <button type="submit" class="settings-save-btn">{{ t('settings.save') }}</button>
                             </div>

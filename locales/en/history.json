@@ -200,11 +200,6 @@
     "text": "Transcoded"
   },
   {
-    "key": "history.time_help",
-    "params": {},
-    "text": "Viewing time is what Jellydash recorded or estimated. The bar shows the furthest playback position. A completion check doesn't mean the full runtime was recorded."
-  },
-  {
     "key": "history.export_close",
     "params": {},
     "text": "Close History export"
@@ -395,11 +390,6 @@
     "key": "history.marked_complete",
     "params": {},
     "text": "Marked complete"
-  },
-  {
-    "key": "history.completion_help",
-    "params": {},
-    "text": "Completion is separate from recorded viewing time."
   },
   {
     "key": "history.export_none",
@@ -621,8 +611,8 @@
     "params": {
       "percent": "number"
     },
-    "text": "Position {percent}%",
-    "note": "Furthest playback position, which is not the recorded viewing time."
+    "text": "{percent}%",
+    "note": "Furthest playback position percentage shown below the bar."
   },
   {
     "key": "history.details_for",
@@ -917,9 +907,12 @@
     "text": "Transcoding reason"
   },
   {
-    "key": "history.position_95",
-    "params": {},
-    "text": "At least 95% position"
+    "key": "history.position_threshold",
+    "params": {
+      "percent": "number"
+    },
+    "text": "Reached {percent}% of runtime",
+    "note": "Tooltip and accessible label when playback position reaches the configured completion threshold."
   },
   {
     "key": "history.direct_short",
@@ -950,14 +943,6 @@
     "key": "history.import_plugin_broken_after",
     "params": {},
     "text": "Drop a TSV backup instead."
-  },
-  {
-    "key": "history.duration_recorded",
-    "params": {
-      "duration": "text"
-    },
-    "text": "{duration} recorded",
-    "note": "Recorded viewing duration."
   },
   {
     "key": "history.duration_estimated",

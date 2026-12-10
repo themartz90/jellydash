@@ -63,14 +63,68 @@ final class ViewingTimeMeasurementTest extends TestCase
         $repository->logActiveStreams([$this->stream(1920, true)], $start->modify('+120 seconds'));
         $repository->logActiveStreams([$this->stream(1920)], $start->modify('+150 seconds'));
         $repository->logActiveStreams([$this->stream(1950)], $start->modify('+180 seconds'));
-        $this->assertSame(90, $this->duration($database));
+        $this->assertSame(105, $this->duration($database));
 
         $repository->logActiveStreams([$this->stream(3000)], $start->modify('+210 seconds'));
-        $this->assertSame(120, $this->duration($database));
+        $this->assertSame(135, $this->duration($database));
         $repository->logActiveStreams([$this->stream(2500)], $start->modify('+240 seconds'));
         $repository->logActiveStreams([$this->stream(2900)], $start->modify('+400 seconds'));
-        $this->assertSame(120, $this->duration($database));
+        $this->assertSame(135, $this->duration($database));
         $this->assertSame(3000, $this->position($database));
+    }
+
+    public function testSlowReportingClientRetainsFullWatchTimeAcrossFastPolls(): void
+    {
+        $start = new DateTimeImmutable('2026-09-08 12:00:00');
+        // Client updates PositionTicks every 15s while Jellydash polls every 5s.
+        $this->repository->logActiveStreams([$this->stream(100)], $start);
+        $this->repository->logActiveStreams([$this->stream(100)], $start->modify('+5 seconds'));
+        $this->repository->logActiveStreams([$this->stream(100)], $start->modify('+10 seconds'));
+        $this->repository->logActiveStreams([$this->stream(115)], $start->modify('+15 seconds'));
+        $this->repository->logActiveStreams([$this->stream(115)], $start->modify('+20 seconds'));
+        $this->repository->logActiveStreams([$this->stream(115)], $start->modify('+25 seconds'));
+        $this->repository->logActiveStreams([$this->stream(130)], $start->modify('+30 seconds'));
+
+        $this->assertSame(30, $this->duration($this->database));
+    }
+
+    public function testStalledPlaybackDoesNotCreditBufferingTimeWhenItResumes(): void
+    {
+        $start = new DateTimeImmutable('2026-09-08 12:00:00');
+        $this->repository->logActiveStreams([$this->stream(100)], $start);
+        // Stalled/buffering at position 100 for 60 seconds, then plays 5 seconds.
+        for ($t = 5; $t <= 60; $t += 5) {
+            $this->repository->logActiveStreams([$this->stream(100)], $start->modify("+{$t} seconds"));
+        }
+        $this->repository->logActiveStreams([$this->stream(105)], $start->modify('+65 seconds'));
+
+        $this->assertSame(5, $this->duration($this->database));
+    }
+
+    public function testSeekAfterStaleTicksRemainsCappedByElapsedWallClock(): void
+    {
+        $start = new DateTimeImmutable('2026-09-08 12:00:00');
+        $this->repository->logActiveStreams([$this->stream(100)], $start);
+        $this->repository->logActiveStreams([$this->stream(100)], $start->modify('+5 seconds'));
+        $this->repository->logActiveStreams([$this->stream(1900)], $start->modify('+10 seconds'));
+
+        $this->assertSame(10, $this->duration($this->database));
+        $this->assertSame(1900, $this->position($this->database));
+    }
+
+    public function testPauseAndResumeEdgesCreditRealPlaybackWithoutCountingPausedTime(): void
+    {
+        $start = new DateTimeImmutable('2026-09-08 12:00:00');
+        $this->repository->logActiveStreams([$this->stream(100)], $start);
+        // Watched 25s then paused before the 30s sample.
+        $this->repository->logActiveStreams([$this->stream(125, true)], $start->modify('+30 seconds'));
+        // Stayed paused for 60s.
+        $this->repository->logActiveStreams([$this->stream(125, true)], $start->modify('+60 seconds'));
+        $this->repository->logActiveStreams([$this->stream(125, true)], $start->modify('+90 seconds'));
+        // Resumed and watched 20s before the 120s sample.
+        $this->repository->logActiveStreams([$this->stream(145, false)], $start->modify('+120 seconds'));
+
+        $this->assertSame(45, $this->duration($this->database));
     }
 
     public function testHalfSpeedPlaybackCountsWallClockTime(): void

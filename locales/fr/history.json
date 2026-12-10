@@ -264,12 +264,6 @@
     "source": "sha256:8972b11fe3859a476b71cf845709f33b656d9229b7b9065ebfba634e7fa8256f"
   },
   {
-    "key": "history.time_help",
-    "status": "draft",
-    "text": "La durée de visionnage est celle enregistrée ou estimée par Jellydash. La barre indique la position la plus avancée. Une lecture marquée comme terminée ne signifie pas que toute sa durée a été enregistrée.",
-    "source": "sha256:56b1a869ecf6013def2e0418e5dd484a08b9024225963cfe5070a5c89b813ecd"
-  },
-  {
     "key": "history.export_close",
     "status": "draft",
     "text": "Fermer l’export de l’historique",
@@ -460,12 +454,6 @@
     "status": "draft",
     "text": "Marqué comme terminé",
     "source": "sha256:d496e601fb4df66c6c1a957aa3e1a179e7dc544bcc29360622c5728a1164fdf7"
-  },
-  {
-    "key": "history.completion_help",
-    "status": "draft",
-    "text": "L’état terminé est distinct de la durée de visionnage enregistrée.",
-    "source": "sha256:20d80d04a7430da3a33da68a0b1c328ee3ba71ba53cfe98865a505cf8c0172d6"
   },
   {
     "key": "history.export_none",
@@ -714,10 +702,10 @@
     "source": "sha256:5be9f57672037bfbfbe52f58b28fefca2f123a9d3cfa60bc14990cf03d1e972f"
   },
   {
-    "key": "history.position",
-    "status": "draft",
-    "text": "Position {percent} %",
-    "source": "sha256:34bc26c2cbe79c894cd974b2410330ab8cb98edf0f4f510097cfd6b9a125f7cd"
+      "key": "history.position",
+      "status": "draft",
+      "text": "{percent} %",
+      "source": "sha256:1cbe205517c9d05607580d66cab3740fdd7caa002aa6b9ec81d5d8c08ed0e3cf"
   },
   {
     "key": "history.details_for",
@@ -768,12 +756,6 @@
     "source": "sha256:bc2f567154893fca3ce96205f7c54aba5749a00c756817f56157f872cf3d26f5"
   },
   {
-    "key": "history.position_95",
-    "status": "draft",
-    "text": "Position d’au moins 95 %",
-    "source": "sha256:1260e46e8ad0418ee944f3517320fe4c707a57a428eb842dd977f2c3e22ff6a7"
-  },
-  {
     "key": "history.direct_short",
     "status": "draft",
     "text": "Direct",
@@ -808,12 +790,6 @@
     "status": "draft",
     "text": "Déposez plutôt une sauvegarde TSV.",
     "source": "sha256:26467afeaf658a8db898c53eaa31b4f1a4f565f2c2c27e461bbdb952641a2b65"
-  },
-  {
-    "key": "history.duration_recorded",
-    "status": "draft",
-    "text": "Durée enregistrée : {duration}",
-    "source": "sha256:fdc73a3fc051b8f5c663a90c2a502631b1ab891e89e22dc9c18f580f1a793ba4"
   },
   {
     "key": "history.day_summary",
@@ -1158,9 +1134,15 @@
     "source": "sha256:3c322026bb2f181da186c41a70201595395046fd4bf37259b92c65eb46d23e21"
   },
   {
-      "key": "history.import_preview",
+    "key": "history.import_preview",
+    "status": "draft",
+    "text": "Aperçu de l’import",
+    "source": "sha256:fe819a6376824cd26ff2711316bb3e6345a474d3295897c32ae30df960a770e0"
+  },
+  {
+      "key": "history.position_threshold",
       "status": "draft",
-      "text": "Aperçu de l’import",
-      "source": "sha256:fe819a6376824cd26ff2711316bb3e6345a474d3295897c32ae30df960a770e0"
+      "text": "{percent} % de la durée atteints",
+      "source": "sha256:49a44b4e90ad0df52b649411e7e0ca7f3d807b4ff92378d50c782b7bb8cdc644"
   }
 ]

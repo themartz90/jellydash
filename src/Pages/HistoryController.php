@@ -6,6 +6,7 @@ namespace Mk\Framework\Pages;
 
 use Mk\Framework\Controller;
 use Mk\Framework\I18n\LocalizedImageUrl;
+use Mk\Framework\Jellyfin\CompletionThreshold;
 use Mk\Framework\Jellyfin\HistoryFilters;
 use Mk\Framework\Jellyfin\JellyfinConnectionException;
 use Mk\Framework\Jellyfin\JellyfinUserAvatars;
@@ -249,7 +250,7 @@ final class HistoryController extends Controller
             $count = count($group['plays']);
             $group['summary'] = $count . ($count === 1 ? ' play - ' : ' plays - ')
                 . $this->durationLabel((int) $group['watch_sec'])
-                . ($group['estimated'] ? ' estimated' : ' recorded');
+                . ($group['estimated'] ? ' estimated' : '');
         }
         unset($group);
 
@@ -269,7 +270,8 @@ final class HistoryController extends Controller
         $runtimeSec = (int) $row['runtime_sec'];
         $completion = $runtimeSec > 0 ? min(100, (int) round(($watchedSec / $runtimeSec) * 100)) : 0;
         $positionKnown = $runtimeSec > 0 && !str_starts_with((string) ($row['session_key'] ?? ''), PlaybackReportingParser::SESSION_PREFIX);
-        $positionFinished = $positionKnown && $watchedSec * 100 >= $runtimeSec * 95;
+        $completionThreshold = CompletionThreshold::percent();
+        $positionFinished = $positionKnown && CompletionThreshold::reached($watchedSec, $runtimeSec, $completionThreshold);
         $seriesName = trim((string) ($row['series_name'] ?? ''));
         $itemName = trim((string) ($row['item_name'] ?? ''));
         $itemNameMissing = $itemName === '';
@@ -300,12 +302,13 @@ final class HistoryController extends Controller
             'isDirect' => !$isTranscode,
             'client' => (string) ($row['client'] ?? ''),
             'device' => (string) ($row['device'] ?? ''),
-            'watchedLabel' => $this->durationLabel($viewingSec) . ($watchDuration === null ? ' estimated' : ' recorded'),
+            'watchedLabel' => $this->durationLabel($viewingSec) . ($watchDuration === null ? ' estimated' : ''),
             'watchSeconds' => $viewingSec,
             'watchEstimated' => $watchDuration === null,
             'completionPct' => $completion,
+            'completionThreshold' => $completionThreshold,
             'positionKnown' => $positionKnown,
-            'finishedLabel' => $positionFinished ? 'At least 95% position' : 'Marked complete',
+            'finishedLabel' => $positionFinished ? 'Reached ' . $completionThreshold . '% of runtime' : 'Marked complete',
             'positionFinished' => $positionFinished,
             'finished' => (bool) $row['is_finished'] || $positionFinished,
             'poster' => $this->poster((string) ($row['resolved_item_id'] ?? $row['item_id']), $itemType),

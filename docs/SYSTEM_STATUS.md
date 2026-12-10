@@ -22,7 +22,7 @@ sessions still counts.
 
 An overdue check means more than three configured intervals have passed,
 with a minimum allowance of 90 seconds. The intervals come from
-`POLL_INTERVAL` (30 seconds by default), `SEERR_POLL_INTERVAL` (120 seconds),
+`POLL_INTERVAL` (10 seconds while idle by default, 5 seconds while active), `SEERR_POLL_INTERVAL` (120 seconds),
 and `LIBRARIES_CACHE_TTL` (300 seconds). A worker that starts but does not
 finish uses the same allowance.
 

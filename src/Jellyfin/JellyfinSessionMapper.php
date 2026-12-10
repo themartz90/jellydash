@@ -104,6 +104,8 @@ final class JellyfinSessionMapper
         $playbackRate = is_numeric($playState['PlaybackRate'] ?? null)
             ? (float) $playState['PlaybackRate']
             : 1.0;
+        $playSessionId = $this->playSessionId($playState['PlaySessionId'] ?? $session['PlaySessionId'] ?? null);
+        $lastPlaybackCheckIn = $this->utcTimestamp((string) ($session['LastPlaybackCheckIn'] ?? ''));
         $itemId = (string) ($item['Id'] ?? '');
         $sessionId = trim((string) ($session['Id'] ?? ''));
         $streamId = $sessionId !== '' ? $sessionId : 'stream-' . substr(hash('sha256', implode("\0", [
@@ -172,6 +174,8 @@ final class JellyfinSessionMapper
             },
             'isPaused' => $isPaused,
             'playbackRate' => $playbackRate,
+            'playSessionId' => $playSessionId,
+            'lastPlaybackCheckIn' => $lastPlaybackCheckIn > 0 ? $lastPlaybackCheckIn : null,
             'statusLabel' => $isPaused ? 'Paused' : 'Now Playing',
             'progressPct' => $this->progressPct($positionTicks, $runtimeTicks),
             'timeLabel' => $this->formatTicks($positionTicks) . ' / '
@@ -284,6 +288,20 @@ final class JellyfinSessionMapper
     private function validArtworkTag(mixed $value): bool
     {
         return is_string($value) && preg_match('/^[A-Za-z0-9._-]{1,255}$/D', $value) === 1;
+    }
+
+    private function playSessionId(mixed $value): ?string
+    {
+        if (!is_string($value)) {
+            return null;
+        }
+        $trimmed = trim($value);
+        if ($trimmed === '' || !mb_check_encoding($trimmed, 'UTF-8') || mb_strlen($trimmed, 'UTF-8') > 128
+            || preg_match('/[\x00-\x20\x7f]/u', $trimmed) === 1) {
+            return null;
+        }
+
+        return $trimmed;
     }
 
     /**

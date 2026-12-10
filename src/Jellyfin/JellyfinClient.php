@@ -19,6 +19,7 @@ final class JellyfinClient implements LibraryOverviewClient
 
     /** @var (\Closure(string, string, ?array, int): mixed)|null */
     private ?\Closure $requester;
+    private ?\CurlHandle $curlHandle = null;
 
     /** @var array<string, array<int, string>>|null lowercased library name => physical locations */
     private static ?array $libraryLocations = null;
@@ -550,16 +551,23 @@ final class JellyfinClient implements LibraryOverviewClient
             throw new \RuntimeException('The PHP cURL extension is required.');
         }
 
-        $handle = curl_init($this->baseUrl . $path);
-        if ($handle === false) {
-            throw new \RuntimeException('Could not initialize cURL.');
+        if ($this->curlHandle === null) {
+            $handle = curl_init();
+            if ($handle === false) {
+                throw new \RuntimeException('Could not initialize cURL.');
+            }
+            $this->curlHandle = $handle;
+        } else {
+            curl_reset($this->curlHandle);
         }
+        $handle = $this->curlHandle;
 
         $headers = [
             'Accept: application/json',
             'Authorization: MediaBrowser Token="' . $this->token . '"',
         ];
         $options = [
+            CURLOPT_URL => $this->baseUrl . $path,
             CURLOPT_RETURNTRANSFER => true,
             CURLOPT_CONNECTTIMEOUT => 3,
             CURLOPT_TIMEOUT => max(1, $timeout),
@@ -601,7 +609,9 @@ final class JellyfinClient implements LibraryOverviewClient
         $body = curl_exec($handle);
         $status = (int) curl_getinfo($handle, CURLINFO_RESPONSE_CODE);
         $error = curl_error($handle);
-        curl_close($handle);
+        if ($body === false) {
+            $this->curlHandle = null;
+        }
 
         if ($tooLarge) {
             if (in_array($status, [429, 503], true)) {

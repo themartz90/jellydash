@@ -1,47 +1,47 @@
 # History and viewing time
 
-History keeps viewing time and playback position separately.
+History tracks both viewing time and furthest playback position.
 
-- **Recorded time** is the viewing time Jellydash counted between playback
-  samples. Paused, stalled and skipped portions do not add their full duration.
-  Gaps longer than two minutes do not add viewing time.
-- **Position** is the furthest playback position Jellydash received. Seeking
-  near the end can fill the bar without recording the movie's full runtime.
-- **Estimated time** appears on older entries without measured viewing time.
-  Playback Reporting imports supply playback time rather than a media position,
-  so their position is shown as unavailable.
+- **Viewing time** is the active watch time Jellydash measured across playback
+  samples. Pauses, stalls, and forward seeks do not add fake watch time, and
+  gaps longer than two minutes do not add viewing time. Slow-reporting clients
+  that update their position less often than Jellydash polls keep their full
+  watch time once the next position update arrives, and watch time before a
+  pause or after resuming is preserved.
+- **Progress bar** shows the furthest playback position Jellydash observed as a
+  percentage of the runtime.
+- **Completion check** appears once playback reaches the configured completion
+  threshold (90% by default, editable under **Settings > Tracking > Short
+  plays**). If a user resumes near the end of an item, a short viewing can reach
+  100% and show the check without claiming the full runtime was watched in that
+  session.
+- **Estimated time** only appears on older entries saved before measured
+  viewing time existed. Playback Reporting imports provide duration rather than
+  a playback position, so their position is shown as unavailable.
 
-A row can show **13m recorded** and **Position 100%** if Jellydash only collected
-the final 13 minutes, or if the player reached the end after seeking. The check
-uses playback position or the entry's saved completion flag. It does not certify
-that Jellydash recorded the full runtime.
+## Background collection, stops, and restarts
 
-## Stops, restarts and pauses
+The background watcher runs continuously in the background, polling Jellyfin
+every 5 seconds while playback is active (or finishing) and every 10 seconds
+while idle (`POLL_INTERVAL` sets the idle interval).
 
-Jellydash starts a separate viewing after it observes the same connection idle,
-or playing a different confirmed item. Pausing and resuming keeps the viewing
-together. A failed request, missing connection or a long collection gap does not
-by itself prove that playback stopped.
+Jellydash starts a separate viewing when it observes:
 
-Stops must be observed. If playback stops and restarts between checks, Jellydash
-may keep the samples in the same viewing. Offline playback that never appears
-in Jellyfin's live sessions cannot be captured by the live collector.
+- a new Jellyfin `PlaySessionId` on the same client,
+- the client returning to idle or switching to another item, or
+- the connection disappearing from Jellyfin's active sessions across three
+  consecutive healthy checks (so a single brief blip does not split a play,
+  while closing a TV app or browser tab still finalizes the viewing and records
+  its end time).
 
-The first observation after upgrading to connection tracking starts a new scoped
-viewing. A play already running during the upgrade may therefore have two rows.
-Its existing row and recorded time remain intact. Previously merged viewings are
-not split retrospectively, and missing observations are not filled from runtime
-or final position.
+Pausing and resuming keeps the viewing together. Offline playback that never
+appears in Jellyfin's live sessions cannot be captured by the live collector.
 
-## Collection and backups
-
-The background worker records activity even when the dashboard is closed. Check
-**Settings > System status** if recent plays are missing. A healthy status now
-does not establish that collection was running during an earlier viewing.
+## Backups
 
 Keep the full database in backups. Current connection state and the receipts
 used to reject duplicate observations are application data. Pending samples and
-capture ordering live in `var/cache/history-samples` by default, or the configured
-`HISTORY_SAMPLE_QUEUE_DIR`. Preserve that directory when moving a running install.
-Deleting it can lose observations that have not yet reached the database and
-can split an ongoing viewing when tracking resumes.
+capture ordering live in `var/cache/history-samples` by default, or the
+configured `HISTORY_SAMPLE_QUEUE_DIR`. Preserve that directory when moving a
+running install. Deleting it can lose observations that have not yet reached
+the database and can split an ongoing viewing when tracking resumes.
