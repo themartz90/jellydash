@@ -42,11 +42,20 @@
 .jellyfin-result.is-error { color: #ffaaaa; }
 .jellyfin-setup { width: min(520px, 100%); }
 .jellyfin-setup .login-brand { margin-bottom: 22px; }
+@media (max-width: 900px) {
+    .jellyfin-advanced summary {
+        min-height: 44px;
+        padding-block: 11px;
+    }
+    .jellyfin-tls {
+        min-height: 44px;
+    }
+}
 @media (max-width: 620px) {
     .settings-card-head.jellyfin-card-head { grid-template-columns: 38px minmax(0, 1fr); }
     .jellyfin-source-pill { grid-column: 2; justify-self: start; margin-top: 4px; }
 }
-@media (max-width: 390px) { .jellyfin-actions button { width: 100%; } }
+@media (max-width: 480px) { .jellyfin-actions button { width: 100%; } }
 
 .jellyfin-connection .settings-field input[type="url"] {
     padding: 10px 12px;
@@ -60,4 +69,8 @@
     outline: none;
     border-color: rgba(124, 92, 255, .55);
     background: rgba(124, 92, 255, .07);
+}
+.jellyfin-connection .settings-field input[type="url"]:focus-visible {
+    outline: 2px solid var(--color-purple-soft);
+    outline-offset: 2px;
 }

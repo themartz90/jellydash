@@ -1,28 +1,9 @@
 {% extends "_shell.twig" %}
+{% set layout = layout|merge({header_class: 'dashboard-header-history'}) %}
 
 {% block dashboard_header %}
     <div class="header-copy">
-        <div class="history-title-row">
-            <h1>{{ t('history.title') }}</h1>
-            <span class="history-title-actions">
-                {% set import_available = not jellyfin_server_id|default('') %}
-                {% for server in server_navigation.servers|default([]) %}{% if server.id == jellyfin_server_id|default('') and server.enabled %}{% set import_available = true %}{% endif %}{% endfor %}
-                {% if import_available %}<a class="history-action-link" href="/settings{% if jellyfin_server_id|default('') %}?server={{ jellyfin_server_id|url_encode }}{% endif %}#import-history">
-                    <svg class="icon-filled" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                        <path d="M20 16a1 1 0 0 1 1 1v2a3 3 0 0 1 -3 3h-12a3 3 0 0 1 -3 -3v-2a1 1 0 0 1 2 0v2a1 1 0 0 0 1 1h12a1 1 0 0 0 1 -1v-2a1 1 0 0 1 1 -1m-8 -13a1 1 0 0 1 1 1v9.585l3.293 -3.292a1 1 0 0 1 1.414 1.414l-5 5a1 1 0 0 1 -.09 .08l.09 -.08a1 1 0 0 1 -.674 .292l-.033 .001h-.032l-.054 -.004l.086 .004a1 1 0 0 1 -.617 -.213a1 1 0 0 1 -.09 -.08l-5 -5a1 1 0 0 1 1.414 -1.414l3.293 3.292v-9.585a1 1 0 0 1 1 -1"></path>
-                    </svg>
-                    <span>{{ t('history.import') }}</span>
-                </a>{% endif %}
-                {% if summary.total > 0 %}
-                    <button class="history-action-link is-export" type="button" data-history-export-open>
-                        <svg class="icon-filled" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                            <path d="M14 2a1 1 0 0 1 .707 .293l5 5a1 1 0 0 1 .293 .707v11a3 3 0 0 1 -3 3h-10a3 3 0 0 1 -3 -3v-14a3 3 0 0 1 3 -3zm-2 8a1 1 0 0 0 -1 1v3.585l-1.293 -1.292a1 1 0 0 0 -1.414 1.414l3 3a1 1 0 0 0 1.414 0l3 -3a1 1 0 0 0 -1.414 -1.414l-1.293 1.292v-3.585a1 1 0 0 0 -1 -1"></path>
-                        </svg>
-                        <span>{{ t('history.export_csv') }}</span>
-                    </button>
-                {% endif %}
-            </span>
-        </div>
+        <h1>{{ t('history.title') }}</h1>
         <p data-history-summary>{{ summary.shown > 0 ? t('history.shown_range', {from: summary.from, to: summary.to, total: summary.filtered_total}) : t('history.shown_zero', {total: summary.filtered_total}) }}</p>
         {% if filters.has_media %}
             <div class="history-media-scope">
@@ -53,45 +34,61 @@
             <input type="hidden" name="media_title" value="{{ filters.media_title }}">
             <input type="hidden" name="media_library" value="{{ filters.media_library }}">
         {% endif %}
-        <label class="search-control" for="history-search">
-            <span>{{ t('history.search') }}</span>
-            <input id="history-search" type="search" name="search" value="{{ filters.search }}" placeholder="{{ t('history.search_title_user') }}">
-        </label>
-        <select name="user" aria-label="{{ t('history.user') }}">
-            <option value="" {{ filters.user is same as('') ? 'selected' : '' }}>{{ t('history.all_users') }}</option>
-            {% for user in users %}
-                <option value="{{ user }}" {{ filters.user is same as(user) ? 'selected' : '' }}>{{ user }}</option>
-            {% endfor %}
-        </select>
-        <select name="library" aria-label="{{ t('history.library') }}">
-            <option value="" {{ filters.library is same as('') ? 'selected' : '' }}>{{ t('history.all_libraries') }}</option>
-            {% for library in libraries %}
-                <option value="{{ library }}" {{ filters.library is same as(library) ? 'selected' : '' }}>{{ library }}</option>
-            {% endfor %}
-        </select>
-        <select name="client" aria-label="{{ t('history.client') }}">
-            <option value="" {{ filters.client is same as('') ? 'selected' : '' }}>{{ t('history.all_clients') }}</option>
-            {% for client in clients %}
-                <option value="{{ client }}" {{ filters.client is same as(client) ? 'selected' : '' }}>{{ client is same as('Unknown client') ? t('playback.unknown_client') : client }}</option>
-            {% endfor %}
-        </select>
-        <select name="method" aria-label="{{ t('history.method') }}">
-            <option value="" {{ filters.method == '' ? 'selected' : '' }}>{{ t('history.all_methods') }}</option>
-            <option value="direct" {{ filters.method == 'direct' ? 'selected' : '' }}>{{ t('history.direct') }}</option>
-            <option value="direct-play" {{ filters.method == 'direct-play' ? 'selected' : '' }}>{{ t('history.direct_play') }}</option>
-            <option value="direct-stream" {{ filters.method == 'direct-stream' ? 'selected' : '' }}>{{ t('history.direct_stream') }}</option>
-            <option value="transcode" {{ filters.method == 'transcode' ? 'selected' : '' }}>{{ t('history.transcode') }}</option>
-        </select>
-        <select name="range" aria-label="{{ t('history.range') }}">
-            {% if filters.is_exact %}<option value="custom" selected>{{ filters.period_label }}</option>{% endif %}
-            <option value="7" {{ not filters.is_exact and filters.range == '7' ? 'selected' : '' }}>{{ t('history.last_7_days') }}</option>
-            <option value="30" {{ not filters.is_exact and filters.range == '30' ? 'selected' : '' }}>{{ t('history.last_30_days') }}</option>
-            <option value="all" {{ not filters.is_exact and filters.range == 'all' ? 'selected' : '' }}>{{ t('history.all_time') }}</option>
-        </select>
-        <button type="submit" class="filter-submit">{{ t('history.apply') }}</button>
-        {% if filters.search or filters.user or filters.library or filters.client or filters.method or filters.is_exact or filters.has_media or filters.metadata_scopes %}
-            <a class="history-clear-filters" href="/history?range=all{% if jellyfin_server_id|default('') %}&amp;server={{ jellyfin_server_id|url_encode }}{% endif %}">{{ t('history.clear_filters') }}</a>
-        {% endif %}
+        {% set active_filter_count = (filters.user ? 1 : 0) + (filters.library ? 1 : 0) + (filters.client ? 1 : 0) + (filters.method ? 1 : 0) + ((filters.is_exact or filters.range != '30') ? 1 : 0) %}
+        <div class="filter-bar-primary">
+            <label class="search-control" for="history-search">
+                <span>{{ t('history.search') }}</span>
+                <input id="history-search" type="search" name="search" value="{{ filters.search }}" placeholder="{{ t('history.search_title_user') }}">
+            </label>
+            <button type="button" class="filter-toggle{{ active_filter_count > 0 ? ' has-active' : '' }}" data-history-filters-toggle aria-expanded="false" aria-controls="history-filter-fields">
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <path d="M4 6h16M7 12h10M10 18h4"></path>
+                </svg>
+                <span>{{ t('history.filters') }}</span>
+                {% if active_filter_count > 0 %}
+                    <span class="filter-toggle-badge">{{ locale_number(active_filter_count) }}</span>
+                {% endif %}
+            </button>
+        </div>
+        <div class="filter-bar-fields" id="history-filter-fields" data-history-filters-panel>
+            <select name="user" aria-label="{{ t('history.user') }}">
+                <option value="" {{ filters.user is same as('') ? 'selected' : '' }}>{{ t('history.all_users') }}</option>
+                {% for user in users %}
+                    <option value="{{ user }}" {{ filters.user is same as(user) ? 'selected' : '' }}>{{ user }}</option>
+                {% endfor %}
+            </select>
+            <select name="library" aria-label="{{ t('history.library') }}">
+                <option value="" {{ filters.library is same as('') ? 'selected' : '' }}>{{ t('history.all_libraries') }}</option>
+                {% for library in libraries %}
+                    <option value="{{ library }}" {{ filters.library is same as(library) ? 'selected' : '' }}>{{ library }}</option>
+                {% endfor %}
+            </select>
+            <select name="client" aria-label="{{ t('history.client') }}">
+                <option value="" {{ filters.client is same as('') ? 'selected' : '' }}>{{ t('history.all_clients') }}</option>
+                {% for client in clients %}
+                    <option value="{{ client }}" {{ filters.client is same as(client) ? 'selected' : '' }}>{{ client is same as('Unknown client') ? t('playback.unknown_client') : client }}</option>
+                {% endfor %}
+            </select>
+            <select name="method" aria-label="{{ t('history.method') }}">
+                <option value="" {{ filters.method == '' ? 'selected' : '' }}>{{ t('history.all_methods') }}</option>
+                <option value="direct" {{ filters.method == 'direct' ? 'selected' : '' }}>{{ t('history.direct') }}</option>
+                <option value="direct-play" {{ filters.method == 'direct-play' ? 'selected' : '' }}>{{ t('history.direct_play') }}</option>
+                <option value="direct-stream" {{ filters.method == 'direct-stream' ? 'selected' : '' }}>{{ t('history.direct_stream') }}</option>
+                <option value="transcode" {{ filters.method == 'transcode' ? 'selected' : '' }}>{{ t('history.transcode') }}</option>
+            </select>
+            <select name="range" aria-label="{{ t('history.range') }}">
+                {% if filters.is_exact %}<option value="custom" selected>{{ filters.period_label }}</option>{% endif %}
+                <option value="7" {{ not filters.is_exact and filters.range == '7' ? 'selected' : '' }}>{{ t('history.last_7_days') }}</option>
+                <option value="30" {{ not filters.is_exact and filters.range == '30' ? 'selected' : '' }}>{{ t('history.last_30_days') }}</option>
+                <option value="all" {{ not filters.is_exact and filters.range == 'all' ? 'selected' : '' }}>{{ t('history.all_time') }}</option>
+            </select>
+            <div class="filter-bar-actions">
+                <button type="submit" class="filter-submit">{{ t('history.apply') }}</button>
+                {% if filters.search or filters.user or filters.library or filters.client or filters.method or filters.is_exact or filters.has_media or filters.metadata_scopes %}
+                    <a class="history-clear-filters" href="/history?range=all{% if jellyfin_server_id|default('') %}&amp;server={{ jellyfin_server_id|url_encode }}{% endif %}">{{ t('history.clear_filters') }}</a>
+                {% endif %}
+            </div>
+        </div>
     </form>
 {% endblock %}
 
@@ -105,10 +102,6 @@
             {% include "history/_day_group.twig" with { group: group } %}
         {% endfor %}
         {% include "history/_pager.twig" %}
-    {% endif %}
-
-    {% if summary.total > 0 %}
-        {% include "history/_export_dialog.twig" %}
     {% endif %}
 {% endblock %}
 
@@ -132,19 +125,9 @@
 {% endblock %}
 
 {% block browser_i18n %}
-    {% set keys = shell_i18n_keys %}
-    {% if summary.total > 0 %}
-        {% set keys = keys|merge([
-            'history.checking_matches', 'history.export_none', 'history.export_ready', 'history.export_count_error',
-            'history.export_requested', 'history.export_expired', 'history.export_failed',
-        ]) %}
-    {% endif %}
-    {% include "_i18n_bootstrap.twig" with {i18n_keys: keys} only %}
+    {% include "_i18n_bootstrap.twig" with {i18n_keys: shell_i18n_keys} only %}
 {% endblock %}
 
 {% block page_scripts %}
-    <script src="/assets/js/history-filters.js?v=20260910-statistics-drilldowns"></script>
-    {% if summary.total > 0 %}
-        <script src="/assets/js/history-export.js?v={{ asset_revision }}"></script>
-    {% endif %}
+    <script src="/assets/js/history-filters.js?v={{ asset_revision }}"></script>
 {% endblock %}

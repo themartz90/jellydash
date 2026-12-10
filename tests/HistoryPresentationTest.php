@@ -26,7 +26,7 @@ final class HistoryPresentationTest extends TestCase
         $html = $this->twig()->render('history/_empty.twig', ['summary' => ['total' => 0]]);
         $xpath = $this->xpath($html);
 
-        self::assertSame(1, $xpath->query('//a[@href="/settings#import-history"]')->length);
+        self::assertSame(1, $xpath->query('//a[@href="/settings?section=data#import-history"]')->length);
         self::assertStringContainsString('No plays yet', $html);
         self::assertStringNotContainsString('Clear filters', $html);
     }
@@ -60,7 +60,7 @@ final class HistoryPresentationTest extends TestCase
         }
     }
 
-    public function testPhoneDisclosureRetainsEscapedPlaybackDetails(): void
+    public function testHistoryRowRetainsEscapedPlaybackDetailsDirectly(): void
     {
         $play = [
             'time' => '20:45', 'initials' => 'MJ', 'avatarBg' => '#302040', 'avatarUrl' => '',
@@ -72,16 +72,15 @@ final class HistoryPresentationTest extends TestCase
         ];
         $html = $this->twig()->render('history/_history_row.twig', ['play' => $play]);
         $xpath = $this->xpath($html);
-        $details = $xpath->query('//details')->item(0);
 
-        self::assertInstanceOf(DOMElement::class, $details);
-        $summary = $xpath->query('./summary', $details)->item(0)->textContent;
-        self::assertStringContainsString('Playback details', $summary);
-        self::assertStringContainsString($play['title'], $summary);
-        self::assertStringContainsString($play['user'], $summary);
-        self::assertStringContainsString('20:45', $summary);
-        foreach (['methodLabel', 'client', 'device', 'library'] as $field) {
-            self::assertStringContainsString($play[$field], $details->textContent);
+        self::assertSame(0, $xpath->query('//details')->length);
+        $deviceSummary = $xpath->query('//*[contains(@class, "history-device-summary")]')->item(0);
+        self::assertInstanceOf(DOMElement::class, $deviceSummary);
+        self::assertStringContainsString($play['client'], $deviceSummary->textContent);
+        self::assertStringContainsString($play['device'], $deviceSummary->textContent);
+        $rowText = $xpath->query('//article')->item(0)->textContent;
+        foreach (['title', 'user', 'time', 'methodLabel', 'client', 'device', 'library'] as $field) {
+            self::assertStringContainsString($play[$field], $rowText);
         }
         self::assertSame(0, $xpath->query('//unusually | //client')->length);
         self::assertStringContainsString('2h 45m', $html);

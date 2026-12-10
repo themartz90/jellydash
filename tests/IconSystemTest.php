@@ -25,7 +25,8 @@ final class IconSystemTest extends TestCase
         $this->assertIsString($stylesheet);
 
         $sources = $sidebar . $shell . $nowPlaying . $historyEmpty . $settings . $libraries;
-        $this->assertGreaterThanOrEqual(17, substr_count($sources, 'icon-filled'));
+        $this->assertSame(0, substr_count($sidebar, 'icon-filled'));
+        $this->assertGreaterThanOrEqual(8, substr_count($sources, 'icon-filled'));
         $this->assertStringContainsString('svg.icon-filled', $stylesheet);
         $this->assertStringContainsString('fill: currentColor;', $stylesheet);
         $this->assertStringContainsString('stroke: none;', $stylesheet);

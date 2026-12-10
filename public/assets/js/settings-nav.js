@@ -51,6 +51,7 @@
         'server-exclusions': 'tracking',
         'data': 'data',
         'import-history': 'data',
+        'export-history': 'data',
         'artwork-recovery': 'data',
         'external-poster-review': 'data',
         'movie-recovery': 'data',

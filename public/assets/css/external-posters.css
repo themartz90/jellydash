@@ -18,14 +18,36 @@
 .external-posters-notice { color: #c8bbff; }
 .external-posters-warning { padding: .75rem .85rem; color: #f0d6a7; border: 1px solid rgba(220, 173, 92, .3); border-radius: 9px; background: rgba(220, 173, 92, .08); }
 .external-posters-warning.is-blocked { color: #ffb7ba; border-color: rgba(255, 112, 120, .35); background: rgba(255, 112, 120, .08); }
-.external-posters-toggle { display: flex; align-items: flex-start; gap: .6rem; margin: .85rem 0; font-size: .9rem; line-height: 1.45; cursor: pointer; }
-.external-posters-toggle input { width: 1.05rem; height: 1.05rem; flex: 0 0 auto; margin: .1rem 0 0; accent-color: #a892ff; }
+.external-posters-toggle {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    min-height: 44px;
+    margin: .85rem 0;
+    padding: 9px 11px;
+    font-size: 13px;
+    line-height: 1.45;
+    border: 1px solid rgba(255, 255, 255, .08);
+    border-radius: 10px;
+    background: rgba(255, 255, 255, .025);
+    cursor: pointer;
+}
+.external-posters-toggle:hover { background: rgba(255, 255, 255, .05); }
+.external-posters-toggle input { width: 1.05rem; height: 1.05rem; flex: 0 0 auto; margin: 0; accent-color: #a892ff; }
 .external-posters-providers,
 .external-posters-review,
-.external-posters-jobs-wrap { min-width: 0; margin-top: .8rem; border-top: 1px solid rgba(255, 255, 255, .08); }
+.external-posters-jobs-wrap,
+.external-posters-assets-wrap { min-width: 0; margin-top: .8rem; border-top: 1px solid rgba(255, 255, 255, .08); }
 .external-posters-providers summary,
 .external-posters-review > summary,
-.external-posters-jobs-wrap > summary { padding: .75rem 0 .45rem; color: var(--color-purple-soft); font-weight: 650; line-height: 1.4; cursor: pointer; }
+.external-posters-jobs-wrap > summary,
+.external-posters-assets-wrap > summary {
+    padding: .75rem 0 .45rem;
+    color: var(--color-purple-soft);
+    font-weight: 650;
+    line-height: 1.4;
+    cursor: pointer;
+}
 .external-posters-providers p { margin: .2rem 0 .7rem; color: var(--color-muted); font-size: .82rem; line-height: 1.5; }
 .external-posters summary:focus-visible,
 .external-posters button:focus-visible,
@@ -65,10 +87,22 @@
 .external-posters button:disabled { cursor: wait; opacity: .55; }
 .external-posters-pager { display: flex; flex-wrap: wrap; gap: .65rem; align-items: center; justify-content: space-between; margin-top: .9rem; }
 .external-posters-pager span { flex: 1; text-align: center; color: var(--color-muted); font-size: .84rem; }
+@media (max-width: 900px) {
+    .external-posters-providers summary,
+    .external-posters-review > summary,
+    .external-posters-jobs-wrap > summary,
+    .external-posters-assets-wrap > summary {
+        min-height: 44px;
+        padding-block: 11px;
+    }
+}
 @media (max-width: 520px) {
     .external-posters-search { grid-template-columns: minmax(0, 1fr); }
     .external-posters-search button { justify-self: start; }
     .external-posters-candidates { grid-template-columns: minmax(0, 1fr); }
 }
+@media (max-width: 480px) {
+    .external-posters-actions button { width: 100%; justify-content: center; }
+}
 .external-posters-credit { margin: 16px 0; color: #a59cb4; font-size: 12px; }
-.external-posters-credit img { display: block; width: 100px; height: auto; }
+.external-posters-credit img { display: block; width: 100px; height: auto; margin-bottom: 6px; opacity: .84; }

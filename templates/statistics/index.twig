@@ -388,9 +388,9 @@
                         {% include "_avatar.twig" with { initials: user.initials, bg: user.avatarBg, url: user.avatarUrl } only %}
                         <strong>{{ user.user }}</strong>
                     </div>
-                    <span class="history-mono">{{ user.watch }}</span>
-                    <span class="history-mono">{{ user.plays }}</span>
-                    <span class="history-mono">{{ user.avg }}</span>
+                    <span class="history-mono" data-label="{{ t('statistics.watch_time') }}">{{ user.watch }}</span>
+                    <span class="history-mono" data-label="{{ t('statistics.plays') }}">{{ user.plays }}</span>
+                    <span class="history-mono" data-label="{{ t('statistics.average_play') }}">{{ user.avg }}</span>
                     <span class="stats-track"><i style="width: {{ user.share }}"></i><span class="visually-hidden">{{ t('statistics.total_watch_share', {share: user.shareLabel|default(user.share)}) }}</span></span>
                 {% if user.href is defined %}</a>{% else %}</article>{% endif %}
             {% else %}
@@ -404,6 +404,6 @@
 
 {% block page_scripts %}
     <script src="/assets/js/statistics-trend.js?v={{ asset_revision }}"></script>
-    <script src="/assets/js/statistics-most-watched.js?v=20260901-disclosure"></script>
+    <script src="/assets/js/statistics-most-watched.js?v={{ asset_revision }}"></script>
     <script src="/assets/js/statistics-devices.js?v={{ asset_revision }}"></script>
 {% endblock %}

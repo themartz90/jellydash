@@ -11,7 +11,7 @@ final class SystemStatusFrontendTest extends TestCase
         $settings = (string) file_get_contents(TEMPLATES_DIR . '/settings/index.twig');
         $sidebar = (string) file_get_contents(TEMPLATES_DIR . '/_sidebar.twig');
 
-        $this->assertStringContainsString('href="/settings#system-status"', $sidebar);
+        $this->assertStringContainsString('href="/settings?section=system#system-status"', $sidebar);
         $this->assertStringContainsString('id="system-status" data-system-status', $settings);
         $this->assertLessThan(strpos($settings, 'id="system-status"'), strpos($settings, '</form>'));
         $this->assertStringContainsString('type="button" data-system-status-copy disabled', $settings);

@@ -130,6 +130,12 @@
     "text": "Apply"
   },
   {
+    "key": "history.filters",
+    "params": {},
+    "text": "Filters",
+    "note": "Toggle button that shows or hides History filter dropdowns on mobile."
+  },
+  {
     "key": "history.clear_filters",
     "params": {},
     "text": "Clear filters"

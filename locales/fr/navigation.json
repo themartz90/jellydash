@@ -66,6 +66,12 @@
         "source": "sha256:74d302729f9884c99d855231540c0cab5dfc6f15fc9ca4f6a299430ea992d39f"
     },
     {
+        "key": "navigation.close_menu",
+        "status": "draft",
+        "text": "Fermer le menu",
+        "source": "sha256:d22c5f60b7beb545db133cf3a450bb0265b61180d60724049e88c0015f6dbdb6"
+    },
+    {
         "key": "navigation.menu",
         "status": "draft",
         "text": "Menu de navigation",

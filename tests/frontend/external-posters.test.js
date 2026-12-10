@@ -368,7 +368,7 @@ async function snoozeKeepsTheReviewGroupVisible() {
     });
     await settle();
     assert.equal(ui.badge.hidden, false);
-    assert.equal(ui.settingsLink.href, '/settings#external-poster-review');
+    assert.equal(ui.settingsLink.href, '/settings?section=data#external-poster-review');
     ui.click(ui.all('button').find((button) => button.dataset.externalAction === 'snooze'));
     await settle();
     assert.deepEqual(postBody, { action: 'snooze', ids: ['episode-1', 'episode-2'], fingerprint: 'fingerprint-1', page: 1 });

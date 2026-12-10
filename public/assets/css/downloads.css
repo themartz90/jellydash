@@ -2014,3 +2014,22 @@
     }
 
 }
+
+
+@media (max-width: 900px) {
+    .downloads-button {
+        min-height: 44px;
+    }
+}
+
+@media (max-width: 390px) {
+    .downloads-section-heading {
+        align-items: flex-start;
+        flex-wrap: wrap;
+        gap: 6px 12px;
+    }
+
+    .downloads-freshness {
+        text-align: left;
+    }
+}

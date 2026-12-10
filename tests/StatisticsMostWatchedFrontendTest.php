@@ -47,7 +47,7 @@ final class StatisticsMostWatchedFrontendTest extends TestCase
         $this->assertIsString($template);
         $this->assertIsString($shell);
         $this->assertIsString($stylesheet);
-        $this->assertStringContainsString('/assets/js/statistics-most-watched.js?v=20260901-disclosure', $template);
+        $this->assertStringContainsString('/assets/js/statistics-most-watched.js?v={{ asset_revision }}', $template);
         $this->assertStringContainsString('/assets/css/dashboard.css?v={{ asset_revision }}', $shell);
         $this->assertStringContainsString('@media (hover: hover) and (pointer: fine)', $stylesheet);
         $this->assertStringContainsString('transition: transform .16s ease;', $stylesheet);

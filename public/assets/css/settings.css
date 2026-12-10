@@ -263,8 +263,8 @@
 .settings-language-controls {
     display: flex;
     flex-wrap: wrap;
-    align-items: flex-start;
-    gap: 4px 16px;
+    align-items: center;
+    gap: 4px 14px;
 }
 
 .settings-language-help {
@@ -283,7 +283,7 @@
 .settings-language-help:focus-visible { outline: 2px solid var(--color-purple); outline-offset: 2px; }
 
 .settings-language-disclosure {
-    width: min(100%, 16rem);
+    width: min(100%, 14.5rem);
     border: 1px solid var(--color-border);
     border-radius: 12px;
     background: var(--color-card);
@@ -806,6 +806,24 @@
     background: rgba(255, 255, 255, .1);
 }
 
+.settings-card-head.settings-import-head {
+    grid-template-columns: 38px minmax(0, 1fr) auto;
+}
+
+.settings-export-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    white-space: nowrap;
+}
+
+.settings-export-btn svg {
+    width: 15px;
+    height: 15px;
+    flex: 0 0 auto;
+}
+
 .settings-import-alt .settings-secondary-btn {
     width: 100%;
 }
@@ -923,6 +941,25 @@
     }
 }
 
+@media (max-width: 900px) {
+    .settings-save-btn,
+    .settings-secondary-btn,
+    .settings-field input,
+    .settings-field select,
+    .settings-check,
+    .settings-server-tabs a {
+        min-height: 44px;
+    }
+
+    .downloads-settings-actions .downloads-text-button {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+        padding: 6px 4px;
+        font-size: 12.5px;
+    }
+}
+
 @media (max-width: 680px) {
     .settings-import-sources {
         grid-template-columns: 1fr;
@@ -957,8 +994,10 @@
         gap: 2px 16px;
     }
 
-    .settings-card-head.system-status-head { grid-template-columns: 38px minmax(0, 1fr); }
-    .system-status-copy { grid-column: 1 / -1; width: 100%; }
+    .settings-card-head.system-status-head,
+    .settings-card-head.settings-import-head { grid-template-columns: 38px minmax(0, 1fr); }
+    .system-status-copy,
+    .settings-export-btn { grid-column: 1 / -1; width: 100%; }
     .system-status-row { grid-template-columns: 1fr; gap: 5px; }
     .settings-card[id],
     .system-status-card { scroll-margin-top: 76px; }
@@ -970,5 +1009,18 @@
 
     #notification-devices .system-status-state {
         grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 480px) {
+    .settings-card-actions .settings-save-btn,
+    .settings-card-actions .settings-secondary-btn,
+    .settings-card-actions .downloads-text-button,
+    .system-status-copy,
+    [data-server-add],
+    .artwork-legacy button,
+    [data-movie-recovery-refresh] {
+        width: 100%;
+        justify-content: center;
     }
 }

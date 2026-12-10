@@ -59,6 +59,7 @@ function fixture(desktop = false, original = {}) {
                 if (selector.includes('[inert]') && element.inert) return element;
                 if (selector.includes('[aria-hidden="true"]') && element.getAttribute('aria-hidden') === 'true') return element;
                 if (selector === 'a[href]' && element.tagName === 'A' && element.getAttribute('href')) return element;
+                if (selector === '[data-nav-close]' && element.attributes.has('data-nav-close')) return element;
                 if (selector === 'dialog[open]' && element.tagName === 'DIALOG' && element.open) return element;
                 element = element.parentElement;
             }
@@ -97,6 +98,7 @@ function fixture(desktop = false, original = {}) {
     const backdrop = shell.appendChild(new Element('div')); backdrop.hidden = true;
     const sidebar = shell.appendChild(new Element('aside', original));
     const brand = sidebar.appendChild(new Element('a', { href: '/now-playing' }));
+    const closeButton = sidebar.appendChild(new Element('button', { 'data-nav-close': '' }));
     const navLink = sidebar.appendChild(new Element('a', { href: '/history' }));
     const hiddenButton = sidebar.appendChild(new Element('button')); hiddenButton.hidden = true;
     const disabledButton = sidebar.appendChild(new Element('button')); disabledButton.disabled = true;
@@ -168,7 +170,7 @@ function fixture(desktop = false, original = {}) {
         }, { filename: 'public/assets/js/release-highlights.js' });
         for (let index = 0; index < 6; index++) await new Promise((resolve) => setImmediate(resolve));
     }
-    return { document, shell, topbar, toggle, mobileBrand, bell, backdrop, sidebar, brand, navLink, lastButton, main, contentLink, dialog, dialogButton, resize, key, tab, loadReleaseHighlights };
+    return { document, shell, topbar, toggle, mobileBrand, bell, backdrop, sidebar, brand, closeButton, navLink, lastButton, main, contentLink, dialog, dialogButton, resize, key, tab, loadReleaseHighlights };
 }
 
 let cases = 0;
@@ -199,13 +201,14 @@ test('Tab and ShiftTab wrap visible enabled drawer controls', () => {
     const f = fixture(); f.toggle.click();
     f.tab(true); assert.equal(f.document.activeElement, f.lastButton);
     f.tab(); assert.equal(f.document.activeElement, f.brand);
+    f.tab(); assert.equal(f.document.activeElement, f.closeButton);
     f.tab(); assert.equal(f.document.activeElement, f.navLink);
     f.lastButton.focus(); f.tab(true); assert.equal(f.document.activeElement, f.navLink);
     f.contentLink.focus(); assert.equal(f.document.activeElement, f.navLink, 'Inert page controls cannot steal focus.');
 });
 
-test('Escape, backdrop and destination restore focus and state', () => {
-    for (const dismiss of [(f) => f.key('Escape'), (f) => f.backdrop.click(), (f) => f.sidebar.click(f.navLink)]) {
+test('Escape, backdrop, close button and destination restore focus and state', () => {
+    for (const dismiss of [(f) => f.key('Escape'), (f) => f.backdrop.click(), (f) => f.sidebar.click(f.closeButton), (f) => f.sidebar.click(f.navLink)]) {
         const f = fixture(); f.toggle.focus(); f.toggle.click(); dismiss(f);
         assert.equal(f.document.activeElement, f.toggle);
         assert.equal(f.sidebar.inert, true); assert.equal(f.main.inert, false); assert.equal(f.topbar.inert, false);
@@ -218,6 +221,7 @@ test('Escape, backdrop and destination restore focus and state', () => {
 test('desktop navigation keeps native keyboard order and existing attributes', () => {
     const f = fixture(true, { role: 'complementary', 'aria-label': 'Server navigation', 'aria-modal': 'false', 'aria-hidden': 'false' });
     assert.equal(f.sidebar.inert, false);
+    f.closeButton.visible = false;
     f.brand.focus(); f.tab(); assert.equal(f.document.activeElement, f.navLink);
     f.sidebar.click(f.navLink); assert.equal(f.document.activeElement, f.navLink);
     assert.equal(f.sidebar.getAttribute('role'), 'complementary');

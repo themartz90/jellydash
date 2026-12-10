@@ -60,7 +60,7 @@ final class RouterTest extends TestCase
 
         $this->assertStringContainsString('Now Playing', $output);
         $this->assertStringContainsString('app-shell', $output);
-        $this->assertStringContainsString('/assets/js/dashboard-scroll.js?v=20260910-scroll-restore', $output);
+        $this->assertStringContainsString('/assets/js/dashboard-scroll.js?v=', $output);
         $this->assertStringNotContainsString('history-import.js', $output);
         $this->assertStringNotContainsString('data-import-history-dialog', $output);
         $this->assertSame(200, http_response_code());
@@ -74,7 +74,7 @@ final class RouterTest extends TestCase
 
         $this->assertStringContainsString('History', $output);
         $this->assertStringContainsString('filter-bar', $output);
-        $this->assertStringContainsString('href="/settings#import-history"', $output);
+        $this->assertStringNotContainsString('data-history-export-open', $output);
         $this->assertStringNotContainsString('data-import-history-dialog', $output);
         $this->assertStringNotContainsString('/assets/js/history-import.js', $output);
         $this->assertSame(200, http_response_code());

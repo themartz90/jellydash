@@ -25,17 +25,20 @@ final class HistoryTemplateTest extends TestCase
             $template
         );
         $this->assertStringContainsString('history/_pager.twig', $template);
-        $this->assertStringContainsString('#import-history"', $template);
-        $this->assertStringContainsString('?server={{ jellyfin_server_id|url_encode }}', $template);
-        $this->assertStringContainsString("t('history.import')", $template);
-        $this->assertStringContainsString("t('history.export_csv')", $template);
-        $this->assertStringContainsString('data-history-export-open', $template);
-        $this->assertStringContainsString('history/_export_dialog.twig', $template);
-        $this->assertStringContainsString('summary.total > 0', $template);
-        $this->assertStringContainsString('history-export.js?v={{ asset_revision }}', $template);
-        $this->assertStringContainsString('history-filters.js?v=20260910-statistics-drilldowns', $template);
+        $this->assertStringNotContainsString('#import-history"', $template);
+        $this->assertStringNotContainsString('data-history-export-open', $template);
+        $this->assertStringNotContainsString('history/_export_dialog.twig', $template);
+        $this->assertStringNotContainsString('history-export.js', $template);
+        $this->assertStringContainsString('history-filters.js?v={{ asset_revision }}', $template);
         $this->assertStringNotContainsString('data-import-history-banner', $template);
         $this->assertStringNotContainsString('history-import.js', $template);
+
+        $settings = file_get_contents(TEMPLATES_DIR . '/settings/index.twig');
+        $this->assertIsString($settings);
+        $this->assertStringContainsString("t('history.export_csv')", $settings);
+        $this->assertStringContainsString('data-history-export-open', $settings);
+        $this->assertStringContainsString('history/_export_dialog.twig', $settings);
+        $this->assertStringContainsString('history-export.js?v={{ asset_revision }}', $settings);
         $this->assertStringContainsString('{% for library in libraries %}', $template);
         $this->assertStringContainsString('{% for client in clients %}', $template);
         $this->assertStringContainsString('name="method" aria-label="{{ t(\'history.method\') }}"', $template);
@@ -52,8 +55,9 @@ final class HistoryTemplateTest extends TestCase
         $this->assertIsString($empty);
         $this->assertStringContainsString('{% if summary.total == 0 %}', $empty);
         $this->assertStringContainsString("t('history.import_existing')", $empty);
+        $this->assertStringContainsString('/settings?section=data', $empty);
         $this->assertStringContainsString('#import-history"', $empty);
-        $this->assertStringContainsString('?server={{ jellyfin_server_id|url_encode }}', $empty);
+        $this->assertStringContainsString('&amp;server={{ jellyfin_server_id|url_encode }}', $empty);
     }
 
     public function testHistoryExportDialogOffersClearCompleteHistoryFilters(): void

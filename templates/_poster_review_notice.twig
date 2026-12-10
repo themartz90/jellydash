@@ -1,6 +1,6 @@
 {% if layout.poster_review_count|default(0) > 0 and jellyfin_server_id|default('') in ['', 'jellyfin-primary'] %}
 <p class="poster-review-notice" role="status">
     {{ t('history.poster_notice', {count: layout.poster_review_count}) }}
-    <a href="/settings#external-poster-review">{{ t('history.poster_review_action') }}</a>
+    <a href="/settings?section=data#external-poster-review">{{ t('history.poster_review_action') }}</a>
 </p>
 {% endif %}

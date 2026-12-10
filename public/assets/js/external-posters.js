@@ -544,7 +544,7 @@
                 ?? attention + (attention === 1 ? ' poster match to review' : ' poster matches to review'));
         }
         if (settingsLink) {
-            settingsLink.href = attention > 0 ? '/settings#external-poster-review' : '/settings';
+            settingsLink.href = attention > 0 ? '/settings?section=data#external-poster-review' : '/settings';
             settingsLink.setAttribute('aria-label', window.JellydashI18n?.t(attention > 0 ? 'shell.settings_poster_warning' : 'navigation.settings')
                 ?? (attention > 0 ? t("settings_posters_need_review", 'Settings, posters need review') : t("settings", 'Settings')));
         }

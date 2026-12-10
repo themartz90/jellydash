@@ -66,6 +66,12 @@
     "note": "Accessible name of mobile navigation toggle."
   },
   {
+    "key": "navigation.close_menu",
+    "params": {},
+    "text": "Close menu",
+    "note": "Accessible name of close button inside the mobile navigation drawer."
+  },
+  {
     "key": "navigation.menu",
     "params": {},
     "text": "Navigation menu",

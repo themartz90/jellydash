@@ -56,7 +56,7 @@ const path = require('node:path');
         const edited=(await response.json()).server; assert.equal(edited.revision,2); assert.equal(edited.name,'Holiday house');
         response = await fetch(base + '/history?server=' + created.id, {headers:{cookie}});
         assert.equal(response.status, 200);
-        assert.ok((await response.text()).includes('/settings?server=' + created.id + '#import-history'));
+        assert.ok((await response.text()).includes('/settings?section=data&amp;server=' + created.id + '#import-history'));
         response = await fetch(base + '/settings?server=' + created.id, {headers:{cookie}});
         const importSettings = await response.text();
         assert.ok(importSettings.includes('value="' + created.id + '" selected'));

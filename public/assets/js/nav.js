@@ -107,7 +107,7 @@
     }
 
     sidebar.addEventListener('click', function (event) {
-        if (event.target.closest('a[href]')) {
+        if (event.target.closest('a[href]') || event.target.closest('[data-nav-close]')) {
             close();
         }
     });

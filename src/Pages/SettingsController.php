@@ -14,8 +14,9 @@ use Mk\Framework\Controller;
 use Mk\Framework\Downloads\Feature;
 use Mk\Framework\ExclusionList;
 use Mk\Framework\Jellyfin\JellyfinClient;
-use Mk\Framework\Jellyfin\JellyfinRuntime;
 use Mk\Framework\Jellyfin\JellyfinConnection;
+use Mk\Framework\Jellyfin\JellyfinReadContext;
+use Mk\Framework\Jellyfin\JellyfinRuntime;
 use Mk\Framework\Jellyfin\SecondaryServerExclusions;
 use Mk\Framework\Jellyfin\CompletionThreshold;
 use Mk\Framework\Jellyfin\MinimumViewingTime;
@@ -132,14 +133,28 @@ final class SettingsController extends Controller
         unset($device);
 
         $importServers = [];
+        $exportServers = [];
         $enabledSecondaryServers = [];
         $requireImportServer = false;
+        $historyExportAvailable = false;
+        $exportUsers = [];
+        $exportLibraries = [];
+        $exportClients = [];
         if ($canManageGlobal) {
-            $connections = JellyfinRuntime::connections(Container::db());
-            $requireImportServer = count($connections) > 1;
+            $database = Container::db();
+            $connections = JellyfinRuntime::connections($database);
+            $multipleConnections = count($connections) > 1;
+            $requireImportServer = $multipleConnections;
             foreach ($connections as $connection) {
-                if ($connection->enabled && $connection->configured()) {
-                    $name = $connection->displayName($this->view->translator()->text('playback.multi_primary'));
+                if (!$connection->configured()) {
+                    continue;
+                }
+                $name = $connection->displayName($this->view->translator()->text('playback.multi_primary'));
+                $exportServers[] = [
+                    'id' => $connection->id,
+                    'name' => $name,
+                ];
+                if ($connection->enabled) {
                     $importServers[] = [
                         'id' => $connection->id,
                         'name' => $name,
@@ -151,7 +166,41 @@ final class SettingsController extends Controller
                         ];
                     }
                 }
+                try {
+                    $historyRepo = $multipleConnections
+                        ? (new JellyfinReadContext($database, $connection, true))->history()
+                        : new PlayHistoryRepository();
+                    if ($historyRepo->totalRows() > 0) {
+                        $historyExportAvailable = true;
+                        $exportUsers = array_merge($exportUsers, $historyRepo->users());
+                        $exportLibraries = array_merge($exportLibraries, $historyRepo->libraries());
+                        $exportClients = array_merge($exportClients, $historyRepo->clients());
+                    }
+                } catch (\Throwable) {
+                    // Keep Settings usable if a server's history table is unavailable.
+                }
             }
+            if ($exportServers === []) {
+                try {
+                    $historyRepo = new PlayHistoryRepository();
+                    if ($historyRepo->totalRows() > 0) {
+                        $historyExportAvailable = true;
+                        $exportUsers = $historyRepo->users();
+                        $exportLibraries = $historyRepo->libraries();
+                        $exportClients = $historyRepo->clients();
+                    }
+                } catch (\Throwable) {
+                }
+            }
+            $exportUsers = array_values(array_unique($exportUsers));
+            $exportLibraries = array_values(array_unique($exportLibraries));
+            $exportClients = array_values(array_unique($exportClients));
+            natcasesort($exportUsers);
+            natcasesort($exportLibraries);
+            natcasesort($exportClients);
+            $exportUsers = array_values($exportUsers);
+            $exportLibraries = array_values($exportLibraries);
+            $exportClients = array_values($exportClients);
         }
         $requestedImportServer = Main::captureGetString('server') ?? '';
         $selectedImportServer = '';
@@ -161,6 +210,9 @@ final class SettingsController extends Controller
                 break;
             }
         }
+        $selectedExportServer = $selectedImportServer !== ''
+            ? $selectedImportServer
+            : ($exportServers[0]['id'] ?? JellyfinConnection::PRIMARY_ID);
 
         $exclusionForm = null;
         $exclusionId = $_GET['exclusions'] ?? null;
@@ -209,6 +261,31 @@ final class SettingsController extends Controller
             'import_servers' => $importServers,
             'require_import_server' => $requireImportServer,
             'selected_import_server' => $selectedImportServer,
+            'history_export_available' => $historyExportAvailable,
+            'export_servers' => $exportServers,
+            'selected_export_server' => $selectedExportServer,
+            'export_users' => $exportUsers,
+            'export_libraries' => $exportLibraries,
+            'export_clients' => $exportClients,
+            'export_filters' => [
+                'search' => '',
+                'user' => '',
+                'library' => '',
+                'client' => '',
+                'method' => '',
+                'range' => 'all',
+                'is_exact' => false,
+                'start' => '',
+                'end' => '',
+                'period_label' => '',
+                'has_media' => false,
+                'media_type' => '',
+                'media_id' => '',
+                'media_item_type' => '',
+                'media_title' => '',
+                'media_library' => '',
+                'metadata_scopes' => [],
+            ],
             'jellyfin_connection' => $canManageGlobal ? JellyfinConnectionWeb::present(JellyfinConnectionWeb::service()->resolve()) : null,
             'can_manage_push' => $canManagePush,
             'can_manage_all_push' => $canManageAllPush,

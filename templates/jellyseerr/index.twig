@@ -2,9 +2,7 @@
 {% set layout = layout|merge({header_class: 'dashboard-header-now-playing'}) %}
 
 {% block page_styles %}
-    <link rel="stylesheet" href="/assets/css/recap.css?v={{ asset_revision }}">
-    {% if configured %}<link rel="stylesheet" href="/assets/css/downloads.css?v={{ asset_revision }}-compact-widget-1">{% endif %}
-    <link rel="stylesheet" href="/assets/css/seerr-requests.css?v={{ asset_revision }}-jellyfin-link-only">
+    <link rel="stylesheet" href="/assets/css/seerr-requests.css?v={{ asset_revision }}">
 {% endblock %}
 
 {% block dashboard_header %}

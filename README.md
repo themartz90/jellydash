@@ -79,7 +79,7 @@ The viewing activity is fictional. Movie and TV artwork comes from [TMDB](https:
 
 - **Multiple Jellyfin servers.** Connect additional Jellyfin servers from **Settings > Connections**. See active streams from every connected server together on **Now Playing > All servers**, or pick one server in the sidebar for its History, Statistics, Monthly recap, Libraries and Server Activity.
 
-- **History.** Jellydash records play history in the background, even when nobody has the dashboard open. Search it, filter by user or library, export the matching plays to CSV, and enjoy the poster art. Existing Jellyfin or Emby Playback Reporting backups can be imported from Settings. See [History and viewing time](docs/HISTORY.md) for how recorded time, position and separate viewings work.
+- **History.** Jellydash records play history in the background, even when nobody has the dashboard open. Search it, filter by user or library, and enjoy the poster art. History CSV exports and existing Jellyfin or Emby Playback Reporting imports live under **Settings > Data & Media**. See [History and viewing time](docs/HISTORY.md) for how recorded time, position and separate viewings work.
 
 - **Saved posters.** Keep Jellyfin's selected posters, including custom artwork, with recorded History after media is deleted. Online recovery fills missing posters using verified TMDB IDs, with manager review for uncertain matches. It can also help older entries whose images were already lost. See [Saved posters](docs/ARTWORK.md).
 
@@ -431,7 +431,7 @@ Plays stay in the database, so lowering the value makes them visible again. The 
 
 ## Exporting History
 
-Use **Export CSV** on the History page to choose a search, user, library and time period before downloading. Jellydash shows the exact number of matching plays, and the export is never limited to the page you are viewing. You can import the exported file back into Jellydash. See [History CSV format](docs/HISTORY_CSV.md) for format versions and compatibility details.
+Open **Settings > Data & Media** and choose **Export CSV** to pick a search, user, library, client, playback method and time period before downloading. Jellydash shows the exact number of matching plays, and the export is never limited to a single page. You can import the exported file back into Jellydash. See [History CSV format](docs/HISTORY_CSV.md) for format versions and compatibility details.
 
 To restore that file, open **Settings > Data & Media > Import play history** and choose **Jellydash CSV**. Jellydash previews new and already-present plays before asking you to confirm. Imports are transactional, skip duplicates and never trigger playback notifications.
 
@@ -441,7 +441,7 @@ Jellydash only records plays from the moment it starts. If you already used Play
 
 The plugin backup is a TSV file with no header row. You can also provide `playback_reporting.db`, or import directly while the plugin API is available.
 
-Use **Import history** on the History page, or open the importer directly from Settings. Drop a TSV backup or `playback_reporting.db` (20 MB max) there. The file type is detected automatically. Jellydash counts the plays first, then asks you to confirm before writing anything. If the plugin is still installed, **Import from server plugin** appears too.
+Open **Settings > Data & Media > Import play history** (or use **Import existing history** on an empty History page). Drop a TSV backup or `playback_reporting.db` (20 MB max) there. The file type is detected automatically. Jellydash counts the plays first, then asks you to confirm before writing anything. If the plugin is still installed, **Import from server plugin** appears too.
 
 Jellydash looks up user names through the connected server's `/Users` API and media runtime through `/Items` (`RunTimeTicks`). As with live history, a play is marked finished once it reaches your configured completion threshold (90% by default). If the item no longer exists, runtime stays empty and the play is left unfinished.
 

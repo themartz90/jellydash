@@ -1,9 +1,9 @@
 # History CSV format
 
-Jellydash can export every play matching the filters chosen in the History
-export dialog. The dialog starts with the filters currently used on the History
-page, shows the exact number of matching plays and can reset to all History.
-The download is not limited to the current page.
+Open **Settings > Data & Media** and choose **Export CSV** to export every play
+matching the filters chosen in the History export dialog. The dialog shows the
+exact number of matching plays and can reset to all History. The download is not
+limited to a single page.
 
 The file uses UTF-8 with a byte order mark, comma separators, RFC 4180 quoting
 and one play per row. Dates use `YYYY-MM-DD HH:MM:SS`. The source installation's
@@ -92,7 +92,7 @@ Jellydash installations.
 
 ## Importing
 
-Open **Settings → Import play history** and choose **Jellydash CSV**. Jellydash
+Open **Settings > Data & Media > Import play history** and choose **Jellydash CSV**. Jellydash
 validates the complete file and previews how many plays are new or already
 present before enabling the import. The write is transactional, so a failure
 cannot leave half of a backup in History. Existing plays are skipped and every

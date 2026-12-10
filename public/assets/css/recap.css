@@ -1,39 +1,13 @@
 .recap-page { container-type: inline-size; max-width: 1360px; margin: 0 auto; padding-bottom: 24px; }
-.statistics-view-nav {
-    display: flex;
-    align-items: stretch;
-    gap: 24px;
-    margin-top: 8px;
-    width: fit-content;
-    border-bottom: 1px solid var(--color-border);
-}
-.statistics-view-nav a {
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
-    padding: 0 1px;
-    margin-bottom: -1px;
-    border-bottom: 2px solid transparent;
-    color: var(--color-muted);
-    font-size: 12px;
-    font-weight: 600;
-    text-decoration: none;
-    white-space: nowrap;
-}
-.statistics-view-nav a:hover { color: var(--color-text); }
-.statistics-view-nav a[aria-current="page"] {
-    color: var(--color-purple-soft);
-    border-bottom-color: var(--color-purple-soft);
-}
 .recap-page h2, .recap-page h3, .recap-page h4, .recap-page p { margin: 0; }
 .recap-controls {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    align-items: end;
+    align-items: stretch;
     gap: 12px;
     margin-bottom: 24px;
 }
-.recap-controls label { display: grid; min-width: 0; gap: 8px; font-size: 11px; color: var(--color-muted); }
+.recap-controls label { display: grid; grid-template-rows: 1fr auto; align-items: end; min-width: 0; gap: 8px; font-size: 11px; color: var(--color-muted); }
 .recap-controls select { width: 100%; min-width: 0; min-height: 44px; padding: 11px 16px 11px 13px; border: 1px solid var(--color-border); background: var(--color-card); color: var(--color-text); border-radius: 9px; font: 500 13px var(--font-ui); cursor: pointer; }
 .recap-apply { min-height: 44px; padding: 11px 18px; border: 1px solid rgba(124,92,255,.32); border-radius: 9px; background: rgba(124,92,255,.13); color: var(--color-purple-soft); font: 600 13px var(--font-ui); white-space: nowrap; cursor: pointer; }
 .recap-apply:hover { background: rgba(124,92,255,.24); }
@@ -130,6 +104,7 @@
  .recap-footnote a { color: var(--color-purple-soft); }
 }
 @media (max-width: 380px) {
+ .recap-controls { grid-template-columns: 1fr; }
  .recap-cover h2 { font-size: 43px; }
  .recap-poster-stack { height: 185px; }
  .recap-cover-poster:nth-child(1) { width: 115px; }

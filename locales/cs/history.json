@@ -156,6 +156,12 @@
     "source": "sha256:2e298082a3c4b5839087c1d14a468cb32ddc2813ab5b0c8a38c096c186c97741"
   },
   {
+      "key": "history.filters",
+      "status": "draft",
+      "text": "Filtry",
+      "source": "sha256:62b504015ad5b9e8e5210933ac848a9256037bd8494a9a6a37c817545a7700ef"
+  },
+  {
     "key": "history.clear_filters",
     "status": "draft",
     "text": "Vymazat filtry",

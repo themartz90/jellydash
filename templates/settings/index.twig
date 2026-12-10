@@ -392,7 +392,7 @@
 
                 <div class="settings-panel" data-settings-panel="data"{{ current_section != 'data' ? ' hidden' : '' }}>
                     <section class="settings-card settings-import" id="import-history">
-                        <header class="settings-card-head">
+                        <header class="settings-card-head settings-import-head">
                             <span class="settings-card-mark" aria-hidden="true">
                                 <svg class="icon-filled" viewBox="0 0 24 24" focusable="false"><path d="M12 2l.117 .007a1 1 0 0 1 .876 .876l.007 .117v4l.005 .15a2 2 0 0 0 1.838 1.844l.157 .006h4l.117 .007a1 1 0 0 1 .876 .876l.007 .117v9a3 3 0 0 1 -2.824 2.995l-.176 .005h-10a3 3 0 0 1 -2.995 -2.824l-.005 -.176v-14a3 3 0 0 1 2.824 -2.995l.176 -.005zm0 9l-.09 .004l-.058 .007l-.118 .025l-.105 .035l-.113 .054l-.111 .071a1 1 0 0 0 -.112 .097l-2.5 2.5a1 1 0 0 0 0 1.414l.094 .083a1 1 0 0 0 1.32 -.083l.793 -.793v3.586a1 1 0 0 0 2 0v-3.585l.793 .792a1 1 0 0 0 1.414 -1.414l-2.5 -2.5l-.082 -.073l-.104 -.074l-.098 -.052l-.11 -.044l-.112 -.03l-.126 -.017z"></path><path d="M19 7h-4l-.001 -4.001z"></path></svg>
                             </span>
@@ -400,6 +400,17 @@
                                 <strong>{{ t('history.import_section') }}</strong>
                                 <span>{{ t('history.import_section_help') }}</span>
                             </span>
+                            {% if history_export_available|default(false) %}
+                                <button class="settings-secondary-btn settings-export-btn" type="button" data-history-export-open>
+                                    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                                        <path d="M14 3v4a1 1 0 0 0 1 1h4"></path>
+                                        <path d="M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2z"></path>
+                                        <path d="M12 17v-6"></path>
+                                        <path d="M9.5 14.5l2.5 2.5l2.5 -2.5"></path>
+                                    </svg>
+                                    <span>{{ t('history.export_csv') }}</span>
+                                </button>
+                            {% endif %}
                         </header>
                         {% if import.error %}
                             <div class="settings-error" role="alert">{{ import.error }}</div>
@@ -544,7 +555,9 @@
     {% if can_manage_global %}
         {% set keys = keys|merge(i18n_domain_keys('artwork'))|merge(i18n_domain_keys('external_posters')) %}
         {% set keys = keys|merge([
-            'history.cancel', 'history.close', 'history.hide_progress',
+            'history.cancel', 'history.checking_matches', 'history.close', 'history.export_count_error',
+            'history.export_expired', 'history.export_failed', 'history.export_none', 'history.export_ready',
+            'history.export_requested', 'history.hide_progress',
             'history.import_action', 'history.import_already_present', 'history.import_analysis_failed', 'history.import_destination_selected',
             'history.import_backup_count', 'history.import_checked', 'history.import_checking',
             'history.import_choose_backup_first', 'history.import_choose_csv_first', 'history.import_complete',
@@ -574,6 +587,17 @@
         <script src="/assets/js/artwork.js?v={{ asset_revision }}"></script>
         <script src="/assets/js/external-posters.js?v={{ asset_revision }}"></script>
         {% include "_import_history_dialog.twig" %}
+        {% if history_export_available|default(false) %}
+            {% include "history/_export_dialog.twig" with {
+                filters: export_filters,
+                users: export_users,
+                libraries: export_libraries,
+                clients: export_clients,
+                export_servers: export_servers,
+                selected_export_server: selected_export_server,
+            } %}
+            <script src="/assets/js/history-export.js?v={{ asset_revision }}"></script>
+        {% endif %}
         <script src="/assets/js/settings-dirty.js?v={{ asset_revision }}"></script>
         <script src="/assets/js/history-import.js?v={{ asset_revision }}"></script>
     {% endif %}

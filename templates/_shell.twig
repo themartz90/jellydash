@@ -79,7 +79,7 @@
 
         <section class="dashboard-content{{ layout.content_class|default('') ? ' ' ~ layout.content_class : '' }}">
             {% if movie_recovery_allowed|default(false) and layout.page in ['history', 'statistics'] and jellyfin_server_id|default('') in ['', 'jellyfin-primary'] %}
-                <a class="movie-recovery-notice" href="/settings#movie-recovery" data-movie-recovery-notice hidden></a>
+                <a class="movie-recovery-notice" href="/settings?section=data#movie-recovery" data-movie-recovery-notice hidden></a>
             {% endif %}
             {% block dashboard_content %}{% endblock %}
         </section>
@@ -133,7 +133,7 @@
 <script src="/assets/js/push.js?v={{ asset_revision }}"></script>
 <script src="/assets/js/nav.js?v={{ asset_revision }}"></script>
 {% if multi_server_navigation_enabled|default(false) %}<script src="/assets/js/server-navigation.js?v={{ asset_revision }}"></script>{% endif %}
-<script src="/assets/js/dashboard-scroll.js?v=20260910-scroll-restore"></script>
+<script src="/assets/js/dashboard-scroll.js?v={{ asset_revision }}"></script>
 <script src="/assets/js/server-stats.js?v={{ asset_revision }}"></script>
 <script src="/assets/js/nav-count.js?v={{ asset_revision }}"></script>
 <script src="/assets/js/update-status.js?v={{ asset_revision }}"></script>
