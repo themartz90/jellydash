@@ -1,0 +1,17 @@
+{
+  "version": "2.3.0",
+  "auto_show": true,
+  "title": "Better playback tracking and UI polish",
+  "summary": "Viewing time is tracked more accurately across pauses and restarts, and the dashboard gets responsive and visual fixes across desktop, tablet, and phone.",
+  "highlights": [
+    "Background playback monitoring now runs in a persistent loop (every 5 seconds during active playback, every 10 seconds when idle), uses Jellyfin's PlaySessionId and LastPlaybackCheckIn to track pauses and ended sessions cleanly, and lets you configure the completion threshold under Settings > Tracking & Exclusions (90% by default).",
+    "History is cleaner and easier to scan: narrow windows and phones switch to cards that show playback method and client/device directly, mobile filters collapse behind a Filters toggle, and Import and Export CSV now live together under Settings > Data & Media.",
+    "Across the dashboard: unified outline sidebar icons (with a dedicated Seerr icon), aligned Direct Play and Transcode progress bars on Now Playing, stacked mobile cards for Statistics user tables, and consistent 44px touch targets on mobile."
+  ],
+  "links": [
+    {
+      "label": "Full release notes",
+      "url": "https://github.com/themartz90/jellydash/releases/tag/v2.3.0"
+    }
+  ]
+}

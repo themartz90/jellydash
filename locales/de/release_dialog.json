@@ -196,5 +196,41 @@
         "status": "draft",
         "text": "Vollständige Versionshinweise",
         "source": "sha256:1cc947b1eb645d26f0caf0f4ee534598a4e600549dc506b8d40bc14c26629b17"
+    },
+    {
+        "key": "release_dialog.v2_3_0_title",
+        "status": "draft",
+        "text": "Genauere Wiedergabeerfassung und Feinschliff an der Oberfläche",
+        "source": "sha256:a07c3cdb6655bb10b6d48af9d7707f6b3b1efe7e7ed51c75f96258182b151ee6"
+    },
+    {
+        "key": "release_dialog.v2_3_0_summary",
+        "status": "draft",
+        "text": "Die Wiedergabezeit wird bei Pausen und Neustarts genauer erfasst, und das Dashboard erhält Layout- und Design-Verbesserungen für Desktop, Tablet und Mobilgeräte.",
+        "source": "sha256:82308463335858fae41ae33e1ef2a3832b62a2ed35b084f509b5d3730a5ba816"
+    },
+    {
+        "key": "release_dialog.v2_3_0_highlight_1",
+        "status": "draft",
+        "text": "Die Hintergrundüberwachung läuft jetzt in einer dauerhaften Schleife (alle 5 Sekunden bei aktiver Wiedergabe, alle 10 Sekunden im Leerlauf), nutzt PlaySessionId und LastPlaybackCheckIn von Jellyfin für saubere Pausen- und Sitzungsenden und lässt dich den Abschlussschwellenwert unter Einstellungen > Erfassung & Ausschlüsse festlegen (standardmäßig 90 %).",
+        "source": "sha256:3c96060d6517d99604c9202e2ddf0641c689799291fc93341456ac6f7165d860"
+    },
+    {
+        "key": "release_dialog.v2_3_0_highlight_2",
+        "status": "draft",
+        "text": "Der Verlauf ist aufgeräumter und leichter lesbar: In schmalen Fenstern und auf Smartphones wechseln Einträge zu Karten, die Wiedergabemethode sowie Client und Gerät direkt anzeigen, mobile Filter klappen hinter einer Filter-Schaltfläche ein, und CSV-Import sowie -Export liegen jetzt gemeinsam unter Einstellungen > Daten & Medien.",
+        "source": "sha256:04557e9729c5f0edb37ecbe225529437b030e5b4551579a2693af2c979e9ed7a"
+    },
+    {
+        "key": "release_dialog.v2_3_0_highlight_3",
+        "status": "draft",
+        "text": "Im gesamten Dashboard: einheitliche Kontur-Symbole in der Seitenleiste (mit eigenem Seerr-Symbol), bündig ausgerichtete Fortschrittsbalken bei Direct Play und Transkodierung unter Aktuelle Wiedergabe, gestapelte mobile Karten für die Benutzertabelle in den Statistiken sowie einheitliche 44-px-Tippflächen auf Mobilgeräten.",
+        "source": "sha256:84c0563ef89d870813214dcac0e6e113e2a599b669a16337419f8cec552a2323"
+    },
+    {
+        "key": "release_dialog.v2_3_0_link_1",
+        "status": "draft",
+        "text": "Vollständige Versionshinweise",
+        "source": "sha256:1cc947b1eb645d26f0caf0f4ee534598a4e600549dc506b8d40bc14c26629b17"
     }
 ]

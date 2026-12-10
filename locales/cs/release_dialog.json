@@ -196,5 +196,41 @@
         "status": "draft",
         "text": "Úplné poznámky k vydání",
         "source": "sha256:1cc947b1eb645d26f0caf0f4ee534598a4e600549dc506b8d40bc14c26629b17"
+    },
+    {
+        "key": "release_dialog.v2_3_0_title",
+        "status": "draft",
+        "text": "Přesnější sledování přehrávání a vylepšení rozhraní",
+        "source": "sha256:a07c3cdb6655bb10b6d48af9d7707f6b3b1efe7e7ed51c75f96258182b151ee6"
+    },
+    {
+        "key": "release_dialog.v2_3_0_summary",
+        "status": "draft",
+        "text": "Doba sledování se měří přesněji při pauzách i restartech a rozhraní dostalo responzivní i vizuální úpravy pro počítač, tablet i mobil.",
+        "source": "sha256:82308463335858fae41ae33e1ef2a3832b62a2ed35b084f509b5d3730a5ba816"
+    },
+    {
+        "key": "release_dialog.v2_3_0_highlight_1",
+        "status": "draft",
+        "text": "Sledování přehrávání na pozadí teď běží v trvalé smyčce (každých 5 sekund při aktivním přehrávání, každých 10 sekund v klidu), využívá PlaySessionId a LastPlaybackCheckIn z Jellyfinu pro přesné zachycení pauz a ukončených relací a umožňuje nastavit práh dokončení v Nastavení > Sledování a výjimky (výchozích 90 %).",
+        "source": "sha256:3c96060d6517d99604c9202e2ddf0641c689799291fc93341456ac6f7165d860"
+    },
+    {
+        "key": "release_dialog.v2_3_0_highlight_2",
+        "status": "draft",
+        "text": "Historie je čistší a přehlednější: v užších oknech a na mobilech se přepíná na karty, které rovnou ukazují metodu přehrávání i klienta se zařízením, mobilní filtry se schovávají pod tlačítko Filtry a import i export CSV jsou nově společně v Nastavení > Data a média.",
+        "source": "sha256:04557e9729c5f0edb37ecbe225529437b030e5b4551579a2693af2c979e9ed7a"
+    },
+    {
+        "key": "release_dialog.v2_3_0_highlight_3",
+        "status": "draft",
+        "text": "Napříč celým rozhraním: sjednocené obrysové ikony v postranním panelu (včetně vlastní ikony pro Seerr), zarovnané ukazatele průběhu u Direct Play a Transcode v Právě se přehrává, skládané karty pro tabulku uživatelů ve Statistikách a jednotná 44px dotyková tlačítka na mobilu.",
+        "source": "sha256:84c0563ef89d870813214dcac0e6e113e2a599b669a16337419f8cec552a2323"
+    },
+    {
+        "key": "release_dialog.v2_3_0_link_1",
+        "status": "draft",
+        "text": "Úplné poznámky k vydání",
+        "source": "sha256:1cc947b1eb645d26f0caf0f4ee534598a4e600549dc506b8d40bc14c26629b17"
     }
 ]

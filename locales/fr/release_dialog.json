@@ -196,5 +196,41 @@
         "status": "draft",
         "text": "Notes de version complètes",
         "source": "sha256:1cc947b1eb645d26f0caf0f4ee534598a4e600549dc506b8d40bc14c26629b17"
+    },
+    {
+        "key": "release_dialog.v2_3_0_title",
+        "status": "draft",
+        "text": "Suivi de lecture plus précis et interface affinée",
+        "source": "sha256:a07c3cdb6655bb10b6d48af9d7707f6b3b1efe7e7ed51c75f96258182b151ee6"
+    },
+    {
+        "key": "release_dialog.v2_3_0_summary",
+        "status": "draft",
+        "text": "Le temps de visionnage est mesuré plus fidèlement lors des pauses et redémarrages, et l'interface reçoit des corrections visuelles et responsives sur ordinateur, tablette et mobile.",
+        "source": "sha256:82308463335858fae41ae33e1ef2a3832b62a2ed35b084f509b5d3730a5ba816"
+    },
+    {
+        "key": "release_dialog.v2_3_0_highlight_1",
+        "status": "draft",
+        "text": "Le suivi de lecture en arrière-plan tourne désormais en boucle persistante (toutes les 5 secondes pendant une lecture active, toutes les 10 secondes au repos), utilise PlaySessionId et LastPlaybackCheckIn de Jellyfin pour suivre proprement les pauses et fins de session, et vous permet de régler le seuil d'achèvement dans Paramètres > Suivi et exclusions (90 % par défaut).",
+        "source": "sha256:3c96060d6517d99604c9202e2ddf0641c689799291fc93341456ac6f7165d860"
+    },
+    {
+        "key": "release_dialog.v2_3_0_highlight_2",
+        "status": "draft",
+        "text": "L'historique est plus lisible : sur fenêtre étroite et sur mobile, les entrées passent en cartes affichant directement la méthode de lecture ainsi que le client et l'appareil, les filtres mobiles se replient sous un bouton Filtres, et l'import comme l'export CSV sont réunis dans Paramètres > Données et médias.",
+        "source": "sha256:04557e9729c5f0edb37ecbe225529437b030e5b4551579a2693af2c979e9ed7a"
+    },
+    {
+        "key": "release_dialog.v2_3_0_highlight_3",
+        "status": "draft",
+        "text": "Dans tout le tableau de bord : icônes au trait uniformisées dans la barre latérale (avec une icône dédiée à Seerr), barres de progression Direct Play et Transcodage alignées sur Lectures en cours, cartes mobiles empilées pour le tableau des utilisateurs dans Statistiques et zones tactiles de 44 px cohérentes sur mobile.",
+        "source": "sha256:84c0563ef89d870813214dcac0e6e113e2a599b669a16337419f8cec552a2323"
+    },
+    {
+        "key": "release_dialog.v2_3_0_link_1",
+        "status": "draft",
+        "text": "Notes de version complètes",
+        "source": "sha256:1cc947b1eb645d26f0caf0f4ee534598a4e600549dc506b8d40bc14c26629b17"
     }
 ]

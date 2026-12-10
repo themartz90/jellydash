@@ -196,5 +196,41 @@
         "params": {},
         "text": "Full release notes",
         "note": "Link to the GitHub release."
+    },
+    {
+        "key": "release_dialog.v2_3_0_title",
+        "params": {},
+        "text": "Better playback tracking and UI polish",
+        "note": "Jellydash 2.3.0 release dialog title."
+    },
+    {
+        "key": "release_dialog.v2_3_0_summary",
+        "params": {},
+        "text": "Viewing time is tracked more accurately across pauses and restarts, and the dashboard gets responsive and visual fixes across desktop, tablet, and phone.",
+        "note": "Jellydash 2.3.0 release dialog summary."
+    },
+    {
+        "key": "release_dialog.v2_3_0_highlight_1",
+        "params": {},
+        "text": "Background playback monitoring now runs in a persistent loop (every 5 seconds during active playback, every 10 seconds when idle), uses Jellyfin's PlaySessionId and LastPlaybackCheckIn to track pauses and ended sessions cleanly, and lets you configure the completion threshold under Settings > Tracking & Exclusions (90% by default).",
+        "note": "Jellydash 2.3.0 release dialog, first bullet, playback monitoring and viewing time."
+    },
+    {
+        "key": "release_dialog.v2_3_0_highlight_2",
+        "params": {},
+        "text": "History is cleaner and easier to scan: narrow windows and phones switch to cards that show playback method and client/device directly, mobile filters collapse behind a Filters toggle, and Import and Export CSV now live together under Settings > Data & Media.",
+        "note": "Jellydash 2.3.0 release dialog, second bullet, History responsive layout and Export CSV move."
+    },
+    {
+        "key": "release_dialog.v2_3_0_highlight_3",
+        "params": {},
+        "text": "Across the dashboard: unified outline sidebar icons (with a dedicated Seerr icon), aligned Direct Play and Transcode progress bars on Now Playing, stacked mobile cards for Statistics user tables, and consistent 44px touch targets on mobile.",
+        "note": "Jellydash 2.3.0 release dialog, third bullet, cross-site UI and responsive fixes."
+    },
+    {
+        "key": "release_dialog.v2_3_0_link_1",
+        "params": {},
+        "text": "Full release notes",
+        "note": "Link to the GitHub release."
     }
 ]
