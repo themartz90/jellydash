@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/banner-dark.png">
-    <img src="docs/assets/banner-light.png" alt="Jellydash" width="440">
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/banner-christmas-dark.png">
+    <img src="docs/assets/banner-christmas-light.png" alt="Jellydash" width="440">
   </picture>
 </p>
 
