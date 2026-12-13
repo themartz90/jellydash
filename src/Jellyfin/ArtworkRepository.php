@@ -373,6 +373,25 @@ final class ArtworkRepository
         return $row instanceof \Dibi\Row ? $row->toArray() : null;
     }
 
+    /**
+     * Metadata-only lookup (without reading the MEDIUMBLOB body) so 304
+     * conditional requests can validate the stored sha256 ETag cheaply.
+     *
+     * @return array<string, mixed>|null
+     */
+    public function imageMeta(string $id): ?array
+    {
+        $source = $this->source();
+        if ((int) $source['blocked'] !== 0 || $source['server_id'] === '') {
+            return null;
+        }
+        $row = $this->db->select('source_key, poster_id, content_type, tag, body_size, sha256, saved_at')
+            ->from('artwork_images')
+            ->where('source_key = %s AND poster_id = %s', $this->scope, $id)
+            ->fetch();
+        return $row instanceof \Dibi\Row ? $row->toArray() : null;
+    }
+
     public function clear(string $id): void
     {
         $this->atomic(function () use ($id): void {
@@ -890,6 +909,42 @@ final class ArtworkRepository
     /** @return array<string, mixed>|null */
     public function externalImage(string $id): ?array
     {
+        $assetKey = $this->eligibleExternalAssetKey($id);
+        if ($assetKey === null) {
+            return null;
+        }
+        $row = $this->db->query(
+            'SELECT a.*, b.body FROM artwork_external_assets a JOIN artwork_external_bodies b ON a.source_key = b.source_key AND a.asset_key = b.asset_key WHERE a.source_key = %s AND a.asset_key = %s AND a.expires_at > %i',
+            $this->scope,
+            $assetKey,
+            time()
+        )->fetch();
+        return $row === null ? null : $row->toArray();
+    }
+
+    /**
+     * Metadata-only lookup for an eligible external poster asset (without
+     * joining artwork_external_bodies) so 304 checks avoid loading BLOBs.
+     *
+     * @return array<string, mixed>|null
+     */
+    public function externalImageMeta(string $id): ?array
+    {
+        $assetKey = $this->eligibleExternalAssetKey($id);
+        if ($assetKey === null) {
+            return null;
+        }
+        $row = $this->db->query(
+            'SELECT a.source_key, a.asset_key, a.content_type, a.body_size, a.sha256, a.saved_at, a.expires_at FROM artwork_external_assets a WHERE a.source_key = %s AND a.asset_key = %s AND a.expires_at > %i',
+            $this->scope,
+            $assetKey,
+            time()
+        )->fetch();
+        return $row === null ? null : $row->toArray();
+    }
+
+    private function eligibleExternalAssetKey(string $id): ?string
+    {
         $source = $this->source();
         $binding = $this->externalBinding($id);
         $item = $this->item($id);
@@ -908,13 +963,8 @@ final class ArtworkRepository
             || $binding['state'] !== 'saved' || !is_string($binding['asset_key'])) {
             return null;
         }
-        $row = $this->db->query(
-            'SELECT a.*, b.body FROM artwork_external_assets a JOIN artwork_external_bodies b ON a.source_key = b.source_key AND a.asset_key = b.asset_key WHERE a.source_key = %s AND a.asset_key = %s AND a.expires_at > %i',
-            $this->scope,
-            $binding['asset_key'],
-            time()
-        )->fetch();
-        return $row === null ? null : $row->toArray();
+
+        return $binding['asset_key'];
     }
 
     /** @param array<string, mixed> $job @param array{body: string, contentType: string} $image */

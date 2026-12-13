@@ -74,6 +74,7 @@ if ($retained) {
     header('Cache-Control: private, no-cache');
     header('Vary: Cookie');
 }
+$ifNoneMatch = trim((string) ($_SERVER['HTTP_IF_NONE_MATCH'] ?? ''));
 if (($_GET['retained'] ?? '') === '1' && $userId === '' && $type === 'Primary'
     && preg_match('/^[A-Za-z0-9_-]{1,64}$/D', $itemId)) {
     try {
@@ -83,13 +84,19 @@ if (($_GET['retained'] ?? '') === '1' && $userId === '' && $type === 'Primary'
             http_response_code(404);
             exit;
         }
-        $image = $resolver->image($itemId, $kind === 'series', $direct);
+        $image = $resolver->image($itemId, $kind === 'series', $direct, $ifNoneMatch);
         if ($image !== null) {
             header('Cache-Control: private, no-cache');
             header('Vary: Cookie');
-            $etag = '"' . hash('sha256', (string) $image['body']) . '"';
+            if (($image['not_modified'] ?? false) === true) {
+                header('ETag: ' . (string) $image['etag']);
+                http_response_code(304);
+                exit;
+            }
+            $storedSha = (string) ($image['sha256'] ?? '');
+            $etag = '"' . ($storedSha !== '' ? $storedSha : hash('sha256', (string) $image['body'])) . '"';
             header('ETag: ' . $etag);
-            if (trim((string) ($_SERVER['HTTP_IF_NONE_MATCH'] ?? '')) === $etag) {
+            if ($ifNoneMatch !== '' && ArtworkResolver::etagMatches($ifNoneMatch, $etag)) {
                 http_response_code(304);
                 exit;
             }
@@ -130,7 +137,7 @@ if (!$jellyfin->enabled || $baseUrl === '' || $token === '') {
 $verifySsl = $jellyfin->verifyTls;
 if ($jellyfin->boundServerId !== null) {
     try {
-        (new JellyfinClient(connection: $jellyfin))->verifyBoundIdentity();
+        (new JellyfinClient(connection: $jellyfin))->verifyBoundIdentityCached();
     } catch (JellyfinConnectionException) {
         header('Cache-Control: no-store');
         http_response_code(404);
@@ -158,9 +165,25 @@ if ($userId !== '') {
         $url .= '&tag=' . rawurlencode($tag);
     }
 
-    $image = fetchJellyfinImage($url, $token, $verifySsl);
+    $image = fetchJellyfinImage($url, $token, $verifySsl, $ifNoneMatch);
+    if ($image !== null && ($image['notModified'] ?? false) === true) {
+        header('Cache-Control: private, max-age=3600');
+        if ($image['etag'] !== null) {
+            header('ETag: ' . $image['etag']);
+        }
+        http_response_code(304);
+        exit;
+    }
     $response = UserAvatarResponse::fromImage($image);
     header('Cache-Control: ' . $response['cacheControl']);
+    if ($image !== null && $response['status'] === 200) {
+        $etag = $image['etag'] ?? ('"' . hash('sha256', (string) $response['body']) . '"');
+        header('ETag: ' . $etag);
+        if ($ifNoneMatch !== '' && ArtworkResolver::etagMatches($ifNoneMatch, $etag)) {
+            http_response_code(304);
+            exit;
+        }
+    }
     http_response_code($response['status']);
     if ($response['body'] === null || $response['contentType'] === null) {
         exit;
@@ -237,13 +260,27 @@ foreach ($fallbackTypes as $imageType) {
     $url = $baseUrl . '/Items/' . rawurlencode($itemId) . '/Images/' . $imageType
         . '?maxWidth=' . max(100, min(2000, $maxWidth));
 
-    $image = fetchJellyfinImage($url, $token, $verifySsl);
+    $image = fetchJellyfinImage($url, $token, $verifySsl, $ifNoneMatch);
     if ($image === null) {
         continue;
     }
 
-    header('Content-Type: ' . $image['contentType']);
     header('Cache-Control: ' . ($retained ? 'private, no-cache' : 'public, max-age=300'));
+    if (($image['notModified'] ?? false) === true) {
+        if ($image['etag'] !== null) {
+            header('ETag: ' . $image['etag']);
+        }
+        http_response_code(304);
+        exit;
+    }
+
+    $etag = $image['etag'] ?? ('"' . hash('sha256', $image['body']) . '"');
+    header('ETag: ' . $etag);
+    if ($ifNoneMatch !== '' && ArtworkResolver::etagMatches($ifNoneMatch, $etag)) {
+        http_response_code(304);
+        exit;
+    }
+    header('Content-Type: ' . $image['contentType']);
     echo $image['body'];
     exit;
 }
@@ -272,21 +309,26 @@ function respondPosterPlaceholder(string $body, ?string $locale): never
 }
 
 /**
- * @return array{body: string, contentType: string}|null
+ * @return array{body: string, contentType: string, etag: ?string, notModified?: bool}|null
  */
-function fetchJellyfinImage(string $url, #[\SensitiveParameter] string $token, bool $verifySsl): ?array
+function fetchJellyfinImage(string $url, #[\SensitiveParameter] string $token, bool $verifySsl, string $ifNoneMatch = ''): ?array
 {
     $handle = curl_init($url);
     if ($handle === false) {
         return null;
     }
 
+    $requestHeaders = [
+        'Authorization: MediaBrowser Token="' . $token . '"',
+    ];
+    if ($ifNoneMatch !== '' && strlen($ifNoneMatch) <= 256 && preg_match('/[\r\n]/', $ifNoneMatch) !== 1) {
+        $requestHeaders[] = 'If-None-Match: ' . $ifNoneMatch;
+    }
+
     curl_setopt_array($handle, [
         CURLOPT_RETURNTRANSFER => true,
         CURLOPT_HEADER => true,
-        CURLOPT_HTTPHEADER => [
-            'Authorization: MediaBrowser Token="' . $token . '"',
-        ],
+        CURLOPT_HTTPHEADER => $requestHeaders,
         CURLOPT_CONNECTTIMEOUT => 3,
         CURLOPT_TIMEOUT => 10,
         CURLOPT_SSL_VERIFYPEER => $verifySsl,
@@ -306,6 +348,21 @@ function fetchJellyfinImage(string $url, #[\SensitiveParameter] string $token, b
         return null;
     }
 
+    $rawHeaders = substr((string) $response, 0, $headerSize);
+    $etag = null;
+    if (preg_match('/^ETag:\s*((?:W\/)?"[^"\r\n]{1,200}")\s*$/im', $rawHeaders, $match) === 1) {
+        $etag = $match[1];
+    }
+
+    if ($status === 304) {
+        return [
+            'body' => '',
+            'contentType' => '',
+            'etag' => $etag ?? ($ifNoneMatch !== '' ? $ifNoneMatch : null),
+            'notModified' => true,
+        ];
+    }
+
     if ($status < 200 || $status >= 300) {
         return null;
     }
@@ -319,5 +376,6 @@ function fetchJellyfinImage(string $url, #[\SensitiveParameter] string $token, b
     return [
         'body' => $body,
         'contentType' => $safeContentType,
+        'etag' => $etag,
     ];
 }

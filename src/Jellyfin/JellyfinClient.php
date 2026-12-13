@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Mk\Framework\Jellyfin;
 
+use Mk\Framework\Cache\AtomicJsonFile;
 use Mk\Framework\Config;
 use Mk\Framework\Database;
 
@@ -104,6 +105,57 @@ final class JellyfinClient implements LibraryOverviewClient
         }
         if (ThemePlaybackExclusions::canonicalItemId($server) !== $expectedServer) {
             throw new JellyfinConnectionException('different_server');
+        }
+    }
+
+    /**
+     * Short-TTL cached bound-server verification for high-fanout read-only
+     * endpoints such as the image proxy, avoiding a live /System/Info round
+     * trip before every single poster, backdrop, or user avatar request.
+     * Failures are never cached.
+     */
+    public function verifyBoundIdentityCached(int $ttlSeconds = 60, ?string $cacheDirectory = null, ?int $now = null): void
+    {
+        $expectedServer = $this->connection?->boundServerId;
+        if ($expectedServer === null) {
+            return;
+        }
+        if ($this->requester !== null && $cacheDirectory === null) {
+            $this->verifyBoundIdentity();
+
+            return;
+        }
+
+        $now ??= time();
+        $ttl = max(1, $ttlSeconds);
+        $directory = rtrim($cacheDirectory ?? (dirname(__DIR__, 2) . '/var/cache/jellyfin-identity'), '/\\');
+        $key = hash('sha256', implode("\0", [
+            $this->baseUrl,
+            hash('sha256', $this->token),
+            $this->verifySsl ? '1' : '0',
+            $expectedServer,
+            (string) ($this->connection->revision ?? 0),
+        ]));
+        $file = new AtomicJsonFile($directory . DIRECTORY_SEPARATOR . $key . '.json');
+
+        $cached = $file->read();
+        if (is_array($cached)
+            && ($cached['bound_server_id'] ?? null) === $expectedServer
+            && is_int($cached['verified_at'] ?? null)
+            && $cached['verified_at'] <= $now
+            && ($now - $cached['verified_at']) < $ttl) {
+            return;
+        }
+
+        $this->verifyBoundIdentity();
+
+        try {
+            $file->write([
+                'bound_server_id' => $expectedServer,
+                'verified_at' => $now,
+            ]);
+        } catch (\Throwable) {
+            // Identity verification succeeded even if the optional cache directory is read-only.
         }
     }
 

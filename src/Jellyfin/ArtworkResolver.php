@@ -53,9 +53,66 @@ final class ArtworkResolver
     }
 
     /** @return array<string, mixed>|null */
-    public function image(string $id, bool $series, bool $direct = false): ?array
+    public function image(string $id, bool $series, bool $direct = false, ?string $ifNoneMatch = null): ?array
     {
-        $image = $this->jellyfinImage($id, $series, $direct);
+        $etagHeader = $ifNoneMatch !== null ? trim($ifNoneMatch) : '';
+        if ($etagHeader !== '') {
+            $meta = $this->imageMeta($id, $series, $direct);
+            if ($meta !== null) {
+                $sha256 = (string) ($meta['sha256'] ?? '');
+                if ($sha256 !== '' && self::etagMatches($etagHeader, '"' . $sha256 . '"')) {
+                    return [
+                        'not_modified' => true,
+                        'etag' => '"' . $sha256 . '"',
+                        'sha256' => $sha256,
+                        'content_type' => (string) ($meta['content_type'] ?? ''),
+                    ];
+                }
+            }
+        }
+
+        return $this->resolveImage($id, $series, $direct, false);
+    }
+
+    /**
+     * Resolve poster metadata (sha256, content_type) without loading any
+     * MEDIUMBLOB body column from the database.
+     *
+     * @return array<string, mixed>|null
+     */
+    public function imageMeta(string $id, bool $series, bool $direct = false): ?array
+    {
+        return $this->resolveImage($id, $series, $direct, true);
+    }
+
+    public static function etagMatches(string $ifNoneMatch, string $etag): bool
+    {
+        $header = trim($ifNoneMatch);
+        if ($header === '' || $etag === '') {
+            return false;
+        }
+        if ($header === '*') {
+            return true;
+        }
+        $normalizedTarget = str_starts_with($etag, 'W/') ? substr($etag, 2) : $etag;
+        foreach (explode(',', $header) as $candidate) {
+            $candidate = trim($candidate);
+            if ($candidate === '') {
+                continue;
+            }
+            $normalizedCandidate = str_starts_with($candidate, 'W/') ? substr($candidate, 2) : $candidate;
+            if ($normalizedCandidate === $normalizedTarget) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    /** @return array<string, mixed>|null */
+    private function resolveImage(string $id, bool $series, bool $direct, bool $metaOnly): ?array
+    {
+        $image = $this->resolveJellyfinImage($id, $series, $direct, $metaOnly);
         if ($image !== null || $direct || $this->blocked()) {
             return $image;
         }
@@ -73,7 +130,8 @@ final class ArtworkResolver
                 || (int) ($this->artwork->poster($target)['suppressed'] ?? 0) !== 0))) {
             return null;
         }
-        $image = $this->artwork->externalImage($id);
+        $readExternal = $metaOnly ? $this->artwork->externalImageMeta(...) : $this->artwork->externalImage(...);
+        $image = $readExternal($id);
         if ($image !== null || $series) {
             return $image;
         }
@@ -81,7 +139,7 @@ final class ArtworkResolver
         $members = $this->movies->historyMembers($id);
         sort($members, SORT_STRING);
         foreach (array_unique([$target ?? $id, ...$members]) as $member) {
-            $image = $this->artwork->externalImage($member);
+            $image = $readExternal($member);
             if ($image !== null) {
                 return $image;
             }
@@ -132,15 +190,22 @@ final class ArtworkResolver
     /** @return array<string, mixed>|null */
     public function jellyfinImage(string $id, bool $series, bool $direct = false): ?array
     {
+        return $this->resolveJellyfinImage($id, $series, $direct, false);
+    }
+
+    /** @return array<string, mixed>|null */
+    private function resolveJellyfinImage(string $id, bool $series, bool $direct, bool $metaOnly): ?array
+    {
         if ($this->blocked()) {
             return null;
         }
+        $readImage = $metaOnly ? $this->artwork->imageMeta(...) : $this->artwork->image(...);
         if ($direct) {
-            return $this->artwork->image($id);
+            return $readImage($id);
         }
         $item = $this->artwork->item($id);
         if ($item !== null && $item['evidence'] === 'manual' && is_string($item['poster_id'])) {
-            $selected = $this->artwork->image($item['poster_id']);
+            $selected = $readImage($item['poster_id']);
             if ($selected !== null) {
                 return $selected;
             }
@@ -150,19 +215,19 @@ final class ArtworkResolver
             return null;
         }
         if ($series) {
-            return $this->artwork->image($target);
+            return $readImage($target);
         }
         if ((int) ($this->artwork->poster($target)['suppressed'] ?? 0) !== 0) {
             return null;
         }
         $canonical = $this->artwork->item($target);
         if ($canonical !== null && $canonical['evidence'] === 'manual' && is_string($canonical['poster_id'])) {
-            $selected = $this->artwork->image($canonical['poster_id']);
+            $selected = $readImage($canonical['poster_id']);
             if ($selected !== null) {
                 return $selected;
             }
         }
-        $current = $this->artwork->image($target);
+        $current = $readImage($target);
         if ($current !== null) {
             return $current;
         }
@@ -171,14 +236,14 @@ final class ArtworkResolver
         foreach ($members as $member) {
             $overlay = $this->artwork->item($member);
             if ($overlay !== null && $overlay['evidence'] === 'manual' && is_string($overlay['poster_id'])) {
-                $selected = $this->artwork->image($overlay['poster_id']);
+                $selected = $readImage($overlay['poster_id']);
                 if ($selected !== null) {
                     return $selected;
                 }
             }
         }
         foreach (array_unique([$id, ...$members]) as $member) {
-            $image = $this->artwork->image($member);
+            $image = $readImage($member);
             if ($image !== null) {
                 return $image;
             }
