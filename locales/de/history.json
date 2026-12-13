@@ -1138,5 +1138,89 @@
       "status": "draft",
       "text": "{percent} % der Laufzeit erreicht",
       "source": "sha256:49a44b4e90ad0df52b649411e7e0ca7f3d807b4ff92378d50c782b7bb8cdc644"
+  },
+  {
+      "key": "history.custom_range",
+      "status": "draft",
+      "source": "sha256:e1084eac11774659dd369a52603e9d1502f350fff74ce0f90816854f70aef822",
+      "text": "Eigener Zeitraum"
+  },
+  {
+      "key": "history.date_from",
+      "status": "draft",
+      "source": "sha256:6277f7a661a85e59581bb37ed96044497edb90b0575e933a6232383e72c98db5",
+      "text": "Von"
+  },
+  {
+      "key": "history.date_through",
+      "status": "draft",
+      "source": "sha256:a4a184f6a394f5477ab99b0e35944e47642131d208274a96486d4c293d24f7db",
+      "text": "Bis"
+  },
+  {
+      "key": "history.show_details",
+      "status": "draft",
+      "source": "sha256:14d86bf976f28b0ec3f3a61a059ed8ee9604e068e636a0730b24d005c81b3e0f",
+      "text": "Wiedergabedetails anzeigen"
+  },
+  {
+      "key": "history.hide_details",
+      "status": "draft",
+      "source": "sha256:38401326ea3e986cfc15e685e4ad8545f717bda288383ef95356cb99ee8bf26f",
+      "text": "Wiedergabedetails ausblenden"
+  },
+  {
+      "key": "history.detail_session",
+      "status": "draft",
+      "source": "sha256:e47e6872553878ebfd32ddd474231c28b95f3eaa12f4394fed9d1dd7319d433e",
+      "text": "Sitzung"
+  },
+  {
+      "key": "history.detail_runtime",
+      "status": "draft",
+      "source": "sha256:fbfefdba0f23c704223ce9e80d0ba98c905702522bb73225a0477c29b5662747",
+      "text": "Laufzeit"
+  },
+  {
+      "key": "history.detail_container",
+      "status": "draft",
+      "source": "sha256:349d4bd3f161ad96d32235adc944b4ccee15a3603c709e81db89ac19ea9ba8ac",
+      "text": "Container"
+  },
+  {
+      "key": "history.detail_reasons",
+      "status": "draft",
+      "source": "sha256:0a7ba48debcdd4545456c398e364bd42d32c78b02f0958a7bd9a5d2749e6d4e6",
+      "text": "Transkodierungsgründe"
+  },
+  {
+      "key": "history.filter_by_user",
+      "status": "draft",
+      "source": "sha256:b940576794f0327b14b90ee4278d7bbbc6be9601ebd7230a937d07b65f221053",
+      "text": "Verlauf nach {user} filtern"
+  },
+  {
+      "key": "history.filter_by_library",
+      "status": "draft",
+      "source": "sha256:4e795efcc8a994ec315fdc660733927aafbc64034f3607bef5a18e34531f42da",
+      "text": "Verlauf nach Bibliothek {library} filtern"
+  },
+  {
+      "key": "history.filter_by_title",
+      "status": "draft",
+      "source": "sha256:c2e7465bbe836118b678772e76675589b932bc28e50d3fe7d337438b6a988df4",
+      "text": "Verlauf nach {title} filtern"
+  },
+  {
+      "key": "history.filter_by_client",
+      "status": "draft",
+      "source": "sha256:ed219faf93476084e92832a0c6954d77b366a57612909c2c2e5d881c60454a61",
+      "text": "Verlauf nach Client {client} filtern"
+  },
+  {
+      "key": "history.open_in_jellyfin",
+      "status": "draft",
+      "source": "sha256:2ca9c7e1c28ae8449bbd3d550b7005d421288e7ab5928d3bb7e0a2ca1946f63a",
+      "text": "In Jellyfin öffnen"
   }
 ]

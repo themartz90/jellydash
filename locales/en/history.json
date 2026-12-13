@@ -1135,5 +1135,97 @@
     "key": "history.import_preview",
     "params": {},
     "text": "Preview import"
+  },
+  {
+    "key": "history.custom_range",
+    "params": {},
+    "text": "Custom range",
+    "note": "Dropdown option in History filters that reveals From and Through date pickers."
+  },
+  {
+    "key": "history.date_from",
+    "params": {},
+    "text": "From",
+    "note": "Start date label for the History custom date range picker."
+  },
+  {
+    "key": "history.date_through",
+    "params": {},
+    "text": "Through",
+    "note": "Inclusive end date label for the History custom date range picker."
+  },
+  {
+    "key": "history.show_details",
+    "params": {},
+    "text": "Show playback details",
+    "note": "Accessible button label to expand a History row's diagnostic details."
+  },
+  {
+    "key": "history.hide_details",
+    "params": {},
+    "text": "Hide playback details",
+    "note": "Accessible button label to collapse a History row's diagnostic details."
+  },
+  {
+    "key": "history.detail_session",
+    "params": {},
+    "text": "Session",
+    "note": "Label for the start and end clock time inside an expanded History row."
+  },
+  {
+    "key": "history.detail_runtime",
+    "params": {},
+    "text": "Runtime",
+    "note": "Label for the item's full runtime inside an expanded History row."
+  },
+  {
+    "key": "history.detail_container",
+    "params": {},
+    "text": "Container",
+    "note": "Label for the source and output container format inside an expanded History row."
+  },
+  {
+    "key": "history.detail_reasons",
+    "params": {},
+    "text": "Transcode reasons",
+    "note": "Heading above transcode reasons inside an expanded History row."
+  },
+  {
+    "key": "history.filter_by_user",
+    "params": {
+      "user": "text"
+    },
+    "text": "Filter History by {user}",
+    "note": "Tooltip and accessible label on a clickable viewer name in History."
+  },
+  {
+    "key": "history.filter_by_library",
+    "params": {
+      "library": "text"
+    },
+    "text": "Filter History by library {library}",
+    "note": "Tooltip and accessible label on a clickable library pill in History."
+  },
+  {
+    "key": "history.filter_by_title",
+    "params": {
+      "title": "text"
+    },
+    "text": "Filter History by {title}",
+    "note": "Tooltip and accessible label on a clickable media title in History."
+  },
+  {
+    "key": "history.filter_by_client",
+    "params": {
+      "client": "text"
+    },
+    "text": "Filter History by client {client}",
+    "note": "Tooltip and accessible label on a clickable client name in History."
+  },
+  {
+    "key": "history.open_in_jellyfin",
+    "params": {},
+    "text": "Open in Jellyfin",
+    "note": "External link button inside an expanded History row."
   }
 ]

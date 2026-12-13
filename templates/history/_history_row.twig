@@ -6,28 +6,56 @@
 {% set method = play.itemType is defined ? t(play.isTranscode ? 'playback.transcoding' : 'history.direct_short') : play.methodLabel %}
 {% set watched = play.watchSeconds is defined ? (play.watchEstimated ? t('history.duration_estimated', {duration: locale_duration(play.watchSeconds)}) : locale_duration(play.watchSeconds)) : play.watchedLabel %}
 {% set finished = play.positionFinished is defined ? (play.positionFinished ? t('history.position_threshold', {percent: play.completionThreshold|default(90)}) : t('history.marked_complete')) : play.finishedLabel|default(t('history.marked_complete')) %}
-<article class="history-row">
+{% set filter_urls = play.filterUrls|default({}) %}
+{% set has_details = play.details is defined and play.detailId is defined %}
+<article class="history-row{{ has_details ? ' is-expandable' : '' }}"{% if has_details %} data-history-row{% endif %}>
     <div class="history-time">{{ play.time }}</div>
     <div class="history-user">
         {% include "_avatar.twig" with { initials: play.initials, bg: play.avatarBg, url: play.avatarUrl } only %}
-        <strong>{{ user }}</strong>
+        {% if filter_urls.user|default('') %}
+            <strong><a class="history-filter-link" href="{{ filter_urls.user }}" title="{{ t('history.filter_by_user', {user: user}) }}">{{ user }}</a></strong>
+        {% else %}
+            <strong>{{ user }}</strong>
+        {% endif %}
     </div>
     <div class="history-item">
         <span class="history-poster" style="background-image: {{ play.poster }}"></span>
         <span class="history-item-copy">
-            <strong>{{ title }}</strong>
+            {% if filter_urls.title|default('') %}
+                <strong><a class="history-filter-link" href="{{ filter_urls.title }}" title="{{ t('history.filter_by_title', {title: title}) }}">{{ title }}</a></strong>
+            {% else %}
+                <strong>{{ title }}</strong>
+            {% endif %}
             <span class="history-item-meta">
                 <small>{{ item_detail }}</small>
-                {% if play.library %}<span class="history-library-pill" title="{{ play.library }}">{{ play.library }}</span>{% endif %}
+                {% if play.library %}
+                    {% if filter_urls.library|default('') %}
+                        <a class="history-library-pill history-library-link" href="{{ filter_urls.library }}" title="{{ t('history.filter_by_library', {library: play.library}) }}">{{ play.library }}</a>
+                    {% else %}
+                        <span class="history-library-pill" title="{{ play.library }}">{{ play.library }}</span>
+                    {% endif %}
+                {% endif %}
             </span>
         </span>
     </div>
     <div class="history-method">{% include "_badge.twig" with { item: play|merge({methodLabel: method}) } %}</div>
-    <div class="history-mono history-client">{{ play.client }}</div>
+    <div class="history-mono history-client">
+        {% if filter_urls.client|default('') %}
+            <a class="history-filter-link" href="{{ filter_urls.client }}" title="{{ t('history.filter_by_client', {client: play.client}) }}">{{ play.client }}</a>
+        {% else %}
+            {{ play.client }}
+        {% endif %}
+    </div>
     <div class="history-mono is-muted history-device">{{ play.device }}</div>
     {% if play.client or play.device %}
         <div class="history-device-summary">
-            {% if play.client %}<span>{{ play.client }}</span>{% endif %}
+            {% if play.client %}
+                {% if filter_urls.client|default('') %}
+                    <a class="history-filter-link" href="{{ filter_urls.client }}" title="{{ t('history.filter_by_client', {client: play.client}) }}">{{ play.client }}</a>
+                {% else %}
+                    <span>{{ play.client }}</span>
+                {% endif %}
+            {% endif %}
             {% if play.client and play.device and play.device != play.client %}<span aria-hidden="true">·</span>{% endif %}
             {% if play.device and play.device != play.client %}<span>{{ play.device }}</span>{% endif %}
         </div>
@@ -41,4 +69,70 @@
             <small class="history-position-label">{{ t('history.position_unavailable') }}</small>
         {% endif %}
     </div>
+    {% if has_details %}
+        <div class="history-row-toggle-cell">
+            <button type="button" class="history-row-toggle" data-history-row-toggle aria-expanded="false" aria-controls="{{ play.detailId }}" aria-label="{{ t('history.show_details') }}">
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6l6 -6"></path></svg>
+            </button>
+        </div>
+        {% set d = play.details %}
+        <div class="history-row-details" id="{{ play.detailId }}" data-history-row-details hidden>
+            <div class="history-detail-grid">
+                <div class="history-detail-item">
+                    <span class="history-detail-label">{{ t('history.detail_session') }}</span>
+                    <strong class="history-detail-value">{{ d.startedTime }}{% if d.endedTime %} - {{ d.endedTime }}{% endif %}</strong>
+                </div>
+                <div class="history-detail-item">
+                    <span class="history-detail-label">{{ t('history.viewing_time') }}</span>
+                    <strong class="history-detail-value">{{ watched }}{% if d.runtimeSeconds|default(0) > 0 %} / {{ locale_duration(d.runtimeSeconds) }}{% endif %}</strong>
+                </div>
+                {% if d.methodDetail|default('') %}
+                    <div class="history-detail-item">
+                        <span class="history-detail-label">{{ t('history.method') }}</span>
+                        <strong class="history-detail-value">{{ d.methodDetail }}</strong>
+                    </div>
+                {% endif %}
+                {% if d.videoPath|default('') %}
+                    <div class="history-detail-item">
+                        <span class="history-detail-label">{{ t('playback.video') }}</span>
+                        <strong class="history-detail-value">{{ d.videoPath }}</strong>
+                    </div>
+                {% endif %}
+                {% if d.audioPath|default('') %}
+                    <div class="history-detail-item">
+                        <span class="history-detail-label">{{ t('playback.audio') }}</span>
+                        <strong class="history-detail-value">{{ d.audioPath }}</strong>
+                    </div>
+                {% endif %}
+                {% if d.containerPath|default('') %}
+                    <div class="history-detail-item">
+                        <span class="history-detail-label">{{ t('history.detail_container') }}</span>
+                        <strong class="history-detail-value">{{ d.containerPath }}</strong>
+                    </div>
+                {% endif %}
+                {% if play.client or play.device %}
+                    <div class="history-detail-item is-wide">
+                        <span class="history-detail-label">{{ t('history.client') }} / {{ t('history.device') }}</span>
+                        <strong class="history-detail-value">{{ play.client }}{% if play.client and play.device and play.device != play.client %} · {{ play.device }}{% elseif not play.client %}{{ play.device }}{% endif %}</strong>
+                    </div>
+                {% endif %}
+            </div>
+            {% if d.transcodeReasons|default([]) is not empty %}
+                <div class="history-detail-reasons">
+                    <span class="history-detail-label">{{ t('history.detail_reasons') }}</span>
+                    <div class="history-detail-reason-list">
+                        {% for reason in d.transcodeReasons %}<span class="stream-diagnostics-reason"><i></i>{{ reason }}</span>{% endfor %}
+                    </div>
+                </div>
+            {% endif %}
+            {% if d.jellyfinUrl|default('') %}
+                <div class="history-detail-actions">
+                    <a class="history-detail-external" href="{{ d.jellyfinUrl }}" target="_blank" rel="noopener noreferrer">
+                        <span>{{ t('history.open_in_jellyfin') }}</span>
+                        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 6H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6M11 13l9-9M15 4h5v5"></path></svg>
+                    </a>
+                </div>
+            {% endif %}
+        </div>
+    {% endif %}
 </article>

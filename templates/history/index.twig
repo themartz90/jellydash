@@ -5,29 +5,35 @@
     <div class="header-copy">
         <h1>{{ t('history.title') }}</h1>
         <p data-history-summary>{{ summary.shown > 0 ? t('history.shown_range', {from: summary.from, to: summary.to, total: summary.filtered_total}) : t('history.shown_zero', {total: summary.filtered_total}) }}</p>
-        {% if filters.has_media %}
-            <div class="history-media-scope">
-                <span><strong>{{ t('history.scope', {label: t(filters.media_type == 'series' ? 'history.series' : 'history.media_title'), value: filters.media_title}) }}</strong>{% if filters.media_library != '' %}<small>{{ filters.media_library }}</small>{% endif %}</span>
-                <a href="{{ filters.media_clear_url }}" aria-label="{{ t('history.clear_exact_title') }}">{{ t('history.clear') }}</a>
+        {% if filters.has_media|default(false) or filters.metadata_scopes|default([]) is not empty or filters.active_chips|default([]) is not empty %}
+            <div class="history-active-filters" data-history-active-filters>
+                {% if filters.has_media|default(false) %}
+                    <div class="history-media-scope">
+                        <span><strong>{{ t('history.scope', {label: t(filters.media_type == 'series' ? 'history.series' : 'history.media_title'), value: filters.media_title}) }}</strong>{% if filters.media_library != '' %}<small>{{ filters.media_library }}</small>{% endif %}</span>
+                        <a href="{{ filters.media_clear_url }}" aria-label="{{ t('history.clear_exact_title') }}">{{ t('history.clear') }}</a>
+                    </div>
+                {% endif %}
+                {% for scope in filters.metadata_scopes|default([]) %}
+                    <div class="history-media-scope">
+                        <span><strong>{{ t('history.scope', {label: t(scope.label_key), value: scope.values|join(', ')}) }}</strong></span>
+                        <a href="{{ scope.clear_url }}" aria-label="{{ t('history.scope_filter_remove', {filter: t(scope.label_key)}) }}">{{ t('history.clear') }}</a>
+                    </div>
+                {% endfor %}
+                {% for chip in filters.active_chips|default([]) %}
+                    <div class="history-media-scope history-filter-chip" data-filter-chip="{{ chip.key }}">
+                        <span><strong>{{ t('history.scope', {label: t(chip.label_key), value: chip.value}) }}</strong></span>
+                        <a href="{{ chip.clear_url }}" aria-label="{{ t('history.scope_filter_remove', {filter: t(chip.label_key)}) }}">&times;</a>
+                    </div>
+                {% endfor %}
             </div>
         {% endif %}
-        <div class="history-metadata-scopes">
-            {% for scope in filters.metadata_scopes %}
-                <div class="history-media-scope">
-                    <span><strong>{{ t('history.scope', {label: t(scope.label_key), value: scope.values|join(', ')}) }}</strong></span>
-                    <a href="{{ scope.clear_url }}" aria-label="{{ t('history.scope_filter_remove', {filter: t(scope.label_key)}) }}">{{ t('history.clear') }}</a>
-                </div>
-            {% endfor %}
-        </div>
     </div>
     <form class="filter-bar" method="get" action="/history" data-history-filter-form>
         {% if jellyfin_server_id|default('') %}<input type="hidden" name="server" value="{{ jellyfin_server_id }}">{% endif %}
         {% include 'history/_metadata_fields.twig' %}
-        {% if filters.is_exact %}
-            <input type="hidden" name="start" value="{{ filters.start }}">
-            <input type="hidden" name="end" value="{{ filters.end }}">
-        {% endif %}
-        {% if filters.has_media %}
+        <input type="hidden" name="start" value="{{ filters.start }}" data-history-start-hidden>
+        <input type="hidden" name="end" value="{{ filters.end }}" data-history-end-hidden>
+        {% if filters.has_media|default(false) %}
             <input type="hidden" name="media_type" value="{{ filters.media_type }}">
             <input type="hidden" name="media_id" value="{{ filters.media_id }}">
             <input type="hidden" name="media_item_type" value="{{ filters.media_item_type }}">
@@ -76,12 +82,22 @@
                 <option value="direct-stream" {{ filters.method == 'direct-stream' ? 'selected' : '' }}>{{ t('history.direct_stream') }}</option>
                 <option value="transcode" {{ filters.method == 'transcode' ? 'selected' : '' }}>{{ t('history.transcode') }}</option>
             </select>
-            <select name="range" aria-label="{{ t('history.range') }}">
-                {% if filters.is_exact %}<option value="custom" selected>{{ filters.period_label }}</option>{% endif %}
-                <option value="7" {{ not filters.is_exact and filters.range == '7' ? 'selected' : '' }}>{{ t('history.last_7_days') }}</option>
-                <option value="30" {{ not filters.is_exact and filters.range == '30' ? 'selected' : '' }}>{{ t('history.last_30_days') }}</option>
-                <option value="all" {{ not filters.is_exact and filters.range == 'all' ? 'selected' : '' }}>{{ t('history.all_time') }}</option>
+            <select name="range" aria-label="{{ t('history.range') }}" data-history-range>
+                <option value="7" {{ not filters.is_exact|default(false) and filters.range == '7' ? 'selected' : '' }}>{{ t('history.last_7_days') }}</option>
+                <option value="30" {{ not filters.is_exact|default(false) and filters.range == '30' ? 'selected' : '' }}>{{ t('history.last_30_days') }}</option>
+                <option value="all" {{ not filters.is_exact|default(false) and filters.range == 'all' ? 'selected' : '' }}>{{ t('history.all_time') }}</option>
+                <option value="custom" {{ filters.is_exact|default(false) ? 'selected' : '' }}>{{ filters.is_exact|default(false) ? filters.period_label : t('history.custom_range') }}</option>
             </select>
+            <div class="history-custom-dates" data-history-custom-dates {{ filters.is_exact|default(false) ? '' : 'hidden' }}>
+                <label class="history-date-field" for="history-date-from">
+                    <span>{{ t('history.date_from') }}</span>
+                    <input id="history-date-from" type="date" value="{{ filters.start|default('') }}" data-history-date-from>
+                </label>
+                <label class="history-date-field" for="history-date-through">
+                    <span>{{ t('history.date_through') }}</span>
+                    <input id="history-date-through" type="date" value="{{ filters.end_inclusive|default('') }}" data-history-date-through>
+                </label>
+            </div>
             <div class="filter-bar-actions">
                 <button type="submit" class="filter-submit">{{ t('history.apply') }}</button>
                 {% if filters.search or filters.user or filters.library or filters.client or filters.method or filters.is_exact or filters.has_media or filters.metadata_scopes %}
@@ -125,7 +141,7 @@
 {% endblock %}
 
 {% block browser_i18n %}
-    {% include "_i18n_bootstrap.twig" with {i18n_keys: shell_i18n_keys} only %}
+    {% include "_i18n_bootstrap.twig" with {i18n_keys: shell_i18n_keys|merge(['history.show_details', 'history.hide_details'])} only %}
 {% endblock %}
 
 {% block page_scripts %}

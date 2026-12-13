@@ -9,6 +9,8 @@ use Mk\Framework\I18n\LocalizedImageUrl;
 use Mk\Framework\Jellyfin\CompletionThreshold;
 use Mk\Framework\Jellyfin\HistoryFilters;
 use Mk\Framework\Jellyfin\JellyfinConnectionException;
+use Mk\Framework\Jellyfin\JellyfinLinks;
+use Mk\Framework\Jellyfin\JellyfinRuntime;
 use Mk\Framework\Jellyfin\JellyfinUserAvatars;
 use Mk\Framework\Jellyfin\PlaybackReportingParser;
 use Mk\Framework\Jellyfin\PlaybackStatisticsService;
@@ -19,6 +21,9 @@ use Mk\Framework\Main;
 final class HistoryController extends Controller
 {
     private ?JellyfinReadWeb $server = null;
+    private ?string $jellyfinBrowserBaseUrl = null;
+    private ?string $jellyfinBoundServerId = null;
+    private bool $jellyfinLinkResolved = false;
 
     public function handle(): void
     {
@@ -64,7 +69,7 @@ final class HistoryController extends Controller
                 'title_key' => 'history.title',
                 'page' => 'history',
             ]),
-            'groups' => $this->groups($rows),
+            'groups' => $this->groups($rows, $filters),
             'summary' => $summary,
             'pager' => $this->pager($page, $pages, $filters),
             'users' => $repository->users(),
@@ -81,6 +86,7 @@ final class HistoryController extends Controller
                 'period_label' => $this->periodLabel($filters),
                 'start' => $filters->start?->format('Y-m-d') ?? '',
                 'end' => $filters->end?->format('Y-m-d') ?? '',
+                'end_inclusive' => $filters->end?->modify('-1 day')->format('Y-m-d') ?? '',
                 'has_media' => $filters->hasMediaScope(),
                 'media_type' => $filters->mediaType,
                 'media_id' => $filters->mediaId,
@@ -89,6 +95,7 @@ final class HistoryController extends Controller
                 'media_library' => $filters->mediaLibrary,
                 'media_clear_url' => $this->mediaClearUrl($filters),
                 'metadata_scopes' => $this->metadataScopes($filters),
+                'active_chips' => $this->activeChips($filters),
             ],
         ] + $this->server->viewData($this->view->translator(), '/history'));
     }
@@ -168,6 +175,98 @@ final class HistoryController extends Controller
         return $scopes;
     }
 
+    /** @return list<array{key: string, label_key: string, value: string, clear_url: string}> */
+    private function activeChips(HistoryFilters $filters): array
+    {
+        $chips = [];
+        $translator = $this->view->translator();
+
+        if ($filters->search !== '') {
+            $query = $filters->queryParameters();
+            unset($query['search']);
+            $chips[] = [
+                'key' => 'search',
+                'label_key' => 'history.search',
+                'value' => $filters->search,
+                'clear_url' => $this->queryUrl($query),
+            ];
+        }
+        if ($filters->user !== '') {
+            $query = $filters->queryParameters();
+            unset($query['user']);
+            $chips[] = [
+                'key' => 'user',
+                'label_key' => 'history.user',
+                'value' => $filters->user,
+                'clear_url' => $this->queryUrl($query),
+            ];
+        }
+        if ($filters->library !== '') {
+            $query = $filters->queryParameters();
+            unset($query['library']);
+            $chips[] = [
+                'key' => 'library',
+                'label_key' => 'history.library',
+                'value' => $filters->library,
+                'clear_url' => $this->queryUrl($query),
+            ];
+        }
+        if ($filters->client !== '') {
+            $query = $filters->queryParameters();
+            unset($query['client']);
+            $chips[] = [
+                'key' => 'client',
+                'label_key' => 'history.client',
+                'value' => $filters->client === 'Unknown client' ? $translator->text('playback.unknown_client') : $filters->client,
+                'clear_url' => $this->queryUrl($query),
+            ];
+        }
+        if ($filters->method !== '') {
+            $query = $filters->queryParameters();
+            unset($query['method']);
+            $methodKey = match ($filters->method) {
+                'direct' => 'history.direct',
+                'direct-play' => 'history.direct_play',
+                'direct-stream' => 'history.direct_stream',
+                'transcode' => 'history.transcode',
+                default => 'history.method',
+            };
+            $chips[] = [
+                'key' => 'method',
+                'label_key' => 'history.method',
+                'value' => $translator->text($methodKey),
+                'clear_url' => $this->queryUrl($query),
+            ];
+        }
+        if ($filters->hasExactPeriod()) {
+            $query = $filters->queryParameters();
+            unset($query['range'], $query['start'], $query['end']);
+            $chips[] = [
+                'key' => 'range',
+                'label_key' => 'history.range',
+                'value' => $this->periodLabel($filters),
+                'clear_url' => $this->queryUrl($query),
+            ];
+        } elseif ($filters->range !== '30') {
+            $query = $filters->queryParameters();
+            unset($query['range']);
+            $chips[] = [
+                'key' => 'range',
+                'label_key' => 'history.range',
+                'value' => $translator->text($filters->range === '7' ? 'history.last_7_days' : 'history.all_time'),
+                'clear_url' => $this->queryUrl($query),
+            ];
+        }
+
+        return $chips;
+    }
+
+    /** @param array<string, string|list<string>> $query */
+    private function queryUrl(array $query): string
+    {
+        return $this->sourcePath('/history' . ($query === [] ? '' : '?' . http_build_query($query)));
+    }
+
     private function periodLabel(HistoryFilters $filters): string
     {
         if (!$filters->hasExactPeriod()) {
@@ -205,7 +304,7 @@ final class HistoryController extends Controller
      * @param array<int, \Dibi\Row> $rows
      * @return array<int, array<string, mixed>>
      */
-    private function groups(array $rows): array
+    private function groups(array $rows, ?HistoryFilters $filters = null): array
     {
         $avatars = new JellyfinUserAvatars($this->server?->source);
         $groups = [];
@@ -239,7 +338,7 @@ final class HistoryController extends Controller
                 ];
             }
 
-            $play = $this->rowView($row, $startedAt, $avatars);
+            $play = $this->rowView($row, $startedAt, $avatars, $filters);
             $play['poster'] = LocalizedImageUrl::pinBackground($play['poster'], $this->view->translator()->locale);
             $groups[$dayKey]['watch_sec'] += (int) ($watchDuration ?? $row['watched_sec']);
             $groups[$dayKey]['estimated'] = $groups[$dayKey]['estimated'] || $watchDuration === null;
@@ -260,12 +359,13 @@ final class HistoryController extends Controller
     /**
      * @return array<string, mixed>
      */
-    private function rowView(\Dibi\Row $row, \DateTimeImmutable $startedAt, JellyfinUserAvatars $avatars): array
+    private function rowView(\Dibi\Row $row, \DateTimeImmutable $startedAt, JellyfinUserAvatars $avatars, ?HistoryFilters $filters = null): array
     {
+        $rowData = $row->toArray();
         $itemType = (string) $row['item_type'];
         $isTranscode = (string) $row['play_method'] === 'Transcode';
         $watchedSec = (int) $row['watched_sec'];
-        $watchDuration = $row->toArray()['watch_duration_sec'] ?? null;
+        $watchDuration = $rowData['watch_duration_sec'] ?? null;
         $viewingSec = (int) ($watchDuration ?? $watchedSec);
         $runtimeSec = (int) $row['runtime_sec'];
         $completion = $runtimeSec > 0 ? min(100, (int) round(($watchedSec / $runtimeSec) * 100)) : 0;
@@ -279,29 +379,40 @@ final class HistoryController extends Controller
             $itemName = 'Unknown title';
         }
         $user = (string) ($row['user_name'] ?? '');
-        if (trim($user) === '') {
+        $userMissing = trim($user) === '';
+        if ($userMissing) {
             $user = 'Unknown user';
         }
         $userId = (string) ($row['user_id'] ?? '');
         $library = trim((string) ($row['library'] ?? ''));
+        $client = (string) ($row['client'] ?? '');
+        $device = (string) ($row['device'] ?? '');
+        $resolvedItemId = (string) ($rowData['resolved_item_id'] ?? $rowData['item_id'] ?? '');
+        $title = $itemType === 'Episode' && $seriesName !== '' ? $seriesName : $itemName;
+        $titleMissing = $itemNameMissing && !($itemType === 'Episode' && $seriesName !== '');
+        $rowId = isset($rowData['id']) && is_numeric($rowData['id']) ? (int) $rowData['id'] : 0;
+        $detailId = 'history-detail-' . ($rowId > 0
+            ? (string) $rowId
+            : substr(hash('sha256', implode("\0", [$startedAt->format('c'), $resolvedItemId, $user, $client, $device])), 0, 10));
 
         return [
+            'detailId' => $detailId,
             'time' => $startedAt->format('H:i'),
             'user' => $user,
             'initials' => $this->initials($user),
             'avatarBg' => $this->avatarBg($userId !== '' ? $userId : $user),
             'avatarUrl' => $avatars->url($userId) ?? '',
-            'title' => $itemType === 'Episode' && $seriesName !== '' ? $seriesName : $itemName,
-            'titleMissing' => $itemNameMissing && !($itemType === 'Episode' && $seriesName !== ''),
-            'userMissing' => trim((string) ($row['user_name'] ?? '')) === '',
+            'title' => $title,
+            'titleMissing' => $titleMissing,
+            'userMissing' => $userMissing,
             'itemType' => $itemType,
             'sub' => $this->itemDetail($itemType, (string) ($row['season_ep'] ?? ''), $itemNameMissing ? '' : $itemName),
             'library' => $library,
             'methodLabel' => $isTranscode ? 'Transcoding' : 'Direct',
             'isTranscode' => $isTranscode,
             'isDirect' => !$isTranscode,
-            'client' => (string) ($row['client'] ?? ''),
-            'device' => (string) ($row['device'] ?? ''),
+            'client' => $client,
+            'device' => $device,
             'watchedLabel' => $this->durationLabel($viewingSec) . ($watchDuration === null ? ' estimated' : ''),
             'watchSeconds' => $viewingSec,
             'watchEstimated' => $watchDuration === null,
@@ -311,8 +422,193 @@ final class HistoryController extends Controller
             'finishedLabel' => $positionFinished ? 'Reached ' . $completionThreshold . '% of runtime' : 'Marked complete',
             'positionFinished' => $positionFinished,
             'finished' => (bool) $row['is_finished'] || $positionFinished,
-            'poster' => $this->poster((string) ($row['resolved_item_id'] ?? $row['item_id']), $itemType),
+            'poster' => $this->poster($resolvedItemId, $itemType),
+            'filterUrls' => $this->rowFilterUrls(
+                $filters,
+                $userMissing ? '' : $user,
+                $library,
+                $client,
+                $titleMissing ? '' : $title,
+                $itemType,
+                $seriesName,
+                $resolvedItemId,
+            ),
+            'details' => $this->rowDetails($rowData, $startedAt, $isTranscode, $runtimeSec, $resolvedItemId, $itemType),
         ];
+    }
+
+    /**
+     * @return array{user: string, library: string, title: string, client: string}
+     */
+    private function rowFilterUrls(
+        ?HistoryFilters $filters,
+        string $user,
+        string $library,
+        string $client,
+        string $title,
+        string $itemType,
+        string $seriesName,
+        string $itemId,
+    ): array {
+        $base = $filters?->queryParameters() ?? [];
+
+        $userUrl = '';
+        if ($user !== '') {
+            $query = $base;
+            $query['user'] = $user;
+            $userUrl = $this->queryUrl($query);
+        }
+
+        $libraryUrl = '';
+        if ($library !== '') {
+            $query = $base;
+            $query['library'] = $library;
+            $libraryUrl = $this->queryUrl($query);
+        }
+
+        $clientUrl = '';
+        if (trim($client) !== '') {
+            $query = $base;
+            $query['client'] = $client;
+            $clientUrl = $this->queryUrl($query);
+        }
+
+        $titleUrl = '';
+        if ($title !== '') {
+            $query = $base;
+            unset($query['search'], $query['media_type'], $query['media_id'], $query['media_item_type'], $query['media_title'], $query['media_library']);
+            if ($itemType === 'Episode' && $seriesName !== '' && $library !== '') {
+                $query['media_type'] = 'series';
+                $query['media_title'] = $seriesName;
+                $query['media_library'] = $library;
+            } elseif ($itemId !== '' && $itemType !== '') {
+                $query['media_type'] = 'item';
+                $query['media_id'] = $itemId;
+                $query['media_item_type'] = $itemType;
+                $query['media_title'] = $title;
+            } else {
+                $query['search'] = $title;
+            }
+            $titleUrl = $this->queryUrl($query);
+        }
+
+        return [
+            'user' => $userUrl,
+            'library' => $libraryUrl,
+            'title' => $titleUrl,
+            'client' => $clientUrl,
+        ];
+    }
+
+    /**
+     * @param array<string, mixed> $rowData
+     * @return array<string, mixed>
+     */
+    private function rowDetails(
+        array $rowData,
+        \DateTimeImmutable $startedAt,
+        bool $isTranscode,
+        int $runtimeSec,
+        string $resolvedItemId,
+        string $itemType,
+    ): array {
+        $endedTime = '';
+        $rawEnded = trim((string) ($rowData['ended_at'] ?? ''));
+        if ($rawEnded !== '') {
+            try {
+                $endedAt = new \DateTimeImmutable($rawEnded);
+                $endedTime = $endedAt->format('H:i');
+            } catch (\Throwable) {
+                $endedTime = '';
+            }
+        }
+
+        $sourceVideo = trim((string) ($rowData['source_video_codec'] ?? ''));
+        $targetVideo = trim((string) ($rowData['target_video_codec'] ?? ''));
+        $sourceAudio = trim((string) ($rowData['source_audio_codec'] ?? ''));
+        $targetAudio = trim((string) ($rowData['target_audio_codec'] ?? ''));
+        $sourceContainer = trim((string) ($rowData['source_container'] ?? ''));
+        $targetContainer = trim((string) ($rowData['target_container'] ?? ''));
+        $isVideoDirect = array_key_exists('is_video_direct', $rowData) && $rowData['is_video_direct'] !== null
+            ? (bool) $rowData['is_video_direct']
+            : !$isTranscode;
+        $isAudioDirect = array_key_exists('is_audio_direct', $rowData) && $rowData['is_audio_direct'] !== null
+            ? (bool) $rowData['is_audio_direct']
+            : true;
+
+        $videoPath = $this->mediaPath($sourceVideo, $targetVideo, $isTranscode && !$isVideoDirect);
+        $audioPath = $this->mediaPath($sourceAudio, $targetAudio, $isTranscode && !$isAudioDirect);
+        $containerPath = $this->mediaPath($sourceContainer, $targetContainer, $isTranscode);
+
+        $reasons = [];
+        $rawReasons = json_decode((string) ($rowData['transcode_reasons'] ?? ''), true);
+        if (is_array($rawReasons)) {
+            foreach ($rawReasons as $reason) {
+                if (is_string($reason) && trim($reason) !== '') {
+                    $reasons[] = trim($reason);
+                }
+            }
+        }
+
+        $methodDetail = trim((string) ($rowData['play_method_detail'] ?? ''));
+        if ($methodDetail === '') {
+            $methodDetail = match ((string) ($rowData['play_method'] ?? '')) {
+                'DirectPlay' => 'Direct Play',
+                'DirectStream' => 'Direct Stream',
+                'Transcode' => 'Transcoding',
+                default => '',
+            };
+        }
+
+        $jellyfinUrl = '';
+        if ($itemType !== 'TvChannel' && $resolvedItemId !== '') {
+            $jellyfinUrl = $this->jellyfinItemUrl($resolvedItemId);
+        }
+
+        return [
+            'startedTime' => $startedAt->format('H:i'),
+            'endedTime' => $endedTime,
+            'runtimeSeconds' => $runtimeSec,
+            'runtimeLabel' => $runtimeSec > 0 ? $this->durationLabel($runtimeSec) : '',
+            'methodDetail' => $methodDetail,
+            'videoPath' => $videoPath,
+            'audioPath' => $audioPath,
+            'containerPath' => $containerPath,
+            'transcodeReasons' => array_values(array_unique($reasons)),
+            'jellyfinUrl' => $jellyfinUrl,
+        ];
+    }
+
+    private function mediaPath(string $source, string $target, bool $showTarget): string
+    {
+        if ($showTarget && $target !== '' && strcasecmp($target, $source) !== 0) {
+            return $source !== '' ? $source . ' → ' . $target : $target;
+        }
+
+        return $source !== '' ? $source : $target;
+    }
+
+    private function jellyfinItemUrl(string $itemId): string
+    {
+        if (!$this->jellyfinLinkResolved) {
+            $this->jellyfinLinkResolved = true;
+            try {
+                $connection = $this->server?->source !== null
+                    ? $this->server->source->connection
+                    : JellyfinRuntime::connection();
+                $this->jellyfinBrowserBaseUrl = $connection->browserBaseUrl();
+                $this->jellyfinBoundServerId = $connection->boundServerId;
+            } catch (\Throwable) {
+                $this->jellyfinBrowserBaseUrl = null;
+                $this->jellyfinBoundServerId = null;
+            }
+        }
+
+        if ($this->jellyfinBrowserBaseUrl === null || $this->jellyfinBoundServerId === null) {
+            return '';
+        }
+
+        return JellyfinLinks::itemDetails($this->jellyfinBrowserBaseUrl, $itemId, $this->jellyfinBoundServerId) ?? '';
     }
 
     private function itemDetail(string $itemType, string $seasonEp, string $itemName): string
