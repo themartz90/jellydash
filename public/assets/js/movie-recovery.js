@@ -8,7 +8,7 @@
     var panel = document.querySelector('[data-movie-recovery]');
     var notice = document.querySelector('[data-movie-recovery-notice]');
     var csrf = document.querySelector('meta[name="csrf-token"]');
-    if (!csrf || !csrf.content) return;
+    if (!csrf || !csrf.content || (!panel && !notice)) return;
     var page = 1;
     var pages = 1;
     var timer = null;

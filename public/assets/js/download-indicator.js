@@ -120,7 +120,7 @@
         if (data?.configured !== true || connections.length === 0) {
             indicator.hidden = true;
             indicator.replaceChildren();
-            return;
+            return false;
         }
         const enabled = connections.filter((item) => item.enabled !== false && item.status !== 'disabled');
         const { summary, detail } = describe(data, enabled);
@@ -128,6 +128,7 @@
             && ((Number.isInteger(data.active_count) && data.active_count > 0) || (isFiniteNumber(data.speed) && data.speed > 0));
         const attention = monitoringEnabled(data) && enabled.some((item) => ['offline', 'stale'].includes(item.status));
         renderWidget(detail, data.speed, active, attention, summary);
+        return active;
     }
 
     function unavailableText(lastSuccessAt, now = Math.floor(Date.now() / 1000)) {
@@ -171,8 +172,8 @@
             state.failures = 0;
             state.lastData = data;
             state.lastSuccessAt = Math.floor(Date.now() / 1000);
-            render(data);
-            schedule(5000);
+            const isActive = render(data);
+            schedule(isActive ? 5000 : 15000);
         } catch (error) {
             if (sequence !== state.sequence || (error?.name === 'AbortError' && !timedOut)) return;
             if (error.status === 401 || error.status === 403) {

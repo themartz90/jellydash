@@ -88,6 +88,7 @@ class View
         $this->twig->addGlobal('server_label', AppSettings::get('server_label'));
         $this->twig->addGlobal('show_server_stats', AppSettings::bool('show_server_stats', true));
         $this->twig->addGlobal('show_recently_added', AppSettings::bool('show_recently_added', true));
+        $this->twig->addGlobal('history_library_upgrade_complete', self::isHistoryLibraryUpgradeComplete());
         $downloadsEnabled = Downloads\Feature::enabled();
         $this->twig->addGlobal('downloads_enabled', $downloadsEnabled);
 
@@ -139,6 +140,22 @@ class View
     public static function twigCachePath(): string
     {
         return CACHE_DIR . '/twig/' . hash('sha256', self::version() . "\0" . self::ASSET_REVISION . "\0" . Modules::templateFingerprint());
+    }
+
+    private static function isHistoryLibraryUpgradeComplete(): bool
+    {
+        $raw = AppSettings::get(Jellyfin\HistoryLibraryBackfillService::STATE_KEY);
+        if ($raw === null || $raw === '') {
+            return false;
+        }
+
+        try {
+            $decoded = json_decode($raw, true, flags: JSON_THROW_ON_ERROR);
+        } catch (\Throwable) {
+            return false;
+        }
+
+        return is_array($decoded) && ($decoded['state'] ?? null) === 'complete';
     }
 
     public static function version(): string

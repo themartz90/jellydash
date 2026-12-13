@@ -25,7 +25,7 @@
     <link rel="preload" href="/assets/fonts/barlow/Barlow-Regular.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/assets/fonts/barlow/Barlow-Bold.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/assets/css/dashboard.css?v={{ asset_revision }}">
-    {% if movie_recovery_allowed|default(false) and layout.page in ['settings', 'history', 'statistics', 'now-playing'] %}
+    {% if movie_recovery_allowed|default(false) and layout.page in ['settings', 'history', 'statistics'] %}
         <link rel="stylesheet" href="/assets/css/movie-recovery.css?v={{ asset_revision }}">
     {% endif %}
     {% for href in module_styles %}
@@ -92,7 +92,9 @@
     </main>
 </div>
 
-{% include "_history_library_upgrade_dialog.twig" %}
+{% if not history_library_upgrade_complete|default(false) %}
+    {% include "_history_library_upgrade_dialog.twig" %}
+{% endif %}
 {% include "_release_dialog.twig" %}
 {% include "_seerr_notification.twig" %}
 
@@ -101,14 +103,18 @@
     'shell.healthy', 'shell.needs_attention', 'shell.status_unknown', 'shell.status_unavailable',
     'shell.system_healthy', 'shell.system_attention', 'shell.system_unknown',
     'shell.see_version_changes', 'shell.server_session_expired', 'shell.nav_count_unavailable', 'shell.nav_count_failed',
-    'history_upgrade.preparing', 'history_upgrade.progress', 'history_upgrade.failed_title',
-    'history_upgrade.complete_title', 'history_upgrade.complete_summary', 'history_upgrade.checked',
-    'history_upgrade.complete_note', 'history_upgrade.updating_title', 'history_upgrade.updating_summary',
-    'history_upgrade.saved_note', 'history_upgrade.generic_error', 'history_upgrade.timeout_error',
-    'history_upgrade.safe_error', 'history_upgrade.forbidden_error', 'history_upgrade.csrf_error', 'history_upgrade.auth_error',
 ] %}
+{% if not history_library_upgrade_complete|default(false) %}
+    {% set shell_i18n_keys = shell_i18n_keys|merge([
+        'history_upgrade.preparing', 'history_upgrade.progress', 'history_upgrade.failed_title',
+        'history_upgrade.complete_title', 'history_upgrade.complete_summary', 'history_upgrade.checked',
+        'history_upgrade.complete_note', 'history_upgrade.updating_title', 'history_upgrade.updating_summary',
+        'history_upgrade.saved_note', 'history_upgrade.generic_error', 'history_upgrade.timeout_error',
+        'history_upgrade.safe_error', 'history_upgrade.forbidden_error', 'history_upgrade.csrf_error', 'history_upgrade.auth_error',
+    ]) %}
+{% endif %}
 {% set shell_i18n_keys = shell_i18n_keys|merge(['seerr.notification_ready', 'shell.update_check_error']) %}
-{% if movie_recovery_allowed|default(false) and layout.page in ['settings', 'history', 'statistics', 'now-playing'] %}
+{% if movie_recovery_allowed|default(false) and layout.page in ['settings', 'history', 'statistics'] %}
     {% set shell_i18n_keys = shell_i18n_keys|merge(i18n_domain_keys('movie_recovery')) %}
 {% endif %}
 {% if movie_recovery_allowed|default(false) and layout.page in ['history', 'statistics'] %}
@@ -139,8 +145,10 @@
 <script src="/assets/js/update-status.js?v={{ asset_revision }}"></script>
 <script src="/assets/js/system-status.js?v={{ asset_revision }}"></script>
 <script src="/assets/js/avatars.js?v={{ asset_revision }}"></script>
-<script src="/assets/js/history-library-upgrade.js?v={{ asset_revision }}"></script>
-{% if movie_recovery_allowed|default(false) and layout.page in ['settings', 'history', 'statistics', 'now-playing'] %}
+{% if not history_library_upgrade_complete|default(false) %}
+    <script src="/assets/js/history-library-upgrade.js?v={{ asset_revision }}"></script>
+{% endif %}
+{% if movie_recovery_allowed|default(false) and layout.page in ['settings', 'history', 'statistics'] %}
     <script src="/assets/js/movie-recovery.js?v={{ asset_revision }}"></script>
 {% endif %}
 <script src="/assets/js/release-highlights.js?v={{ asset_revision }}"></script>

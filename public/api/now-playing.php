@@ -32,7 +32,7 @@ header('Cache-Control: no-store, no-cache, must-revalidate');
 $translator = LocalePreference::apiTranslator();
 
 try {
-    $presentation = new NowPlayingPresentation($translator);
+    $summaryOnly = ($_GET['summary'] ?? '') === '1';
     $service = new NowPlayingService();
     if (array_key_exists('server', $_GET)) {
         $connection = JellyfinReadWeb::activeConnection($_GET['server']);
@@ -43,6 +43,11 @@ try {
         }
         $service = NowPlayingService::forConnection(Container::db(), $connection);
     }
+    if ($summaryOnly) {
+        echo json_encode($service->activeStreamCountPayload(), JSON_THROW_ON_ERROR);
+        return;
+    }
+    $presentation = new NowPlayingPresentation($translator);
     $payload = $service->payload();
     foreach ($payload['streams'] as &$stream) {
         $stream['display'] = $presentation->stream($stream);

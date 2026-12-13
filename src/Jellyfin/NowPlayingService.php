@@ -107,6 +107,48 @@ final class NowPlayingService
     }
 
     /**
+     * Lightweight read-only stream count for the sidebar badge on non-Now Playing
+     * pages. Skips snapshot capture, history writes, movie identity recovery,
+     * live library lookups, watch-time queries, and stream display formatting.
+     *
+     * @return array{stats: array{active_streams: int}}
+     */
+    public function activeStreamCountPayload(): array
+    {
+        $client = $this->client ?? new JellyfinClient();
+        $mapper = $this->mapper ?? self::mapperFor($client);
+        $history = null;
+        try {
+            $history = $this->history ?? new PlayHistoryRepository();
+        } catch (\Throwable $e) {
+            Log::logException($e);
+        }
+
+        $exclusions = $this->exclusions ?? $history?->exclusions() ?? new MonitoringExclusions();
+        $sessions = $exclusions->filterSessions($client->sessions());
+        if ($history !== null) {
+            try {
+                $sessions = $history->themePlaybackExclusions()->filterSessions($sessions, $client);
+            } catch (\Throwable $e) {
+                Log::logException($e);
+            }
+        }
+
+        $active = 0;
+        foreach ($sessions as $session) {
+            if ($mapper->isActivePlayback($session)) {
+                ++$active;
+            }
+        }
+
+        return [
+            'stats' => [
+                'active_streams' => $active,
+            ],
+        ];
+    }
+
+    /**
      * Fetch the current sessions and persist any active plays, without building
      * the full display payload. Used by the background poller (bin/console.php
      * history:poll) so history is recorded even when no one has the dashboard

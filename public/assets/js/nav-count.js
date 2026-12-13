@@ -61,7 +61,7 @@
 
         try {
         const serverId = document.body?.dataset?.jellyfinServerId || '';
-        const endpoint = '/api/now-playing.php' + (serverId ? '?server=' + encodeURIComponent(serverId) : '');
+        const endpoint = '/api/now-playing.php?summary=1' + (serverId ? '&server=' + encodeURIComponent(serverId) : '');
         const response = await fetch(endpoint, {
             headers: { Accept: 'application/json' },
             cache: 'no-store',
