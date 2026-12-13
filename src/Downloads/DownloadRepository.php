@@ -29,7 +29,7 @@ final class DownloadRepository
         $this->database = $database ?? Container::db();
         $this->db = $this->database->getDibi();
         $this->store = $store ?? new CredentialStore();
-        self::ensureSchemaOnce($this->database);
+        self::ensureSchema($this->database);
         $this->connections = new ConnectionRepository($this->database, $this->store);
     }
 
@@ -148,6 +148,7 @@ final class DownloadRepository
                     $database->getDibi()->query(
                         "ALTER TABLE `download_completions` MODIFY COLUMN `category` varchar(256) NOT NULL DEFAULT ''"
                     );
+                    $platform->clearMetadataCache();
                 } catch (\Dibi\Exception $e) {
                     if (self::completionCategoryLength($database) < 256) {
                         throw $e;
@@ -159,6 +160,7 @@ final class DownloadRepository
                     $database->getDibi()->query(
                         'ALTER TABLE `download_completions` MODIFY COLUMN `tags_json` mediumtext NOT NULL'
                     );
+                    $platform->clearMetadataCache();
                 } catch (\Dibi\Exception $e) {
                     if (self::completionTagsNeedUpgrade($database)) {
                         throw $e;

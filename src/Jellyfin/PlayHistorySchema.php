@@ -127,6 +127,7 @@ final class PlayHistorySchema
 
         if ($platform->isSqlite()) {
             self::upgradeSqliteIdentity($db, $platform);
+            $platform->clearMetadataCache();
         }
         $platform->createSqliteIndex('idx_started_at', 'play_history', ['started_at']);
         $platform->createSqliteIndex('idx_user_name', 'play_history', ['user_name']);
@@ -169,6 +170,7 @@ final class PlayHistorySchema
                 $changes = self::mariaDbIdentityChanges($db, $platform);
                 if ($changes !== []) {
                     $db->query('ALTER TABLE play_history ' . implode(', ', $changes));
+                    $platform->clearMetadataCache();
                 }
             });
         }
@@ -190,6 +192,7 @@ final class PlayHistorySchema
                 if (!$platform->columnExists('play_history', 'notified')) {
                     $db->query('ALTER TABLE play_history ADD COLUMN notified INTEGER NOT NULL DEFAULT 0');
                     $db->query('UPDATE play_history SET notified = 1');
+                    $platform->clearMetadataCache();
                 }
                 $db->commit();
             } catch (\Throwable $error) {
@@ -203,12 +206,13 @@ final class PlayHistorySchema
         if ($column instanceof \Dibi\Row && (string) $column['Default'] === '0') {
             return;
         }
-        (new HistoryWriteGuard($database))->run(static function () use ($db): void {
+        (new HistoryWriteGuard($database))->run(static function () use ($db, $platform): void {
             $column = $db->query("SHOW COLUMNS FROM play_history LIKE 'notified'")->fetch();
             if ($column === null) {
                 // MariaDB DDL commits implicitly. Materialize the historical
                 // value as the first step, then change the default for new rows.
                 $db->query('ALTER TABLE play_history ADD COLUMN notified tinyint(1) NOT NULL DEFAULT 1 AFTER is_finished');
+                $platform->clearMetadataCache();
             }
             if ($column === null || (string) $column['Default'] !== '0') {
                 $db->query('ALTER TABLE play_history ALTER COLUMN notified SET DEFAULT 0');
@@ -389,6 +393,7 @@ final class PlayHistorySchema
         if ($changes !== []) {
             // Change the columns and their prefix indexes in one atomic DDL statement.
             $db->query('ALTER TABLE `play_history` ' . implode(', ', $changes));
+            $platform->clearMetadataCache();
         }
     }
 
