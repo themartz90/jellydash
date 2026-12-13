@@ -137,7 +137,7 @@ if (!$jellyfin->enabled || $baseUrl === '' || $token === '') {
 $verifySsl = $jellyfin->verifyTls;
 if ($jellyfin->boundServerId !== null) {
     try {
-        (new JellyfinClient(connection: $jellyfin))->verifyBoundIdentityCached();
+        (new JellyfinClient(connection: $jellyfin))->verifyBoundIdentity();
     } catch (JellyfinConnectionException) {
         header('Cache-Control: no-store');
         http_response_code(404);

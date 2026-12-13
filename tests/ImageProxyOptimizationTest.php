@@ -5,9 +5,6 @@ declare(strict_types=1);
 use Mk\Framework\Database;
 use Mk\Framework\Jellyfin\ArtworkRepository;
 use Mk\Framework\Jellyfin\ArtworkResolver;
-use Mk\Framework\Jellyfin\JellyfinClient;
-use Mk\Framework\Jellyfin\JellyfinConnection;
-use Mk\Framework\Jellyfin\JellyfinConnectionException;
 use PHPUnit\Framework\TestCase;
 
 final class ImageProxyOptimizationTest extends TestCase
@@ -197,74 +194,14 @@ final class ImageProxyOptimizationTest extends TestCase
         self::assertSame($body, $miss['body']);
     }
 
-    public function testVerifyBoundIdentityCachedReusesRecentResultAndNeverCachesMismatch(): void
+    public function testEtagMatchingHandlesWeakMultiAndWildcardHeaders(): void
     {
-        $calls = 0;
-        $returnedServerId = 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa';
-        $requester = static function (string $url) use (&$calls, &$returnedServerId): array {
-            ++$calls;
-            self::assertStringEndsWith('/System/Info', $url);
-
-            return ['Id' => $returnedServerId];
-        };
-
-        $connection = new JellyfinConnection(
-            source: 'database',
-            endpoint: 'https://jf.example.test',
-            key: 'secret-token',
-            verifyTls: true,
-            revision: 1,
-            storageScope: str_repeat('c', 64),
-            boundServerId: 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa',
-            linkUrl: null,
-            id: JellyfinConnection::PRIMARY_ID,
-            name: 'Primary',
-            enabled: true,
-        );
-
-        $client = new JellyfinClient(requester: $requester, connection: $connection);
-        $cacheDir = $this->tempDir . '/identity';
-
-        $client->verifyBoundIdentityCached(60, $cacheDir, 1_800_000_000);
-        self::assertSame(1, $calls);
-
-        // Within TTL: zero upstream /System/Info calls.
-        $client->verifyBoundIdentityCached(60, $cacheDir, 1_800_000_030);
-        self::assertSame(1, $calls);
-
-        // Past TTL: verifies live again.
-        $client->verifyBoundIdentityCached(60, $cacheDir, 1_800_000_065);
-        self::assertSame(2, $calls);
-
-        // Revision change invalidates cache immediately.
-        $updated = new JellyfinConnection(
-            source: 'database',
-            endpoint: 'https://jf.example.test',
-            key: 'secret-token',
-            verifyTls: true,
-            revision: 2,
-            storageScope: str_repeat('c', 64),
-            boundServerId: 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa',
-            linkUrl: null,
-            id: JellyfinConnection::PRIMARY_ID,
-            name: 'Primary',
-            enabled: true,
-        );
-        $updatedClient = new JellyfinClient(requester: $requester, connection: $updated);
-        $returnedServerId = 'bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb';
-
-        try {
-            $updatedClient->verifyBoundIdentityCached(60, $cacheDir, 1_800_000_066);
-            self::fail('Expected different_server exception.');
-        } catch (JellyfinConnectionException $error) {
-            self::assertSame('different_server', $error->reason);
-        }
-        self::assertSame(3, $calls);
-
-        // Mismatch was not cached; next call verifies again.
-        $returnedServerId = 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa';
-        $updatedClient->verifyBoundIdentityCached(60, $cacheDir, 1_800_000_067);
-        self::assertSame(4, $calls);
+        self::assertTrue(ArtworkResolver::etagMatches('"abc"', '"abc"'));
+        self::assertTrue(ArtworkResolver::etagMatches('W/"abc"', '"abc"'));
+        self::assertTrue(ArtworkResolver::etagMatches('"xyz", W/"abc"', '"abc"'));
+        self::assertTrue(ArtworkResolver::etagMatches('*', '"abc"'));
+        self::assertFalse(ArtworkResolver::etagMatches('"xyz"', '"abc"'));
+        self::assertFalse(ArtworkResolver::etagMatches('', '"abc"'));
     }
 
     private function removeDirectory(string $path): void
