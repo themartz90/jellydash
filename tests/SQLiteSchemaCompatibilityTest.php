@@ -76,6 +76,8 @@ final class SQLiteSchemaCompatibilityTest extends TestCase
 
         $this->assertSame([
             'idx_library',
+            'idx_server_notified',
+            'idx_server_started',
             'idx_started_at',
             'idx_user_name',
         ], $this->namedIndexes('play_history'));
@@ -171,6 +173,7 @@ final class SQLiteSchemaCompatibilityTest extends TestCase
             'started_at' => '2026-08-11 12:00:00',
             'updated_at' => '2026-08-11 12:05:00',
         ])->execute();
+        $this->dibi->query('DROP INDEX `idx_server_notified`');
         $this->dibi->query('ALTER TABLE `play_history` DROP COLUMN `notified`');
         $this->dibi->query('ALTER TABLE `play_history` DROP COLUMN `library_resolved_at`');
         $this->dibi->query('ALTER TABLE `seerr_requests` DROP COLUMN `requested_at_epoch`');

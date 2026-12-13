@@ -71,7 +71,9 @@ final class PlayHistorySchema
                 UNIQUE KEY `uniq_server_session_item` (`server_id`, `session_key`, `item_id`),
                 KEY `idx_started_at` (`started_at`),
                 KEY `idx_user_name` (`user_name`(128)),
-                KEY `idx_library` (`library`(64))
+                KEY `idx_library` (`library`(64)),
+                KEY `idx_server_notified` (`server_id`, `notified`, `started_at`),
+                KEY `idx_server_started` (`server_id`, `started_at`, `id`)
             ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci',
             'CREATE TABLE IF NOT EXISTS `play_history` (
                 `id` INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -170,6 +172,9 @@ final class PlayHistorySchema
                 }
             });
         }
+
+        $platform->createIndexIfMissing('idx_server_notified', 'play_history', ['server_id', 'notified', 'started_at']);
+        $platform->createIndexIfMissing('idx_server_started', 'play_history', ['server_id', 'started_at', 'id']);
     }
 
     private static function upgradeNotificationFlag(Database $database): void

@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Mk\Framework;
 
-use Monolog\Handler\StreamHandler;
+use Monolog\Handler\RotatingFileHandler;
 use Monolog\Level;
 use Monolog\Logger;
 use Psr\Log\LoggerInterface;
@@ -54,7 +54,7 @@ final class Container
         $level = Config::isDebug() ? Level::Debug : Level::Info;
 
         $logger = new Logger('app');
-        $logger->pushHandler(new StreamHandler($logDir . '/app.log', $level));
+        $logger->pushHandler(new RotatingFileHandler($logDir . '/app.log', 14, $level));
 
         return $logger;
     }

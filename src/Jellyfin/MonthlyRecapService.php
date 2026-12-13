@@ -5,12 +5,14 @@ declare(strict_types=1);
 namespace Mk\Framework\Jellyfin;
 
 use Mk\Framework\AppSettings;
+use Mk\Framework\Cache\AtomicJsonFile;
 use Mk\Framework\Config;
 use Mk\Framework\ExclusionList;
 
 final class MonthlyRecapService
 {
     private const MAX_MONTH_OPTIONS = 240;
+    private const CACHE_SCHEMA_VERSION = 1;
     public const DAY_PAGE_SIZE = 50;
 
     public function __construct(
@@ -19,6 +21,119 @@ final class MonthlyRecapService
         private ?JellyfinUserAvatars $avatars = null,
         private readonly ?JellyfinReadContext $source = null,
     ) {
+    }
+
+    /**
+     * Return a completed month's recap through a fingerprint-validated file
+     * cache so repeat visits skip re-reading and grouping every row in the
+     * month. Any import, edit, exclusion, or movie-replacement change updates
+     * the fingerprint and rebuilds immediately.
+     *
+     * @return array{recap: array<string, mixed>, months: array<string, string>, viewer: string, viewerOptions: array<string, string>}
+     */
+    public function cachedData(
+        ?string $month = null,
+        ?string $viewer = null,
+        ?\DateTimeImmutable $now = null,
+        ?string $cacheDirectory = null,
+    ): array {
+        $timezone = new \DateTimeZone(date_default_timezone_get());
+        $now = ($now ?? new \DateTimeImmutable('now', $timezone))->setTimezone($timezone);
+        $currentMonth = $now->modify('first day of this month')->setTime(0, 0);
+        $defaultMonth = $currentMonth->modify('-1 month');
+        $start = $this->validCompletedMonth($month, $currentMonth) ?? $defaultMonth;
+        $end = $start->modify('+1 month');
+        $repository = $this->source?->history() ?? $this->repository ?? new PlayHistoryRepository();
+
+        $viewerOptions = ['' => 'All viewers'];
+        foreach ($repository->users() as $name) {
+            if ($name !== '') {
+                $viewerOptions[$name] = $name;
+            }
+        }
+        $normalizedViewer = ($viewer !== null && array_key_exists($viewer, $viewerOptions)) ? $viewer : '';
+
+        $directory = rtrim($cacheDirectory ?? (CACHE_DIR . '/recap/' . ($this->source?->cacheKey() ?? 'default')), '/\\');
+        $monthKey = $start->format('Y-m');
+        $cachePath = $directory . DIRECTORY_SEPARATOR . 'recap-' . $monthKey . '-' . hash('sha256', $normalizedViewer) . '.json';
+        $fingerprint = $this->cacheFingerprint($repository, $start, $end, $defaultMonth, $normalizedViewer, $viewerOptions);
+        $file = new AtomicJsonFile($cachePath);
+
+        $cached = $this->readCachedPayload($file, $fingerprint);
+        if ($cached !== null) {
+            return $cached;
+        }
+
+        $data = $this->data($monthKey, $normalizedViewer, $now);
+        try {
+            $file->write([
+                'schema_version' => self::CACHE_SCHEMA_VERSION,
+                'fingerprint' => $fingerprint,
+                'data' => $data,
+            ]);
+        } catch (\Throwable) {
+            // Recap data is still valid if the optional cache cannot be written.
+        }
+
+        return $data;
+    }
+
+    /**
+     * @param array<string, string> $viewerOptions
+     */
+    private function cacheFingerprint(
+        PlayHistoryRepository $repository,
+        \DateTimeImmutable $start,
+        \DateTimeImmutable $end,
+        \DateTimeImmutable $defaultMonth,
+        string $viewer,
+        array $viewerOptions,
+    ): string {
+        $context = [
+            'month' => $start->format('Y-m'),
+            'defaultMonth' => $defaultMonth->format('Y-m'),
+            'firstMonth' => $repository->firstStatisticsStartedAt()?->format('Y-m') ?? '',
+            'viewer' => $viewer,
+            'viewers' => array_keys($viewerOptions),
+            'watermark' => $repository->periodWatermark($start, $end),
+            'timezone' => date_default_timezone_get(),
+            'minimumViewingSeconds' => MinimumViewingTime::seconds(),
+            'excludedLibraries' => $this->excludedLibraries(),
+            'excludedUsers' => $repository->exclusions()->fingerprint(),
+            'themeClassificationContext' => $repository->themePlaybackExclusions()->fingerprint(),
+            'movieReplacements' => $repository->movieReplacements()->fingerprint(),
+        ];
+        if ($this->source !== null) {
+            $context['connectionRevision'] = $this->source->connection->revision;
+        }
+
+        return hash('sha256', json_encode($context, JSON_THROW_ON_ERROR));
+    }
+
+    /**
+     * @return array{recap: array<string, mixed>, months: array<string, string>, viewer: string, viewerOptions: array<string, string>}|null
+     */
+    private function readCachedPayload(AtomicJsonFile $file, string $fingerprint): ?array
+    {
+        $payload = $file->read();
+        if (!is_array($payload)
+            || ($payload['schema_version'] ?? null) !== self::CACHE_SCHEMA_VERSION
+            || !is_string($payload['fingerprint'] ?? null)
+            || !hash_equals($fingerprint, $payload['fingerprint'])
+            || !is_array($payload['data'] ?? null)) {
+            return null;
+        }
+
+        $data = $payload['data'];
+        if (!is_array($data['recap'] ?? null)
+            || !is_array($data['months'] ?? null)
+            || !is_string($data['viewer'] ?? null)
+            || !is_array($data['viewerOptions'] ?? null)) {
+            return null;
+        }
+
+        /** @var array{recap: array<string, mixed>, months: array<string, string>, viewer: string, viewerOptions: array<string, string>} $data */
+        return $data;
     }
 
     /**

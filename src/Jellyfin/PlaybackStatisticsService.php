@@ -42,11 +42,14 @@ final class PlaybackStatisticsService
         $now ??= new \DateTimeImmutable('now');
 
         $cacheDirectory = $this->source === null ? null : CACHE_DIR . '/statistics/' . $this->source->cacheKey();
-        return ($this->payloadCache ?? new StatisticsPayloadCache($cacheDirectory))->remember(
+        $cache = $this->payloadCache ?? new StatisticsPayloadCache($cacheDirectory);
+        $fingerprint = $this->cacheContextFingerprint();
+
+        return $cache->remember(
             $range,
             $now,
-            $this->cacheContextFingerprint(),
-            fn (): array => $this->data($range, $now),
+            $fingerprint,
+            fn (): array => $this->buildData($range, $now, $cache, $fingerprint),
         );
     }
 
@@ -55,6 +58,18 @@ final class PlaybackStatisticsService
      */
     public function data(string $range, ?\DateTimeImmutable $now = null): array
     {
+        return $this->buildData($range, $now, null, null);
+    }
+
+    /**
+     * @return array<string, mixed>
+     */
+    private function buildData(
+        string $range,
+        ?\DateTimeImmutable $now,
+        ?StatisticsPayloadCache $mostWatchedCache,
+        ?string $contextFingerprint,
+    ): array {
         $range = array_key_exists($range, self::RANGES) ? $range : 'week';
         $now ??= new \DateTimeImmutable('now');
         $repository = $this->source?->history() ?? $this->repository ?? new PlayHistoryRepository();
@@ -114,7 +129,18 @@ final class PlaybackStatisticsService
             ? $this->groupTitles($this->titleRowsWithoutExcludedLibraries($rows))
             : null;
         $trending = $this->trending($rows, $range, $periodStart, $periodEnd, $allTimeTitleGroups);
-        $mostWatched = $this->mostWatched($repository, $range, $rows, $allTimeTitleGroups);
+        if ($mostWatchedCache !== null && $contextFingerprint !== null && $range !== 'all') {
+            $mostWatched = $mostWatchedCache->rememberMostWatched(
+                $now,
+                $contextFingerprint,
+                fn (): array => $this->mostWatched($repository, $range, $rows, null),
+            );
+        } else {
+            $mostWatched = $this->mostWatched($repository, $range, $rows, $allTimeTitleGroups);
+            if ($mostWatchedCache !== null && $contextFingerprint !== null && $range === 'all') {
+                $mostWatchedCache->storeMostWatched($now, $contextFingerprint, $mostWatched);
+            }
+        }
 
         return [
             'range' => $range,

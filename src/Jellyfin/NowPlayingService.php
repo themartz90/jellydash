@@ -68,6 +68,10 @@ final class NowPlayingService
 
         try {
             $history ??= $this->history ?? new PlayHistoryRepository();
+            $watchTodaySummary = null;
+            $readWatchTodaySummary = static function () use ($history, &$watchTodaySummary): array {
+                return $watchTodaySummary ??= $history->watchTimeTodaySummary();
+            };
             $cycle = $this->historyCycle(
                 $streams,
                 fn (array $activeStreams): array => $this->resolveLibraries($activeStreams, $client, $history),
@@ -77,8 +81,8 @@ final class NowPlayingService
                     }
                     $history->drainSnapshots(fn (array $pending): array => $this->enrichCaptured($pending, $client, $history));
                 },
-                $history->watchTimeToday(...),
-                $history->watchTimeTodayIsEstimated(...),
+                static fn (): int => $readWatchTodaySummary()['seconds'],
+                static fn (): bool => $readWatchTodaySummary()['estimated'],
             );
         } catch (\Throwable $e) {
             Log::logException($e);

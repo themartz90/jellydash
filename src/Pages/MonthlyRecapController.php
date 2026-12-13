@@ -22,7 +22,7 @@ final class MonthlyRecapController extends Controller
             $this->render('_404');
             return;
         }
-        $data = (new MonthlyRecapService(source: $server->source))->data(
+        $data = (new MonthlyRecapService(source: $server->source))->cachedData(
             Main::captureGetString('month'),
             Main::captureGetString('viewer'),
         );

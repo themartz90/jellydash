@@ -16,6 +16,7 @@ final class StatisticsPayloadCache
 {
     private const CACHE_SCHEMA_VERSION = 4;
     private const DEFAULT_TTL = 120;
+    private const MOST_WATCHED_TTL = 600;
 
     private string $cacheDirectory;
 
@@ -93,14 +94,99 @@ final class StatisticsPayloadCache
     }
 
     /**
+     * Cache the all-time Most Watched card lists independently so shorter
+     * range refreshes (week/month/year) do not scan the full play_history
+     * table on every cache miss.
+     *
+     * @param callable(): array{series: array<int, array<string, mixed>>, movies: array<int, array<string, mixed>>} $builder
+     * @return array{series: array<int, array<string, mixed>>, movies: array<int, array<string, mixed>>}
+     */
+    public function rememberMostWatched(
+        \DateTimeImmutable $now,
+        string $contextFingerprint,
+        callable $builder,
+        ?int $ttl = null,
+    ): array {
+        $effectiveTtl = max(1, $ttl ?? max($this->ttl, self::MOST_WATCHED_TTL));
+        $cached = $this->freshEntry('most-watched', $now, $contextFingerprint, $effectiveTtl);
+        if ($cached !== null) {
+            /** @var array{series: array<int, array<string, mixed>>, movies: array<int, array<string, mixed>>} $cached */
+            return $cached;
+        }
+
+        $lock = $this->openLock('most-watched');
+        if ($lock === null) {
+            return $this->rebuildMostWatched($now, $contextFingerprint, $builder);
+        }
+
+        try {
+            if (!@flock($lock, LOCK_EX)) {
+                return $this->rebuildMostWatched($now, $contextFingerprint, $builder);
+            }
+
+            $cached = $this->freshEntry('most-watched', $now, $contextFingerprint, $effectiveTtl);
+            if ($cached !== null) {
+                /** @var array{series: array<int, array<string, mixed>>, movies: array<int, array<string, mixed>>} $cached */
+                return $cached;
+            }
+
+            return $this->rebuildMostWatched($now, $contextFingerprint, $builder);
+        } finally {
+            @flock($lock, LOCK_UN);
+            @fclose($lock);
+        }
+    }
+
+    /**
+     * @param array{series: array<int, array<string, mixed>>, movies: array<int, array<string, mixed>>} $mostWatched
+     */
+    public function storeMostWatched(
+        \DateTimeImmutable $now,
+        string $contextFingerprint,
+        array $mostWatched,
+    ): void {
+        $this->write('most-watched', [
+            'schema_version' => self::CACHE_SCHEMA_VERSION,
+            'range' => 'most-watched',
+            'context_fingerprint' => $contextFingerprint,
+            'generated_at' => $now->getTimestamp(),
+            'local_date' => $now->format('Y-m-d'),
+            'stats' => $mostWatched,
+        ]);
+    }
+
+    /**
+     * @param callable(): array{series: array<int, array<string, mixed>>, movies: array<int, array<string, mixed>>} $builder
+     * @return array{series: array<int, array<string, mixed>>, movies: array<int, array<string, mixed>>}
+     */
+    private function rebuildMostWatched(
+        \DateTimeImmutable $now,
+        string $contextFingerprint,
+        callable $builder,
+    ): array {
+        $mostWatched = $builder();
+        $this->storeMostWatched($now, $contextFingerprint, $mostWatched);
+
+        return $mostWatched;
+    }
+
+    /**
      * @return array<string, mixed>|null
      */
     private function freshStats(string $range, \DateTimeImmutable $now, string $contextFingerprint): ?array
     {
-        $payload = $this->read($range);
+        return $this->freshEntry($range, $now, $contextFingerprint, $this->ttl);
+    }
+
+    /**
+     * @return array<string, mixed>|null
+     */
+    private function freshEntry(string $key, \DateTimeImmutable $now, string $contextFingerprint, int $ttl): ?array
+    {
+        $payload = $this->read($key);
         if ($payload === null
             || ($payload['schema_version'] ?? null) !== self::CACHE_SCHEMA_VERSION
-            || ($payload['range'] ?? null) !== $range
+            || ($payload['range'] ?? null) !== $key
             || !is_string($payload['context_fingerprint'] ?? null)
             || !hash_equals($contextFingerprint, $payload['context_fingerprint'])
             || !is_int($payload['generated_at'] ?? null)
@@ -111,7 +197,7 @@ final class StatisticsPayloadCache
 
         $generatedAt = $payload['generated_at'];
         if ($generatedAt > $now->getTimestamp()
-            || ($now->getTimestamp() - $generatedAt) >= $this->ttl
+            || ($now->getTimestamp() - $generatedAt) >= $ttl
             || $payload['local_date'] !== $now->format('Y-m-d')) {
             return null;
         }

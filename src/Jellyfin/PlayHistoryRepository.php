@@ -831,36 +831,68 @@ final class PlayHistoryRepository implements LibraryHistorySource
         $this->db->query('UPDATE `play_history` SET `notification_claim_token` = NULL, `notification_claimed_at_epoch` = NULL, `notification_next_attempt_at_epoch` = %i WHERE `server_id` = %s AND `notified` = 0 AND `notification_attempts` < 3 AND `notification_claimed_at_epoch` IS NOT NULL AND `notification_claimed_at_epoch` <= %i', $nowEpoch, $this->serverId, $expired);
     }
 
-    public function watchTimeToday(?\DateTimeImmutable $now = null): int
+    /** @return array{seconds: int, estimated: bool} */
+    public function watchTimeTodaySummary(?\DateTimeImmutable $now = null): array
     {
         $now ??= new \DateTimeImmutable('now');
         $start = $now->setTime(0, 0)->format('Y-m-d H:i:s');
         $end = $now->setTime(23, 59, 59)->format('Y-m-d H:i:s');
 
-        $selection = $this->db->select('COALESCE(SUM(COALESCE(watch_duration_sec, watched_sec)), 0)')
+        $selection = $this->db->select(
+            'COALESCE(SUM(COALESCE(watch_duration_sec, watched_sec)), 0) AS watch_sec,
+             COALESCE(SUM(CASE WHEN watch_duration_sec IS NULL THEN 1 ELSE 0 END), 0) AS estimated_plays'
+        )
             ->from('play_history')->where('server_id = %s', $this->serverId);
         $this->excludeConfiguredUsers($selection);
         $this->excludeHiddenPlayback($selection);
 
-        return (int) $selection
+        $row = $selection
             ->where('started_at BETWEEN %s AND %s', $start, $end)
-            ->fetchSingle();
+            ->fetch();
+
+        return [
+            'seconds' => (int) ($row['watch_sec'] ?? 0),
+            'estimated' => (int) ($row['estimated_plays'] ?? 0) > 0,
+        ];
+    }
+
+    public function watchTimeToday(?\DateTimeImmutable $now = null): int
+    {
+        return $this->watchTimeTodaySummary($now)['seconds'];
     }
 
     public function watchTimeTodayIsEstimated(?\DateTimeImmutable $now = null): bool
     {
-        $now ??= new \DateTimeImmutable('now');
-        $start = $now->setTime(0, 0)->format('Y-m-d H:i:s');
-        $end = $now->setTime(23, 59, 59)->format('Y-m-d H:i:s');
+        return $this->watchTimeTodaySummary($now)['estimated'];
+    }
 
-        $selection = $this->db->select('COUNT(*)')->from('play_history')->where('server_id = %s', $this->serverId);
-        $this->excludeConfiguredUsers($selection);
-        $this->excludeHiddenPlayback($selection);
+    /**
+     * Lightweight change watermark for a time period (used to invalidate
+     * completed Monthly Recap caches when plays are imported or updated).
+     */
+    public function periodWatermark(?\DateTimeImmutable $start, ?\DateTimeImmutable $end): string
+    {
+        $selection = $this->db->select(
+            'COUNT(*) AS total, COALESCE(MAX(id), 0) AS max_id, COALESCE(MAX(updated_at), %s) AS max_updated',
+            ''
+        )
+            ->from('play_history')
+            ->where('server_id = %s', $this->serverId);
 
-        return (int) $selection
-            ->where('started_at BETWEEN %s AND %s', $start, $end)
-            ->where('watch_duration_sec IS NULL')
-            ->fetchSingle() > 0;
+        if ($start !== null) {
+            $selection->where('started_at >= %s', $start->format('Y-m-d H:i:s'));
+        }
+        if ($end !== null) {
+            $selection->where('started_at < %s', $end->format('Y-m-d H:i:s'));
+        }
+
+        $row = $selection->fetch();
+        $maxUpdated = $row['max_updated'] ?? '';
+        if ($maxUpdated instanceof \DateTimeInterface) {
+            $maxUpdated = $maxUpdated->format('Y-m-d H:i:s');
+        }
+
+        return (int) ($row['total'] ?? 0) . ':' . (int) ($row['max_id'] ?? 0) . ':' . (string) $maxUpdated;
     }
 
     /**

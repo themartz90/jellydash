@@ -222,6 +222,7 @@ final class SchemaCompatibilityTest extends TestCase
         ])->execute();
 
         // This matches an install from before playback notifications existed.
+        $this->dibi->query('DROP INDEX `idx_server_notified` ON `play_history`');
         $this->dibi->query('ALTER TABLE `play_history` DROP COLUMN `notified`');
         $this->dibi->query('ALTER TABLE `play_history` DROP COLUMN `library_resolved_at`');
         $this->dibi->query('ALTER TABLE `seerr_requests` DROP COLUMN `requested_at_epoch`');
