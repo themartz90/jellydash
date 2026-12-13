@@ -35,7 +35,8 @@ final class FrontendReliabilityTest extends TestCase
         $template = (string) file_get_contents(TEMPLATES_DIR . '/now_playing/index.twig');
 
         $this->assertStringContainsString('function reconcileStreams(', $script);
-        $this->assertStringContainsString('existing.innerHTML = replacement.innerHTML', $script);
+        $this->assertStringContainsString('updateProtectedCard(existing, replacement)', $script);
+        $this->assertStringNotContainsString('existing.innerHTML = replacement.innerHTML', $script);
         $this->assertStringContainsString('activeElement', $script);
         $this->assertStringContainsString('watch_today_available', $script);
         $this->assertStringContainsString('collection_status', $script);
