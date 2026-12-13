@@ -232,5 +232,47 @@
         "status": "draft",
         "text": "Úplné poznámky k vydání",
         "source": "sha256:1cc947b1eb645d26f0caf0f4ee534598a4e600549dc506b8d40bc14c26629b17"
+    },
+    {
+        "key": "release_dialog.v2_4_0_title",
+        "status": "draft",
+        "text": "Rychlejší přehled, interaktivní Historie a nové Statistiky",
+        "source": "sha256:b4862ec150a8348c2fd15788be7f16f5296690e065a6c54872743846e7ce33a6"
+    },
+    {
+        "key": "release_dialog.v2_4_0_summary",
+        "status": "draft",
+        "text": "Právě se přehrává se aktualizuje bez překreslování a ukazuje podrobnější údaje o přehrávání, Historie umí rozbalit detaily i vlastní období, Statistiky přidávají tepelnou mapu a souběžné přenosy a načítání stránek dělá mnohem méně opakované práce.",
+        "source": "sha256:0aa37692fda73c8d0efb029b0c2bcbe6842c63c839b854aa63f0967aff6d5fcc"
+    },
+    {
+        "key": "release_dialog.v2_4_0_highlight_1",
+        "status": "draft",
+        "text": "Právě se přehrává aktualizuje karty přímo na místě s plynulým vteřinovým posunem, zobrazuje aktivní titulky (včetně štítku vypalování), odhadovaný čas konce a u překódování i FPS, průběh, hardwarovou akceleraci a omezení rychlosti. Pohled Všechny servery nově ukazuje souhrnné metriky v hlavičce.",
+        "source": "sha256:4530ec7bfda7252b669b88068994ac9dec7f834e2b4a1792fc282389022c85af"
+    },
+    {
+        "key": "release_dialog.v2_4_0_highlight_2",
+        "status": "draft",
+        "text": "Řádky v Historii lze rozbalit přímo na stránce pro zobrazení kompletních detailů relace, jména uživatelů, tituly, knihovny i klienti fungují jako klikatelné filtry, přibyl výběr vlastního období i jednotlivě mazatelné štítky filtrů a karty v Knihovnách odkazují rovnou do Historie dané knihovny.",
+        "source": "sha256:92e4dd74a246358bfd4581fd961c3f18d746b5c54f7ede33b740fe6bb382d70c"
+    },
+    {
+        "key": "release_dialog.v2_4_0_highlight_3",
+        "status": "draft",
+        "text": "Statistiky přidávají tepelnou mapu nejrušnějších hodin 7x24 (po najetí nebo klepnutí zobrazí počet přehrání) a kartu nejvyššího počtu souběžných přenosů s počtem překódování a odkazem na daný den v Historii.",
+        "source": "sha256:466f68ad4978807bd41c7e05170dae7ce5cb8570d271a22d50bac97bdd8106bc"
+    },
+    {
+        "key": "release_dialog.v2_4_0_highlight_4",
+        "status": "draft",
+        "text": "Pod kapotou: ukládání kontrol schématu a metadat do mezipaměti, složené indexy Historie, mezipaměť pro Měsíční souhrn a Nejsledovanější, odpovědi 304 u plakátů bez načítání binárních dat, úspornější dotazy na pozadí, denní rotace logů a v Dockeru PHP OPcache, gzip komprese s immutable hlavičkou a trvalé procesy na pozadí.",
+        "source": "sha256:fe1fcf877c1b5901b832466fc5031f4855cfa30e6420bf6c1e4eb21b12357031"
+    },
+    {
+        "key": "release_dialog.v2_4_0_link_1",
+        "status": "draft",
+        "text": "Úplné poznámky k vydání",
+        "source": "sha256:1cc947b1eb645d26f0caf0f4ee534598a4e600549dc506b8d40bc14c26629b17"
     }
 ]

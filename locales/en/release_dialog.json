@@ -232,5 +232,47 @@
         "params": {},
         "text": "Full release notes",
         "note": "Link to the GitHub release."
+    },
+    {
+        "key": "release_dialog.v2_4_0_title",
+        "params": {},
+        "text": "Faster dashboard, interactive History, and new Statistics insights",
+        "note": "Jellydash 2.4.0 release dialog title."
+    },
+    {
+        "key": "release_dialog.v2_4_0_summary",
+        "params": {},
+        "text": "Now Playing updates in place with extra stream details, History adds inline details and custom dates, Statistics shows peak hours and concurrent streams, and page loads do far less repeated work.",
+        "note": "Jellydash 2.4.0 release dialog summary."
+    },
+    {
+        "key": "release_dialog.v2_4_0_highlight_1",
+        "params": {},
+        "text": "Now Playing updates cards in place with smooth 1-second progress ticking, shows active subtitles (with burn-in badges), estimated finish times, and transcode FPS, progress, hardware acceleration, and throttling details, and adds aggregated metrics to the All servers view.",
+        "note": "Jellydash 2.4.0 release dialog, first bullet, Now Playing improvements."
+    },
+    {
+        "key": "release_dialog.v2_4_0_highlight_2",
+        "params": {},
+        "text": "History rows expand inline to show full session details without leaving the page, users, titles, libraries, and clients act as click-to-filter links, a Custom range date picker and removable filter chips speed up filtering, and Libraries cards now link straight to that library's History.",
+        "note": "Jellydash 2.4.0 release dialog, second bullet, interactive History and Libraries drilldown."
+    },
+    {
+        "key": "release_dialog.v2_4_0_highlight_3",
+        "params": {},
+        "text": "Statistics adds a 7x24 Peak viewing hours heatmap (hover or tap any hour to see its count) and a Peak concurrent streams card showing simultaneous streams, peak transcodes, and a link to inspect that day in History.",
+        "note": "Jellydash 2.4.0 release dialog, third bullet, Statistics heatmap and peak concurrency."
+    },
+    {
+        "key": "release_dialog.v2_4_0_highlight_4",
+        "params": {},
+        "text": "Under the hood: cached schema and metadata checks, composite History indexes, Monthly Recap and Most Watched caching, zero-BLOB 304 poster responses, lighter background polling, daily rotating logs, plus PHP OPcache, gzipped immutable static assets, and persistent background workers in Docker.",
+        "note": "Jellydash 2.4.0 release dialog, fourth bullet, backend and Docker performance improvements."
+    },
+    {
+        "key": "release_dialog.v2_4_0_link_1",
+        "params": {},
+        "text": "Full release notes",
+        "note": "Link to the GitHub release."
     }
 ]

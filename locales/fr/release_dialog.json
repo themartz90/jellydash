@@ -232,5 +232,47 @@
         "status": "draft",
         "text": "Notes de version complètes",
         "source": "sha256:1cc947b1eb645d26f0caf0f4ee534598a4e600549dc506b8d40bc14c26629b17"
+    },
+    {
+        "key": "release_dialog.v2_4_0_title",
+        "status": "draft",
+        "text": "Tableau de bord plus rapide, Historique interactif et nouvelles Statistiques",
+        "source": "sha256:b4862ec150a8348c2fd15788be7f16f5296690e065a6c54872743846e7ce33a6"
+    },
+    {
+        "key": "release_dialog.v2_4_0_summary",
+        "status": "draft",
+        "text": "Lectures en cours met à jour les cartes sur place avec plus de détails, l'Historique ajoute des détails dépliables et une période personnalisée, les Statistiques affichent les heures de pointe et les flux simultanés et les chargements répètent beaucoup moins de travail.",
+        "source": "sha256:0aa37692fda73c8d0efb029b0c2bcbe6842c63c839b854aa63f0967aff6d5fcc"
+    },
+    {
+        "key": "release_dialog.v2_4_0_highlight_1",
+        "status": "draft",
+        "text": "Lectures en cours met à jour les cartes sur place avec une progression fluide seconde par seconde, affiche les sous-titres actifs (avec badge d'incrustation), l'heure de fin estimée ainsi que les FPS, l'avancement, l'accélération matérielle et la régulation du transcodage, et ajoute des indicateurs agrégés dans la vue Tous les serveurs.",
+        "source": "sha256:4530ec7bfda7252b669b88068994ac9dec7f834e2b4a1792fc282389022c85af"
+    },
+    {
+        "key": "release_dialog.v2_4_0_highlight_2",
+        "status": "draft",
+        "text": "Les lignes de l'Historique se déplient sur place pour afficher tous les détails de session, les utilisateurs, titres, bibliothèques et clients filtrent en un clic, une période personnalisée et des puces de filtre supprimables accélèrent la recherche et chaque carte de Bibliothèques renvoie directement vers son Historique.",
+        "source": "sha256:92e4dd74a246358bfd4581fd961c3f18d746b5c54f7ede33b740fe6bb382d70c"
+    },
+    {
+        "key": "release_dialog.v2_4_0_highlight_3",
+        "status": "draft",
+        "text": "Les Statistiques ajoutent une carte thermique 7x24 des heures de pointe (survol ou appui pour voir le total) et une carte de pic de flux simultanés indiquant le nombre de transcodages et un lien vers cette journée dans l'Historique.",
+        "source": "sha256:466f68ad4978807bd41c7e05170dae7ce5cb8570d271a22d50bac97bdd8106bc"
+    },
+    {
+        "key": "release_dialog.v2_4_0_highlight_4",
+        "status": "draft",
+        "text": "Sous le capot : mise en cache des vérifications de schéma et de métadonnées, index composites sur l'Historique, cache du Récapitulatif mensuel et des Plus regardés, réponses 304 pour les affiches sans charger les données binaires, requêtes d'arrière-plan allégées, rotation quotidienne des journaux, ainsi que PHP OPcache, fichiers statiques compressés immuables et tâches d'arrière-plan persistantes sous Docker.",
+        "source": "sha256:fe1fcf877c1b5901b832466fc5031f4855cfa30e6420bf6c1e4eb21b12357031"
+    },
+    {
+        "key": "release_dialog.v2_4_0_link_1",
+        "status": "draft",
+        "text": "Notes de version complètes",
+        "source": "sha256:1cc947b1eb645d26f0caf0f4ee534598a4e600549dc506b8d40bc14c26629b17"
     }
 ]
