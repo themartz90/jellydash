@@ -538,5 +538,17 @@
             "other": "{count} événements"
         },
         "source": "sha256:34577eb12a04d8aa7023493257e3a114815acbde6552ca6f31ed324b75ceedb9"
+    },
+    {
+        "key": "libraries.view_history",
+        "status": "draft",
+        "source": "sha256:1ef00695b4bb42423cc72468d4bf1283a21219f6ce78baf75bd8f0b082b90cc2",
+        "text": "Voir l'historique"
+    },
+    {
+        "key": "libraries.view_history_for",
+        "status": "draft",
+        "source": "sha256:680f4ef0269526486c8d673a068c7899eb78b771e2a50172a983d6ecddd98b7f",
+        "text": "Voir l'historique de {library}"
     }
 ]

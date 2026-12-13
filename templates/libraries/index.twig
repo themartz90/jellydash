@@ -18,7 +18,7 @@
 {% endblock %}
 
 {% block dashboard_content %}
-    <div class="libraries-page" data-libraries-root data-api-url="{{ jellyfin_page_urls.libraries_api|default('/api/libraries.php') }}">
+    <div class="libraries-page" data-libraries-root data-api-url="{{ jellyfin_page_urls.libraries_api|default('/api/libraries.php') }}" data-history-url="{{ jellyfin_page_urls.history|default('/history') }}">
         <section class="library-summary-grid is-loading" aria-label="{{ t('libraries.summary') }}" data-library-summary>
             {% for label in ['title', 'total_items', 'total_playback', 'total_plays'] %}
                 <article class="library-summary-card is-loading">
@@ -59,7 +59,7 @@
         'libraries.seasons', 'libraries.specials', 'libraries.empty_title', 'libraries.empty_help',
         'libraries.cached', 'libraries.live', 'libraries.jellyfin_unavailable', 'libraries.partial',
         'libraries.showing_cached', 'libraries.cached_incomplete', 'libraries.cached_retrying', 'libraries.load_error',
-        'libraries.load_error_title', 'libraries.load_error_help',
+        'libraries.load_error_title', 'libraries.load_error_help', 'libraries.view_history', 'libraries.view_history_for',
         'playback.unknown_title', 'playback.duration_hours_minutes', 'playback.duration_minutes', 'playback.duration_under_minute'
     ]) %}
     {% include "_i18n_bootstrap.twig" with {i18n_keys: keys} only %}

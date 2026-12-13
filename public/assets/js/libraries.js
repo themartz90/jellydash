@@ -178,11 +178,21 @@
         return Number.isFinite(library.lastPlayedAt) || label === fallback ? label : '≈ ' + label;
     }
 
+    function historyUrl(libraryName) {
+        const name = String(libraryName ?? '').trim();
+        if (!name) return '';
+        const base = String(root.dataset.historyUrl || '/history').trim() || '/history';
+        const separator = base.includes('?') ? '&' : '?';
+        return base + separator + 'library=' + encodeURIComponent(name) + '&range=all';
+    }
+
     function renderLibrary(library, generatedAt) {
         const breakdown = Array.isArray(library.breakdown) ? library.breakdown : [];
         const unavailable = library.available === false;
         const playbackUnavailable = library.playbackAvailable === false;
         const idle = rawCount(library.totalPlaysRaw, library.totalPlays) === 0;
+        const displayName = String(library.originalName ?? library.name ?? '').trim();
+        const drilldownUrl = !playbackUnavailable && !idle ? historyUrl(displayName) : '';
         const type = { tv: 'tv', anime: 'anime', movies: 'movies', music: 'music', videos: 'videos', standup: 'standup', events: 'events', mixed: 'library' }[library.kind];
         const unavailableValue = t('unavailable', 'Unavailable');
         const lastTitle = playbackUnavailable ? t('history_read_error', 'Playback history could not be read')
@@ -229,6 +239,13 @@
 
                     ${breakdown.length ? `<div class="library-breakdown">
                         ${breakdown.map(renderBreakdown).join('')}
+                    </div>` : ''}
+
+                    ${drilldownUrl ? `<div class="library-card-actions">
+                        <a class="library-history-link" href="${escapeAttr(drilldownUrl)}" aria-label="${escapeAttr(t('view_history_for', 'View History for ' + displayName, { library: displayName }))}">
+                            <span>${escapeHtml(t('view_history', 'View History'))}</span>
+                            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6l-6 6"></path></svg>
+                        </a>
                     </div>` : ''}
                 </div>
             </article>

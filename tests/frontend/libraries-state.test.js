@@ -19,7 +19,7 @@ function element(initialClasses = []) {
     };
 }
 
-function harness(fetchResult, i18n) {
+function harness(fetchResult, i18n, rootDataset = {}) {
     const cards = Array.from({ length: 4 }, () => {
         const card = element(['is-loading']);
         const value = element();
@@ -31,8 +31,10 @@ function harness(fetchResult, i18n) {
     summary.querySelectorAll = () => cards.map(({ card }) => card);
     const grid = element(['is-loading']);
     const status = element();
+    const root = element();
+    root.dataset = { ...rootDataset };
     const nodes = {
-        '[data-libraries-root]': element(),
+        '[data-libraries-root]': root,
         '[data-library-summary]': summary,
         '[data-library-grid]': grid,
         '[data-libraries-status]': status,
@@ -105,6 +107,39 @@ async function testMixedLibraryLabelsPlayableItems() {
     assert.match(page.grid.innerHTML, /9 playable items/);
     assert.match(page.grid.innerHTML, /<dt>Playable Items<\/dt>\s*<dd>9<\/dd>/);
     assert.match(page.grid.innerHTML, /6<\/strong>Episodes/);
+    assert.doesNotMatch(page.grid.innerHTML, /library-history-link/, 'Libraries with zero recorded plays hide the History drilldown link');
+}
+
+async function testLibraryHistoryDrilldownLinksPreserveServerAndSkipUnavailable() {
+    const activeLibrary = {
+        kind: 'movies', available: true, playbackAvailable: true,
+        totalFiles: '40', totalPlays: '12', playback: '14h 20m',
+        name: 'Sci-Fi & 4K', type: 'Movies', glyph: 'SF', accent: '#7c5cff',
+        chipBg: '#111', chipBorder: '#222', banner: '',
+        lastActivity: '2 hours ago', lastPlayed: 'Dune', lastUser: 'Alice',
+        breakdown: [],
+    };
+    const unavailableHistory = {
+        ...activeLibrary,
+        name: 'Broken History',
+        playbackAvailable: false,
+    };
+
+    const single = harness(async () => ({
+        ok: true,
+        json: async () => ({ summary: [], refreshedLabel: 'Live from Jellyfin', libraries: [activeLibrary, unavailableHistory] }),
+    }));
+    await settle();
+    assert.match(single.grid.innerHTML, /href="\/history\?library=Sci-Fi%20%26%204K&amp;range=all"/);
+    assert.match(single.grid.innerHTML, /aria-label="View History for Sci-Fi &amp; 4K"/);
+    assert.doesNotMatch(single.grid.innerHTML, /Broken%20History/);
+
+    const scoped = harness(async () => ({
+        ok: true,
+        json: async () => ({ summary: [], refreshedLabel: 'Live from Jellyfin', libraries: [activeLibrary] }),
+    }), undefined, { historyUrl: '/history?server=cabin-42' });
+    await settle();
+    assert.match(scoped.grid.innerHTML, /href="\/history\?server=cabin-42&amp;library=Sci-Fi%20%26%204K&amp;range=all"/);
 }
 
 async function testCzechFreshAndWarmCache() {
@@ -118,7 +153,7 @@ async function testCzechFreshAndWarmCache() {
             const record = wording.get(key);
             if (!record) return key;
             const text = record.text ?? (record.forms[plurals.select(params.count)] ?? record.forms.other);
-            return text.replace(/\{(\w+)\}/g, (_match, name) => numeric.format(params[name]));
+            return text.replace(/\{(\w+)\}/g, (_match, name) => (typeof params[name] === 'number' ? numeric.format(params[name]) : String(params[name] ?? '')));
         },
     };
     for (const warm of [true, false]) {
@@ -151,6 +186,7 @@ async function testCzechFreshAndWarmCache() {
     await testFailedRequestSettlesBothSections();
     await testEmptyResultDoesNotNamePersonalLibraries();
     await testMixedLibraryLabelsPlayableItems();
+    await testLibraryHistoryDrilldownLinksPreserveServerAndSkipUnavailable();
     await testCzechFreshAndWarmCache();
     process.stdout.write('Libraries state tests passed.\n');
 })().catch((error) => {

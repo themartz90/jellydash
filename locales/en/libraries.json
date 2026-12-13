@@ -516,5 +516,19 @@
       "other": "{count} events"
     },
     "note": "Count shown in a library breakdown."
+  },
+  {
+    "key": "libraries.view_history",
+    "params": {},
+    "text": "View History",
+    "note": "Link at the bottom of a library card that opens History filtered to that library."
+  },
+  {
+    "key": "libraries.view_history_for",
+    "params": {
+      "library": "text"
+    },
+    "text": "View History for {library}",
+    "note": "Accessible link label on a library card; library is the Jellyfin library name."
   }
 ]
