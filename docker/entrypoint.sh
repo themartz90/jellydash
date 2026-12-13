@@ -69,13 +69,6 @@ EOF
 
 # Each worker runs detached alongside the web server. A failed run never stops
 # its loop.
-# Expiring external data is local maintenance and also runs when polling is off.
-(
-    while true; do
-        gosu www-data php /var/www/html/bin/console.php artwork:expire || true
-        sleep 60
-    done
-) &
 if [ "$workers_enabled" = "1" ]; then
     echo "[entrypoint] starting background workers (history every ${POLL_INTERVAL}s, libraries every ${LIBRARIES_CACHE_TTL}s, jellyseerr every ${SEERR_POLL_INTERVAL}s)"
 
@@ -88,10 +81,11 @@ if [ "$workers_enabled" = "1" ]; then
         done
     ) &
 
-    # Retain historical posters separately so image requests never delay samples.
+    # Retain historical posters and expire temporary external poster data inside
+    # one persistent worker so idle containers avoid repeated PHP process boots.
     (
         while true; do
-            gosu www-data php /var/www/html/bin/console.php artwork:poll || true
+            gosu www-data php /var/www/html/bin/console.php artwork:watch || true
             sleep 30
         done
     ) &
@@ -106,22 +100,32 @@ if [ "$workers_enabled" = "1" ]; then
     ) &
 
     # Mirrors Jellyseerr requests and pushes an alert when a new one appears.
-    # Requests trickle in far slower than playback, so this runs on its own,
-    # longer interval. No-op unless JELLYSEER_URL / JELLYSEER_API_TOKEN are set.
+    # Skip spawning the loop unless Jellyseerr is configured via env or .env.
+    if { [ -n "${JELLYSEER_URL:-}" ] && [ -n "${JELLYSEER_API_TOKEN:-}" ]; } || [ -f /var/www/html/.env ]; then
+        (
+            while true; do
+                gosu www-data php /var/www/html/bin/console.php seerr:poll || true
+                sleep "${SEERR_POLL_INTERVAL}"
+            done
+        ) &
+    fi
+
+    # Reads enabled download clients into the local monitor cache inside a
+    # persistent loop that slows down when no download clients are active.
     (
         while true; do
-            gosu www-data php /var/www/html/bin/console.php seerr:poll || true
-            sleep "${SEERR_POLL_INTERVAL}"
-        done
-    ) &
-    # Reads enabled download clients into the local monitor cache.
-    (
-        while true; do
-            gosu www-data php /var/www/html/bin/console.php downloads:poll || true
+            gosu www-data php /var/www/html/bin/console.php downloads:watch || true
             sleep "${DOWNLOADS_POLL_INTERVAL}"
         done
     ) &
 else
+    # Expiring external data is local maintenance and also runs when polling is off.
+    (
+        while true; do
+            gosu www-data php /var/www/html/bin/console.php artwork:expire --watch || true
+            sleep 60
+        done
+    ) &
     echo "[entrypoint] network polling disabled (POLLER_ENABLED is false or invalid); local poster expiry remains active"
 fi
 

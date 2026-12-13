@@ -151,7 +151,7 @@ jobs:
 
       - name: Check PHP runtime
         run: |
-          docker run --rm --entrypoint php jellydash:ci -r "exit(PHP_VERSION_ID === 80336 && extension_loaded('curl') && extension_loaded('mbstring') && extension_loaded('mysqli') && extension_loaded('gmp') && extension_loaded('intl') && extension_loaded('sqlite3') && extension_loaded('openssl') ? 0 : 1);"
+          docker run --rm --entrypoint php jellydash:ci -r "exit(PHP_VERSION_ID === 80336 && extension_loaded('curl') && extension_loaded('mbstring') && extension_loaded('mysqli') && extension_loaded('gmp') && extension_loaded('intl') && extension_loaded('sqlite3') && extension_loaded('openssl') && extension_loaded('Zend OPcache') && ini_get('opcache.enable') === '1' && ini_get('opcache.enable_cli') === '0' ? 0 : 1);"
 
       - name: Check packaged translation catalogs
         run: docker run --rm --entrypoint php jellydash:ci bin/check-catalogs.php --complete-all
@@ -228,6 +228,15 @@ jobs:
           docker exec --user www-data jellydash-sqlite-ci php -r 'file_put_contents("/var/www/html/public/uploads/images/health-check.png", base64_decode("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=")); file_put_contents("/var/www/html/public/uploads/blocked.php", "<?php http_response_code(299);");'
           curl --fail --silent --output /dev/null http://127.0.0.1:18080/uploads/images/health-check.png
           test "$(curl --silent --output /dev/null --write-out '%{http_code}' http://127.0.0.1:18080/uploads/blocked.php)" = "403"
+
+          asset_headers="$(curl --fail --silent --dump-header - --output /dev/null --header 'Accept-Encoding: gzip' 'http://127.0.0.1:18080/assets/css/dashboard.css?v=ci-check')"
+          printf '%s\n' "$asset_headers" | grep -qi '^content-encoding:.*gzip'
+          printf '%s\n' "$asset_headers" | grep -qi '^cache-control:.*max-age=31536000.*immutable'
+          unversioned_headers="$(curl --fail --silent --dump-header - --output /dev/null 'http://127.0.0.1:18080/assets/img/jellydash_logo.svg')"
+          printf '%s\n' "$unversioned_headers" | grep -qi '^cache-control:.*max-age=86400'
+          ! printf '%s\n' "$unversioned_headers" | grep -qi 'immutable'
+          login_headers="$(curl --fail --silent --dump-header - --output /dev/null 'http://127.0.0.1:18080/login')"
+          printf '%s\n' "$login_headers" | grep -qi '^cache-control:.*no-store'
 
           docker exec jellydash-sqlite-ci test -f /var/www/html/var/data/jellydash.sqlite
           test "$(docker exec jellydash-sqlite-ci stat -c '%U:%G' /var/www/html/var/data/jellydash.sqlite)" = "www-data:www-data"

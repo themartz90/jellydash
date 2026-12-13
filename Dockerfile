@@ -25,8 +25,9 @@ RUN apt-get update \
         gmp \
         gd \
         intl \
-    && php -r "exit(extension_loaded('curl') && extension_loaded('mbstring') && extension_loaded('mysqli') && extension_loaded('gmp') && extension_loaded('gd') && extension_loaded('intl') && extension_loaded('sqlite3') && extension_loaded('openssl') ? 0 : 1);" \
-    && a2enmod rewrite headers \
+        opcache \
+    && php -r "exit(extension_loaded('curl') && extension_loaded('mbstring') && extension_loaded('mysqli') && extension_loaded('gmp') && extension_loaded('gd') && extension_loaded('intl') && extension_loaded('sqlite3') && extension_loaded('openssl') && extension_loaded('Zend OPcache') ? 0 : 1);" \
+    && a2enmod rewrite headers deflate \
     && rm -rf /var/lib/apt/lists/*
 
 COPY --from=composer:2.10.3@sha256:d8f6343d3fae98107426bc49163ccad46ef85aabd4a27d80a74401fab4aba332 /usr/bin/composer /usr/bin/composer

@@ -131,6 +131,27 @@ final class DockerPackagingTest extends TestCase
         self::assertTrue($configuration['zend.exception_ignore_args']);
     }
 
+    public function testContainerPhpAndApacheEnableOpcacheCompressionAndImmutableAssets(): void
+    {
+        $configuration = parse_ini_file(ROOT_DIR . '/docker/php/app.ini', false, INI_SCANNER_TYPED);
+        self::assertIsArray($configuration);
+        self::assertSame(1, $configuration['opcache.enable'] ?? null);
+        self::assertSame(0, $configuration['opcache.enable_cli'] ?? null);
+        self::assertSame(1, $configuration['opcache.validate_timestamps'] ?? null);
+        self::assertGreaterThanOrEqual(64, (int) ($configuration['opcache.memory_consumption'] ?? 0));
+
+        $dockerfile = (string) file_get_contents(ROOT_DIR . '/Dockerfile');
+        self::assertStringContainsString("extension_loaded('Zend OPcache')", $dockerfile);
+        self::assertStringContainsString('a2enmod rewrite headers deflate', $dockerfile);
+
+        $apache = (string) file_get_contents(ROOT_DIR . '/docker/apache/000-default.conf');
+        self::assertStringContainsString('<IfModule mod_deflate.c>', $apache);
+        self::assertStringContainsString('AddOutputFilterByType DEFLATE', $apache);
+        self::assertStringContainsString('<Directory /var/www/html/public/assets>', $apache);
+        self::assertStringContainsString('public, max-age=31536000, immutable', $apache);
+        self::assertStringContainsString('public, max-age=86400', $apache);
+    }
+
     private function createMarker(string $path): void
     {
         $absolutePath = $this->contextDirectory . DIRECTORY_SEPARATOR

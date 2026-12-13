@@ -34,6 +34,15 @@ $command = $argv[1] ?? '';
 try {
     Config::bool('AUTH_ENABLED', false);
 
+    $resetConsoleConnections = static function (): void {
+        try {
+            Container::db()->getDibi()->disconnect();
+        } catch (\Throwable) {
+        }
+        Container::reset();
+        AppSettings::clearCache();
+    };
+
     switch ($command) {
         case 'user:add':
             $db = Container::db();
@@ -145,6 +154,38 @@ try {
                 $result = (new Downloads\Collector($connections, new Downloads\DownloadRepository()))->run();
                 return $result['failed'] === 0;
             }, 'request_failed');
+            break;
+
+        case 'downloads:watch':
+            $activeInterval = Downloads\Collector::INTERVAL;
+            $idleInterval = max($activeInterval, 30);
+            (new Console\PeriodicWorker(
+                static function (): bool {
+                    AppSettings::clearCache();
+                    if (!Downloads\Feature::enabled(true)) {
+                        return false;
+                    }
+                    $connections = new Integrations\ConnectionRepository();
+                    if (array_filter($connections->all(), static fn ($connection): bool => $connection->enabled) === []) {
+                        return false;
+                    }
+                    (new Health\WorkerMonitor())->observe('downloads', static function () use ($connections): bool {
+                        $result = (new Downloads\Collector($connections, new Downloads\DownloadRepository()))->run();
+                        return $result['failed'] === 0;
+                    }, 'request_failed');
+
+                    return true;
+                },
+                static function (int $seconds): void {
+                    sleep($seconds);
+                },
+                static function (\Throwable $error): void {
+                    Log::logException($error);
+                },
+                $resetConsoleConnections,
+                $activeInterval,
+                $idleInterval,
+            ))->run();
             break;
 
         case 'history:watch':
@@ -399,10 +440,92 @@ try {
             break;
 
         case 'artwork:expire':
-            $db = Container::db();
-            $removed = (new Jellyfin\ArtworkRepository($db))->purgeExpiredExternal(time());
-            Jellyfin\ExternalPosterCache::expire();
-            echo "Expired external poster records: {$removed}\n";
+            $watch = ($argv[2] ?? '') === '--watch';
+            if (!$watch) {
+                $db = Container::db();
+                $removed = (new Jellyfin\ArtworkRepository($db))->purgeExpiredExternal(time());
+                Jellyfin\ExternalPosterCache::expire();
+                echo "Expired external poster records: {$removed}\n";
+                break;
+            }
+            (new Console\PeriodicWorker(
+                static function (): bool {
+                    AppSettings::clearCache();
+                    $db = Container::db();
+                    $removed = (new Jellyfin\ArtworkRepository($db))->purgeExpiredExternal(time());
+                    Jellyfin\ExternalPosterCache::expire();
+                    if ($removed > 0) {
+                        echo "Expired external poster records: {$removed}\n";
+                    }
+
+                    return true;
+                },
+                static function (int $seconds): void {
+                    sleep($seconds);
+                },
+                static function (\Throwable $error): void {
+                    Log::logException($error);
+                },
+                $resetConsoleConnections,
+                60,
+            ))->run();
+            break;
+
+        case 'artwork:watch':
+            $lastExpireAt = 0.0;
+            (new Console\PeriodicWorker(
+                static function () use (&$lastExpireAt, $resetConsoleConnections): bool {
+                    AppSettings::clearCache();
+                    $nowMono = hrtime(true) / 1e9;
+                    if ($lastExpireAt === 0.0 || ($nowMono - $lastExpireAt) >= 60.0) {
+                        try {
+                            $db = Container::db();
+                            $removed = (new Jellyfin\ArtworkRepository($db))->purgeExpiredExternal(time());
+                            Jellyfin\ExternalPosterCache::expire();
+                            if ($removed > 0) {
+                                echo "Expired external poster records: {$removed}\n";
+                            }
+                            $lastExpireAt = $nowMono;
+                        } catch (\Throwable $error) {
+                            Log::logException($error);
+                            if ($error instanceof \Dibi\Exception || $error instanceof \PDOException) {
+                                $resetConsoleConnections();
+                            }
+                        }
+                    }
+
+                    $db = Container::db();
+                    if (Jellyfin\JellyfinRuntime::hasEnabledSecondary($db)) {
+                        (new Console\JellyfinWorkerGroup())->run('artwork:poll', Jellyfin\JellyfinRuntime::enabledIds($db), 180.0);
+                        return true;
+                    }
+                    $jellyfin = Jellyfin\JellyfinRuntime::find(Jellyfin\JellyfinConnection::PRIMARY_ID, $db);
+                    if ($jellyfin === null || !$jellyfin->enabled) {
+                        return false;
+                    }
+                    if (!$jellyfin->configured() && $jellyfin->source !== 'unavailable') {
+                        return false;
+                    }
+                    $result = (new Jellyfin\ArtworkCollector($db, connection: $jellyfin))->runBatch();
+                    if ($result['error'] !== null) {
+                        echo 'Artwork collection paused: ' . $result['error'] . "\n";
+                    }
+                    $external = (new Jellyfin\ExternalPosterCollector($db))->runBatch();
+                    if ($external['error'] !== null) {
+                        echo 'External poster recovery paused: ' . $external['error'] . "\n";
+                    }
+
+                    return true;
+                },
+                static function (int $seconds): void {
+                    sleep($seconds);
+                },
+                static function (\Throwable $error): void {
+                    Log::logException($error);
+                },
+                $resetConsoleConnections,
+                30,
+            ))->run();
             break;
 
         case 'artwork:poll':
