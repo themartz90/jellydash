@@ -8,6 +8,7 @@ use Mk\Framework\Container;
 use Mk\Framework\Database;
 use Mk\Framework\DatabasePlatform;
 use Mk\Framework\Log;
+use Mk\Framework\SchemaReadyCache;
 
 final class PlayHistoryRepository implements LibraryHistorySource
 {
@@ -1733,7 +1734,9 @@ final class PlayHistoryRepository implements LibraryHistorySource
             return;
         }
 
-        PlayHistorySchema::ensure($this->database);
+        SchemaReadyCache::ensure($this->platform, 'play_history', function (): void {
+            PlayHistorySchema::ensure($this->database);
+        });
         self::$schemaConnections[$this->db] = true;
     }
 

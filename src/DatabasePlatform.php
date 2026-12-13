@@ -11,10 +11,28 @@ namespace Mk\Framework;
 final class DatabasePlatform
 {
     private bool $sqlite;
+    /** @var array<string, true>|null */
+    private ?array $tablesCache = null;
+    /** @var array<string, array<string, true>> */
+    private array $columnsCache = [];
+    /** @var array<string, array<string, true>> */
+    private array $indexesCache = [];
 
     public function __construct(private readonly \Dibi\Connection $connection)
     {
         $this->sqlite = self::isSqliteDriver((string) $connection->getConfig('driver'));
+    }
+
+    public function connection(): \Dibi\Connection
+    {
+        return $this->connection;
+    }
+
+    public function clearMetadataCache(): void
+    {
+        $this->tablesCache = null;
+        $this->columnsCache = [];
+        $this->indexesCache = [];
     }
 
     public static function isSqliteDriver(string $driver): bool
@@ -30,20 +48,36 @@ final class DatabasePlatform
     public function createTable(string $mariaDbSql, string $sqliteSql): void
     {
         $this->connection->query($this->sqlite ? $sqliteSql : $mariaDbSql);
+        $this->tablesCache = null;
     }
 
     /** @phpstan-impure */
     public function tableExists(string $table): bool
     {
-        return $this->connection->getDatabaseInfo()->hasTable($table);
+        if ($this->tablesCache === null) {
+            $tables = [];
+            foreach ($this->connection->getDriver()->getReflector()->getTables() as $info) {
+                $tables[strtolower((string) $info['name'])] = true;
+            }
+            $this->tablesCache = $tables;
+        }
+
+        return isset($this->tablesCache[strtolower($table)]);
     }
 
     /** @phpstan-impure */
     public function columnExists(string $table, string $column): bool
     {
-        return $this->connection->getDatabaseInfo()
-            ->getTable($table)
-            ->hasColumn($column);
+        $tableKey = strtolower($table);
+        if (!isset($this->columnsCache[$tableKey])) {
+            $columns = [];
+            foreach ($this->connection->getDriver()->getReflector()->getColumns($table) as $info) {
+                $columns[strtolower((string) $info['name'])] = true;
+            }
+            $this->columnsCache[$tableKey] = $columns;
+        }
+
+        return isset($this->columnsCache[$tableKey][strtolower($column)]);
     }
 
     public function addColumn(
@@ -51,6 +85,7 @@ final class DatabasePlatform
         string $mariaDbDefinition,
         string $sqliteDefinition,
     ): void {
+        unset($this->columnsCache[strtolower($table)]);
         $escapedTable = $this->connection->getDriver()->escapeIdentifier($table);
         $definition = $this->sqlite ? $sqliteDefinition : $mariaDbDefinition;
         $this->connection->query('ALTER TABLE ' . $escapedTable . ' ADD COLUMN ' . $definition);
@@ -68,6 +103,7 @@ final class DatabasePlatform
             return;
         }
 
+        unset($this->indexesCache[strtolower($table)]);
         $driver = $this->connection->getDriver();
         $escapedColumns = array_map($driver->escapeIdentifier(...), $columns);
 
@@ -92,6 +128,7 @@ final class DatabasePlatform
             return;
         }
 
+        unset($this->indexesCache[strtolower($table)]);
         $driver = $this->connection->getDriver();
         $escapedColumns = array_map($driver->escapeIdentifier(...), $columns);
 
@@ -112,12 +149,15 @@ final class DatabasePlatform
     /** @phpstan-impure */
     private function indexExists(string $table, string $name): bool
     {
-        foreach ($this->connection->getDatabaseInfo()->getTable($table)->getIndexes() as $index) {
-            if (strcasecmp($index->getName(), $name) === 0) {
-                return true;
+        $tableKey = strtolower($table);
+        if (!isset($this->indexesCache[$tableKey])) {
+            $indexes = [];
+            foreach ($this->connection->getDriver()->getReflector()->getIndexes($table) as $info) {
+                $indexes[strtolower((string) $info['name'])] = true;
             }
+            $this->indexesCache[$tableKey] = $indexes;
         }
 
-        return false;
+        return isset($this->indexesCache[$tableKey][strtolower($name)]);
     }
 }

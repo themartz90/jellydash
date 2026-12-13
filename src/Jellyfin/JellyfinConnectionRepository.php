@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Mk\Framework\Jellyfin;
 
 use Mk\Framework\Database;
+use Mk\Framework\SchemaReadyCache;
 use Mk\Framework\Integrations\CredentialStore;
 
 /**
@@ -14,6 +15,8 @@ use Mk\Framework\Integrations\CredentialStore;
 final class JellyfinConnectionRepository
 {
     private readonly \Dibi\Connection $db;
+    /** @var \WeakMap<\Dibi\Connection, true>|null */
+    private static ?\WeakMap $schemaConnections = null;
 
     public function __construct(
         private readonly Database $database,
@@ -28,55 +31,64 @@ final class JellyfinConnectionRepository
 
     public static function ensureSchema(Database $database): void
     {
-        $database->getPlatform()->createTable(
-            'CREATE TABLE IF NOT EXISTS `jellyfin_connection` (
-                `id` varchar(32) CHARACTER SET ascii COLLATE ascii_bin NOT NULL PRIMARY KEY,
-                `endpoint` varchar(2048) DEFAULT NULL,
-                `link_url` varchar(2048) DEFAULT NULL,
-                `credential_envelope` mediumtext DEFAULT NULL,
-                `verify_tls` tinyint NOT NULL,
-                `verified_server_id` varchar(128) CHARACTER SET ascii COLLATE ascii_bin DEFAULT NULL,
-                `display_name` varchar(80) DEFAULT NULL,
-                `storage_scope` char(64) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
-                `config_revision` bigint NOT NULL,
-                CHECK (`id` = \'jellyfin-primary\')
-            ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci',
-            'CREATE TABLE IF NOT EXISTS `jellyfin_connection` (
-                `id` TEXT NOT NULL PRIMARY KEY CHECK (`id` = \'jellyfin-primary\'),
-                `endpoint` TEXT DEFAULT NULL,
-                `link_url` TEXT DEFAULT NULL,
-                `credential_envelope` TEXT DEFAULT NULL,
-                `verify_tls` INTEGER NOT NULL,
-                `verified_server_id` TEXT DEFAULT NULL,
-                `display_name` TEXT DEFAULT NULL,
-                `storage_scope` TEXT NOT NULL,
-                `config_revision` INTEGER NOT NULL
-            )'
-        );
+        $db = $database->getDibi();
+        self::$schemaConnections ??= new \WeakMap();
+        if (isset(self::$schemaConnections[$db])) {
+            return;
+        }
+
         $platform = $database->getPlatform();
-        if (!$platform->columnExists('jellyfin_connection', 'display_name')) {
-            try {
-                $platform->addColumn('jellyfin_connection', 'display_name varchar(80) DEFAULT NULL', 'display_name TEXT DEFAULT NULL');
-            } catch (\Dibi\DriverException $error) {
-                if (!$platform->columnExists('jellyfin_connection', 'display_name')) {
-                    throw $error;
+        SchemaReadyCache::ensure($platform, 'jellyfin_connections', static function () use ($platform): void {
+            $platform->createTable(
+                'CREATE TABLE IF NOT EXISTS `jellyfin_connection` (
+                    `id` varchar(32) CHARACTER SET ascii COLLATE ascii_bin NOT NULL PRIMARY KEY,
+                    `endpoint` varchar(2048) DEFAULT NULL,
+                    `link_url` varchar(2048) DEFAULT NULL,
+                    `credential_envelope` mediumtext DEFAULT NULL,
+                    `verify_tls` tinyint NOT NULL,
+                    `verified_server_id` varchar(128) CHARACTER SET ascii COLLATE ascii_bin DEFAULT NULL,
+                    `display_name` varchar(80) DEFAULT NULL,
+                    `storage_scope` char(64) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+                    `config_revision` bigint NOT NULL,
+                    CHECK (`id` = \'jellyfin-primary\')
+                ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci',
+                'CREATE TABLE IF NOT EXISTS `jellyfin_connection` (
+                    `id` TEXT NOT NULL PRIMARY KEY CHECK (`id` = \'jellyfin-primary\'),
+                    `endpoint` TEXT DEFAULT NULL,
+                    `link_url` TEXT DEFAULT NULL,
+                    `credential_envelope` TEXT DEFAULT NULL,
+                    `verify_tls` INTEGER NOT NULL,
+                    `verified_server_id` TEXT DEFAULT NULL,
+                    `display_name` TEXT DEFAULT NULL,
+                    `storage_scope` TEXT NOT NULL,
+                    `config_revision` INTEGER NOT NULL
+                )'
+            );
+            if (!$platform->columnExists('jellyfin_connection', 'display_name')) {
+                try {
+                    $platform->addColumn('jellyfin_connection', 'display_name varchar(80) DEFAULT NULL', 'display_name TEXT DEFAULT NULL');
+                } catch (\Dibi\DriverException $error) {
+                    if (!$platform->columnExists('jellyfin_connection', 'display_name')) {
+                        throw $error;
+                    }
                 }
             }
-        }
-        $database->getPlatform()->createTable(
-            'CREATE TABLE IF NOT EXISTS jellyfin_secondary_connections (
-                id char(32) CHARACTER SET ascii COLLATE ascii_bin NOT NULL PRIMARY KEY,
-                display_name varchar(80) NOT NULL, endpoint varchar(2048) NOT NULL, link_url varchar(2048) DEFAULT NULL,
-                credential_envelope mediumtext NOT NULL, verify_tls tinyint NOT NULL, enabled tinyint NOT NULL,
-                verified_server_id varchar(128) CHARACTER SET ascii COLLATE ascii_bin NOT NULL UNIQUE,
-                storage_scope char(64) CHARACTER SET ascii COLLATE ascii_bin NOT NULL UNIQUE, config_revision bigint NOT NULL
-            ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci',
-            'CREATE TABLE IF NOT EXISTS jellyfin_secondary_connections (
-                id TEXT NOT NULL PRIMARY KEY, display_name TEXT NOT NULL, endpoint TEXT NOT NULL, link_url TEXT DEFAULT NULL,
-                credential_envelope TEXT NOT NULL, verify_tls INTEGER NOT NULL, enabled INTEGER NOT NULL,
-                verified_server_id TEXT NOT NULL UNIQUE, storage_scope TEXT NOT NULL UNIQUE, config_revision INTEGER NOT NULL
-            )',
-        );
+            $platform->createTable(
+                'CREATE TABLE IF NOT EXISTS jellyfin_secondary_connections (
+                    id char(32) CHARACTER SET ascii COLLATE ascii_bin NOT NULL PRIMARY KEY,
+                    display_name varchar(80) NOT NULL, endpoint varchar(2048) NOT NULL, link_url varchar(2048) DEFAULT NULL,
+                    credential_envelope mediumtext NOT NULL, verify_tls tinyint NOT NULL, enabled tinyint NOT NULL,
+                    verified_server_id varchar(128) CHARACTER SET ascii COLLATE ascii_bin NOT NULL UNIQUE,
+                    storage_scope char(64) CHARACTER SET ascii COLLATE ascii_bin NOT NULL UNIQUE, config_revision bigint NOT NULL
+                ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci',
+                'CREATE TABLE IF NOT EXISTS jellyfin_secondary_connections (
+                    id TEXT NOT NULL PRIMARY KEY, display_name TEXT NOT NULL, endpoint TEXT NOT NULL, link_url TEXT DEFAULT NULL,
+                    credential_envelope TEXT NOT NULL, verify_tls INTEGER NOT NULL, enabled INTEGER NOT NULL,
+                    verified_server_id TEXT NOT NULL UNIQUE, storage_scope TEXT NOT NULL UNIQUE, config_revision INTEGER NOT NULL
+                )',
+            );
+        });
+        self::$schemaConnections[$db] = true;
     }
 
     /** @return ConnectionRow|null */

@@ -29,9 +29,9 @@ final class DatabaseSchemaInitializer
         new ArtworkRepository($database);
         new PushSubscriptionRepository($database);
         new SeerrRequestRepository($database);
-        WorkerStatusRepository::ensureSchema($database);
+        WorkerStatusRepository::ensureSchemaOnce($database);
         JellyfinConnectionRepository::ensureSchema($database);
         ConnectionRepository::ensureSchema($database);
-        DownloadRepository::ensureSchema($database);
+        DownloadRepository::ensureSchemaOnce($database);
     }
 }

@@ -7,6 +7,7 @@ namespace Mk\Framework\Jellyfin;
 use Mk\Framework\Config;
 use Mk\Framework\Container;
 use Mk\Framework\Database;
+use Mk\Framework\SchemaReadyCache;
 
 /** Durable poster data, separate from playback rows and disposable caches. */
 final class ArtworkRepository
@@ -1288,7 +1289,10 @@ final class ArtworkRepository
             return;
         }
 
-        ArtworkSchema::ensure($this->database->getPlatform());
+        $platform = $this->database->getPlatform();
+        SchemaReadyCache::ensure($platform, 'artwork', static function () use ($platform): void {
+            ArtworkSchema::ensure($platform);
+        });
         self::$initialized[$this->db] = true;
     }
 }

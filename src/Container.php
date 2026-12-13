@@ -41,6 +41,7 @@ final class Container
     public static function reset(): void
     {
         self::$services = [];
+        SchemaReadyCache::reset();
     }
 
     private static function makeLogger(): LoggerInterface

@@ -8,6 +8,7 @@ use Mk\Framework\Config;
 use Mk\Framework\Container;
 use Mk\Framework\Database;
 use Mk\Framework\DatabasePlatform;
+use Mk\Framework\SchemaReadyCache;
 
 /**
  * Local mirror of Jellyseerr requests.
@@ -321,66 +322,68 @@ final class SeerrRequestRepository
             return;
         }
 
-        $this->platform->createTable(
-            'CREATE TABLE IF NOT EXISTS `seerr_requests` (
-                `id` bigint NOT NULL AUTO_INCREMENT,
-                `request_id` int NOT NULL,
-                `media_type` varchar(16) NOT NULL,
-                `tmdb_id` int NOT NULL,
-                `title` varchar(255) NOT NULL,
-                `year` varchar(4) DEFAULT NULL,
-                `poster_path` varchar(255) DEFAULT NULL,
-                `requested_by` varchar(128) DEFAULT NULL,
-                `request_status` tinyint NOT NULL DEFAULT 0,
-                `media_status` tinyint NOT NULL DEFAULT 0,
-                `is_4k` tinyint(1) NOT NULL DEFAULT 0,
-                `season_count` int DEFAULT NULL,
-                `requested_at` datetime NOT NULL,
-                `requested_at_epoch` bigint DEFAULT NULL,
-                `notified` tinyint(1) NOT NULL DEFAULT 0,
-                `notification_attempts` tinyint NOT NULL DEFAULT 0,
-                `notification_claim_token` varchar(64) DEFAULT NULL,
-                `notification_claimed_at_epoch` bigint DEFAULT NULL,
-                `notification_next_attempt_at_epoch` bigint DEFAULT NULL,
-                `created_at` datetime NOT NULL,
-                PRIMARY KEY (`id`),
-                UNIQUE KEY `uniq_request_id` (`request_id`),
-                KEY `idx_requested_at` (`requested_at`)
-            ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci',
-            'CREATE TABLE IF NOT EXISTS `seerr_requests` (
-                `id` INTEGER PRIMARY KEY AUTOINCREMENT,
-                `request_id` INTEGER NOT NULL,
-                `media_type` TEXT NOT NULL,
-                `tmdb_id` INTEGER NOT NULL,
-                `title` TEXT NOT NULL,
-                `year` TEXT DEFAULT NULL,
-                `poster_path` TEXT DEFAULT NULL,
-                `requested_by` TEXT DEFAULT NULL,
-                `request_status` INTEGER NOT NULL DEFAULT 0,
-                `media_status` INTEGER NOT NULL DEFAULT 0,
-                `is_4k` INTEGER NOT NULL DEFAULT 0,
-                `season_count` INTEGER DEFAULT NULL,
-                `requested_at` TEXT NOT NULL,
-                `requested_at_epoch` INTEGER DEFAULT NULL,
-                `notified` INTEGER NOT NULL DEFAULT 0,
-                `notification_attempts` INTEGER NOT NULL DEFAULT 0,
-                `notification_claim_token` TEXT DEFAULT NULL,
-                `notification_claimed_at_epoch` INTEGER DEFAULT NULL,
-                `notification_next_attempt_at_epoch` INTEGER DEFAULT NULL,
-                `created_at` TEXT NOT NULL,
-                UNIQUE (`request_id`)
-            )'
-        );
-        $this->platform->createSqliteIndex('idx_requested_at', 'seerr_requests', ['requested_at']);
+        SchemaReadyCache::ensure($this->platform, 'seerr_requests', function (): void {
+            $this->platform->createTable(
+                'CREATE TABLE IF NOT EXISTS `seerr_requests` (
+                    `id` bigint NOT NULL AUTO_INCREMENT,
+                    `request_id` int NOT NULL,
+                    `media_type` varchar(16) NOT NULL,
+                    `tmdb_id` int NOT NULL,
+                    `title` varchar(255) NOT NULL,
+                    `year` varchar(4) DEFAULT NULL,
+                    `poster_path` varchar(255) DEFAULT NULL,
+                    `requested_by` varchar(128) DEFAULT NULL,
+                    `request_status` tinyint NOT NULL DEFAULT 0,
+                    `media_status` tinyint NOT NULL DEFAULT 0,
+                    `is_4k` tinyint(1) NOT NULL DEFAULT 0,
+                    `season_count` int DEFAULT NULL,
+                    `requested_at` datetime NOT NULL,
+                    `requested_at_epoch` bigint DEFAULT NULL,
+                    `notified` tinyint(1) NOT NULL DEFAULT 0,
+                    `notification_attempts` tinyint NOT NULL DEFAULT 0,
+                    `notification_claim_token` varchar(64) DEFAULT NULL,
+                    `notification_claimed_at_epoch` bigint DEFAULT NULL,
+                    `notification_next_attempt_at_epoch` bigint DEFAULT NULL,
+                    `created_at` datetime NOT NULL,
+                    PRIMARY KEY (`id`),
+                    UNIQUE KEY `uniq_request_id` (`request_id`),
+                    KEY `idx_requested_at` (`requested_at`)
+                ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci',
+                'CREATE TABLE IF NOT EXISTS `seerr_requests` (
+                    `id` INTEGER PRIMARY KEY AUTOINCREMENT,
+                    `request_id` INTEGER NOT NULL,
+                    `media_type` TEXT NOT NULL,
+                    `tmdb_id` INTEGER NOT NULL,
+                    `title` TEXT NOT NULL,
+                    `year` TEXT DEFAULT NULL,
+                    `poster_path` TEXT DEFAULT NULL,
+                    `requested_by` TEXT DEFAULT NULL,
+                    `request_status` INTEGER NOT NULL DEFAULT 0,
+                    `media_status` INTEGER NOT NULL DEFAULT 0,
+                    `is_4k` INTEGER NOT NULL DEFAULT 0,
+                    `season_count` INTEGER DEFAULT NULL,
+                    `requested_at` TEXT NOT NULL,
+                    `requested_at_epoch` INTEGER DEFAULT NULL,
+                    `notified` INTEGER NOT NULL DEFAULT 0,
+                    `notification_attempts` INTEGER NOT NULL DEFAULT 0,
+                    `notification_claim_token` TEXT DEFAULT NULL,
+                    `notification_claimed_at_epoch` INTEGER DEFAULT NULL,
+                    `notification_next_attempt_at_epoch` INTEGER DEFAULT NULL,
+                    `created_at` TEXT NOT NULL,
+                    UNIQUE (`request_id`)
+                )'
+            );
+            $this->platform->createSqliteIndex('idx_requested_at', 'seerr_requests', ['requested_at']);
 
-        $this->ensureColumn('requested_at_epoch', '`requested_at_epoch` bigint DEFAULT NULL AFTER `requested_at`', '`requested_at_epoch` INTEGER DEFAULT NULL');
-        $this->ensureColumn('metadata_pending', '`metadata_pending` tinyint DEFAULT NULL', '`metadata_pending` INTEGER DEFAULT NULL');
-        $this->ensureColumn('metadata_attempts', '`metadata_attempts` int NOT NULL DEFAULT 0', '`metadata_attempts` INTEGER NOT NULL DEFAULT 0');
-        $this->ensureColumn('metadata_retry_at_epoch', '`metadata_retry_at_epoch` bigint DEFAULT NULL', '`metadata_retry_at_epoch` INTEGER DEFAULT NULL');
-        $this->ensureColumn('notification_attempts', '`notification_attempts` tinyint NOT NULL DEFAULT 0 AFTER `notified`', '`notification_attempts` INTEGER NOT NULL DEFAULT 0');
-        $this->ensureColumn('notification_claim_token', '`notification_claim_token` varchar(64) DEFAULT NULL AFTER `notification_attempts`', '`notification_claim_token` TEXT DEFAULT NULL');
-        $this->ensureColumn('notification_claimed_at_epoch', '`notification_claimed_at_epoch` bigint DEFAULT NULL AFTER `notification_claim_token`', '`notification_claimed_at_epoch` INTEGER DEFAULT NULL');
-        $this->ensureColumn('notification_next_attempt_at_epoch', '`notification_next_attempt_at_epoch` bigint DEFAULT NULL AFTER `notification_claimed_at_epoch`', '`notification_next_attempt_at_epoch` INTEGER DEFAULT NULL');
+            $this->ensureColumn('requested_at_epoch', '`requested_at_epoch` bigint DEFAULT NULL AFTER `requested_at`', '`requested_at_epoch` INTEGER DEFAULT NULL');
+            $this->ensureColumn('metadata_pending', '`metadata_pending` tinyint DEFAULT NULL', '`metadata_pending` INTEGER DEFAULT NULL');
+            $this->ensureColumn('metadata_attempts', '`metadata_attempts` int NOT NULL DEFAULT 0', '`metadata_attempts` INTEGER NOT NULL DEFAULT 0');
+            $this->ensureColumn('metadata_retry_at_epoch', '`metadata_retry_at_epoch` bigint DEFAULT NULL', '`metadata_retry_at_epoch` INTEGER DEFAULT NULL');
+            $this->ensureColumn('notification_attempts', '`notification_attempts` tinyint NOT NULL DEFAULT 0 AFTER `notified`', '`notification_attempts` INTEGER NOT NULL DEFAULT 0');
+            $this->ensureColumn('notification_claim_token', '`notification_claim_token` varchar(64) DEFAULT NULL AFTER `notification_attempts`', '`notification_claim_token` TEXT DEFAULT NULL');
+            $this->ensureColumn('notification_claimed_at_epoch', '`notification_claimed_at_epoch` bigint DEFAULT NULL AFTER `notification_claim_token`', '`notification_claimed_at_epoch` INTEGER DEFAULT NULL');
+            $this->ensureColumn('notification_next_attempt_at_epoch', '`notification_next_attempt_at_epoch` bigint DEFAULT NULL AFTER `notification_claimed_at_epoch`', '`notification_next_attempt_at_epoch` INTEGER DEFAULT NULL');
+        });
 
         self::$schemaConnections[$this->db] = true;
     }

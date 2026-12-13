@@ -7,6 +7,7 @@ namespace Mk\Framework\Jellyfin;
 use Mk\Framework\Container;
 use Mk\Framework\Database;
 use Mk\Framework\DatabasePlatform;
+use Mk\Framework\SchemaReadyCache;
 use Mk\Framework\Log;
 
 final class ThemePlaybackExclusions
@@ -468,52 +469,54 @@ final class ThemePlaybackExclusions
         if (isset(self::$schemaConnections[$this->db])) {
             return;
         }
-        $this->platform->createTable(
-            'CREATE TABLE IF NOT EXISTS `theme_item_classifications` (
-                `server_key` char(64) NOT NULL,
-                `item_id` varchar(64) NOT NULL,
-                `item_type` varchar(16) NOT NULL,
-                `classification` varchar(16) NOT NULL,
-                `attempts` tinyint NOT NULL DEFAULT 0,
-                `next_retry_epoch` bigint DEFAULT NULL,
-                `updated_at_epoch` bigint NOT NULL,
-                `observation_version` bigint NOT NULL DEFAULT 0,
-                PRIMARY KEY (`server_key`, `item_id`),
-                KEY `idx_theme_retry` (`server_key`, `classification`, `next_retry_epoch`)
-            ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin',
-            'CREATE TABLE IF NOT EXISTS `theme_item_classifications` (
-                `server_key` TEXT NOT NULL,
-                `item_id` TEXT NOT NULL,
-                `item_type` TEXT NOT NULL,
-                `classification` TEXT NOT NULL,
-                `attempts` INTEGER NOT NULL DEFAULT 0,
-                `next_retry_epoch` INTEGER DEFAULT NULL,
-                `updated_at_epoch` INTEGER NOT NULL,
-                `observation_version` INTEGER NOT NULL DEFAULT 0,
-                PRIMARY KEY (`server_key`, `item_id`)
-            )',
-        );
-        $this->platform->createSqliteIndex('idx_theme_retry', 'theme_item_classifications', ['server_key', 'classification', 'next_retry_epoch']);
-        if (!$this->platform->columnExists('theme_item_classifications', 'observation_version')) {
-            try {
-                $this->platform->addColumn('theme_item_classifications', '`observation_version` bigint NOT NULL DEFAULT 0', '`observation_version` INTEGER NOT NULL DEFAULT 0');
-            } catch (\Dibi\Exception $e) {
-                if (!$this->platform->columnExists('theme_item_classifications', 'observation_version')) {
-                    throw $e;
+        SchemaReadyCache::ensure($this->platform, 'theme_exclusions', function (): void {
+            $this->platform->createTable(
+                'CREATE TABLE IF NOT EXISTS `theme_item_classifications` (
+                    `server_key` char(64) NOT NULL,
+                    `item_id` varchar(64) NOT NULL,
+                    `item_type` varchar(16) NOT NULL,
+                    `classification` varchar(16) NOT NULL,
+                    `attempts` tinyint NOT NULL DEFAULT 0,
+                    `next_retry_epoch` bigint DEFAULT NULL,
+                    `updated_at_epoch` bigint NOT NULL,
+                    `observation_version` bigint NOT NULL DEFAULT 0,
+                    PRIMARY KEY (`server_key`, `item_id`),
+                    KEY `idx_theme_retry` (`server_key`, `classification`, `next_retry_epoch`)
+                ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin',
+                'CREATE TABLE IF NOT EXISTS `theme_item_classifications` (
+                    `server_key` TEXT NOT NULL,
+                    `item_id` TEXT NOT NULL,
+                    `item_type` TEXT NOT NULL,
+                    `classification` TEXT NOT NULL,
+                    `attempts` INTEGER NOT NULL DEFAULT 0,
+                    `next_retry_epoch` INTEGER DEFAULT NULL,
+                    `updated_at_epoch` INTEGER NOT NULL,
+                    `observation_version` INTEGER NOT NULL DEFAULT 0,
+                    PRIMARY KEY (`server_key`, `item_id`)
+                )',
+            );
+            $this->platform->createSqliteIndex('idx_theme_retry', 'theme_item_classifications', ['server_key', 'classification', 'next_retry_epoch']);
+            if (!$this->platform->columnExists('theme_item_classifications', 'observation_version')) {
+                try {
+                    $this->platform->addColumn('theme_item_classifications', '`observation_version` bigint NOT NULL DEFAULT 0', '`observation_version` INTEGER NOT NULL DEFAULT 0');
+                } catch (\Dibi\Exception $e) {
+                    if (!$this->platform->columnExists('theme_item_classifications', 'observation_version')) {
+                        throw $e;
+                    }
                 }
             }
-        }
-        $this->platform->createTable(
-            'CREATE TABLE IF NOT EXISTS `theme_classification_state` (
-                `server_key` char(64) NOT NULL,
-                `revision` bigint NOT NULL DEFAULT 0,
-                PRIMARY KEY (`server_key`)
-            ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin',
-            'CREATE TABLE IF NOT EXISTS `theme_classification_state` (
-                `server_key` TEXT PRIMARY KEY,
-                `revision` INTEGER NOT NULL DEFAULT 0
-            )',
-        );
+            $this->platform->createTable(
+                'CREATE TABLE IF NOT EXISTS `theme_classification_state` (
+                    `server_key` char(64) NOT NULL,
+                    `revision` bigint NOT NULL DEFAULT 0,
+                    PRIMARY KEY (`server_key`)
+                ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin',
+                'CREATE TABLE IF NOT EXISTS `theme_classification_state` (
+                    `server_key` TEXT PRIMARY KEY,
+                    `revision` INTEGER NOT NULL DEFAULT 0
+                )',
+            );
+        });
         self::$schemaConnections[$this->db] = true;
     }
 }

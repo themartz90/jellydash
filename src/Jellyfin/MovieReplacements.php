@@ -7,6 +7,7 @@ namespace Mk\Framework\Jellyfin;
 use Mk\Framework\Container;
 use Mk\Framework\Database;
 use Mk\Framework\DatabasePlatform;
+use Mk\Framework\SchemaReadyCache;
 
 final class MovieReplacements
 {
@@ -283,22 +284,24 @@ final class MovieReplacements
         if (isset(self::$schemaConnections[$this->db])) {
             return;
         }
-        $this->platform->createTable(
-            'CREATE TABLE IF NOT EXISTS `movie_replacements` (
-                `server_key` varbinary(64) NOT NULL,
-                `item_id` varbinary(64) NOT NULL,
-                `replacement_id` varbinary(64) NOT NULL,
-                PRIMARY KEY (`server_key`, `item_id`),
-                KEY `idx_movie_replacement_target` (`server_key`, `replacement_id`)
-            ) ENGINE=InnoDB',
-            'CREATE TABLE IF NOT EXISTS `movie_replacements` (
-                `server_key` TEXT COLLATE BINARY NOT NULL,
-                `item_id` TEXT COLLATE BINARY NOT NULL,
-                `replacement_id` TEXT COLLATE BINARY NOT NULL,
-                PRIMARY KEY (`server_key`, `item_id`)
-            )',
-        );
-        $this->platform->createSqliteIndex('idx_movie_replacement_target', 'movie_replacements', ['server_key', 'replacement_id']);
+        SchemaReadyCache::ensure($this->platform, 'movie_replacements', function (): void {
+            $this->platform->createTable(
+                'CREATE TABLE IF NOT EXISTS `movie_replacements` (
+                    `server_key` varbinary(64) NOT NULL,
+                    `item_id` varbinary(64) NOT NULL,
+                    `replacement_id` varbinary(64) NOT NULL,
+                    PRIMARY KEY (`server_key`, `item_id`),
+                    KEY `idx_movie_replacement_target` (`server_key`, `replacement_id`)
+                ) ENGINE=InnoDB',
+                'CREATE TABLE IF NOT EXISTS `movie_replacements` (
+                    `server_key` TEXT COLLATE BINARY NOT NULL,
+                    `item_id` TEXT COLLATE BINARY NOT NULL,
+                    `replacement_id` TEXT COLLATE BINARY NOT NULL,
+                    PRIMARY KEY (`server_key`, `item_id`)
+                )',
+            );
+            $this->platform->createSqliteIndex('idx_movie_replacement_target', 'movie_replacements', ['server_key', 'replacement_id']);
+        });
         self::$schemaConnections[$this->db] = true;
     }
 }

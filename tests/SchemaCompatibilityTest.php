@@ -485,16 +485,25 @@ final class SchemaCompatibilityTest extends TestCase
         $properties = [
             [AppSettings::class, 'cache', null],
             [AppSettings::class, 'schemaConnections', null],
+            [Database::class, 'authSchemaConnections', null],
             [PlayHistoryRepository::class, 'schemaConnections', null],
             [\Mk\Framework\Jellyfin\ThemePlaybackExclusions::class, 'schemaConnections', null],
             [MovieReplacements::class, 'schemaConnections', null],
             [MovieIdentityRepository::class, 'schemaConnections', null],
             [PushSubscriptionRepository::class, 'schemaConnections', null],
             [SeerrRequestRepository::class, 'schemaConnections', null],
+            [WorkerStatusRepository::class, 'schemaConnections', null],
+            [\Mk\Framework\Jellyfin\JellyfinConnectionRepository::class, 'schemaConnections', null],
+            [ConnectionRepository::class, 'schemaConnections', null],
+            [DownloadRepository::class, 'schemaConnections', null],
         ];
 
         foreach ($properties as [$class, $property, $value]) {
             (new \ReflectionClass($class))->getProperty($property)->setValue(null, $value);
+        }
+        \Mk\Framework\SchemaReadyCache::reset();
+        if (isset($this->database)) {
+            $this->database->getPlatform()->clearMetadataCache();
         }
     }
 

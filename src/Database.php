@@ -8,6 +8,8 @@ class Database
 {
     private \Dibi\Connection $dibi;
     private DatabasePlatform $platform;
+    /** @var \WeakMap<\Dibi\Connection, true>|null */
+    private static ?\WeakMap $authSchemaConnections = null;
 
     public function __construct(?\Dibi\Connection $connection = null)
     {
@@ -42,6 +44,19 @@ class Database
      * bootstrap its own tables. Called from the console user commands.
      */
     public function ensureAuthSchema(): void
+    {
+        self::$authSchemaConnections ??= new \WeakMap();
+        if (isset(self::$authSchemaConnections[$this->dibi])) {
+            return;
+        }
+
+        SchemaReadyCache::ensure($this->platform, 'auth', function (): void {
+            $this->initializeAuthSchema();
+        });
+        self::$authSchemaConnections[$this->dibi] = true;
+    }
+
+    private function initializeAuthSchema(): void
     {
         $this->platform->createTable(
             'CREATE TABLE IF NOT EXISTS `users` (

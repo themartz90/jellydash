@@ -6,6 +6,7 @@ namespace Mk\Framework\Downloads;
 
 use Mk\Framework\Container;
 use Mk\Framework\Database;
+use Mk\Framework\SchemaReadyCache;
 use Mk\Framework\Integrations\Connection;
 use Mk\Framework\Integrations\ConnectionRepository;
 use Mk\Framework\Integrations\CredentialStore;
@@ -28,123 +29,148 @@ final class DownloadRepository
         $this->database = $database ?? Container::db();
         $this->db = $this->database->getDibi();
         $this->store = $store ?? new CredentialStore();
-        self::ensureSchema($this->database);
+        self::ensureSchemaOnce($this->database);
         $this->connections = new ConnectionRepository($this->database, $this->store);
+    }
+
+    /** @var \WeakMap<\Dibi\Connection, true>|null */
+    private static ?\WeakMap $schemaConnections = null;
+
+    public static function ensureSchemaOnce(Database $database): void
+    {
+        ConnectionRepository::ensureSchema($database);
+        $db = $database->getDibi();
+        self::$schemaConnections ??= new \WeakMap();
+        if (isset(self::$schemaConnections[$db])) {
+            return;
+        }
+
+        self::runSchema($database, false);
+        self::$schemaConnections[$db] = true;
     }
 
     public static function ensureSchema(Database $database): void
     {
         ConnectionRepository::ensureSchema($database);
-        $database->getPlatform()->createTable(
-            'CREATE TABLE IF NOT EXISTS `download_connection_state` (
-                `connection_id` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_bin NOT NULL,
-                `config_revision` bigint NOT NULL,
-                `lease_token` char(64) CHARACTER SET ascii COLLATE ascii_bin DEFAULT NULL,
-                `lease_expires_at` bigint DEFAULT NULL,
-                `next_due_at` bigint NOT NULL DEFAULT 0,
-                `last_attempt_at` bigint DEFAULT NULL,
-                `last_success_at` bigint DEFAULT NULL,
-                `failure_code` varchar(64) CHARACTER SET ascii COLLATE ascii_bin DEFAULT NULL,
-                `failure_count` int NOT NULL DEFAULT 0,
-                `cursor_json` mediumtext DEFAULT NULL,
-                `snapshot_json` mediumtext DEFAULT NULL,
-                `snapshot_at` bigint DEFAULT NULL,
-                `session_envelope` mediumtext DEFAULT NULL,
-                PRIMARY KEY (`connection_id`),
-                KEY `idx_download_state_due` (`next_due_at`, `lease_expires_at`)
-            ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci',
-            'CREATE TABLE IF NOT EXISTS `download_connection_state` (
-                `connection_id` TEXT NOT NULL PRIMARY KEY COLLATE BINARY,
-                `config_revision` INTEGER NOT NULL,
-                `lease_token` TEXT DEFAULT NULL COLLATE BINARY,
-                `lease_expires_at` INTEGER DEFAULT NULL,
-                `next_due_at` INTEGER NOT NULL DEFAULT 0,
-                `last_attempt_at` INTEGER DEFAULT NULL,
-                `last_success_at` INTEGER DEFAULT NULL,
-                `failure_code` TEXT DEFAULT NULL COLLATE BINARY,
-                `failure_count` INTEGER NOT NULL DEFAULT 0,
-                `cursor_json` TEXT DEFAULT NULL,
-                `snapshot_json` TEXT DEFAULT NULL,
-                `snapshot_at` INTEGER DEFAULT NULL,
-                `session_envelope` TEXT DEFAULT NULL
-            )'
-        );
-        $database->getPlatform()->createSqliteIndex(
-            'idx_download_state_due',
-            'download_connection_state',
-            ['next_due_at', 'lease_expires_at'],
-        );
+        self::runSchema($database, true);
+        self::$schemaConnections ??= new \WeakMap();
+        self::$schemaConnections[$database->getDibi()] = true;
+    }
 
-        $database->getPlatform()->createTable(
-            'CREATE TABLE IF NOT EXISTS `download_completions` (
-                `connection_id` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_bin NOT NULL,
-                `source_id_digest` char(64) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
-                `source_id` varchar(256) CHARACTER SET utf8mb4 COLLATE utf8mb4_bin NOT NULL,
-                `title` varchar(1024) NOT NULL,
-                `category` varchar(256) NOT NULL DEFAULT \'\',
-                `tags_json` mediumtext NOT NULL,
-                `size_bytes` bigint DEFAULT NULL,
-                `status` varchar(16) NOT NULL DEFAULT \'completed\',
-                `completed_at` bigint DEFAULT NULL,
-                `observed_at` bigint NOT NULL,
-                `last_seen_at` bigint NOT NULL,
-                PRIMARY KEY (`connection_id`, `source_id_digest`),
-                KEY `idx_download_completion_recent` (`connection_id`, `completed_at`, `observed_at`)
-            ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci',
-            'CREATE TABLE IF NOT EXISTS `download_completions` (
-                `connection_id` TEXT NOT NULL COLLATE BINARY,
-                `source_id_digest` TEXT NOT NULL COLLATE BINARY,
-                `source_id` TEXT NOT NULL COLLATE BINARY,
-                `title` TEXT NOT NULL,
-                `category` TEXT NOT NULL DEFAULT \'\',
-                `tags_json` TEXT NOT NULL,
-                `size_bytes` INTEGER DEFAULT NULL,
-                `status` TEXT NOT NULL DEFAULT \'completed\',
-                `completed_at` INTEGER DEFAULT NULL,
-                `observed_at` INTEGER NOT NULL,
-                `last_seen_at` INTEGER NOT NULL,
-                PRIMARY KEY (`connection_id`, `source_id_digest`)
-            )'
-        );
+    private static function runSchema(Database $database, bool $forceRefresh): void
+    {
         $platform = $database->getPlatform();
-        if (!$platform->columnExists('download_completions', 'status')) {
-            try {
-                $platform->addColumn('download_completions',
-                    "`status` varchar(16) NOT NULL DEFAULT 'completed'",
-                    "`status` TEXT NOT NULL DEFAULT 'completed'");
-            } catch (\Dibi\Exception $e) {
-                if (!$platform->columnExists('download_completions', 'status')) {
-                    throw $e;
+        SchemaReadyCache::ensure($platform, 'downloads', static function () use ($database, $platform): void {
+            $platform->createTable(
+                'CREATE TABLE IF NOT EXISTS `download_connection_state` (
+                    `connection_id` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_bin NOT NULL,
+                    `config_revision` bigint NOT NULL,
+                    `lease_token` char(64) CHARACTER SET ascii COLLATE ascii_bin DEFAULT NULL,
+                    `lease_expires_at` bigint DEFAULT NULL,
+                    `next_due_at` bigint NOT NULL DEFAULT 0,
+                    `last_attempt_at` bigint DEFAULT NULL,
+                    `last_success_at` bigint DEFAULT NULL,
+                    `failure_code` varchar(64) CHARACTER SET ascii COLLATE ascii_bin DEFAULT NULL,
+                    `failure_count` int NOT NULL DEFAULT 0,
+                    `cursor_json` mediumtext DEFAULT NULL,
+                    `snapshot_json` mediumtext DEFAULT NULL,
+                    `snapshot_at` bigint DEFAULT NULL,
+                    `session_envelope` mediumtext DEFAULT NULL,
+                    PRIMARY KEY (`connection_id`),
+                    KEY `idx_download_state_due` (`next_due_at`, `lease_expires_at`)
+                ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci',
+                'CREATE TABLE IF NOT EXISTS `download_connection_state` (
+                    `connection_id` TEXT NOT NULL PRIMARY KEY COLLATE BINARY,
+                    `config_revision` INTEGER NOT NULL,
+                    `lease_token` TEXT DEFAULT NULL COLLATE BINARY,
+                    `lease_expires_at` INTEGER DEFAULT NULL,
+                    `next_due_at` INTEGER NOT NULL DEFAULT 0,
+                    `last_attempt_at` INTEGER DEFAULT NULL,
+                    `last_success_at` INTEGER DEFAULT NULL,
+                    `failure_code` TEXT DEFAULT NULL COLLATE BINARY,
+                    `failure_count` INTEGER NOT NULL DEFAULT 0,
+                    `cursor_json` TEXT DEFAULT NULL,
+                    `snapshot_json` TEXT DEFAULT NULL,
+                    `snapshot_at` INTEGER DEFAULT NULL,
+                    `session_envelope` TEXT DEFAULT NULL
+                )'
+            );
+            $platform->createSqliteIndex(
+                'idx_download_state_due',
+                'download_connection_state',
+                ['next_due_at', 'lease_expires_at'],
+            );
+
+            $platform->createTable(
+                'CREATE TABLE IF NOT EXISTS `download_completions` (
+                    `connection_id` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_bin NOT NULL,
+                    `source_id_digest` char(64) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+                    `source_id` varchar(256) CHARACTER SET utf8mb4 COLLATE utf8mb4_bin NOT NULL,
+                    `title` varchar(1024) NOT NULL,
+                    `category` varchar(256) NOT NULL DEFAULT \'\',
+                    `tags_json` mediumtext NOT NULL,
+                    `size_bytes` bigint DEFAULT NULL,
+                    `status` varchar(16) NOT NULL DEFAULT \'completed\',
+                    `completed_at` bigint DEFAULT NULL,
+                    `observed_at` bigint NOT NULL,
+                    `last_seen_at` bigint NOT NULL,
+                    PRIMARY KEY (`connection_id`, `source_id_digest`),
+                    KEY `idx_download_completion_recent` (`connection_id`, `completed_at`, `observed_at`)
+                ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci',
+                'CREATE TABLE IF NOT EXISTS `download_completions` (
+                    `connection_id` TEXT NOT NULL COLLATE BINARY,
+                    `source_id_digest` TEXT NOT NULL COLLATE BINARY,
+                    `source_id` TEXT NOT NULL COLLATE BINARY,
+                    `title` TEXT NOT NULL,
+                    `category` TEXT NOT NULL DEFAULT \'\',
+                    `tags_json` TEXT NOT NULL,
+                    `size_bytes` INTEGER DEFAULT NULL,
+                    `status` TEXT NOT NULL DEFAULT \'completed\',
+                    `completed_at` INTEGER DEFAULT NULL,
+                    `observed_at` INTEGER NOT NULL,
+                    `last_seen_at` INTEGER NOT NULL,
+                    PRIMARY KEY (`connection_id`, `source_id_digest`)
+                )'
+            );
+            if (!$platform->columnExists('download_completions', 'status')) {
+                try {
+                    $platform->addColumn('download_completions',
+                        "`status` varchar(16) NOT NULL DEFAULT 'completed'",
+                        "`status` TEXT NOT NULL DEFAULT 'completed'");
+                } catch (\Dibi\Exception $e) {
+                    if (!$platform->columnExists('download_completions', 'status')) {
+                        throw $e;
+                    }
                 }
             }
-        }
-        if (!$platform->isSqlite() && self::completionCategoryLength($database) < 256) {
-            try {
-                $database->getDibi()->query(
-                    "ALTER TABLE `download_completions` MODIFY COLUMN `category` varchar(256) NOT NULL DEFAULT ''"
-                );
-            } catch (\Dibi\Exception $e) {
-                if (self::completionCategoryLength($database) < 256) {
-                    throw $e;
+            if (!$platform->isSqlite() && self::completionCategoryLength($database) < 256) {
+                try {
+                    $database->getDibi()->query(
+                        "ALTER TABLE `download_completions` MODIFY COLUMN `category` varchar(256) NOT NULL DEFAULT ''"
+                    );
+                } catch (\Dibi\Exception $e) {
+                    if (self::completionCategoryLength($database) < 256) {
+                        throw $e;
+                    }
                 }
             }
-        }
-        if (!$platform->isSqlite() && self::completionTagsNeedUpgrade($database)) {
-            try {
-                $database->getDibi()->query(
-                    'ALTER TABLE `download_completions` MODIFY COLUMN `tags_json` mediumtext NOT NULL'
-                );
-            } catch (\Dibi\Exception $e) {
-                if (self::completionTagsNeedUpgrade($database)) {
-                    throw $e;
+            if (!$platform->isSqlite() && self::completionTagsNeedUpgrade($database)) {
+                try {
+                    $database->getDibi()->query(
+                        'ALTER TABLE `download_completions` MODIFY COLUMN `tags_json` mediumtext NOT NULL'
+                    );
+                } catch (\Dibi\Exception $e) {
+                    if (self::completionTagsNeedUpgrade($database)) {
+                        throw $e;
+                    }
                 }
             }
-        }
-        $database->getPlatform()->createSqliteIndex(
-            'idx_download_completion_recent',
-            'download_completions',
-            ['connection_id', 'completed_at', 'observed_at'],
-        );
+            $platform->createSqliteIndex(
+                'idx_download_completion_recent',
+                'download_completions',
+                ['connection_id', 'completed_at', 'observed_at'],
+            );
+        }, $forceRefresh);
     }
 
     /** @phpstan-impure */

@@ -7,6 +7,7 @@ namespace Mk\Framework\Integrations;
 use Mk\Framework\Config;
 use Mk\Framework\Container;
 use Mk\Framework\Database;
+use Mk\Framework\SchemaReadyCache;
 use Mk\Framework\Downloads\DownloadRepository;
 
 final class ConnectionRepository
@@ -17,6 +18,8 @@ final class ConnectionRepository
     private readonly Database $database;
     private readonly \Dibi\Connection $db;
     private readonly CredentialStore $store;
+    /** @var \WeakMap<\Dibi\Connection, true>|null */
+    private static ?\WeakMap $schemaConnections = null;
 
     public function __construct(?Database $database = null, ?CredentialStore $store = null)
     {
@@ -28,53 +31,63 @@ final class ConnectionRepository
 
     public static function ensureSchema(Database $database): void
     {
-        $database->getPlatform()->createTable(
-            'CREATE TABLE IF NOT EXISTS `integration_connections` (
-                `id` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_bin NOT NULL,
-                `provider` varchar(16) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
-                `display_name` varchar(128) NOT NULL,
-                `endpoint` varchar(2048) NOT NULL,
-                `endpoint_hash` char(64) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
-                `username` varchar(256) NOT NULL DEFAULT \'\',
-                `verify_tls` tinyint(1) NOT NULL DEFAULT 1,
-                `enabled` tinyint(1) NOT NULL DEFAULT 1,
-                `filter_mode` varchar(16) CHARACTER SET ascii COLLATE ascii_bin NOT NULL DEFAULT \'all\',
-                `categories_json` text NOT NULL,
-                `tags_json` text NOT NULL,
-                `credential_envelope` mediumtext DEFAULT NULL,
-                `credential_source` varchar(16) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
-                `config_revision` bigint NOT NULL,
-                `created_at_epoch` bigint NOT NULL,
-                `updated_at_epoch` bigint NOT NULL,
-                PRIMARY KEY (`id`),
-                UNIQUE KEY `uniq_integration_provider_endpoint` (`provider`, `endpoint_hash`),
-                KEY `idx_integration_connection_enabled` (`enabled`)
-            ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci',
-            'CREATE TABLE IF NOT EXISTS `integration_connections` (
-                `id` TEXT NOT NULL PRIMARY KEY COLLATE BINARY,
-                `provider` TEXT NOT NULL COLLATE BINARY,
-                `display_name` TEXT NOT NULL,
-                `endpoint` TEXT NOT NULL,
-                `endpoint_hash` TEXT NOT NULL COLLATE BINARY,
-                `username` TEXT NOT NULL DEFAULT \'\',
-                `verify_tls` INTEGER NOT NULL DEFAULT 1,
-                `enabled` INTEGER NOT NULL DEFAULT 1,
-                `filter_mode` TEXT NOT NULL DEFAULT \'all\' COLLATE BINARY,
-                `categories_json` TEXT NOT NULL,
-                `tags_json` TEXT NOT NULL,
-                `credential_envelope` TEXT DEFAULT NULL,
-                `credential_source` TEXT NOT NULL COLLATE BINARY,
-                `config_revision` INTEGER NOT NULL,
-                `created_at_epoch` INTEGER NOT NULL,
-                `updated_at_epoch` INTEGER NOT NULL,
-                UNIQUE (`provider`, `endpoint_hash`)
-            )'
-        );
-        $database->getPlatform()->createSqliteIndex(
-            'idx_integration_connection_enabled',
-            'integration_connections',
-            ['enabled'],
-        );
+        $db = $database->getDibi();
+        self::$schemaConnections ??= new \WeakMap();
+        if (isset(self::$schemaConnections[$db])) {
+            return;
+        }
+
+        $platform = $database->getPlatform();
+        SchemaReadyCache::ensure($platform, 'integration_connections', static function () use ($platform): void {
+            $platform->createTable(
+                'CREATE TABLE IF NOT EXISTS `integration_connections` (
+                    `id` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_bin NOT NULL,
+                    `provider` varchar(16) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+                    `display_name` varchar(128) NOT NULL,
+                    `endpoint` varchar(2048) NOT NULL,
+                    `endpoint_hash` char(64) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+                    `username` varchar(256) NOT NULL DEFAULT \'\',
+                    `verify_tls` tinyint(1) NOT NULL DEFAULT 1,
+                    `enabled` tinyint(1) NOT NULL DEFAULT 1,
+                    `filter_mode` varchar(16) CHARACTER SET ascii COLLATE ascii_bin NOT NULL DEFAULT \'all\',
+                    `categories_json` text NOT NULL,
+                    `tags_json` text NOT NULL,
+                    `credential_envelope` mediumtext DEFAULT NULL,
+                    `credential_source` varchar(16) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+                    `config_revision` bigint NOT NULL,
+                    `created_at_epoch` bigint NOT NULL,
+                    `updated_at_epoch` bigint NOT NULL,
+                    PRIMARY KEY (`id`),
+                    UNIQUE KEY `uniq_integration_provider_endpoint` (`provider`, `endpoint_hash`),
+                    KEY `idx_integration_connection_enabled` (`enabled`)
+                ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci',
+                'CREATE TABLE IF NOT EXISTS `integration_connections` (
+                    `id` TEXT NOT NULL PRIMARY KEY COLLATE BINARY,
+                    `provider` TEXT NOT NULL COLLATE BINARY,
+                    `display_name` TEXT NOT NULL,
+                    `endpoint` TEXT NOT NULL,
+                    `endpoint_hash` TEXT NOT NULL COLLATE BINARY,
+                    `username` TEXT NOT NULL DEFAULT \'\',
+                    `verify_tls` INTEGER NOT NULL DEFAULT 1,
+                    `enabled` INTEGER NOT NULL DEFAULT 1,
+                    `filter_mode` TEXT NOT NULL DEFAULT \'all\' COLLATE BINARY,
+                    `categories_json` TEXT NOT NULL,
+                    `tags_json` TEXT NOT NULL,
+                    `credential_envelope` TEXT DEFAULT NULL,
+                    `credential_source` TEXT NOT NULL COLLATE BINARY,
+                    `config_revision` INTEGER NOT NULL,
+                    `created_at_epoch` INTEGER NOT NULL,
+                    `updated_at_epoch` INTEGER NOT NULL,
+                    UNIQUE (`provider`, `endpoint_hash`)
+                )'
+            );
+            $platform->createSqliteIndex(
+                'idx_integration_connection_enabled',
+                'integration_connections',
+                ['enabled'],
+            );
+        });
+        self::$schemaConnections[$db] = true;
     }
 
     /** @return list<Connection> */
@@ -116,7 +129,7 @@ final class ConnectionRepository
             ->where('credential_envelope IS NOT NULL')->fetchSingle() > 0) {
             return true;
         }
-        DownloadRepository::ensureSchema($this->database);
+        DownloadRepository::ensureSchemaOnce($this->database);
 
         return (int) $this->db->select('COUNT(*)')->from('download_connection_state')
             ->where('session_envelope IS NOT NULL')->fetchSingle() > 0;
@@ -125,7 +138,7 @@ final class ConnectionRepository
     public function save(Connection $candidate, ?string $secret, ?int $expectedRevision = null): Connection
     {
         $candidate = $this->validated($candidate);
-        DownloadRepository::ensureSchema($this->database);
+        DownloadRepository::ensureSchemaOnce($this->database);
 
         $existingRow = $this->db->select('*')->from('integration_connections')
             ->where('id = %s', $candidate->id)->fetch();
@@ -237,7 +250,7 @@ final class ConnectionRepository
 
     public function delete(string $id, int $expectedRevision): void
     {
-        DownloadRepository::ensureSchema($this->database);
+        DownloadRepository::ensureSchemaOnce($this->database);
         $this->beginWrite();
         try {
             $this->lockConnectionRows();

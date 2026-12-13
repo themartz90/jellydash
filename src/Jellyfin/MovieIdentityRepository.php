@@ -7,6 +7,7 @@ namespace Mk\Framework\Jellyfin;
 use Mk\Framework\Container;
 use Mk\Framework\Database;
 use Mk\Framework\DatabasePlatform;
+use Mk\Framework\SchemaReadyCache;
 
 final class MovieIdentityRepository
 {
@@ -189,35 +190,37 @@ final class MovieIdentityRepository
         if (isset(self::$schemaConnections[$this->db])) {
             return;
         }
-        $this->platform->createTable(
-            'CREATE TABLE IF NOT EXISTS `movie_identity_items` (
-                `server_key` varbinary(64) NOT NULL,
-                `item_id` varbinary(64) NOT NULL,
-                `data_json` longtext NOT NULL,
-                PRIMARY KEY (`server_key`, `item_id`)
-            ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin',
-            'CREATE TABLE IF NOT EXISTS `movie_identity_items` (
-                `server_key` TEXT COLLATE BINARY NOT NULL,
-                `item_id` TEXT COLLATE BINARY NOT NULL,
-                `data_json` TEXT NOT NULL,
-                PRIMARY KEY (`server_key`, `item_id`)
-            )',
-        );
-        $this->platform->createTable(
-            'CREATE TABLE IF NOT EXISTS `movie_identity_state` (
-                `server_key` varbinary(64) NOT NULL,
-                `data_json` longtext NOT NULL,
-                `lease_token` varbinary(64) DEFAULT NULL,
-                `lease_until_epoch` bigint NOT NULL DEFAULT 0,
-                PRIMARY KEY (`server_key`)
-            ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin',
-            'CREATE TABLE IF NOT EXISTS `movie_identity_state` (
-                `server_key` TEXT COLLATE BINARY NOT NULL PRIMARY KEY,
-                `data_json` TEXT NOT NULL,
-                `lease_token` TEXT COLLATE BINARY DEFAULT NULL,
-                `lease_until_epoch` INTEGER NOT NULL DEFAULT 0
-            )',
-        );
+        SchemaReadyCache::ensure($this->platform, 'movie_identity', function (): void {
+            $this->platform->createTable(
+                'CREATE TABLE IF NOT EXISTS `movie_identity_items` (
+                    `server_key` varbinary(64) NOT NULL,
+                    `item_id` varbinary(64) NOT NULL,
+                    `data_json` longtext NOT NULL,
+                    PRIMARY KEY (`server_key`, `item_id`)
+                ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin',
+                'CREATE TABLE IF NOT EXISTS `movie_identity_items` (
+                    `server_key` TEXT COLLATE BINARY NOT NULL,
+                    `item_id` TEXT COLLATE BINARY NOT NULL,
+                    `data_json` TEXT NOT NULL,
+                    PRIMARY KEY (`server_key`, `item_id`)
+                )',
+            );
+            $this->platform->createTable(
+                'CREATE TABLE IF NOT EXISTS `movie_identity_state` (
+                    `server_key` varbinary(64) NOT NULL,
+                    `data_json` longtext NOT NULL,
+                    `lease_token` varbinary(64) DEFAULT NULL,
+                    `lease_until_epoch` bigint NOT NULL DEFAULT 0,
+                    PRIMARY KEY (`server_key`)
+                ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin',
+                'CREATE TABLE IF NOT EXISTS `movie_identity_state` (
+                    `server_key` TEXT COLLATE BINARY NOT NULL PRIMARY KEY,
+                    `data_json` TEXT NOT NULL,
+                    `lease_token` TEXT COLLATE BINARY DEFAULT NULL,
+                    `lease_until_epoch` INTEGER NOT NULL DEFAULT 0
+                )',
+            );
+        });
         self::$schemaConnections[$this->db] = true;
     }
 }

@@ -6,6 +6,7 @@ namespace Mk\Framework\Health;
 
 use Mk\Framework\Container;
 use Mk\Framework\Database;
+use Mk\Framework\SchemaReadyCache;
 
 final class WorkerStatusRepository
 {
@@ -32,66 +33,89 @@ final class WorkerStatusRepository
 
     private readonly Database $database;
     private readonly \Dibi\Connection $connection;
+    /** @var \WeakMap<\Dibi\Connection, true>|null */
+    private static ?\WeakMap $schemaConnections = null;
 
     public function __construct(?Database $database = null)
     {
         $this->database = $database ?? Container::db();
         $this->connection = $this->database->getDibi();
-        self::ensureSchema($this->database);
+        self::ensureSchemaOnce($this->database);
+    }
+
+    public static function ensureSchemaOnce(Database $database): void
+    {
+        $db = $database->getDibi();
+        self::$schemaConnections ??= new \WeakMap();
+        if (isset(self::$schemaConnections[$db])) {
+            return;
+        }
+
+        self::runSchema($database, false);
+        self::$schemaConnections[$db] = true;
     }
 
     public static function ensureSchema(Database $database): void
     {
-        $database->getPlatform()->createTable(
-            'CREATE TABLE IF NOT EXISTS `system_status` (
-                `source_id` varchar(64) NOT NULL,
-                `component` varchar(64) NOT NULL,
-                `attempt_sequence` bigint NOT NULL DEFAULT 0,
-                `attempt_token` char(64) DEFAULT NULL,
-                `status` varchar(16) NOT NULL,
-                `error_code` varchar(64) DEFAULT NULL,
-                `last_started_at` bigint DEFAULT NULL,
-                `last_finished_at` bigint DEFAULT NULL,
-                `last_success_at` bigint DEFAULT NULL,
-                PRIMARY KEY (`source_id`, `component`)
-            ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci',
-            'CREATE TABLE IF NOT EXISTS `system_status` (
-                `source_id` TEXT NOT NULL,
-                `component` TEXT NOT NULL,
-                `attempt_sequence` INTEGER NOT NULL DEFAULT 0,
-                `attempt_token` TEXT DEFAULT NULL,
-                `status` TEXT NOT NULL,
-                `error_code` TEXT DEFAULT NULL,
-                `last_started_at` INTEGER DEFAULT NULL,
-                `last_finished_at` INTEGER DEFAULT NULL,
-                `last_success_at` INTEGER DEFAULT NULL,
-                PRIMARY KEY (`source_id`, `component`)
-            )'
-        );
+        self::runSchema($database, true);
+        self::$schemaConnections ??= new \WeakMap();
+        self::$schemaConnections[$database->getDibi()] = true;
+    }
 
+    private static function runSchema(Database $database, bool $forceRefresh): void
+    {
         $platform = $database->getPlatform();
-        $columns = [
-            'attempt_sequence' => ['`attempt_sequence` bigint NOT NULL DEFAULT 0', '`attempt_sequence` INTEGER NOT NULL DEFAULT 0'],
-            'attempt_token' => ['`attempt_token` char(64) DEFAULT NULL', '`attempt_token` TEXT DEFAULT NULL'],
-            'status' => ['`status` varchar(16) NOT NULL DEFAULT \'failed\'', '`status` TEXT NOT NULL DEFAULT \'failed\''],
-            'error_code' => ['`error_code` varchar(64) DEFAULT NULL', '`error_code` TEXT DEFAULT NULL'],
-            'last_started_at' => ['`last_started_at` bigint DEFAULT NULL', '`last_started_at` INTEGER DEFAULT NULL'],
-            'last_finished_at' => ['`last_finished_at` bigint DEFAULT NULL', '`last_finished_at` INTEGER DEFAULT NULL'],
-            'last_success_at' => ['`last_success_at` bigint DEFAULT NULL', '`last_success_at` INTEGER DEFAULT NULL'],
-        ];
-        foreach ($columns as $name => [$mariaDb, $sqlite]) {
-            if (!$platform->columnExists('system_status', $name)) {
-                try {
-                    $platform->addColumn('system_status', $mariaDb, $sqlite);
-                } catch (\Dibi\Exception $e) {
-                    // Another request may have completed the same lazy schema
-                    // upgrade after our existence check.
-                    if (!$platform->columnExists('system_status', $name)) {
-                        throw $e;
+        SchemaReadyCache::ensure($platform, 'worker_status', static function () use ($platform): void {
+            $platform->createTable(
+                'CREATE TABLE IF NOT EXISTS `system_status` (
+                    `source_id` varchar(64) NOT NULL,
+                    `component` varchar(64) NOT NULL,
+                    `attempt_sequence` bigint NOT NULL DEFAULT 0,
+                    `attempt_token` char(64) DEFAULT NULL,
+                    `status` varchar(16) NOT NULL,
+                    `error_code` varchar(64) DEFAULT NULL,
+                    `last_started_at` bigint DEFAULT NULL,
+                    `last_finished_at` bigint DEFAULT NULL,
+                    `last_success_at` bigint DEFAULT NULL,
+                    PRIMARY KEY (`source_id`, `component`)
+                ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci',
+                'CREATE TABLE IF NOT EXISTS `system_status` (
+                    `source_id` TEXT NOT NULL,
+                    `component` TEXT NOT NULL,
+                    `attempt_sequence` INTEGER NOT NULL DEFAULT 0,
+                    `attempt_token` TEXT DEFAULT NULL,
+                    `status` TEXT NOT NULL,
+                    `error_code` TEXT DEFAULT NULL,
+                    `last_started_at` INTEGER DEFAULT NULL,
+                    `last_finished_at` INTEGER DEFAULT NULL,
+                    `last_success_at` INTEGER DEFAULT NULL,
+                    PRIMARY KEY (`source_id`, `component`)
+                )'
+            );
+
+            $columns = [
+                'attempt_sequence' => ['`attempt_sequence` bigint NOT NULL DEFAULT 0', '`attempt_sequence` INTEGER NOT NULL DEFAULT 0'],
+                'attempt_token' => ['`attempt_token` char(64) DEFAULT NULL', '`attempt_token` TEXT DEFAULT NULL'],
+                'status' => ['`status` varchar(16) NOT NULL DEFAULT \'failed\'', '`status` TEXT NOT NULL DEFAULT \'failed\''],
+                'error_code' => ['`error_code` varchar(64) DEFAULT NULL', '`error_code` TEXT DEFAULT NULL'],
+                'last_started_at' => ['`last_started_at` bigint DEFAULT NULL', '`last_started_at` INTEGER DEFAULT NULL'],
+                'last_finished_at' => ['`last_finished_at` bigint DEFAULT NULL', '`last_finished_at` INTEGER DEFAULT NULL'],
+                'last_success_at' => ['`last_success_at` bigint DEFAULT NULL', '`last_success_at` INTEGER DEFAULT NULL'],
+            ];
+            foreach ($columns as $name => [$mariaDb, $sqlite]) {
+                if (!$platform->columnExists('system_status', $name)) {
+                    try {
+                        $platform->addColumn('system_status', $mariaDb, $sqlite);
+                    } catch (\Dibi\Exception $e) {
+                        // Another request may have completed the same lazy schema
+                        // upgrade after our existence check.
+                        if (!$platform->columnExists('system_status', $name)) {
+                            throw $e;
+                        }
                     }
                 }
             }
-        }
+        }, $forceRefresh);
     }
 
     public function start(string $component, string $source = 'default', ?int $now = null): string

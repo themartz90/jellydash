@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Mk\Framework\Jellyfin;
 
 use Mk\Framework\Database;
+use Mk\Framework\SchemaReadyCache;
 
 /** Keeps the current viewing generation separately from immutable historical rows. */
 final class PlaybackSessionState
@@ -19,22 +20,25 @@ final class PlaybackSessionState
         if (isset(self::$schemaConnections[$database->getDibi()])) {
             return;
         }
-        $database->getPlatform()->createTable(
-            'CREATE TABLE IF NOT EXISTS history_playback_sessions (source_key varchar(64) NOT NULL, connection_key varchar(64) NOT NULL, owner_key varchar(64) NOT NULL, server_key varchar(64) NOT NULL, journal_key varchar(32) NOT NULL, capture_order bigint NOT NULL, observed_at bigint NOT NULL, is_open tinyint NOT NULL DEFAULT 0, item_id varchar(64) DEFAULT NULL, stream_key varchar(128) DEFAULT NULL, PRIMARY KEY(source_key,connection_key)) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci',
-            'CREATE TABLE IF NOT EXISTS history_playback_sessions (source_key TEXT NOT NULL, connection_key TEXT NOT NULL, owner_key TEXT NOT NULL, server_key TEXT NOT NULL, journal_key TEXT NOT NULL, capture_order INTEGER NOT NULL, observed_at INTEGER NOT NULL, is_open INTEGER NOT NULL DEFAULT 0, item_id TEXT DEFAULT NULL, stream_key TEXT DEFAULT NULL, PRIMARY KEY(source_key,connection_key))'
-        );
-        foreach (['pending_item_id' => 64, 'pending_stream_key' => 128, 'pending_owner_key' => 64, 'pending_server_key' => 64, 'play_session_id' => 128, 'pending_play_session_id' => 128] as $column => $size) {
-            if (!$database->getPlatform()->columnExists('history_playback_sessions', $column)) {
-                $database->getPlatform()->addColumn('history_playback_sessions', '`' . $column . '` varchar(' . $size . ') DEFAULT NULL', '`' . $column . '` TEXT DEFAULT NULL');
+        $platform = $database->getPlatform();
+        SchemaReadyCache::ensure($platform, 'playback_sessions', static function () use ($platform): void {
+            $platform->createTable(
+                'CREATE TABLE IF NOT EXISTS history_playback_sessions (source_key varchar(64) NOT NULL, connection_key varchar(64) NOT NULL, owner_key varchar(64) NOT NULL, server_key varchar(64) NOT NULL, journal_key varchar(32) NOT NULL, capture_order bigint NOT NULL, observed_at bigint NOT NULL, is_open tinyint NOT NULL DEFAULT 0, item_id varchar(64) DEFAULT NULL, stream_key varchar(128) DEFAULT NULL, PRIMARY KEY(source_key,connection_key)) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci',
+                'CREATE TABLE IF NOT EXISTS history_playback_sessions (source_key TEXT NOT NULL, connection_key TEXT NOT NULL, owner_key TEXT NOT NULL, server_key TEXT NOT NULL, journal_key TEXT NOT NULL, capture_order INTEGER NOT NULL, observed_at INTEGER NOT NULL, is_open INTEGER NOT NULL DEFAULT 0, item_id TEXT DEFAULT NULL, stream_key TEXT DEFAULT NULL, PRIMARY KEY(source_key,connection_key))'
+            );
+            foreach (['pending_item_id' => 64, 'pending_stream_key' => 128, 'pending_owner_key' => 64, 'pending_server_key' => 64, 'play_session_id' => 128, 'pending_play_session_id' => 128] as $column => $size) {
+                if (!$platform->columnExists('history_playback_sessions', $column)) {
+                    $platform->addColumn('history_playback_sessions', '`' . $column . '` varchar(' . $size . ') DEFAULT NULL', '`' . $column . '` TEXT DEFAULT NULL');
+                }
             }
-        }
-        if (!$database->getPlatform()->columnExists('history_playback_sessions', 'missed_polls')) {
-            $database->getPlatform()->addColumn('history_playback_sessions', '`missed_polls` int NOT NULL DEFAULT 0', '`missed_polls` INTEGER NOT NULL DEFAULT 0');
-        }
-        $database->getPlatform()->createTable(
-            'CREATE TABLE IF NOT EXISTS history_capture_receipts (source_key varchar(64) NOT NULL, receipt_id varchar(32) NOT NULL, observed_at bigint NOT NULL, PRIMARY KEY(source_key,receipt_id)) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci',
-            'CREATE TABLE IF NOT EXISTS history_capture_receipts (source_key TEXT NOT NULL, receipt_id TEXT NOT NULL, observed_at INTEGER NOT NULL, PRIMARY KEY(source_key,receipt_id))'
-        );
+            if (!$platform->columnExists('history_playback_sessions', 'missed_polls')) {
+                $platform->addColumn('history_playback_sessions', '`missed_polls` int NOT NULL DEFAULT 0', '`missed_polls` INTEGER NOT NULL DEFAULT 0');
+            }
+            $platform->createTable(
+                'CREATE TABLE IF NOT EXISTS history_capture_receipts (source_key varchar(64) NOT NULL, receipt_id varchar(32) NOT NULL, observed_at bigint NOT NULL, PRIMARY KEY(source_key,receipt_id)) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci',
+                'CREATE TABLE IF NOT EXISTS history_capture_receipts (source_key TEXT NOT NULL, receipt_id TEXT NOT NULL, observed_at INTEGER NOT NULL, PRIMARY KEY(source_key,receipt_id))'
+            );
+        });
         self::$schemaConnections[$database->getDibi()] = true;
     }
 

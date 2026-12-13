@@ -9,6 +9,7 @@ use Mk\Framework\Config;
 use Mk\Framework\Container;
 use Mk\Framework\Database;
 use Mk\Framework\DatabasePlatform;
+use Mk\Framework\SchemaReadyCache;
 
 final class PushSubscriptionRepository
 {
@@ -445,53 +446,55 @@ final class PushSubscriptionRepository
         if (isset(self::$schemaConnections[$this->db])) {
             return;
         }
-        $this->platform->createTable(
-            'CREATE TABLE IF NOT EXISTS `push_subscriptions` (
-                `id` bigint NOT NULL AUTO_INCREMENT,
-                `endpoint` text NOT NULL,
-                `endpoint_hash` char(64) NOT NULL,
-                `p256dh` varchar(255) NOT NULL,
-                `auth` varchar(255) NOT NULL,
-                `user_agent` varchar(255) DEFAULT NULL,
-                `device_capability_hash` char(64) DEFAULT NULL,
-                `user_id` mediumint(9) DEFAULT NULL,
-                `failure_count` int NOT NULL DEFAULT 0,
-                `created_at` datetime NOT NULL,
-                `last_success_at` datetime DEFAULT NULL,
-                PRIMARY KEY (`id`),
-                UNIQUE KEY `uniq_endpoint_hash` (`endpoint_hash`),
-                KEY `idx_push_subscription_user` (`user_id`)
-            ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci',
-            'CREATE TABLE IF NOT EXISTS `push_subscriptions` (
-                `id` INTEGER PRIMARY KEY AUTOINCREMENT,
-                `endpoint` TEXT NOT NULL,
-                `endpoint_hash` TEXT NOT NULL,
-                `p256dh` TEXT NOT NULL,
-                `auth` TEXT NOT NULL,
-                `user_agent` TEXT DEFAULT NULL,
-                `device_capability_hash` TEXT DEFAULT NULL,
-                `user_id` INTEGER DEFAULT NULL,
-                `failure_count` INTEGER NOT NULL DEFAULT 0,
-                `created_at` TEXT NOT NULL,
-                `last_success_at` TEXT DEFAULT NULL,
-                UNIQUE (`endpoint_hash`)
-            )',
-        );
-        foreach ([
-            'device_capability_hash' => ['`device_capability_hash` char(64) DEFAULT NULL', '`device_capability_hash` TEXT DEFAULT NULL'],
-            'user_id' => ['`user_id` mediumint(9) DEFAULT NULL', '`user_id` INTEGER DEFAULT NULL'],
-        ] as $column => [$mariaDb, $sqlite]) {
-            if (!$this->platform->columnExists('push_subscriptions', $column)) {
-                try {
-                    $this->platform->addColumn('push_subscriptions', $mariaDb, $sqlite);
-                } catch (\Dibi\Exception $e) {
-                    if (!$this->platform->columnExists('push_subscriptions', $column)) {
-                        throw $e;
+        SchemaReadyCache::ensure($this->platform, 'push_subscriptions', function (): void {
+            $this->platform->createTable(
+                'CREATE TABLE IF NOT EXISTS `push_subscriptions` (
+                    `id` bigint NOT NULL AUTO_INCREMENT,
+                    `endpoint` text NOT NULL,
+                    `endpoint_hash` char(64) NOT NULL,
+                    `p256dh` varchar(255) NOT NULL,
+                    `auth` varchar(255) NOT NULL,
+                    `user_agent` varchar(255) DEFAULT NULL,
+                    `device_capability_hash` char(64) DEFAULT NULL,
+                    `user_id` mediumint(9) DEFAULT NULL,
+                    `failure_count` int NOT NULL DEFAULT 0,
+                    `created_at` datetime NOT NULL,
+                    `last_success_at` datetime DEFAULT NULL,
+                    PRIMARY KEY (`id`),
+                    UNIQUE KEY `uniq_endpoint_hash` (`endpoint_hash`),
+                    KEY `idx_push_subscription_user` (`user_id`)
+                ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci',
+                'CREATE TABLE IF NOT EXISTS `push_subscriptions` (
+                    `id` INTEGER PRIMARY KEY AUTOINCREMENT,
+                    `endpoint` TEXT NOT NULL,
+                    `endpoint_hash` TEXT NOT NULL,
+                    `p256dh` TEXT NOT NULL,
+                    `auth` TEXT NOT NULL,
+                    `user_agent` TEXT DEFAULT NULL,
+                    `device_capability_hash` TEXT DEFAULT NULL,
+                    `user_id` INTEGER DEFAULT NULL,
+                    `failure_count` INTEGER NOT NULL DEFAULT 0,
+                    `created_at` TEXT NOT NULL,
+                    `last_success_at` TEXT DEFAULT NULL,
+                    UNIQUE (`endpoint_hash`)
+                )',
+            );
+            foreach ([
+                'device_capability_hash' => ['`device_capability_hash` char(64) DEFAULT NULL', '`device_capability_hash` TEXT DEFAULT NULL'],
+                'user_id' => ['`user_id` mediumint(9) DEFAULT NULL', '`user_id` INTEGER DEFAULT NULL'],
+            ] as $column => [$mariaDb, $sqlite]) {
+                if (!$this->platform->columnExists('push_subscriptions', $column)) {
+                    try {
+                        $this->platform->addColumn('push_subscriptions', $mariaDb, $sqlite);
+                    } catch (\Dibi\Exception $e) {
+                        if (!$this->platform->columnExists('push_subscriptions', $column)) {
+                            throw $e;
+                        }
                     }
                 }
             }
-        }
-        $this->platform->createIndexIfMissing('idx_push_subscription_user', 'push_subscriptions', ['user_id']);
+            $this->platform->createIndexIfMissing('idx_push_subscription_user', 'push_subscriptions', ['user_id']);
+        });
         self::$schemaConnections[$this->db] = true;
     }
 }
