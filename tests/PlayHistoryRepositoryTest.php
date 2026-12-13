@@ -1369,6 +1369,7 @@ final class PlayHistoryRepositoryTest extends TestCase
             'source_video_codec',
             'transcode_reasons',
             'started_at',
+            'ended_at',
         ];
         $itemId = 'phpunit-statistics-projection';
         $this->insertPlay([

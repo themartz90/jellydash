@@ -142,7 +142,96 @@ final class StatisticsPresentation
         }
         unset($cards);
 
+        if (is_array($stats['activityHeatmap'] ?? null)) {
+            $stats['activityHeatmap'] = $this->heatmap($stats['activityHeatmap']);
+        }
+        if (is_array($stats['peakConcurrent'] ?? null)) {
+            $stats['peakConcurrent'] = $this->peakConcurrent($stats['peakConcurrent']);
+        }
+
         return $stats;
+    }
+
+    /** @param array<string, mixed> $heatmap @return array<string, mixed> */
+    private function heatmap(array $heatmap): array
+    {
+        // 2026-01-05 is a Monday; adding (dayIso - 1) days produces Mon..Sun reliably across locales.
+        $dayLabel = function (int $dayIso): string {
+            $isoDate = sprintf('2026-01-%02d', 4 + max(1, min(7, $dayIso)));
+            return $this->translator->calendarDate($isoDate, 'chart_weekday');
+        };
+        $hourRange = static fn (int $hour): string => sprintf('%02d:00 - %02d:00', $hour, ($hour + 1) % 24);
+        $hourStart = static fn (int $hour): string => sprintf('%02d:00', $hour);
+
+        $rows = [];
+        foreach ((array) ($heatmap['rows'] ?? []) as $row) {
+            $label = $dayLabel((int) ($row['dayIso'] ?? 1));
+            $cells = [];
+            foreach ((array) ($row['cells'] ?? []) as $cell) {
+                $hour = (int) ($cell['hour'] ?? 0);
+                $count = (int) ($cell['count'] ?? 0);
+                $plays = $this->translator->text('history.play_count', ['count' => $count]);
+                $detail = $this->text('heatmap_cell_detail', [
+                    'day' => $label,
+                    'hour' => $hourRange($hour),
+                    'plays' => $plays,
+                ]);
+                $cells[] = [
+                    'hour' => $hour,
+                    'count' => $count,
+                    'level' => (int) ($cell['level'] ?? 0),
+                    'detail' => $detail,
+                ];
+            }
+            $rows[] = [
+                'dayIso' => (int) ($row['dayIso'] ?? 1),
+                'label' => $label,
+                'cells' => $cells,
+            ];
+        }
+
+        $peakLabel = '';
+        if (!empty($heatmap['hasData']) && is_int($heatmap['peakDayIso'] ?? null) && is_int($heatmap['peakHour'] ?? null)) {
+            $peakLabel = $this->text('heatmap_peak', [
+                'day' => $dayLabel($heatmap['peakDayIso']),
+                'hour' => $hourStart($heatmap['peakHour']),
+            ]);
+        }
+
+        $heatmap['rows'] = $rows;
+        $heatmap['peakLabel'] = $peakLabel;
+
+        return $heatmap;
+    }
+
+    /** @param array<string, mixed> $peak @return array<string, mixed> */
+    private function peakConcurrent(array $peak): array
+    {
+        $streams = (int) ($peak['peakStreams'] ?? 0);
+        $transcodes = (int) ($peak['peakTranscodes'] ?? 0);
+        $covered = (int) ($peak['coveredPlays'] ?? 0);
+        $excluded = (int) ($peak['excludedPlays'] ?? 0);
+        $total = (int) ($peak['totalPlays'] ?? 0);
+
+        $peak['hasData'] = $streams > 0 && is_int($peak['peakAtEpoch'] ?? null);
+        $peak['streamsLabel'] = $this->translator->number($streams);
+        $peak['streamsUnit'] = $this->translator->text('now_playing.stream_count', ['count' => $streams]);
+        $peak['transcodesLabel'] = $transcodes > 0
+            ? $this->text('peak_concurrent_transcodes', ['count' => $transcodes])
+            : '';
+        $peak['whenLabel'] = '';
+        if ($peak['hasData'] && is_string($peak['peakDate'] ?? null) && $peak['peakDate'] !== '') {
+            $dateText = $this->translator->calendarDate($peak['peakDate'], 'medium');
+            $timeText = $this->translator->time((int) $peak['peakAtEpoch']);
+            $peak['whenLabel'] = $this->text('peak_concurrent_at', ['date' => $dateText, 'time' => $timeText]);
+        }
+        $peak['coverageNote'] = $covered === 0
+            ? ''
+            : ($excluded > 0
+                ? $this->text('peak_concurrent_coverage', ['covered' => $covered, 'total' => $total])
+                : $this->text('peak_concurrent_all_covered'));
+
+        return $peak;
     }
 
     /** @param array<string, mixed> $item @return array<string, mixed> */

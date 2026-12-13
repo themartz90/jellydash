@@ -36,6 +36,7 @@ final class PlayHistoryRepository implements LibraryHistorySource
         'source_video_codec',
         'transcode_reasons',
         'started_at',
+        'ended_at',
     ];
 
     private \Dibi\Connection $db;

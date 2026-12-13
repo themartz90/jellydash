@@ -873,5 +873,108 @@
     "params": {},
     "text": "Could not load Jellyfin devices.",
     "note": "Safe error message when the Jellyfin device activity endpoint fails."
+  },
+  {
+    "key": "statistics.peak_viewing_hours",
+    "params": {},
+    "text": "Peak viewing hours",
+    "note": "Heading for the day-of-week by hour activity heatmap in Statistics."
+  },
+  {
+    "key": "statistics.heatmap_subtitle",
+    "params": {},
+    "text": "Plays started by day and hour",
+    "note": "Subtitle for the day-of-week by hour activity heatmap."
+  },
+  {
+    "key": "statistics.heatmap_peak",
+    "params": {
+      "day": "text",
+      "hour": "text"
+    },
+    "text": "Busiest: {day} · {hour}",
+    "note": "Compact chip highlighting the busiest weekday and hour in the activity heatmap."
+  },
+  {
+    "key": "statistics.heatmap_cell_detail",
+    "params": {
+      "day": "text",
+      "hour": "text",
+      "plays": "text"
+    },
+    "text": "{day} · {hour}: {plays}",
+    "note": "Accessible label and live readout for a single heatmap cell."
+  },
+  {
+    "key": "statistics.heatmap_less",
+    "params": {},
+    "text": "Less",
+    "note": "Low-end label of the heatmap intensity legend."
+  },
+  {
+    "key": "statistics.heatmap_more",
+    "params": {},
+    "text": "More",
+    "note": "High-end label of the heatmap intensity legend."
+  },
+  {
+    "key": "statistics.heatmap_empty",
+    "params": {},
+    "text": "No viewing activity recorded in this period."
+  },
+  {
+    "key": "statistics.peak_concurrent",
+    "params": {},
+    "text": "Peak concurrent streams",
+    "note": "Heading for the peak simultaneous playback card in Statistics."
+  },
+  {
+    "key": "statistics.peak_concurrent_subtitle",
+    "params": {},
+    "text": "Highest simultaneous playback",
+    "note": "Subtitle for the peak concurrent streams card."
+  },
+  {
+    "key": "statistics.peak_concurrent_transcodes",
+    "params": {
+      "count": "number"
+    },
+    "text": "Peak transcodes: {count}",
+    "note": "Badge showing the highest simultaneous transcode count in the selected period."
+  },
+  {
+    "key": "statistics.peak_concurrent_at",
+    "params": {
+      "date": "text",
+      "time": "text"
+    },
+    "text": "{date} at {time}",
+    "note": "Timestamp showing when the peak concurrent stream count occurred."
+  },
+  {
+    "key": "statistics.peak_concurrent_history",
+    "params": {},
+    "text": "Inspect peak day in History",
+    "note": "Drilldown link from the peak concurrent streams card to History filtered to that day."
+  },
+  {
+    "key": "statistics.peak_concurrent_coverage",
+    "params": {
+      "covered": "number",
+      "total": "number"
+    },
+    "text": "Based on {covered} of {total} plays with recorded end times.",
+    "note": "Coverage footnote shown when some rows in the period have no recorded end time."
+  },
+  {
+    "key": "statistics.peak_concurrent_all_covered",
+    "params": {},
+    "text": "Measured from exact session start and end times.",
+    "note": "Coverage footnote shown when all plays in the period have recorded end times."
+  },
+  {
+    "key": "statistics.peak_concurrent_empty",
+    "params": {},
+    "text": "No completed sessions with recorded end times in this period."
   }
 ]

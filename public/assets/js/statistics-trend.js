@@ -26,3 +26,17 @@ document.querySelectorAll('.stats-trend-bars').forEach((chart) => {
     document.fonts.ready.then(fitLabels);
     fitLabels();
 });
+
+document.querySelectorAll('[data-stats-heatmap]').forEach((heatmap) => {
+    const detail = heatmap.querySelector('[data-heatmap-output]');
+    if (!detail) return;
+    heatmap.querySelectorAll('[data-heatmap-cell]').forEach((cell) => {
+        const show = () => {
+            const text = cell.getAttribute('data-heatmap-detail') || cell.getAttribute('aria-label') || '';
+            if (text) detail.textContent = text;
+        };
+        cell.addEventListener('focus', show);
+        cell.addEventListener('pointerenter', show);
+        cell.addEventListener('click', show);
+    });
+});

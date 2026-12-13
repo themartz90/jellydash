@@ -182,6 +182,105 @@
             </article>
         </section>
 
+        {% if stats.activityHeatmap is defined or stats.peakConcurrent is defined %}
+            <section class="stats-patterns-grid">
+                {% if stats.activityHeatmap is defined %}
+                    {% set heatmap = stats.activityHeatmap %}
+                    <article class="stats-card stats-heatmap-card">
+                        <div class="stats-card-head">
+                            <div class="stats-chart-heading">
+                                <h3>{{ t('statistics.peak_viewing_hours') }}</h3>
+                                <span class="stats-card-subtitle">{{ t('statistics.heatmap_subtitle') }}</span>
+                            </div>
+                            {% if heatmap.peakLabel|default('') %}
+                                <span class="stats-mono-chip">{{ heatmap.peakLabel }}</span>
+                            {% endif %}
+                        </div>
+                        {% if heatmap.hasData|default(false) %}
+                            <div class="stats-heatmap" data-stats-heatmap role="group" aria-label="{{ t('statistics.peak_viewing_hours') }}">
+                                <div class="stats-heatmap-hours" aria-hidden="true">
+                                    <span></span>
+                                    <div class="stats-heatmap-hour-axis">
+                                        <span>00</span>
+                                        <span>06</span>
+                                        <span>12</span>
+                                        <span>18</span>
+                                        <span>23</span>
+                                    </div>
+                                </div>
+                                <div class="stats-heatmap-rows">
+                                    {% for row in heatmap.rows %}
+                                        <div class="stats-heatmap-row">
+                                            <span class="stats-heatmap-day">{{ row.label }}</span>
+                                            <div class="stats-heatmap-cells">
+                                                {% for cell in row.cells %}
+                                                    <button type="button"
+                                                        class="stats-heatmap-cell level-{{ cell.level }}"
+                                                        data-heatmap-cell
+                                                        data-heatmap-detail="{{ cell.detail }}"
+                                                        title="{{ cell.detail }}"
+                                                        aria-label="{{ cell.detail }}">
+                                                    </button>
+                                                {% endfor %}
+                                            </div>
+                                        </div>
+                                    {% endfor %}
+                                </div>
+                                <div class="stats-heatmap-footer">
+                                    <p class="stats-heatmap-detail" data-heatmap-output aria-live="polite"></p>
+                                    <div class="stats-heatmap-legend" aria-hidden="true">
+                                        <span>{{ t('statistics.heatmap_less') }}</span>
+                                        <i class="level-0"></i>
+                                        <i class="level-1"></i>
+                                        <i class="level-2"></i>
+                                        <i class="level-3"></i>
+                                        <i class="level-4"></i>
+                                        <span>{{ t('statistics.heatmap_more') }}</span>
+                                    </div>
+                                </div>
+                            </div>
+                        {% else %}
+                            <p class="stats-empty-note">{{ t('statistics.heatmap_empty') }}</p>
+                        {% endif %}
+                    </article>
+                {% endif %}
+
+                {% if stats.peakConcurrent is defined %}
+                    {% set peak = stats.peakConcurrent %}
+                    <article class="stats-card stats-concurrent-card">
+                        <div class="stats-list-head">
+                            <strong>{{ t('statistics.peak_concurrent') }}</strong>
+                            <span>{{ t('statistics.peak_concurrent_subtitle') }}</span>
+                        </div>
+                        {% if peak.hasData|default(false) %}
+                            <div class="stats-concurrent-body">
+                                <div class="stats-concurrent-hero">
+                                    <strong class="stats-concurrent-value">{{ peak.streamsLabel }}</strong>
+                                    <span class="stats-concurrent-unit">{{ peak.streamsUnit }}</span>
+                                </div>
+                                {% if peak.whenLabel|default('') %}
+                                    <p class="stats-concurrent-when">{{ peak.whenLabel }}</p>
+                                {% endif %}
+                                <div class="stats-concurrent-meta">
+                                    {% if peak.transcodesLabel|default('') %}
+                                        <span class="stats-concurrent-pill"><i class="dot-amber"></i>{{ peak.transcodesLabel }}</span>
+                                    {% endif %}
+                                    {% if peak.peakHref|default('') %}
+                                        <a class="stats-concurrent-link stats-drilldown-link" href="{{ peak.peakHref }}">{{ t('statistics.peak_concurrent_history') }} <span aria-hidden="true">↗</span></a>
+                                    {% endif %}
+                                </div>
+                            </div>
+                            {% if peak.coverageNote|default('') %}
+                                <p class="stats-concurrent-coverage">{{ peak.coverageNote }}</p>
+                            {% endif %}
+                        {% else %}
+                            <p class="stats-empty-note">{{ t('statistics.peak_concurrent_empty') }}</p>
+                        {% endif %}
+                    </article>
+                {% endif %}
+            </section>
+        {% endif %}
+
         <header class="stats-section-header">
             <h2>{{ t('statistics.transcoding') }}</h2>
             <span>{{ t('statistics.transcoding_subtitle') }}</span>

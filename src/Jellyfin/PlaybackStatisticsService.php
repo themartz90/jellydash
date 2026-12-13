@@ -193,6 +193,8 @@ final class PlaybackStatisticsService
             'totalWatchDeltaColor' => $this->delta($watchSeconds, $previousWatchSeconds, $range, 'previous period')['color'],
             'trend' => $this->trend($rows, $range, $now),
             'trendUnit' => $this->trendUnit($range),
+            'activityHeatmap' => $this->activityHeatmap($rows),
+            'peakConcurrent' => $this->peakConcurrent($rows),
             'topUsers' => array_slice($users, 0, 6),
             'directnessConic' => $directness['conic'],
             'directVal' => $directness['direct_pct'] . '%',
@@ -1263,6 +1265,177 @@ final class PlaybackStatisticsService
             'periodLabel' => $bucket['periodLabel'],
             'href' => $this->historyUrl('custom', new \DateTimeImmutable($bucket['start']), new \DateTimeImmutable($bucket['end'])),
         ], $buckets));
+    }
+
+    /**
+     * Build a 7x24 (ISO Monday..Sunday x 00..23) play-start activity grid.
+     * Stored language-independently for shared caching and formatted at render time.
+     *
+     * @param array<int, \Dibi\Row> $rows
+     * @return array<string, mixed>
+     */
+    private function activityHeatmap(array $rows): array
+    {
+        $counts = [];
+        for ($day = 1; $day <= 7; $day++) {
+            $counts[$day] = array_fill(0, 24, 0);
+        }
+
+        $total = 0;
+        foreach ($rows as $row) {
+            $startedRaw = trim((string) ($row['started_at'] ?? ''));
+            if ($startedRaw === '') {
+                continue;
+            }
+            try {
+                $startedAt = new \DateTimeImmutable($startedRaw);
+            } catch (\Throwable) {
+                continue;
+            }
+            $dayIso = (int) $startedAt->format('N');
+            $hour = (int) $startedAt->format('G');
+            $counts[$dayIso][$hour]++;
+            $total++;
+        }
+
+        $maxCount = 0;
+        $peakDayIso = null;
+        $peakHour = null;
+        for ($day = 1; $day <= 7; $day++) {
+            for ($hour = 0; $hour < 24; $hour++) {
+                $value = $counts[$day][$hour];
+                if ($value > $maxCount) {
+                    $maxCount = $value;
+                    $peakDayIso = $day;
+                    $peakHour = $hour;
+                }
+            }
+        }
+
+        $gridRows = [];
+        for ($day = 1; $day <= 7; $day++) {
+            $cells = [];
+            for ($hour = 0; $hour < 24; $hour++) {
+                $value = $counts[$day][$hour];
+                $level = $value === 0 || $maxCount === 0
+                    ? 0
+                    : min(4, max(1, (int) ceil(($value / $maxCount) * 4)));
+                $cells[] = [
+                    'hour' => $hour,
+                    'count' => $value,
+                    'level' => $level,
+                ];
+            }
+            $gridRows[] = [
+                'dayIso' => $day,
+                'cells' => $cells,
+            ];
+        }
+
+        return [
+            'hasData' => $total > 0,
+            'maxCount' => $maxCount,
+            'peakDayIso' => $peakDayIso,
+            'peakHour' => $peakHour,
+            'peakCount' => $maxCount,
+            'rows' => $gridRows,
+        ];
+    }
+
+    /**
+     * Exact half-open [start, end) sweep-line concurrency calculation over plays
+     * with recorded end times. Legacy/imported rows without ended_at are excluded
+     * rather than guessed, and coverage counts are exposed transparently.
+     *
+     * @param array<int, \Dibi\Row> $rows
+     * @return array<string, mixed>
+     */
+    private function peakConcurrent(array $rows): array
+    {
+        $events = [];
+        $covered = 0;
+        $excluded = 0;
+        $maxSessionSeconds = 86400;
+
+        foreach ($rows as $row) {
+            $rowData = $row->toArray();
+            $startedRaw = trim((string) ($rowData['started_at'] ?? ''));
+            $endedRaw = trim((string) ($rowData['ended_at'] ?? ''));
+            if ($startedRaw === '' || $endedRaw === '') {
+                $excluded++;
+                continue;
+            }
+            try {
+                $startedAt = new \DateTimeImmutable($startedRaw);
+                $endedAt = new \DateTimeImmutable($endedRaw);
+            } catch (\Throwable) {
+                $excluded++;
+                continue;
+            }
+
+            $startEpoch = $startedAt->getTimestamp();
+            $endEpoch = $endedAt->getTimestamp();
+            if ($endEpoch <= $startEpoch) {
+                $excluded++;
+                continue;
+            }
+            if (($endEpoch - $startEpoch) > $maxSessionSeconds) {
+                $endEpoch = $startEpoch + $maxSessionSeconds;
+            }
+
+            $covered++;
+            $isTranscode = (string) ($rowData['play_method'] ?? '') === 'Transcode';
+            $events[] = ['ts' => $startEpoch, 'delta' => 1, 'transcode' => $isTranscode ? 1 : 0];
+            $events[] = ['ts' => $endEpoch, 'delta' => -1, 'transcode' => $isTranscode ? -1 : 0];
+        }
+
+        usort($events, static function (array $a, array $b): int {
+            if ($a['ts'] !== $b['ts']) {
+                return $a['ts'] <=> $b['ts'];
+            }
+            // Process ends (-1) before starts (+1) at the same timestamp so back-to-back
+            // plays are never counted as overlapping.
+            return $a['delta'] <=> $b['delta'];
+        });
+
+        $activeStreams = 0;
+        $activeTranscodes = 0;
+        $peakStreams = 0;
+        $peakTranscodes = 0;
+        $peakAtEpoch = null;
+
+        foreach ($events as $event) {
+            $activeStreams += $event['delta'];
+            $activeTranscodes += $event['transcode'];
+            if ($activeStreams > $peakStreams || ($activeStreams === $peakStreams && $peakStreams > 0 && $event['delta'] > 0)) {
+                $peakStreams = $activeStreams;
+                $peakAtEpoch = $event['ts'];
+            }
+            if ($activeTranscodes > $peakTranscodes) {
+                $peakTranscodes = $activeTranscodes;
+            }
+        }
+
+        $peakDate = null;
+        $peakHref = '';
+        if ($peakAtEpoch !== null) {
+            $peakDay = (new \DateTimeImmutable('@' . $peakAtEpoch))
+                ->setTimezone(new \DateTimeZone(date_default_timezone_get()));
+            $peakDate = $peakDay->format('Y-m-d');
+            $dayStart = $peakDay->setTime(0, 0);
+            $peakHref = $this->historyUrl('custom', $dayStart, $dayStart->modify('+1 day'));
+        }
+
+        return [
+            'peakStreams' => $peakStreams,
+            'peakTranscodes' => $peakTranscodes,
+            'peakAtEpoch' => $peakAtEpoch,
+            'peakDate' => $peakDate,
+            'peakHref' => $peakHref,
+            'coveredPlays' => $covered,
+            'excludedPlays' => $excluded,
+            'totalPlays' => count($rows),
+        ];
     }
 
     private function trendUnit(string $range): string

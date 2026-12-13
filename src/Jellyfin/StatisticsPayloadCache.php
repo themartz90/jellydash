@@ -14,7 +14,7 @@ use Mk\Framework\Cache\AtomicJsonFile;
  */
 final class StatisticsPayloadCache
 {
-    private const CACHE_SCHEMA_VERSION = 4;
+    private const CACHE_SCHEMA_VERSION = 5;
     private const DEFAULT_TTL = 120;
     private const MOST_WATCHED_TTL = 600;
 

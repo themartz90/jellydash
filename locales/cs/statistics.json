@@ -898,5 +898,95 @@
       "status": "draft",
       "text": "Zařízení Jellyfinu se nepodařilo načíst.",
       "source": "sha256:33240cf3515d16c866ab4f3b4fe8aebd8fe2871c469c7b2d308648200ce850ca"
+  },
+  {
+      "key": "statistics.peak_viewing_hours",
+      "status": "draft",
+      "source": "sha256:9338734e3cb98917a79df3b2e3ea4f94ec21ea816e5694337c1a63c396a9bda0",
+      "text": "Nejrušnější hodiny"
+  },
+  {
+      "key": "statistics.heatmap_subtitle",
+      "status": "draft",
+      "source": "sha256:359b587f7c68d8bd9a0337187cb2f73d652ee146463713368cc30f6981d4d610",
+      "text": "Zahájená přehrání podle dne a hodiny"
+  },
+  {
+      "key": "statistics.heatmap_peak",
+      "status": "draft",
+      "source": "sha256:58a01dfaf7435d809737f68e98b3039374737d3b13055c87eb1fcb4f42180b5c",
+      "text": "Nejrušnější: {day} · {hour}"
+  },
+  {
+      "key": "statistics.heatmap_cell_detail",
+      "status": "draft",
+      "source": "sha256:57a7a79d70e2a855b236cd88edbb6cb405ab3fd16acf78e73fc4a34cf3ca59b6",
+      "text": "{day} · {hour}: {plays}"
+  },
+  {
+      "key": "statistics.heatmap_less",
+      "status": "draft",
+      "source": "sha256:49b164676996905040dbe67555ad937d0edadc74d22e90bdef10e18b80cce02c",
+      "text": "Méně"
+  },
+  {
+      "key": "statistics.heatmap_more",
+      "status": "draft",
+      "source": "sha256:3923497324fb58b9a592e8034c8a15cf017b90b02422de399cee6fff1387937e",
+      "text": "Více"
+  },
+  {
+      "key": "statistics.heatmap_empty",
+      "status": "draft",
+      "source": "sha256:aac8d6f5b13b77733f47942b322aca8439f616a56c2b450dc67d27926daff3c7",
+      "text": "V tomto období nebyla zaznamenána žádná aktivita."
+  },
+  {
+      "key": "statistics.peak_concurrent",
+      "status": "draft",
+      "source": "sha256:79f2b1a2254fab165ec3f519c403de1a18b16dc2e84ab8ec8468dfc64a349e39",
+      "text": "Maximum souběžných streamů"
+  },
+  {
+      "key": "statistics.peak_concurrent_subtitle",
+      "status": "draft",
+      "source": "sha256:c4066953f1162d27a56ef213215651920cf8bcb9a9e2e71ef9e25715eead10ff",
+      "text": "Nejvyšší souběžné přehrávání"
+  },
+  {
+      "key": "statistics.peak_concurrent_transcodes",
+      "status": "draft",
+      "source": "sha256:4f44526ea8b868f73f335bd3873972a948d5506d222fe368c64abf0ca2a59557",
+      "text": "Maximum překódování: {count}"
+  },
+  {
+      "key": "statistics.peak_concurrent_at",
+      "status": "draft",
+      "source": "sha256:95522c964b6d6d1642a07c72220105bbb1753d60ae27edb4ca7d985cca1b2d33",
+      "text": "{date} v {time}"
+  },
+  {
+      "key": "statistics.peak_concurrent_history",
+      "status": "draft",
+      "source": "sha256:9b8b9f2f4eea5334daf450b3ecd5951b1e00351a81d6230cb74be5d9117785da",
+      "text": "Zobrazit tento den v historii"
+  },
+  {
+      "key": "statistics.peak_concurrent_coverage",
+      "status": "draft",
+      "source": "sha256:a918bed33312b8e5693d25b4b93171d4dee5f16de6f66de98d6c34325150ed06",
+      "text": "Vychází z {covered} z {total} přehrání se zaznamenaným koncem."
+  },
+  {
+      "key": "statistics.peak_concurrent_all_covered",
+      "status": "draft",
+      "source": "sha256:c51bc729363052dfb0c412216f10362c322440a7fb76948495ff2bb2ee52e17e",
+      "text": "Změřeno z přesných časů začátku a konce relací."
+  },
+  {
+      "key": "statistics.peak_concurrent_empty",
+      "status": "draft",
+      "source": "sha256:0c5cafeb9fcce6a4bf24f429ec3cafa9f55995a3edb4cfe21d6af1050688481a",
+      "text": "V tomto období nejsou žádné dokončené relace se zaznamenaným koncem."
   }
 ]
