@@ -2595,6 +2595,78 @@ svg.icon-filled {
     height: 14px;
 }
 
+.stream-diagnostics-metrics {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 10px;
+    min-width: 0;
+}
+
+.stream-diagnostics-metric {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 5px;
+    min-width: 0;
+    max-width: 100%;
+    padding: 4px 8px;
+    border: 1px solid rgba(255, 255, 255, .08);
+    border-radius: 7px;
+    background: rgba(255, 255, 255, .035);
+    font-family: var(--font-mono);
+    font-size: 9px;
+}
+
+.stream-diagnostics-metric small {
+    flex: 0 0 auto;
+    color: rgba(255, 255, 255, .4);
+    font-family: var(--font-ui);
+    font-size: 7.5px;
+    font-weight: 800;
+    letter-spacing: .55px;
+    text-transform: uppercase;
+}
+
+.stream-diagnostics-metric strong {
+    overflow: hidden;
+    color: rgba(255, 255, 255, .86);
+    font-weight: 600;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.stream-diagnostics-metric.is-subtitle {
+    flex: 1 1 auto;
+}
+
+.stream-diagnostics-pill {
+    display: inline-flex;
+    align-items: center;
+    flex: 0 0 auto;
+    padding: 2px 7px;
+    border-radius: 999px;
+    font-family: var(--font-ui);
+    font-size: 8px;
+    font-style: normal;
+    font-weight: 800;
+    letter-spacing: .45px;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.stream-diagnostics-pill.is-throttled {
+    color: #9dd4ff;
+    border: 1px solid rgba(59, 158, 255, .28);
+    background: rgba(59, 158, 255, .14);
+}
+
+.stream-diagnostics-pill.is-burn-in {
+    margin-left: 3px;
+    color: #f7c46b;
+    border: 1px solid rgba(247, 185, 85, .28);
+    background: rgba(247, 185, 85, .14);
+}
+
 .stream-diagnostics-reasons {
     min-width: 0;
 }
@@ -2674,6 +2746,10 @@ svg.icon-filled {
     background: linear-gradient(90deg, #7c5cff, #9d7bff);
 }
 
+.progress-track span {
+    transition: width 0.9s linear;
+}
+
 .progress-block.is-large .progress-track span {
     box-shadow: 0 0 12px rgba(124, 92, 255, .6);
 }
@@ -2685,8 +2761,29 @@ svg.icon-filled {
     font-size: 10.5px;
 }
 
-.progress-labels span:last-child {
+.progress-labels > span:last-child {
     color: #c8b8ff;
+}
+
+.progress-remaining-group {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: flex-end;
+    gap: 0 6px;
+    min-width: 0;
+    text-align: right;
+}
+
+.progress-ends {
+    color: rgba(255, 255, 255, .54);
+    font-size: 10px;
+}
+
+.progress-ends::before {
+    content: "·";
+    margin-right: 6px;
+    color: rgba(255, 255, 255, .3);
 }
 
 .stream-card-content {
@@ -6201,7 +6298,8 @@ dialog:modal .seerr-notification:not([hidden]) {
 
 @media (prefers-reduced-motion: reduce) {
     .dashboard-sidebar,
-    .nav-backdrop {
+    .nav-backdrop,
+    .progress-track span {
         transition: none;
     }
 }

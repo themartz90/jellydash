@@ -38,11 +38,12 @@
                     <svg class="icon-filled" viewBox="0 0 24 24" focusable="false" aria-hidden="true"><path d="M7 6l-.112 .006a1 1 0 0 0-.669 1.619l3.501 4.375l-3.5 4.375a1 1 0 0 0 .78 1.625h6a1 1 0 0 0 .78-.375l4-5a1 1 0 0 0 0-1.25l-4-5a1 1 0 0 0-.78-.375h-6z"></path></svg>
                 </button>
             </div>
-        {% elseif display.bitrateLabel or stream.videoPath or stream.audioPath or stream.containerPath %}
+        {% elseif display.bitrateLabel or stream.videoPath or stream.audioPath or stream.containerPath or stream.subtitleTrack|default('') %}
             <div class="stream-details" aria-label="{{ t('playback.playback_details') }}">
                 {% if display.bitrateLabel %}<strong class="stream-detail-rate">{{ display.bitrateLabel }}</strong>{% endif %}
                 {% if stream.videoPath %}<span class="stream-detail"><small>{{ t('playback.video') }}</small>{{ stream.videoPath }}</span>{% endif %}
                 {% if stream.audioPath %}<span class="stream-detail"><small>{{ t('playback.audio') }}</small>{{ stream.audioPath }}</span>{% endif %}
+                {% if stream.subtitleTrack|default('') %}<span class="stream-detail"><small>{{ t('playback.subtitles') }}</small>{{ stream.subtitleTrack }}</span>{% endif %}
                 {% if stream.containerPath %}<span class="stream-detail"><small>{{ t('playback.output') }}</small>{{ stream.containerPath }}</span>{% endif %}
             </div>
         {% endif %}
@@ -51,7 +52,10 @@
             <div class="progress-track"><span data-progress-fill style="width: {{ stream.progressPct }}"></span></div>
             <div class="progress-labels">
                 <span data-progress-time>{{ display.timeLabel }}</span>
-                <span data-progress-remaining>{{ display.remaining }}</span>
+                <span class="progress-remaining-group">
+                    <span data-progress-remaining>{{ display.remaining }}</span>
+                    {% if display.endsAt %}<span class="progress-ends" data-progress-ends>{{ display.endsAt }}</span>{% endif %}
+                </span>
             </div>
         </div>
 
@@ -70,6 +74,15 @@
                     </span>
                     <span class="stream-diagnostics-endpoint is-output"><small>{{ t('playback.output') }}</small><strong>{{ display.outputMediaLabel }}</strong></span>
                 </div>
+                {% if display.transcodeProgressLabel or display.transcodeFpsLabel or stream.transcodeThrottled|default(false) or stream.transcodeHwAccel|default('') or stream.subtitleTrack|default('') %}
+                    <div class="stream-diagnostics-metrics">
+                        {% if display.transcodeProgressLabel %}<span class="stream-diagnostics-metric"><small>{{ t('playback.transcode_progress') }}</small><strong>{{ display.transcodeProgressLabel }}</strong></span>{% endif %}
+                        {% if display.transcodeFpsLabel %}<span class="stream-diagnostics-metric"><small>{{ t('playback.transcode_speed') }}</small><strong>{{ display.transcodeFpsLabel }}</strong></span>{% endif %}
+                        {% if stream.transcodeHwAccel|default('') %}<span class="stream-diagnostics-metric"><small>{{ t('playback.transcode_hw') }}</small><strong>{{ stream.transcodeHwAccel }}</strong></span>{% endif %}
+                        {% if stream.transcodeThrottled|default(false) %}<span class="stream-diagnostics-pill is-throttled">{{ t('playback.transcode_throttled') }}</span>{% endif %}
+                        {% if stream.subtitleTrack|default('') %}<span class="stream-diagnostics-metric is-subtitle"><small>{{ t('playback.subtitles') }}</small><strong>{{ stream.subtitleTrack }}</strong>{% if stream.subtitleBurnIn|default(false) %}<em class="stream-diagnostics-pill is-burn-in">{{ t('playback.subtitle_burn_in') }}</em>{% endif %}</span>{% endif %}
+                    </div>
+                {% endif %}
                 {% if display.transcodeReasons is not empty %}
                     <div class="stream-diagnostics-reasons">
                         <span class="stream-diagnostics-section-label">{{ t('playback.why_converted') }}</span>

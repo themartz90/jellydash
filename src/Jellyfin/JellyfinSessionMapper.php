@@ -115,6 +115,7 @@ final class JellyfinSessionMapper
         ])), 0, 20);
         $video = $this->videoStream($item);
         $audio = $this->audioStream($item);
+        $subtitleStream = $this->subtitleStream($item, $playState);
         $transcoding = $session['TranscodingInfo'] ?? [];
         $isLive = $type === 'TvChannel';
         $bitrate = $this->bitrate($item, $session);
@@ -127,6 +128,33 @@ final class JellyfinSessionMapper
         $isVideoDirect = is_array($transcoding) ? filter_var($transcoding['IsVideoDirect'] ?? !$isTranscode, FILTER_VALIDATE_BOOL) : !$isTranscode;
         $isAudioDirect = is_array($transcoding) ? filter_var($transcoding['IsAudioDirect'] ?? true, FILTER_VALIDATE_BOOL) : true;
         $transcodeReasons = is_array($transcoding) ? $this->transcodeReasons($transcoding) : [];
+        $subtitleTrack = $this->subtitleTrackLabel($subtitleStream);
+        $subtitleBurnIn = $subtitleTrack !== '' && (
+            strtolower(trim((string) ($subtitleStream['DeliveryMethod'] ?? ''))) === 'encode'
+            || ($isTranscode && array_intersect(
+                array_column($transcodeReasons, 'code'),
+                ['SubtitleCodecNotSupported', 'SubtitleIsExternal', 'SubtitleIsImageBased'],
+            ) !== [])
+        );
+        $transcodeProgressPct = $isTranscode && is_array($transcoding)
+            && isset($transcoding['CompletionPercentage']) && is_numeric($transcoding['CompletionPercentage'])
+            ? min(100, max(0, (int) round((float) $transcoding['CompletionPercentage'])))
+            : null;
+        $transcodeFps = $isTranscode && is_array($transcoding)
+            && isset($transcoding['Framerate']) && is_numeric($transcoding['Framerate'])
+            && (float) $transcoding['Framerate'] > 0
+            ? max(1, (int) round((float) $transcoding['Framerate']))
+            : null;
+        $transcodeThrottled = $isTranscode && is_array($transcoding)
+            && filter_var($transcoding['IsThrottled'] ?? false, FILTER_VALIDATE_BOOL);
+        $transcodeHwAccel = $isTranscode && is_array($transcoding)
+            ? $this->hwAccelLabel((string) ($transcoding['HardwareAccelerationType'] ?? ''))
+            : '';
+        $remainingSeconds = $runtimeTicks > 0 ? max(0, (int) floor(($runtimeTicks - $positionTicks) / 10000000)) : 0;
+        $effectiveRate = $playbackRate > 0 ? $playbackRate : 1.0;
+        $endsAtEpoch = (!$isLive && !$isPaused && $remainingSeconds > 0)
+            ? (time() + (int) round($remainingSeconds / $effectiveRate))
+            : null;
         $sourceMediaLabel = $this->mediaSummary($sourceVideoCodec, $sourceAudioCodec, $sourceContainer);
         $outputMediaLabel = $this->mediaSummary(
             $isVideoDirect ? $sourceVideoCodec : ($targetVideoCodec !== '' ? $targetVideoCodec : $sourceVideoCodec),
@@ -181,10 +209,17 @@ final class JellyfinSessionMapper
             'timeLabel' => $this->formatTicks($positionTicks) . ' / '
                 . ($runtimeTicks > 0 ? $this->formatTicks($runtimeTicks) : 'Unknown'),
             'remaining' => $this->remainingLabel($positionTicks, $runtimeTicks),
+            'endsAt' => $endsAtEpoch !== null ? date('H:i', $endsAtEpoch) : '',
             'avatarBg' => $this->pick(self::AVATAR_GRADIENTS, (string) ($session['UserId'] ?? $user)),
             'backdrop' => $this->backdrop($item, $type),
             'bitrate' => $bitrate,
             'bitrateLabel' => $this->bitrateLabel($bitrate),
+            'subtitleTrack' => $subtitleTrack,
+            'subtitleBurnIn' => $subtitleBurnIn,
+            'transcodeProgressPct' => $transcodeProgressPct,
+            'transcodeFps' => $transcodeFps,
+            'transcodeThrottled' => $transcodeThrottled,
+            'transcodeHwAccel' => $transcodeHwAccel,
             'sourceVideoCodec' => $sourceVideoCodec,
             'sourceAudioCodec' => $sourceAudioCodec,
             'sourceContainer' => $sourceContainer,
@@ -210,6 +245,7 @@ final class JellyfinSessionMapper
                 'deviceMissing' => !isset($session['DeviceName']),
                 'clientMissing' => !isset($session['Client']),
                 'remainingMinutes' => $this->remainingMinutes($positionTicks, $runtimeTicks),
+                'endsAtEpoch' => $endsAtEpoch,
                 'elapsed' => $this->formatTicks($positionTicks),
                 'sourceMissing' => $sourceMediaLabel === '',
                 'outputMissing' => $outputMediaLabel === '',
@@ -352,6 +388,7 @@ final class JellyfinSessionMapper
             'progressPct' => $progressPct,
             'timeLabel' => $timeLabel,
             'remaining' => $remaining,
+            'endsAt' => '',
             'runtimeSec' => 0,
             'watchedSec' => $this->ticksToSeconds($positionTicks),
             'backdrop' => $this->liveBackdrop($item, $program),
@@ -361,6 +398,7 @@ final class JellyfinSessionMapper
                 'liveSubtitle' => implode(' - ', array_filter([$seasonEp, $episodeTitle], static fn (string $part): bool => $part !== '')),
                 'liveChannel' => $channelName,
                 'remainingMinutes' => $start > 0 && $end > $start ? max(0, (int) ceil(($end - $now) / 60)) : null,
+                'endsAtEpoch' => null,
             ],
         ];
     }
@@ -583,6 +621,93 @@ final class JellyfinSessionMapper
         }
 
         return [];
+    }
+
+    /**
+     * @param array<string, mixed> $item
+     * @param array<string, mixed> $playState
+     * @return array<string, mixed>
+     */
+    private function subtitleStream(array $item, array $playState): array
+    {
+        if (!isset($playState['SubtitleStreamIndex']) || !is_numeric($playState['SubtitleStreamIndex'])) {
+            return [];
+        }
+        $index = (int) $playState['SubtitleStreamIndex'];
+        if ($index < 0) {
+            return [];
+        }
+
+        $streams = $item['MediaStreams'] ?? [];
+        if (!is_array($streams)) {
+            return [];
+        }
+
+        foreach ($streams as $stream) {
+            if (
+                is_array($stream)
+                && ($stream['Type'] ?? '') === 'Subtitle'
+                && isset($stream['Index'])
+                && is_numeric($stream['Index'])
+                && (int) $stream['Index'] === $index
+            ) {
+                return $stream;
+            }
+        }
+
+        return [];
+    }
+
+    /**
+     * @param array<string, mixed> $subtitle
+     */
+    private function subtitleTrackLabel(array $subtitle): string
+    {
+        if ($subtitle === []) {
+            return '';
+        }
+
+        $displayTitle = trim((string) ($subtitle['DisplayTitle'] ?? ''));
+        if ($displayTitle !== '') {
+            return $displayTitle;
+        }
+
+        $language = trim((string) ($subtitle['DisplayLanguage'] ?? ''));
+        if ($language === '') {
+            $rawLang = trim((string) ($subtitle['Language'] ?? ''));
+            $language = $rawLang !== '' ? strtoupper($rawLang) : '';
+        }
+        $codec = $this->subtitleCodecLabel((string) ($subtitle['Codec'] ?? ''));
+
+        return implode(' ', array_values(array_filter([$language, $codec], static fn (string $part): bool => $part !== '')));
+    }
+
+    private function subtitleCodecLabel(string $codec): string
+    {
+        $normalized = strtolower(trim($codec));
+
+        return match ($normalized) {
+            'subrip', 'srt' => 'SRT',
+            'pgssub', 'hdmv_pgs_subtitle' => 'PGS',
+            'dvdsub', 'dvd_subtitle' => 'VOBSUB',
+            'webvtt', 'vtt' => 'VTT',
+            'ass', 'ssa' => strtoupper($normalized),
+            'mov_text' => 'TX3G',
+            '' => '',
+            default => strtoupper($normalized),
+        };
+    }
+
+    private function hwAccelLabel(string $type): string
+    {
+        $normalized = strtolower(trim($type));
+
+        return match ($normalized) {
+            '', 'none' => '',
+            'videotoolbox' => 'VideoToolbox',
+            'mediacodec' => 'MediaCodec',
+            default => strtoupper($normalized),
+        };
     }
 
     private function heightLabel(int $height): string

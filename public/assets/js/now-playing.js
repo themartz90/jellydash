@@ -17,9 +17,19 @@
     let latestAppliedSequence = 0;
     let openDiagnosticsId = null;
     let lastSuccessfulRefresh = null;
+    const liveProgress = new Map();
 
     if (!root || !label || !dot) {
         return;
+    }
+
+    function formatSeconds(totalSeconds) {
+        const safe = Math.max(0, Math.floor(Number(totalSeconds) || 0));
+        const hours = Math.floor(safe / 3600);
+        const minutes = Math.floor((safe % 3600) / 60);
+        const seconds = safe % 60;
+        const pad = (value) => String(value).padStart(2, '0');
+        return hours > 0 ? `${hours}:${pad(minutes)}:${pad(seconds)}` : `${minutes}:${pad(seconds)}`;
     }
 
     function escapeHtml(value) {
@@ -46,12 +56,18 @@
     }
 
     function progress(stream, large) {
+        const endsMarkup = stream.endsAt
+            ? `<span class="progress-ends" data-progress-ends>${escapeHtml(stream.endsAt)}</span>`
+            : '';
         return `
             <div class="progress-block ${large ? 'is-large' : ''}">
                 <div class="progress-track"><span data-progress-fill style="width: ${escapeAttr(stream.progressPct || '0%')}"></span></div>
                 <div class="progress-labels">
                     <span data-progress-time>${escapeHtml(stream.timeLabel || ('0:00 / ' + t('unknown', 'Unknown')))}</span>
-                    <span data-progress-remaining>${escapeHtml(stream.remaining || t('unknown_remaining', 'Remaining time unknown'))}</span>
+                    <span class="progress-remaining-group">
+                        <span data-progress-remaining>${escapeHtml(stream.remaining || t('unknown_remaining', 'Remaining time unknown'))}</span>
+                        ${endsMarkup}
+                    </span>
                 </div>
             </div>
         `;
@@ -116,6 +132,32 @@
             : '';
         const viewer = [stream.user, stream.device].filter(Boolean).map(escapeHtml).join(' · ');
         const title = stream.title || t('unknown_title', 'Unknown title');
+        const progressLabel = stream.transcodeProgressLabel
+            || (typeof stream.transcodeProgressPct === 'number' ? `${number(stream.transcodeProgressPct)}%` : '');
+        const fpsLabel = stream.transcodeFpsLabel
+            || (typeof stream.transcodeFps === 'number' && stream.transcodeFps > 0 ? `${number(stream.transcodeFps)} fps` : '');
+        const metrics = [];
+        if (progressLabel) {
+            metrics.push(`<span class="stream-diagnostics-metric"><small>${escapeHtml(t('transcode_progress', 'Transcoded'))}</small><strong>${escapeHtml(progressLabel)}</strong></span>`);
+        }
+        if (fpsLabel) {
+            metrics.push(`<span class="stream-diagnostics-metric"><small>${escapeHtml(t('transcode_speed', 'Speed'))}</small><strong>${escapeHtml(fpsLabel)}</strong></span>`);
+        }
+        if (stream.transcodeHwAccel) {
+            metrics.push(`<span class="stream-diagnostics-metric"><small>${escapeHtml(t('transcode_hw', 'Hardware'))}</small><strong>${escapeHtml(stream.transcodeHwAccel)}</strong></span>`);
+        }
+        if (stream.transcodeThrottled) {
+            metrics.push(`<span class="stream-diagnostics-pill is-throttled">${escapeHtml(t('transcode_throttled', 'Throttled'))}</span>`);
+        }
+        if (stream.subtitleTrack) {
+            const burnIn = stream.subtitleBurnIn
+                ? `<em class="stream-diagnostics-pill is-burn-in">${escapeHtml(t('subtitle_burn_in', 'Burn-in'))}</em>`
+                : '';
+            metrics.push(`<span class="stream-diagnostics-metric is-subtitle"><small>${escapeHtml(t('subtitles', 'Subtitles'))}</small><strong>${escapeHtml(stream.subtitleTrack)}</strong>${burnIn}</span>`);
+        }
+        const metricsMarkup = metrics.length > 0
+            ? `<div class="stream-diagnostics-metrics">${metrics.join('')}</div>`
+            : '';
 
         return `
             <section class="stream-diagnostics-overlay" id="${escapeAttr(stream.diagnosticsId || '')}" data-diagnostics-overlay aria-hidden="true" aria-label="${escapeAttr(t('transcode_details_for', 'Transcode details for ' + title, { title }))}" inert>
@@ -132,6 +174,7 @@
                     </span>
                     <span class="stream-diagnostics-endpoint is-output"><small>${escapeHtml(t('output', 'Output'))}</small><strong>${escapeHtml(stream.outputMediaLabel || t('output_unknown', 'Output unknown'))}</strong></span>
                 </div>
+                ${metricsMarkup}
                 ${reasonMarkup}
                 <footer class="stream-diagnostics-footer">${bitrate}<span>${viewer}</span></footer>
             </section>
@@ -153,6 +196,9 @@
         }
         if (stream.audioPath) {
             details.push(`<span class="stream-detail"><small>${escapeHtml(t('audio', 'Audio'))}</small>${escapeHtml(stream.audioPath)}</span>`);
+        }
+        if (stream.subtitleTrack) {
+            details.push(`<span class="stream-detail"><small>${escapeHtml(t('subtitles', 'Subtitles'))}</small>${escapeHtml(stream.subtitleTrack)}</span>`);
         }
         if (stream.containerPath) {
             details.push(`<span class="stream-detail"><small>${escapeHtml(t('output', 'Output'))}</small>${escapeHtml(stream.containerPath)}</span>`);
@@ -332,6 +378,56 @@
         }
     }
 
+    function trackStreamProgress(cardElement, stream) {
+        const key = String(stream?.id || cardElement?.dataset?.streamId || '');
+        if (!key) {
+            return;
+        }
+        const runtimeSec = Number(stream?.runtimeSec || 0);
+        if (!cardElement || !stream || stream.isPaused || stream.isLive || !(runtimeSec > 0)) {
+            liveProgress.delete(key);
+            return;
+        }
+        const positionSec = Math.max(0, Number(stream.watchedSec || 0));
+        const rate = Number(stream.playbackRate) > 0 ? Number(stream.playbackRate) : 1;
+        liveProgress.set(key, {
+            card: cardElement,
+            positionSec,
+            runtimeSec,
+            rate,
+            fetchedAt: Date.now(),
+        });
+    }
+
+    function tickProgress() {
+        if (document.hidden || pageSuspended || root.classList.contains('is-stale') || liveProgress.size === 0) {
+            return;
+        }
+        const now = Date.now();
+        liveProgress.forEach((entry, key) => {
+            if (!entry.card || entry.card.isConnected === false) {
+                liveProgress.delete(key);
+                return;
+            }
+            const elapsedSec = Math.min(15, Math.max(0, (now - entry.fetchedAt) / 1000)) * entry.rate;
+            const currentSec = Math.min(entry.runtimeSec, Math.floor(entry.positionSec + elapsedSec));
+            const pct = Math.min(100, Math.max(0, (currentSec / entry.runtimeSec) * 100));
+            const fill = entry.card.querySelector?.('[data-progress-fill]');
+            if (fill && fill.style) {
+                fill.style.width = pct.toFixed(2) + '%';
+            }
+            const timeEl = entry.card.querySelector?.('[data-progress-time]');
+            if (timeEl) {
+                timeEl.textContent = `${formatSeconds(currentSec)} / ${formatSeconds(entry.runtimeSec)}`;
+            }
+            const remainingEl = entry.card.querySelector?.('[data-progress-remaining]');
+            if (remainingEl) {
+                const remainingMinutes = Math.ceil(Math.max(0, entry.runtimeSec - currentSec) / 60);
+                remainingEl.textContent = t('minutes_left', remainingMinutes + ' min left', { count: remainingMinutes });
+            }
+        });
+    }
+
     function reconcileStreams(streams) {
         let grid = root.querySelector('.stream-grid');
         if (!grid) {
@@ -342,7 +438,6 @@
         const existingCards = new Map(Array.from(grid.querySelectorAll('[data-stream-id]'))
             .map((element) => [element.dataset.streamId, element]));
         const activeElement = document.activeElement;
-        const selection = typeof window.getSelection === 'function' ? window.getSelection() : null;
         let needsFocusFallback = false;
 
         streams.forEach((stream, index) => {
@@ -351,22 +446,13 @@
             const existing = existingCards.get(key);
             if (!existing) {
                 grid.insertBefore(replacement, grid.children[index] || null);
+                trackStreamProgress(replacement, stream);
                 return;
             }
 
             const containedFocus = activeElement && existing.contains(activeElement);
-            const protectsInteraction = existing.classList.contains('is-diagnostics-open')
-                || containedFocus
-                || (selection && !selection.isCollapsed && (
-                    (selection.anchorNode && existing.contains(selection.anchorNode))
-                    || (selection.focusNode && existing.contains(selection.focusNode))
-                ));
-            if (protectsInteraction) {
-                updateProtectedCard(existing, replacement);
-            } else {
-                existing.className = replacement.className;
-                existing.innerHTML = replacement.innerHTML;
-            }
+            updateProtectedCard(existing, replacement);
+            trackStreamProgress(existing, stream);
             if (grid.children[index] !== existing) {
                 grid.insertBefore(existing, grid.children[index] || null);
                 if (activeElement && existing.contains(activeElement)) {
@@ -379,8 +465,9 @@
             existingCards.delete(key);
         });
 
-        existingCards.forEach((element) => {
+        existingCards.forEach((element, key) => {
             const containedFocus = activeElement && element.contains(activeElement);
+            liveProgress.delete(key);
             element.remove();
             if (containedFocus) {
                 needsFocusFallback = true;
@@ -398,6 +485,7 @@
         if (streams.length === 0) {
             const containedFocus = document.activeElement && root.contains(document.activeElement);
             openDiagnosticsId = null;
+            liveProgress.clear();
             root.innerHTML = emptyState();
             if (containedFocus) {
                 focusAfterRemoval();
@@ -624,12 +712,16 @@
 
     if (multiView) {
         window.JellydashMultiCard = card;
+        window.JellydashPatchCard = updateProtectedCard;
+        window.JellydashTrackStream = trackStreamProgress;
+        window.JellydashUntrackStream = (id) => liveProgress.delete(String(id || ''));
     }
 
     if (window.JellydashFrontendTestHooks) {
         window.JellydashFrontendTestHooks.renderNowPlayingCard = card;
         window.JellydashFrontendTestHooks.refreshNowPlaying = refreshNowPlaying;
         window.JellydashFrontendTestHooks.renderNowPlayingError = renderError;
+        window.JellydashFrontendTestHooks.tickNowPlayingProgress = tickProgress;
     }
 
     root.addEventListener('click', (event) => {
@@ -659,6 +751,10 @@
             setDiagnosticsOpen(openCard, false);
         }
     });
+
+    if (window.setInterval) {
+        window.setInterval(tickProgress, 1000);
+    }
 
     if (multiView) return;
 

@@ -816,5 +816,49 @@
       "time": "text"
     },
     "text": "Last observed {time}"
+  },
+  {
+    "key": "playback.subtitles",
+    "params": {},
+    "text": "Subtitles",
+    "note": "Label for the active subtitle track in playback details."
+  },
+  {
+    "key": "playback.subtitle_burn_in",
+    "params": {},
+    "text": "Burn-in",
+    "note": "Compact badge shown next to the active subtitle track when subtitles are burned into the transcoded video."
+  },
+  {
+    "key": "playback.transcode_progress",
+    "params": {},
+    "text": "Transcoded",
+    "note": "Label for the transcode completion percentage in the transcode details overlay."
+  },
+  {
+    "key": "playback.transcode_speed",
+    "params": {},
+    "text": "Speed",
+    "note": "Label for the transcode frame rate (fps) in the transcode details overlay."
+  },
+  {
+    "key": "playback.transcode_throttled",
+    "params": {},
+    "text": "Throttled",
+    "note": "Badge shown in transcode details when Jellyfin throttles transcoding because the buffer is ahead."
+  },
+  {
+    "key": "playback.transcode_hw",
+    "params": {},
+    "text": "Hardware",
+    "note": "Label for hardware acceleration encoder in the transcode details overlay."
+  },
+  {
+    "key": "playback.ends_at",
+    "params": {
+      "time": "text"
+    },
+    "text": "Ends {time}",
+    "note": "Estimated finish clock time shown beside remaining playback minutes on an active stream card."
   }
 ]

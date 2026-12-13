@@ -67,6 +67,22 @@ final class NowPlayingPresentation
             ? $this->bitrate((int) $stream['bitrate'])
             : (string) ($stream['bitrateLabel'] ?? '');
 
+        $endsAt = '';
+        if (!$live && empty($stream['isPaused'])) {
+            if (is_int($facts['endsAtEpoch'] ?? null)) {
+                $endsAt = $this->t('ends_at', ['time' => $this->translator->time($facts['endsAtEpoch'])]);
+            } elseif (is_string($stream['endsAt'] ?? null) && $stream['endsAt'] !== '') {
+                $endsAt = $this->t('ends_at', ['time' => $stream['endsAt']]);
+            }
+        }
+
+        $transcodeProgressLabel = is_int($stream['transcodeProgressPct'] ?? null)
+            ? $this->translator->number($stream['transcodeProgressPct'], 0) . '%'
+            : '';
+        $transcodeFpsLabel = is_int($stream['transcodeFps'] ?? null) && $stream['transcodeFps'] > 0
+            ? $this->translator->number($stream['transcodeFps'], 0) . ' fps'
+            : '';
+
         return [
             'statusLabel' => $this->t($status),
             'kindLabel' => $this->t($kind),
@@ -79,7 +95,10 @@ final class NowPlayingPresentation
             'quality' => $this->quality($facts['quality'] ?? [], (string) ($stream['quality'] ?? '')),
             'timeLabel' => $elapsed,
             'remaining' => $remaining,
+            'endsAt' => $endsAt,
             'bitrateLabel' => $bitrate,
+            'transcodeProgressLabel' => $transcodeProgressLabel,
+            'transcodeFpsLabel' => $transcodeFpsLabel,
             'sourceMediaLabel' => !empty($facts['sourceMissing']) ? $this->t('source_unknown') : ($stream['sourceMediaLabel'] ?? $this->t('source_unknown')),
             'outputMediaLabel' => !empty($facts['outputMissing']) ? $this->t('output_unknown') : ($stream['outputMediaLabel'] ?? $this->t('output_unknown')),
             'transcodeReasons' => isset($facts['reasons'])

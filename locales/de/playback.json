@@ -796,5 +796,47 @@
     "status": "draft",
     "source": "sha256:d0d824a4f4637ab8ab3dd604a5ee9c40a44fcf5efb5ea3642427067afcfee133",
     "text": "Zuletzt gesehen {time}"
+  },
+  {
+      "key": "playback.subtitles",
+      "status": "draft",
+      "source": "sha256:2fd624764188df046c677eec3fbb15bc6cc07bfa2d833db3c1ae7c7f74ce1c39",
+      "text": "Untertitel"
+  },
+  {
+      "key": "playback.subtitle_burn_in",
+      "status": "draft",
+      "source": "sha256:ca222249c47b91c0f672b8d24992b9d4e26b343a74c2d58a62aad580e658cb33",
+      "text": "Einbrennen"
+  },
+  {
+      "key": "playback.transcode_progress",
+      "status": "draft",
+      "source": "sha256:d9d9d4fcf4b229811e949c3b6a6ec1c6378128110dd618eb4802615bb693da5b",
+      "text": "Transkodiert"
+  },
+  {
+      "key": "playback.transcode_speed",
+      "status": "draft",
+      "source": "sha256:7df11481af1a731ecc98e758d88f2498ef8ba878da7eeecf0892097c570b1008",
+      "text": "Geschwindigkeit"
+  },
+  {
+      "key": "playback.transcode_throttled",
+      "status": "draft",
+      "source": "sha256:d557d092648fcf745dcf7b78df801b0a6b61ff8e464ef77bbe8c2cd80a35bb88",
+      "text": "Gedrosselt"
+  },
+  {
+      "key": "playback.transcode_hw",
+      "status": "draft",
+      "source": "sha256:827389927f726cbc0405386ac47accef1deb852aaf1b5a57055a0f4c4321dca5",
+      "text": "Hardware"
+  },
+  {
+      "key": "playback.ends_at",
+      "status": "draft",
+      "source": "sha256:561138e44501945dacaf2ba375703ad3f6de7c498873077a05f25f36f43c4d23",
+      "text": "Endet um {time}"
   }
 ]

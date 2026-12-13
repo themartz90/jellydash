@@ -395,6 +395,119 @@ async function testNowPlayingDiagnosticsRefresh() {
     await hooks.refreshNowPlaying();
     assert.equal(document.activeElement === grid.children[0].querySelector('[data-diagnostics-open]'), true);
     assert.equal(root.contains(document.activeElement), true);
+
+    // Verify unconditional in-place patching when no focus, selection, or diagnostics overlay is active.
+    const survivingCard = grid.children[0];
+    document.activeElement = null;
+    payload = {
+        ...payload,
+        streams: [{
+            ...second,
+            isPaused: false,
+            statusLabel: 'Now Playing',
+            watchedSec: 600,
+            runtimeSec: 3600,
+            playbackRate: 1,
+            progressPct: '17%',
+            timeLabel: '10:00 / 1:00:00',
+            remaining: '50 min left',
+            endsAt: 'Ends 21:30',
+            subtitleTrack: 'English - PGSSUB',
+            subtitleBurnIn: true,
+            transcodeProgressPct: 55,
+            transcodeFps: 90,
+            transcodeThrottled: true,
+            transcodeHwAccel: 'VAAPI',
+        }],
+    };
+    await hooks.refreshNowPlaying();
+    assert.equal(grid.children[0], survivingCard, 'Unprotected polls still patch the existing card element in place');
+    assert.equal(survivingCard.querySelector('[data-progress-ends]').textContent, 'Ends 21:30');
+    assert.match(survivingCard.querySelector('[data-diagnostics-overlay]').textContent, /55%/);
+    assert.match(survivingCard.querySelector('[data-diagnostics-overlay]').textContent, /90 fps/);
+    assert.match(survivingCard.querySelector('[data-diagnostics-overlay]').textContent, /VAAPI/);
+    assert.match(survivingCard.querySelector('[data-diagnostics-overlay]').textContent, /Throttled/);
+    assert.match(survivingCard.querySelector('[data-diagnostics-overlay]').textContent, /English - PGSSUB/);
+    assert.match(survivingCard.querySelector('[data-diagnostics-overlay]').textContent, /Burn-in/);
+}
+
+async function testNowPlayingProgressTicker() {
+    let nowMs = 1_700_000_000_000;
+    class FakeDate extends Date {
+        static now() { return nowMs; }
+    }
+    const cardState = {
+        dataset: { streamId: 'ticker-1' },
+        isConnected: true,
+        fill: { style: { width: '10%' } },
+        time: { textContent: '10:00 / 1:40:00' },
+        remaining: { textContent: '90 min left' },
+        childNodes: [],
+        attributes: [],
+        querySelector(sel) {
+            if (sel === '[data-progress-fill]') return this.fill;
+            if (sel === '[data-progress-time]') return this.time;
+            if (sel === '[data-progress-remaining]') return this.remaining;
+            return null;
+        },
+        querySelectorAll() { return []; },
+        contains() { return false; },
+    };
+    const root = element();
+    root.querySelector = () => ({
+        children: [cardState],
+        querySelectorAll: () => [cardState],
+        insertBefore() {},
+    });
+    const label = element();
+    const dot = element(['is-idle']);
+    const hooks = {};
+    const document = {
+        hidden: false,
+        activeElement: null,
+        querySelector: (selector) => ({ '[data-now-playing-root]': root, '[data-live-label]': label, '[data-live-dot]': dot }[selector] || null),
+        querySelectorAll: () => [],
+        createElement: () => ({ set innerHTML(_) { this.content = { firstElementChild: cardState }; } }),
+        addEventListener() {},
+    };
+    let streamPayload = {
+        id: 'ticker-1',
+        title: 'Dune',
+        watchedSec: 600,
+        runtimeSec: 6000,
+        playbackRate: 1,
+        isPaused: false,
+        isLive: false,
+        progressPct: '10%',
+        timeLabel: '10:00 / 1:40:00',
+        remaining: '90 min left',
+    };
+    runScript('public/assets/js/now-playing.js', {
+        window: { JellydashFrontendTestHooks: hooks, setInterval() {}, dispatchEvent() {} },
+        document,
+        fetch: async () => ({ ok: true, json: async () => ({ streams: [streamPayload], stats: { active_streams: 1, active_users: 1 } }) }),
+        Element: function () {}, CustomEvent: function () {}, Date: FakeDate, Array, Number, URL,
+    });
+    await new Promise((resolve) => setImmediate(resolve));
+
+    nowMs += 3000;
+    hooks.tickNowPlayingProgress();
+    assert.equal(cardState.time.textContent, '10:03 / 1:40:00');
+    assert.equal(cardState.fill.style.width, '10.05%');
+    assert.equal(cardState.remaining.textContent, '90 min left');
+
+    // Drift caps at 15 seconds if polls stall.
+    nowMs += 60000;
+    hooks.tickNowPlayingProgress();
+    assert.equal(cardState.time.textContent, '10:15 / 1:40:00');
+
+    // Paused streams stop ticking.
+    streamPayload = { ...streamPayload, watchedSec: 620, isPaused: true };
+    await hooks.refreshNowPlaying();
+    cardState.time.textContent = '10:20 / 1:40:00';
+    nowMs += 4000;
+    hooks.tickNowPlayingProgress();
+    assert.equal(cardState.time.textContent, '10:20 / 1:40:00');
 }
 
 async function testNavCountTransitions() {
@@ -554,6 +667,7 @@ function testDashboardContentScrollRestoration() {
     await testHistoryStreams();
     await testNowPlayingTransitions();
     await testNowPlayingDiagnosticsRefresh();
+    await testNowPlayingProgressTicker();
     await testNavCountTransitions();
     await testNavCountLifecycleAndSingleFlight();
     await testDeviceManagementLinkVisibility();

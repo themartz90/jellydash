@@ -18,13 +18,23 @@ const vm = require('node:vm');
     const sections = [section('home'),section('cabin')];
     const root = {dataset:{sources:JSON.stringify([{id:'home',name:'Home'},{id:'cabin',name:'Cabin'}])}, querySelectorAll:() => sections};
     const label = {textContent:''}, dot = {classList:cls()};
+    const watchToday = {textContent:''};
+    const bandwidthBlock = {textContent:'', children:[], replaceChildren(...nodes) {this.children=nodes; this.textContent=nodes.map(n=>n.textContent).join(' ');}};
+    const transcodeBlock = {textContent:'', children:[], replaceChildren(...nodes) {this.children=nodes; this.textContent=nodes.map(n=>n.textContent).join(' ');}};
     let now = 1000;
     class FakeDate extends Date { static now() { return now; } }
     let cabinFails = true;
     let homeIdle = false;
     const stream = {id:'same-session', diagnosticsId:'same-details', display:{}, title:'Fixture'};
     const document = {hidden:false, activeElement:null, documentElement:{lang:'en'},
-        querySelector(selector) {return {'[data-multi-now-playing]':root,'[data-live-label]':label,'[data-live-dot]':dot}[selector]},
+        querySelector(selector) {return {
+            '[data-multi-now-playing]':root,
+            '[data-live-label]':label,
+            '[data-live-dot]':dot,
+            '[data-stat="watch_today"]':watchToday,
+            '[data-stat-block="bandwidth"]':bandwidthBlock,
+            '[data-stat-block="transcoding"]':transcodeBlock,
+        }[selector]},
         addEventListener(event, callback) {callbacks[event] = callback;},
         createDocumentFragment() {return {children:[],append(item){this.children.push(item)}}},
         createElement(tag) {
@@ -38,7 +48,18 @@ const vm = require('node:vm');
     const fetch = async url => {
         calls.push(url);
         if (url.endsWith('cabin') && cabinFails) throw new Error('offline');
-        return {ok:true, json:async () => ({streams: url.endsWith('home') && homeIdle ? [] : [stream],stats:{active_users:url.endsWith('home') && homeIdle ? 0 : 1},refreshed_time:'12:00'})};
+        const idle = url.endsWith('home') && homeIdle;
+        return {ok:true, json:async () => ({
+            streams: idle ? [] : [stream],
+            stats: {
+                active_users: idle ? 0 : 1,
+                transcodes: idle ? 0 : (url.endsWith('cabin') ? 1 : 0),
+                bandwidth_mbps: idle ? '0.0' : (url.endsWith('cabin') ? '8.5' : '12.0'),
+                watch_today_seconds: url.endsWith('cabin') ? 1800 : 3600,
+                watch_today_estimated: url.endsWith('cabin'),
+            },
+            refreshed_time:'12:00',
+        })};
     };
     vm.runInNewContext(fs.readFileSync('public/assets/js/multi-now-playing.js','utf8'), {window,document,fetch,AbortController,Map,Number,Array,String,JSON,Error,Date:FakeDate});
     await new Promise(setImmediate); await new Promise(setImmediate);
@@ -47,6 +68,9 @@ const vm = require('node:vm');
     assert.equal(sections[1].grid.children.length,0);
     assert.equal(sections[1].status.textContent,'Unavailable');
     assert.match(label.textContent,/1 of 2 servers reporting/);
+    assert.equal(watchToday.textContent, '1h 0m');
+    assert.equal(bandwidthBlock.textContent, '12.0 Mbps');
+    assert.equal(transcodeBlock.textContent, '0 / 1');
     callbacks.pagehide();
     now += 16000;
     callbacks.pageshow();
@@ -60,6 +84,9 @@ const vm = require('node:vm');
     assert.equal(sections[1].grid.children.length,1);
     assert.equal(sections[1].status.textContent,'Playing · Updated 12:00');
     assert.match(label.textContent,/2 of 2 servers reporting/);
+    assert.equal(watchToday.textContent, 'about 1h 30m');
+    assert.equal(bandwidthBlock.textContent, '20.5 Mbps');
+    assert.equal(transcodeBlock.textContent, '1 / 2');
     const keys = rendered.map(item=>item.id);
     assert.ok(keys.includes('home:same-session'));
     assert.ok(keys.includes('cabin:same-session'));
