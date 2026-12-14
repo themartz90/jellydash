@@ -22,10 +22,11 @@ use Mk\Framework\Jellyfin\CompletionThreshold;
 use Mk\Framework\Jellyfin\MinimumViewingTime;
 use Mk\Framework\JellyfinConnectionWeb;
 use Mk\Framework\Jellyfin\PlayHistoryRepository;
-use Mk\Framework\Jellyseerr\JellyseerrClient;
+use Mk\Framework\Jellyseerr\SeerrConfigService;
 use Mk\Framework\Log;
 use Mk\Framework\Main;
 use Mk\Framework\JellyfinReadWeb;
+use Mk\Framework\Notifications\NotificationChannelConfigService;
 use Mk\Framework\Push\NotificationLibraryExclusions;
 use Mk\Framework\Push\PushDeviceCapability;
 use Mk\Framework\Push\PushSubscriptionRepository;
@@ -45,9 +46,11 @@ final class SettingsController extends Controller
         $canManageGlobal = $authorization->can(Authorization::CAPABILITY_MANAGE_GLOBAL);
         $canManagePush = $authorization->can(Authorization::CAPABILITY_MANAGE_OWN_PUSH);
         $canManageAllPush = $authorization->can(Authorization::CAPABILITY_MANAGE_ALL_PUSH);
-        $seerrConfigured = $canManageGlobal && (new JellyseerrClient())->isConfigured();
-        $seerrManagement = $seerrConfigured ? AppSettings::seerrRequestManagement($authEnabled) : null;
-        $seerrFileRemoval = $seerrConfigured ? AppSettings::seerrFileRemoval($authEnabled) : null;
+        $seerrConnection = $canManageGlobal ? (new SeerrConfigService())->present() : null;
+        $notificationChannels = $canManageGlobal ? (new NotificationChannelConfigService())->presentAll() : null;
+        $seerrConfigured = $canManageGlobal && ($seerrConnection['configured'] ?? false);
+        $seerrManagement = $canManageGlobal ? AppSettings::seerrRequestManagement($authEnabled) : null;
+        $seerrFileRemoval = $canManageGlobal ? AppSettings::seerrFileRemoval($authEnabled) : null;
 
         // Library names for the trending-exclusion checkboxes. A Jellyfin
         // outage degrades to a free-text field instead of an error page.
@@ -297,6 +300,8 @@ final class SettingsController extends Controller
             'minimum_viewing_seconds' => MinimumViewingTime::seconds(),
             'completion_threshold_pct' => CompletionThreshold::percent(),
             'downloads_enabled' => Feature::enabled(),
+            'seerr_connection' => $seerrConnection,
+            'notification_channels' => $notificationChannels,
             'seerr_configured' => $seerrConfigured,
             'seerr_management' => $seerrManagement,
             'seerr_file_removal' => $seerrFileRemoval,

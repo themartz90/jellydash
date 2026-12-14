@@ -7,6 +7,7 @@ namespace Mk\Framework;
 use Mk\Framework\Downloads\DownloadRepository;
 use Mk\Framework\Health\WorkerStatusRepository;
 use Mk\Framework\Integrations\ConnectionRepository;
+use Mk\Framework\Integrations\ServiceConfigRepository;
 use Mk\Framework\Jellyfin\ArtworkRepository;
 use Mk\Framework\Jellyfin\JellyfinConnectionRepository;
 use Mk\Framework\Jellyfin\MovieIdentityRepository;
@@ -32,6 +33,7 @@ final class DatabaseSchemaInitializer
         WorkerStatusRepository::ensureSchemaOnce($database);
         JellyfinConnectionRepository::ensureSchema($database);
         ConnectionRepository::ensureSchema($database);
+        ServiceConfigRepository::ensureSchema($database);
         DownloadRepository::ensureSchemaOnce($database);
     }
 }

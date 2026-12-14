@@ -208,7 +208,8 @@ final class NotificationDispatcher
      */
     private function withAbsoluteUrl(array $notification): array
     {
-        $base = NotificationEndpoint::baseUrl(NotificationEndpoint::setting('APP_URL'));
+        $appUrl = NotificationChannelConfigService::runtimeAppUrl();
+        $base = NotificationEndpoint::baseUrl($appUrl['url']);
         $path = (string) ($notification['url'] ?? '');
 
         if ($base !== null && $path !== '' && str_starts_with($path, '/')) {

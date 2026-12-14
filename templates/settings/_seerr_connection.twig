@@ -1,0 +1,147 @@
+{% set seerr = seerr_connection %}
+{% set seerr_badge_state = seerr.status == 'disabled' ? 'disabled' : (seerr.source == 'database' ? 'database' : (seerr.source == 'environment' ? 'environment' : 'unconfigured')) %}
+    <div class="jellyfin-connection"
+         data-seerr-connection
+         data-locale="{{ ui_locale }}"
+         data-csrf="{{ csrf_token }}"
+         data-revision="{{ seerr.revision }}"
+         data-source="{{ seerr.source }}"
+         data-status="{{ seerr.status }}"
+         data-has-secret="{{ seerr.has_secret ? 'true' : 'false' }}">
+        <header class="settings-card-head jellyfin-card-head">
+            <span class="settings-card-mark" aria-hidden="true">
+                <svg viewBox="0 0 24 24" focusable="false"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"></path></svg>
+            </span>
+            <span class="settings-card-copy">
+                <strong id="seerr-settings-title">Seerr</strong>
+                <span>{{ t('settings.seerr_connection_intro') }}</span>
+            </span>
+            <span class="jellyfin-source-pill is-{{ seerr_badge_state }}"
+                  data-integration-badge
+                  data-environment="{{ t('settings.jellyfin_badge_environment') }}"
+                  data-database="{{ t('settings.jellyfin_badge_database') }}"
+                  data-disabled="{{ t('settings.integration_badge_disabled') }}"
+                  data-unconfigured="{{ t('settings.jellyfin_badge_unconfigured') }}">
+                {% if seerr_badge_state == 'disabled' %}
+                    {{ t('settings.integration_badge_disabled') }}
+                {% else %}
+                    {{ t('settings.jellyfin_badge_' ~ seerr_badge_state) }}
+                {% endif %}
+            </span>
+        </header>
+
+        <p class="jellyfin-source"
+           data-integration-source
+           aria-live="polite"
+           data-environment="{{ t('settings.seerr_source_environment') }}"
+           data-database="{{ t('settings.seerr_source_database') }}"
+           data-disabled="{{ t('settings.seerr_source_disabled') }}"
+           data-unconfigured="{{ t('settings.seerr_source_unconfigured') }}">
+            {{ t('settings.seerr_source_' ~ seerr_badge_state) }}
+        </p>
+
+        <form method="post" action="/api/service-integrations.php" data-seerr-form>
+            <div class="service-field-grid">
+                <label class="settings-field">
+                    <span>{{ t('settings.seerr_url') }}</span>
+                    <input type="url" name="url" value="{{ seerr.url }}" placeholder="https://seerr.example.com" autocomplete="off" spellcheck="false">
+                    <small>{{ t('settings.seerr_url_help') }}</small>
+                </label>
+                <label class="settings-field">
+                    <span>{{ t('settings.seerr_api_key') }}</span>
+                    <input type="password"
+                           name="secret"
+                           value=""
+                           autocomplete="new-password"
+                           data-secret-input
+                           data-placeholder-database="{{ t('settings.integration_secret_saved') }}"
+                           data-placeholder-environment="{{ t('settings.integration_secret_env') }}"
+                           data-placeholder-empty="{{ t('settings.seerr_api_key_placeholder') }}"
+                           placeholder="{{ seerr.source == 'database' and seerr.has_secret ? t('settings.integration_secret_saved') : (seerr.source == 'environment' and seerr.has_secret ? t('settings.integration_secret_env') : t('settings.seerr_api_key_placeholder')) }}">
+                    <small>{{ t('settings.seerr_api_key_help') }}</small>
+                </label>
+            </div>
+
+            <div class="service-check-row">
+                <label class="settings-check settings-check-toggle">
+                    <input type="checkbox" name="verify_ssl" value="1" {{ seerr.verify_ssl ? 'checked' : '' }}>
+                    <span>{{ t('settings.seerr_verify_ssl') }}</span>
+                </label>
+                <label class="settings-check settings-check-toggle">
+                    <input type="checkbox" name="enabled" value="1" {{ seerr.enabled ? 'checked' : '' }}>
+                    <span>{{ t('settings.seerr_enable') }}</span>
+                </label>
+            </div>
+
+            <p class="jellyfin-result"
+               data-integration-result
+               role="status"
+               aria-live="polite"
+               data-testing="{{ t('settings.integration_testing') }}"
+               data-test-ok="{{ t('settings.seerr_test_ok') }}"
+               data-test-ok-version="{{ t('settings.seerr_test_ok_version', {version: '{version}'}) }}"
+               data-saving="{{ t('settings.jellyfin_saving') }}"
+               data-saved="{{ t('settings.integration_saved') }}"
+               data-restored="{{ t('settings.integration_restored') }}"
+               data-removed="{{ t('settings.integration_removed') }}"
+               data-error="{{ t('settings.integration_api_general') }}"
+               hidden></p>
+
+            <div class="jellyfin-actions">
+                <button type="submit" class="settings-save-btn">{{ t('settings.save') }}</button>
+                <button type="button" class="settings-secondary-btn" data-seerr-test>{{ t('settings.jellyfin_test') }}</button>
+                <button type="button"
+                        class="settings-secondary-btn"
+                        data-seerr-remove
+                        data-label-restore="{{ t('settings.jellyfin_restore') }}"
+                        data-label-remove="{{ t('settings.remove') }}"
+                        {{ seerr.can_restore_environment or seerr.can_remove ? '' : 'hidden' }}>
+                    {{ seerr.can_restore_environment ? t('settings.jellyfin_restore') : t('settings.remove') }}
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <div class="seerr-permissions-wrap" data-seerr-permissions-wrap {{ seerr.configured ? '' : 'hidden' }}>
+        <form class="settings-form" id="settings-seerr-form" action="?req=settings" method="post" data-settings-form>
+            <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+            <input type="hidden" name="settings_section" value="seerr">
+            <div class="seerr-permissions-head">
+                <strong>{{ t('settings.seerr_permissions_heading') }}</strong>
+                <span>{{ t('settings.seerr_intro') }}</span>
+            </div>
+            {% if seerr_management is not null %}
+                <input type="hidden" name="seerr_management_mode" value="{{ seerr_auth_enabled ? 'authenticated' : 'open' }}">
+            {% endif %}
+            <label class="settings-check settings-check-toggle">
+                <input type="checkbox" name="seerr_management_enabled" value="1" aria-describedby="seerr-management-help"
+                    {{ seerr_management ? 'checked' : '' }} {{ seerr_management is null ? 'disabled' : '' }}>
+                <span>{{ seerr_auth_enabled ? t('settings.seerr_manage_auth') : t('settings.seerr_manage_open') }}</span>
+            </label>
+            <p class="settings-note" id="seerr-management-help">
+                {% if seerr_management is null %}
+                    {{ t('settings.seerr_load_unavailable') }}
+                {% elseif seerr_auth_enabled %}
+                    {{ t('settings.seerr_view_only') }}
+                {% else %}
+                    {{ t('settings.seerr_open_help') }}
+                {% endif %}
+            </p>
+            {% if seerr_management is not null and seerr_file_removal is not null %}
+                <input type="hidden" name="seerr_file_removal_present" value="1">
+            {% endif %}
+            <label class="settings-check settings-check-toggle">
+                <input type="checkbox" name="seerr_file_removal_enabled" value="1" aria-describedby="seerr-file-removal-help"
+                    {{ seerr_file_removal ? 'checked' : '' }} {{ seerr_management is null or seerr_file_removal is null ? 'disabled' : '' }}>
+                <span>{{ t('settings.seerr_files') }}</span>
+            </label>
+            <p class="settings-note" id="seerr-file-removal-help">
+                {% if seerr_auth_enabled %}{{ t('settings.seerr_files_auth') }}
+                {% else %}{{ t('settings.seerr_files_open') }}{% endif %}
+                {{ t('settings.seerr_files_scope') }}
+            </p>
+            <div class="settings-card-actions">
+                <button type="submit" class="settings-save-btn">{{ t('settings.save') }}</button>
+            </div>
+        </form>
+    </div>

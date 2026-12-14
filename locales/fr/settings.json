@@ -1,1298 +1,1706 @@
 [
-  {
-    "key": "settings.title",
-    "status": "draft",
-    "text": "Paramètres",
-    "source": "sha256:d08e74e04b50d83aa4d39e96b74c2b0d71a4756c2a7f74e73ba60b1a519032f9"
-  },
-  {
-    "key": "settings.downloads",
-    "status": "draft",
-    "text": "Téléchargements",
-    "source": "sha256:4f3f1d1e6e33a973372b3030772179c582c2fae21aa8e10cb82cc0ad66f8d245"
-  },
-  {
-    "key": "settings.notifications",
-    "status": "draft",
-    "text": "Notifications",
-    "source": "sha256:c9e31a6bf81c2702031c59cab4c5015b532e3f1271df42162e241b7650a12a6f"
-  },
-  {
-    "key": "settings.statistics",
-    "status": "draft",
-    "text": "Statistiques",
-    "source": "sha256:e717b0e5fe964d6a2876f44402c4be9348b06f27f23a3ee3528e181cb68395fd"
-  },
-  {
-    "key": "settings.system_status",
-    "status": "draft",
-    "text": "État du système",
-    "source": "sha256:18fc10f820838d5cd02dc8e2bf4629e3aaf46421821f46c4ae966a18db89516a"
-  },
-  {
-    "key": "settings.checking",
-    "status": "draft",
-    "text": "Vérification",
-    "source": "sha256:9946be0966e9d6b28230b1c91b6ec11a3b54a6eed6593637875f23d5e85be288"
-  },
-  {
-    "key": "settings.subtitle",
-    "status": "draft",
-    "text": "Choisissez ce que Jellydash affiche et les activités qu’il enregistre.",
-    "source": "sha256:c65d273a797740bf5fc4999f61c943f90c247d63b82fc8cd4384c52ad23e81f1"
-  },
-  {
-    "key": "settings.save",
-    "status": "draft",
-    "text": "Enregistrer les paramètres",
-    "source": "sha256:5c48c2cf2ea5ff754e413146848c8969a30ae5f3312b26b5c13bf68b33b9915e"
-  },
-  {
-    "key": "settings.saved",
-    "status": "draft",
-    "text": "Paramètres enregistrés.",
-    "source": "sha256:4a7bf2151968478deeaf95a584b8a5c6b651789a125e79e32dfc65de67ca5ad2"
-  },
-  {
-    "key": "settings.downloads_intro",
-    "status": "draft",
-    "text": "Vos clients de téléchargement réunis dans Jellydash.",
-    "source": "sha256:a3daae0e1bc8ca92af782f6d1adeeb6df7cd62e2f7cb8e6b8681858b2956bd54"
-  },
-  {
-    "key": "settings.downloads_enable",
-    "status": "draft",
-    "text": "Activer les téléchargements",
-    "source": "sha256:9153fd9b7cfae24ebb4bead27176384b732258bf2ebe150596fbbcfa115377f7"
-  },
-  {
-    "key": "settings.downloads_help",
-    "status": "draft",
-    "text": "Afficher les téléchargements et recueillir les mises à jour des clients. La désactivation conserve vos clients enregistrés et l’activité récente.",
-    "source": "sha256:12b36935e5fbd3b1a9dc286e7ff0584031102adbe9995d4afb11032bd6c007ae"
-  },
-  {
-    "key": "settings.supported_clients",
-    "status": "draft",
-    "text": "Clients de téléchargement pris en charge",
-    "source": "sha256:4c82ac1c65b6b6980d28f2a607500de9447529f4cd0a1fd4653b8f7fc873e740"
-  },
-  {
-    "key": "settings.manage_clients",
-    "status": "draft",
-    "text": "Gérer les clients",
-    "source": "sha256:42c63b861073b67f728d68bc9539dd769e4a3e622a0b26a1ade6ea5944490aa5"
-  },
-  {
-    "key": "settings.view_downloads",
-    "status": "draft",
-    "text": "Voir les téléchargements",
-    "source": "sha256:8fdabd27410349df79de6e08c00303638de1e89d2256686007448926e7c2f0ea"
-  },
-  {
-    "key": "settings.general",
-    "status": "draft",
-    "text": "Général",
-    "source": "sha256:208c4f8f57186c1f55226c11562f5482eb14503e2b6e273b6fb9e29ddc70ce63"
-  },
-  {
-    "key": "settings.branding",
-    "status": "draft",
-    "text": "Identité et affichage du tableau de bord",
-    "source": "sha256:827dd2363c2fae039055d703391a6297d7c008efb207eda51da06d9c1add9f21"
-  },
-  {
-    "key": "settings.server_label",
-    "status": "draft",
-    "text": "Nom du serveur",
-    "source": "sha256:0c572180c065775f120337851718c0537e7c5c16157950340242b16564a1cc38"
-  },
-  {
-    "key": "settings.server_example",
-    "status": "draft",
-    "text": "par ex. media.example.com",
-    "source": "sha256:289b3e1b3a1a18f9c608b50457fe45b1eb03cdc389ecfec11da8937ddde60dc6"
-  },
-  {
-    "key": "settings.server_label_help",
-    "status": "draft",
-    "text": "Affiché sous le nom Jellydash. Laissez vide pour le masquer.",
-    "source": "sha256:91577d80816725da1d255609f5c9b14a36765a5220147da17c9bf703976aaddd"
-  },
-  {
-    "key": "settings.show_server_stats",
-    "status": "draft",
-    "text": "Afficher les statistiques du serveur",
-    "source": "sha256:3028895d1679f1d3b0533a210dedce9370ca7cef48b2e7559c8ff9e99c692ec9"
-  },
-  {
-    "key": "settings.show_server_stats_help",
-    "status": "draft",
-    "text": "Affiche l’utilisation du processeur et de la RAM dans la barre latérale.",
-    "source": "sha256:b17f4337a76e1295f962b00cf851147fe187421f93a8f95de85e63f2f81d04b5"
-  },
-  {
-    "key": "settings.show_recent",
-    "status": "draft",
-    "text": "Afficher les médias ajoutés récemment",
-    "source": "sha256:1d01cf1f512ae591b9af6710655aad2fe8c9a416678171db14266dd31ba80f3f"
-  },
-  {
-    "key": "settings.show_recent_help",
-    "status": "draft",
-    "text": "Affiche les nouveaux films et séries sur la page des lectures en cours.",
-    "source": "sha256:343c98c53d53bbe4c69d0d123b07bf2966b188b13c740103b5a42d8102cf7c6c"
-  },
-  {
-    "key": "settings.seerr_manage_auth",
-    "status": "draft",
-    "text": "Autoriser les propriétaires et administrateurs à gérer les demandes",
-    "source": "sha256:19cc75543a09a6003520322b4d8bc481e64f24bdd919e0e038af09be34fdad8f"
-  },
-  {
-    "key": "settings.seerr_manage_open",
-    "status": "draft",
-    "text": "Autoriser la gestion sur ce tableau de bord ouvert",
-    "source": "sha256:1fbe88e0cbf98c31cbfccd9698479a66d291b18ac9798a57a8c217f34e37825c"
-  },
-  {
-    "key": "settings.seerr_load_unavailable",
-    "status": "draft",
-    "text": "Les paramètres Seerr sont indisponibles. Rechargez cette page pour réessayer.",
-    "source": "sha256:39a1c1ef5af9e7d920282dd29ab1044699ffaf97799a6bc09a7f2a387b351061"
-  },
-  {
-    "key": "settings.seerr_view_only",
-    "status": "draft",
-    "text": "Désactivez cette option pour que chacun puisse uniquement consulter les demandes.",
-    "source": "sha256:8593d25119a580eccecf41993a50e1d6ffc1aed629ab73cc5f538c52241851ce"
-  },
-  {
-    "key": "settings.seerr_open_help",
-    "status": "draft",
-    "text": "Lorsque cette option est activée, toute personne ayant accès à ce tableau de bord peut gérer les demandes.",
-    "source": "sha256:b7a8bd29ab768bc21b43427070506fdc2680ce0c6a20de18ee612e801322171d"
-  },
-  {
-    "key": "settings.seerr_files",
-    "status": "draft",
-    "text": "Autoriser la suppression des fichiers de bibliothèque",
-    "source": "sha256:d99b93e2f3896f080a15ac6bbb620768587870a5c0898d35115c1c6cf4687aa0"
-  },
-  {
-    "key": "settings.seerr_files_auth",
-    "status": "draft",
-    "text": "Les propriétaires et administrateurs peuvent supprimer les fichiers de bibliothèque lorsque la gestion des demandes est activée.",
-    "source": "sha256:6f1b90713d76a49b64240d21df2a93d75db639d762f784e321530ffc01345a95"
-  },
-  {
-    "key": "settings.seerr_files_open",
-    "status": "draft",
-    "text": "Toute personne ayant accès à ce tableau de bord ouvert peut supprimer les fichiers de bibliothèque lorsque la gestion des demandes est activée.",
-    "source": "sha256:4ac24d9a94b70058c7ccc6daaa09467946f66869a4829dec68af706cda73011c"
-  },
-  {
-    "key": "settings.seerr_files_scope",
-    "status": "draft",
-    "text": "La suppression concerne l’édition entière du film ou de la série.",
-    "source": "sha256:8744d2b2b75027d85a2dd6677f6c20a5009c54d058cb956a09873cd39a220b45"
-  },
-  {
-    "key": "settings.exclusions",
-    "status": "draft",
-    "text": "Exclusions",
-    "source": "sha256:fdbad587bf26bfcd57627084236fe3b15779bdbaea15afb6c8f98c41fb2360a2"
-  },
-  {
-    "key": "settings.exclusions_help",
-    "status": "draft",
-    "text": "Choisissez les utilisateurs et bibliothèques à exclure des vues d’activité et des alertes.",
-    "source": "sha256:77d1d24f6930aad94e79a68fbd54a81bad84036bcf27d42c238ea8bf236ce575"
-  },
-  {
-    "key": "settings.monitoring",
-    "status": "draft",
-    "text": "Suivi",
-    "source": "sha256:a27c0565946b9b31d513ecafb7df266da196098feb9f63ba83239431501577c7"
-  },
-  {
-    "key": "settings.monitoring_help",
-    "status": "draft",
-    "text": "Les utilisateurs exclus sont masqués dans les lectures en cours, l’historique, les statistiques et les exports d’historique.",
-    "source": "sha256:efa3683517b951f5f44a4cb7b719fef72169e32b839ea56cad3e115a7fd92976"
-  },
-  {
-    "key": "settings.additional_excluded_users",
-    "status": "draft",
-    "text": "Autres utilisateurs exclus (séparés par des virgules)",
-    "source": "sha256:2b3528fa72c9f08ad6473b0633ba555ef95b695380f323d5fe3039e86275f935"
-  },
-  {
-    "key": "settings.optional",
-    "status": "draft",
-    "text": "Facultatif",
-    "source": "sha256:cb565697a76d5824b000b5a6762c36384cdcb3e44778a008ebc5a9b2a71c6284"
-  },
-  {
-    "key": "settings.excluded_users",
-    "status": "draft",
-    "text": "Utilisateurs à exclure (séparés par des virgules)",
-    "source": "sha256:96eb6f4730dee3b96cd4e5c0e8f17cc371a0ca543b3b795be3bc793981871770"
-  },
-  {
-    "key": "settings.private_profile_example",
-    "status": "draft",
-    "text": "par ex. un profil privé",
-    "source": "sha256:0b58c0bedc524e11c7e0f7e0bdf146485e61cbb09d10e6c4783ec6c61085f364"
-  },
-  {
-    "key": "settings.monitoring_warning",
-    "status": "draft",
-    "text": "L’activité antérieure reste enregistrée et réapparaît lorsque vous retirez l’exclusion. L’activité ignorée pendant l’exclusion ne peut pas être récupérée. Les noms doivent correspondre exactement, sans tenir compte de la casse.",
-    "source": "sha256:8b74aa40cbda3208929ab3c0cfa1ed85e10296be3bc65221a3e5417c0b604345"
-  },
-  {
-    "key": "settings.short_plays",
-    "status": "draft",
-    "text": "Lectures courtes",
-    "source": "sha256:bd62403004001faa07f9ae86d98505469a9023395692d808b7177d8dcb58cf22"
-  },
-  {
-    "key": "settings.minimum_viewing",
-    "status": "draft",
-    "text": "Durée minimale de visionnage (secondes)",
-    "source": "sha256:a10471a6b4ac76a2d277be95b8cef891b7601164db4b15604e41c1a863616044"
-  },
-  {
-    "key": "settings.minimum_viewing_help",
-    "status": "draft",
-    "text": "Masquer les lectures plus courtes dans l’historique, les statistiques, l’activité des bibliothèques et les exports. Indiquez 0 pour tout afficher, ou 60 ou 120 secondes pour masquer les vérifications brèves. Cela concerne tous les médias, y compris la musique.",
-    "source": "sha256:846a6018b3937815ea834d966a7e7281d07ea56375de8106413e9e77aaa6e48b"
-  },
-  {
-    "key": "settings.minimum_viewing_detail",
-    "status": "draft",
-    "text": "Les lectures restent enregistrées et réapparaissent si vous réduisez cette valeur. Le seuil utilise le temps de visionnage relevé, sans les pauses ni les passages sautés. Les anciennes lectures sans durée mesurée restent visibles. Les sessions en direct et alertes de lecture ne sont pas affectées.",
-    "source": "sha256:3bdb6c4cbef059fc2e73432d57ab7b9c1a335981e85bacaddafbfbffbadcfa49"
-  },
-  {
-    "key": "settings.ignored_users_help",
-    "status": "draft",
-    "text": "Utilisateurs : les utilisateurs sélectionnés ne déclenchent jamais d’alertes de lecture. Leur activité reste enregistrée sauf s’ils sont aussi exclus du suivi.",
-    "source": "sha256:d7b1bfd0bdba83ffa02d37bd7c93371754497ee2fa04e86632b73af623b8ee72"
-  },
-  {
-    "key": "settings.additional_ignored_users",
-    "status": "draft",
-    "text": "Autres utilisateurs ignorés (séparés par des virgules)",
-    "source": "sha256:55d43cb6c341ffdebc7b5ebd48e73cad978946c29d580e1885429e6dfbcec355"
-  },
-  {
-    "key": "settings.users_history_help",
-    "status": "draft",
-    "text": "Les utilisateurs apparaissent ici lorsqu’ils figurent dans l’historique de lecture. Vous pouvez généralement vous exclure vous-même.",
-    "source": "sha256:515d26be68cf669fc8a8be4b60da893302449939d297fc82d39ab9e28b7e0f55"
-  },
-  {
-    "key": "settings.ignored_users",
-    "status": "draft",
-    "text": "Utilisateurs à ignorer (séparés par des virgules)",
-    "source": "sha256:7f422dab17d3544f8bdd948421f482113fb04a24ffd77dd6699136509db75945"
-  },
-  {
-    "key": "settings.own_user_example",
-    "status": "draft",
-    "text": "par ex. votre nom d’utilisateur",
-    "source": "sha256:e0fc935f94ffabea6ce9c285602ef2b659141603ceae57d9b04fd832de3995f2"
-  },
-  {
-    "key": "settings.ignored_libraries_help",
-    "status": "draft",
-    "text": "Bibliothèques : les bibliothèques sélectionnées ne déclenchent jamais d’alertes de lecture. Les lectures restent dans l’historique et les statistiques.",
-    "source": "sha256:397f07287b43c23e2971a2d96662fd61d238a8479ed264088eafe156ad0213cf"
-  },
-  {
-    "key": "settings.additional_ignored_libraries",
-    "status": "draft",
-    "text": "Autres bibliothèques ignorées (séparées par des virgules)",
-    "source": "sha256:ba474ac03439855fb16f98f7971d2f6fbd9e05c1be49853da73b480ee4463eb0"
-  },
-  {
-    "key": "settings.missing_libraries_quotes",
-    "status": "draft",
-    "text": "Pour les bibliothèques que Jellyfin n’a pas signalées. Placez les noms contenant des virgules entre guillemets doubles.",
-    "source": "sha256:a22d61e388c4cc6d1b1f6c50f20dad394c6150d7e8809f30b2ea07526be8a4f5"
-  },
-  {
-    "key": "settings.ignored_libraries",
-    "status": "draft",
-    "text": "Bibliothèques à ignorer (séparées par des virgules)",
-    "source": "sha256:dd1a88db0019e7b31653efb81ee2b52ebfc9e4a0aeb7d2f906262eec53d36e29"
-  },
-  {
-    "key": "settings.music_example",
-    "status": "draft",
-    "text": "par ex. Musique",
-    "source": "sha256:81c4993c0d2f28fef5b8ec9a4543923faa56f3332c8138c34b5df0fa4af57ee0"
-  },
-  {
-    "key": "settings.libraries_manual_quotes",
-    "status": "draft",
-    "text": "Jellyfin n’a pas signalé ses bibliothèques. Saisissez les noms manuellement. Placez les noms contenant des virgules entre guillemets doubles.",
-    "source": "sha256:8ffcb64b991c836ec8de18c5cff4e6b4bdace74846aee1968eb11b942bbb6c5f"
-  },
-  {
-    "key": "settings.trending_excluded",
-    "status": "draft",
-    "text": "Les bibliothèques sélectionnées sont masquées dans les tendances et les plus regardés.",
-    "source": "sha256:a2d8edf6ef945fdd78a9a697f7b3c5f12ba2ed130faa163afb6852ad422a4eed"
-  },
-  {
-    "key": "settings.additional_excluded_libraries",
-    "status": "draft",
-    "text": "Autres bibliothèques exclues (séparées par des virgules)",
-    "source": "sha256:16b958103c087a3d383274917ff40c25100ec34ffad6cbe3eceacfc0c3849aca"
-  },
-  {
-    "key": "settings.missing_libraries",
-    "status": "draft",
-    "text": "Pour les bibliothèques que Jellyfin n’a pas signalées.",
-    "source": "sha256:fce51dcb22d15b37cab4addb67caa5069c29736fa35d141f2a4788b81df4feb5"
-  },
-  {
-    "key": "settings.excluded_libraries",
-    "status": "draft",
-    "text": "Bibliothèques à exclure (séparées par des virgules)",
-    "source": "sha256:3e4d4e33915b313c4eefa1967d5fe0b1adc865b4b9735c18fd76023c54d8c0f8"
-  },
-  {
-    "key": "settings.home_videos_example",
-    "status": "draft",
-    "text": "par ex. Vidéos personnelles",
-    "source": "sha256:5c9469993f2efc1d040fa40acb7b00c44ac64063a98edf7704cb2ddcab3a025e"
-  },
-  {
-    "key": "settings.libraries_manual",
-    "status": "draft",
-    "text": "Jellyfin n’a pas signalé ses bibliothèques. Saisissez les noms manuellement.",
-    "source": "sha256:00fa3641419e056bc3379598adb6344b86e9e35b3277aad8da7305e66907251b"
-  },
-  {
-    "key": "settings.readonly",
-    "status": "draft",
-    "text": "Paramètres en lecture seule",
-    "source": "sha256:1aabb9f851133f7216615e1d39d384d147054e973f9ba2d17bd8b9337696b18b"
-  },
-  {
-    "key": "settings.readonly_help",
-    "status": "draft",
-    "text": "Un propriétaire ou administrateur gère les paramètres globaux du tableau de bord et les importations.",
-    "source": "sha256:56ee79d35ffa734be6e834d113cffc7fca6ed0fbd6a93c15115117297cb7a6ee"
-  },
-  {
-    "key": "settings.checking_status",
-    "status": "draft",
-    "text": "Vérification de l’état du système...",
-    "source": "sha256:bd9168e31753b6c7477076d4da25b33bd8fa2e61a7679071fa9ad2f4477d6ea3"
-  },
-  {
-    "key": "settings.copy_diagnostics",
-    "status": "draft",
-    "text": "Copier le diagnostic",
-    "source": "sha256:67429f1d16ef3c3cf862ad7bba3d64ac6f8f3c42012d900bacfefb789dd97c43"
-  },
-  {
-    "key": "settings.loading_checks",
-    "status": "draft",
-    "text": "Chargement des vérifications",
-    "source": "sha256:d97aa6052d478e31cadfdcb6324b78ff219ca0d09266c4eb4a243b27094bbf98"
-  },
-  {
-    "key": "settings.please_wait",
-    "status": "draft",
-    "text": "Veuillez patienter.",
-    "source": "sha256:9c22aaf06cc9bcb3e54e23c0e97bbd95f8d81910a83b48819ba6b7d38137acea"
-  },
-  {
-    "key": "settings.manual_diagnostics",
-    "status": "draft",
-    "text": "Copiez manuellement le diagnostic ci-dessous :",
-    "source": "sha256:470d5f3a48caf357cdda786c23ce70b55866090aed94194799ad1ea4f8554cdf"
-  },
-  {
-    "key": "settings.devices",
-    "status": "draft",
-    "text": "Appareils de notification",
-    "source": "sha256:5e30e769027ca37682e243d11e052a8a42a32acc3885cc5599adf0b9b148406a"
-  },
-  {
-    "key": "settings.devices_all",
-    "status": "draft",
-    "text": "Navigateurs enregistrés pour cette installation Jellydash.",
-    "source": "sha256:955052ff97447dffd0749d7c8b671d4e796ca33de94ebd1029838c73258ea126"
-  },
-  {
-    "key": "settings.devices_account",
-    "status": "draft",
-    "text": "Navigateurs enregistrés sur votre compte.",
-    "source": "sha256:7c72f1be1d48955c6b3ce6c2e79cf716000fa52e5ff7309da1a977d4d90f12ff"
-  },
-  {
-    "key": "settings.devices_error",
-    "status": "draft",
-    "text": "Impossible de charger les appareils de notification. Actualisez la page.",
-    "source": "sha256:91a840bf3c104e985b1b52277c4a3ceff0f41f2c3c44153a979614f8a9615ac3"
-  },
-  {
-    "key": "settings.devices_empty",
-    "status": "draft",
-    "text": "Aucun appareil de notification n’est encore enregistré ici.",
-    "source": "sha256:0ca6793499ee2bbe88f4f2c0cdb5026e6e2bbc5c4386757097a0a34c3b9e877b"
-  },
-  {
-    "key": "settings.remove",
-    "status": "draft",
-    "text": "Retirer",
-    "source": "sha256:fd1c63c4b0381a4e9aa4c2420dad0cd7be5d92af764c0a14560946bb856fef51"
-  },
-  {
-    "key": "settings.reenroll_help",
-    "status": "draft",
-    "text": "Les appareils marqués « Réinscrire » ont été enregistrés avant l’association aux comptes. Lorsque la connexion est activée, ils restent en pause jusqu’à la réinscription du même navigateur.",
-    "source": "sha256:fca134e0136df0520691212a46f60e35a3936a7392e07d8d6b633cb285331612"
-  },
-  {
-    "key": "settings.unsaved",
-    "status": "draft",
-    "text": "Modifications non enregistrées",
-    "source": "sha256:498f33271a92251d236c2b207f63e03f651c35a999b27ff6eba5109031fece49"
-  },
-  {
-    "key": "settings.save_changes",
-    "status": "draft",
-    "text": "Enregistrer les modifications",
-    "source": "sha256:c23fad99f161ce149974ed641a9d0af2c9c35cb6ad97288787d80df40f028c0f"
-  },
-  {
-    "key": "settings.posters",
-    "status": "draft",
-    "text": "Affiches enregistrées",
-    "source": "sha256:408339362156a2edb20977c294760fb41cab7ffe6a99522839a006473259020e"
-  },
-  {
-    "key": "settings.posters_intro",
-    "status": "draft",
-    "text": "Conserver de petites affiches Jellyfin avec l’historique, y compris les affiches personnalisées.",
-    "source": "sha256:29e113c2ecd7e1f07d9f370f1c3c36d19aacdec76993b816423307932a5d0981"
-  },
-  {
-    "key": "settings.posters_help",
-    "status": "draft",
-    "text": "La suppression d’une affiche dans Jellyfin laisse une copie enregistrée ici. Effacez-la lorsque Jellydash ne doit plus la conserver.",
-    "source": "sha256:1e00b052922b3dd7351fea391db6d68c04b307829cad72fab6d70dec98d66ba1"
-  },
-  {
-    "key": "settings.posters_loading",
-    "status": "draft",
-    "text": "Chargement des affiches enregistrées…",
-    "source": "sha256:e344bedf524e5071235b9f35b89dc08281398842c8279dbe7bae96d5c2fad9a8"
-  },
-  {
-    "key": "settings.saved_count",
-    "status": "draft",
-    "text": "Enregistrées",
-    "source": "sha256:7ae8c1d769e475fe7e7246f68b348615bf4aa87237b9be66e1c8c7d98ca1787d"
-  },
-  {
-    "key": "settings.pending",
-    "status": "draft",
-    "text": "En attente",
-    "source": "sha256:44f2d381c04661c53e30be100e5ef4bcf4707039bacc1986a3e58744d4d94af0"
-  },
-  {
-    "key": "settings.review",
-    "status": "draft",
-    "text": "À vérifier",
-    "source": "sha256:becf7448c4c9246b1c69c72dda35e3924e22c9c2b6580f7be79f6ac81aa24c9c"
-  },
-  {
-    "key": "settings.storage",
-    "status": "draft",
-    "text": "Stockage",
-    "source": "sha256:5101dad987aaabde9a9b92adc980bb919a39ae87aca7a792489eec385cb1ae59"
-  },
-  {
-    "key": "settings.storage_empty",
-    "status": "draft",
-    "text": "0 sur 0",
-    "source": "sha256:94f9199e7cb432fe34cad65c040f43c6824e6e98721e5cc13fd694adc26aedf0"
-  },
-  {
-    "key": "settings.refresh",
-    "status": "draft",
-    "text": "Actualiser",
-    "source": "sha256:1523e483a0654d1213f560f3c00dfd3866d4d0a015b9d24fd574233636fe06ad"
-  },
-  {
-    "key": "settings.retry_checks",
-    "status": "draft",
-    "text": "Relancer les vérifications",
-    "source": "sha256:baf296fe330290ebeb30d4856dbc0290169139a44d177e6afcdb7ea6758db57f"
-  },
-  {
-    "key": "settings.posters_legacy",
-    "status": "draft",
-    "text": "L’ancien historique n’identifie pas son serveur Jellyfin. Vérifiez-le avec le serveur actuel uniquement s’il lui appartient.",
-    "source": "sha256:d3f5ae67108943d7f522246a322f6c248a70d648b4acde2287a2f48f8c7b8d88"
-  },
-  {
-    "key": "settings.check_history",
-    "status": "draft",
-    "text": "Vérifier l’historique existant",
-    "source": "sha256:ed6646d405e5a474d7a63e4c0c29c499c3db0189aff2ffc318732070e8a2e473"
-  },
-  {
-    "key": "settings.find_posters",
-    "status": "draft",
-    "text": "Trouver les affiches manquantes",
-    "source": "sha256:79e4c00e93376bb2d5ad6976000358c69813256952f8245c8c82c865c02574fe"
-  },
-  {
-    "key": "settings.poster_pages",
-    "status": "draft",
-    "text": "Pages des affiches enregistrées",
-    "source": "sha256:ffd7e0bbb062eae9539d6c58d52e65dccb5d29fbcaa2f1a43dc899e475101b6d"
-  },
-  {
-    "key": "settings.previous",
-    "status": "draft",
-    "text": "Précédent",
-    "source": "sha256:d7c18347e15f9291bdfe9e09ca0534fde18f7d054a8120b8a40431f4ef91f981"
-  },
-  {
-    "key": "settings.next",
-    "status": "draft",
-    "text": "Suivant",
-    "source": "sha256:9ded2ae2be9d34d48435d43ea214f075c712a671e763b722a01e4222a38b28a1"
-  },
-  {
-    "key": "settings.posters_javascript",
-    "status": "draft",
-    "text": "Activez JavaScript pour vérifier les affiches enregistrées ici. Les vérifications en arrière-plan peuvent continuer dans Jellydash.",
-    "source": "sha256:7493d945e402cda1189e27e841b99a05ad2f255c9007d9f8ab65b800690fbe4e"
-  },
-  {
-    "key": "settings.online_posters",
-    "status": "draft",
-    "text": "Récupération des affiches en ligne",
-    "source": "sha256:4156528b7691c074e8b9a54891ad51943980ed9de7590d01df9c19de8545cf01"
-  },
-  {
-    "key": "settings.online_posters_help",
-    "status": "draft",
-    "text": "Jellydash récupère automatiquement les affiches avec un identifiant TMDB vérifié. Pour une affiche manquante sans identifiant, il recherche le titre enregistré du film ou de la série et prépare des suggestions à vérifier. Les correspondances de titre nécessitent votre confirmation. Une affiche enregistrée dans Jellyfin reste prioritaire. La désactivation arrête les nouvelles demandes en ligne. Les copies enregistrées restent disponibles jusqu’à leur suppression ou expiration.",
-    "source": "sha256:fb148e1c32da815398966769eee8fec4c896976394376670ea3699bb73363e53"
-  },
-  {
-    "key": "settings.online_posters_enable",
-    "status": "draft",
-    "text": "Activer la récupération des affiches en ligne",
-    "source": "sha256:fe77e3586b7ea0f91a59fc66f4f5b7d9136abd38e015384dd5f9e7dac6e67d3b"
-  },
-  {
-    "key": "settings.online_providers",
-    "status": "draft",
-    "text": "À propos des fournisseurs en ligne",
-    "source": "sha256:5f40556b4309edf8318d0a74a5e9d38202a2225d5f157894a36b644f718ae88d"
-  },
-  {
-    "key": "settings.online_search_help",
-    "status": "draft",
-    "text": "Les recherches par titre envoient les noms de films ou séries enregistrés à TMDB par Jellyfin. Les titres originaux sont pris en charge. Si l’élément Jellyfin n’existe plus, Jellyfin utilise les paramètres par défaut du serveur pour la recherche. Jellydash ne réutilise pas les options de la bibliothèque supprimée.",
-    "source": "sha256:07dfdacd63016cd09d70091327a843115b5e784b446ed8aa89566b1c1e26350c"
-  },
-  {
-    "key": "settings.online_expiry",
-    "status": "draft",
-    "text": "Les copies en ligne sont renouvelées après 150 jours et expirent après 180 jours si elles ne peuvent pas être renouvelées. Cette limite ne concerne pas les affiches personnalisées enregistrées dans Jellyfin.",
-    "source": "sha256:94ba0965d772be1925e3fb820695fa3937027acc23ecd4dc9c0a395c97c664b8"
-  },
-  {
-    "key": "settings.tmdb_credits",
-    "status": "draft",
-    "text": "Crédits TMDB",
-    "source": "sha256:5105816061a82cb693ed13d8a80ad850ddd710c201a08eea9ce9c4e5918c805b"
-  },
-  {
-    "key": "settings.tmdb_notice",
-    "status": "draft",
-    "text": "Cette application utilise TMDB et ses API, mais n’est ni soutenue, ni certifiée, ni autrement approuvée par TMDB.",
-    "source": "sha256:f50545caa30af4c520a85e23b7b1ee123f13e14127c331c77220afdfba8d7482"
-  },
-  {
-    "key": "settings.online_loading",
-    "status": "draft",
-    "text": "Chargement de l’état des affiches en ligne…",
-    "source": "sha256:5f8094b744b84d8cf3305952acdf3640b872c859c6b4b9703abcf9ce60e7d1bb"
-  },
-  {
-    "key": "settings.poster_matches",
-    "status": "draft",
-    "text": "Correspondances d’affiches à vérifier",
-    "source": "sha256:6ca9347cd1e352988b9812e0700235a738c5c7e1e0933a6348618fa55d821aa9"
-  },
-  {
-    "key": "settings.online_activity",
-    "status": "draft",
-    "text": "Activité des affiches en ligne",
-    "source": "sha256:d78ca609fbd2eb39235ac27d5d2f2654c5e186410f11e9508e4cb81780f5e5a6"
-  },
-  {
-    "key": "settings.online_images",
-    "status": "draft",
-    "text": "Images en ligne enregistrées",
-    "source": "sha256:bf63b0c4ffeca13b81b61d6607da0e7916c89b8987eae8e6056852dbfba09a70"
-  },
-  {
-    "key": "settings.online_shared_help",
-    "status": "draft",
-    "text": "Les images peuvent être partagées par plusieurs titres associés. Effacer une image supprime ses données et met en pause la récupération externe pour chaque titre associé. Utilisez les commandes des éléments ci-dessus pour ne modifier qu’un titre.",
-    "source": "sha256:74086feac14759c285166e273c6ce592a27a42fba068b26a23087a7e3f7ca9d7"
-  },
-  {
-    "key": "settings.online_pages",
-    "status": "draft",
-    "text": "Pages de vérification des affiches en ligne",
-    "source": "sha256:bd64638fad871f6f5c174647089b59c3c4a69c29caa4a1923471aaba78fca018"
-  },
-  {
-    "key": "settings.online_javascript",
-    "status": "draft",
-    "text": "Activez JavaScript pour vérifier les suggestions et gérer la récupération des affiches en ligne. La récupération automatique et les recherches de titre peuvent continuer en arrière-plan dans Jellydash.",
-    "source": "sha256:fdb87fa79c939d232a3c999cdd87b2f2d5f3c33272c7c398c4a59902c88b0962"
-  },
-  {
-    "key": "settings.movie_replacements",
-    "status": "draft",
-    "text": "Remplacements de films",
-    "source": "sha256:74246e1b171b08d2fc4f360a97925f2d5c80bcb3025b4e1360405bbc8c75b507"
-  },
-  {
-    "key": "settings.movie_replacements_intro",
-    "status": "draft",
-    "text": "Conserver le lien entre l’historique et les images lorsqu’un film est remplacé.",
-    "source": "sha256:347e761088878cb0aeb9483f0b9fb033aa09a11cf13a71d07aceac7421f3adf2"
-  },
-  {
-    "key": "settings.movie_replacements_help",
-    "status": "draft",
-    "text": "Jellydash réassocie automatiquement les films lorsque leur identité enregistrée correspond. Pour les anciennes entrées, vous devrez peut-être choisir le remplacement ci-dessous. Toutes les lectures restent enregistrées.",
-    "source": "sha256:814cd9ef4d4eb764571ff5780bcf890af54c6320596364bba50a1d1b912962dd"
-  },
-  {
-    "key": "settings.movie_replacements_loading",
-    "status": "draft",
-    "text": "Vérification des remplacements de films…",
-    "source": "sha256:de7a3093774e5a559622ba36f02b152e159b73a03734beb01b4a495002be0091"
-  },
-  {
-    "key": "settings.movies_reconnected",
-    "status": "draft",
-    "text": "Films associés à nouveau",
-    "source": "sha256:ebabe48eae8dfc1159334d599fcfe1dbb65e47af5ca6776b0b7cdd503247e424"
-  },
-  {
-    "key": "settings.movies_separate",
-    "status": "draft",
-    "text": "Gardés séparément",
-    "source": "sha256:dc0303d3ac5065b51d9880772b90ad890f731e50fa9fda0d29c9a0e390c6e3d2"
-  },
-  {
-    "key": "settings.movie_replacement_pages",
-    "status": "draft",
-    "text": "Pages des remplacements de films",
-    "source": "sha256:b8daf081c25a8c116fbe026c0adf81018c0bde4e8783af5544296be368df91f5"
-  },
-  {
-    "key": "settings.movie_replacements_javascript",
-    "status": "draft",
-    "text": "Activez JavaScript pour vérifier les remplacements de films ici. Les vérifications automatiques s’exécutent aussi en arrière-plan dans Jellydash.",
-    "source": "sha256:3880a81aa0ddd654d723a2f55bc83dd07ad422a4c5c83061f662c10426b3359f"
-  },
-  {
-    "key": "settings.device_active",
-    "status": "draft",
-    "text": "Actif",
-    "source": "sha256:98863e600462f26f3aeda0d53c9fd28913f2542cc91af35f59dabb4ef6e399a5"
-  },
-  {
-    "key": "settings.device_ineligible",
-    "status": "draft",
-    "text": "Non admissible",
-    "source": "sha256:e6cb2d7f099e7d0a3c5fe86d56060b53969b2d4cb8504be3f8ec95ee2d9ae243"
-  },
-  {
-    "key": "settings.device_reenroll",
-    "status": "draft",
-    "text": "Réinscrire",
-    "source": "sha256:cd819eb3caaa99d69bb93829bdb0338c6e9fe1ccdedf0b41c5e0cf57ac957bb3"
-  },
-  {
-    "key": "settings.current_browser",
-    "status": "draft",
-    "text": "Navigateur actuel",
-    "source": "sha256:731cb5db8374b36ded393132d94c29bc88886c5b6039217a3b19116dcdae7935"
-  },
-  {
-    "key": "settings.device_added",
-    "status": "draft",
-    "text": "Ajouté {date}",
-    "source": "sha256:453b5f3aad5e013f4cbe5696487b09904bcf6e07deb362ecf978cc94ef51e914"
-  },
-  {
-    "key": "settings.device_delivered",
-    "status": "draft",
-    "text": "Dernier envoi {date}",
-    "source": "sha256:ceb25a85a65139c5bb4d7a28d87b65ad46a966d53d3fd7edee16fd34b6ae47f7"
-  },
-  {
-    "key": "settings.device_failures",
-    "status": "draft",
-    "text": "Tentatives échouées : {count}",
-    "source": "sha256:8915d2c3548ed253cdf071c61181054b72d0dc9521cc3a9e6d72115b675989d6"
-  },
-  {
-    "key": "settings.seerr_changed",
-    "status": "draft",
-    "text": "Les paramètres Seerr ont changé. Rechargez les paramètres et réessayez.",
-    "source": "sha256:f61f99309c883e0d152f90e3a9ab0979fc3e027ad7e03bdf0b705ecafd27c784"
-  },
-  {
-    "key": "settings.seerr_unavailable",
-    "status": "draft",
-    "text": "Les paramètres Seerr sont indisponibles. Réessayez plus tard.",
-    "source": "sha256:a043d1b55a26890abe95af37874bb9abbc320f940fdb2880baa4575abf2f5ee1"
-  },
-  {
-    "key": "settings.seerr_management_invalid",
-    "status": "draft",
-    "text": "Paramètre de gestion Seerr invalide.",
-    "source": "sha256:ff61e114b424aec2b6ff0dc188cd29b21b5c48ce1c16b54f252d338dd0310993"
-  },
-  {
-    "key": "settings.seerr_removal_invalid",
-    "status": "draft",
-    "text": "Paramètre de suppression des fichiers Seerr invalide.",
-    "source": "sha256:588843926d36266c8e938db78a1fedbbb42477c347a65bb48e608c1a642d3c36"
-  },
-  {
-    "key": "settings.minimum_viewing_invalid",
-    "status": "draft",
-    "text": "La durée minimale de visionnage doit être un nombre entier de 0 à 2147483647 secondes.",
-    "source": "sha256:9b1273b705e2714baaba889bd87c36cc9887d7ae109b19101db24c4cdcec0d03"
-  },
-  {
-    "key": "settings.statistics_range_invalid",
-    "status": "draft",
-    "text": "Période de statistiques invalide.",
-    "source": "sha256:9b4dab91f39ffb87eb6ec620240cf545ee300f8d89040967ffbd328f841b5c08"
-  },
-  {
-    "key": "settings.browser_device",
-    "status": "draft",
-    "text": "Appareil de notification du navigateur",
-    "source": "sha256:35d0ad21a1bc87cdd5851075980a1df6f6ce0d7d73ce4b4a4f473f347a95fb44"
-  },
-  {
-    "key": "settings.help_with_translations",
-    "status": "draft",
-    "text": "Aider à traduire",
-    "source": "sha256:d2a4dda2b422202fcc2a149531767e95faba545c82112e289275de630d44a052"
-  },
-  {
-    "key": "settings.language_discussion",
-    "status": "draft",
-    "text": "Discussion sur les langues",
-    "source": "sha256:4a1a2d5a1331f178e53fc1bdd457693408965b6acc6f18a6b3a1ff887a1241c5"
-  },
-  {
-    "key": "settings.jellyfin_title",
-    "status": "draft",
-    "source": "sha256:66f3921a6a56cf346d8fd946ffeeeb59a84dbe6c12b761271947b820f465ebe5",
-    "text": "Connexion Jellyfin"
-  },
-  {
-    "key": "settings.jellyfin_intro",
-    "status": "draft",
-    "source": "sha256:eb904348d38b849ed4383a170c4151794e05e84a97a2914951708a5628429c99",
-    "text": "Connectez Jellydash à votre serveur Jellyfin."
-  },
-  {
-    "key": "settings.jellyfin_source_environment",
-    "status": "draft",
-    "source": "sha256:8a4c222f5afcfe50200931c3f7cd288b26197e61124508a0dca5386e6f431796",
-    "text": "Utilisation des paramètres d’environnement."
-  },
-  {
-    "key": "settings.jellyfin_source_database",
-    "status": "draft",
-    "source": "sha256:4417a2f55fe88c052911d87f6afbf213d3d43e8a0d34c324e5dcc6b5035aa439",
-    "text": "Utilisation des paramètres Jellydash."
-  },
-  {
-    "key": "settings.jellyfin_source_unconfigured",
-    "status": "draft",
-    "source": "sha256:d1205c690472a0ce4c2705bc233e8c0971b804a552aeddfe37618362e8f526e4",
-    "text": "Jellyfin n’est pas configuré."
-  },
-  {
-    "key": "settings.jellyfin_url",
-    "status": "draft",
-    "source": "sha256:c985c74c0843a03a32169842c4ac9a349145caaa7f2206ceef1e87db6b01a3ce",
-    "text": "URL du serveur"
-  },
-  {
-    "key": "settings.jellyfin_url_help",
-    "status": "draft",
-    "source": "sha256:e38e12b9df261f8bee089d71946058a1c5b86a93ac682036fd0023a5d4d8b466",
-    "text": "Utilisez une adresse accessible depuis Jellydash. Dans Docker, localhost désigne le conteneur Jellydash."
-  },
-  {
-    "key": "settings.jellyfin_api_key",
-    "status": "draft",
-    "source": "sha256:7f34f48d1387db0befca748548d0561601e287821f1dc346d19b86e45ffde65f",
-    "text": "Clé API"
-  },
-  {
-    "key": "settings.jellyfin_secret_help",
-    "status": "draft",
-    "source": "sha256:1d01da432b8516583c76754894ba93f91ae0ee0b9fe435952c7f170b171a4f21",
-    "text": "Créez une clé dans Jellyfin sous Dashboard > API Keys. Pour une connexion enregistrée, laissez vide pour conserver sa clé. Pour remplacer les paramètres d’environnement, saisissez à nouveau la clé. Les clés enregistrées sont stockées dans la base de données Jellydash."
-  },
-  {
-    "key": "settings.jellyfin_advanced",
-    "status": "draft",
-    "source": "sha256:a5b31a2023fb56721ea002069490d96cb78359b6d6f43a1061ea6c99604120aa",
-    "text": "Options avancées"
-  },
-  {
-    "key": "settings.jellyfin_link_url",
-    "status": "draft",
-    "source": "sha256:f639677ac536cfd979aaf278b4b23e7f2777d4519a0ec4b2aae25ce75328a6fe",
-    "text": "URL pour le navigateur (facultatif)"
-  },
-  {
-    "key": "settings.jellyfin_link_help",
-    "status": "draft",
-    "source": "sha256:8fdaa90bcf456b7c40c08cf1db7eb197af319f9370d466d90dece481b609ffc7",
-    "text": "Utilisez une autre adresse pour les liens ouverts dans le navigateur. Laissez vide pour utiliser l’URL du serveur. N’ajoutez pas /web."
-  },
-  {
-    "key": "settings.jellyfin_verify_tls",
-    "status": "draft",
-    "source": "sha256:19226d8834e2a6c0dcb73d96b0b165d8f347254305294531d95cb3107f5b5c09",
-    "text": "Vérifier le certificat TLS"
-  },
-  {
-    "key": "settings.jellyfin_testing",
-    "status": "draft",
-    "source": "sha256:e1ca98d64c7613f3f32188ac9b1d11f3bd3a6214ac15f8882067e6a7e76de980",
-    "text": "Test de la connexion…"
-  },
-  {
-    "key": "settings.jellyfin_test_ok",
-    "status": "draft",
-    "source": "sha256:7f36a14887659e7224521fd5ac811c50fa969eeea2aede10919c9c9ecd09c355",
-    "text": "Connexion réussie."
-  },
-  {
-    "key": "settings.jellyfin_saving",
-    "status": "draft",
-    "source": "sha256:e11ca3ab518c5fa15374a2829e675866649da5efcf0d0443beec25ff3fe804cb",
-    "text": "Enregistrement…"
-  },
-  {
-    "key": "settings.jellyfin_saved",
-    "status": "draft",
-    "source": "sha256:3c6c58d4276db5a6fd4e6e9dc66d26cb5eb164cb1520f3918368448517d84d98",
-    "text": "Connexion Jellyfin enregistrée."
-  },
-  {
-    "key": "settings.jellyfin_restored",
-    "status": "draft",
-    "source": "sha256:ba2d426e9cda01acdc8b778f539b70955f13e48aebdf0dee73b8df93bccee4f7",
-    "text": "Paramètres d’environnement rétablis."
-  },
-  {
-    "key": "settings.jellyfin_error",
-    "status": "draft",
-    "source": "sha256:ff8eb3e4da8d976ba9dbd9c22040d363e89f14ad32555a13147a4254321bc954",
-    "text": "Impossible de terminer la demande. Réessayez."
-  },
-  {
-    "key": "settings.jellyfin_test",
-    "status": "draft",
-    "source": "sha256:9d6d78e970c7bf01da2bd01e623d5e9128b568c67d738ac9d15aace4375dd830",
-    "text": "Tester la connexion"
-  },
-  {
-    "key": "settings.jellyfin_save",
-    "status": "draft",
-    "source": "sha256:352c21ed252e4fc279f5ad8c351cb63040581eae953e98c5e1971eb258fa7641",
-    "text": "Enregistrer la connexion"
-  },
-  {
-    "key": "settings.jellyfin_restore",
-    "status": "draft",
-    "source": "sha256:6686bdc765171f01304c822fc753ca6b8b9e4882e90bb9e9a5109aac763e4716",
-    "text": "Utiliser les paramètres d’environnement"
-  },
-  {
-    "key": "settings.jellyfin_api_permission",
-    "status": "draft",
-    "source": "sha256:0f83c98176dddf45169358390859aa0ba69b0fca7138ebfcd7ec78e37f8b1533",
-    "text": "Vous ne pouvez pas gérer la connexion Jellyfin."
-  },
-  {
-    "key": "settings.jellyfin_api_method",
-    "status": "draft",
-    "source": "sha256:c91078e6b389dfedeff780e2e4f551a46b116b31c9f1f242c0c2ef3b725e08c8",
-    "text": "Méthode non autorisée."
-  },
-  {
-    "key": "settings.jellyfin_api_csrf",
-    "status": "draft",
-    "source": "sha256:17e8fa28e1309311533d7913fe9c0a194112dd1fcf387b6277212532c8442054",
-    "text": "Le jeton de session a expiré. Actualisez la page et réessayez."
-  },
-  {
-    "key": "settings.jellyfin_api_request",
-    "status": "draft",
-    "source": "sha256:d3e6ab83ca617ad89de101096aa7c18e267fbcbc97592c5989cbd4117664010e",
-    "text": "Demande de connexion invalide."
-  },
-  {
-    "key": "settings.jellyfin_api_no_environment",
-    "status": "draft",
-    "source": "sha256:4eb687f008122ab5ccbbfc650a0e94f0b072fbc24c54a31cb2380c05a00618d7",
-    "text": "Aucune connexion utilisable dans l’environnement n’est disponible."
-  },
-  {
-    "key": "settings.jellyfin_api_invalid_endpoint",
-    "status": "draft",
-    "source": "sha256:73429932a1faea62462c00929f56691b260836a5ecb0fed3cf0f69e237e16162",
-    "text": "Saisissez une URL de serveur valide sans identifiants, requête ni fragment."
-  },
-  {
-    "key": "settings.jellyfin_api_invalid_link_url",
-    "status": "draft",
-    "source": "sha256:3f1b0a31fe9b7d39ef78c8ab569487b0772f4f1401a0ae1656c801a71a9c880e",
-    "text": "Saisissez une URL de navigateur valide sans identifiants, requête ni fragment."
-  },
-  {
-    "key": "settings.jellyfin_api_invalid_api_key",
-    "status": "draft",
-    "source": "sha256:3851705ccca370a5fab1688b8fa5ec8b8900c8573fddf0a533c495d118f61eca",
-    "text": "Saisissez une clé API valide."
-  },
-  {
-    "key": "settings.jellyfin_api_api_key_required",
-    "status": "draft",
-    "source": "sha256:dc48c6a8438dc715e6d4e04fe9fe8f1b3efedd548fa2a53b19db85cf99660441",
-    "text": "Saisissez la clé API de cette connexion."
-  },
-  {
-    "key": "settings.jellyfin_api_authentication_failed",
-    "status": "draft",
-    "source": "sha256:5be133e213d9119bceae7731073ce713ac779b23306a91a4f9b0fcea439a379c",
-    "text": "Jellyfin a refusé la clé API ou ses autorisations."
-  },
-  {
-    "key": "settings.jellyfin_api_invalid_server_identity",
-    "status": "draft",
-    "source": "sha256:9d600b38c2ce3b21b931aaa74a0eab0fa265c024bf902f8f71eed43babf8d15e",
-    "text": "Jellyfin a renvoyé une identité de serveur invalide."
-  },
-  {
-    "key": "settings.jellyfin_api_connection_failed",
-    "status": "draft",
-    "source": "sha256:60b6cc829bbb230dfbd4ac6afe99d6c12ee3777410bf1d3e7ed0181e5271e7e9",
-    "text": "Connexion à Jellyfin impossible. Vérifiez l’adresse et réessayez."
-  },
-  {
-    "key": "settings.jellyfin_api_different_server",
-    "status": "draft",
-    "source": "sha256:79c03e9fee7c8d9a5eca8e4bd27e5d768b1d76ccfe5162ed782a0c03d6514c43",
-    "text": "Il s’agit d’un autre serveur Jellyfin. L’historique existant ne peut pas lui être attribué."
-  },
-  {
-    "key": "settings.jellyfin_api_history_identity_unavailable",
-    "status": "draft",
-    "source": "sha256:c2726716b45b3d2f84817016a6296a0e9e01e3496a006d33addefe3cd2701c14",
-    "text": "Impossible de vérifier le serveur auquel appartient l’historique existant. Vérifiez la connexion actuelle et réessayez."
-  },
-  {
-    "key": "settings.jellyfin_api_history_busy",
-    "status": "draft",
-    "source": "sha256:b0b741f3fbd1a648b6a4edbf40c378232d68b18bc9f69708e94730325125ffd2",
-    "text": "L’historique est occupé. Réessayez dans un instant."
-  },
-  {
-    "key": "settings.jellyfin_api_storage_failed",
-    "status": "draft",
-    "source": "sha256:f95e0efa6198eda496c9c41a30a51f9262f18d4f35ce1d06436b021dcf5acb5d",
-    "text": "Impossible d’enregistrer la connexion. Vérifiez la base de données."
-  },
-  {
-    "key": "settings.jellyfin_api_stale_connection",
-    "status": "draft",
-    "source": "sha256:77020e571252187d52b86c2a690f437f386f7ada3e752a44c27f60991a2cbc55",
-    "text": "La connexion a changé dans une autre session. Actualisez la page et réessayez."
-  },
-  {
-    "key": "settings.jellyfin_api_general",
-    "status": "draft",
-    "source": "sha256:ff8eb3e4da8d976ba9dbd9c22040d363e89f14ad32555a13147a4254321bc954",
-    "text": "Impossible de terminer la demande. Réessayez."
-  },
-  {
-    "key": "settings.jellyfin_api_access_changed",
-    "status": "draft",
-    "source": "sha256:a037b1ebb5ac8919991293df150fea0830321d87f977d20da10806bbc07c53d8",
-    "text": "Vos autorisations ont changé. Actualisez la page avant d’enregistrer."
-  },
-  {
-    "key": "settings.jellyfin_api_environment_unavailable",
-    "status": "draft",
-    "source": "sha256:4eb687f008122ab5ccbbfc650a0e94f0b072fbc24c54a31cb2380c05a00618d7",
-    "text": "Aucune connexion utilisable dans l’environnement n’est disponible."
-  },
-  {
-    "key": "settings.servers_title",
-    "status": "draft",
-    "source": "sha256:9eab4e417c3490e2ec95a2079317b941e3d350daf92bd90ec146e371ab93c80b",
-    "text": "Serveurs Jellyfin"
-  },
-  {
-    "key": "settings.servers_intro",
-    "status": "draft",
-    "source": "sha256:d41513f22d87010f298187353009cca22cea458add18b0c0f2cc968e5a5c04cc",
-    "text": "Gérez les serveurs Jellyfin connectés à ce tableau de bord."
-  },
-  {
-    "key": "settings.server_enabled",
-    "status": "draft",
-    "source": "sha256:cf31cf42e6a56c84b310404a77dd1740431f6b55cbf897107016103de8e1b1d5",
-    "text": "Activé"
-  },
-  {
-    "key": "settings.server_disabled",
-    "status": "draft",
-    "source": "sha256:7a0aa2e1fbb06c91c859158c5dd01d36ba4d6e5ac03d0cc58955e17aa8d1b970",
-    "text": "Désactivé"
-  },
-  {
-    "key": "settings.server_edit",
-    "status": "draft",
-    "source": "sha256:262f6cb0d8afc02d8ee6192cbcb9a2c1a37c5022541e76dd3285c9bde440f613",
-    "text": "Modifier"
-  },
-  {
-    "key": "settings.server_add",
-    "status": "draft",
-    "source": "sha256:2bb8376225b352f127dcde5dcdb336a8bb6507c2c69840424832a6dd4f05f1d2",
-    "text": "Ajouter un serveur"
-  },
-  {
-    "key": "settings.server_audience",
-    "status": "draft",
-    "source": "sha256:7b4889f00affbe61b51d46adbc22eb3711ed8ec1402235aea98365eb19b3602c",
-    "text": "Toute personne ayant accès à ce tableau de bord peut voir l’activité des serveurs connectés."
-  },
-  {
-    "key": "settings.server_name",
-    "status": "draft",
-    "source": "sha256:130504952d493ba68e3295e537cad251813cbc62c5c0468a786084d65f693931",
-    "text": "Nom du serveur"
-  },
-  {
-    "key": "settings.server_name_help",
-    "status": "draft",
-    "source": "sha256:3f992371942140b991e27aad5b4b91150a03e25abfd20264e81d30973c1b7f81",
-    "text": "Vous pouvez modifier ce nom après avoir testé la connexion."
-  },
-  {
-    "key": "settings.server_key_help",
-    "status": "draft",
-    "source": "sha256:03d2a1050f46bec3994b11a58fe25843b3ce039ee69452453d4790a2d018fe8c",
-    "text": "Créez une clé API dans Jellyfin sous Dashboard > API Keys. Les clés enregistrées sont stockées dans la base de données Jellydash."
-  },
-  {
-    "key": "settings.server_select",
-    "status": "draft",
-    "source": "sha256:b6cbe7445f336bf73c66c1abc9564301b5c35a871ff8a47b6aa9b2e2772b60c7",
-    "text": "Serveur"
-  },
-  {
-    "key": "settings.server_all",
-    "status": "draft",
-    "source": "sha256:88959d0b6344b0d3c07d99e6dc13b9b1a9156ef36a728106bad38a2e7d3d4cb0",
-    "text": "Tous les serveurs"
-  },
-  {
-    "key": "settings.server_loading",
-    "status": "draft",
-    "source": "sha256:cbd3a13009a077bf67499b704df2c4eb83c81c0477a33e95ffc888431d10a147",
-    "text": "Chargement des serveurs…"
-  },
-  {
-    "key": "settings.server_empty",
-    "status": "draft",
-    "source": "sha256:4b55f33e31f5b4d488f345352129359fb6da387f3ee22d54c29638f6d1e74623",
-    "text": "Aucun serveur supplémentaire n’a été ajouté."
-  },
-  {
-    "key": "settings.server_load_error",
-    "status": "draft",
-    "source": "sha256:d74931cc0963c98627102fd2193749736f64faa4a73e0da155e8b8caf97943f3",
-    "text": "Impossible de charger les serveurs. Réessayez."
-  },
-  {
-    "key": "settings.server_disable",
-    "status": "draft",
-    "source": "sha256:ae39dabc7ac82d8685208ea92790781e792d58a4f548290d737b81354dab7663",
-    "text": "Désactiver"
-  },
-  {
-    "key": "settings.server_disable_confirm",
-    "status": "draft",
-    "source": "sha256:218526130f82a9f9b4ed589b849c27ec4d53f8cf2f62f1dc00aeefe494f4aa09",
-    "text": "Désactiver ce serveur ? La collecte s’arrête, mais son historique reste enregistré."
-  },
-  {
-    "key": "settings.server_edit_title",
-    "status": "draft",
-    "source": "sha256:307b6df534647e02d97aa629379f8f328018afcda33a2d4c6781c9055c8926f8",
-    "text": "Modifier le serveur"
-  },
-  {
-    "key": "settings.server_cancel",
-    "status": "draft",
-    "source": "sha256:c0228cf1ef67f609f6b24bade8d5199e803ed85e4f043e1203dc1934404ae158",
-    "text": "Annuler"
-  },
-  {
-    "key": "settings.jellyfin_api_invalid_name",
-    "status": "draft",
-    "source": "sha256:d25a1a80a9eb091532239e34367c626d26f1364e2edf636d1d049210e1e25c54",
-    "text": "Saisissez un nom de serveur de 80 caractères maximum."
-  },
-  {
-    "key": "settings.jellyfin_api_unknown_server",
-    "status": "draft",
-    "source": "sha256:09a45768a87561c284616ec449a6ba50677c03dc0167367608d7fd28c971e675",
-    "text": "Ce serveur n’existe plus. Actualisez la page et réessayez."
-  },
-  {
-    "key": "settings.jellyfin_api_primary_identity_unavailable",
-    "status": "draft",
-    "source": "sha256:c963191fddac9167686bffc7ff05d2b1830397eb9f4805d25369f5eaaf17eccd",
-    "text": "Impossible de vérifier le serveur Jellyfin principal. Vérifiez sa connexion et réessayez."
-  },
-  {
-    "key": "settings.jellyfin_api_duplicate_server",
-    "status": "draft",
-    "source": "sha256:b736856375310d88a784df00d8444ebd12254a96c3d9ac2fb55ba9e37da0962d",
-    "text": "Ce serveur Jellyfin est déjà connecté."
-  },
-  {
-    "key": "settings.server_key_edit_help",
-    "status": "draft",
-    "source": "sha256:e04ca13536179117d49598c581850d530cfd98a25985d656712825d10101461b",
-    "text": "Laissez vide pour conserver la clé enregistrée. Saisissez-la à nouveau si vous modifiez l’URL du serveur ou désactivez la vérification TLS."
-  },
-  {
-    "key": "settings.server_reported_name",
-    "status": "draft",
-    "source": "sha256:6abc0e13a6de6b0c7873fd0d5f6c781a1b5e8829ee89c64db651db56df2c625e",
-    "text": "Serveur Jellyfin"
-  },
-  {
-    "key": "settings.section_connections",
-    "status": "draft",
-    "source": "sha256:d3cfda0cfc1d8a2782df061076afe910e593949f27c55274e48e6c48797c1b2e",
-    "text": "Connexions"
-  },
-  {
-    "key": "settings.section_tracking",
-    "status": "draft",
-    "source": "sha256:d6b606f54fe4806105da36b7b635af1fb54ad0718ced10f3a306b0e853679e25",
-    "text": "Suivi et exclusions"
-  },
-  {
-    "key": "settings.section_data",
-    "status": "draft",
-    "source": "sha256:e39db3a0c583f74edccd360e51eab039af318cf290f1803f439f9ef9b85c9b1e",
-    "text": "Données et médias"
-  },
-  {
-    "key": "settings.section_system",
-    "status": "draft",
-    "source": "sha256:59848cc880a16f9ec8dc8eb7f5646069c74c41e4d3d0b71f5ebccab15551c71d",
-    "text": "Système"
-  },
-  {
-    "key": "settings.exclusions_server_scope",
-    "status": "draft",
-    "source": "sha256:37c924ad03593380ca27b639b40e2e42da5a749c29a00f02e5bdad61f5a4ac65",
-    "text": "Choisir un serveur"
-  },
-  {
-    "key": "settings.short_plays_help",
-    "status": "draft",
-    "source": "sha256:0e02ed17ce98bf41afa806dd135cef5ce93d86479178b7521b4d795588f12d86",
-    "text": "S'applique à l'historique, aux statistiques et au récapitulatif mensuel sur tous les serveurs connectés."
-  },
-  {
-    "key": "settings.seerr_intro",
-    "status": "draft",
-    "source": "sha256:88d7f5f302dd78517d6e512e9b122353b363ce7521032ade6a9e7b2e05754b51",
-    "text": "Gestion des demandes et suppression facultative de fichiers pour Seerr."
-  },
-  {
-    "key": "settings.jellyfin_badge_environment",
-    "status": "draft",
-    "source": "sha256:a08fd1c51fbabea91be4ab1ce35dda67a5b06aa0e48eb1951f6162dccb94c888",
-    "text": "Depuis .env"
-  },
-  {
-    "key": "settings.jellyfin_badge_database",
-    "status": "draft",
-    "source": "sha256:b8129baec5335e81b4a6a5649faf9097fbb4a3480fdcab12117500a74afd8810",
-    "text": "Enregistré en base"
-  },
-  {
-    "key": "settings.jellyfin_badge_unconfigured",
-    "status": "draft",
-    "source": "sha256:21f7bd99ae33a8bd216478b07553e3dff02abc6d96e8b48dd4155c5c90f3ed68",
-    "text": "Non connecté"
-  },
-  {
-      "key": "settings.completion_threshold",
-      "status": "draft",
-      "text": "Seuil d'achèvement (%)",
-      "source": "sha256:0e15f811204089abd4ffb3a1d477770d48d4ee6765666f1951cf77f7214c07d2"
-  },
-  {
-      "key": "settings.completion_threshold_help",
-      "status": "draft",
-      "text": "Marque une lecture comme terminée dès que la position atteint ce pourcentage de la durée (de 50 à 100 %, 90 % par défaut comme Jellyfin).",
-      "source": "sha256:0491789b1972c0775cdbd7d044423804d264e1bc1988c5729acc79b30c729517"
-  },
-  {
-      "key": "settings.completion_threshold_invalid",
-      "status": "draft",
-      "text": "Le seuil d'achèvement doit être un nombre entier compris entre 50 et 100 pour cent.",
-      "source": "sha256:f6069ed7a26180268aa60fcfad722c46782129d354d80ea47f85bf0e63d0f464"
-  }
+    {
+        "key": "settings.title",
+        "status": "draft",
+        "text": "Paramètres",
+        "source": "sha256:d08e74e04b50d83aa4d39e96b74c2b0d71a4756c2a7f74e73ba60b1a519032f9"
+    },
+    {
+        "key": "settings.downloads",
+        "status": "draft",
+        "text": "Téléchargements",
+        "source": "sha256:4f3f1d1e6e33a973372b3030772179c582c2fae21aa8e10cb82cc0ad66f8d245"
+    },
+    {
+        "key": "settings.notifications",
+        "status": "draft",
+        "text": "Notifications",
+        "source": "sha256:c9e31a6bf81c2702031c59cab4c5015b532e3f1271df42162e241b7650a12a6f"
+    },
+    {
+        "key": "settings.statistics",
+        "status": "draft",
+        "text": "Statistiques",
+        "source": "sha256:e717b0e5fe964d6a2876f44402c4be9348b06f27f23a3ee3528e181cb68395fd"
+    },
+    {
+        "key": "settings.system_status",
+        "status": "draft",
+        "text": "État du système",
+        "source": "sha256:18fc10f820838d5cd02dc8e2bf4629e3aaf46421821f46c4ae966a18db89516a"
+    },
+    {
+        "key": "settings.checking",
+        "status": "draft",
+        "text": "Vérification",
+        "source": "sha256:9946be0966e9d6b28230b1c91b6ec11a3b54a6eed6593637875f23d5e85be288"
+    },
+    {
+        "key": "settings.subtitle",
+        "status": "draft",
+        "text": "Choisissez ce que Jellydash affiche et les activités qu’il enregistre.",
+        "source": "sha256:c65d273a797740bf5fc4999f61c943f90c247d63b82fc8cd4384c52ad23e81f1"
+    },
+    {
+        "key": "settings.save",
+        "status": "draft",
+        "text": "Enregistrer les paramètres",
+        "source": "sha256:5c48c2cf2ea5ff754e413146848c8969a30ae5f3312b26b5c13bf68b33b9915e"
+    },
+    {
+        "key": "settings.saved",
+        "status": "draft",
+        "text": "Paramètres enregistrés.",
+        "source": "sha256:4a7bf2151968478deeaf95a584b8a5c6b651789a125e79e32dfc65de67ca5ad2"
+    },
+    {
+        "key": "settings.downloads_intro",
+        "status": "draft",
+        "text": "Vos clients de téléchargement réunis dans Jellydash.",
+        "source": "sha256:a3daae0e1bc8ca92af782f6d1adeeb6df7cd62e2f7cb8e6b8681858b2956bd54"
+    },
+    {
+        "key": "settings.downloads_enable",
+        "status": "draft",
+        "text": "Activer les téléchargements",
+        "source": "sha256:9153fd9b7cfae24ebb4bead27176384b732258bf2ebe150596fbbcfa115377f7"
+    },
+    {
+        "key": "settings.downloads_help",
+        "status": "draft",
+        "text": "Afficher les téléchargements et recueillir les mises à jour des clients. La désactivation conserve vos clients enregistrés et l’activité récente.",
+        "source": "sha256:12b36935e5fbd3b1a9dc286e7ff0584031102adbe9995d4afb11032bd6c007ae"
+    },
+    {
+        "key": "settings.supported_clients",
+        "status": "draft",
+        "text": "Clients de téléchargement pris en charge",
+        "source": "sha256:4c82ac1c65b6b6980d28f2a607500de9447529f4cd0a1fd4653b8f7fc873e740"
+    },
+    {
+        "key": "settings.manage_clients",
+        "status": "draft",
+        "text": "Gérer les clients",
+        "source": "sha256:42c63b861073b67f728d68bc9539dd769e4a3e622a0b26a1ade6ea5944490aa5"
+    },
+    {
+        "key": "settings.view_downloads",
+        "status": "draft",
+        "text": "Voir les téléchargements",
+        "source": "sha256:8fdabd27410349df79de6e08c00303638de1e89d2256686007448926e7c2f0ea"
+    },
+    {
+        "key": "settings.general",
+        "status": "draft",
+        "text": "Général",
+        "source": "sha256:208c4f8f57186c1f55226c11562f5482eb14503e2b6e273b6fb9e29ddc70ce63"
+    },
+    {
+        "key": "settings.branding",
+        "status": "draft",
+        "text": "Identité et affichage du tableau de bord",
+        "source": "sha256:827dd2363c2fae039055d703391a6297d7c008efb207eda51da06d9c1add9f21"
+    },
+    {
+        "key": "settings.server_label",
+        "status": "draft",
+        "text": "Nom du serveur",
+        "source": "sha256:0c572180c065775f120337851718c0537e7c5c16157950340242b16564a1cc38"
+    },
+    {
+        "key": "settings.server_example",
+        "status": "draft",
+        "text": "par ex. media.example.com",
+        "source": "sha256:289b3e1b3a1a18f9c608b50457fe45b1eb03cdc389ecfec11da8937ddde60dc6"
+    },
+    {
+        "key": "settings.server_label_help",
+        "status": "draft",
+        "text": "Affiché sous le nom Jellydash. Laissez vide pour le masquer.",
+        "source": "sha256:91577d80816725da1d255609f5c9b14a36765a5220147da17c9bf703976aaddd"
+    },
+    {
+        "key": "settings.show_server_stats",
+        "status": "draft",
+        "text": "Afficher les statistiques du serveur",
+        "source": "sha256:3028895d1679f1d3b0533a210dedce9370ca7cef48b2e7559c8ff9e99c692ec9"
+    },
+    {
+        "key": "settings.show_server_stats_help",
+        "status": "draft",
+        "text": "Affiche l’utilisation du processeur et de la RAM dans la barre latérale.",
+        "source": "sha256:b17f4337a76e1295f962b00cf851147fe187421f93a8f95de85e63f2f81d04b5"
+    },
+    {
+        "key": "settings.show_recent",
+        "status": "draft",
+        "text": "Afficher les médias ajoutés récemment",
+        "source": "sha256:1d01cf1f512ae591b9af6710655aad2fe8c9a416678171db14266dd31ba80f3f"
+    },
+    {
+        "key": "settings.show_recent_help",
+        "status": "draft",
+        "text": "Affiche les nouveaux films et séries sur la page des lectures en cours.",
+        "source": "sha256:343c98c53d53bbe4c69d0d123b07bf2966b188b13c740103b5a42d8102cf7c6c"
+    },
+    {
+        "key": "settings.seerr_manage_auth",
+        "status": "draft",
+        "text": "Autoriser les propriétaires et administrateurs à gérer les demandes",
+        "source": "sha256:19cc75543a09a6003520322b4d8bc481e64f24bdd919e0e038af09be34fdad8f"
+    },
+    {
+        "key": "settings.seerr_manage_open",
+        "status": "draft",
+        "text": "Autoriser la gestion sur ce tableau de bord ouvert",
+        "source": "sha256:1fbe88e0cbf98c31cbfccd9698479a66d291b18ac9798a57a8c217f34e37825c"
+    },
+    {
+        "key": "settings.seerr_load_unavailable",
+        "status": "draft",
+        "text": "Les paramètres Seerr sont indisponibles. Rechargez cette page pour réessayer.",
+        "source": "sha256:39a1c1ef5af9e7d920282dd29ab1044699ffaf97799a6bc09a7f2a387b351061"
+    },
+    {
+        "key": "settings.seerr_view_only",
+        "status": "draft",
+        "text": "Désactivez cette option pour que chacun puisse uniquement consulter les demandes.",
+        "source": "sha256:8593d25119a580eccecf41993a50e1d6ffc1aed629ab73cc5f538c52241851ce"
+    },
+    {
+        "key": "settings.seerr_open_help",
+        "status": "draft",
+        "text": "Lorsque cette option est activée, toute personne ayant accès à ce tableau de bord peut gérer les demandes.",
+        "source": "sha256:b7a8bd29ab768bc21b43427070506fdc2680ce0c6a20de18ee612e801322171d"
+    },
+    {
+        "key": "settings.seerr_files",
+        "status": "draft",
+        "text": "Autoriser la suppression des fichiers de bibliothèque",
+        "source": "sha256:d99b93e2f3896f080a15ac6bbb620768587870a5c0898d35115c1c6cf4687aa0"
+    },
+    {
+        "key": "settings.seerr_files_auth",
+        "status": "draft",
+        "text": "Les propriétaires et administrateurs peuvent supprimer les fichiers de bibliothèque lorsque la gestion des demandes est activée.",
+        "source": "sha256:6f1b90713d76a49b64240d21df2a93d75db639d762f784e321530ffc01345a95"
+    },
+    {
+        "key": "settings.seerr_files_open",
+        "status": "draft",
+        "text": "Toute personne ayant accès à ce tableau de bord ouvert peut supprimer les fichiers de bibliothèque lorsque la gestion des demandes est activée.",
+        "source": "sha256:4ac24d9a94b70058c7ccc6daaa09467946f66869a4829dec68af706cda73011c"
+    },
+    {
+        "key": "settings.seerr_files_scope",
+        "status": "draft",
+        "text": "La suppression concerne l’édition entière du film ou de la série.",
+        "source": "sha256:8744d2b2b75027d85a2dd6677f6c20a5009c54d058cb956a09873cd39a220b45"
+    },
+    {
+        "key": "settings.exclusions",
+        "status": "draft",
+        "text": "Exclusions",
+        "source": "sha256:fdbad587bf26bfcd57627084236fe3b15779bdbaea15afb6c8f98c41fb2360a2"
+    },
+    {
+        "key": "settings.exclusions_help",
+        "status": "draft",
+        "text": "Choisissez les utilisateurs et bibliothèques à exclure des vues d’activité et des alertes.",
+        "source": "sha256:77d1d24f6930aad94e79a68fbd54a81bad84036bcf27d42c238ea8bf236ce575"
+    },
+    {
+        "key": "settings.monitoring",
+        "status": "draft",
+        "text": "Suivi",
+        "source": "sha256:a27c0565946b9b31d513ecafb7df266da196098feb9f63ba83239431501577c7"
+    },
+    {
+        "key": "settings.monitoring_help",
+        "status": "draft",
+        "text": "Les utilisateurs exclus sont masqués dans les lectures en cours, l’historique, les statistiques et les exports d’historique.",
+        "source": "sha256:efa3683517b951f5f44a4cb7b719fef72169e32b839ea56cad3e115a7fd92976"
+    },
+    {
+        "key": "settings.additional_excluded_users",
+        "status": "draft",
+        "text": "Autres utilisateurs exclus (séparés par des virgules)",
+        "source": "sha256:2b3528fa72c9f08ad6473b0633ba555ef95b695380f323d5fe3039e86275f935"
+    },
+    {
+        "key": "settings.optional",
+        "status": "draft",
+        "text": "Facultatif",
+        "source": "sha256:cb565697a76d5824b000b5a6762c36384cdcb3e44778a008ebc5a9b2a71c6284"
+    },
+    {
+        "key": "settings.excluded_users",
+        "status": "draft",
+        "text": "Utilisateurs à exclure (séparés par des virgules)",
+        "source": "sha256:96eb6f4730dee3b96cd4e5c0e8f17cc371a0ca543b3b795be3bc793981871770"
+    },
+    {
+        "key": "settings.private_profile_example",
+        "status": "draft",
+        "text": "par ex. un profil privé",
+        "source": "sha256:0b58c0bedc524e11c7e0f7e0bdf146485e61cbb09d10e6c4783ec6c61085f364"
+    },
+    {
+        "key": "settings.monitoring_warning",
+        "status": "draft",
+        "text": "L’activité antérieure reste enregistrée et réapparaît lorsque vous retirez l’exclusion. L’activité ignorée pendant l’exclusion ne peut pas être récupérée. Les noms doivent correspondre exactement, sans tenir compte de la casse.",
+        "source": "sha256:8b74aa40cbda3208929ab3c0cfa1ed85e10296be3bc65221a3e5417c0b604345"
+    },
+    {
+        "key": "settings.short_plays",
+        "status": "draft",
+        "text": "Lectures courtes",
+        "source": "sha256:bd62403004001faa07f9ae86d98505469a9023395692d808b7177d8dcb58cf22"
+    },
+    {
+        "key": "settings.minimum_viewing",
+        "status": "draft",
+        "text": "Durée minimale de visionnage (secondes)",
+        "source": "sha256:a10471a6b4ac76a2d277be95b8cef891b7601164db4b15604e41c1a863616044"
+    },
+    {
+        "key": "settings.minimum_viewing_help",
+        "status": "draft",
+        "text": "Masquer les lectures plus courtes dans l’historique, les statistiques, l’activité des bibliothèques et les exports. Indiquez 0 pour tout afficher, ou 60 ou 120 secondes pour masquer les vérifications brèves. Cela concerne tous les médias, y compris la musique.",
+        "source": "sha256:846a6018b3937815ea834d966a7e7281d07ea56375de8106413e9e77aaa6e48b"
+    },
+    {
+        "key": "settings.minimum_viewing_detail",
+        "status": "draft",
+        "text": "Les lectures restent enregistrées et réapparaissent si vous réduisez cette valeur. Le seuil utilise le temps de visionnage relevé, sans les pauses ni les passages sautés. Les anciennes lectures sans durée mesurée restent visibles. Les sessions en direct et alertes de lecture ne sont pas affectées.",
+        "source": "sha256:3bdb6c4cbef059fc2e73432d57ab7b9c1a335981e85bacaddafbfbffbadcfa49"
+    },
+    {
+        "key": "settings.ignored_users_help",
+        "status": "draft",
+        "text": "Utilisateurs : les utilisateurs sélectionnés ne déclenchent jamais d’alertes de lecture. Leur activité reste enregistrée sauf s’ils sont aussi exclus du suivi.",
+        "source": "sha256:d7b1bfd0bdba83ffa02d37bd7c93371754497ee2fa04e86632b73af623b8ee72"
+    },
+    {
+        "key": "settings.additional_ignored_users",
+        "status": "draft",
+        "text": "Autres utilisateurs ignorés (séparés par des virgules)",
+        "source": "sha256:55d43cb6c341ffdebc7b5ebd48e73cad978946c29d580e1885429e6dfbcec355"
+    },
+    {
+        "key": "settings.users_history_help",
+        "status": "draft",
+        "text": "Les utilisateurs apparaissent ici lorsqu’ils figurent dans l’historique de lecture. Vous pouvez généralement vous exclure vous-même.",
+        "source": "sha256:515d26be68cf669fc8a8be4b60da893302449939d297fc82d39ab9e28b7e0f55"
+    },
+    {
+        "key": "settings.ignored_users",
+        "status": "draft",
+        "text": "Utilisateurs à ignorer (séparés par des virgules)",
+        "source": "sha256:7f422dab17d3544f8bdd948421f482113fb04a24ffd77dd6699136509db75945"
+    },
+    {
+        "key": "settings.own_user_example",
+        "status": "draft",
+        "text": "par ex. votre nom d’utilisateur",
+        "source": "sha256:e0fc935f94ffabea6ce9c285602ef2b659141603ceae57d9b04fd832de3995f2"
+    },
+    {
+        "key": "settings.ignored_libraries_help",
+        "status": "draft",
+        "text": "Bibliothèques : les bibliothèques sélectionnées ne déclenchent jamais d’alertes de lecture. Les lectures restent dans l’historique et les statistiques.",
+        "source": "sha256:397f07287b43c23e2971a2d96662fd61d238a8479ed264088eafe156ad0213cf"
+    },
+    {
+        "key": "settings.additional_ignored_libraries",
+        "status": "draft",
+        "text": "Autres bibliothèques ignorées (séparées par des virgules)",
+        "source": "sha256:ba474ac03439855fb16f98f7971d2f6fbd9e05c1be49853da73b480ee4463eb0"
+    },
+    {
+        "key": "settings.missing_libraries_quotes",
+        "status": "draft",
+        "text": "Pour les bibliothèques que Jellyfin n’a pas signalées. Placez les noms contenant des virgules entre guillemets doubles.",
+        "source": "sha256:a22d61e388c4cc6d1b1f6c50f20dad394c6150d7e8809f30b2ea07526be8a4f5"
+    },
+    {
+        "key": "settings.ignored_libraries",
+        "status": "draft",
+        "text": "Bibliothèques à ignorer (séparées par des virgules)",
+        "source": "sha256:dd1a88db0019e7b31653efb81ee2b52ebfc9e4a0aeb7d2f906262eec53d36e29"
+    },
+    {
+        "key": "settings.music_example",
+        "status": "draft",
+        "text": "par ex. Musique",
+        "source": "sha256:81c4993c0d2f28fef5b8ec9a4543923faa56f3332c8138c34b5df0fa4af57ee0"
+    },
+    {
+        "key": "settings.libraries_manual_quotes",
+        "status": "draft",
+        "text": "Jellyfin n’a pas signalé ses bibliothèques. Saisissez les noms manuellement. Placez les noms contenant des virgules entre guillemets doubles.",
+        "source": "sha256:8ffcb64b991c836ec8de18c5cff4e6b4bdace74846aee1968eb11b942bbb6c5f"
+    },
+    {
+        "key": "settings.trending_excluded",
+        "status": "draft",
+        "text": "Les bibliothèques sélectionnées sont masquées dans les tendances et les plus regardés.",
+        "source": "sha256:a2d8edf6ef945fdd78a9a697f7b3c5f12ba2ed130faa163afb6852ad422a4eed"
+    },
+    {
+        "key": "settings.additional_excluded_libraries",
+        "status": "draft",
+        "text": "Autres bibliothèques exclues (séparées par des virgules)",
+        "source": "sha256:16b958103c087a3d383274917ff40c25100ec34ffad6cbe3eceacfc0c3849aca"
+    },
+    {
+        "key": "settings.missing_libraries",
+        "status": "draft",
+        "text": "Pour les bibliothèques que Jellyfin n’a pas signalées.",
+        "source": "sha256:fce51dcb22d15b37cab4addb67caa5069c29736fa35d141f2a4788b81df4feb5"
+    },
+    {
+        "key": "settings.excluded_libraries",
+        "status": "draft",
+        "text": "Bibliothèques à exclure (séparées par des virgules)",
+        "source": "sha256:3e4d4e33915b313c4eefa1967d5fe0b1adc865b4b9735c18fd76023c54d8c0f8"
+    },
+    {
+        "key": "settings.home_videos_example",
+        "status": "draft",
+        "text": "par ex. Vidéos personnelles",
+        "source": "sha256:5c9469993f2efc1d040fa40acb7b00c44ac64063a98edf7704cb2ddcab3a025e"
+    },
+    {
+        "key": "settings.libraries_manual",
+        "status": "draft",
+        "text": "Jellyfin n’a pas signalé ses bibliothèques. Saisissez les noms manuellement.",
+        "source": "sha256:00fa3641419e056bc3379598adb6344b86e9e35b3277aad8da7305e66907251b"
+    },
+    {
+        "key": "settings.readonly",
+        "status": "draft",
+        "text": "Paramètres en lecture seule",
+        "source": "sha256:1aabb9f851133f7216615e1d39d384d147054e973f9ba2d17bd8b9337696b18b"
+    },
+    {
+        "key": "settings.readonly_help",
+        "status": "draft",
+        "text": "Un propriétaire ou administrateur gère les paramètres globaux du tableau de bord et les importations.",
+        "source": "sha256:56ee79d35ffa734be6e834d113cffc7fca6ed0fbd6a93c15115117297cb7a6ee"
+    },
+    {
+        "key": "settings.checking_status",
+        "status": "draft",
+        "text": "Vérification de l’état du système...",
+        "source": "sha256:bd9168e31753b6c7477076d4da25b33bd8fa2e61a7679071fa9ad2f4477d6ea3"
+    },
+    {
+        "key": "settings.copy_diagnostics",
+        "status": "draft",
+        "text": "Copier le diagnostic",
+        "source": "sha256:67429f1d16ef3c3cf862ad7bba3d64ac6f8f3c42012d900bacfefb789dd97c43"
+    },
+    {
+        "key": "settings.loading_checks",
+        "status": "draft",
+        "text": "Chargement des vérifications",
+        "source": "sha256:d97aa6052d478e31cadfdcb6324b78ff219ca0d09266c4eb4a243b27094bbf98"
+    },
+    {
+        "key": "settings.please_wait",
+        "status": "draft",
+        "text": "Veuillez patienter.",
+        "source": "sha256:9c22aaf06cc9bcb3e54e23c0e97bbd95f8d81910a83b48819ba6b7d38137acea"
+    },
+    {
+        "key": "settings.manual_diagnostics",
+        "status": "draft",
+        "text": "Copiez manuellement le diagnostic ci-dessous :",
+        "source": "sha256:470d5f3a48caf357cdda786c23ce70b55866090aed94194799ad1ea4f8554cdf"
+    },
+    {
+        "key": "settings.devices",
+        "status": "draft",
+        "text": "Appareils de notification",
+        "source": "sha256:5e30e769027ca37682e243d11e052a8a42a32acc3885cc5599adf0b9b148406a"
+    },
+    {
+        "key": "settings.devices_all",
+        "status": "draft",
+        "text": "Navigateurs enregistrés pour cette installation Jellydash.",
+        "source": "sha256:955052ff97447dffd0749d7c8b671d4e796ca33de94ebd1029838c73258ea126"
+    },
+    {
+        "key": "settings.devices_account",
+        "status": "draft",
+        "text": "Navigateurs enregistrés sur votre compte.",
+        "source": "sha256:7c72f1be1d48955c6b3ce6c2e79cf716000fa52e5ff7309da1a977d4d90f12ff"
+    },
+    {
+        "key": "settings.devices_error",
+        "status": "draft",
+        "text": "Impossible de charger les appareils de notification. Actualisez la page.",
+        "source": "sha256:91a840bf3c104e985b1b52277c4a3ceff0f41f2c3c44153a979614f8a9615ac3"
+    },
+    {
+        "key": "settings.devices_empty",
+        "status": "draft",
+        "text": "Aucun appareil de notification n’est encore enregistré ici.",
+        "source": "sha256:0ca6793499ee2bbe88f4f2c0cdb5026e6e2bbc5c4386757097a0a34c3b9e877b"
+    },
+    {
+        "key": "settings.remove",
+        "status": "draft",
+        "text": "Retirer",
+        "source": "sha256:fd1c63c4b0381a4e9aa4c2420dad0cd7be5d92af764c0a14560946bb856fef51"
+    },
+    {
+        "key": "settings.reenroll_help",
+        "status": "draft",
+        "text": "Les appareils marqués « Réinscrire » ont été enregistrés avant l’association aux comptes. Lorsque la connexion est activée, ils restent en pause jusqu’à la réinscription du même navigateur.",
+        "source": "sha256:fca134e0136df0520691212a46f60e35a3936a7392e07d8d6b633cb285331612"
+    },
+    {
+        "key": "settings.unsaved",
+        "status": "draft",
+        "text": "Modifications non enregistrées",
+        "source": "sha256:498f33271a92251d236c2b207f63e03f651c35a999b27ff6eba5109031fece49"
+    },
+    {
+        "key": "settings.save_changes",
+        "status": "draft",
+        "text": "Enregistrer les modifications",
+        "source": "sha256:c23fad99f161ce149974ed641a9d0af2c9c35cb6ad97288787d80df40f028c0f"
+    },
+    {
+        "key": "settings.posters",
+        "status": "draft",
+        "text": "Affiches enregistrées",
+        "source": "sha256:408339362156a2edb20977c294760fb41cab7ffe6a99522839a006473259020e"
+    },
+    {
+        "key": "settings.posters_intro",
+        "status": "draft",
+        "text": "Conserver de petites affiches Jellyfin avec l’historique, y compris les affiches personnalisées.",
+        "source": "sha256:29e113c2ecd7e1f07d9f370f1c3c36d19aacdec76993b816423307932a5d0981"
+    },
+    {
+        "key": "settings.posters_help",
+        "status": "draft",
+        "text": "La suppression d’une affiche dans Jellyfin laisse une copie enregistrée ici. Effacez-la lorsque Jellydash ne doit plus la conserver.",
+        "source": "sha256:1e00b052922b3dd7351fea391db6d68c04b307829cad72fab6d70dec98d66ba1"
+    },
+    {
+        "key": "settings.posters_loading",
+        "status": "draft",
+        "text": "Chargement des affiches enregistrées…",
+        "source": "sha256:e344bedf524e5071235b9f35b89dc08281398842c8279dbe7bae96d5c2fad9a8"
+    },
+    {
+        "key": "settings.saved_count",
+        "status": "draft",
+        "text": "Enregistrées",
+        "source": "sha256:7ae8c1d769e475fe7e7246f68b348615bf4aa87237b9be66e1c8c7d98ca1787d"
+    },
+    {
+        "key": "settings.pending",
+        "status": "draft",
+        "text": "En attente",
+        "source": "sha256:44f2d381c04661c53e30be100e5ef4bcf4707039bacc1986a3e58744d4d94af0"
+    },
+    {
+        "key": "settings.review",
+        "status": "draft",
+        "text": "À vérifier",
+        "source": "sha256:becf7448c4c9246b1c69c72dda35e3924e22c9c2b6580f7be79f6ac81aa24c9c"
+    },
+    {
+        "key": "settings.storage",
+        "status": "draft",
+        "text": "Stockage",
+        "source": "sha256:5101dad987aaabde9a9b92adc980bb919a39ae87aca7a792489eec385cb1ae59"
+    },
+    {
+        "key": "settings.storage_empty",
+        "status": "draft",
+        "text": "0 sur 0",
+        "source": "sha256:94f9199e7cb432fe34cad65c040f43c6824e6e98721e5cc13fd694adc26aedf0"
+    },
+    {
+        "key": "settings.refresh",
+        "status": "draft",
+        "text": "Actualiser",
+        "source": "sha256:1523e483a0654d1213f560f3c00dfd3866d4d0a015b9d24fd574233636fe06ad"
+    },
+    {
+        "key": "settings.retry_checks",
+        "status": "draft",
+        "text": "Relancer les vérifications",
+        "source": "sha256:baf296fe330290ebeb30d4856dbc0290169139a44d177e6afcdb7ea6758db57f"
+    },
+    {
+        "key": "settings.posters_legacy",
+        "status": "draft",
+        "text": "L’ancien historique n’identifie pas son serveur Jellyfin. Vérifiez-le avec le serveur actuel uniquement s’il lui appartient.",
+        "source": "sha256:d3f5ae67108943d7f522246a322f6c248a70d648b4acde2287a2f48f8c7b8d88"
+    },
+    {
+        "key": "settings.check_history",
+        "status": "draft",
+        "text": "Vérifier l’historique existant",
+        "source": "sha256:ed6646d405e5a474d7a63e4c0c29c499c3db0189aff2ffc318732070e8a2e473"
+    },
+    {
+        "key": "settings.find_posters",
+        "status": "draft",
+        "text": "Trouver les affiches manquantes",
+        "source": "sha256:79e4c00e93376bb2d5ad6976000358c69813256952f8245c8c82c865c02574fe"
+    },
+    {
+        "key": "settings.poster_pages",
+        "status": "draft",
+        "text": "Pages des affiches enregistrées",
+        "source": "sha256:ffd7e0bbb062eae9539d6c58d52e65dccb5d29fbcaa2f1a43dc899e475101b6d"
+    },
+    {
+        "key": "settings.previous",
+        "status": "draft",
+        "text": "Précédent",
+        "source": "sha256:d7c18347e15f9291bdfe9e09ca0534fde18f7d054a8120b8a40431f4ef91f981"
+    },
+    {
+        "key": "settings.next",
+        "status": "draft",
+        "text": "Suivant",
+        "source": "sha256:9ded2ae2be9d34d48435d43ea214f075c712a671e763b722a01e4222a38b28a1"
+    },
+    {
+        "key": "settings.posters_javascript",
+        "status": "draft",
+        "text": "Activez JavaScript pour vérifier les affiches enregistrées ici. Les vérifications en arrière-plan peuvent continuer dans Jellydash.",
+        "source": "sha256:7493d945e402cda1189e27e841b99a05ad2f255c9007d9f8ab65b800690fbe4e"
+    },
+    {
+        "key": "settings.online_posters",
+        "status": "draft",
+        "text": "Récupération des affiches en ligne",
+        "source": "sha256:4156528b7691c074e8b9a54891ad51943980ed9de7590d01df9c19de8545cf01"
+    },
+    {
+        "key": "settings.online_posters_help",
+        "status": "draft",
+        "text": "Jellydash récupère automatiquement les affiches avec un identifiant TMDB vérifié. Pour une affiche manquante sans identifiant, il recherche le titre enregistré du film ou de la série et prépare des suggestions à vérifier. Les correspondances de titre nécessitent votre confirmation. Une affiche enregistrée dans Jellyfin reste prioritaire. La désactivation arrête les nouvelles demandes en ligne. Les copies enregistrées restent disponibles jusqu’à leur suppression ou expiration.",
+        "source": "sha256:fb148e1c32da815398966769eee8fec4c896976394376670ea3699bb73363e53"
+    },
+    {
+        "key": "settings.online_posters_enable",
+        "status": "draft",
+        "text": "Activer la récupération des affiches en ligne",
+        "source": "sha256:fe77e3586b7ea0f91a59fc66f4f5b7d9136abd38e015384dd5f9e7dac6e67d3b"
+    },
+    {
+        "key": "settings.online_providers",
+        "status": "draft",
+        "text": "À propos des fournisseurs en ligne",
+        "source": "sha256:5f40556b4309edf8318d0a74a5e9d38202a2225d5f157894a36b644f718ae88d"
+    },
+    {
+        "key": "settings.online_search_help",
+        "status": "draft",
+        "text": "Les recherches par titre envoient les noms de films ou séries enregistrés à TMDB par Jellyfin. Les titres originaux sont pris en charge. Si l’élément Jellyfin n’existe plus, Jellyfin utilise les paramètres par défaut du serveur pour la recherche. Jellydash ne réutilise pas les options de la bibliothèque supprimée.",
+        "source": "sha256:07dfdacd63016cd09d70091327a843115b5e784b446ed8aa89566b1c1e26350c"
+    },
+    {
+        "key": "settings.online_expiry",
+        "status": "draft",
+        "text": "Les copies en ligne sont renouvelées après 150 jours et expirent après 180 jours si elles ne peuvent pas être renouvelées. Cette limite ne concerne pas les affiches personnalisées enregistrées dans Jellyfin.",
+        "source": "sha256:94ba0965d772be1925e3fb820695fa3937027acc23ecd4dc9c0a395c97c664b8"
+    },
+    {
+        "key": "settings.tmdb_credits",
+        "status": "draft",
+        "text": "Crédits TMDB",
+        "source": "sha256:5105816061a82cb693ed13d8a80ad850ddd710c201a08eea9ce9c4e5918c805b"
+    },
+    {
+        "key": "settings.tmdb_notice",
+        "status": "draft",
+        "text": "Cette application utilise TMDB et ses API, mais n’est ni soutenue, ni certifiée, ni autrement approuvée par TMDB.",
+        "source": "sha256:f50545caa30af4c520a85e23b7b1ee123f13e14127c331c77220afdfba8d7482"
+    },
+    {
+        "key": "settings.online_loading",
+        "status": "draft",
+        "text": "Chargement de l’état des affiches en ligne…",
+        "source": "sha256:5f8094b744b84d8cf3305952acdf3640b872c859c6b4b9703abcf9ce60e7d1bb"
+    },
+    {
+        "key": "settings.poster_matches",
+        "status": "draft",
+        "text": "Correspondances d’affiches à vérifier",
+        "source": "sha256:6ca9347cd1e352988b9812e0700235a738c5c7e1e0933a6348618fa55d821aa9"
+    },
+    {
+        "key": "settings.online_activity",
+        "status": "draft",
+        "text": "Activité des affiches en ligne",
+        "source": "sha256:d78ca609fbd2eb39235ac27d5d2f2654c5e186410f11e9508e4cb81780f5e5a6"
+    },
+    {
+        "key": "settings.online_images",
+        "status": "draft",
+        "text": "Images en ligne enregistrées",
+        "source": "sha256:bf63b0c4ffeca13b81b61d6607da0e7916c89b8987eae8e6056852dbfba09a70"
+    },
+    {
+        "key": "settings.online_shared_help",
+        "status": "draft",
+        "text": "Les images peuvent être partagées par plusieurs titres associés. Effacer une image supprime ses données et met en pause la récupération externe pour chaque titre associé. Utilisez les commandes des éléments ci-dessus pour ne modifier qu’un titre.",
+        "source": "sha256:74086feac14759c285166e273c6ce592a27a42fba068b26a23087a7e3f7ca9d7"
+    },
+    {
+        "key": "settings.online_pages",
+        "status": "draft",
+        "text": "Pages de vérification des affiches en ligne",
+        "source": "sha256:bd64638fad871f6f5c174647089b59c3c4a69c29caa4a1923471aaba78fca018"
+    },
+    {
+        "key": "settings.online_javascript",
+        "status": "draft",
+        "text": "Activez JavaScript pour vérifier les suggestions et gérer la récupération des affiches en ligne. La récupération automatique et les recherches de titre peuvent continuer en arrière-plan dans Jellydash.",
+        "source": "sha256:fdb87fa79c939d232a3c999cdd87b2f2d5f3c33272c7c398c4a59902c88b0962"
+    },
+    {
+        "key": "settings.movie_replacements",
+        "status": "draft",
+        "text": "Remplacements de films",
+        "source": "sha256:74246e1b171b08d2fc4f360a97925f2d5c80bcb3025b4e1360405bbc8c75b507"
+    },
+    {
+        "key": "settings.movie_replacements_intro",
+        "status": "draft",
+        "text": "Conserver le lien entre l’historique et les images lorsqu’un film est remplacé.",
+        "source": "sha256:347e761088878cb0aeb9483f0b9fb033aa09a11cf13a71d07aceac7421f3adf2"
+    },
+    {
+        "key": "settings.movie_replacements_help",
+        "status": "draft",
+        "text": "Jellydash réassocie automatiquement les films lorsque leur identité enregistrée correspond. Pour les anciennes entrées, vous devrez peut-être choisir le remplacement ci-dessous. Toutes les lectures restent enregistrées.",
+        "source": "sha256:814cd9ef4d4eb764571ff5780bcf890af54c6320596364bba50a1d1b912962dd"
+    },
+    {
+        "key": "settings.movie_replacements_loading",
+        "status": "draft",
+        "text": "Vérification des remplacements de films…",
+        "source": "sha256:de7a3093774e5a559622ba36f02b152e159b73a03734beb01b4a495002be0091"
+    },
+    {
+        "key": "settings.movies_reconnected",
+        "status": "draft",
+        "text": "Films associés à nouveau",
+        "source": "sha256:ebabe48eae8dfc1159334d599fcfe1dbb65e47af5ca6776b0b7cdd503247e424"
+    },
+    {
+        "key": "settings.movies_separate",
+        "status": "draft",
+        "text": "Gardés séparément",
+        "source": "sha256:dc0303d3ac5065b51d9880772b90ad890f731e50fa9fda0d29c9a0e390c6e3d2"
+    },
+    {
+        "key": "settings.movie_replacement_pages",
+        "status": "draft",
+        "text": "Pages des remplacements de films",
+        "source": "sha256:b8daf081c25a8c116fbe026c0adf81018c0bde4e8783af5544296be368df91f5"
+    },
+    {
+        "key": "settings.movie_replacements_javascript",
+        "status": "draft",
+        "text": "Activez JavaScript pour vérifier les remplacements de films ici. Les vérifications automatiques s’exécutent aussi en arrière-plan dans Jellydash.",
+        "source": "sha256:3880a81aa0ddd654d723a2f55bc83dd07ad422a4c5c83061f662c10426b3359f"
+    },
+    {
+        "key": "settings.device_active",
+        "status": "draft",
+        "text": "Actif",
+        "source": "sha256:98863e600462f26f3aeda0d53c9fd28913f2542cc91af35f59dabb4ef6e399a5"
+    },
+    {
+        "key": "settings.device_ineligible",
+        "status": "draft",
+        "text": "Non admissible",
+        "source": "sha256:e6cb2d7f099e7d0a3c5fe86d56060b53969b2d4cb8504be3f8ec95ee2d9ae243"
+    },
+    {
+        "key": "settings.device_reenroll",
+        "status": "draft",
+        "text": "Réinscrire",
+        "source": "sha256:cd819eb3caaa99d69bb93829bdb0338c6e9fe1ccdedf0b41c5e0cf57ac957bb3"
+    },
+    {
+        "key": "settings.current_browser",
+        "status": "draft",
+        "text": "Navigateur actuel",
+        "source": "sha256:731cb5db8374b36ded393132d94c29bc88886c5b6039217a3b19116dcdae7935"
+    },
+    {
+        "key": "settings.device_added",
+        "status": "draft",
+        "text": "Ajouté {date}",
+        "source": "sha256:453b5f3aad5e013f4cbe5696487b09904bcf6e07deb362ecf978cc94ef51e914"
+    },
+    {
+        "key": "settings.device_delivered",
+        "status": "draft",
+        "text": "Dernier envoi {date}",
+        "source": "sha256:ceb25a85a65139c5bb4d7a28d87b65ad46a966d53d3fd7edee16fd34b6ae47f7"
+    },
+    {
+        "key": "settings.device_failures",
+        "status": "draft",
+        "text": "Tentatives échouées : {count}",
+        "source": "sha256:8915d2c3548ed253cdf071c61181054b72d0dc9521cc3a9e6d72115b675989d6"
+    },
+    {
+        "key": "settings.seerr_changed",
+        "status": "draft",
+        "text": "Les paramètres Seerr ont changé. Rechargez les paramètres et réessayez.",
+        "source": "sha256:f61f99309c883e0d152f90e3a9ab0979fc3e027ad7e03bdf0b705ecafd27c784"
+    },
+    {
+        "key": "settings.seerr_unavailable",
+        "status": "draft",
+        "text": "Les paramètres Seerr sont indisponibles. Réessayez plus tard.",
+        "source": "sha256:a043d1b55a26890abe95af37874bb9abbc320f940fdb2880baa4575abf2f5ee1"
+    },
+    {
+        "key": "settings.seerr_management_invalid",
+        "status": "draft",
+        "text": "Paramètre de gestion Seerr invalide.",
+        "source": "sha256:ff61e114b424aec2b6ff0dc188cd29b21b5c48ce1c16b54f252d338dd0310993"
+    },
+    {
+        "key": "settings.seerr_removal_invalid",
+        "status": "draft",
+        "text": "Paramètre de suppression des fichiers Seerr invalide.",
+        "source": "sha256:588843926d36266c8e938db78a1fedbbb42477c347a65bb48e608c1a642d3c36"
+    },
+    {
+        "key": "settings.minimum_viewing_invalid",
+        "status": "draft",
+        "text": "La durée minimale de visionnage doit être un nombre entier de 0 à 2147483647 secondes.",
+        "source": "sha256:9b1273b705e2714baaba889bd87c36cc9887d7ae109b19101db24c4cdcec0d03"
+    },
+    {
+        "key": "settings.statistics_range_invalid",
+        "status": "draft",
+        "text": "Période de statistiques invalide.",
+        "source": "sha256:9b4dab91f39ffb87eb6ec620240cf545ee300f8d89040967ffbd328f841b5c08"
+    },
+    {
+        "key": "settings.browser_device",
+        "status": "draft",
+        "text": "Appareil de notification du navigateur",
+        "source": "sha256:35d0ad21a1bc87cdd5851075980a1df6f6ce0d7d73ce4b4a4f473f347a95fb44"
+    },
+    {
+        "key": "settings.help_with_translations",
+        "status": "draft",
+        "text": "Aider à traduire",
+        "source": "sha256:d2a4dda2b422202fcc2a149531767e95faba545c82112e289275de630d44a052"
+    },
+    {
+        "key": "settings.language_discussion",
+        "status": "draft",
+        "text": "Discussion sur les langues",
+        "source": "sha256:4a1a2d5a1331f178e53fc1bdd457693408965b6acc6f18a6b3a1ff887a1241c5"
+    },
+    {
+        "key": "settings.jellyfin_title",
+        "status": "draft",
+        "source": "sha256:66f3921a6a56cf346d8fd946ffeeeb59a84dbe6c12b761271947b820f465ebe5",
+        "text": "Connexion Jellyfin"
+    },
+    {
+        "key": "settings.jellyfin_intro",
+        "status": "draft",
+        "source": "sha256:eb904348d38b849ed4383a170c4151794e05e84a97a2914951708a5628429c99",
+        "text": "Connectez Jellydash à votre serveur Jellyfin."
+    },
+    {
+        "key": "settings.jellyfin_source_environment",
+        "status": "draft",
+        "source": "sha256:8a4c222f5afcfe50200931c3f7cd288b26197e61124508a0dca5386e6f431796",
+        "text": "Utilisation des paramètres d’environnement."
+    },
+    {
+        "key": "settings.jellyfin_source_database",
+        "status": "draft",
+        "source": "sha256:4417a2f55fe88c052911d87f6afbf213d3d43e8a0d34c324e5dcc6b5035aa439",
+        "text": "Utilisation des paramètres Jellydash."
+    },
+    {
+        "key": "settings.jellyfin_source_unconfigured",
+        "status": "draft",
+        "source": "sha256:d1205c690472a0ce4c2705bc233e8c0971b804a552aeddfe37618362e8f526e4",
+        "text": "Jellyfin n’est pas configuré."
+    },
+    {
+        "key": "settings.jellyfin_url",
+        "status": "draft",
+        "source": "sha256:c985c74c0843a03a32169842c4ac9a349145caaa7f2206ceef1e87db6b01a3ce",
+        "text": "URL du serveur"
+    },
+    {
+        "key": "settings.jellyfin_url_help",
+        "status": "draft",
+        "source": "sha256:e38e12b9df261f8bee089d71946058a1c5b86a93ac682036fd0023a5d4d8b466",
+        "text": "Utilisez une adresse accessible depuis Jellydash. Dans Docker, localhost désigne le conteneur Jellydash."
+    },
+    {
+        "key": "settings.jellyfin_api_key",
+        "status": "draft",
+        "source": "sha256:7f34f48d1387db0befca748548d0561601e287821f1dc346d19b86e45ffde65f",
+        "text": "Clé API"
+    },
+    {
+        "key": "settings.jellyfin_secret_help",
+        "status": "draft",
+        "source": "sha256:1d01da432b8516583c76754894ba93f91ae0ee0b9fe435952c7f170b171a4f21",
+        "text": "Créez une clé dans Jellyfin sous Dashboard > API Keys. Pour une connexion enregistrée, laissez vide pour conserver sa clé. Pour remplacer les paramètres d’environnement, saisissez à nouveau la clé. Les clés enregistrées sont stockées dans la base de données Jellydash."
+    },
+    {
+        "key": "settings.jellyfin_advanced",
+        "status": "draft",
+        "source": "sha256:a5b31a2023fb56721ea002069490d96cb78359b6d6f43a1061ea6c99604120aa",
+        "text": "Options avancées"
+    },
+    {
+        "key": "settings.jellyfin_link_url",
+        "status": "draft",
+        "source": "sha256:f639677ac536cfd979aaf278b4b23e7f2777d4519a0ec4b2aae25ce75328a6fe",
+        "text": "URL pour le navigateur (facultatif)"
+    },
+    {
+        "key": "settings.jellyfin_link_help",
+        "status": "draft",
+        "source": "sha256:8fdaa90bcf456b7c40c08cf1db7eb197af319f9370d466d90dece481b609ffc7",
+        "text": "Utilisez une autre adresse pour les liens ouverts dans le navigateur. Laissez vide pour utiliser l’URL du serveur. N’ajoutez pas /web."
+    },
+    {
+        "key": "settings.jellyfin_verify_tls",
+        "status": "draft",
+        "source": "sha256:19226d8834e2a6c0dcb73d96b0b165d8f347254305294531d95cb3107f5b5c09",
+        "text": "Vérifier le certificat TLS"
+    },
+    {
+        "key": "settings.jellyfin_testing",
+        "status": "draft",
+        "source": "sha256:e1ca98d64c7613f3f32188ac9b1d11f3bd3a6214ac15f8882067e6a7e76de980",
+        "text": "Test de la connexion…"
+    },
+    {
+        "key": "settings.jellyfin_test_ok",
+        "status": "draft",
+        "source": "sha256:7f36a14887659e7224521fd5ac811c50fa969eeea2aede10919c9c9ecd09c355",
+        "text": "Connexion réussie."
+    },
+    {
+        "key": "settings.jellyfin_saving",
+        "status": "draft",
+        "source": "sha256:e11ca3ab518c5fa15374a2829e675866649da5efcf0d0443beec25ff3fe804cb",
+        "text": "Enregistrement…"
+    },
+    {
+        "key": "settings.jellyfin_saved",
+        "status": "draft",
+        "source": "sha256:3c6c58d4276db5a6fd4e6e9dc66d26cb5eb164cb1520f3918368448517d84d98",
+        "text": "Connexion Jellyfin enregistrée."
+    },
+    {
+        "key": "settings.jellyfin_restored",
+        "status": "draft",
+        "source": "sha256:ba2d426e9cda01acdc8b778f539b70955f13e48aebdf0dee73b8df93bccee4f7",
+        "text": "Paramètres d’environnement rétablis."
+    },
+    {
+        "key": "settings.jellyfin_error",
+        "status": "draft",
+        "source": "sha256:ff8eb3e4da8d976ba9dbd9c22040d363e89f14ad32555a13147a4254321bc954",
+        "text": "Impossible de terminer la demande. Réessayez."
+    },
+    {
+        "key": "settings.jellyfin_test",
+        "status": "draft",
+        "source": "sha256:9d6d78e970c7bf01da2bd01e623d5e9128b568c67d738ac9d15aace4375dd830",
+        "text": "Tester la connexion"
+    },
+    {
+        "key": "settings.jellyfin_save",
+        "status": "draft",
+        "source": "sha256:352c21ed252e4fc279f5ad8c351cb63040581eae953e98c5e1971eb258fa7641",
+        "text": "Enregistrer la connexion"
+    },
+    {
+        "key": "settings.jellyfin_restore",
+        "status": "draft",
+        "source": "sha256:6686bdc765171f01304c822fc753ca6b8b9e4882e90bb9e9a5109aac763e4716",
+        "text": "Utiliser les paramètres d’environnement"
+    },
+    {
+        "key": "settings.jellyfin_api_permission",
+        "status": "draft",
+        "source": "sha256:0f83c98176dddf45169358390859aa0ba69b0fca7138ebfcd7ec78e37f8b1533",
+        "text": "Vous ne pouvez pas gérer la connexion Jellyfin."
+    },
+    {
+        "key": "settings.jellyfin_api_method",
+        "status": "draft",
+        "source": "sha256:c91078e6b389dfedeff780e2e4f551a46b116b31c9f1f242c0c2ef3b725e08c8",
+        "text": "Méthode non autorisée."
+    },
+    {
+        "key": "settings.jellyfin_api_csrf",
+        "status": "draft",
+        "source": "sha256:17e8fa28e1309311533d7913fe9c0a194112dd1fcf387b6277212532c8442054",
+        "text": "Le jeton de session a expiré. Actualisez la page et réessayez."
+    },
+    {
+        "key": "settings.jellyfin_api_request",
+        "status": "draft",
+        "source": "sha256:d3e6ab83ca617ad89de101096aa7c18e267fbcbc97592c5989cbd4117664010e",
+        "text": "Demande de connexion invalide."
+    },
+    {
+        "key": "settings.jellyfin_api_no_environment",
+        "status": "draft",
+        "source": "sha256:4eb687f008122ab5ccbbfc650a0e94f0b072fbc24c54a31cb2380c05a00618d7",
+        "text": "Aucune connexion utilisable dans l’environnement n’est disponible."
+    },
+    {
+        "key": "settings.jellyfin_api_invalid_endpoint",
+        "status": "draft",
+        "source": "sha256:73429932a1faea62462c00929f56691b260836a5ecb0fed3cf0f69e237e16162",
+        "text": "Saisissez une URL de serveur valide sans identifiants, requête ni fragment."
+    },
+    {
+        "key": "settings.jellyfin_api_invalid_link_url",
+        "status": "draft",
+        "source": "sha256:3f1b0a31fe9b7d39ef78c8ab569487b0772f4f1401a0ae1656c801a71a9c880e",
+        "text": "Saisissez une URL de navigateur valide sans identifiants, requête ni fragment."
+    },
+    {
+        "key": "settings.jellyfin_api_invalid_api_key",
+        "status": "draft",
+        "source": "sha256:3851705ccca370a5fab1688b8fa5ec8b8900c8573fddf0a533c495d118f61eca",
+        "text": "Saisissez une clé API valide."
+    },
+    {
+        "key": "settings.jellyfin_api_api_key_required",
+        "status": "draft",
+        "source": "sha256:dc48c6a8438dc715e6d4e04fe9fe8f1b3efedd548fa2a53b19db85cf99660441",
+        "text": "Saisissez la clé API de cette connexion."
+    },
+    {
+        "key": "settings.jellyfin_api_authentication_failed",
+        "status": "draft",
+        "source": "sha256:5be133e213d9119bceae7731073ce713ac779b23306a91a4f9b0fcea439a379c",
+        "text": "Jellyfin a refusé la clé API ou ses autorisations."
+    },
+    {
+        "key": "settings.jellyfin_api_invalid_server_identity",
+        "status": "draft",
+        "source": "sha256:9d600b38c2ce3b21b931aaa74a0eab0fa265c024bf902f8f71eed43babf8d15e",
+        "text": "Jellyfin a renvoyé une identité de serveur invalide."
+    },
+    {
+        "key": "settings.jellyfin_api_connection_failed",
+        "status": "draft",
+        "source": "sha256:60b6cc829bbb230dfbd4ac6afe99d6c12ee3777410bf1d3e7ed0181e5271e7e9",
+        "text": "Connexion à Jellyfin impossible. Vérifiez l’adresse et réessayez."
+    },
+    {
+        "key": "settings.jellyfin_api_different_server",
+        "status": "draft",
+        "source": "sha256:79c03e9fee7c8d9a5eca8e4bd27e5d768b1d76ccfe5162ed782a0c03d6514c43",
+        "text": "Il s’agit d’un autre serveur Jellyfin. L’historique existant ne peut pas lui être attribué."
+    },
+    {
+        "key": "settings.jellyfin_api_history_identity_unavailable",
+        "status": "draft",
+        "source": "sha256:c2726716b45b3d2f84817016a6296a0e9e01e3496a006d33addefe3cd2701c14",
+        "text": "Impossible de vérifier le serveur auquel appartient l’historique existant. Vérifiez la connexion actuelle et réessayez."
+    },
+    {
+        "key": "settings.jellyfin_api_history_busy",
+        "status": "draft",
+        "source": "sha256:b0b741f3fbd1a648b6a4edbf40c378232d68b18bc9f69708e94730325125ffd2",
+        "text": "L’historique est occupé. Réessayez dans un instant."
+    },
+    {
+        "key": "settings.jellyfin_api_storage_failed",
+        "status": "draft",
+        "source": "sha256:f95e0efa6198eda496c9c41a30a51f9262f18d4f35ce1d06436b021dcf5acb5d",
+        "text": "Impossible d’enregistrer la connexion. Vérifiez la base de données."
+    },
+    {
+        "key": "settings.jellyfin_api_stale_connection",
+        "status": "draft",
+        "source": "sha256:77020e571252187d52b86c2a690f437f386f7ada3e752a44c27f60991a2cbc55",
+        "text": "La connexion a changé dans une autre session. Actualisez la page et réessayez."
+    },
+    {
+        "key": "settings.jellyfin_api_general",
+        "status": "draft",
+        "source": "sha256:ff8eb3e4da8d976ba9dbd9c22040d363e89f14ad32555a13147a4254321bc954",
+        "text": "Impossible de terminer la demande. Réessayez."
+    },
+    {
+        "key": "settings.jellyfin_api_access_changed",
+        "status": "draft",
+        "source": "sha256:a037b1ebb5ac8919991293df150fea0830321d87f977d20da10806bbc07c53d8",
+        "text": "Vos autorisations ont changé. Actualisez la page avant d’enregistrer."
+    },
+    {
+        "key": "settings.jellyfin_api_environment_unavailable",
+        "status": "draft",
+        "source": "sha256:4eb687f008122ab5ccbbfc650a0e94f0b072fbc24c54a31cb2380c05a00618d7",
+        "text": "Aucune connexion utilisable dans l’environnement n’est disponible."
+    },
+    {
+        "key": "settings.servers_title",
+        "status": "draft",
+        "source": "sha256:9eab4e417c3490e2ec95a2079317b941e3d350daf92bd90ec146e371ab93c80b",
+        "text": "Serveurs Jellyfin"
+    },
+    {
+        "key": "settings.servers_intro",
+        "status": "draft",
+        "source": "sha256:d41513f22d87010f298187353009cca22cea458add18b0c0f2cc968e5a5c04cc",
+        "text": "Gérez les serveurs Jellyfin connectés à ce tableau de bord."
+    },
+    {
+        "key": "settings.server_enabled",
+        "status": "draft",
+        "source": "sha256:cf31cf42e6a56c84b310404a77dd1740431f6b55cbf897107016103de8e1b1d5",
+        "text": "Activé"
+    },
+    {
+        "key": "settings.server_disabled",
+        "status": "draft",
+        "source": "sha256:7a0aa2e1fbb06c91c859158c5dd01d36ba4d6e5ac03d0cc58955e17aa8d1b970",
+        "text": "Désactivé"
+    },
+    {
+        "key": "settings.server_edit",
+        "status": "draft",
+        "source": "sha256:262f6cb0d8afc02d8ee6192cbcb9a2c1a37c5022541e76dd3285c9bde440f613",
+        "text": "Modifier"
+    },
+    {
+        "key": "settings.server_add",
+        "status": "draft",
+        "source": "sha256:2bb8376225b352f127dcde5dcdb336a8bb6507c2c69840424832a6dd4f05f1d2",
+        "text": "Ajouter un serveur"
+    },
+    {
+        "key": "settings.server_audience",
+        "status": "draft",
+        "source": "sha256:7b4889f00affbe61b51d46adbc22eb3711ed8ec1402235aea98365eb19b3602c",
+        "text": "Toute personne ayant accès à ce tableau de bord peut voir l’activité des serveurs connectés."
+    },
+    {
+        "key": "settings.server_name",
+        "status": "draft",
+        "source": "sha256:130504952d493ba68e3295e537cad251813cbc62c5c0468a786084d65f693931",
+        "text": "Nom du serveur"
+    },
+    {
+        "key": "settings.server_name_help",
+        "status": "draft",
+        "source": "sha256:3f992371942140b991e27aad5b4b91150a03e25abfd20264e81d30973c1b7f81",
+        "text": "Vous pouvez modifier ce nom après avoir testé la connexion."
+    },
+    {
+        "key": "settings.server_key_help",
+        "status": "draft",
+        "source": "sha256:03d2a1050f46bec3994b11a58fe25843b3ce039ee69452453d4790a2d018fe8c",
+        "text": "Créez une clé API dans Jellyfin sous Dashboard > API Keys. Les clés enregistrées sont stockées dans la base de données Jellydash."
+    },
+    {
+        "key": "settings.server_select",
+        "status": "draft",
+        "source": "sha256:b6cbe7445f336bf73c66c1abc9564301b5c35a871ff8a47b6aa9b2e2772b60c7",
+        "text": "Serveur"
+    },
+    {
+        "key": "settings.server_all",
+        "status": "draft",
+        "source": "sha256:88959d0b6344b0d3c07d99e6dc13b9b1a9156ef36a728106bad38a2e7d3d4cb0",
+        "text": "Tous les serveurs"
+    },
+    {
+        "key": "settings.server_loading",
+        "status": "draft",
+        "source": "sha256:cbd3a13009a077bf67499b704df2c4eb83c81c0477a33e95ffc888431d10a147",
+        "text": "Chargement des serveurs…"
+    },
+    {
+        "key": "settings.server_empty",
+        "status": "draft",
+        "source": "sha256:4b55f33e31f5b4d488f345352129359fb6da387f3ee22d54c29638f6d1e74623",
+        "text": "Aucun serveur supplémentaire n’a été ajouté."
+    },
+    {
+        "key": "settings.server_load_error",
+        "status": "draft",
+        "source": "sha256:d74931cc0963c98627102fd2193749736f64faa4a73e0da155e8b8caf97943f3",
+        "text": "Impossible de charger les serveurs. Réessayez."
+    },
+    {
+        "key": "settings.server_disable",
+        "status": "draft",
+        "source": "sha256:ae39dabc7ac82d8685208ea92790781e792d58a4f548290d737b81354dab7663",
+        "text": "Désactiver"
+    },
+    {
+        "key": "settings.server_disable_confirm",
+        "status": "draft",
+        "source": "sha256:218526130f82a9f9b4ed589b849c27ec4d53f8cf2f62f1dc00aeefe494f4aa09",
+        "text": "Désactiver ce serveur ? La collecte s’arrête, mais son historique reste enregistré."
+    },
+    {
+        "key": "settings.server_edit_title",
+        "status": "draft",
+        "source": "sha256:307b6df534647e02d97aa629379f8f328018afcda33a2d4c6781c9055c8926f8",
+        "text": "Modifier le serveur"
+    },
+    {
+        "key": "settings.server_cancel",
+        "status": "draft",
+        "source": "sha256:c0228cf1ef67f609f6b24bade8d5199e803ed85e4f043e1203dc1934404ae158",
+        "text": "Annuler"
+    },
+    {
+        "key": "settings.jellyfin_api_invalid_name",
+        "status": "draft",
+        "source": "sha256:d25a1a80a9eb091532239e34367c626d26f1364e2edf636d1d049210e1e25c54",
+        "text": "Saisissez un nom de serveur de 80 caractères maximum."
+    },
+    {
+        "key": "settings.jellyfin_api_unknown_server",
+        "status": "draft",
+        "source": "sha256:09a45768a87561c284616ec449a6ba50677c03dc0167367608d7fd28c971e675",
+        "text": "Ce serveur n’existe plus. Actualisez la page et réessayez."
+    },
+    {
+        "key": "settings.jellyfin_api_primary_identity_unavailable",
+        "status": "draft",
+        "source": "sha256:c963191fddac9167686bffc7ff05d2b1830397eb9f4805d25369f5eaaf17eccd",
+        "text": "Impossible de vérifier le serveur Jellyfin principal. Vérifiez sa connexion et réessayez."
+    },
+    {
+        "key": "settings.jellyfin_api_duplicate_server",
+        "status": "draft",
+        "source": "sha256:b736856375310d88a784df00d8444ebd12254a96c3d9ac2fb55ba9e37da0962d",
+        "text": "Ce serveur Jellyfin est déjà connecté."
+    },
+    {
+        "key": "settings.server_key_edit_help",
+        "status": "draft",
+        "source": "sha256:e04ca13536179117d49598c581850d530cfd98a25985d656712825d10101461b",
+        "text": "Laissez vide pour conserver la clé enregistrée. Saisissez-la à nouveau si vous modifiez l’URL du serveur ou désactivez la vérification TLS."
+    },
+    {
+        "key": "settings.server_reported_name",
+        "status": "draft",
+        "source": "sha256:6abc0e13a6de6b0c7873fd0d5f6c781a1b5e8829ee89c64db651db56df2c625e",
+        "text": "Serveur Jellyfin"
+    },
+    {
+        "key": "settings.section_connections",
+        "status": "draft",
+        "source": "sha256:d3cfda0cfc1d8a2782df061076afe910e593949f27c55274e48e6c48797c1b2e",
+        "text": "Connexions"
+    },
+    {
+        "key": "settings.section_tracking",
+        "status": "draft",
+        "source": "sha256:d6b606f54fe4806105da36b7b635af1fb54ad0718ced10f3a306b0e853679e25",
+        "text": "Suivi et exclusions"
+    },
+    {
+        "key": "settings.section_data",
+        "status": "draft",
+        "source": "sha256:e39db3a0c583f74edccd360e51eab039af318cf290f1803f439f9ef9b85c9b1e",
+        "text": "Données et médias"
+    },
+    {
+        "key": "settings.section_system",
+        "status": "draft",
+        "source": "sha256:59848cc880a16f9ec8dc8eb7f5646069c74c41e4d3d0b71f5ebccab15551c71d",
+        "text": "Système"
+    },
+    {
+        "key": "settings.exclusions_server_scope",
+        "status": "draft",
+        "source": "sha256:37c924ad03593380ca27b639b40e2e42da5a749c29a00f02e5bdad61f5a4ac65",
+        "text": "Choisir un serveur"
+    },
+    {
+        "key": "settings.short_plays_help",
+        "status": "draft",
+        "source": "sha256:0e02ed17ce98bf41afa806dd135cef5ce93d86479178b7521b4d795588f12d86",
+        "text": "S'applique à l'historique, aux statistiques et au récapitulatif mensuel sur tous les serveurs connectés."
+    },
+    {
+        "key": "settings.seerr_intro",
+        "status": "draft",
+        "source": "sha256:88d7f5f302dd78517d6e512e9b122353b363ce7521032ade6a9e7b2e05754b51",
+        "text": "Gestion des demandes et suppression facultative de fichiers pour Seerr."
+    },
+    {
+        "key": "settings.jellyfin_badge_environment",
+        "status": "draft",
+        "source": "sha256:a08fd1c51fbabea91be4ab1ce35dda67a5b06aa0e48eb1951f6162dccb94c888",
+        "text": "Depuis .env"
+    },
+    {
+        "key": "settings.jellyfin_badge_database",
+        "status": "draft",
+        "source": "sha256:b8129baec5335e81b4a6a5649faf9097fbb4a3480fdcab12117500a74afd8810",
+        "text": "Enregistré en base"
+    },
+    {
+        "key": "settings.jellyfin_badge_unconfigured",
+        "status": "draft",
+        "source": "sha256:21f7bd99ae33a8bd216478b07553e3dff02abc6d96e8b48dd4155c5c90f3ed68",
+        "text": "Non connecté"
+    },
+    {
+        "key": "settings.completion_threshold",
+        "status": "draft",
+        "text": "Seuil d'achèvement (%)",
+        "source": "sha256:0e15f811204089abd4ffb3a1d477770d48d4ee6765666f1951cf77f7214c07d2"
+    },
+    {
+        "key": "settings.completion_threshold_help",
+        "status": "draft",
+        "text": "Marque une lecture comme terminée dès que la position atteint ce pourcentage de la durée (de 50 à 100 %, 90 % par défaut comme Jellyfin).",
+        "source": "sha256:0491789b1972c0775cdbd7d044423804d264e1bc1988c5729acc79b30c729517"
+    },
+    {
+        "key": "settings.completion_threshold_invalid",
+        "status": "draft",
+        "text": "Le seuil d'achèvement doit être un nombre entier compris entre 50 et 100 pour cent.",
+        "source": "sha256:f6069ed7a26180268aa60fcfad722c46782129d354d80ea47f85bf0e63d0f464"
+    },
+    {
+        "key": "settings.integration_badge_disabled",
+        "status": "draft",
+        "source": "sha256:96584ebfdb1153398ddfd5255227b6f88a307800757ad1872ede81854a9f3669",
+        "text": "Désactivé"
+    },
+    {
+        "key": "settings.integration_badge_incomplete",
+        "status": "draft",
+        "source": "sha256:adac6cadc711a7961f7622408b0959b29b9e3a85f1791add997b18e2769ec141",
+        "text": "Incomplet"
+    },
+    {
+        "key": "settings.integration_secret_saved",
+        "status": "draft",
+        "source": "sha256:84942ab5ec2471c353f6a7336a065849c37685e5f3c750a3a60e4c8abf007f5f",
+        "text": "Enregistré dans Jellydash (laisser vide pour conserver)"
+    },
+    {
+        "key": "settings.integration_secret_env",
+        "status": "draft",
+        "source": "sha256:67f41796a3eb6292ca0aec8cef51b92a0de2c314f67bc26c64cc3f9943d134bc",
+        "text": "Configuré via .env (saisir pour remplacer)"
+    },
+    {
+        "key": "settings.integration_testing",
+        "status": "draft",
+        "source": "sha256:2246eab9396ef5b688c3e7746cc4ebb6363d5e0c9eb900528b0f1be03d693fef",
+        "text": "Test de connexion..."
+    },
+    {
+        "key": "settings.integration_saved",
+        "status": "draft",
+        "source": "sha256:4bbbea22c36ccc9181ec99bfea0a5acb046446d4078e26d513585e30e6ad60c1",
+        "text": "Enregistré dans Jellydash."
+    },
+    {
+        "key": "settings.integration_restored",
+        "status": "draft",
+        "source": "sha256:9623d27342d2bdac7cdb27516bec8bc1612dc7e5f3b8e1e8580e2694001f5bfb",
+        "text": "Retour aux paramètres .env."
+    },
+    {
+        "key": "settings.integration_removed",
+        "status": "draft",
+        "source": "sha256:02608d80da24501447cc3efd2c578d23d51537ae3dd3b1a0ed054c2d643c0f29",
+        "text": "Supprimé de Jellydash."
+    },
+    {
+        "key": "settings.integration_api_permission",
+        "status": "draft",
+        "source": "sha256:7207b5dd831f5f7fc17536bef3f0434d6a5e77f39da38b1d2a8033445c5609fe",
+        "text": "Seuls les propriétaires et administrateurs peuvent modifier les intégrations."
+    },
+    {
+        "key": "settings.integration_api_method",
+        "status": "draft",
+        "source": "sha256:1d8ceba9f4205c2b9eb8cc9674834d6bfe3c086e6479065c3ea5e23506d39c4b",
+        "text": "Utilisez POST pour cette action."
+    },
+    {
+        "key": "settings.integration_api_csrf",
+        "status": "draft",
+        "source": "sha256:156476e1a4f19fd8ace2935b653eed6945d4b2e1f7b661ad77af49eb6f31f6f2",
+        "text": "Session expirée. Actualisez la page et réessayez."
+    },
+    {
+        "key": "settings.integration_api_request",
+        "status": "draft",
+        "source": "sha256:38c4b28e34e328e33fa689ca9a708ff42262c4e1dae78b26115c5800ebc00397",
+        "text": "Données de requête invalides."
+    },
+    {
+        "key": "settings.integration_api_invalid_url",
+        "status": "draft",
+        "source": "sha256:d537ea4a2b2bf96fab85e319096cfa0be4ccd5a1653c89ec59e0702a849a3ef2",
+        "text": "Saisissez une URL http:// ou https:// valide sans identifiants intégrés."
+    },
+    {
+        "key": "settings.integration_api_invalid_topic",
+        "status": "draft",
+        "source": "sha256:f12726f83014b7975629289025c138b4cdb6bfd7f8c18c549aab96877051a8a7",
+        "text": "Saisissez un nom de sujet ntfy valide (lettres, chiffres, tirets ou tirets bas)."
+    },
+    {
+        "key": "settings.integration_api_invalid_secret",
+        "status": "draft",
+        "source": "sha256:92af4e99ab3e125e71cb54c7fd920a344f031b7ead5a166485a57c067b860b47",
+        "text": "La clé API ou le jeton contient des caractères invalides."
+    },
+    {
+        "key": "settings.integration_api_secret_required",
+        "status": "draft",
+        "source": "sha256:3c52765e6b9e9398dc7e809009966c5fe04e408b52eff8bdc58880f7b61742b6",
+        "text": "Saisissez la clé API, le jeton ou l’URL du webhook pour continuer."
+    },
+    {
+        "key": "settings.integration_api_invalid_input",
+        "status": "draft",
+        "source": "sha256:916698d8638725fb5a9e26651d352afdeb0f31d4721e279b2977239f5d73a91f",
+        "text": "Remplissez tous les champs requis pour ce service."
+    },
+    {
+        "key": "settings.integration_api_conflict",
+        "status": "draft",
+        "source": "sha256:4798b938e954054a8f0c240477ab90dee585aaf1fa0a5c1250c32089a5ab6984",
+        "text": "Ces paramètres ont été modifiés dans un autre onglet. Actualisez la page et réessayez."
+    },
+    {
+        "key": "settings.integration_api_auth_failed",
+        "status": "draft",
+        "source": "sha256:deea141e41e0f8bb7a23dbe7aabf4d391e852e3a3cff271f06da105ed4d31628",
+        "text": "Le serveur a refusé la clé API. Vérifiez la clé et réessayez."
+    },
+    {
+        "key": "settings.integration_api_unreachable",
+        "status": "draft",
+        "source": "sha256:7293529f8ed49f7ee218eaa51df733b02eb12b3dda27fa432e4ec106e9362650",
+        "text": "Impossible de joindre le serveur. Vérifiez l’URL, le réglage TLS et le réseau."
+    },
+    {
+        "key": "settings.integration_api_delivery_failed",
+        "status": "draft",
+        "source": "sha256:9ad1cdc967f8347fd976a20e3a8aefd615e5aa0e997842ea5986ae0d10ae7cc7",
+        "text": "L’envoi de la notification de test a échoué. Vérifiez les paramètres du canal et le journal."
+    },
+    {
+        "key": "settings.integration_api_general",
+        "status": "draft",
+        "source": "sha256:9f1540e7418260385b90983ef83ccdb33adcfd80144173893001ae43a6678557",
+        "text": "Impossible de terminer la requête. Réessayez."
+    },
+    {
+        "key": "settings.seerr_connection_intro",
+        "status": "draft",
+        "source": "sha256:0cb3e69893e5de356940e614d16e8a5d0f1666ba2f1492aafaa2cb93a19f1966",
+        "text": "Connectez Seerr ou Jellyseerr pour consulter et gérer les demandes."
+    },
+    {
+        "key": "settings.seerr_source_environment",
+        "status": "draft",
+        "source": "sha256:8e559179be0a1812b421f6af916cf9829809d18b27322836677c9874df210743",
+        "text": "Utilise JELLYSEER_URL et JELLYSEER_API_TOKEN depuis .env. Enregistrez ci-dessous pour remplacer dans Jellydash sans modifier .env."
+    },
+    {
+        "key": "settings.seerr_source_database",
+        "status": "draft",
+        "source": "sha256:4549675f3c3169be077f6744ddc62328debade0987379b5eabab2fa721e5de70",
+        "text": "Enregistré dans Jellydash. Remplace tout paramètre Seerr défini dans .env."
+    },
+    {
+        "key": "settings.seerr_source_disabled",
+        "status": "draft",
+        "source": "sha256:e1dc54df9352d8a25d9f558ff133f1496463e9aa54262d0a5fbcb17f0423a78a",
+        "text": "Seerr est désactivé dans Jellydash. Réactivez-le ci-dessous ou supprimez le remplacement."
+    },
+    {
+        "key": "settings.seerr_source_unconfigured",
+        "status": "draft",
+        "source": "sha256:b5328c96ebfb102238bda01aeaa9973b7fdaa88881d5e5d91704879e23793909",
+        "text": "Pas encore connecté. Saisissez votre URL Seerr et votre clé API ci-dessous, ou définissez JELLYSEER_URL et JELLYSEER_API_TOKEN dans .env."
+    },
+    {
+        "key": "settings.seerr_url",
+        "status": "draft",
+        "source": "sha256:41c9bc41309717867945a736d64b3f040120b049d043ba3fe1bb78022ed03e9e",
+        "text": "URL Seerr"
+    },
+    {
+        "key": "settings.seerr_url_help",
+        "status": "draft",
+        "source": "sha256:54bde8d9e1249fb709e213c3e9db9a8211b006bb0d59fa04789d06d7b2fbc678",
+        "text": "Adresse de base de votre instance Seerr ou Jellyseerr, sans /api/v1."
+    },
+    {
+        "key": "settings.seerr_api_key",
+        "status": "draft",
+        "source": "sha256:e028e921a7e634a909c649e21096411de61672c64553556d3c0bda13065edc99",
+        "text": "Clé API"
+    },
+    {
+        "key": "settings.seerr_api_key_placeholder",
+        "status": "draft",
+        "source": "sha256:b4044deea0f3501808848d682f3086645032540cac3e9dc7f7f00fb7405488cb",
+        "text": "Coller la clé API Seerr"
+    },
+    {
+        "key": "settings.seerr_api_key_help",
+        "status": "draft",
+        "source": "sha256:ceb3fbe5d0f816b8b8aff5afd13d20d960a8d931b56b5dcbbf83c9f9e18129a1",
+        "text": "Disponible dans Seerr sous Paramètres > Général. Conservée sur le serveur et jamais renvoyée au navigateur."
+    },
+    {
+        "key": "settings.seerr_verify_ssl",
+        "status": "draft",
+        "source": "sha256:64096a305cb3de7596f251186fadbf58b8f36f78e858dc4b3c8b6fce3ac82fc3",
+        "text": "Vérifier le certificat SSL"
+    },
+    {
+        "key": "settings.seerr_enable",
+        "status": "draft",
+        "source": "sha256:648f1ec5f8293812e5ca11785a2d744b4534ce12a83a0da531a477aa9c284bb1",
+        "text": "Activer Seerr"
+    },
+    {
+        "key": "settings.seerr_test_ok",
+        "status": "draft",
+        "source": "sha256:2b6fece7e255c30f704de6862e74e38e726bb514046d60e3468b4a657d2b05ba",
+        "text": "Connecté à Seerr."
+    },
+    {
+        "key": "settings.seerr_test_ok_version",
+        "status": "draft",
+        "source": "sha256:cb6e506b21573a3ca502a24bd314775e0d5d507bdffdb2886ddcc2be21b87b64",
+        "text": "Connecté à Seerr {version}."
+    },
+    {
+        "key": "settings.seerr_permissions_heading",
+        "status": "draft",
+        "source": "sha256:1c4588a492ac77bdab1fdb99684675f00a642007d874616ca49a44998afe2f57",
+        "text": "Gestion des demandes"
+    },
+    {
+        "key": "settings.seerr_open_settings",
+        "status": "draft",
+        "source": "sha256:24a90af44c60ea10243bd82211af67faeeca737e0ef1fd921dd99e9d9b2a51aa",
+        "text": "Configurer Seerr dans les Paramètres"
+    },
+    {
+        "key": "settings.notify_channels_title",
+        "status": "draft",
+        "source": "sha256:1802490a3949bf9b3e5758ae779edec77564084b9409560daa3a7d1cad012348",
+        "text": "Canaux de notification"
+    },
+    {
+        "key": "settings.notify_channels_intro",
+        "status": "draft",
+        "source": "sha256:8b67bd0c1a29d16be6e627f18600b9acebece8375e111c7f9b7f096675fdbf28",
+        "text": "Envoyez les alertes de lecture et de demandes Seerr vers Telegram, Pushover, Discord, ntfy ou Gotify."
+    },
+    {
+        "key": "settings.notify_active_count",
+        "status": "draft",
+        "source": "sha256:2a39d0e33eddd45de168d5485045d0bf62b109f9686a50b3a2e26619da7d6745",
+        "text": "Actifs : {count}"
+    },
+    {
+        "key": "settings.notify_app_url_label",
+        "status": "draft",
+        "source": "sha256:319366c70fbe333e445512e6dd315c7d6ca504ce2c9a1a9a4e1e5c2041daa9f8",
+        "text": "URL publique du tableau de bord (facultatif)"
+    },
+    {
+        "key": "settings.notify_app_url_help",
+        "status": "draft",
+        "source": "sha256:0994dec64325045c2ab88d9c65a068c7fd82c5ec6f46f680b176fc2c751e8e4b",
+        "text": "Ajoutée comme lien cliquable dans les alertes Telegram, Pushover, Discord, ntfy et Gotify. Utilise APP_URL dans .env par défaut."
+    },
+    {
+        "key": "settings.notify_configure",
+        "status": "draft",
+        "source": "sha256:24279f312ac5d55934f4956e586ecb9ab9c588cbbe2e2ae315d910ea05b60ab1",
+        "text": "Configurer"
+    },
+    {
+        "key": "settings.notify_edit",
+        "status": "draft",
+        "source": "sha256:36aef9b7b4e7dea6ff346d3b00dc0bcc22d101d8a8a3a3e29d6293550756d8e5",
+        "text": "Modifier"
+    },
+    {
+        "key": "settings.notify_close",
+        "status": "draft",
+        "source": "sha256:6d893a76d7a42c683bf63a6a9082c0046bdcc3a14120647f33e90279ff499a01",
+        "text": "Fermer"
+    },
+    {
+        "key": "settings.notify_help_telegram",
+        "status": "draft",
+        "source": "sha256:6b458ae27750d15973540c6cf3c07e9eae56e83a72db999f037a20ba7f692f86",
+        "text": "Créez un bot avec @BotFather et saisissez son jeton ainsi que l’ID du chat. Remplace TELEGRAM_BOT_TOKEN et TELEGRAM_CHAT_ID dans .env."
+    },
+    {
+        "key": "settings.notify_help_pushover",
+        "status": "draft",
+        "source": "sha256:be4372bb7abed09eba93748df92c7f43036d3f2cc955f913c20e0d625330ef46",
+        "text": "Utilisez un jeton d’application et votre clé utilisateur de pushover.net. Remplace PUSHOVER_APP_TOKEN et PUSHOVER_USER_KEY dans .env."
+    },
+    {
+        "key": "settings.notify_help_discord",
+        "status": "draft",
+        "source": "sha256:c7b54c168b8b05a6cc2e12a63157ce84b9eb1db93a7f11ca5776e9dc74eeb34d",
+        "text": "Collez l’URL d’un webhook depuis Paramètres du serveur > Intégrations > Webhooks. Remplace DISCORD_WEBHOOK_URL dans .env."
+    },
+    {
+        "key": "settings.notify_help_ntfy",
+        "status": "draft",
+        "source": "sha256:283bdfbd74b432cda011b9d2b140a165d0817d77aeea543d28e257ebe2dbb74a",
+        "text": "Saisissez l’URL de votre serveur ntfy, le nom du sujet et un jeton d’accès facultatif. Remplace NTFY_URL, NTFY_TOPIC et NTFY_TOKEN dans .env."
+    },
+    {
+        "key": "settings.notify_help_gotify",
+        "status": "draft",
+        "source": "sha256:64fd9b9fd121209af6167fe73f199d1402921be77fcb4985f201d4eb1e942805",
+        "text": "Saisissez l’URL de votre serveur Gotify et un jeton d’application. Remplace GOTIFY_URL et GOTIFY_APP_TOKEN dans .env."
+    },
+    {
+        "key": "settings.notify_telegram_bot_token",
+        "status": "draft",
+        "source": "sha256:a9dac7393e3d7d7e4bec1ead70bba68c9330890f684f8b210f1bf75f08ab60ea",
+        "text": "Jeton du bot"
+    },
+    {
+        "key": "settings.notify_telegram_chat_id",
+        "status": "draft",
+        "source": "sha256:9113e289113e73a557a8aef7125987cf0ff758244dc8f0dded0f8b5d6cdc1119",
+        "text": "ID du chat"
+    },
+    {
+        "key": "settings.notify_pushover_app_token",
+        "status": "draft",
+        "source": "sha256:1485b40de23710ce3eb3bbb24cd9937faad65c1873ff7a296a6d3b25b878ad8a",
+        "text": "Jeton d’application"
+    },
+    {
+        "key": "settings.notify_pushover_user_key",
+        "status": "draft",
+        "source": "sha256:498faabaf6fabe1532a1c5e6d9f26019421b1c95abb0478f3d2c255a573b78c1",
+        "text": "Clé utilisateur"
+    },
+    {
+        "key": "settings.notify_pushover_user_placeholder",
+        "status": "draft",
+        "source": "sha256:4c3b76fd58c78673f0d8b189242f75b809868dc34b969d6913f19e919679dc63",
+        "text": "Votre clé utilisateur Pushover"
+    },
+    {
+        "key": "settings.notify_discord_webhook",
+        "status": "draft",
+        "source": "sha256:b4ebe58340117e1ddef872b3af14eacdb4378a0405ac36dc8d00558906370049",
+        "text": "URL du webhook"
+    },
+    {
+        "key": "settings.notify_server_url",
+        "status": "draft",
+        "source": "sha256:8f68542fc2e30ef8ae45db542a44f183d7fe38bcb3b76a8a49685086d7efbf31",
+        "text": "URL du serveur"
+    },
+    {
+        "key": "settings.notify_ntfy_topic",
+        "status": "draft",
+        "source": "sha256:41562d92f27c8a241e1ca078508937bc4f397e651ac6e63afab0422977736e47",
+        "text": "Sujet"
+    },
+    {
+        "key": "settings.notify_ntfy_token",
+        "status": "draft",
+        "source": "sha256:44fdb9165db92e500ec00828f6ccb724b201eb608ca83cbeb4dff67d634e2252",
+        "text": "Jeton d’accès (facultatif)"
+    },
+    {
+        "key": "settings.notify_gotify_app_token",
+        "status": "draft",
+        "source": "sha256:e98381862b26b7083ec223dd5f8bf8db617e4a56dc4b3dc010e84568f074f2c7",
+        "text": "Jeton d’application"
+    },
+    {
+        "key": "settings.notify_token_placeholder",
+        "status": "draft",
+        "source": "sha256:8ffd45737446c9fd4926fea033e18a41ea2814c98f5247e57aa363750449c561",
+        "text": "Coller le jeton"
+    },
+    {
+        "key": "settings.notify_enable_channel",
+        "status": "draft",
+        "source": "sha256:4e0831722d581c400704d6768ff0cc68f800faa182a1c4c98b48cbf90bc78cb4",
+        "text": "Activer le canal"
+    },
+    {
+        "key": "settings.notify_clear_token",
+        "status": "draft",
+        "source": "sha256:fd181f9e3df6fe5cea449229ae557a13b8de1f9a2fd385e404ddbe4bb4f967af",
+        "text": "Effacer le jeton d’accès enregistré"
+    },
+    {
+        "key": "settings.notify_send_test",
+        "status": "draft",
+        "source": "sha256:8891209bfbb4d802b1bc1a79d7dc25a16d455d841e07de196da1c66ecbc25033",
+        "text": "Envoyer un test"
+    },
+    {
+        "key": "settings.notify_testing",
+        "status": "draft",
+        "source": "sha256:e6c544c42b0b9427ae1b22e108333dcbaf49a1e26d556b1c08efac703a376696",
+        "text": "Envoi de la notification de test..."
+    },
+    {
+        "key": "settings.notify_test_ok",
+        "status": "draft",
+        "source": "sha256:a324414a19e400944e3cb8a24e8e9bb2a8bba0ecd10991abe9a26f2b68b3da13",
+        "text": "Notification de test envoyée."
+    },
+    {
+        "key": "settings.notify_webpush_note",
+        "status": "draft",
+        "source": "sha256:afe3081be05168b11e9dc04a144c7abec6146c519ac7e62ef98d42a7fe0bfe43",
+        "text": "Les notifications Web Push du navigateur utilisent toujours les clés VAPID dans .env, et les appareils inscrits se gèrent dans Paramètres > Général."
+    }
 ]

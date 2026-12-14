@@ -107,14 +107,13 @@ final class PeriodicWorkerTest extends TestCase
         self::assertSame(1, $resets);
     }
 
-    public function testEntrypointUsesPersistentWatchersAndGuardsUnconfiguredSeerr(): void
+    public function testEntrypointUsesPersistentWatchersForOptionalWorkers(): void
     {
         $entrypoint = (string) file_get_contents(ROOT_DIR . '/docker/entrypoint.sh');
 
         self::assertStringContainsString('bin/console.php artwork:watch', $entrypoint);
         self::assertStringContainsString('bin/console.php downloads:watch', $entrypoint);
+        self::assertStringContainsString('bin/console.php seerr:watch', $entrypoint);
         self::assertStringContainsString('bin/console.php artwork:expire --watch', $entrypoint);
-        self::assertStringContainsString('JELLYSEER_URL', $entrypoint);
-        self::assertStringContainsString('JELLYSEER_API_TOKEN', $entrypoint);
     }
 }

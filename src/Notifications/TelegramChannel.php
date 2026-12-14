@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace Mk\Framework\Notifications;
 
-use Mk\Framework\Config;
 use Mk\Framework\Log;
 
 /**
@@ -13,9 +12,14 @@ use Mk\Framework\Log;
  */
 final class TelegramChannel implements NotificationChannel
 {
-    /** @param (\Closure(string, array<string, string>): array{status: int, body: string})|null $sender */
-    public function __construct(private ?\Closure $sender = null)
-    {
+    /**
+     * @param (\Closure(string, array<string, string>): array{status: int, body: string})|null $sender
+     * @param array{fields: array<string, string>, secret: string, enabled?: bool}|null $overrideConfig
+     */
+    public function __construct(
+        private ?\Closure $sender = null,
+        private ?array $overrideConfig = null,
+    ) {
     }
 
     public function name(): string
@@ -25,12 +29,18 @@ final class TelegramChannel implements NotificationChannel
 
     public function isConfigured(): bool
     {
-        return Config::get('TELEGRAM_BOT_TOKEN') !== null && Config::get('TELEGRAM_CHAT_ID') !== null;
+        $cfg = $this->resolvedConfig();
+
+        return $cfg['enabled'] && $cfg['secret'] !== '' && ($cfg['fields']['chat_id'] ?? '') !== '';
     }
 
     public function send(array $notification): bool
     {
-        $token = (string) Config::get('TELEGRAM_BOT_TOKEN');
+        $cfg = $this->resolvedConfig();
+        if (!$cfg['enabled'] || $cfg['secret'] === '' || ($cfg['fields']['chat_id'] ?? '') === '') {
+            return false;
+        }
+        $token = $cfg['secret'];
 
         $text = trim((string) ($notification['title'] ?? ''));
         $body = trim((string) ($notification['body'] ?? ''));
@@ -46,7 +56,7 @@ final class TelegramChannel implements NotificationChannel
         // Plain text on purpose: titles can contain characters that Markdown
         // parse modes would reject.
         $result = ($this->sender ?? HttpSender::postForm(...))('https://api.telegram.org/bot' . $token . '/sendMessage', [
-            'chat_id' => (string) Config::get('TELEGRAM_CHAT_ID'),
+            'chat_id' => $cfg['fields']['chat_id'],
             'text' => $text,
             'disable_web_page_preview' => 'true',
         ]);
@@ -58,5 +68,24 @@ final class TelegramChannel implements NotificationChannel
         }
 
         return true;
+    }
+
+    /** @return array{enabled: bool, fields: array<string, string>, secret: string} */
+    private function resolvedConfig(): array
+    {
+        if ($this->overrideConfig !== null) {
+            return [
+                'enabled' => (bool) ($this->overrideConfig['enabled'] ?? true),
+                'fields' => $this->overrideConfig['fields'],
+                'secret' => $this->overrideConfig['secret'],
+            ];
+        }
+        $runtime = NotificationChannelConfigService::runtimeChannel($this->name());
+
+        return [
+            'enabled' => $runtime['enabled'],
+            'fields' => $runtime['fields'],
+            'secret' => $runtime['secret'],
+        ];
     }
 }

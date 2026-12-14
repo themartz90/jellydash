@@ -175,55 +175,14 @@
                         </section>
                     </form>
 
-                    {% if seerr_configured %}
-                        <form class="settings-form" id="settings-seerr-form" action="?req=settings" method="post" data-settings-form>
-                            <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
-                            <input type="hidden" name="settings_section" value="seerr">
-                            <section class="settings-card" id="settings-seerr" aria-labelledby="seerr-settings-title">
-                                <header class="settings-card-head">
-                                    <span class="settings-card-mark" aria-hidden="true">
-                                        <svg viewBox="0 0 24 24" focusable="false"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"></path></svg>
-                                    </span>
-                                    <span class="settings-card-copy">
-                                        <strong id="seerr-settings-title">Seerr</strong>
-                                        <span>{{ t('settings.seerr_intro') }}</span>
-                                    </span>
-                                </header>
-                                {% if seerr_management is not null %}
-                                    <input type="hidden" name="seerr_management_mode" value="{{ seerr_auth_enabled ? 'authenticated' : 'open' }}">
-                                {% endif %}
-                                <label class="settings-check settings-check-toggle">
-                                    <input type="checkbox" name="seerr_management_enabled" value="1" aria-describedby="seerr-management-help"
-                                        {{ seerr_management ? 'checked' : '' }} {{ seerr_management is null ? 'disabled' : '' }}>
-                                    <span>{{ seerr_auth_enabled ? t('settings.seerr_manage_auth') : t('settings.seerr_manage_open') }}</span>
-                                </label>
-                                <p class="settings-note" id="seerr-management-help">
-                                    {% if seerr_management is null %}
-                                        {{ t('settings.seerr_load_unavailable') }}
-                                    {% elseif seerr_auth_enabled %}
-                                        {{ t('settings.seerr_view_only') }}
-                                    {% else %}
-                                        {{ t('settings.seerr_open_help') }}
-                                    {% endif %}
-                                </p>
-                                {% if seerr_management is not null and seerr_file_removal is not null %}
-                                    <input type="hidden" name="seerr_file_removal_present" value="1">
-                                {% endif %}
-                                <label class="settings-check settings-check-toggle">
-                                    <input type="checkbox" name="seerr_file_removal_enabled" value="1" aria-describedby="seerr-file-removal-help"
-                                        {{ seerr_file_removal ? 'checked' : '' }} {{ seerr_management is null or seerr_file_removal is null ? 'disabled' : '' }}>
-                                    <span>{{ t('settings.seerr_files') }}</span>
-                                </label>
-                                <p class="settings-note" id="seerr-file-removal-help">
-                                    {% if seerr_auth_enabled %}{{ t('settings.seerr_files_auth') }}
-                                    {% else %}{{ t('settings.seerr_files_open') }}{% endif %}
-                                    {{ t('settings.seerr_files_scope') }}
-                                </p>
-                                <div class="settings-card-actions">
-                                    <button type="submit" class="settings-save-btn">{{ t('settings.save') }}</button>
-                                </div>
-                            </section>
-                        </form>
+                    {% if seerr_connection is defined and seerr_connection is not null %}
+                        <section class="settings-card service-integration-card" id="settings-seerr" aria-labelledby="seerr-settings-title">
+                            {% include "settings/_seerr_connection.twig" %}
+                        </section>
+                    {% endif %}
+
+                    {% if notification_channels is defined and notification_channels is not null %}
+                        {% include "settings/_notification_channels.twig" %}
                     {% endif %}
                 </div>
 
@@ -584,6 +543,7 @@
     {% if can_manage_global %}
         <script src="/assets/js/jellyfin-connection.js?v={{ asset_revision }}"></script>
         {% if secondary_server_management|default(false) %}<script src="/assets/js/jellyfin-servers.js?v={{ asset_revision }}"></script>{% endif %}
+        <script src="/assets/js/service-integrations.js?v={{ asset_revision }}"></script>
         <script src="/assets/js/artwork.js?v={{ asset_revision }}"></script>
         <script src="/assets/js/external-posters.js?v={{ asset_revision }}"></script>
         {% include "_import_history_dialog.twig" %}

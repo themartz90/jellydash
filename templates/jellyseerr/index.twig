@@ -63,6 +63,9 @@
         <div class="empty-state">
             <h2>{{ t('seerr.not_connected') }}</h2>
             <p>{{ t('seerr.setup_help', {url: 'JELLYSEER_URL', token: 'JELLYSEER_API_TOKEN'}) }}</p>
+            {% if can_manage_global|default(false) %}
+                <p><a class="settings-secondary-btn" href="/settings?section=connections#settings-seerr">{{ t('settings.seerr_open_settings') }}</a></p>
+            {% endif %}
         </div>
     {% endif %}
 {% endblock %}

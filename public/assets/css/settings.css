@@ -1024,3 +1024,230 @@
         justify-content: center;
     }
 }
+
+/* Browser-managed Seerr & Notification channel cards (Settings > Connections) */
+.jellyfin-source-pill.is-disabled {
+    color: rgba(255, 255, 255, .64);
+    border: 1px solid rgba(255, 255, 255, .16);
+    background: rgba(255, 255, 255, .05);
+}
+
+.jellyfin-source-pill.is-incomplete {
+    color: #ffb8b8;
+    border: 1px solid rgba(255, 107, 107, .38);
+    background: rgba(255, 107, 107, .14);
+}
+
+.service-field-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    margin-top: 14px;
+}
+
+.service-field-grid .settings-field {
+    margin-top: 0;
+}
+
+.service-field-wide {
+    grid-column: 1 / -1;
+}
+
+.service-integration-card input[type="url"],
+.service-integration-card input[type="password"],
+.service-integration-card input[type="text"] {
+    width: 100%;
+    padding: 10px 12px;
+    color: var(--color-text);
+    font: inherit;
+    border: 1px solid var(--color-border);
+    border-radius: 10px;
+    background: rgba(255, 255, 255, .04);
+}
+
+.service-integration-card input[type="url"]:focus,
+.service-integration-card input[type="password"]:focus,
+.service-integration-card input[type="text"]:focus {
+    outline: none;
+    border-color: rgba(124, 92, 255, .55);
+    background: rgba(124, 92, 255, .07);
+}
+
+.service-integration-card input[type="url"]:focus-visible,
+.service-integration-card input[type="password"]:focus-visible,
+.service-integration-card input[type="text"]:focus-visible {
+    outline: 2px solid var(--color-purple-soft);
+    outline-offset: 2px;
+}
+
+.service-check-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 20px;
+    margin-top: 14px;
+}
+
+.seerr-permissions-wrap {
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255, 255, 255, .08);
+}
+
+.seerr-permissions-head {
+    display: grid;
+    gap: 3px;
+    margin-bottom: 12px;
+}
+
+.seerr-permissions-head strong {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--color-text);
+}
+
+.seerr-permissions-head span {
+    font-size: 12.5px;
+    color: var(--color-muted);
+}
+
+.notify-app-url-box {
+    margin-top: 16px;
+    padding: 14px;
+    border: 1px solid rgba(255, 255, 255, .07);
+    border-radius: 12px;
+    background: rgba(255, 255, 255, .025);
+}
+
+.notify-app-url-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 12px;
+    margin-bottom: 10px;
+}
+
+.notify-app-url-head label {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--color-text);
+}
+
+.notify-app-url-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+
+.notify-app-url-controls input[type="url"] {
+    flex: 1 1 240px;
+    min-width: 0;
+}
+
+.notify-app-url-box .settings-note {
+    display: block;
+    margin-top: 8px;
+}
+
+.service-channel-list {
+    display: grid;
+    gap: 10px;
+    margin-top: 16px;
+}
+
+.service-channel-item {
+    border: 1px solid rgba(255, 255, 255, .08);
+    border-radius: 12px;
+    background: rgba(255, 255, 255, .02);
+    transition: border-color 140ms ease, background-color 140ms ease;
+}
+
+.service-channel-item.is-open {
+    border-color: rgba(146, 116, 237, .34);
+    background: rgba(124, 92, 255, .045);
+}
+
+.service-channel-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px 12px;
+    padding: 12px 14px;
+}
+
+.service-channel-identity {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 10px;
+    min-width: 0;
+}
+
+.service-channel-identity strong {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--color-text);
+}
+
+.service-channel-summary {
+    color: var(--color-muted);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    overflow-wrap: anywhere;
+}
+
+.service-channel-right {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 10px;
+}
+
+.service-channel-toggle {
+    min-height: 34px;
+    padding: 6px 12px;
+    font-size: 12.5px;
+}
+
+.service-channel-body {
+    padding: 0 14px 14px;
+    border-top: 1px solid rgba(255, 255, 255, .06);
+}
+
+.service-channel-help {
+    margin: 12px 0 0;
+}
+
+.service-channel-body .jellyfin-actions {
+    margin-top: 16px;
+    padding-top: 14px;
+}
+
+.service-webpush-note {
+    margin: 16px 0 0;
+}
+
+@media (max-width: 720px) {
+    .service-field-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .service-channel-toggle,
+    .notify-app-url-controls button {
+        min-height: 44px;
+    }
+}
+
+@media (max-width: 480px) {
+    .notify-app-url-controls button {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .service-channel-right {
+        width: 100%;
+        justify-content: space-between;
+    }
+}

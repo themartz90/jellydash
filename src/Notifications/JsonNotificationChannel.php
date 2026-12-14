@@ -9,9 +9,14 @@ use Mk\Framework\Log;
 /** Bounded JSON delivery with sanitized failures for configurable servers. */
 abstract class JsonNotificationChannel implements NotificationChannel
 {
-    /** @param \Closure(string, array<string, mixed>, array<string, string>): array{status: int, body: string}|null $sender */
-    public function __construct(private ?\Closure $sender = null)
-    {
+    /**
+     * @param \Closure(string, array<string, mixed>, array<string, string>): array{status: int, body: string}|null $sender
+     * @param array{fields: array<string, string>, secret: string, enabled?: bool}|null $overrideConfig
+     */
+    public function __construct(
+        private ?\Closure $sender = null,
+        protected ?array $overrideConfig = null,
+    ) {
     }
 
     /** @return list<string> */
@@ -20,6 +25,10 @@ abstract class JsonNotificationChannel implements NotificationChannel
     /** True even for partial configuration, so health can report it. */
     public function hasConfiguration(): bool
     {
+        $runtime = NotificationChannelConfigService::runtimeChannel($this->name());
+        if ($runtime['source'] === 'database') {
+            return $runtime['enabled'] && ($runtime['configured'] || $runtime['incomplete']);
+        }
         foreach ($this->configurationKeys() as $key) {
             if (NotificationEndpoint::setting($key) !== '') {
                 return true;
@@ -27,6 +36,25 @@ abstract class JsonNotificationChannel implements NotificationChannel
         }
 
         return false;
+    }
+
+    /** @return array{enabled: bool, fields: array<string, string>, secret: string} */
+    protected function resolvedConfig(): array
+    {
+        if ($this->overrideConfig !== null) {
+            return [
+                'enabled' => (bool) ($this->overrideConfig['enabled'] ?? true),
+                'fields' => $this->overrideConfig['fields'],
+                'secret' => $this->overrideConfig['secret'],
+            ];
+        }
+        $runtime = NotificationChannelConfigService::runtimeChannel($this->name());
+
+        return [
+            'enabled' => $runtime['enabled'],
+            'fields' => $runtime['fields'],
+            'secret' => $runtime['secret'],
+        ];
     }
 
     /**

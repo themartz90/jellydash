@@ -1,0 +1,264 @@
+{% set notify = notification_channels %}
+{% set app_url = notify.app_url %}
+{% set channel_labels = {
+    telegram: 'Telegram',
+    pushover: 'Pushover',
+    discord: 'Discord',
+    ntfy: 'ntfy',
+    gotify: 'Gotify'
+} %}
+<section class="settings-card service-integration-card"
+         id="settings-notifications"
+         aria-labelledby="notifications-settings-title"
+         data-notification-channels
+         data-locale="{{ ui_locale }}"
+         data-csrf="{{ csrf_token }}">
+    <header class="settings-card-head jellyfin-card-head">
+        <span class="settings-card-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" focusable="false"><path d="M10 5a2 2 0 1 1 4 0a7 7 0 0 1 4 6v3a4 4 0 0 0 2 3h-16a4 4 0 0 0 2 -3v-3a7 7 0 0 1 4 -6M9 17v1a3 3 0 0 0 6 0v-1"></path></svg>
+        </span>
+        <span class="settings-card-copy">
+            <strong id="notifications-settings-title">{{ t('settings.notify_channels_title') }}</strong>
+            <span>{{ t('settings.notify_channels_intro') }}</span>
+        </span>
+        <span class="jellyfin-source-pill {{ notify.active_count > 0 ? 'is-database' : 'is-unconfigured' }}"
+              data-notify-active-badge
+              data-active-label="{{ t('settings.notify_active_count', {count: '{count}'}) }}"
+              data-none-label="{{ t('settings.jellyfin_badge_unconfigured') }}">
+            {% if notify.active_count > 0 %}
+                {{ t('settings.notify_active_count', {count: notify.active_count ~ ''}) }}
+            {% else %}
+                {{ t('settings.jellyfin_badge_unconfigured') }}
+            {% endif %}
+        </span>
+    </header>
+
+    <form class="notify-app-url-box"
+          method="post"
+          action="/api/service-integrations.php"
+          data-notify-app-url
+          data-revision="{{ app_url.revision }}"
+          data-source="{{ app_url.source }}">
+        <div class="notify-app-url-head">
+            <label for="notify-app-url-input">{{ t('settings.notify_app_url_label') }}</label>
+            <span class="jellyfin-source-pill is-{{ app_url.source }}"
+                  data-integration-badge
+                  data-environment="{{ t('settings.jellyfin_badge_environment') }}"
+                  data-database="{{ t('settings.jellyfin_badge_database') }}"
+                  data-unconfigured="{{ t('settings.jellyfin_badge_unconfigured') }}">
+                {{ t('settings.jellyfin_badge_' ~ app_url.source) }}
+            </span>
+        </div>
+        <div class="notify-app-url-controls">
+            <input id="notify-app-url-input"
+                   type="url"
+                   name="url"
+                   value="{{ app_url.url }}"
+                   placeholder="https://jellydash.example.com"
+                   autocomplete="off"
+                   spellcheck="false">
+            <button type="submit" class="settings-save-btn">{{ t('settings.save') }}</button>
+            <button type="button"
+                    class="settings-secondary-btn"
+                    data-app-url-remove
+                    data-label-restore="{{ t('settings.jellyfin_restore') }}"
+                    data-label-remove="{{ t('settings.remove') }}"
+                    {{ app_url.can_restore_environment or app_url.can_remove ? '' : 'hidden' }}>
+                {{ app_url.can_restore_environment ? t('settings.jellyfin_restore') : t('settings.remove') }}
+            </button>
+        </div>
+        <small class="settings-note">{{ t('settings.notify_app_url_help') }}</small>
+        <p class="jellyfin-result"
+           data-integration-result
+           role="status"
+           aria-live="polite"
+           data-saving="{{ t('settings.jellyfin_saving') }}"
+           data-saved="{{ t('settings.integration_saved') }}"
+           data-restored="{{ t('settings.integration_restored') }}"
+           data-removed="{{ t('settings.integration_removed') }}"
+           data-error="{{ t('settings.integration_api_general') }}"
+           hidden></p>
+    </form>
+
+    <div class="service-channel-list">
+        {% for item in notify.channels %}
+            {% set badge_state = item.status == 'disabled' ? 'disabled' : (item.status == 'incomplete' ? 'incomplete' : (item.source == 'database' ? 'database' : (item.source == 'environment' ? 'environment' : 'unconfigured'))) %}
+            {% set panel_id = 'notify-channel-panel-' ~ item.channel %}
+            <article class="service-channel-item"
+                     data-notify-channel="{{ item.channel }}"
+                     data-revision="{{ item.revision }}"
+                     data-source="{{ item.source }}"
+                     data-status="{{ item.status }}"
+                     data-has-secret="{{ item.has_secret ? 'true' : 'false' }}">
+                <div class="service-channel-head">
+                    <div class="service-channel-identity">
+                        <strong>{{ channel_labels[item.channel] }}</strong>
+                        <span class="service-channel-summary" data-channel-summary {{ item.summary ? '' : 'hidden' }}>{{ item.summary }}</span>
+                    </div>
+                    <div class="service-channel-right">
+                        <span class="jellyfin-source-pill is-{{ badge_state }}"
+                              data-integration-badge
+                              data-environment="{{ t('settings.jellyfin_badge_environment') }}"
+                              data-database="{{ t('settings.jellyfin_badge_database') }}"
+                              data-disabled="{{ t('settings.integration_badge_disabled') }}"
+                              data-incomplete="{{ t('settings.integration_badge_incomplete') }}"
+                              data-unconfigured="{{ t('settings.jellyfin_badge_unconfigured') }}">
+                            {% if badge_state == 'disabled' %}
+                                {{ t('settings.integration_badge_disabled') }}
+                            {% elseif badge_state == 'incomplete' %}
+                                {{ t('settings.integration_badge_incomplete') }}
+                            {% else %}
+                                {{ t('settings.jellyfin_badge_' ~ badge_state) }}
+                            {% endif %}
+                        </span>
+                        <button type="button"
+                                class="settings-secondary-btn service-channel-toggle"
+                                data-channel-toggle
+                                aria-expanded="false"
+                                aria-controls="{{ panel_id }}"
+                                data-label-configure="{{ t('settings.notify_configure') }}"
+                                data-label-edit="{{ t('settings.notify_edit') }}"
+                                data-label-close="{{ t('settings.notify_close') }}">
+                            {{ item.source == 'unconfigured' ? t('settings.notify_configure') : t('settings.notify_edit') }}
+                        </button>
+                    </div>
+                </div>
+
+                <div class="service-channel-body" id="{{ panel_id }}" data-channel-panel hidden>
+                    <p class="settings-note service-channel-help">{{ t('settings.notify_help_' ~ item.channel) }}</p>
+                    <form method="post" action="/api/service-integrations.php" data-channel-form>
+                        <div class="service-field-grid">
+                            {% if item.channel == 'telegram' %}
+                                <label class="settings-field">
+                                    <span>{{ t('settings.notify_telegram_bot_token') }}</span>
+                                    <input type="password"
+                                           name="secret"
+                                           value=""
+                                           autocomplete="new-password"
+                                           data-secret-input
+                                           data-placeholder-database="{{ t('settings.integration_secret_saved') }}"
+                                           data-placeholder-environment="{{ t('settings.integration_secret_env') }}"
+                                           data-placeholder-empty="123456:ABC-DEF..."
+                                           placeholder="{{ item.source == 'database' and item.has_secret ? t('settings.integration_secret_saved') : (item.source == 'environment' and item.has_secret ? t('settings.integration_secret_env') : '123456:ABC-DEF...') }}">
+                                </label>
+                                <label class="settings-field">
+                                    <span>{{ t('settings.notify_telegram_chat_id') }}</span>
+                                    <input type="text" name="field_chat_id" value="{{ item.fields.chat_id|default('') }}" placeholder="123456789" autocomplete="off" spellcheck="false">
+                                </label>
+                            {% elseif item.channel == 'pushover' %}
+                                <label class="settings-field">
+                                    <span>{{ t('settings.notify_pushover_app_token') }}</span>
+                                    <input type="password"
+                                           name="secret"
+                                           value=""
+                                           autocomplete="new-password"
+                                           data-secret-input
+                                           data-placeholder-database="{{ t('settings.integration_secret_saved') }}"
+                                           data-placeholder-environment="{{ t('settings.integration_secret_env') }}"
+                                           data-placeholder-empty="{{ t('settings.notify_token_placeholder') }}"
+                                           placeholder="{{ item.source == 'database' and item.has_secret ? t('settings.integration_secret_saved') : (item.source == 'environment' and item.has_secret ? t('settings.integration_secret_env') : t('settings.notify_token_placeholder')) }}">
+                                </label>
+                                <label class="settings-field">
+                                    <span>{{ t('settings.notify_pushover_user_key') }}</span>
+                                    <input type="text" name="field_user_key" value="{{ item.fields.user_key|default('') }}" placeholder="{{ t('settings.notify_pushover_user_placeholder') }}" autocomplete="off" spellcheck="false">
+                                </label>
+                            {% elseif item.channel == 'discord' %}
+                                <label class="settings-field service-field-wide">
+                                    <span>{{ t('settings.notify_discord_webhook') }}</span>
+                                    <input type="password"
+                                           name="secret"
+                                           value=""
+                                           autocomplete="new-password"
+                                           data-secret-input
+                                           data-placeholder-database="{{ t('settings.integration_secret_saved') }}"
+                                           data-placeholder-environment="{{ t('settings.integration_secret_env') }}"
+                                           data-placeholder-empty="https://discord.com/api/webhooks/..."
+                                           placeholder="{{ item.source == 'database' and item.has_secret ? t('settings.integration_secret_saved') : (item.source == 'environment' and item.has_secret ? t('settings.integration_secret_env') : 'https://discord.com/api/webhooks/...') }}">
+                                </label>
+                            {% elseif item.channel == 'ntfy' %}
+                                <label class="settings-field">
+                                    <span>{{ t('settings.notify_server_url') }}</span>
+                                    <input type="url" name="field_url" value="{{ item.fields.url|default('') }}" placeholder="https://ntfy.sh" autocomplete="off" spellcheck="false">
+                                </label>
+                                <label class="settings-field">
+                                    <span>{{ t('settings.notify_ntfy_topic') }}</span>
+                                    <input type="text" name="field_topic" value="{{ item.fields.topic|default('') }}" placeholder="jellydash-alerts" autocomplete="off" spellcheck="false">
+                                </label>
+                                <label class="settings-field service-field-wide">
+                                    <span>{{ t('settings.notify_ntfy_token') }}</span>
+                                    <input type="password"
+                                           name="secret"
+                                           value=""
+                                           autocomplete="new-password"
+                                           data-secret-input
+                                           data-placeholder-database="{{ t('settings.integration_secret_saved') }}"
+                                           data-placeholder-environment="{{ t('settings.integration_secret_env') }}"
+                                           data-placeholder-empty="{{ t('settings.optional') }}"
+                                           placeholder="{{ item.source == 'database' and item.has_secret ? t('settings.integration_secret_saved') : (item.source == 'environment' and item.has_secret ? t('settings.integration_secret_env') : t('settings.optional')) }}">
+                                </label>
+                            {% elseif item.channel == 'gotify' %}
+                                <label class="settings-field">
+                                    <span>{{ t('settings.notify_server_url') }}</span>
+                                    <input type="url" name="field_url" value="{{ item.fields.url|default('') }}" placeholder="https://gotify.example.com" autocomplete="off" spellcheck="false">
+                                </label>
+                                <label class="settings-field">
+                                    <span>{{ t('settings.notify_gotify_app_token') }}</span>
+                                    <input type="password"
+                                           name="secret"
+                                           value=""
+                                           autocomplete="new-password"
+                                           data-secret-input
+                                           data-placeholder-database="{{ t('settings.integration_secret_saved') }}"
+                                           data-placeholder-environment="{{ t('settings.integration_secret_env') }}"
+                                           data-placeholder-empty="{{ t('settings.notify_token_placeholder') }}"
+                                           placeholder="{{ item.source == 'database' and item.has_secret ? t('settings.integration_secret_saved') : (item.source == 'environment' and item.has_secret ? t('settings.integration_secret_env') : t('settings.notify_token_placeholder')) }}">
+                                </label>
+                            {% endif %}
+                        </div>
+
+                        <div class="service-check-row">
+                            <label class="settings-check settings-check-toggle">
+                                <input type="checkbox" name="enabled" value="1" {{ item.enabled ? 'checked' : '' }}>
+                                <span>{{ t('settings.notify_enable_channel') }}</span>
+                            </label>
+                            {% if item.secret_optional %}
+                                <label class="settings-check settings-check-toggle" data-clear-secret-wrap {{ item.source == 'database' and item.has_secret ? '' : 'hidden' }}>
+                                    <input type="checkbox" name="clear_secret" value="1">
+                                    <span>{{ t('settings.notify_clear_token') }}</span>
+                                </label>
+                            {% endif %}
+                        </div>
+
+                        <p class="jellyfin-result"
+                           data-integration-result
+                           role="status"
+                           aria-live="polite"
+                           data-testing="{{ t('settings.notify_testing') }}"
+                           data-test-ok="{{ t('settings.notify_test_ok') }}"
+                           data-saving="{{ t('settings.jellyfin_saving') }}"
+                           data-saved="{{ t('settings.integration_saved') }}"
+                           data-restored="{{ t('settings.integration_restored') }}"
+                           data-removed="{{ t('settings.integration_removed') }}"
+                           data-error="{{ t('settings.integration_api_general') }}"
+                           hidden></p>
+
+                        <div class="jellyfin-actions">
+                            <button type="submit" class="settings-save-btn">{{ t('settings.save') }}</button>
+                            <button type="button" class="settings-secondary-btn" data-channel-test>{{ t('settings.notify_send_test') }}</button>
+                            <button type="button"
+                                    class="settings-secondary-btn"
+                                    data-channel-remove
+                                    data-label-restore="{{ t('settings.jellyfin_restore') }}"
+                                    data-label-remove="{{ t('settings.remove') }}"
+                                    {{ item.can_restore_environment or item.can_remove ? '' : 'hidden' }}>
+                                {{ item.can_restore_environment ? t('settings.jellyfin_restore') : t('settings.remove') }}
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </article>
+        {% endfor %}
+    </div>
+
+    <p class="settings-note service-webpush-note">{{ t('settings.notify_webpush_note') }}</p>
+</section>

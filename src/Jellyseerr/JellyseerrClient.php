@@ -26,7 +26,15 @@ class JellyseerrClient
         ?bool $verifySsl = null,
         private int $readTimeoutMilliseconds = 10_000,
     ) {
-        // Env keys match the spelling already used in .env (JELLYSEER_*).
+        if ($baseUrl === null && $apiKey === null) {
+            $runtime = SeerrConfigService::runtimeConfig();
+            $this->baseUrl = $runtime['enabled'] ? rtrim($runtime['url'], '/') : '';
+            $this->apiKey = $runtime['enabled'] ? $runtime['api_key'] : '';
+            $this->verifySsl = $verifySsl ?? $runtime['verify_ssl'];
+            return;
+        }
+
+        // Explicit constructor values (used by tests, connection probes, and Radarr/Sonarr checks).
         $this->baseUrl = rtrim((string) ($baseUrl ?? Config::get('JELLYSEER_URL', '')), '/');
         $this->apiKey = (string) ($apiKey ?? Config::get('JELLYSEER_API_TOKEN', ''));
         $this->verifySsl = $verifySsl ?? Config::bool('JELLYSEER_VERIFY_SSL', true);

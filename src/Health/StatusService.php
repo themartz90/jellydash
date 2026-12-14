@@ -9,12 +9,8 @@ use Mk\Framework\Downloads\Feature;
 use Mk\Framework\I18n\Translator;
 use Mk\Framework\Jellyfin\HistoryPollDeferredException;
 use Mk\Framework\Jellyfin\JellyfinRuntime;
-use Mk\Framework\Notifications\DiscordChannel;
-use Mk\Framework\Notifications\GotifyChannel;
-use Mk\Framework\Notifications\NotificationEndpoint;
-use Mk\Framework\Notifications\NtfyChannel;
-use Mk\Framework\Notifications\PushoverChannel;
-use Mk\Framework\Notifications\TelegramChannel;
+use Mk\Framework\Jellyseerr\SeerrConfigService;
+use Mk\Framework\Notifications\NotificationChannelConfigService;
 use Mk\Framework\Push\PushSubscriptionRepository;
 use Mk\Framework\Push\WebPushSender;
 use Mk\Framework\View;
@@ -46,7 +42,10 @@ final class StatusService
         $requestInterval = Config::interval('SEERR_POLL_INTERVAL', 120);
         $connection = JellyfinRuntime::connection();
         $jellyfin = $this->configuration($connection->endpoint, $connection->apiKey());
-        $jellyseerr = $this->configuration(Config::get('JELLYSEER_URL'), Config::get('JELLYSEER_API_TOKEN'));
+        $seerrRuntime = SeerrConfigService::runtimeConfig();
+        $jellyseerr = $seerrRuntime['configured']
+            ? 'configured'
+            : ($seerrRuntime['incomplete'] ? 'incomplete' : 'disabled');
         $components = [
             $this->worker('history', $this->text('worker_label_history', 'Jellyfin collection'), $rows, $jellyfin, $historyInterval, $workersEnabled, $now),
             $this->worker('jellyseerr', $this->text('worker_label_jellyseerr', 'Jellyseerr sync'), $rows, $jellyseerr, $requestInterval, $workersEnabled, $now),
@@ -102,35 +101,43 @@ final class StatusService
                 'last_attempt_at' => null, 'last_success_at' => null, 'interval_seconds' => \Mk\Framework\Downloads\Collector::INTERVAL];
         }
 
-        $discord = new DiscordChannel();
-        $httpChannel = (new TelegramChannel())->isConfigured()
-            || (new PushoverChannel())->isConfigured() || $discord->isConfigured();
+        $discordRuntime = NotificationChannelConfigService::runtimeChannel('discord');
+        $telegramRuntime = NotificationChannelConfigService::runtimeChannel('telegram');
+        $pushoverRuntime = NotificationChannelConfigService::runtimeChannel('pushover');
+        $ntfyRuntime = NotificationChannelConfigService::runtimeChannel('ntfy');
+        $gotifyRuntime = NotificationChannelConfigService::runtimeChannel('gotify');
+
+        $httpChannel = $telegramRuntime['configured']
+            || $pushoverRuntime['configured']
+            || $discordRuntime['configured']
+            || $ntfyRuntime['configured']
+            || $gotifyRuntime['configured'];
         $webPush = (new WebPushSender())->isConfigured();
+
         $incompleteNotifications = [];
-        if (Config::get('DISCORD_WEBHOOK_URL') !== null && !$discord->isConfigured()) {
+        if ($discordRuntime['incomplete']) {
             $incompleteNotifications[] = 'Discord';
         }
-        $appUrl = NotificationEndpoint::setting('APP_URL');
-        if ($appUrl !== '' && NotificationEndpoint::baseUrl($appUrl) === null) {
+        $appUrlRuntime = NotificationChannelConfigService::runtimeAppUrl();
+        if ($appUrlRuntime['url'] !== '' && !$appUrlRuntime['valid']) {
             $incompleteNotifications[] = 'APP_URL';
         }
-        foreach (['ntfy' => new NtfyChannel(), 'Gotify' => new GotifyChannel()] as $label => $channel) {
-            $configured = $channel->isConfigured();
-            $httpChannel = $httpChannel || $configured;
-            if ($channel->hasConfiguration() && !$configured) {
-                $incompleteNotifications[] = $label;
-            }
+        if ($ntfyRuntime['incomplete']) {
+            $incompleteNotifications[] = 'ntfy';
+        }
+        if ($gotifyRuntime['incomplete']) {
+            $incompleteNotifications[] = 'Gotify';
+        }
+        if ((Config::get('VAPID_PUBLIC_KEY') !== null) !== (Config::get('VAPID_PRIVATE_KEY') !== null)) {
+            $incompleteNotifications[] = 'Web Push';
+        }
+        if ($telegramRuntime['incomplete']) {
+            $incompleteNotifications[] = 'Telegram';
+        }
+        if ($pushoverRuntime['incomplete']) {
+            $incompleteNotifications[] = 'Pushover';
         }
         $notificationsConfigured = $httpChannel || $webPush;
-        foreach ([
-            'Web Push' => ['VAPID_PUBLIC_KEY', 'VAPID_PRIVATE_KEY'],
-            'Telegram' => ['TELEGRAM_BOT_TOKEN', 'TELEGRAM_CHAT_ID'],
-            'Pushover' => ['PUSHOVER_APP_TOKEN', 'PUSHOVER_USER_KEY'],
-        ] as $label => [$first, $second]) {
-            if ((Config::get($first) !== null) !== (Config::get($second) !== null)) {
-                $incompleteNotifications[] = $label;
-            }
-        }
         $notificationsEnabled = Config::bool('PUSH_ENABLED', true);
         $hasDevices = !$notificationsEnabled || !$webPush || $httpChannel
             || ($this->countSubscriptions ?? static fn (): int => (new PushSubscriptionRepository())->count())() > 0;

@@ -18,9 +18,13 @@ final class GotifyChannel extends JsonNotificationChannel
 
     public function isConfigured(): bool
     {
-        $token = NotificationEndpoint::setting('GOTIFY_APP_TOKEN');
+        $cfg = $this->resolvedConfig();
+        if (!$cfg['enabled']) {
+            return false;
+        }
+        $token = $cfg['secret'];
 
-        return NotificationEndpoint::baseUrl(NotificationEndpoint::setting('GOTIFY_URL')) !== null
+        return NotificationEndpoint::baseUrl($cfg['fields']['url'] ?? '') !== null
             && $token !== '' && NotificationEndpoint::validToken($token);
     }
 
@@ -29,6 +33,7 @@ final class GotifyChannel extends JsonNotificationChannel
         if (!$this->isConfigured()) {
             return false;
         }
+        $cfg = $this->resolvedConfig();
         $payload = [
             'title' => NotificationEndpoint::text((string) ($notification['title'] ?? ''), 1024),
             'message' => NotificationEndpoint::text((string) ($notification['body'] ?? '') ?: 'Jellydash notification', 4096),
@@ -41,9 +46,9 @@ final class GotifyChannel extends JsonNotificationChannel
         }
 
         return $this->deliver(
-            NotificationEndpoint::baseUrl(NotificationEndpoint::setting('GOTIFY_URL')) . 'message',
+            NotificationEndpoint::baseUrl($cfg['fields']['url'] ?? '') . 'message',
             $payload,
-            ['X-Gotify-Key' => NotificationEndpoint::setting('GOTIFY_APP_TOKEN')],
+            ['X-Gotify-Key' => $cfg['secret']],
             static fn (array $data): bool => is_int($data['id'] ?? null) && $data['id'] > 0,
         );
     }

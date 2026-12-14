@@ -1,1100 +1,1512 @@
 [
-  {
-    "key": "settings.title",
-    "params": {},
-    "text": "Settings"
-  },
-  {
-    "key": "settings.subtitle",
-    "params": {},
-    "text": "Choose what Jellydash shows and which activity it records."
-  },
-  {
-    "key": "settings.save",
-    "params": {},
-    "text": "Save settings"
-  },
-  {
-    "key": "settings.saved",
-    "params": {},
-    "text": "Settings saved."
-  },
-  {
-    "key": "settings.downloads",
-    "params": {},
-    "text": "Downloads"
-  },
-  {
-    "key": "settings.downloads_intro",
-    "params": {},
-    "text": "Your download clients, together in Jellydash."
-  },
-  {
-    "key": "settings.downloads_enable",
-    "params": {},
-    "text": "Enable Downloads"
-  },
-  {
-    "key": "settings.downloads_help",
-    "params": {},
-    "text": "Show Downloads and collect updates from your clients. Turning this off keeps your saved clients and recent activity."
-  },
-  {
-    "key": "settings.supported_clients",
-    "params": {},
-    "text": "Supported download clients"
-  },
-  {
-    "key": "settings.manage_clients",
-    "params": {},
-    "text": "Manage clients"
-  },
-  {
-    "key": "settings.view_downloads",
-    "params": {},
-    "text": "View downloads"
-  },
-  {
-    "key": "settings.general",
-    "params": {},
-    "text": "General"
-  },
-  {
-    "key": "settings.branding",
-    "params": {},
-    "text": "Branding and dashboard display"
-  },
-  {
-    "key": "settings.server_label",
-    "params": {},
-    "text": "Server label"
-  },
-  {
-    "key": "settings.server_example",
-    "params": {},
-    "text": "e.g. media.example.com"
-  },
-  {
-    "key": "settings.server_label_help",
-    "params": {},
-    "text": "Shown under the Jellydash brand. Leave empty to hide."
-  },
-  {
-    "key": "settings.show_server_stats",
-    "params": {},
-    "text": "Show server statistics"
-  },
-  {
-    "key": "settings.show_server_stats_help",
-    "params": {},
-    "text": "Displays CPU and RAM usage in the sidebar."
-  },
-  {
-    "key": "settings.show_recent",
-    "params": {},
-    "text": "Show recently added media"
-  },
-  {
-    "key": "settings.show_recent_help",
-    "params": {},
-    "text": "Displays new movies and shows on the Now Playing page."
-  },
-  {
-    "key": "settings.seerr_manage_auth",
-    "params": {},
-    "text": "Allow owners and admins to manage requests"
-  },
-  {
-    "key": "settings.seerr_manage_open",
-    "params": {},
-    "text": "Allow management on this open dashboard"
-  },
-  {
-    "key": "settings.seerr_load_unavailable",
-    "params": {},
-    "text": "Seerr settings are unavailable. Reload this page to try again."
-  },
-  {
-    "key": "settings.seerr_view_only",
-    "params": {},
-    "text": "Turn this off to keep requests view-only for everyone."
-  },
-  {
-    "key": "settings.seerr_open_help",
-    "params": {},
-    "text": "Anyone with access to this dashboard can manage requests when this is enabled."
-  },
-  {
-    "key": "settings.seerr_files",
-    "params": {},
-    "text": "Allow library file removal"
-  },
-  {
-    "key": "settings.seerr_files_auth",
-    "params": {},
-    "text": "Owners and admins can remove library files while request management is enabled."
-  },
-  {
-    "key": "settings.seerr_files_open",
-    "params": {},
-    "text": "Anyone who can reach this open dashboard can remove library files while request management is enabled."
-  },
-  {
-    "key": "settings.seerr_files_scope",
-    "params": {},
-    "text": "Removal applies to the whole movie or series edition."
-  },
-  {
-    "key": "settings.exclusions",
-    "params": {},
-    "text": "Exclusions"
-  },
-  {
-    "key": "settings.exclusions_help",
-    "params": {},
-    "text": "Choose which users and libraries to exclude from activity views and alerts."
-  },
-  {
-    "key": "settings.monitoring",
-    "params": {},
-    "text": "Monitoring"
-  },
-  {
-    "key": "settings.monitoring_help",
-    "params": {},
-    "text": "Excluded users are hidden from Now Playing, History, Statistics, and history exports."
-  },
-  {
-    "key": "settings.additional_excluded_users",
-    "params": {},
-    "text": "Additional excluded users (comma-separated)"
-  },
-  {
-    "key": "settings.optional",
-    "params": {},
-    "text": "Optional"
-  },
-  {
-    "key": "settings.excluded_users",
-    "params": {},
-    "text": "Users to exclude (comma-separated)"
-  },
-  {
-    "key": "settings.private_profile_example",
-    "params": {},
-    "text": "e.g. a private profile"
-  },
-  {
-    "key": "settings.monitoring_warning",
-    "params": {},
-    "text": "Earlier activity stays saved and will reappear when you remove the exclusion. Activity skipped while the user was excluded cannot be recovered. Names must match exactly, but case does not matter."
-  },
-  {
-    "key": "settings.short_plays",
-    "params": {},
-    "text": "Short plays"
-  },
-  {
-    "key": "settings.minimum_viewing",
-    "params": {},
-    "text": "Minimum viewing time (seconds)"
-  },
-  {
-    "key": "settings.minimum_viewing_help",
-    "params": {},
-    "text": "Hide shorter plays from History, statistics, library activity, and history exports. Set to 0 to show all plays, or try 60 or 120 seconds to hide brief checks. This applies to all media, including music."
-  },
-  {
-    "key": "settings.minimum_viewing_detail",
-    "params": {},
-    "text": "Plays stay saved and reappear when you lower this value. The cutoff uses sampled viewing time, excluding pauses and skipped portions. Older plays without measured viewing time remain visible. Live sessions and playback alerts are unaffected."
-  },
-  {
-    "key": "settings.completion_threshold",
-    "params": {},
-    "text": "Completion threshold (%)"
-  },
-  {
-    "key": "settings.completion_threshold_help",
-    "params": {},
-    "text": "Mark a play complete once playback reaches this percentage of the runtime (50 to 100%, default 90% to match Jellyfin)."
-  },
-  {
-    "key": "settings.notifications",
-    "params": {},
-    "text": "Notifications"
-  },
-  {
-    "key": "settings.ignored_users_help",
-    "params": {},
-    "text": "Users: Selected users never trigger playback alerts. Their activity is still recorded unless they are also excluded from monitoring."
-  },
-  {
-    "key": "settings.additional_ignored_users",
-    "params": {},
-    "text": "Additional ignored users (comma-separated)"
-  },
-  {
-    "key": "settings.users_history_help",
-    "params": {},
-    "text": "Users appear here once they show up in play history. Typically you exclude yourself."
-  },
-  {
-    "key": "settings.ignored_users",
-    "params": {},
-    "text": "Users to ignore (comma-separated)"
-  },
-  {
-    "key": "settings.own_user_example",
-    "params": {},
-    "text": "e.g. your own username"
-  },
-  {
-    "key": "settings.ignored_libraries_help",
-    "params": {},
-    "text": "Libraries: Selected libraries never trigger playback alerts. Plays remain in History and Statistics."
-  },
-  {
-    "key": "settings.additional_ignored_libraries",
-    "params": {},
-    "text": "Additional ignored libraries (comma-separated)"
-  },
-  {
-    "key": "settings.missing_libraries_quotes",
-    "params": {},
-    "text": "For libraries Jellyfin didn't report just now. Put names containing commas in double quotes."
-  },
-  {
-    "key": "settings.ignored_libraries",
-    "params": {},
-    "text": "Libraries to ignore (comma-separated)"
-  },
-  {
-    "key": "settings.music_example",
-    "params": {},
-    "text": "e.g. Music"
-  },
-  {
-    "key": "settings.libraries_manual_quotes",
-    "params": {},
-    "text": "Jellyfin didn't report its libraries. Enter names manually. Put names containing commas in double quotes."
-  },
-  {
-    "key": "settings.statistics",
-    "params": {},
-    "text": "Statistics"
-  },
-  {
-    "key": "settings.trending_excluded",
-    "params": {},
-    "text": "Selected libraries are hidden from Trending and Most Watched."
-  },
-  {
-    "key": "settings.additional_excluded_libraries",
-    "params": {},
-    "text": "Additional excluded libraries (comma-separated)"
-  },
-  {
-    "key": "settings.missing_libraries",
-    "params": {},
-    "text": "For libraries Jellyfin didn't report just now."
-  },
-  {
-    "key": "settings.excluded_libraries",
-    "params": {},
-    "text": "Libraries to exclude (comma-separated)"
-  },
-  {
-    "key": "settings.home_videos_example",
-    "params": {},
-    "text": "e.g. Home Videos"
-  },
-  {
-    "key": "settings.libraries_manual",
-    "params": {},
-    "text": "Jellyfin didn't report its libraries. Enter names manually."
-  },
-  {
-    "key": "settings.readonly",
-    "params": {},
-    "text": "Read-only settings"
-  },
-  {
-    "key": "settings.readonly_help",
-    "params": {},
-    "text": "An owner or administrator manages global dashboard settings and imports."
-  },
-  {
-    "key": "settings.system_status",
-    "params": {},
-    "text": "System status"
-  },
-  {
-    "key": "settings.checking_status",
-    "params": {},
-    "text": "Checking system status..."
-  },
-  {
-    "key": "settings.copy_diagnostics",
-    "params": {},
-    "text": "Copy diagnostics"
-  },
-  {
-    "key": "settings.checking",
-    "params": {},
-    "text": "Checking"
-  },
-  {
-    "key": "settings.loading_checks",
-    "params": {},
-    "text": "Loading checks"
-  },
-  {
-    "key": "settings.please_wait",
-    "params": {},
-    "text": "Please wait."
-  },
-  {
-    "key": "settings.manual_diagnostics",
-    "params": {},
-    "text": "Copy the diagnostics below manually:"
-  },
-  {
-    "key": "settings.devices",
-    "params": {},
-    "text": "Notification devices"
-  },
-  {
-    "key": "settings.devices_all",
-    "params": {},
-    "text": "Registered browsers for this Jellydash installation."
-  },
-  {
-    "key": "settings.devices_account",
-    "params": {},
-    "text": "Browsers registered to your account."
-  },
-  {
-    "key": "settings.devices_error",
-    "params": {},
-    "text": "Could not load notification devices. Try refreshing the page."
-  },
-  {
-    "key": "settings.devices_empty",
-    "params": {},
-    "text": "No notification devices are registered here yet."
-  },
-  {
-    "key": "settings.remove",
-    "params": {},
-    "text": "Remove"
-  },
-  {
-    "key": "settings.reenroll_help",
-    "params": {},
-    "text": "Devices marked Re-enroll were registered before account ownership was available. They stay paused while login is enabled until the same browser enrolls again."
-  },
-  {
-    "key": "settings.unsaved",
-    "params": {},
-    "text": "Unsaved changes"
-  },
-  {
-    "key": "settings.save_changes",
-    "params": {},
-    "text": "Save changes"
-  },
-  {
-    "key": "settings.posters",
-    "params": {},
-    "text": "Saved posters"
-  },
-  {
-    "key": "settings.posters_intro",
-    "params": {},
-    "text": "Keep small Jellyfin posters with History, including custom posters."
-  },
-  {
-    "key": "settings.posters_help",
-    "params": {},
-    "text": "Removing a poster in Jellyfin leaves the saved copy here. Clear a poster when you want Jellydash to stop keeping it."
-  },
-  {
-    "key": "settings.posters_loading",
-    "params": {},
-    "text": "Loading saved posters…"
-  },
-  {
-    "key": "settings.saved_count",
-    "params": {},
-    "text": "Saved"
-  },
-  {
-    "key": "settings.pending",
-    "params": {},
-    "text": "Pending"
-  },
-  {
-    "key": "settings.review",
-    "params": {},
-    "text": "Review"
-  },
-  {
-    "key": "settings.storage",
-    "params": {},
-    "text": "Storage"
-  },
-  {
-    "key": "settings.storage_empty",
-    "params": {},
-    "text": "0 of 0"
-  },
-  {
-    "key": "settings.refresh",
-    "params": {},
-    "text": "Refresh"
-  },
-  {
-    "key": "settings.retry_checks",
-    "params": {},
-    "text": "Retry checks"
-  },
-  {
-    "key": "settings.posters_legacy",
-    "params": {},
-    "text": "Older History does not identify its Jellyfin server. Check it against the current server only if it belongs here."
-  },
-  {
-    "key": "settings.check_history",
-    "params": {},
-    "text": "Check existing History"
-  },
-  {
-    "key": "settings.find_posters",
-    "params": {},
-    "text": "Find missing posters"
-  },
-  {
-    "key": "settings.poster_pages",
-    "params": {},
-    "text": "Saved poster pages"
-  },
-  {
-    "key": "settings.previous",
-    "params": {},
-    "text": "Previous"
-  },
-  {
-    "key": "settings.next",
-    "params": {},
-    "text": "Next"
-  },
-  {
-    "key": "settings.posters_javascript",
-    "params": {},
-    "text": "Enable JavaScript to review saved posters here. Background checks can still run through Jellydash."
-  },
-  {
-    "key": "settings.online_posters",
-    "params": {},
-    "text": "Online poster recovery"
-  },
-  {
-    "key": "settings.online_posters_help",
-    "params": {},
-    "text": "Jellydash recovers posters with a verified TMDB ID automatically. For missing posters without an ID, it searches the saved movie or series title and prepares suggestions for you to review. Title matches need your confirmation. A poster saved in Jellyfin keeps priority. Turning this off stops new online requests. Saved online copies stay available until cleared or expired."
-  },
-  {
-    "key": "settings.online_posters_enable",
-    "params": {},
-    "text": "Enable online poster recovery"
-  },
-  {
-    "key": "settings.online_providers",
-    "params": {},
-    "text": "About online providers"
-  },
-  {
-    "key": "settings.online_search_help",
-    "params": {},
-    "text": "Title searches send saved movie or series names to TMDB through Jellyfin. Native names are supported. If the Jellyfin item is gone, Jellyfin supplies its server defaults for the lookup. Jellydash does not reuse options from the deleted library."
-  },
-  {
-    "key": "settings.online_expiry",
-    "params": {},
-    "text": "Online copies are renewed after 150 days and expire after 180 days if they cannot be renewed. Jellyfin's saved custom posters do not have this limit."
-  },
-  {
-    "key": "settings.tmdb_credits",
-    "params": {},
-    "text": "TMDB credits"
-  },
-  {
-    "key": "settings.tmdb_notice",
-    "params": {},
-    "text": "This application uses TMDB and the TMDB APIs but is not endorsed, certified, or otherwise approved by TMDB."
-  },
-  {
-    "key": "settings.online_loading",
-    "params": {},
-    "text": "Loading online poster status…"
-  },
-  {
-    "key": "settings.poster_matches",
-    "params": {},
-    "text": "Poster matches to review"
-  },
-  {
-    "key": "settings.online_activity",
-    "params": {},
-    "text": "Online poster activity"
-  },
-  {
-    "key": "settings.online_images",
-    "params": {},
-    "text": "Saved online images"
-  },
-  {
-    "key": "settings.online_shared_help",
-    "params": {},
-    "text": "Images can be shared by several linked titles. Clearing an image removes those bytes and pauses external recovery for every linked title. Use the item controls above to change one title only."
-  },
-  {
-    "key": "settings.online_pages",
-    "params": {},
-    "text": "Online poster review pages"
-  },
-  {
-    "key": "settings.online_javascript",
-    "params": {},
-    "text": "Enable JavaScript to review suggestions and manage online poster recovery. Automatic recovery and title lookups can continue through Jellydash's background worker."
-  },
-  {
-    "key": "settings.movie_replacements",
-    "params": {},
-    "text": "Movie replacements"
-  },
-  {
-    "key": "settings.movie_replacements_intro",
-    "params": {},
-    "text": "Keep history and artwork connected when a movie is replaced."
-  },
-  {
-    "key": "settings.movie_replacements_help",
-    "params": {},
-    "text": "Jellydash reconnects movies automatically when their saved identity matches. Older entries may need you to choose the replacement below. Every play stays saved."
-  },
-  {
-    "key": "settings.movie_replacements_loading",
-    "params": {},
-    "text": "Checking movie replacements…"
-  },
-  {
-    "key": "settings.movies_reconnected",
-    "params": {},
-    "text": "Reconnected movies"
-  },
-  {
-    "key": "settings.movies_separate",
-    "params": {},
-    "text": "Kept separate"
-  },
-  {
-    "key": "settings.movie_replacement_pages",
-    "params": {},
-    "text": "Movie replacement pages"
-  },
-  {
-    "key": "settings.movie_replacements_javascript",
-    "params": {},
-    "text": "Enable JavaScript to review movie replacements here. Automatic checks also run through Jellydash's background worker."
-  },
-  {
-    "key": "settings.device_active",
-    "params": {},
-    "text": "Active"
-  },
-  {
-    "key": "settings.device_ineligible",
-    "params": {},
-    "text": "Ineligible"
-  },
-  {
-    "key": "settings.device_reenroll",
-    "params": {},
-    "text": "Re-enroll"
-  },
-  {
-    "key": "settings.current_browser",
-    "params": {},
-    "text": "Current browser"
-  },
-  {
-    "key": "settings.device_added",
-    "params": {
-      "date": "text"
+    {
+        "key": "settings.title",
+        "params": {},
+        "text": "Settings"
     },
-    "text": "Added {date}"
-  },
-  {
-    "key": "settings.device_delivered",
-    "params": {
-      "date": "text"
+    {
+        "key": "settings.subtitle",
+        "params": {},
+        "text": "Choose what Jellydash shows and which activity it records."
     },
-    "text": "Last delivery {date}"
-  },
-  {
-    "key": "settings.device_failures",
-    "params": {
-      "count": "number"
+    {
+        "key": "settings.save",
+        "params": {},
+        "text": "Save settings"
     },
-    "text": "Failed attempts {count}"
-  },
-  {
-    "key": "settings.seerr_changed",
-    "params": {},
-    "text": "Seerr settings changed. Reload Settings and try again."
-  },
-  {
-    "key": "settings.seerr_unavailable",
-    "params": {},
-    "text": "Seerr settings are unavailable. Try again later."
-  },
-  {
-    "key": "settings.seerr_management_invalid",
-    "params": {},
-    "text": "Invalid Seerr management setting."
-  },
-  {
-    "key": "settings.seerr_removal_invalid",
-    "params": {},
-    "text": "Invalid Seerr file removal setting."
-  },
-  {
-    "key": "settings.minimum_viewing_invalid",
-    "params": {},
-    "text": "Minimum viewing time must be a whole number from 0 to 2147483647 seconds."
-  },
-  {
-    "key": "settings.completion_threshold_invalid",
-    "params": {},
-    "text": "Completion threshold must be a whole number from 50 to 100 percent."
-  },
-  {
-    "key": "settings.statistics_range_invalid",
-    "params": {},
-    "text": "Invalid statistics range."
-  },
-  {
-    "key": "settings.browser_device",
-    "params": {},
-    "text": "Browser notification device"
-  },
-  {
-    "key": "settings.help_with_translations",
-    "params": {},
-    "text": "Help with translations",
-    "note": "Settings link for requesting a language, suggesting wording or volunteering to check a translation."
-  },
-  {
-    "key": "settings.language_discussion",
-    "params": {},
-    "text": "Language discussion",
-    "note": "Settings link to the public GitHub discussion for language requests and wording suggestions."
-  },
-  {
-    "key": "settings.jellyfin_title",
-    "params": {},
-    "text": "Jellyfin connection"
-  },
-  {
-    "key": "settings.jellyfin_intro",
-    "params": {},
-    "text": "Connect Jellydash to your Jellyfin server."
-  },
-  {
-    "key": "settings.jellyfin_source_environment",
-    "params": {},
-    "text": "Using environment settings."
-  },
-  {
-    "key": "settings.jellyfin_source_database",
-    "params": {},
-    "text": "Using Jellydash settings."
-  },
-  {
-    "key": "settings.jellyfin_source_unconfigured",
-    "params": {},
-    "text": "Jellyfin is not configured."
-  },
-  {
-    "key": "settings.jellyfin_url",
-    "params": {},
-    "text": "Server URL"
-  },
-  {
-    "key": "settings.jellyfin_url_help",
-    "params": {},
-    "text": "Use an address Jellydash can reach. In Docker, localhost refers to the Jellydash container."
-  },
-  {
-    "key": "settings.jellyfin_api_key",
-    "params": {},
-    "text": "API key"
-  },
-  {
-    "key": "settings.jellyfin_secret_help",
-    "params": {},
-    "text": "Create a key in Jellyfin under Dashboard > API Keys. For a saved connection, leave blank to keep its key. To override environment settings, enter the key again. Saved keys are stored in the Jellydash database."
-  },
-  {
-    "key": "settings.jellyfin_advanced",
-    "params": {},
-    "text": "Advanced"
-  },
-  {
-    "key": "settings.jellyfin_link_url",
-    "params": {},
-    "text": "Browser URL (optional)"
-  },
-  {
-    "key": "settings.jellyfin_link_help",
-    "params": {},
-    "text": "Use a different address for links opened in your browser. Leave blank to use the server URL. Do not add /web."
-  },
-  {
-    "key": "settings.jellyfin_verify_tls",
-    "params": {},
-    "text": "Verify the TLS certificate"
-  },
-  {
-    "key": "settings.jellyfin_testing",
-    "params": {},
-    "text": "Testing connection…"
-  },
-  {
-    "key": "settings.jellyfin_test_ok",
-    "params": {},
-    "text": "Connection successful."
-  },
-  {
-    "key": "settings.jellyfin_saving",
-    "params": {},
-    "text": "Saving…"
-  },
-  {
-    "key": "settings.jellyfin_saved",
-    "params": {},
-    "text": "Jellyfin connection saved."
-  },
-  {
-    "key": "settings.jellyfin_restored",
-    "params": {},
-    "text": "Environment settings restored."
-  },
-  {
-    "key": "settings.jellyfin_error",
-    "params": {},
-    "text": "Could not complete the request. Try again."
-  },
-  {
-    "key": "settings.jellyfin_test",
-    "params": {},
-    "text": "Test connection"
-  },
-  {
-    "key": "settings.jellyfin_save",
-    "params": {},
-    "text": "Save connection"
-  },
-  {
-    "key": "settings.jellyfin_restore",
-    "params": {},
-    "text": "Use environment settings"
-  },
-  {
-    "key": "settings.jellyfin_api_permission",
-    "params": {},
-    "text": "You cannot manage the Jellyfin connection."
-  },
-  {
-    "key": "settings.jellyfin_api_method",
-    "params": {},
-    "text": "Method not allowed."
-  },
-  {
-    "key": "settings.jellyfin_api_csrf",
-    "params": {},
-    "text": "Your session token expired. Refresh the page and try again."
-  },
-  {
-    "key": "settings.jellyfin_api_request",
-    "params": {},
-    "text": "Invalid connection request."
-  },
-  {
-    "key": "settings.jellyfin_api_no_environment",
-    "params": {},
-    "text": "No usable environment connection is available."
-  },
-  {
-    "key": "settings.jellyfin_api_invalid_endpoint",
-    "params": {},
-    "text": "Enter a valid server URL without credentials, query, or fragment."
-  },
-  {
-    "key": "settings.jellyfin_api_invalid_link_url",
-    "params": {},
-    "text": "Enter a valid browser URL without credentials, query, or fragment."
-  },
-  {
-    "key": "settings.jellyfin_api_invalid_api_key",
-    "params": {},
-    "text": "Enter a valid API key."
-  },
-  {
-    "key": "settings.jellyfin_api_api_key_required",
-    "params": {},
-    "text": "Enter the API key for this connection."
-  },
-  {
-    "key": "settings.jellyfin_api_authentication_failed",
-    "params": {},
-    "text": "Jellyfin rejected the API key or its permissions."
-  },
-  {
-    "key": "settings.jellyfin_api_invalid_server_identity",
-    "params": {},
-    "text": "Jellyfin returned an invalid server identity."
-  },
-  {
-    "key": "settings.jellyfin_api_connection_failed",
-    "params": {},
-    "text": "Could not connect to Jellyfin. Check the address and try again."
-  },
-  {
-    "key": "settings.jellyfin_api_different_server",
-    "params": {},
-    "text": "This is a different Jellyfin server. Existing history cannot be assigned to it."
-  },
-  {
-    "key": "settings.jellyfin_api_history_identity_unavailable",
-    "params": {},
-    "text": "Could not verify which server owns the existing history. Check the current connection and try again."
-  },
-  {
-    "key": "settings.jellyfin_api_history_busy",
-    "params": {},
-    "text": "History is busy. Try again shortly."
-  },
-  {
-    "key": "settings.jellyfin_api_storage_failed",
-    "params": {},
-    "text": "Could not save the connection. Check the database."
-  },
-  {
-    "key": "settings.jellyfin_api_stale_connection",
-    "params": {},
-    "text": "The connection changed in another session. Refresh and try again."
-  },
-  {
-    "key": "settings.jellyfin_api_general",
-    "params": {},
-    "text": "Could not complete the request. Try again."
-  },
-  {
-    "key": "settings.jellyfin_api_access_changed",
-    "params": {},
-    "text": "Your access changed. Refresh the page before saving."
-  },
-  {
-    "key": "settings.jellyfin_api_environment_unavailable",
-    "params": {},
-    "text": "No usable environment connection is available."
-  },
-  {
-    "key": "settings.servers_title",
-    "params": {},
-    "text": "Jellyfin servers"
-  },
-  {
-    "key": "settings.servers_intro",
-    "params": {},
-    "text": "Manage the Jellyfin servers connected to this dashboard."
-  },
-  {
-    "key": "settings.server_enabled",
-    "params": {},
-    "text": "Enabled"
-  },
-  {
-    "key": "settings.server_disabled",
-    "params": {},
-    "text": "Disabled"
-  },
-  {
-    "key": "settings.server_edit",
-    "params": {},
-    "text": "Edit"
-  },
-  {
-    "key": "settings.server_add",
-    "params": {},
-    "text": "Add server"
-  },
-  {
-    "key": "settings.server_audience",
-    "params": {},
-    "text": "Everyone who can view this dashboard can see activity from connected servers."
-  },
-  {
-    "key": "settings.server_name",
-    "params": {},
-    "text": "Server name"
-  },
-  {
-    "key": "settings.server_name_help",
-    "params": {},
-    "text": "You can change this name after testing the connection."
-  },
-  {
-    "key": "settings.server_key_help",
-    "params": {},
-    "text": "Create an API key in Jellyfin under Dashboard > API Keys. Saved keys are stored in the Jellydash database."
-  },
-  {
-    "key": "settings.server_select",
-    "params": {},
-    "text": "Server"
-  },
-  {
-    "key": "settings.server_all",
-    "params": {},
-    "text": "All servers"
-  },
-  {
-    "key": "settings.server_loading",
-    "params": {},
-    "text": "Loading servers…"
-  },
-  {
-    "key": "settings.server_empty",
-    "params": {},
-    "text": "No additional servers have been added."
-  },
-  {
-    "key": "settings.server_load_error",
-    "params": {},
-    "text": "Could not load servers. Try again."
-  },
-  {
-    "key": "settings.server_disable",
-    "params": {},
-    "text": "Disable"
-  },
-  {
-    "key": "settings.server_disable_confirm",
-    "params": {},
-    "text": "Disable this server? Collection stops, but its history stays saved."
-  },
-  {
-    "key": "settings.server_edit_title",
-    "params": {},
-    "text": "Edit server"
-  },
-  {
-    "key": "settings.server_cancel",
-    "params": {},
-    "text": "Cancel"
-  },
-  {
-    "key": "settings.jellyfin_api_invalid_name",
-    "params": {},
-    "text": "Enter a server name of up to 80 characters."
-  },
-  {
-    "key": "settings.jellyfin_api_unknown_server",
-    "params": {},
-    "text": "This server no longer exists. Refresh and try again."
-  },
-  {
-    "key": "settings.jellyfin_api_primary_identity_unavailable",
-    "params": {},
-    "text": "Could not verify the primary Jellyfin server. Check its connection and try again."
-  },
-  {
-    "key": "settings.jellyfin_api_duplicate_server",
-    "params": {},
-    "text": "This Jellyfin server is already connected."
-  },
-  {
-    "key": "settings.server_key_edit_help",
-    "params": {},
-    "text": "Leave blank to keep the saved key. Enter it again if you change the server URL or turn off TLS verification."
-  },
-  {
-    "key": "settings.server_reported_name",
-    "params": {},
-    "text": "Jellyfin server"
-  },
-  {
-    "key": "settings.section_connections",
-    "note": "Settings navigation tab for Jellyfin servers, Downloads, and Seerr integrations",
-    "params": {},
-    "text": "Connections"
-  },
-  {
-    "key": "settings.section_tracking",
-    "note": "Settings navigation tab for short play threshold and user/library exclusions",
-    "params": {},
-    "text": "Tracking & Exclusions"
-  },
-  {
-    "key": "settings.section_data",
-    "note": "Settings navigation tab for history import, saved posters, and movie replacement recovery",
-    "params": {},
-    "text": "Data & Media"
-  },
-  {
-    "key": "settings.section_system",
-    "note": "Settings navigation tab for background worker health and diagnostics",
-    "params": {},
-    "text": "System"
-  },
-  {
-    "key": "settings.exclusions_server_scope",
-    "note": "Accessible label for the server switcher above the Exclusions form when multiple Jellyfin servers are connected",
-    "params": {},
-    "text": "Choose a server"
-  },
-  {
-    "key": "settings.short_plays_help",
-    "note": "Subtitle on the Short plays card in Tracking & Exclusions clarifying it applies globally across all servers",
-    "params": {},
-    "text": "Applies to History, Statistics, and Monthly Recap across all connected servers."
-  },
-  {
-    "key": "settings.seerr_intro",
-    "note": "Subtitle on the Seerr settings card in Connections",
-    "params": {},
-    "text": "Request management and optional file removal for Seerr."
-  },
-  {
-    "key": "settings.jellyfin_badge_environment",
-    "note": "Compact status pill on the Jellyfin connection card when credentials come from environment variables",
-    "params": {},
-    "text": "From .env"
-  },
-  {
-    "key": "settings.jellyfin_badge_database",
-    "note": "Compact status pill on the Jellyfin connection card when credentials are saved in the database",
-    "params": {},
-    "text": "Saved in database"
-  },
-  {
-    "key": "settings.jellyfin_badge_unconfigured",
-    "note": "Compact status pill on the Jellyfin connection card when no Jellyfin server is configured yet",
-    "params": {},
-    "text": "Not connected"
-  }
+    {
+        "key": "settings.saved",
+        "params": {},
+        "text": "Settings saved."
+    },
+    {
+        "key": "settings.downloads",
+        "params": {},
+        "text": "Downloads"
+    },
+    {
+        "key": "settings.downloads_intro",
+        "params": {},
+        "text": "Your download clients, together in Jellydash."
+    },
+    {
+        "key": "settings.downloads_enable",
+        "params": {},
+        "text": "Enable Downloads"
+    },
+    {
+        "key": "settings.downloads_help",
+        "params": {},
+        "text": "Show Downloads and collect updates from your clients. Turning this off keeps your saved clients and recent activity."
+    },
+    {
+        "key": "settings.supported_clients",
+        "params": {},
+        "text": "Supported download clients"
+    },
+    {
+        "key": "settings.manage_clients",
+        "params": {},
+        "text": "Manage clients"
+    },
+    {
+        "key": "settings.view_downloads",
+        "params": {},
+        "text": "View downloads"
+    },
+    {
+        "key": "settings.general",
+        "params": {},
+        "text": "General"
+    },
+    {
+        "key": "settings.branding",
+        "params": {},
+        "text": "Branding and dashboard display"
+    },
+    {
+        "key": "settings.server_label",
+        "params": {},
+        "text": "Server label"
+    },
+    {
+        "key": "settings.server_example",
+        "params": {},
+        "text": "e.g. media.example.com"
+    },
+    {
+        "key": "settings.server_label_help",
+        "params": {},
+        "text": "Shown under the Jellydash brand. Leave empty to hide."
+    },
+    {
+        "key": "settings.show_server_stats",
+        "params": {},
+        "text": "Show server statistics"
+    },
+    {
+        "key": "settings.show_server_stats_help",
+        "params": {},
+        "text": "Displays CPU and RAM usage in the sidebar."
+    },
+    {
+        "key": "settings.show_recent",
+        "params": {},
+        "text": "Show recently added media"
+    },
+    {
+        "key": "settings.show_recent_help",
+        "params": {},
+        "text": "Displays new movies and shows on the Now Playing page."
+    },
+    {
+        "key": "settings.seerr_manage_auth",
+        "params": {},
+        "text": "Allow owners and admins to manage requests"
+    },
+    {
+        "key": "settings.seerr_manage_open",
+        "params": {},
+        "text": "Allow management on this open dashboard"
+    },
+    {
+        "key": "settings.seerr_load_unavailable",
+        "params": {},
+        "text": "Seerr settings are unavailable. Reload this page to try again."
+    },
+    {
+        "key": "settings.seerr_view_only",
+        "params": {},
+        "text": "Turn this off to keep requests view-only for everyone."
+    },
+    {
+        "key": "settings.seerr_open_help",
+        "params": {},
+        "text": "Anyone with access to this dashboard can manage requests when this is enabled."
+    },
+    {
+        "key": "settings.seerr_files",
+        "params": {},
+        "text": "Allow library file removal"
+    },
+    {
+        "key": "settings.seerr_files_auth",
+        "params": {},
+        "text": "Owners and admins can remove library files while request management is enabled."
+    },
+    {
+        "key": "settings.seerr_files_open",
+        "params": {},
+        "text": "Anyone who can reach this open dashboard can remove library files while request management is enabled."
+    },
+    {
+        "key": "settings.seerr_files_scope",
+        "params": {},
+        "text": "Removal applies to the whole movie or series edition."
+    },
+    {
+        "key": "settings.exclusions",
+        "params": {},
+        "text": "Exclusions"
+    },
+    {
+        "key": "settings.exclusions_help",
+        "params": {},
+        "text": "Choose which users and libraries to exclude from activity views and alerts."
+    },
+    {
+        "key": "settings.monitoring",
+        "params": {},
+        "text": "Monitoring"
+    },
+    {
+        "key": "settings.monitoring_help",
+        "params": {},
+        "text": "Excluded users are hidden from Now Playing, History, Statistics, and history exports."
+    },
+    {
+        "key": "settings.additional_excluded_users",
+        "params": {},
+        "text": "Additional excluded users (comma-separated)"
+    },
+    {
+        "key": "settings.optional",
+        "params": {},
+        "text": "Optional"
+    },
+    {
+        "key": "settings.excluded_users",
+        "params": {},
+        "text": "Users to exclude (comma-separated)"
+    },
+    {
+        "key": "settings.private_profile_example",
+        "params": {},
+        "text": "e.g. a private profile"
+    },
+    {
+        "key": "settings.monitoring_warning",
+        "params": {},
+        "text": "Earlier activity stays saved and will reappear when you remove the exclusion. Activity skipped while the user was excluded cannot be recovered. Names must match exactly, but case does not matter."
+    },
+    {
+        "key": "settings.short_plays",
+        "params": {},
+        "text": "Short plays"
+    },
+    {
+        "key": "settings.minimum_viewing",
+        "params": {},
+        "text": "Minimum viewing time (seconds)"
+    },
+    {
+        "key": "settings.minimum_viewing_help",
+        "params": {},
+        "text": "Hide shorter plays from History, statistics, library activity, and history exports. Set to 0 to show all plays, or try 60 or 120 seconds to hide brief checks. This applies to all media, including music."
+    },
+    {
+        "key": "settings.minimum_viewing_detail",
+        "params": {},
+        "text": "Plays stay saved and reappear when you lower this value. The cutoff uses sampled viewing time, excluding pauses and skipped portions. Older plays without measured viewing time remain visible. Live sessions and playback alerts are unaffected."
+    },
+    {
+        "key": "settings.completion_threshold",
+        "params": {},
+        "text": "Completion threshold (%)"
+    },
+    {
+        "key": "settings.completion_threshold_help",
+        "params": {},
+        "text": "Mark a play complete once playback reaches this percentage of the runtime (50 to 100%, default 90% to match Jellyfin)."
+    },
+    {
+        "key": "settings.notifications",
+        "params": {},
+        "text": "Notifications"
+    },
+    {
+        "key": "settings.ignored_users_help",
+        "params": {},
+        "text": "Users: Selected users never trigger playback alerts. Their activity is still recorded unless they are also excluded from monitoring."
+    },
+    {
+        "key": "settings.additional_ignored_users",
+        "params": {},
+        "text": "Additional ignored users (comma-separated)"
+    },
+    {
+        "key": "settings.users_history_help",
+        "params": {},
+        "text": "Users appear here once they show up in play history. Typically you exclude yourself."
+    },
+    {
+        "key": "settings.ignored_users",
+        "params": {},
+        "text": "Users to ignore (comma-separated)"
+    },
+    {
+        "key": "settings.own_user_example",
+        "params": {},
+        "text": "e.g. your own username"
+    },
+    {
+        "key": "settings.ignored_libraries_help",
+        "params": {},
+        "text": "Libraries: Selected libraries never trigger playback alerts. Plays remain in History and Statistics."
+    },
+    {
+        "key": "settings.additional_ignored_libraries",
+        "params": {},
+        "text": "Additional ignored libraries (comma-separated)"
+    },
+    {
+        "key": "settings.missing_libraries_quotes",
+        "params": {},
+        "text": "For libraries Jellyfin didn't report just now. Put names containing commas in double quotes."
+    },
+    {
+        "key": "settings.ignored_libraries",
+        "params": {},
+        "text": "Libraries to ignore (comma-separated)"
+    },
+    {
+        "key": "settings.music_example",
+        "params": {},
+        "text": "e.g. Music"
+    },
+    {
+        "key": "settings.libraries_manual_quotes",
+        "params": {},
+        "text": "Jellyfin didn't report its libraries. Enter names manually. Put names containing commas in double quotes."
+    },
+    {
+        "key": "settings.statistics",
+        "params": {},
+        "text": "Statistics"
+    },
+    {
+        "key": "settings.trending_excluded",
+        "params": {},
+        "text": "Selected libraries are hidden from Trending and Most Watched."
+    },
+    {
+        "key": "settings.additional_excluded_libraries",
+        "params": {},
+        "text": "Additional excluded libraries (comma-separated)"
+    },
+    {
+        "key": "settings.missing_libraries",
+        "params": {},
+        "text": "For libraries Jellyfin didn't report just now."
+    },
+    {
+        "key": "settings.excluded_libraries",
+        "params": {},
+        "text": "Libraries to exclude (comma-separated)"
+    },
+    {
+        "key": "settings.home_videos_example",
+        "params": {},
+        "text": "e.g. Home Videos"
+    },
+    {
+        "key": "settings.libraries_manual",
+        "params": {},
+        "text": "Jellyfin didn't report its libraries. Enter names manually."
+    },
+    {
+        "key": "settings.readonly",
+        "params": {},
+        "text": "Read-only settings"
+    },
+    {
+        "key": "settings.readonly_help",
+        "params": {},
+        "text": "An owner or administrator manages global dashboard settings and imports."
+    },
+    {
+        "key": "settings.system_status",
+        "params": {},
+        "text": "System status"
+    },
+    {
+        "key": "settings.checking_status",
+        "params": {},
+        "text": "Checking system status..."
+    },
+    {
+        "key": "settings.copy_diagnostics",
+        "params": {},
+        "text": "Copy diagnostics"
+    },
+    {
+        "key": "settings.checking",
+        "params": {},
+        "text": "Checking"
+    },
+    {
+        "key": "settings.loading_checks",
+        "params": {},
+        "text": "Loading checks"
+    },
+    {
+        "key": "settings.please_wait",
+        "params": {},
+        "text": "Please wait."
+    },
+    {
+        "key": "settings.manual_diagnostics",
+        "params": {},
+        "text": "Copy the diagnostics below manually:"
+    },
+    {
+        "key": "settings.devices",
+        "params": {},
+        "text": "Notification devices"
+    },
+    {
+        "key": "settings.devices_all",
+        "params": {},
+        "text": "Registered browsers for this Jellydash installation."
+    },
+    {
+        "key": "settings.devices_account",
+        "params": {},
+        "text": "Browsers registered to your account."
+    },
+    {
+        "key": "settings.devices_error",
+        "params": {},
+        "text": "Could not load notification devices. Try refreshing the page."
+    },
+    {
+        "key": "settings.devices_empty",
+        "params": {},
+        "text": "No notification devices are registered here yet."
+    },
+    {
+        "key": "settings.remove",
+        "params": {},
+        "text": "Remove"
+    },
+    {
+        "key": "settings.reenroll_help",
+        "params": {},
+        "text": "Devices marked Re-enroll were registered before account ownership was available. They stay paused while login is enabled until the same browser enrolls again."
+    },
+    {
+        "key": "settings.unsaved",
+        "params": {},
+        "text": "Unsaved changes"
+    },
+    {
+        "key": "settings.save_changes",
+        "params": {},
+        "text": "Save changes"
+    },
+    {
+        "key": "settings.posters",
+        "params": {},
+        "text": "Saved posters"
+    },
+    {
+        "key": "settings.posters_intro",
+        "params": {},
+        "text": "Keep small Jellyfin posters with History, including custom posters."
+    },
+    {
+        "key": "settings.posters_help",
+        "params": {},
+        "text": "Removing a poster in Jellyfin leaves the saved copy here. Clear a poster when you want Jellydash to stop keeping it."
+    },
+    {
+        "key": "settings.posters_loading",
+        "params": {},
+        "text": "Loading saved posters…"
+    },
+    {
+        "key": "settings.saved_count",
+        "params": {},
+        "text": "Saved"
+    },
+    {
+        "key": "settings.pending",
+        "params": {},
+        "text": "Pending"
+    },
+    {
+        "key": "settings.review",
+        "params": {},
+        "text": "Review"
+    },
+    {
+        "key": "settings.storage",
+        "params": {},
+        "text": "Storage"
+    },
+    {
+        "key": "settings.storage_empty",
+        "params": {},
+        "text": "0 of 0"
+    },
+    {
+        "key": "settings.refresh",
+        "params": {},
+        "text": "Refresh"
+    },
+    {
+        "key": "settings.retry_checks",
+        "params": {},
+        "text": "Retry checks"
+    },
+    {
+        "key": "settings.posters_legacy",
+        "params": {},
+        "text": "Older History does not identify its Jellyfin server. Check it against the current server only if it belongs here."
+    },
+    {
+        "key": "settings.check_history",
+        "params": {},
+        "text": "Check existing History"
+    },
+    {
+        "key": "settings.find_posters",
+        "params": {},
+        "text": "Find missing posters"
+    },
+    {
+        "key": "settings.poster_pages",
+        "params": {},
+        "text": "Saved poster pages"
+    },
+    {
+        "key": "settings.previous",
+        "params": {},
+        "text": "Previous"
+    },
+    {
+        "key": "settings.next",
+        "params": {},
+        "text": "Next"
+    },
+    {
+        "key": "settings.posters_javascript",
+        "params": {},
+        "text": "Enable JavaScript to review saved posters here. Background checks can still run through Jellydash."
+    },
+    {
+        "key": "settings.online_posters",
+        "params": {},
+        "text": "Online poster recovery"
+    },
+    {
+        "key": "settings.online_posters_help",
+        "params": {},
+        "text": "Jellydash recovers posters with a verified TMDB ID automatically. For missing posters without an ID, it searches the saved movie or series title and prepares suggestions for you to review. Title matches need your confirmation. A poster saved in Jellyfin keeps priority. Turning this off stops new online requests. Saved online copies stay available until cleared or expired."
+    },
+    {
+        "key": "settings.online_posters_enable",
+        "params": {},
+        "text": "Enable online poster recovery"
+    },
+    {
+        "key": "settings.online_providers",
+        "params": {},
+        "text": "About online providers"
+    },
+    {
+        "key": "settings.online_search_help",
+        "params": {},
+        "text": "Title searches send saved movie or series names to TMDB through Jellyfin. Native names are supported. If the Jellyfin item is gone, Jellyfin supplies its server defaults for the lookup. Jellydash does not reuse options from the deleted library."
+    },
+    {
+        "key": "settings.online_expiry",
+        "params": {},
+        "text": "Online copies are renewed after 150 days and expire after 180 days if they cannot be renewed. Jellyfin's saved custom posters do not have this limit."
+    },
+    {
+        "key": "settings.tmdb_credits",
+        "params": {},
+        "text": "TMDB credits"
+    },
+    {
+        "key": "settings.tmdb_notice",
+        "params": {},
+        "text": "This application uses TMDB and the TMDB APIs but is not endorsed, certified, or otherwise approved by TMDB."
+    },
+    {
+        "key": "settings.online_loading",
+        "params": {},
+        "text": "Loading online poster status…"
+    },
+    {
+        "key": "settings.poster_matches",
+        "params": {},
+        "text": "Poster matches to review"
+    },
+    {
+        "key": "settings.online_activity",
+        "params": {},
+        "text": "Online poster activity"
+    },
+    {
+        "key": "settings.online_images",
+        "params": {},
+        "text": "Saved online images"
+    },
+    {
+        "key": "settings.online_shared_help",
+        "params": {},
+        "text": "Images can be shared by several linked titles. Clearing an image removes those bytes and pauses external recovery for every linked title. Use the item controls above to change one title only."
+    },
+    {
+        "key": "settings.online_pages",
+        "params": {},
+        "text": "Online poster review pages"
+    },
+    {
+        "key": "settings.online_javascript",
+        "params": {},
+        "text": "Enable JavaScript to review suggestions and manage online poster recovery. Automatic recovery and title lookups can continue through Jellydash's background worker."
+    },
+    {
+        "key": "settings.movie_replacements",
+        "params": {},
+        "text": "Movie replacements"
+    },
+    {
+        "key": "settings.movie_replacements_intro",
+        "params": {},
+        "text": "Keep history and artwork connected when a movie is replaced."
+    },
+    {
+        "key": "settings.movie_replacements_help",
+        "params": {},
+        "text": "Jellydash reconnects movies automatically when their saved identity matches. Older entries may need you to choose the replacement below. Every play stays saved."
+    },
+    {
+        "key": "settings.movie_replacements_loading",
+        "params": {},
+        "text": "Checking movie replacements…"
+    },
+    {
+        "key": "settings.movies_reconnected",
+        "params": {},
+        "text": "Reconnected movies"
+    },
+    {
+        "key": "settings.movies_separate",
+        "params": {},
+        "text": "Kept separate"
+    },
+    {
+        "key": "settings.movie_replacement_pages",
+        "params": {},
+        "text": "Movie replacement pages"
+    },
+    {
+        "key": "settings.movie_replacements_javascript",
+        "params": {},
+        "text": "Enable JavaScript to review movie replacements here. Automatic checks also run through Jellydash's background worker."
+    },
+    {
+        "key": "settings.device_active",
+        "params": {},
+        "text": "Active"
+    },
+    {
+        "key": "settings.device_ineligible",
+        "params": {},
+        "text": "Ineligible"
+    },
+    {
+        "key": "settings.device_reenroll",
+        "params": {},
+        "text": "Re-enroll"
+    },
+    {
+        "key": "settings.current_browser",
+        "params": {},
+        "text": "Current browser"
+    },
+    {
+        "key": "settings.device_added",
+        "params": {
+            "date": "text"
+        },
+        "text": "Added {date}"
+    },
+    {
+        "key": "settings.device_delivered",
+        "params": {
+            "date": "text"
+        },
+        "text": "Last delivery {date}"
+    },
+    {
+        "key": "settings.device_failures",
+        "params": {
+            "count": "number"
+        },
+        "text": "Failed attempts {count}"
+    },
+    {
+        "key": "settings.seerr_changed",
+        "params": {},
+        "text": "Seerr settings changed. Reload Settings and try again."
+    },
+    {
+        "key": "settings.seerr_unavailable",
+        "params": {},
+        "text": "Seerr settings are unavailable. Try again later."
+    },
+    {
+        "key": "settings.seerr_management_invalid",
+        "params": {},
+        "text": "Invalid Seerr management setting."
+    },
+    {
+        "key": "settings.seerr_removal_invalid",
+        "params": {},
+        "text": "Invalid Seerr file removal setting."
+    },
+    {
+        "key": "settings.minimum_viewing_invalid",
+        "params": {},
+        "text": "Minimum viewing time must be a whole number from 0 to 2147483647 seconds."
+    },
+    {
+        "key": "settings.completion_threshold_invalid",
+        "params": {},
+        "text": "Completion threshold must be a whole number from 50 to 100 percent."
+    },
+    {
+        "key": "settings.statistics_range_invalid",
+        "params": {},
+        "text": "Invalid statistics range."
+    },
+    {
+        "key": "settings.browser_device",
+        "params": {},
+        "text": "Browser notification device"
+    },
+    {
+        "key": "settings.help_with_translations",
+        "params": {},
+        "text": "Help with translations",
+        "note": "Settings link for requesting a language, suggesting wording or volunteering to check a translation."
+    },
+    {
+        "key": "settings.language_discussion",
+        "params": {},
+        "text": "Language discussion",
+        "note": "Settings link to the public GitHub discussion for language requests and wording suggestions."
+    },
+    {
+        "key": "settings.jellyfin_title",
+        "params": {},
+        "text": "Jellyfin connection"
+    },
+    {
+        "key": "settings.jellyfin_intro",
+        "params": {},
+        "text": "Connect Jellydash to your Jellyfin server."
+    },
+    {
+        "key": "settings.jellyfin_source_environment",
+        "params": {},
+        "text": "Using environment settings."
+    },
+    {
+        "key": "settings.jellyfin_source_database",
+        "params": {},
+        "text": "Using Jellydash settings."
+    },
+    {
+        "key": "settings.jellyfin_source_unconfigured",
+        "params": {},
+        "text": "Jellyfin is not configured."
+    },
+    {
+        "key": "settings.jellyfin_url",
+        "params": {},
+        "text": "Server URL"
+    },
+    {
+        "key": "settings.jellyfin_url_help",
+        "params": {},
+        "text": "Use an address Jellydash can reach. In Docker, localhost refers to the Jellydash container."
+    },
+    {
+        "key": "settings.jellyfin_api_key",
+        "params": {},
+        "text": "API key"
+    },
+    {
+        "key": "settings.jellyfin_secret_help",
+        "params": {},
+        "text": "Create a key in Jellyfin under Dashboard > API Keys. For a saved connection, leave blank to keep its key. To override environment settings, enter the key again. Saved keys are stored in the Jellydash database."
+    },
+    {
+        "key": "settings.jellyfin_advanced",
+        "params": {},
+        "text": "Advanced"
+    },
+    {
+        "key": "settings.jellyfin_link_url",
+        "params": {},
+        "text": "Browser URL (optional)"
+    },
+    {
+        "key": "settings.jellyfin_link_help",
+        "params": {},
+        "text": "Use a different address for links opened in your browser. Leave blank to use the server URL. Do not add /web."
+    },
+    {
+        "key": "settings.jellyfin_verify_tls",
+        "params": {},
+        "text": "Verify the TLS certificate"
+    },
+    {
+        "key": "settings.jellyfin_testing",
+        "params": {},
+        "text": "Testing connection…"
+    },
+    {
+        "key": "settings.jellyfin_test_ok",
+        "params": {},
+        "text": "Connection successful."
+    },
+    {
+        "key": "settings.jellyfin_saving",
+        "params": {},
+        "text": "Saving…"
+    },
+    {
+        "key": "settings.jellyfin_saved",
+        "params": {},
+        "text": "Jellyfin connection saved."
+    },
+    {
+        "key": "settings.jellyfin_restored",
+        "params": {},
+        "text": "Environment settings restored."
+    },
+    {
+        "key": "settings.jellyfin_error",
+        "params": {},
+        "text": "Could not complete the request. Try again."
+    },
+    {
+        "key": "settings.jellyfin_test",
+        "params": {},
+        "text": "Test connection"
+    },
+    {
+        "key": "settings.jellyfin_save",
+        "params": {},
+        "text": "Save connection"
+    },
+    {
+        "key": "settings.jellyfin_restore",
+        "params": {},
+        "text": "Use environment settings"
+    },
+    {
+        "key": "settings.jellyfin_api_permission",
+        "params": {},
+        "text": "You cannot manage the Jellyfin connection."
+    },
+    {
+        "key": "settings.jellyfin_api_method",
+        "params": {},
+        "text": "Method not allowed."
+    },
+    {
+        "key": "settings.jellyfin_api_csrf",
+        "params": {},
+        "text": "Your session token expired. Refresh the page and try again."
+    },
+    {
+        "key": "settings.jellyfin_api_request",
+        "params": {},
+        "text": "Invalid connection request."
+    },
+    {
+        "key": "settings.jellyfin_api_no_environment",
+        "params": {},
+        "text": "No usable environment connection is available."
+    },
+    {
+        "key": "settings.jellyfin_api_invalid_endpoint",
+        "params": {},
+        "text": "Enter a valid server URL without credentials, query, or fragment."
+    },
+    {
+        "key": "settings.jellyfin_api_invalid_link_url",
+        "params": {},
+        "text": "Enter a valid browser URL without credentials, query, or fragment."
+    },
+    {
+        "key": "settings.jellyfin_api_invalid_api_key",
+        "params": {},
+        "text": "Enter a valid API key."
+    },
+    {
+        "key": "settings.jellyfin_api_api_key_required",
+        "params": {},
+        "text": "Enter the API key for this connection."
+    },
+    {
+        "key": "settings.jellyfin_api_authentication_failed",
+        "params": {},
+        "text": "Jellyfin rejected the API key or its permissions."
+    },
+    {
+        "key": "settings.jellyfin_api_invalid_server_identity",
+        "params": {},
+        "text": "Jellyfin returned an invalid server identity."
+    },
+    {
+        "key": "settings.jellyfin_api_connection_failed",
+        "params": {},
+        "text": "Could not connect to Jellyfin. Check the address and try again."
+    },
+    {
+        "key": "settings.jellyfin_api_different_server",
+        "params": {},
+        "text": "This is a different Jellyfin server. Existing history cannot be assigned to it."
+    },
+    {
+        "key": "settings.jellyfin_api_history_identity_unavailable",
+        "params": {},
+        "text": "Could not verify which server owns the existing history. Check the current connection and try again."
+    },
+    {
+        "key": "settings.jellyfin_api_history_busy",
+        "params": {},
+        "text": "History is busy. Try again shortly."
+    },
+    {
+        "key": "settings.jellyfin_api_storage_failed",
+        "params": {},
+        "text": "Could not save the connection. Check the database."
+    },
+    {
+        "key": "settings.jellyfin_api_stale_connection",
+        "params": {},
+        "text": "The connection changed in another session. Refresh and try again."
+    },
+    {
+        "key": "settings.jellyfin_api_general",
+        "params": {},
+        "text": "Could not complete the request. Try again."
+    },
+    {
+        "key": "settings.jellyfin_api_access_changed",
+        "params": {},
+        "text": "Your access changed. Refresh the page before saving."
+    },
+    {
+        "key": "settings.jellyfin_api_environment_unavailable",
+        "params": {},
+        "text": "No usable environment connection is available."
+    },
+    {
+        "key": "settings.servers_title",
+        "params": {},
+        "text": "Jellyfin servers"
+    },
+    {
+        "key": "settings.servers_intro",
+        "params": {},
+        "text": "Manage the Jellyfin servers connected to this dashboard."
+    },
+    {
+        "key": "settings.server_enabled",
+        "params": {},
+        "text": "Enabled"
+    },
+    {
+        "key": "settings.server_disabled",
+        "params": {},
+        "text": "Disabled"
+    },
+    {
+        "key": "settings.server_edit",
+        "params": {},
+        "text": "Edit"
+    },
+    {
+        "key": "settings.server_add",
+        "params": {},
+        "text": "Add server"
+    },
+    {
+        "key": "settings.server_audience",
+        "params": {},
+        "text": "Everyone who can view this dashboard can see activity from connected servers."
+    },
+    {
+        "key": "settings.server_name",
+        "params": {},
+        "text": "Server name"
+    },
+    {
+        "key": "settings.server_name_help",
+        "params": {},
+        "text": "You can change this name after testing the connection."
+    },
+    {
+        "key": "settings.server_key_help",
+        "params": {},
+        "text": "Create an API key in Jellyfin under Dashboard > API Keys. Saved keys are stored in the Jellydash database."
+    },
+    {
+        "key": "settings.server_select",
+        "params": {},
+        "text": "Server"
+    },
+    {
+        "key": "settings.server_all",
+        "params": {},
+        "text": "All servers"
+    },
+    {
+        "key": "settings.server_loading",
+        "params": {},
+        "text": "Loading servers…"
+    },
+    {
+        "key": "settings.server_empty",
+        "params": {},
+        "text": "No additional servers have been added."
+    },
+    {
+        "key": "settings.server_load_error",
+        "params": {},
+        "text": "Could not load servers. Try again."
+    },
+    {
+        "key": "settings.server_disable",
+        "params": {},
+        "text": "Disable"
+    },
+    {
+        "key": "settings.server_disable_confirm",
+        "params": {},
+        "text": "Disable this server? Collection stops, but its history stays saved."
+    },
+    {
+        "key": "settings.server_edit_title",
+        "params": {},
+        "text": "Edit server"
+    },
+    {
+        "key": "settings.server_cancel",
+        "params": {},
+        "text": "Cancel"
+    },
+    {
+        "key": "settings.jellyfin_api_invalid_name",
+        "params": {},
+        "text": "Enter a server name of up to 80 characters."
+    },
+    {
+        "key": "settings.jellyfin_api_unknown_server",
+        "params": {},
+        "text": "This server no longer exists. Refresh and try again."
+    },
+    {
+        "key": "settings.jellyfin_api_primary_identity_unavailable",
+        "params": {},
+        "text": "Could not verify the primary Jellyfin server. Check its connection and try again."
+    },
+    {
+        "key": "settings.jellyfin_api_duplicate_server",
+        "params": {},
+        "text": "This Jellyfin server is already connected."
+    },
+    {
+        "key": "settings.server_key_edit_help",
+        "params": {},
+        "text": "Leave blank to keep the saved key. Enter it again if you change the server URL or turn off TLS verification."
+    },
+    {
+        "key": "settings.server_reported_name",
+        "params": {},
+        "text": "Jellyfin server"
+    },
+    {
+        "key": "settings.section_connections",
+        "note": "Settings navigation tab for Jellyfin servers, Downloads, and Seerr integrations",
+        "params": {},
+        "text": "Connections"
+    },
+    {
+        "key": "settings.section_tracking",
+        "note": "Settings navigation tab for short play threshold and user/library exclusions",
+        "params": {},
+        "text": "Tracking & Exclusions"
+    },
+    {
+        "key": "settings.section_data",
+        "note": "Settings navigation tab for history import, saved posters, and movie replacement recovery",
+        "params": {},
+        "text": "Data & Media"
+    },
+    {
+        "key": "settings.section_system",
+        "note": "Settings navigation tab for background worker health and diagnostics",
+        "params": {},
+        "text": "System"
+    },
+    {
+        "key": "settings.exclusions_server_scope",
+        "note": "Accessible label for the server switcher above the Exclusions form when multiple Jellyfin servers are connected",
+        "params": {},
+        "text": "Choose a server"
+    },
+    {
+        "key": "settings.short_plays_help",
+        "note": "Subtitle on the Short plays card in Tracking & Exclusions clarifying it applies globally across all servers",
+        "params": {},
+        "text": "Applies to History, Statistics, and Monthly Recap across all connected servers."
+    },
+    {
+        "key": "settings.seerr_intro",
+        "note": "Subtitle on the Seerr settings card in Connections",
+        "params": {},
+        "text": "Request management and optional file removal for Seerr."
+    },
+    {
+        "key": "settings.jellyfin_badge_environment",
+        "note": "Compact status pill on the Jellyfin connection card when credentials come from environment variables",
+        "params": {},
+        "text": "From .env"
+    },
+    {
+        "key": "settings.jellyfin_badge_database",
+        "note": "Compact status pill on the Jellyfin connection card when credentials are saved in the database",
+        "params": {},
+        "text": "Saved in database"
+    },
+    {
+        "key": "settings.jellyfin_badge_unconfigured",
+        "note": "Compact status pill on the Jellyfin connection card when no Jellyfin server is configured yet",
+        "params": {},
+        "text": "Not connected"
+    },
+    {
+        "key": "settings.integration_badge_disabled",
+        "note": "Status badge when an optional integration is saved in Jellydash but turned off",
+        "params": {},
+        "text": "Disabled"
+    },
+    {
+        "key": "settings.integration_badge_incomplete",
+        "note": "Status badge when an optional integration has partial or invalid configuration",
+        "params": {},
+        "text": "Incomplete"
+    },
+    {
+        "key": "settings.integration_secret_saved",
+        "note": "Placeholder in a password/token field when a secret is already saved in Jellydash",
+        "params": {},
+        "text": "Saved in Jellydash (leave blank to keep)"
+    },
+    {
+        "key": "settings.integration_secret_env",
+        "note": "Placeholder in a password/token field when a secret comes from .env",
+        "params": {},
+        "text": "Configured via .env (enter to override)"
+    },
+    {
+        "key": "settings.integration_testing",
+        "note": "Live status text while testing a service integration connection",
+        "params": {},
+        "text": "Testing connection..."
+    },
+    {
+        "key": "settings.integration_saved",
+        "note": "Live status text after saving a service integration in Jellydash",
+        "params": {},
+        "text": "Saved in Jellydash."
+    },
+    {
+        "key": "settings.integration_restored",
+        "note": "Live status text after removing a database override to use .env settings again",
+        "params": {},
+        "text": "Switched back to .env settings."
+    },
+    {
+        "key": "settings.integration_removed",
+        "note": "Live status text after removing a saved integration with no .env fallback",
+        "params": {},
+        "text": "Removed from Jellydash."
+    },
+    {
+        "key": "settings.integration_api_permission",
+        "note": "API error when a non-manager attempts to edit integration settings",
+        "params": {},
+        "text": "Only owners and admins can change integration settings."
+    },
+    {
+        "key": "settings.integration_api_method",
+        "note": "API error for wrong HTTP method on service integrations endpoint",
+        "params": {},
+        "text": "Use POST for this action."
+    },
+    {
+        "key": "settings.integration_api_csrf",
+        "note": "API error when CSRF token is missing or expired",
+        "params": {},
+        "text": "Session expired. Reload the page and try again."
+    },
+    {
+        "key": "settings.integration_api_request",
+        "note": "API error for malformed JSON payload",
+        "params": {},
+        "text": "Invalid request payload."
+    },
+    {
+        "key": "settings.integration_api_invalid_url",
+        "note": "Validation error for an invalid service or webhook URL",
+        "params": {},
+        "text": "Enter a valid http:// or https:// URL without embedded credentials."
+    },
+    {
+        "key": "settings.integration_api_invalid_topic",
+        "note": "Validation error for an invalid ntfy topic name",
+        "params": {},
+        "text": "Enter a valid ntfy topic name (letters, numbers, hyphens, or underscores)."
+    },
+    {
+        "key": "settings.integration_api_invalid_secret",
+        "note": "Validation error when a token or key has whitespace or control characters",
+        "params": {},
+        "text": "The API key or token contains invalid characters."
+    },
+    {
+        "key": "settings.integration_api_secret_required",
+        "note": "Validation error when saving or testing without entering a required API key, token, or webhook URL",
+        "params": {},
+        "text": "Enter the API key, token, or webhook URL to continue."
+    },
+    {
+        "key": "settings.integration_api_invalid_input",
+        "note": "Validation error when required non-secret fields are blank or invalid",
+        "params": {},
+        "text": "Fill in all required fields for this service."
+    },
+    {
+        "key": "settings.integration_api_conflict",
+        "note": "Optimistic locking error when integration settings changed in another browser tab",
+        "params": {},
+        "text": "These settings changed in another tab. Reload the page and try again."
+    },
+    {
+        "key": "settings.integration_api_auth_failed",
+        "note": "Error when Seerr rejects the API key with 401 or 403",
+        "params": {},
+        "text": "The server rejected the API key. Check the key and try again."
+    },
+    {
+        "key": "settings.integration_api_unreachable",
+        "note": "Error when Jellydash cannot reach Seerr during a connection test",
+        "params": {},
+        "text": "Could not reach the server. Check the URL, TLS setting, and network."
+    },
+    {
+        "key": "settings.integration_api_delivery_failed",
+        "note": "Error when a single-channel test notification fails to send",
+        "params": {},
+        "text": "Test notification failed. Check the channel settings and application log."
+    },
+    {
+        "key": "settings.integration_api_general",
+        "note": "Fallback error message for service integration API requests",
+        "params": {},
+        "text": "Could not complete the request. Try again."
+    },
+    {
+        "key": "settings.seerr_connection_intro",
+        "note": "Subtitle on the Seerr card in Settings > Connections",
+        "params": {},
+        "text": "Connect Seerr or Jellyseerr to browse and manage requests."
+    },
+    {
+        "key": "settings.seerr_source_environment",
+        "note": "Helper note on Seerr card when configured via .env",
+        "params": {},
+        "text": "Using JELLYSEER_URL and JELLYSEER_API_TOKEN from .env. Save below to override in Jellydash without changing .env."
+    },
+    {
+        "key": "settings.seerr_source_database",
+        "note": "Helper note on Seerr card when saved in Jellydash database",
+        "params": {},
+        "text": "Saved in Jellydash. Overrides any Seerr settings in .env."
+    },
+    {
+        "key": "settings.seerr_source_disabled",
+        "note": "Helper note on Seerr card when saved in Jellydash and disabled",
+        "params": {},
+        "text": "Seerr is turned off in Jellydash. Re-enable it below or remove the override."
+    },
+    {
+        "key": "settings.seerr_source_unconfigured",
+        "note": "Helper note on Seerr card when neither database nor .env is configured",
+        "params": {},
+        "text": "Not connected yet. Enter your Seerr URL and API key below, or set JELLYSEER_URL and JELLYSEER_API_TOKEN in .env."
+    },
+    {
+        "key": "settings.seerr_url",
+        "note": "Label for Seerr server URL input",
+        "params": {},
+        "text": "Seerr URL"
+    },
+    {
+        "key": "settings.seerr_url_help",
+        "note": "Helper text below Seerr URL input",
+        "params": {},
+        "text": "Base address of your Seerr or Jellyseerr instance, without /api/v1."
+    },
+    {
+        "key": "settings.seerr_api_key",
+        "note": "Label for Seerr API key input",
+        "params": {},
+        "text": "API key"
+    },
+    {
+        "key": "settings.seerr_api_key_placeholder",
+        "note": "Placeholder for Seerr API key input when no key is saved yet",
+        "params": {},
+        "text": "Paste Seerr API key"
+    },
+    {
+        "key": "settings.seerr_api_key_help",
+        "note": "Helper text below Seerr API key input",
+        "params": {},
+        "text": "Found under Settings > General in Seerr. Stored on the server and never sent back to the browser."
+    },
+    {
+        "key": "settings.seerr_verify_ssl",
+        "note": "Checkbox label to verify TLS certificates when connecting to Seerr",
+        "params": {},
+        "text": "Verify SSL certificate"
+    },
+    {
+        "key": "settings.seerr_enable",
+        "note": "Checkbox label to enable or pause the saved Seerr integration",
+        "params": {},
+        "text": "Enable Seerr"
+    },
+    {
+        "key": "settings.seerr_test_ok",
+        "note": "Status message when Seerr connection test succeeds without a reported version",
+        "params": {},
+        "text": "Connected to Seerr."
+    },
+    {
+        "key": "settings.seerr_test_ok_version",
+        "note": "Status message when Seerr connection test succeeds and returns a version string",
+        "params": {
+            "version": "text"
+        },
+        "text": "Connected to Seerr {version}."
+    },
+    {
+        "key": "settings.seerr_permissions_heading",
+        "note": "Subheading above request management and library file removal checkboxes inside the Seerr card",
+        "params": {},
+        "text": "Request management"
+    },
+    {
+        "key": "settings.seerr_open_settings",
+        "note": "Button on the unconfigured Seerr empty state linking to Settings > Connections > Seerr",
+        "params": {},
+        "text": "Configure Seerr in Settings"
+    },
+    {
+        "key": "settings.notify_channels_title",
+        "note": "Heading of the Notification channels card in Settings > Connections",
+        "params": {},
+        "text": "Notification channels"
+    },
+    {
+        "key": "settings.notify_channels_intro",
+        "note": "Subtitle of the Notification channels card in Settings > Connections",
+        "params": {},
+        "text": "Send playback and Seerr request alerts to Telegram, Pushover, Discord, ntfy, or Gotify."
+    },
+    {
+        "key": "settings.notify_active_count",
+        "note": "Compact pill in Notification channels header showing how many HTTP channels are active",
+        "params": {
+            "count": "text"
+        },
+        "text": "{count} active"
+    },
+    {
+        "key": "settings.notify_app_url_label",
+        "note": "Label for optional public dashboard URL used for links inside external alerts",
+        "params": {},
+        "text": "Public dashboard URL (optional)"
+    },
+    {
+        "key": "settings.notify_app_url_help",
+        "note": "Helper text below Public dashboard URL explaining links in external notifications and APP_URL fallback",
+        "params": {},
+        "text": "Included as a clickable link in Telegram, Pushover, Discord, ntfy, and Gotify alerts. Falls back to APP_URL in .env."
+    },
+    {
+        "key": "settings.notify_configure",
+        "note": "Button label to expand an unconfigured notification channel row",
+        "params": {},
+        "text": "Configure"
+    },
+    {
+        "key": "settings.notify_edit",
+        "note": "Button label to expand an already-configured notification channel row",
+        "params": {},
+        "text": "Edit"
+    },
+    {
+        "key": "settings.notify_close",
+        "note": "Button label to collapse an expanded notification channel row",
+        "params": {},
+        "text": "Close"
+    },
+    {
+        "key": "settings.notify_help_telegram",
+        "note": "Short setup helper inside the expanded Telegram channel panel",
+        "params": {},
+        "text": "Create a bot with @BotFather and enter its token and target chat ID. Overrides TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID in .env."
+    },
+    {
+        "key": "settings.notify_help_pushover",
+        "note": "Short setup helper inside the expanded Pushover channel panel",
+        "params": {},
+        "text": "Use an application API token and your user key from pushover.net. Overrides PUSHOVER_APP_TOKEN and PUSHOVER_USER_KEY in .env."
+    },
+    {
+        "key": "settings.notify_help_discord",
+        "note": "Short setup helper inside the expanded Discord channel panel",
+        "params": {},
+        "text": "Paste a channel webhook URL from Server Settings > Integrations > Webhooks. Overrides DISCORD_WEBHOOK_URL in .env."
+    },
+    {
+        "key": "settings.notify_help_ntfy",
+        "note": "Short setup helper inside the expanded ntfy channel panel",
+        "params": {},
+        "text": "Enter your ntfy server URL, topic name, and optional access token. Overrides NTFY_URL, NTFY_TOPIC, and NTFY_TOKEN in .env."
+    },
+    {
+        "key": "settings.notify_help_gotify",
+        "note": "Short setup helper inside the expanded Gotify channel panel",
+        "params": {},
+        "text": "Enter your Gotify server URL and an application token. Overrides GOTIFY_URL and GOTIFY_APP_TOKEN in .env."
+    },
+    {
+        "key": "settings.notify_telegram_bot_token",
+        "note": "Field label for Telegram bot token",
+        "params": {},
+        "text": "Bot token"
+    },
+    {
+        "key": "settings.notify_telegram_chat_id",
+        "note": "Field label for Telegram chat ID",
+        "params": {},
+        "text": "Chat ID"
+    },
+    {
+        "key": "settings.notify_pushover_app_token",
+        "note": "Field label for Pushover app API token",
+        "params": {},
+        "text": "App token"
+    },
+    {
+        "key": "settings.notify_pushover_user_key",
+        "note": "Field label for Pushover user key",
+        "params": {},
+        "text": "User key"
+    },
+    {
+        "key": "settings.notify_pushover_user_placeholder",
+        "note": "Placeholder for Pushover user key input",
+        "params": {},
+        "text": "Your Pushover user key"
+    },
+    {
+        "key": "settings.notify_discord_webhook",
+        "note": "Field label for Discord webhook URL",
+        "params": {},
+        "text": "Webhook URL"
+    },
+    {
+        "key": "settings.notify_server_url",
+        "note": "Field label for ntfy or Gotify server base URL",
+        "params": {},
+        "text": "Server URL"
+    },
+    {
+        "key": "settings.notify_ntfy_topic",
+        "note": "Field label for ntfy topic name",
+        "params": {},
+        "text": "Topic"
+    },
+    {
+        "key": "settings.notify_ntfy_token",
+        "note": "Field label for optional ntfy access token",
+        "params": {},
+        "text": "Access token (optional)"
+    },
+    {
+        "key": "settings.notify_gotify_app_token",
+        "note": "Field label for Gotify application token",
+        "params": {},
+        "text": "Application token"
+    },
+    {
+        "key": "settings.notify_token_placeholder",
+        "note": "Generic placeholder for notification API token inputs",
+        "params": {},
+        "text": "Paste token"
+    },
+    {
+        "key": "settings.notify_enable_channel",
+        "note": "Checkbox label to enable or pause a notification channel",
+        "params": {},
+        "text": "Enable channel"
+    },
+    {
+        "key": "settings.notify_clear_token",
+        "note": "Checkbox label to remove an optional saved ntfy access token",
+        "params": {},
+        "text": "Clear saved access token"
+    },
+    {
+        "key": "settings.notify_send_test",
+        "note": "Button label to send a test notification to a single channel",
+        "params": {},
+        "text": "Send test"
+    },
+    {
+        "key": "settings.notify_testing",
+        "note": "Live status text while sending a test notification",
+        "params": {},
+        "text": "Sending test notification..."
+    },
+    {
+        "key": "settings.notify_test_ok",
+        "note": "Live status text after a single-channel test notification succeeds",
+        "params": {},
+        "text": "Test notification sent."
+    },
+    {
+        "key": "settings.notify_webpush_note",
+        "note": "Footer note on Notification channels card explaining where Web Push browser notifications are configured",
+        "params": {},
+        "text": "Browser Web Push notifications still use VAPID keys in .env, and enrolled devices are managed under Settings > General."
+    }
 ]

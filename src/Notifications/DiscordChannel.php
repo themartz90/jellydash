@@ -12,9 +12,14 @@ use Mk\Framework\Log;
  */
 final class DiscordChannel implements NotificationChannel
 {
-    /** @param (\Closure(string, array<string, mixed>): array{status: int, body: string})|null $sender */
-    public function __construct(private ?\Closure $sender = null)
-    {
+    /**
+     * @param (\Closure(string, array<string, mixed>): array{status: int, body: string})|null $sender
+     * @param array{fields: array<string, string>, secret: string, enabled?: bool}|null $overrideConfig
+     */
+    public function __construct(
+        private ?\Closure $sender = null,
+        private ?array $overrideConfig = null,
+    ) {
     }
 
     public function name(): string
@@ -24,12 +29,15 @@ final class DiscordChannel implements NotificationChannel
 
     public function isConfigured(): bool
     {
-        return NotificationEndpoint::validUrl(NotificationEndpoint::setting('DISCORD_WEBHOOK_URL'));
+        $cfg = $this->resolvedConfig();
+
+        return $cfg['enabled'] && NotificationEndpoint::validUrl($cfg['secret']);
     }
 
     public function send(array $notification): bool
     {
-        if (!$this->isConfigured()) {
+        $cfg = $this->resolvedConfig();
+        if (!$cfg['enabled'] || !NotificationEndpoint::validUrl($cfg['secret'])) {
             return false;
         }
         $embed = [
@@ -43,7 +51,7 @@ final class DiscordChannel implements NotificationChannel
             $embed['url'] = $absolute;
         }
 
-        $result = ($this->sender ?? HttpSender::postJson(...))(NotificationEndpoint::setting('DISCORD_WEBHOOK_URL'), [
+        $result = ($this->sender ?? HttpSender::postJson(...))($cfg['secret'], [
             'username' => 'Jellydash',
             'embeds' => [$embed],
         ]);
@@ -56,5 +64,22 @@ final class DiscordChannel implements NotificationChannel
         }
 
         return true;
+    }
+
+    /** @return array{enabled: bool, secret: string} */
+    private function resolvedConfig(): array
+    {
+        if ($this->overrideConfig !== null) {
+            return [
+                'enabled' => (bool) ($this->overrideConfig['enabled'] ?? true),
+                'secret' => $this->overrideConfig['secret'],
+            ];
+        }
+        $runtime = NotificationChannelConfigService::runtimeChannel($this->name());
+
+        return [
+            'enabled' => $runtime['enabled'],
+            'secret' => $runtime['secret'],
+        ];
     }
 }

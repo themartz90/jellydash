@@ -41,6 +41,7 @@ try {
         }
         Container::reset();
         AppSettings::clearCache();
+        Integrations\ServiceConfigRepository::invalidateCache();
     };
 
     switch ($command) {
@@ -200,6 +201,7 @@ try {
                 }
                 Container::reset();
                 AppSettings::clearCache();
+                Integrations\ServiceConfigRepository::invalidateCache();
                 $cachedClient = null;
                 $cachedSignature = null;
             };
@@ -243,6 +245,7 @@ try {
                 $watcher = new Console\HistoryWatcher(
                     static function () use (&$cachedClient, &$cachedSignature, &$lastMaintenanceAt, $resetConnections): bool {
                         AppSettings::clearCache();
+                        Integrations\ServiceConfigRepository::invalidateCache();
                         $database = Container::db();
                         $jellyfin = Jellyfin\JellyfinRuntime::find(Jellyfin\JellyfinConnection::PRIMARY_ID, $database);
                         if ($jellyfin === null || !$jellyfin->enabled) {
@@ -559,6 +562,63 @@ try {
                     echo 'External poster recovery paused: ' . $external['error'] . "\n";
                 }
             }
+            break;
+
+        case 'seerr:watch':
+            $seerrInterval = Config::interval('SEERR_POLL_INTERVAL', 120);
+            (new Console\PeriodicWorker(
+                static function (): bool {
+                    AppSettings::clearCache();
+                    Integrations\ServiceConfigRepository::invalidateCache();
+                    $monitor = new Health\WorkerMonitor();
+                    $client = new Jellyseerr\JellyseerrClient();
+                    if (!$client->isConfigured()) {
+                        return false;
+                    }
+                    $syncError = null;
+                    try {
+                        $added = $monitor->run('jellyseerr', static fn (): int => (new Jellyseerr\RequestSyncService($client))->sync());
+                        if ($added > 0) {
+                            echo date('c') . " seerr:watch - stored {$added} new request(s)\n";
+                        }
+                    } catch (\Throwable $error) {
+                        $syncError = $error;
+                    }
+
+                    try {
+                        $announced = 0;
+                        if (Config::bool('PUSH_ENABLED', true) && Config::bool('SEERR_NOTIFY_ENABLED', true)) {
+                            $dispatcher = new Notifications\NotificationDispatcher();
+                            if ($dispatcher->hasAnyChannel()) {
+                                $announced = $monitor->run('request_notifications', static fn (): int => (new Jellyseerr\RequestNotifier(null, $dispatcher))->dispatch());
+                            }
+                        }
+                        if ($announced > 0) {
+                            echo date('c') . " seerr:watch - sent {$announced} request alert(s)\n";
+                        }
+                    } catch (\Throwable $error) {
+                        if ($syncError === null) {
+                            $syncError = $error;
+                        } else {
+                            Log::logException($error);
+                        }
+                    }
+                    if ($syncError !== null) {
+                        throw $syncError;
+                    }
+
+                    return true;
+                },
+                static function (int $seconds): void {
+                    sleep($seconds);
+                },
+                static function (\Throwable $error): void {
+                    Log::logException($error);
+                },
+                $resetConsoleConnections,
+                $seerrInterval,
+                max(60, $seerrInterval),
+            ))->run();
             break;
 
         case 'seerr:poll':

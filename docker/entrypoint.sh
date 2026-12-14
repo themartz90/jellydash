@@ -100,15 +100,14 @@ if [ "$workers_enabled" = "1" ]; then
     ) &
 
     # Mirrors Jellyseerr requests and pushes an alert when a new one appears.
-    # Skip spawning the loop unless Jellyseerr is configured via env or .env.
-    if { [ -n "${JELLYSEER_URL:-}" ] && [ -n "${JELLYSEER_API_TOKEN:-}" ]; } || [ -f /var/www/html/.env ]; then
-        (
-            while true; do
-                gosu www-data php /var/www/html/bin/console.php seerr:poll || true
-                sleep "${SEERR_POLL_INTERVAL}"
-            done
-        ) &
-    fi
+    # Runs persistently so Seerr configured from Settings works without restarting
+    # the container, while sleeping quietly when Seerr is not configured.
+    (
+        while true; do
+            gosu www-data php /var/www/html/bin/console.php seerr:watch || true
+            sleep "${SEERR_POLL_INTERVAL}"
+        done
+    ) &
 
     # Reads enabled download clients into the local monitor cache inside a
     # persistent loop that slows down when no download clients are active.

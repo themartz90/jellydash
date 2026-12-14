@@ -96,6 +96,7 @@ final class JellyseerrController extends Controller
                 'title' => 'Seerr', 'page' => 'jellyseerr', 'hide_footer' => true, 'header_class' => 'seerr-header',
             ]),
             'configured' => $configured,
+            'can_manage_global' => (new Authorization())->can(Authorization::CAPABILITY_MANAGE_GLOBAL),
             'seerr_server_name' => $configured ? JellyfinReadWeb::resolve([])->source?->connection->displayName(
                 $this->view->translator()->text('playback.multi_primary'),
             ) : null,

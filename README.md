@@ -269,7 +269,7 @@ The Docker app already runs the Downloads collector. Saved clients use your exis
 
 ## Seerr requests
 
-Set `JELLYSEER_URL` and `JELLYSEER_API_TOKEN` in `.env` to connect Seerr or Jellyseerr. Jellydash keeps the existing variable names and uses the key on the server. The integration was checked against the request API shapes of Seerr 3.5.2 and Jellyseerr 2.7.3.
+Open **Settings > Connections > Seerr** to connect Seerr or Jellyseerr from the browser. Enter your Seerr URL and API key, choose **Test** to verify the connection, and save. You can also keep configuring it through `JELLYSEER_URL` and `JELLYSEER_API_TOKEN` in `.env`. A connection saved in Jellydash overrides `.env` until you choose **Use .env** (or **Remove** when `.env` is unset). Credentials stay on the server and are never sent back to the browser. The integration was checked against the request API shapes of Seerr 3.5.2 and Jellyseerr 2.7.3.
 
 Open **Seerr** in the sidebar. **All requests**, **Pending approval**, and **Failed** show the queue. Select a poster to see who requested that item, which edition they asked for, and the seasons for a series. Use **Pending approval** for quick approvals and declines, or **Failed** to retry a request. These actions are also available in the request details when they apply. **Delete request** removes that record from Seerr and leaves library files in place.
 
@@ -294,18 +294,18 @@ Jellydash can ping you when someone starts playing and when a new Seerr request 
 
 Jellydash sends each alert through every configured channel. If any channel accepts it, the alert is marked as delivered, and failed channels aren't retried separately. If all channels fail, the alert goes into the retry queue.
 
-Configure Telegram, Pushover, Discord, ntfy and Gotify in `.env`. Each is optional and stays off until its required settings are filled in. Web Push uses `.env` for its server keys and browser permission for each receiving device.
+Configure Telegram, Pushover, Discord, ntfy and Gotify directly under **Settings > Connections > Notification channels**, or keep using `.env`. Each channel has a **Send test** button, an enable toggle, and a **Use .env** or **Remove** option when saved in Jellydash. Existing `.env` settings keep working as a fallback; saving a channel in Jellydash overrides its `.env` values without modifying `.env`, and secrets stay on the server. Web Push still uses `.env` for its VAPID server keys and browser permission for each receiving device under **Settings > General**.
 
-After changing channel settings in `.env`, recreate the app container with `docker compose up -d --force-recreate app`. If you run the separate SQLite file with `-f docker-compose.sqlite.yml`, keep that option in this command too. A plain container restart does not reload Compose environment values.
+If you prefer configuring channels in `.env`, recreate the app container after changing them with `docker compose up -d --force-recreate app`. If you run the separate SQLite file with `-f docker-compose.sqlite.yml`, keep that option in this command too. A plain container restart does not reload Compose environment values.
 
-If you are upgrading an existing MariaDB install, update its Compose file to include the new notification variables, preserving your custom settings and overrides. The current `docker-compose.yml` forwards them to the app; older copies do not. The SQLite Compose setup reads `.env` through `env_file`. Custom Compose setups must also pass the chosen channel's variables to the app container.
+If you are upgrading an existing MariaDB install and still want to configure channels through `.env`, update its Compose file to include the notification variables, preserving your custom settings and overrides. The current `docker-compose.yml` forwards them to the app; older copies do not. The SQLite Compose setup reads `.env` through `env_file`. Custom Compose setups must also pass the chosen channel's variables to the app container.
 
 Two things that apply to all channels:
 
-- Set `APP_URL=https://your-dashboard.example.com` to include dashboard links in Telegram, Pushover, Discord, ntfy and Gotify alerts. Web Push links use the dashboard that enrolled the browser.
-- You can exclude users from triggering alerts (usually yourself) in the Settings page inside the app.
+- Set the **Public dashboard URL** under **Settings > Connections > Notification channels** (or `APP_URL=https://your-dashboard.example.com` in `.env`) to include clickable dashboard links in Telegram, Pushover, Discord, ntfy and Gotify alerts. Web Push links use the dashboard that enrolled the browser.
+- You can exclude users from triggering alerts (usually yourself) in **Settings > Tracking & Exclusions**.
 
-Run this to test your setup. It reports each channel separately:
+You can test individual channels from Settings, or run this to test every configured channel from the command line:
 
 ```bash
 docker compose exec app php bin/console.php push:test
