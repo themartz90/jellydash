@@ -1251,3 +1251,79 @@
         justify-content: space-between;
     }
 }
+
+/* Notification rules & Quiet Hours card */
+.notify-env-paused {
+    margin: 12px 0 0;
+    padding: 10px 12px;
+    border: 1px solid rgba(247, 185, 85, .34);
+    border-radius: 10px;
+    background: rgba(247, 185, 85, .1);
+    color: #ffdda1;
+}
+
+.notify-rules-group {
+    margin-top: 16px;
+}
+
+.notify-rules-group .settings-note {
+    margin: 4px 0 12px;
+}
+
+.notify-rules-group .settings-note:last-child {
+    margin-bottom: 0;
+}
+
+.notify-quiet-times {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 180px));
+    gap: 12px;
+    margin: 10px 0 12px;
+}
+
+.notify-quiet-times .settings-field {
+    margin-top: 0;
+}
+
+.notify-quiet-times input[type="time"] {
+    width: 100%;
+    padding: 9px 12px;
+    color: var(--color-text);
+    font: inherit;
+    font-family: var(--font-mono);
+    border: 1px solid var(--color-border);
+    border-radius: 10px;
+    background: rgba(255, 255, 255, .04);
+    color-scheme: dark;
+}
+
+.notify-quiet-times input[type="time"]:focus {
+    outline: none;
+    border-color: rgba(124, 92, 255, .55);
+    background: rgba(124, 92, 255, .07);
+}
+
+.notify-quiet-times input[type="time"]:focus-visible {
+    outline: 2px solid var(--color-purple-soft);
+    outline-offset: 2px;
+}
+
+.notify-exclusions-hint {
+    margin: 16px 0 0;
+}
+
+.notify-exclusions-hint a {
+    color: var(--color-purple-soft);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+@media (max-width: 480px) {
+    .notify-quiet-times {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .notify-quiet-times input[type="time"] {
+        min-height: 44px;
+    }
+}

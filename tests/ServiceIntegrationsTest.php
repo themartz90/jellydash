@@ -240,7 +240,7 @@ final class ServiceIntegrationsTest extends TestCase
         $service->testChannel('ntfy', ['url' => 'https://other-ntfy.example.com', 'topic' => 'jellydash'], '', false, 1);
         self::assertSame('ntfy-secret-1', $tested[0][2]);
         self::assertSame('', $tested[1][2]);
-        self::assertSame('https://env-dash.example.com/settings?section=connections#settings-notifications', $tested[0][3]);
+        self::assertSame('https://env-dash.example.com/settings?section=notifications#settings-notifications', $tested[0][3]);
 
         // Clearing optional ntfy token keeps ntfy active with empty secret.
         $ntfyCleared = $service->saveChannel('ntfy', true, ['url' => 'https://ntfy.example.com', 'topic' => 'jellydash'], '', true, 1);

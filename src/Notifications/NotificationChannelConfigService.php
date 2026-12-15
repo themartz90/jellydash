@@ -357,7 +357,7 @@ final class NotificationChannelConfigService
             'title' => 'Jellydash test notification',
             'body' => 'Notifications are working.',
             'tag' => 'jellydash-test',
-            'url' => '/settings?section=connections#settings-notifications',
+            'url' => '/settings?section=notifications#settings-notifications',
         ];
         $appUrl = self::runtimeAppUrl();
         $base = NotificationEndpoint::baseUrl($appUrl['url']);

@@ -587,7 +587,7 @@ try {
 
                     try {
                         $announced = 0;
-                        if (Config::bool('PUSH_ENABLED', true) && Config::bool('SEERR_NOTIFY_ENABLED', true)) {
+                        if (Notifications\NotificationPreferences::seerrEnabled()) {
                             $dispatcher = new Notifications\NotificationDispatcher();
                             if ($dispatcher->hasAnyChannel()) {
                                 $announced = $monitor->run('request_notifications', static fn (): int => (new Jellyseerr\RequestNotifier(null, $dispatcher))->dispatch());
@@ -642,7 +642,7 @@ try {
 
             try {
                 $announced = 0;
-                if (Config::bool('PUSH_ENABLED', true) && Config::bool('SEERR_NOTIFY_ENABLED', true)) {
+                if (Notifications\NotificationPreferences::seerrEnabled()) {
                     $dispatcher = new Notifications\NotificationDispatcher();
                     if ($dispatcher->hasAnyChannel()) {
                         $announced = $monitor->run('request_notifications', static fn (): int => (new Jellyseerr\RequestNotifier(null, $dispatcher))->dispatch());

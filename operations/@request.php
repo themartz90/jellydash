@@ -117,7 +117,7 @@ use Mk\Framework\View;
 
         $section = Main::capturePostString('settings_section') ?? '';
         $all = $section === '';
-        if (!$all && !in_array($section, ['general', 'downloads', 'seerr', 'short-plays', 'exclusions'], true)) {
+        if (!$all && !in_array($section, ['general', 'downloads', 'seerr', 'notifications', 'short-plays', 'exclusions'], true)) {
             $reject(400, 'settings.jellyfin_api_request', 'Invalid request.');
         }
 
@@ -163,6 +163,28 @@ use Mk\Framework\View;
             }
         }
 
+        $notificationRules = null;
+        if (($all || $section === 'notifications') && ($_POST['notification_rules_present'] ?? null) === '1') {
+            $quietEnabled = isset($_POST['notify_quiet_hours_enabled']);
+            $quietStart = trim((string) ($_POST['notify_quiet_hours_start'] ?? ''));
+            $quietEnd = trim((string) ($_POST['notify_quiet_hours_end'] ?? ''));
+            if (!\Mk\Framework\Notifications\NotificationPreferences::isValidTime($quietStart)
+                || !\Mk\Framework\Notifications\NotificationPreferences::isValidTime($quietEnd)) {
+                $reject(400, 'settings.notify_quiet_time_invalid', 'Enter valid 24-hour start and end times for Quiet Hours.');
+            }
+            if ($quietEnabled && $quietStart === $quietEnd) {
+                $reject(400, 'settings.notify_quiet_same_time', 'Quiet Hours start and end times must be different.');
+            }
+            $notificationRules = [
+                \Mk\Framework\Notifications\NotificationPreferences::KEY_PLAYBACK_ENABLED => isset($_POST['notify_playback_enabled']) ? '1' : '0',
+                \Mk\Framework\Notifications\NotificationPreferences::KEY_SEERR_ENABLED => isset($_POST['notify_seerr_enabled']) ? '1' : '0',
+                \Mk\Framework\Notifications\NotificationPreferences::KEY_QUIET_ENABLED => $quietEnabled ? '1' : '0',
+                \Mk\Framework\Notifications\NotificationPreferences::KEY_QUIET_START => $quietStart,
+                \Mk\Framework\Notifications\NotificationPreferences::KEY_QUIET_END => $quietEnd,
+                \Mk\Framework\Notifications\NotificationPreferences::KEY_QUIET_ALLOW_SEERR => isset($_POST['notify_quiet_hours_allow_seerr']) ? '1' : '0',
+            ];
+        }
+
         if ($all || $section === 'general') {
             \Mk\Framework\AppSettings::set('server_label', mb_substr(trim((string) ($_POST['server_label'] ?? '')), 0, 64));
             \Mk\Framework\AppSettings::set('show_server_stats', isset($_POST['show_server_stats']) ? '1' : '0');
@@ -170,6 +192,11 @@ use Mk\Framework\View;
         }
         if (($all || $section === 'downloads') && ($_POST['downloads_settings_present'] ?? null) === '1') {
             \Mk\Framework\AppSettings::set('downloads_enabled', isset($_POST['downloads_enabled']) ? '1' : '0');
+        }
+        if ($notificationRules !== null) {
+            foreach ($notificationRules as $prefKey => $prefValue) {
+                \Mk\Framework\AppSettings::set($prefKey, $prefValue);
+            }
         }
         if ($seerrManagement !== null) {
             AppSettings::set(AppSettings::seerrRequestManagementKey($authEnabled), $seerrManagement);
@@ -207,6 +234,7 @@ use Mk\Framework\View;
             'general' => '/settings?section=general&saved=1',
             'downloads' => '/settings?section=connections&saved=1#settings-downloads',
             'seerr' => '/settings?section=connections&saved=1#settings-seerr',
+            'notifications' => '/settings?section=notifications&saved=1#settings-notification-rules',
             'short-plays' => '/settings?section=tracking&saved=1#settings-short-plays',
             'exclusions' => '/settings?section=tracking&saved=1#settings-exclusions',
             default => '/settings?saved=1',
@@ -253,7 +281,7 @@ use Mk\Framework\View;
         (new \Mk\Framework\Push\PushSubscriptionRepository())
             ->revokeById($deviceId, $userId, $canManageAll, $authEnabled);
 
-        header('Location: /settings?section=general#notification-devices');
+        header('Location: /settings?section=notifications#notification-devices');
         exit;
     }
 

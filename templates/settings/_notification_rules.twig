@@ -1,0 +1,73 @@
+{% set prefs = notification_prefs %}
+<form class="settings-form" id="settings-notification-rules-form" action="?req=settings" method="post" data-settings-form>
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    <input type="hidden" name="settings_section" value="notifications">
+    <input type="hidden" name="notification_rules_present" value="1">
+    <section class="settings-card" id="settings-notification-rules" aria-labelledby="notification-rules-title">
+        <header class="settings-card-head jellyfin-card-head">
+            <span class="settings-card-mark" aria-hidden="true">
+                <svg viewBox="0 0 24 24" focusable="false"><path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z"></path></svg>
+            </span>
+            <span class="settings-card-copy">
+                <strong id="notification-rules-title">{{ t('settings.notify_rules_title') }}</strong>
+                <span>{{ t('settings.notify_rules_intro') }}</span>
+            </span>
+            {% if prefs.quiet_hours_active %}
+                <span class="jellyfin-source-pill is-environment">{{ t('settings.notify_quiet_active_badge') }}</span>
+            {% endif %}
+        </header>
+
+        {% if prefs.push_env_disabled %}
+            <p class="settings-note notify-env-paused" role="note">{{ t('settings.notify_env_disabled_note') }}</p>
+        {% endif %}
+
+        <fieldset class="settings-exclusion-group notify-rules-group">
+            <legend>{{ t('settings.notify_events_heading') }}</legend>
+            <label class="settings-check settings-check-toggle">
+                <input type="checkbox" name="notify_playback_enabled" value="1" {{ prefs.playback_enabled ? 'checked' : '' }}>
+                <span>{{ t('settings.notify_event_playback') }}</span>
+            </label>
+            <p class="settings-note">{{ t('settings.notify_event_playback_help') }}</p>
+
+            <label class="settings-check settings-check-toggle">
+                <input type="checkbox" name="notify_seerr_enabled" value="1" {{ prefs.seerr_enabled ? 'checked' : '' }}>
+                <span>{{ t('settings.notify_event_seerr') }}</span>
+            </label>
+            <p class="settings-note">{{ t('settings.notify_event_seerr_help') }}</p>
+        </fieldset>
+
+        <fieldset class="settings-exclusion-group notify-rules-group">
+            <legend>{{ t('settings.notify_quiet_heading') }}</legend>
+            <label class="settings-check settings-check-toggle">
+                <input type="checkbox" name="notify_quiet_hours_enabled" value="1" {{ prefs.quiet_hours_enabled ? 'checked' : '' }}>
+                <span>{{ t('settings.notify_quiet_enable') }}</span>
+            </label>
+            <p class="settings-note">{{ t('settings.notify_quiet_help', {timezone: prefs.timezone}) }}</p>
+
+            <div class="notify-quiet-times">
+                <label class="settings-field">
+                    <span>{{ t('settings.notify_quiet_start') }}</span>
+                    <input type="time" name="notify_quiet_hours_start" value="{{ prefs.quiet_hours_start }}" required>
+                </label>
+                <label class="settings-field">
+                    <span>{{ t('settings.notify_quiet_end') }}</span>
+                    <input type="time" name="notify_quiet_hours_end" value="{{ prefs.quiet_hours_end }}" required>
+                </label>
+            </div>
+
+            <label class="settings-check settings-check-toggle">
+                <input type="checkbox" name="notify_quiet_hours_allow_seerr" value="1" {{ prefs.quiet_hours_allow_seerr ? 'checked' : '' }}>
+                <span>{{ t('settings.notify_quiet_allow_seerr') }}</span>
+            </label>
+        </fieldset>
+
+        <p class="settings-note notify-exclusions-hint">
+            {{ t('settings.notify_exclusions_link_prefix') }}
+            <a href="/settings?section=tracking#settings-exclusions">{{ t('settings.section_tracking') }}</a>.
+        </p>
+
+        <div class="settings-card-actions">
+            <button type="submit" class="settings-save-btn">{{ t('settings.save') }}</button>
+        </div>
+    </section>
+</form>

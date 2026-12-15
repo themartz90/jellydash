@@ -27,6 +27,7 @@ use Mk\Framework\Log;
 use Mk\Framework\Main;
 use Mk\Framework\JellyfinReadWeb;
 use Mk\Framework\Notifications\NotificationChannelConfigService;
+use Mk\Framework\Notifications\NotificationPreferences;
 use Mk\Framework\Push\NotificationLibraryExclusions;
 use Mk\Framework\Push\PushDeviceCapability;
 use Mk\Framework\Push\PushSubscriptionRepository;
@@ -229,8 +230,8 @@ final class SettingsController extends Controller
         }
 
         $allowedSections = $canManageGlobal
-            ? ['general', 'connections', 'tracking', 'data', 'system']
-            : ['general', 'system'];
+            ? ['general', 'connections', 'notifications', 'tracking', 'data', 'system']
+            : ($canManagePush ? ['general', 'notifications', 'system'] : ['general', 'system']);
         $requestedSection = Main::captureGetString('section') ?? '';
         if (in_array($requestedSection, $allowedSections, true)) {
             $activeSection = $requestedSection;
@@ -302,6 +303,7 @@ final class SettingsController extends Controller
             'downloads_enabled' => Feature::enabled(),
             'seerr_connection' => $seerrConnection,
             'notification_channels' => $notificationChannels,
+            'notification_prefs' => $canManageGlobal ? NotificationPreferences::snapshot() : null,
             'seerr_configured' => $seerrConfigured,
             'seerr_management' => $seerrManagement,
             'seerr_file_removal' => $seerrFileRemoval,

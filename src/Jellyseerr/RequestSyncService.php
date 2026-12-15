@@ -6,6 +6,7 @@ namespace Mk\Framework\Jellyseerr;
 
 use Mk\Framework\Config;
 use Mk\Framework\Log;
+use Mk\Framework\Notifications\NotificationPreferences;
 
 /**
  * Keeps the local request mirror in step with Jellyseerr.
@@ -40,7 +41,8 @@ final class RequestSyncService
         }
 
         $repo = $this->repository ?? new SeerrRequestRepository();
-        $notificationsEnabled = Config::bool('PUSH_ENABLED', true) && Config::bool('SEERR_NOTIFY_ENABLED', true);
+        $notificationsEnabled = NotificationPreferences::seerrEnabled()
+            && !NotificationPreferences::suppressesSeerr();
         if (!$notificationsEnabled) {
             $repo->retireUnnotified();
         }

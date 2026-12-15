@@ -1700,7 +1700,115 @@
     {
         "key": "settings.notify_webpush_note",
         "status": "draft",
-        "source": "sha256:afe3081be05168b11e9dc04a144c7abec6146c519ac7e62ef98d42a7fe0bfe43",
-        "text": "Web Push oznámení v prohlížeči dál používají VAPID klíče v .env a přihlášená zařízení spravujete v Nastavení > Obecné."
+        "source": "sha256:8d2a964e61416680381bc86fc0a397a232178d04e787a57a1c47ec512bb6432a",
+        "text": "Web Push oznámení v prohlížeči dál používají VAPID klíče v .env a přihlášená zařízení spravujete níže."
+    },
+    {
+        "key": "settings.notify_rules_title",
+        "status": "draft",
+        "source": "sha256:3b18e8b71d89aa4730e2153981d6b2874bb6f0f8652c044685f8aa8355ae575e",
+        "text": "Upozornění a tichý režim"
+    },
+    {
+        "key": "settings.notify_rules_intro",
+        "status": "draft",
+        "source": "sha256:14071c9b891fe8658cc33fd687ae4d58a92e6ccd52f7b5e98bce3efc7a3293cf",
+        "text": "Vyberte, které události mají posílat upozornění, a nastavte denní tichý režim."
+    },
+    {
+        "key": "settings.notify_quiet_active_badge",
+        "status": "draft",
+        "source": "sha256:5a3ae6bfacf6b9229efe9958a4a8b78de5f8c5c171f38ac81f0aa5b59a324428",
+        "text": "Tichý režim aktivní"
+    },
+    {
+        "key": "settings.notify_env_disabled_note",
+        "status": "draft",
+        "source": "sha256:37894ff4740eec0a25a9c9d72a24cb9a6e8c3806c6df9f4d00738aa4755dc805",
+        "text": "Upozornění na pozadí jsou pozastavena, protože v .env je nastaveno PUSH_ENABLED=false."
+    },
+    {
+        "key": "settings.notify_events_heading",
+        "status": "draft",
+        "source": "sha256:969af43abf4267e5cda7018fc68774bc662e1331e9f189d1c6a6d3da6dcc569f",
+        "text": "Události upozornění"
+    },
+    {
+        "key": "settings.notify_event_playback",
+        "status": "draft",
+        "source": "sha256:f489a30463b343b84f87384c2252397b7592fa7fdb9913aed7c1801e86bf50d4",
+        "text": "Upozornění na spuštění přehrávání"
+    },
+    {
+        "key": "settings.notify_event_playback_help",
+        "status": "draft",
+        "source": "sha256:02e4c0511fffb8ee09f86025ed79cfcd8d8856d4246be03ce4384ba4b3617f5b",
+        "text": "Odešle upozornění, když někdo spustí sledování nebo poslech."
+    },
+    {
+        "key": "settings.notify_event_seerr",
+        "status": "draft",
+        "source": "sha256:7bed24266e748ffd3268f43028c38a60476951f2854689ab41d7e1a84729a5c3",
+        "text": "Upozornění na nové požadavky ze Seerr"
+    },
+    {
+        "key": "settings.notify_event_seerr_help",
+        "status": "draft",
+        "source": "sha256:fd98ccaf2d3753974886fc929c5f60c2ab7493e768fb46ddd63b09175b8e5c0f",
+        "text": "Odešle upozornění, když do Seerr přijde nový požadavek."
+    },
+    {
+        "key": "settings.notify_quiet_heading",
+        "status": "draft",
+        "source": "sha256:47cddbc6866c3df24bb8d606170b998c9a5cfa5f9dfc3e97b221b152a7ed1189",
+        "text": "Tichý režim"
+    },
+    {
+        "key": "settings.notify_quiet_enable",
+        "status": "draft",
+        "source": "sha256:56eb7ff7871f6adf8163b3cdbc5685ce7e9c4a38c73d59fa1909d9d0e3c37809",
+        "text": "Zapnout tichý režim"
+    },
+    {
+        "key": "settings.notify_quiet_help",
+        "status": "draft",
+        "source": "sha256:9ececf5be7d4b49a808ffc4e045a21579bada6316ea16a995a64d454698c4ed3",
+        "text": "Přeskočí upozornění v tomto denním rozmezí ({timezone}) místo jejich pozdějšího odeslání. Testovací oznámení se posílají dál."
+    },
+    {
+        "key": "settings.notify_quiet_start",
+        "status": "draft",
+        "source": "sha256:a17d75b2eb961f115174eb2c20aacbd7a7eb33a5a496d3a8792a682e84c29188",
+        "text": "Začátek"
+    },
+    {
+        "key": "settings.notify_quiet_end",
+        "status": "draft",
+        "source": "sha256:3140863c318bca197f5d32bd1cdbb34b806813bbd983a3edadb08be25aa8def9",
+        "text": "Konec"
+    },
+    {
+        "key": "settings.notify_quiet_allow_seerr",
+        "status": "draft",
+        "source": "sha256:9f171205f101b1d3c487d9fb34fb87b630fe176069052e323904a9006147a32d",
+        "text": "Posílat upozornění na požadavky ze Seerr i během tichého režimu"
+    },
+    {
+        "key": "settings.notify_exclusions_link_prefix",
+        "status": "draft",
+        "source": "sha256:cc1c36125368eb945a07cf482945214c0860381ca5d7cf28e3161c1474181910",
+        "text": "Chcete vynechat konkrétní uživatele nebo knihovny? Výjimky nastavíte v sekci"
+    },
+    {
+        "key": "settings.notify_quiet_time_invalid",
+        "status": "draft",
+        "source": "sha256:fbd616130f289c63637ce7078e3063b13193c2cb014f2fe21b05c3f210b1118a",
+        "text": "Zadejte platný 24hodinový čas začátku a konce tichého režimu."
+    },
+    {
+        "key": "settings.notify_quiet_same_time",
+        "status": "draft",
+        "source": "sha256:7d042030c486684992812c5af65c63d5448bc69bf6a355fab55efd78a66083bf",
+        "text": "Začátek a konec tichého režimu se musí lišit."
     }
 ]

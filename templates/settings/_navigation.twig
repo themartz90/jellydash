@@ -1,10 +1,19 @@
 {% set nav_sections = [] %}
-{% if can_manage_global or ui_language_choice_available or can_manage_push %}
+{% if can_manage_global or ui_language_choice_available %}
     {% set nav_sections = nav_sections|merge([{id: 'general', label: t('settings.general'), icon: 'general'}]) %}
 {% endif %}
 {% if can_manage_global %}
     {% set nav_sections = nav_sections|merge([
         {id: 'connections', label: t('settings.section_connections'), icon: 'connections'},
+    ]) %}
+{% endif %}
+{% if can_manage_global or can_manage_push %}
+    {% set nav_sections = nav_sections|merge([
+        {id: 'notifications', label: t('settings.notifications'), icon: 'notifications'},
+    ]) %}
+{% endif %}
+{% if can_manage_global %}
+    {% set nav_sections = nav_sections|merge([
         {id: 'tracking', label: t('settings.section_tracking'), icon: 'tracking'},
         {id: 'data', label: t('settings.section_data'), icon: 'data', badge: layout.poster_review_count|default(0)},
     ]) %}
@@ -16,6 +25,8 @@
         <svg viewBox="0 0 24 24" focusable="false"><path d="M4 6h16M4 12h16M4 18h16M8 6a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0 -3 0M14 12a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0 -3 0M9 18a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0 -3 0"></path></svg>
     {% elseif icon == 'connections' %}
         <svg viewBox="0 0 24 24" focusable="false"><path d="M9.785 6l8.215 8.215l-2.054 2.054a5.81 5.81 0 1 1 -8.215 -8.215l2.054 -2.054zM4 20l3.5 -3.5M15 4l-3.5 3.5M20 9l-3.5 3.5"></path></svg>
+    {% elseif icon == 'notifications' %}
+        <svg viewBox="0 0 24 24" focusable="false"><path d="M10 5a2 2 0 1 1 4 0a7 7 0 0 1 4 6v3a4 4 0 0 0 2 3h-16a4 4 0 0 0 2 -3v-3a7 7 0 0 1 4 -6M9 17v1a3 3 0 0 0 6 0v-1"></path></svg>
     {% elseif icon == 'tracking' %}
         <svg viewBox="0 0 24 24" focusable="false"><path d="M4 4h16v2.172a2 2 0 0 1 -.586 1.414l-4.414 4.414v7l-6 2v-8.5l-4.48 -4.928a2 2 0 0 1 -.52 -1.345v-2.227z"></path></svg>
     {% elseif icon == 'data' %}

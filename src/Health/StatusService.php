@@ -11,6 +11,7 @@ use Mk\Framework\Jellyfin\HistoryPollDeferredException;
 use Mk\Framework\Jellyfin\JellyfinRuntime;
 use Mk\Framework\Jellyseerr\SeerrConfigService;
 use Mk\Framework\Notifications\NotificationChannelConfigService;
+use Mk\Framework\Notifications\NotificationPreferences;
 use Mk\Framework\Push\PushSubscriptionRepository;
 use Mk\Framework\Push\WebPushSender;
 use Mk\Framework\View;
@@ -143,8 +144,8 @@ final class StatusService
             || ($this->countSubscriptions ?? static fn (): int => (new PushSubscriptionRepository())->count())() > 0;
 
         foreach ([
-            ['playback_notifications', $this->text('worker_label_playback_notifications', 'Playback notifications'), 'playback_delivery', $historyInterval, $jellyfin === 'configured'],
-            ['request_notifications', $this->text('worker_label_request_notifications', 'Request notifications'), 'request_delivery', $requestInterval, $jellyseerr === 'configured' && Config::bool('SEERR_NOTIFY_ENABLED', true)],
+            ['playback_notifications', $this->text('worker_label_playback_notifications', 'Playback notifications'), 'playback_delivery', $historyInterval, $jellyfin === 'configured' && NotificationPreferences::playbackToggle()],
+            ['request_notifications', $this->text('worker_label_request_notifications', 'Request notifications'), 'request_delivery', $requestInterval, $jellyseerr === 'configured' && NotificationPreferences::seerrToggle()],
         ] as [$id, $label, $deliveryId, $interval, $sourceEnabled]) {
             $enabled = $notificationsEnabled && $sourceEnabled && $notificationsConfigured;
             $component = $this->worker($id, $label, $rows, $enabled ? 'configured' : 'disabled', $interval, $workersEnabled, $now);

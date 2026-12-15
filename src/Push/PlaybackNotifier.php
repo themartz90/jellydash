@@ -15,6 +15,7 @@ use Mk\Framework\Jellyfin\JellyfinLinks;
 use Mk\Framework\Jellyfin\PlayHistoryRepository;
 use Mk\Framework\Notifications\ClaimedNotificationDelivery;
 use Mk\Framework\Notifications\NotificationDispatcher;
+use Mk\Framework\Notifications\NotificationPreferences;
 
 /**
  * Turns freshly-started plays into notifications ("Sarah started watching...").
@@ -27,6 +28,7 @@ final class PlaybackNotifier
     // offline for a while doesn't fire a batch of stale "started" alerts.
     private const FRESH_WINDOW_SECONDS = 600;
 
+    /** @param (\Closure(): \DateTimeImmutable)|null $clock */
     public function __construct(
         private ?PlayHistoryRepository $history = null,
         private ?NotificationDispatcher $dispatcher = null,
@@ -34,6 +36,7 @@ final class PlaybackNotifier
         private ?WorkerMonitor $monitor = null,
         private ?JellyfinConnection $connection = null,
         private readonly bool $qualifyPrimary = false,
+        private ?\Closure $clock = null,
     ) {
     }
 
@@ -43,12 +46,16 @@ final class PlaybackNotifier
      */
     public function dispatch(): int
     {
-        if (!Config::bool('PUSH_ENABLED', true)) {
+        if (!NotificationPreferences::envMasterEnabled()) {
             return 0;
         }
 
+        $now = $this->clock !== null ? ($this->clock)() : null;
+        $suppress = !NotificationPreferences::playbackToggle()
+            || NotificationPreferences::suppressesPlayback($now);
+
         $dispatcher = $this->dispatcher ?? new NotificationDispatcher();
-        if (!$dispatcher->hasAnyChannel()) {
+        if (!$suppress && !$dispatcher->hasAnyChannel()) {
             return 0;
         }
 
@@ -56,7 +63,7 @@ final class PlaybackNotifier
         $primary = $serverId === JellyfinConnection::PRIMARY_ID;
         $history = $this->history ?? new PlayHistoryRepository(connection: $this->connection);
         if (!$primary) {
-            return $this->dispatchSecondary($history, $dispatcher, $serverId);
+            return $this->dispatchSecondary($history, $dispatcher, $serverId, $suppress);
         }
         $plays = $history->claimUnnotifiedPlays(
             $this->ignoredUsers(),
@@ -65,6 +72,13 @@ final class PlaybackNotifier
             NotificationLibraryExclusions::names(true),
         );
         if ($plays === []) {
+            return 0;
+        }
+
+        if ($suppress) {
+            foreach ($plays as $play) {
+                $history->acknowledgeNotificationClaim((int) $play['id'], (string) $play['notification_claim_token']);
+            }
             return 0;
         }
 
@@ -85,9 +99,34 @@ final class PlaybackNotifier
         return $notified;
     }
 
-    private function dispatchSecondary(PlayHistoryRepository $history, NotificationDispatcher $dispatcher, string $serverId): int
+    private function dispatchSecondary(PlayHistoryRepository $history, NotificationDispatcher $dispatcher, string $serverId, bool $suppress = false): int
     {
         $notified = 0;
+        if ($suppress) {
+            for ($i = 0; $i < 20; ++$i) {
+                try {
+                    $handled = $history->withCurrentPlayback(static function () use ($history): bool {
+                        $rules = $history->secondaryExclusions();
+                        $plays = $history->claimUnnotifiedPlays($rules['notification_users'], self::FRESH_WINDOW_SECONDS,
+                            ignoreLibraries: $rules['notification_libraries'], claimLimit: 1);
+                        if ($plays === []) {
+                            return false;
+                        }
+                        $history->acknowledgeNotificationClaim((int) $plays[0]['id'], (string) $plays[0]['notification_claim_token']);
+                        return true;
+                    });
+                } catch (JellyfinConnectionException $error) {
+                    if ($error->reason !== 'stale_connection') {
+                        throw $error;
+                    }
+                    break;
+                }
+                if (!$handled) {
+                    break;
+                }
+            }
+            return 0;
+        }
         ($this->monitor ?? new WorkerMonitor())->observe('playback_delivery', function () use ($history, $dispatcher, &$notified): bool {
             $allDelivered = true;
             for ($i = 0; $i < 20; ++$i) {

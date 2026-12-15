@@ -56,10 +56,11 @@ function makeAnchorTarget(panel) {
     };
 }
 
-function boot({ search = '', hash = '', initialSection = 'general', sections = ['general', 'connections', 'tracking', 'data', 'system'] } = {}) {
+function boot({ search = '', hash = '', initialSection = 'general', sections = ['general', 'connections', 'notifications', 'tracking', 'data', 'system'] } = {}) {
     const labels = {
         general: 'General',
         connections: 'Connections',
+        notifications: 'Notifications',
         tracking: 'Tracking & Exclusions',
         data: 'Data & Media',
         system: 'System',
@@ -72,9 +73,11 @@ function boot({ search = '', hash = '', initialSection = 'general', sections = [
     }
     const targets = {
         'settings-general': makeAnchorTarget(panels.general),
-        'notification-devices': makeAnchorTarget(panels.general),
         'settings-jellyfin': makeAnchorTarget(panels.connections),
         'settings-downloads': makeAnchorTarget(panels.connections),
+        'settings-notification-rules': makeAnchorTarget(panels.notifications),
+        'settings-notifications': makeAnchorTarget(panels.notifications),
+        'notification-devices': makeAnchorTarget(panels.notifications),
         'settings-exclusions': makeAnchorTarget(panels.tracking),
         'server-exclusions': makeAnchorTarget(panels.tracking),
         'import-history': makeAnchorTarget(panels.data),
@@ -229,6 +232,16 @@ function boot({ search = '', hash = '', initialSection = 'general', sections = [
     assert.equal(env.panels.general.hidden, true);
     assert.equal(env.currentLabel.textContent, 'Data & Media');
     assert.equal(env.targets['import-history'].scrolled, 1);
+}
+
+// 7. Notification anchors resolve to the dedicated Notifications panel.
+{
+    const env = boot({ hash: '#notification-devices', initialSection: 'general' });
+    assert.equal(env.tabs.notifications.getAttribute('aria-current'), 'page');
+    assert.equal(env.panels.notifications.hidden, false);
+    assert.equal(env.panels.general.hidden, true);
+    assert.equal(env.currentLabel.textContent, 'Notifications');
+    assert.equal(env.targets['notification-devices'].scrolled, 1);
 }
 
 console.log('Settings navigation frontend checks passed');

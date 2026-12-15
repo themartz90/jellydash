@@ -1507,6 +1507,116 @@
         "key": "settings.notify_webpush_note",
         "note": "Footer note on Notification channels card explaining where Web Push browser notifications are configured",
         "params": {},
-        "text": "Browser Web Push notifications still use VAPID keys in .env, and enrolled devices are managed under Settings > General."
+        "text": "Browser Web Push notifications still use VAPID keys in .env, and enrolled devices are managed below."
+    },
+    {
+        "key": "settings.notify_rules_title",
+        "note": "Heading of the Alerts & Quiet Hours card under Settings > Notifications",
+        "params": {},
+        "text": "Alerts & Quiet Hours"
+    },
+    {
+        "key": "settings.notify_rules_intro",
+        "note": "Subtitle of the Alerts & Quiet Hours card under Settings > Notifications",
+        "params": {},
+        "text": "Choose which events send alerts and set a daily quiet window."
+    },
+    {
+        "key": "settings.notify_quiet_active_badge",
+        "note": "Status pill shown on the Alerts & Quiet Hours card while Quiet Hours are currently active",
+        "params": {},
+        "text": "Quiet hours active"
+    },
+    {
+        "key": "settings.notify_env_disabled_note",
+        "note": "Notice shown when PUSH_ENABLED=false in .env disables all background notifications",
+        "params": {},
+        "text": "Background notifications are paused because PUSH_ENABLED=false is set in .env."
+    },
+    {
+        "key": "settings.notify_events_heading",
+        "note": "Fieldset legend for per-event notification toggles",
+        "params": {},
+        "text": "Alert events"
+    },
+    {
+        "key": "settings.notify_event_playback",
+        "note": "Checkbox label to enable or disable playback started notifications",
+        "params": {},
+        "text": "Playback started alerts"
+    },
+    {
+        "key": "settings.notify_event_playback_help",
+        "note": "Helper text below Playback started alerts checkbox",
+        "params": {},
+        "text": "Send an alert when someone starts watching or listening."
+    },
+    {
+        "key": "settings.notify_event_seerr",
+        "note": "Checkbox label to enable or disable new Seerr request notifications",
+        "params": {},
+        "text": "New Seerr request alerts"
+    },
+    {
+        "key": "settings.notify_event_seerr_help",
+        "note": "Helper text below New Seerr request alerts checkbox",
+        "params": {},
+        "text": "Send an alert when a new media request arrives in Seerr."
+    },
+    {
+        "key": "settings.notify_quiet_heading",
+        "note": "Fieldset legend for Quiet Hours schedule settings",
+        "params": {},
+        "text": "Quiet Hours"
+    },
+    {
+        "key": "settings.notify_quiet_enable",
+        "note": "Checkbox label to enable daily Quiet Hours",
+        "params": {},
+        "text": "Enable Quiet Hours"
+    },
+    {
+        "key": "settings.notify_quiet_help",
+        "note": "Helper text explaining Quiet Hours suppression and configured timezone",
+        "params": {
+            "timezone": "text"
+        },
+        "text": "Skip alerts during this daily window ({timezone}) instead of sending them later. Test notifications still send."
+    },
+    {
+        "key": "settings.notify_quiet_start",
+        "note": "Label for Quiet Hours start time input",
+        "params": {},
+        "text": "Start"
+    },
+    {
+        "key": "settings.notify_quiet_end",
+        "note": "Label for Quiet Hours end time input",
+        "params": {},
+        "text": "End"
+    },
+    {
+        "key": "settings.notify_quiet_allow_seerr",
+        "note": "Optional checkbox to allow Seerr request notifications during Quiet Hours",
+        "params": {},
+        "text": "Still send Seerr request alerts during Quiet Hours"
+    },
+    {
+        "key": "settings.notify_exclusions_link_prefix",
+        "note": "Short sentence leading into the Tracking & Exclusions link at the bottom of Alerts & Quiet Hours",
+        "params": {},
+        "text": "Want to ignore specific users or libraries? Manage exclusions under"
+    },
+    {
+        "key": "settings.notify_quiet_time_invalid",
+        "note": "Validation error when Quiet Hours start or end time is not valid HH:MM",
+        "params": {},
+        "text": "Enter valid 24-hour start and end times for Quiet Hours."
+    },
+    {
+        "key": "settings.notify_quiet_same_time",
+        "note": "Validation error when Quiet Hours is enabled with identical start and end times",
+        "params": {},
+        "text": "Quiet Hours start and end times must be different."
     }
 ]

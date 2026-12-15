@@ -294,7 +294,9 @@ Jellydash can ping you when someone starts playing and when a new Seerr request 
 
 Jellydash sends each alert through every configured channel. If any channel accepts it, the alert is marked as delivered, and failed channels aren't retried separately. If all channels fail, the alert goes into the retry queue.
 
-Configure Telegram, Pushover, Discord, ntfy and Gotify directly under **Settings > Connections > Notification channels**, or keep using `.env`. Each channel has a **Send test** button, an enable toggle, and a **Use .env** or **Remove** option when saved in Jellydash. Existing `.env` settings keep working as a fallback; saving a channel in Jellydash overrides its `.env` values without modifying `.env`, and secrets stay on the server. Web Push still uses `.env` for its VAPID server keys and browser permission for each receiving device under **Settings > General**.
+Configure Telegram, Pushover, Discord, ntfy and Gotify directly under **Settings > Notifications**, or keep using `.env`. Each channel has a **Send test** button, an enable toggle, and a **Use .env** or **Remove** option when saved in Jellydash. Existing `.env` settings keep working as a fallback; saving a channel in Jellydash overrides its `.env` values without modifying `.env`, and secrets stay on the server. Web Push still uses `.env` for its VAPID server keys, and enrolled browser devices appear at the bottom of **Settings > Notifications**.
+
+Under **Settings > Notifications > Alerts & Quiet Hours**, you can turn playback-started alerts or new Seerr request alerts on or off separately, and set a daily Quiet Hours window (using Jellydash's configured timezone). Alerts that happen during Quiet Hours are skipped instead of piling up afterward, with an optional toggle to let Seerr request alerts through. Test notifications still send during Quiet Hours.
 
 If you prefer configuring channels in `.env`, recreate the app container after changing them with `docker compose up -d --force-recreate app`. If you run the separate SQLite file with `-f docker-compose.sqlite.yml`, keep that option in this command too. A plain container restart does not reload Compose environment values.
 
@@ -302,8 +304,8 @@ If you are upgrading an existing MariaDB install and still want to configure cha
 
 Two things that apply to all channels:
 
-- Set the **Public dashboard URL** under **Settings > Connections > Notification channels** (or `APP_URL=https://your-dashboard.example.com` in `.env`) to include clickable dashboard links in Telegram, Pushover, Discord, ntfy and Gotify alerts. Web Push links use the dashboard that enrolled the browser.
-- You can exclude users from triggering alerts (usually yourself) in **Settings > Tracking & Exclusions**.
+- Set the **Public dashboard URL** under **Settings > Notifications** (or `APP_URL=https://your-dashboard.example.com` in `.env`) to include clickable dashboard links in Telegram, Pushover, Discord, ntfy and Gotify alerts. Web Push links use the dashboard that enrolled the browser.
+- You can exclude users or libraries from triggering alerts (usually yourself) under **Settings > Tracking & Exclusions**.
 
 You can test individual channels from Settings, or run this to test every configured channel from the command line:
 

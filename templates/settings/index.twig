@@ -38,7 +38,7 @@
             {% include 'settings/_navigation.twig' %}
 
             <div class="settings-layout">
-                {% if can_manage_global or ui_language_choice_available or can_manage_push %}
+                {% if can_manage_global or ui_language_choice_available %}
                 <div class="settings-panel" data-settings-panel="general"{{ current_section != 'general' ? ' hidden' : '' }}>
                     {% if can_manage_global or ui_language_choice_available %}
                         {% if can_manage_global %}
@@ -87,43 +87,6 @@
                         {% if can_manage_global %}
                             </form>
                         {% endif %}
-                    {% endif %}
-
-                    {% if can_manage_push %}
-                        <section class="settings-card" id="notification-devices" aria-labelledby="notification-devices-title">
-                            <header class="settings-card-head">
-                                <span class="settings-card-mark" aria-hidden="true">
-                                    <svg viewBox="0 0 24 24" focusable="false"><path d="M10 5a2 2 0 1 1 4 0a7 7 0 0 1 4 6v3a4 4 0 0 0 2 3h-16a4 4 0 0 0 2 -3v-3a7 7 0 0 1 4 -6M9 17v1a3 3 0 0 0 6 0v-1"></path></svg>
-                                </span>
-                                <span class="settings-card-copy">
-                                    <strong id="notification-devices-title">{{ t('settings.devices') }}</strong>
-                                    <span>{{ can_manage_all_push ? t('settings.devices_all') : t('settings.devices_account') }}</span>
-                                </span>
-                            </header>
-                            {% if push_devices_error %}
-                                <p class="settings-note" role="alert">{{ t('settings.devices_error') }}</p>
-                            {% elseif push_devices is empty %}
-                                <p class="settings-note">{{ t('settings.devices_empty') }}</p>
-                            {% else %}
-                                {% for device in push_devices %}
-                                    <div class="system-status-row">
-                                        <span class="system-status-state">{{ device.state == 'needs_reenrollment' ? t('settings.device_reenroll') : (device.state == 'active' ? t('settings.device_active') : (device.state == 'ineligible' ? t('settings.device_ineligible') : device.state|capitalize)) }}</span>
-                                        <span>
-                                            <strong>{{ device.current ? t('settings.current_browser') : device.label }}</strong>
-                                            <small>{% if device.owner %}{{ device.owner }}{% if device.created_at_label|default('') or device.last_success_at_label|default('') or device.failure_count > 0 %} · {% endif %}{% endif %}{% if device.created_at_label|default('') %}{{ t('settings.device_added', {date: device.created_at_label}) }}{% endif %}{% if device.last_success_at_label|default('') %}{% if device.created_at_label|default('') %} · {% endif %}{{ t('settings.device_delivered', {date: device.last_success_at_label}) }}{% endif %}{% if device.failure_count > 0 %}{% if device.created_at_label|default('') or device.last_success_at_label|default('') %} · {% endif %}{{ t('settings.device_failures', {count: device.failure_count}) }}{% endif %}</small>
-                                        </span>
-                                        <form action="?req=push-revoke" method="post">
-                                            <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
-                                            <input type="hidden" name="device_id" value="{{ device.id }}">
-                                            <button class="settings-secondary-btn" type="submit">{{ t('settings.remove') }}</button>
-                                        </form>
-                                    </div>
-                                {% endfor %}
-                            {% endif %}
-                            {% if can_manage_all_push and push_devices|filter(device => device.state == 'needs_reenrollment') is not empty %}
-                                <p class="settings-note">{{ t('settings.reenroll_help') }}</p>
-                            {% endif %}
-                        </section>
                     {% endif %}
                 </div>
                 {% endif %}
@@ -180,12 +143,59 @@
                             {% include "settings/_seerr_connection.twig" %}
                         </section>
                     {% endif %}
+                </div>
+                {% endif %}
 
-                    {% if notification_channels is defined and notification_channels is not null %}
+                {% if can_manage_global or can_manage_push %}
+                <div class="settings-panel" data-settings-panel="notifications"{{ current_section != 'notifications' ? ' hidden' : '' }}>
+                    {% if can_manage_global and notification_prefs is defined and notification_prefs is not null %}
+                        {% include "settings/_notification_rules.twig" %}
+                    {% endif %}
+
+                    {% if can_manage_global and notification_channels is defined and notification_channels is not null %}
                         {% include "settings/_notification_channels.twig" %}
                     {% endif %}
-                </div>
 
+                    {% if can_manage_push %}
+                        <section class="settings-card" id="notification-devices" aria-labelledby="notification-devices-title">
+                            <header class="settings-card-head">
+                                <span class="settings-card-mark" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24" focusable="false"><path d="M10 5a2 2 0 1 1 4 0a7 7 0 0 1 4 6v3a4 4 0 0 0 2 3h-16a4 4 0 0 0 2 -3v-3a7 7 0 0 1 4 -6M9 17v1a3 3 0 0 0 6 0v-1"></path></svg>
+                                </span>
+                                <span class="settings-card-copy">
+                                    <strong id="notification-devices-title">{{ t('settings.devices') }}</strong>
+                                    <span>{{ can_manage_all_push ? t('settings.devices_all') : t('settings.devices_account') }}</span>
+                                </span>
+                            </header>
+                            {% if push_devices_error %}
+                                <p class="settings-note" role="alert">{{ t('settings.devices_error') }}</p>
+                            {% elseif push_devices is empty %}
+                                <p class="settings-note">{{ t('settings.devices_empty') }}</p>
+                            {% else %}
+                                {% for device in push_devices %}
+                                    <div class="system-status-row">
+                                        <span class="system-status-state">{{ device.state == 'needs_reenrollment' ? t('settings.device_reenroll') : (device.state == 'active' ? t('settings.device_active') : (device.state == 'ineligible' ? t('settings.device_ineligible') : device.state|capitalize)) }}</span>
+                                        <span>
+                                            <strong>{{ device.current ? t('settings.current_browser') : device.label }}</strong>
+                                            <small>{% if device.owner %}{{ device.owner }}{% if device.created_at_label|default('') or device.last_success_at_label|default('') or device.failure_count > 0 %} · {% endif %}{% endif %}{% if device.created_at_label|default('') %}{{ t('settings.device_added', {date: device.created_at_label}) }}{% endif %}{% if device.last_success_at_label|default('') %}{% if device.created_at_label|default('') %} · {% endif %}{{ t('settings.device_delivered', {date: device.last_success_at_label}) }}{% endif %}{% if device.failure_count > 0 %}{% if device.created_at_label|default('') or device.last_success_at_label|default('') %} · {% endif %}{{ t('settings.device_failures', {count: device.failure_count}) }}{% endif %}</small>
+                                        </span>
+                                        <form action="?req=push-revoke" method="post">
+                                            <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                                            <input type="hidden" name="device_id" value="{{ device.id }}">
+                                            <button class="settings-secondary-btn" type="submit">{{ t('settings.remove') }}</button>
+                                        </form>
+                                    </div>
+                                {% endfor %}
+                            {% endif %}
+                            {% if can_manage_all_push and push_devices|filter(device => device.state == 'needs_reenrollment') is not empty %}
+                                <p class="settings-note">{{ t('settings.reenroll_help') }}</p>
+                            {% endif %}
+                        </section>
+                    {% endif %}
+                </div>
+                {% endif %}
+
+                {% if can_manage_global %}
                 <div class="settings-panel" data-settings-panel="tracking"{{ current_section != 'tracking' ? ' hidden' : '' }}>
                     <form class="settings-form" id="settings-short-plays-form" action="?req=settings" method="post" data-settings-form>
                         <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
