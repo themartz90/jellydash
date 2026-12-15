@@ -274,5 +274,47 @@
         "params": {},
         "text": "Full release notes",
         "note": "Link to the GitHub release."
+    },
+    {
+        "key": "release_dialog.v2_5_0_title",
+        "params": {},
+        "text": "Browser setup for Seerr & Notifications, Quiet Hours, and Spanish",
+        "note": "Jellydash 2.5.0 release dialog title."
+    },
+    {
+        "key": "release_dialog.v2_5_0_summary",
+        "params": {},
+        "text": "Set up Seerr and notification channels right in Settings, control alert events and Quiet Hours from a new Notifications tab, switch to Spanish or Argentine Spanish, and run Docker as a non-root user.",
+        "note": "Jellydash 2.5.0 release dialog summary."
+    },
+    {
+        "key": "release_dialog.v2_5_0_highlight_1",
+        "params": {},
+        "text": "Configure Seerr and your notification channels (Telegram, Pushover, Discord, ntfy, Gotify, and Public dashboard URL) directly in Settings with connection tests, enable toggles, and server-side secret storage. Existing .env values keep working as a fallback, and you can switch back to .env anytime.",
+        "note": "Jellydash 2.5.0 release dialog, first bullet, browser setup for Seerr and notification channels."
+    },
+    {
+        "key": "release_dialog.v2_5_0_highlight_2",
+        "params": {},
+        "text": "Settings now has a dedicated Notifications tab bringing together Alerts & Quiet Hours, Notification channels, and Browser notification devices. Turn playback-started and Seerr request alerts on or off separately, and set a daily Quiet Hours window (with an optional toggle to still allow Seerr alerts).",
+        "note": "Jellydash 2.5.0 release dialog, second bullet, dedicated Notifications tab and Quiet Hours."
+    },
+    {
+        "key": "release_dialog.v2_5_0_highlight_3",
+        "params": {},
+        "text": "Added Español (Argentina) with voseo (es-ar) and Español (España) with tuteo (es), bringing Jellydash to six languages in Settings > General, on the sign-in screen, and via APP_DEFAULT_LANGUAGE.",
+        "note": "Jellydash 2.5.0 release dialog, third bullet, Spanish and Argentine Spanish languages."
+    },
+    {
+        "key": "release_dialog.v2_5_0_highlight_4",
+        "params": {},
+        "text": "Docker Compose now respects a custom non-root user: \"UID:GID\" setting for both Apache and background workers without trying to chown mounted directories.",
+        "note": "Jellydash 2.5.0 release dialog, fourth bullet, non-root Docker Compose user support (#42)."
+    },
+    {
+        "key": "release_dialog.v2_5_0_link_1",
+        "params": {},
+        "text": "Full release notes",
+        "note": "Link to the GitHub release."
     }
 ]

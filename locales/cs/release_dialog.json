@@ -274,5 +274,47 @@
         "status": "draft",
         "text": "Úplné poznámky k vydání",
         "source": "sha256:1cc947b1eb645d26f0caf0f4ee534598a4e600549dc506b8d40bc14c26629b17"
+    },
+    {
+        "key": "release_dialog.v2_5_0_title",
+        "status": "draft",
+        "text": "Nastavení Seerr a oznámení v prohlížeči, tichý režim a španělština",
+        "source": "sha256:4f20dd9d6d817f7398da779a35525ff14a18c7b8f5c2216ef2dc1bb1575fd7e9"
+    },
+    {
+        "key": "release_dialog.v2_5_0_summary",
+        "status": "draft",
+        "text": "Nastavte Seerr i notifikační kanály přímo v Nastavení, ovládejte události a tichý režim v nové záložce Oznámení, přepněte na španělštinu nebo argentinskou španělštinu a spouštějte Docker bez roota.",
+        "source": "sha256:ba04c05afb883c494ab4024885270a6916110d55eb775c127a9dbc9ae941f889"
+    },
+    {
+        "key": "release_dialog.v2_5_0_highlight_1",
+        "status": "draft",
+        "text": "Seerr i notifikační kanály (Telegram, Pushover, Discord, ntfy, Gotify a veřejnou adresu přehledu) můžete nastavit přímo v Nastavení včetně testu připojení, přepínače zapnutí a uložení tajných klíčů pouze na serveru. Stávající hodnoty v .env fungují dál jako záloha a kdykoli se k nim můžete vrátit.",
+        "source": "sha256:355412f887fe940720e41bb094df3f3f6baf0576a5ed68eedbb41355fdfeeca1"
+    },
+    {
+        "key": "release_dialog.v2_5_0_highlight_2",
+        "status": "draft",
+        "text": "Nastavení má novou záložku Oznámení, která sdružuje Upozornění a tichý režim, Notifikační kanály a Zařízení pro oznámení v prohlížeči. Upozornění na spuštění přehrávání a na požadavky ze Seerr lze zapínat samostatně a nastavit denní tichý režim (s volitelnou výjimkou pro Seerr).",
+        "source": "sha256:1bff6bfba535d56f58ca189bbfdbf2400d1b5ba385128ce0aa0f54a58188dbc8"
+    },
+    {
+        "key": "release_dialog.v2_5_0_highlight_3",
+        "status": "draft",
+        "text": "Přibyla španělština pro Argentinu (es-ar) i Španělsko (es). Jellydash teď nabízí šest jazyků v Nastavení > Obecné, na přihlašovací obrazovce a přes proměnnou APP_DEFAULT_LANGUAGE.",
+        "source": "sha256:f51b578910311a9c7312675e6f54cec5f699c01aeacb11de31a0223f82d04932"
+    },
+    {
+        "key": "release_dialog.v2_5_0_highlight_4",
+        "status": "draft",
+        "text": "Docker Compose nově respektuje vlastní nastavení user: \"UID:GID\" bez oprávnění root pro Apache i procesy na pozadí, aniž by měnil vlastníka připojených složek.",
+        "source": "sha256:a510525425cae633d1081e761aa6c2ccdc86881b0782e8cd9a55418fafaf7987"
+    },
+    {
+        "key": "release_dialog.v2_5_0_link_1",
+        "status": "draft",
+        "text": "Úplné poznámky k vydání",
+        "source": "sha256:1cc947b1eb645d26f0caf0f4ee534598a4e600549dc506b8d40bc14c26629b17"
     }
 ]

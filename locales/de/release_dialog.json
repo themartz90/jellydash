@@ -274,5 +274,47 @@
         "status": "draft",
         "text": "Vollständige Versionshinweise",
         "source": "sha256:1cc947b1eb645d26f0caf0f4ee534598a4e600549dc506b8d40bc14c26629b17"
+    },
+    {
+        "key": "release_dialog.v2_5_0_title",
+        "status": "draft",
+        "text": "Browser-Einrichtung für Seerr & Benachrichtigungen, Ruhezeit und Spanisch",
+        "source": "sha256:4f20dd9d6d817f7398da779a35525ff14a18c7b8f5c2216ef2dc1bb1575fd7e9"
+    },
+    {
+        "key": "release_dialog.v2_5_0_summary",
+        "status": "draft",
+        "text": "Richte Seerr und Benachrichtigungskanäle direkt in den Einstellungen ein, steuere Ereignisse und Ruhezeiten im neuen Tab Benachrichtigungen, wechsle auf Spanisch oder argentinisches Spanisch und starte Docker ohne Root-Rechte.",
+        "source": "sha256:ba04c05afb883c494ab4024885270a6916110d55eb775c127a9dbc9ae941f889"
+    },
+    {
+        "key": "release_dialog.v2_5_0_highlight_1",
+        "status": "draft",
+        "text": "Richte Seerr und deine Benachrichtigungskanäle (Telegram, Pushover, Discord, ntfy, Gotify sowie die öffentliche Dashboard-URL) direkt in den Einstellungen ein, inklusive Verbindungstest, Aktivieren-Schalter und serverseitiger Speicherung geheimer Schlüssel. Bestehende .env-Werte bleiben als Rückfalloption erhalten.",
+        "source": "sha256:355412f887fe940720e41bb094df3f3f6baf0576a5ed68eedbb41355fdfeeca1"
+    },
+    {
+        "key": "release_dialog.v2_5_0_highlight_2",
+        "status": "draft",
+        "text": "Die Einstellungen bieten jetzt einen eigenen Bereich Benachrichtigungen für Benachrichtigungen & Ruhezeit, Benachrichtigungskanäle und Browser-Geräte. Schalte Wiedergabe- und Seerr-Benachrichtigungen getrennt ein oder aus und lege eine tägliche Ruhezeit fest (optional weiterhin mit Seerr-Hinweisen).",
+        "source": "sha256:1bff6bfba535d56f58ca189bbfdbf2400d1b5ba385128ce0aa0f54a58188dbc8"
+    },
+    {
+        "key": "release_dialog.v2_5_0_highlight_3",
+        "status": "draft",
+        "text": "Neu dabei sind Español (Argentina) mit Voseo (es-ar) und Español (España) mit Tuteo (es). Damit bietet Jellydash sechs Sprachen unter Einstellungen > Allgemein, auf der Anmeldeseite und über APP_DEFAULT_LANGUAGE.",
+        "source": "sha256:f51b578910311a9c7312675e6f54cec5f699c01aeacb11de31a0223f82d04932"
+    },
+    {
+        "key": "release_dialog.v2_5_0_highlight_4",
+        "status": "draft",
+        "text": "Docker Compose respektiert jetzt eine eigene Non-Root-Angabe user: \"UID:GID\" für Apache und alle Hintergrund-Worker, ohne Dateibesitzer in gemounteten Ordnern per chown zu ändern.",
+        "source": "sha256:a510525425cae633d1081e761aa6c2ccdc86881b0782e8cd9a55418fafaf7987"
+    },
+    {
+        "key": "release_dialog.v2_5_0_link_1",
+        "status": "draft",
+        "text": "Vollständige Versionshinweise",
+        "source": "sha256:1cc947b1eb645d26f0caf0f4ee534598a4e600549dc506b8d40bc14c26629b17"
     }
 ]

@@ -274,5 +274,47 @@
         "status": "draft",
         "text": "Notes de version complètes",
         "source": "sha256:1cc947b1eb645d26f0caf0f4ee534598a4e600549dc506b8d40bc14c26629b17"
+    },
+    {
+        "key": "release_dialog.v2_5_0_title",
+        "status": "draft",
+        "text": "Configuration web de Seerr et des notifications, heures calmes et espagnol",
+        "source": "sha256:4f20dd9d6d817f7398da779a35525ff14a18c7b8f5c2216ef2dc1bb1575fd7e9"
+    },
+    {
+        "key": "release_dialog.v2_5_0_summary",
+        "status": "draft",
+        "text": "Configurez Seerr et vos canaux de notification depuis les Paramètres, gérez les événements et les heures calmes dans le nouvel onglet Notifications, passez en espagnol d’Espagne ou d’Argentine et lancez Docker sans root.",
+        "source": "sha256:ba04c05afb883c494ab4024885270a6916110d55eb775c127a9dbc9ae941f889"
+    },
+    {
+        "key": "release_dialog.v2_5_0_highlight_1",
+        "status": "draft",
+        "text": "Configurez Seerr et vos canaux de notification (Telegram, Pushover, Discord, ntfy, Gotify et l’URL publique du tableau de bord) directement dans les Paramètres avec tests de connexion, activation et stockage des secrets côté serveur. Les variables .env restent actives en secours et vous pouvez y revenir à tout moment.",
+        "source": "sha256:355412f887fe940720e41bb094df3f3f6baf0576a5ed68eedbb41355fdfeeca1"
+    },
+    {
+        "key": "release_dialog.v2_5_0_highlight_2",
+        "status": "draft",
+        "text": "Les Paramètres disposent désormais d’un onglet Notifications regroupant Alertes et heures calmes, Canaux de notification et Appareils de notification du navigateur. Activez ou désactivez séparément les alertes de lecture et de demandes Seerr, et définissez des heures calmes quotidiennes (avec option pour laisser passer Seerr).",
+        "source": "sha256:1bff6bfba535d56f58ca189bbfdbf2400d1b5ba385128ce0aa0f54a58188dbc8"
+    },
+    {
+        "key": "release_dialog.v2_5_0_highlight_3",
+        "status": "draft",
+        "text": "Ajout d’Español (Argentina) avec voseo (es-ar) et d’Español (España) avec tuteo (es), portant Jellydash à six langues dans Paramètres > Général, sur l’écran de connexion et via APP_DEFAULT_LANGUAGE.",
+        "source": "sha256:f51b578910311a9c7312675e6f54cec5f699c01aeacb11de31a0223f82d04932"
+    },
+    {
+        "key": "release_dialog.v2_5_0_highlight_4",
+        "status": "draft",
+        "text": "Docker Compose respecte désormais un réglage personnalisé non-root user: \"UID:GID\" pour Apache comme pour les tâches en arrière-plan, sans tenter de modifier les propriétaires des dossiers montés.",
+        "source": "sha256:a510525425cae633d1081e761aa6c2ccdc86881b0782e8cd9a55418fafaf7987"
+    },
+    {
+        "key": "release_dialog.v2_5_0_link_1",
+        "status": "draft",
+        "text": "Notes de version complètes",
+        "source": "sha256:1cc947b1eb645d26f0caf0f4ee534598a4e600549dc506b8d40bc14c26629b17"
     }
 ]
