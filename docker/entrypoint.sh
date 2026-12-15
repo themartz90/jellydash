@@ -32,18 +32,46 @@ if [ "$is_console" = "1" ]; then
     exec "$@"
 fi
 
-mkdir -p /var/www/html/cache \
-    /var/www/html/var/cache \
-    /var/www/html/var/data \
-    /var/www/html/var/log \
-    /var/www/html/var/sessions \
-    /var/www/html/public/uploads \
-    /var/www/html/public/uploads/images
+uid=$(id -u)
 
-chown -R www-data:www-data \
-    /var/www/html/cache \
+# Compose's user setting applies to the web server and every PHP worker.
+run_php() {
+    if [ "$uid" = 0 ]; then
+        gosu www-data php "$@"
+    else
+        php "$@"
+    fi
+}
+
+prepare_runtime_dirs() {
+    if [ "$uid" = 0 ]; then
+        mkdir -p "$@" /var/www/html/var/data /var/www/html/public/uploads/images
+        chown -R www-data:www-data "$@" /var/www/html/var/data
+        return
+    fi
+
+    # SQLite also needs write access beside the database for its journal.
+    set -- "$@" /var/www/html/public/uploads/images
+    case "$(printf '%s' "${DB_DRIVER:-}" | tr '[:upper:]' '[:lower:]')" in
+        sqlite|sqlite3)
+            db=${DB_NAME:-framework}
+            set -- "$@" "$(dirname -- "$db")"
+            if [ -e "$db" ] && { [ ! -f "$db" ] || [ ! -r "$db" ] || [ ! -w "$db" ]; }; then
+                echo "[entrypoint] Check SQLite file permissions for $uid:$(id -g) at $db." >&2
+                exit 1
+            fi
+            ;;
+    esac
+    for dir do
+        if ! mkdir -p -- "$dir" || [ ! -r "$dir" ] || [ ! -w "$dir" ] || [ ! -x "$dir" ]; then
+            echo "[entrypoint] $dir must be readable and writable by $uid:$(id -g). Check the volume permissions." >&2
+            exit 1
+        fi
+    done
+}
+
+prepare_runtime_dirs /var/www/html/cache \
     /var/www/html/var/cache \
-    /var/www/html/var/data \
     /var/www/html/var/log \
     /var/www/html/var/sessions \
     /var/www/html/public/uploads
@@ -57,7 +85,7 @@ find /var/www/html/cache -mindepth 1 -maxdepth 1 -type d -exec rm -rf {} + 2>/de
 # Optional auth: seed the initial admin when configured. Idempotent: an
 # existing user is never touched, so in-app password changes survive restarts.
 if [ -n "${AUTH_ADMIN_USER:-}" ] && [ -n "${AUTH_ADMIN_PASSWORD:-}" ]; then
-    gosu www-data php /var/www/html/bin/console.php user:ensure || true
+    run_php /var/www/html/bin/console.php user:ensure || true
 fi
 
 # Resolve the same boolean and interval rules used by the status page. This
@@ -76,7 +104,7 @@ if [ "$workers_enabled" = "1" ]; then
     # the dashboard open.
     (
         while true; do
-            gosu www-data php /var/www/html/bin/console.php history:watch || true
+            run_php /var/www/html/bin/console.php history:watch || true
             sleep "${POLL_INTERVAL}"
         done
     ) &
@@ -85,7 +113,7 @@ if [ "$workers_enabled" = "1" ]; then
     # one persistent worker so idle containers avoid repeated PHP process boots.
     (
         while true; do
-            gosu www-data php /var/www/html/bin/console.php artwork:watch || true
+            run_php /var/www/html/bin/console.php artwork:watch || true
             sleep 30
         done
     ) &
@@ -94,7 +122,7 @@ if [ "$workers_enabled" = "1" ]; then
     # a cold scan inside a visitor's request.
     (
         while true; do
-            gosu www-data php /var/www/html/bin/console.php libraries:warm || true
+            run_php /var/www/html/bin/console.php libraries:warm || true
             sleep "${LIBRARIES_CACHE_TTL}"
         done
     ) &
@@ -104,7 +132,7 @@ if [ "$workers_enabled" = "1" ]; then
     # the container, while sleeping quietly when Seerr is not configured.
     (
         while true; do
-            gosu www-data php /var/www/html/bin/console.php seerr:watch || true
+            run_php /var/www/html/bin/console.php seerr:watch || true
             sleep "${SEERR_POLL_INTERVAL}"
         done
     ) &
@@ -113,7 +141,7 @@ if [ "$workers_enabled" = "1" ]; then
     # persistent loop that slows down when no download clients are active.
     (
         while true; do
-            gosu www-data php /var/www/html/bin/console.php downloads:watch || true
+            run_php /var/www/html/bin/console.php downloads:watch || true
             sleep "${DOWNLOADS_POLL_INTERVAL}"
         done
     ) &
@@ -121,7 +149,7 @@ else
     # Expiring external data is local maintenance and also runs when polling is off.
     (
         while true; do
-            gosu www-data php /var/www/html/bin/console.php artwork:expire --watch || true
+            run_php /var/www/html/bin/console.php artwork:expire --watch || true
             sleep 60
         done
     ) &

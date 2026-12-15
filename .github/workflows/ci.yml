@@ -170,6 +170,9 @@ jobs:
           output=$(docker run --rm --env POLLER_ENABLED=OFF jellydash:ci sh -c 'sleep 1' 2>&1)
           printf '%s\n' "$output" | grep -F '[entrypoint] network polling disabled (POLLER_ENABLED is false or invalid); local poster expiry remains active'
 
+      - name: Check non-root startup with writable bind mounts
+        run: bash .github/scripts/check-non-root.sh
+
       - name: Check Apache configuration
         run: docker run --rm --entrypoint apache2ctl jellydash:ci -t
 

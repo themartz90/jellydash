@@ -153,6 +153,14 @@ If you want to use your own MariaDB server or mount modules, copy [docker-compos
 
 To set up alerts, see [Notifications](#notifications).
 
+### Running Docker as a non-root user
+
+If you manage the folder permissions yourself, you can set `user: "1000:1000"` under `services.app` in your Compose file. Replace the numbers with your UID and GID. Jellydash runs the web server and background jobs as that user and leaves file ownership alone.
+
+Give that user read and write access to the folders mounted at `cache`, `var/cache`, `var/log`, `var/sessions` and `public/uploads` under `/var/www/html`. For SQLite, include `var/data` and the existing database file too. Docker's named volumes may already belong to `www-data`, so check their permissions before switching.
+
+Leave `user` out to keep the default setup. Jellydash starts as root and prepares the folders for `www-data`.
+
 ### Connecting another Jellyfin server
 
 Open **Settings > Connections > Jellyfin servers > Add server**. Enter the URL and an API key from the other Jellyfin server. Choose **Test** to see its reported name, edit the label if you like, and save. Everyone who can view this Jellydash installation can see activity from all connected servers.
