@@ -14,9 +14,9 @@
 </p>
 
 <p align="center">
-  <img src="public/assets/img/languages/us.svg" width="16" alt="">&nbsp;English &thinsp;<img src="public/assets/img/languages/cz.svg" width="16" alt="">&nbsp;Čeština &thinsp;<img src="public/assets/img/languages/de.svg" width="16" alt="">&nbsp;Deutsch &thinsp;<img src="public/assets/img/languages/fr.svg" width="16" alt="">&nbsp;Français
+  <img src="public/assets/img/languages/us.svg" width="16" alt="">&nbsp;English &thinsp;<img src="public/assets/img/languages/cz.svg" width="16" alt="">&nbsp;Čeština &thinsp;<img src="public/assets/img/languages/de.svg" width="16" alt="">&nbsp;Deutsch &thinsp;<img src="public/assets/img/languages/ar.svg" width="16" alt="">&nbsp;Español (Argentina) &thinsp;<img src="public/assets/img/languages/es.svg" width="16" alt="">&nbsp;Español (España) &thinsp;<img src="public/assets/img/languages/fr.svg" width="16" alt="">&nbsp;Français
   <br>
-  <sub>4 languages available · <a href="docs/TRANSLATIONS.md">Translation guide</a> · <a href="https://github.com/themartz90/jellydash/discussions/40">Translation discussion</a></sub>
+  <sub>6 languages available · <a href="docs/TRANSLATIONS.md">Translation guide</a> · <a href="https://github.com/themartz90/jellydash/discussions/40">Translation discussion</a></sub>
 </p>
 
 ---
@@ -255,9 +255,9 @@ Updating then means `git pull` and running the same command again. For a source-
 
 Choose your language in **Settings → General → Language** or on the sign-in screen. The selector lists languages alphabetically by their own names. Jellydash remembers the choice in that browser. Media titles, server logs and messages sent to external notification channels keep their original wording.
 
-To start new browsers in another language, set `APP_DEFAULT_LANGUAGE=cs` in `.env`. The available codes are `cs` (Čeština), `de` (Deutsch), `en` (English) and `fr` (Français). With Docker Compose, recreate the app container to apply the change. If you maintain your own Compose file, pass the variable to the app container. English is the default when the setting is empty or unsupported. Anyone who has already chosen a language keeps that choice.
+To start new browsers in another language, set `APP_DEFAULT_LANGUAGE=cs` in `.env`. The available codes are `cs` (Čeština), `de` (Deutsch), `en` (English), `es-ar` (Español, Argentina), `es` (Español, España) and `fr` (Français). With Docker Compose, recreate the app container to apply the change. If you maintain your own Compose file, pass the variable to the app container. English is the default when the setting is empty or unsupported. Anyone who has already chosen a language keeps that choice.
 
-The Docker image includes PHP's Intl extension. For a direct PHP install, enable `intl` in your web server’s PHP configuration to use Czech, German or French. English works without the extension.
+The Docker image includes PHP's Intl extension. For a direct PHP install, enable `intl` in your web server’s PHP configuration to use any language other than English.
 
 ## Downloads
 

@@ -84,7 +84,7 @@ final class SettingsLocaleTemplateTest extends TestCase
                 $choices[] = $button->getAttribute('value');
             }
             self::assertSame(array_keys($translator->selectableLocales()), $choices);
-            foreach (['en' => 'us', 'cs' => 'cz', 'de' => 'de', 'fr' => 'fr', 'qaa' => null] as $locale => $flag) {
+            foreach (['en' => 'us', 'cs' => 'cz', 'de' => 'de', 'es-ar' => 'ar', 'es' => 'es', 'fr' => 'fr', 'qaa' => null] as $locale => $flag) {
                 $option = $row . '//button[@name="language" and @value="' . $locale . '"]';
                 self::assertSame($translator->selectableLocales()[$locale], $xpath->evaluate('string(' . $option . '/span[@lang="' . $locale . '"])'));
                 self::assertSame($flag === null ? 0 : 1, (int) $xpath->evaluate('count(' . $option . '/img)'));

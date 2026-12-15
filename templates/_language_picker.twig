@@ -5,7 +5,7 @@
 
 {% if ui_language_choice_available %}
 {% if language_picker_style|default('') == 'settings' %}
-    {% set flags = {en: 'us', cs: 'cz', de: 'de', fr: 'fr'} %}
+    {% set flags = {en: 'us', cs: 'cz', de: 'de', 'es-ar': 'ar', es: 'es', fr: 'fr'} %}
     <div class="settings-language-row">
         <span class="settings-language-label" id="settings-language-label">{{ t('navigation.language') }}</span>
         <div class="settings-language-controls">

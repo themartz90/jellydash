@@ -113,6 +113,35 @@ final class I18nTest extends TestCase
         ], LocalePreference::cookieOptions(true, 100));
     }
 
+    public function testSpanishVariantsKeepSeparateDefaultsAndBrowserChoices(): void
+    {
+        if (!LocaleRegistry::localizationAvailable()) {
+            self::markTestSkipped('Regional language choices require native Intl.');
+        }
+        $registry = new LocaleRegistry();
+        $oldDefault = getenv('APP_DEFAULT_LANGUAGE');
+        $oldCookies = $_COOKIE;
+        try {
+            foreach (['es-ar' => 'es-AR', 'es' => 'es-ES'] as $locale => $tag) {
+                unset($_COOKIE[LocalePreference::COOKIE]);
+                putenv('APP_DEFAULT_LANGUAGE=' . $locale);
+                $translator = LocalePreference::translator();
+                self::assertSame($locale, $translator->locale);
+                self::assertSame($tag, $registry->tag($locale));
+                self::assertSame(['one', 'many', 'other'], $registry->cardinals($locale));
+                self::assertSame('1 transmisión', $translator->text('now_playing.stream_count', ['count' => 1]));
+                self::assertSame('2 transmisiones', $translator->text('now_playing.stream_count', ['count' => 2]));
+                $saved = $locale === 'es' ? 'es-ar' : 'es';
+                $_COOKIE[LocalePreference::COOKIE] = $saved;
+                self::assertSame($saved, LocalePreference::translator()->locale);
+                self::assertSame($locale, LocalePreference::translator($locale)->locale);
+            }
+        } finally {
+            $_COOKIE = $oldCookies;
+            putenv($oldDefault === false ? 'APP_DEFAULT_LANGUAGE' : 'APP_DEFAULT_LANGUAGE=' . $oldDefault);
+        }
+    }
+
     public function testEndonymsUseStableAccentAwareOrdering(): void
     {
         if (!LocaleRegistry::localizationAvailable()) {

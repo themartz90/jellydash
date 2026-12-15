@@ -71,10 +71,12 @@ test('formats a locale supplied by the registry without a browser change', () =>
     assert.equal(i18n.t('fixture.missing', { count: 1.5 }), '1.5 items');
 });
 
-test('formats German and French cardinal branches including French millions', () => {
+test('formats German, French and both Spanish cardinal branches including millions', () => {
     const samples = [
         ['de', 'de-DE', { one: 'one {count}', other: 'other {count}' }, ['other', 'one', 'other', 'other', 'other']],
         ['fr', 'fr-FR', { one: 'one {count}', many: 'many {count}', other: 'other {count}' }, ['one', 'one', 'one', 'other', 'many']],
+        ['es-ar', 'es-AR', { one: 'one {count}', many: 'many {count}', other: 'other {count}' }, ['other', 'one', 'other', 'other', 'many']],
+        ['es', 'es-ES', { one: 'one {count}', many: 'many {count}', other: 'other {count}' }, ['other', 'one', 'other', 'other', 'many']],
     ];
     for (const [locale, tag, forms, expected] of samples) {
         const i18n = runtime(locale, {

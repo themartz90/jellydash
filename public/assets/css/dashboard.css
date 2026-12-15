@@ -6707,6 +6707,8 @@ dialog:modal .seerr-notification:not([hidden]) {
     .stream-card-top .method-badge span {
         font-size: 9.5px;
         letter-spacing: .5px;
+        white-space: normal;
+        text-align: center;
     }
 
     .stream-card-top .quality-chip {
@@ -6806,6 +6808,36 @@ dialog:modal .seerr-notification:not([hidden]) {
     }
 }
 
+@media (max-width: 440px) {
+    [data-now-playing-telemetry] {
+        grid-template-columns: repeat(3, auto);
+    }
+
+    [data-now-playing-telemetry] .now-playing-metric {
+        padding-inline: 5px;
+    }
+
+    [data-now-playing-telemetry] dt {
+        gap: 4px;
+        letter-spacing: 0;
+    }
+
+    .stream-card-top {
+        column-gap: 6px;
+    }
+
+    .stream-card-top .now-pill,
+    .stream-card-top .method-badge {
+        padding-inline: 6px;
+        gap: 4px;
+    }
+
+    .stream-card-top .now-pill,
+    .stream-card-top .method-badge span {
+        letter-spacing: 0;
+    }
+}
+
 @media (max-width: 380px) {
     .statistics-range-control {
         display: grid;
@@ -6889,6 +6921,7 @@ dialog:modal .seerr-notification:not([hidden]) {
 
 .language-picker-controls {
     display: flex;
+    flex-wrap: wrap;
     gap: 6px;
 }
 
@@ -6904,8 +6937,8 @@ dialog:modal .seerr-notification:not([hidden]) {
     background: var(--color-card);
 }
 
-.language-picker select { flex: 1; }
-.language-picker button { cursor: pointer; }
+.language-picker select { flex: 1 1 160px; }
+.language-picker button { flex: 1 0 auto; cursor: pointer; }
 .language-picker select:focus-visible,
 .language-picker button:focus-visible { outline: 2px solid var(--color-purple); outline-offset: 2px; }
 

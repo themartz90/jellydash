@@ -15,6 +15,8 @@ final class LocaleRegistry
         'en' => ['tag' => 'en-US', 'label' => 'English', 'cardinals' => ['one', 'other']],
         'cs' => ['tag' => 'cs-CZ', 'label' => 'Čeština', 'cardinals' => ['one', 'few', 'many', 'other']],
         'de' => ['tag' => 'de-DE', 'label' => 'Deutsch', 'cardinals' => ['one', 'other']],
+        'es-ar' => ['tag' => 'es-AR', 'label' => 'Español (Argentina)', 'cardinals' => ['one', 'many', 'other']],
+        'es' => ['tag' => 'es-ES', 'label' => 'Español (España)', 'cardinals' => ['one', 'many', 'other']],
         'fr' => ['tag' => 'fr-FR', 'label' => 'Français', 'cardinals' => ['one', 'many', 'other']],
     ];
 
