@@ -68,7 +68,7 @@
     {
         "key": "settings.downloads_help",
         "status": "draft",
-        "text": "Downloads anzeigen und Updates deiner Clients abrufen. Beim Ausschalten bleiben gespeicherte Clients und letzte Aktivitäten erhalten.",
+        "text": "Downloads anzeigen und Aktualisierungen von deinen Clients abrufen. Beim Ausschalten bleiben gespeicherte Clients und letzte Aktivitäten erhalten.",
         "source": "sha256:12b36935e5fbd3b1a9dc286e7ff0584031102adbe9995d4afb11032bd6c007ae"
     },
     {
@@ -290,7 +290,7 @@
     {
         "key": "settings.users_history_help",
         "status": "draft",
-        "text": "Benutzer erscheinen hier, sobald sie im Wiedergabeverlauf auftauchen. Üblicherweise kannst du dich selbst ausschließen.",
+        "text": "Benutzer erscheinen hier, sobald sie im Wiedergabeverlauf auftauchen. Meist schließt man sich selbst aus.",
         "source": "sha256:515d26be68cf669fc8a8be4b60da893302449939d297fc82d39ab9e28b7e0f55"
     },
     {
@@ -867,7 +867,7 @@
         "key": "settings.jellyfin_secret_help",
         "status": "draft",
         "source": "sha256:1d01da432b8516583c76754894ba93f91ae0ee0b9fe435952c7f170b171a4f21",
-        "text": "Erstelle einen Schlüssel in Jellyfin unter Dashboard > API Keys. Bei einer gespeicherten Verbindung leer lassen, um ihren Schlüssel zu behalten. Gib den Schlüssel erneut ein, um Umgebungseinstellungen zu überschreiben. Gespeicherte Schlüssel liegen in der Jellydash-Datenbank."
+        "text": "Erstelle einen Schlüssel in Jellyfin unter Dashboard > API-Schlüssel. Bei einer gespeicherten Verbindung leer lassen, um ihren Schlüssel zu behalten. Gib den Schlüssel erneut ein, um Umgebungseinstellungen zu überschreiben. Gespeicherte Schlüssel liegen in der Jellydash-Datenbank."
     },
     {
         "key": "settings.jellyfin_advanced",
@@ -1035,7 +1035,7 @@
         "key": "settings.jellyfin_api_history_busy",
         "status": "draft",
         "source": "sha256:b0b741f3fbd1a648b6a4edbf40c378232d68b18bc9f69708e94730325125ffd2",
-        "text": "Der Verlauf ist beschäftigt. Versuche es gleich erneut."
+        "text": "Der Verlauf wird gerade verwendet. Versuche es gleich erneut."
     },
     {
         "key": "settings.jellyfin_api_storage_failed",
@@ -1125,7 +1125,7 @@
         "key": "settings.server_key_help",
         "status": "draft",
         "source": "sha256:03d2a1050f46bec3994b11a58fe25843b3ce039ee69452453d4790a2d018fe8c",
-        "text": "Erstelle einen API-Schlüssel in Jellyfin unter Dashboard > API Keys. Gespeicherte Schlüssel liegen in der Jellydash-Datenbank."
+        "text": "Erstelle einen API-Schlüssel in Jellyfin unter Dashboard > API-Schlüssel. Gespeicherte Schlüssel liegen in der Jellydash-Datenbank."
     },
     {
         "key": "settings.server_select",
@@ -1257,7 +1257,7 @@
         "key": "settings.seerr_intro",
         "status": "draft",
         "source": "sha256:88d7f5f302dd78517d6e512e9b122353b363ce7521032ade6a9e7b2e05754b51",
-        "text": "Anfragenverwaltung und optionales Löschen von Dateien für Seerr."
+        "text": "Anfrageverwaltung und optionales Löschen von Dateien für Seerr."
     },
     {
         "key": "settings.jellyfin_badge_environment",
@@ -1280,7 +1280,7 @@
     {
         "key": "settings.completion_threshold",
         "status": "draft",
-        "text": "Abschlussschwelle (%)",
+        "text": "Als abgeschlossen ab (%)",
         "source": "sha256:0e15f811204089abd4ffb3a1d477770d48d4ee6765666f1951cf77f7214c07d2"
     },
     {
@@ -1347,7 +1347,7 @@
         "key": "settings.integration_api_permission",
         "status": "draft",
         "source": "sha256:7207b5dd831f5f7fc17536bef3f0434d6a5e77f39da38b1d2a8033445c5609fe",
-        "text": "Nur Eigentümer und Admins können Integrationseinstellungen ändern."
+        "text": "Nur Besitzer und Administratoren können Integrationseinstellungen ändern."
     },
     {
         "key": "settings.integration_api_method",
@@ -1515,7 +1515,7 @@
         "key": "settings.seerr_permissions_heading",
         "status": "draft",
         "source": "sha256:1c4588a492ac77bdab1fdb99684675f00a642007d874616ca49a44998afe2f57",
-        "text": "Anfragenverwaltung"
+        "text": "Anfrageverwaltung"
     },
     {
         "key": "settings.seerr_open_settings",
@@ -1533,7 +1533,7 @@
         "key": "settings.notify_channels_intro",
         "status": "draft",
         "source": "sha256:8b67bd0c1a29d16be6e627f18600b9acebece8375e111c7f9b7f096675fdbf28",
-        "text": "Sende Wiedergabe- und Seerr-Anfragenbenachrichtigungen an Telegram, Pushover, Discord, ntfy oder Gotify."
+        "text": "Sende Benachrichtigungen zu Wiedergaben und Seerr-Anfragen an Telegram, Pushover, Discord, ntfy oder Gotify."
     },
     {
         "key": "settings.notify_active_count",
@@ -1551,7 +1551,7 @@
         "key": "settings.notify_app_url_help",
         "status": "draft",
         "source": "sha256:0994dec64325045c2ab88d9c65a068c7fd82c5ec6f46f680b176fc2c751e8e4b",
-        "text": "Wird als klickbarer Link in Telegram-, Pushover-, Discord-, ntfy- und Gotify-Benachrichtigungen eingefügt. Fällt auf APP_URL aus .env zurück."
+        "text": "Wird als klickbarer Link in Telegram-, Pushover-, Discord-, ntfy- und Gotify-Benachrichtigungen eingefügt. Standardmäßig gilt APP_URL aus .env. Wenn du diesen Standardwert im Feld entfernst und das Feld leer speicherst, entfällt der Link."
     },
     {
         "key": "settings.notify_configure",

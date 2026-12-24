@@ -368,7 +368,7 @@
   {
     "key": "external_posters.this_history_group_changed_refresh_and_open",
     "status": "draft",
-    "text": "Diese Verlaufsgruppe wurde geändert. Aktualisiere sie und öffne sie erneut.",
+    "text": "Diese Verlaufsgruppe wurde geändert. Lade die Seite neu und öffne die Gruppe erneut.",
     "source": "sha256:a5a3df12320bea3306f4c66d88f49791bf383ded41c31c0544ad7d0630e3045f"
   },
   {

@@ -323,7 +323,11 @@
       "to": "number",
       "total": "number"
     },
-    "text": "Showing {from}–{to} of {total} plays",
+    "plural": "total",
+    "forms": {
+      "one": "Showing {from}–{to} of {total} play",
+      "other": "Showing {from}–{to} of {total} plays"
+    },
     "note": "History result summary. The total is the filtered result count."
   },
   {
@@ -644,7 +648,11 @@
       "processed": "number",
       "total": "number"
     },
-    "text": "{processed} of {total} plays checked",
+    "plural": "total",
+    "forms": {
+      "one": "{processed} of {total} play checked",
+      "other": "{processed} of {total} plays checked"
+    },
     "note": "Progress of the import scan."
   },
   {

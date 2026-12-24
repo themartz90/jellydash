@@ -248,7 +248,7 @@
   {
     "key": "recap.cover_title",
     "status": "draft",
-    "text": "{month} auf dem Bildschirm.",
+    "text": "{month} im Rückblick.",
     "source": "sha256:05bd65b8342d3e4da4bc672ac7f8119ea7be2595cfd0663e521ccdb78eb99325"
   },
   {

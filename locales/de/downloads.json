@@ -638,7 +638,7 @@
   {
     "key": "downloads.last_known_prefix",
     "status": "draft",
-    "text": "· Letztes bekanntes Update",
+    "text": "· Letzte bekannte Aktualisierung",
     "source": "sha256:e7b8ce454f6510f6e1c610647d105cb7cd63f582c8e0352534ccf248c17e6b23"
   },
   {
@@ -1334,7 +1334,7 @@
   {
     "key": "downloads.last_known",
     "status": "draft",
-    "text": "Letztes bekanntes Update",
+    "text": "Letzte bekannte Aktualisierung",
     "source": "sha256:6af13bc697177f273548c28166046eb0f8976ebb744981339e49bc4e1355a41c"
   },
   {

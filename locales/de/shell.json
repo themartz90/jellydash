@@ -602,7 +602,7 @@
   {
     "key": "shell.worker_downloads_waiting",
     "status": "draft",
-    "text": "Warten auf das erste Download-Update. Prüfe bei anhaltender Wartezeit den Zeitplan der Erfassung.",
+    "text": "Warten auf die erste Download-Aktualisierung. Prüfe bei anhaltender Wartezeit den Zeitplan der Erfassung.",
     "source": "sha256:2d205b9bbca7be1a8647e1167e1eb737764a20010d9b3d80ba745ef2231b59e1"
   },
   {

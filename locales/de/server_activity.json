@@ -458,7 +458,7 @@
   {
     "key": "server_activity.last_update_help",
     "status": "draft",
-    "text": "Beim letzten erfolgreichen Update. Die aktuelle Aufgabenaktivität ist nicht verfügbar.",
+    "text": "Bei der letzten erfolgreichen Aktualisierung. Die aktuelle Aufgabenaktivität ist nicht verfügbar.",
     "source": "sha256:f364f4fc675f0a984db0f2bf2dcb7da9454a7babbb07be04df59c568204db9c6"
   },
   {
@@ -560,7 +560,7 @@
   {
     "key": "server_activity.last_update_unknown",
     "status": "draft",
-    "text": "Der Zeitpunkt des letzten erfolgreichen Updates ist nicht verfügbar.",
+    "text": "Der Zeitpunkt der letzten erfolgreichen Aktualisierung ist nicht verfügbar.",
     "source": "sha256:350c6e088b77657361e5bf3d4bb5dfa47c844028c3683af2047cf2d27fd7eb7b"
   },
   {
@@ -728,7 +728,7 @@
   {
     "key": "server_activity.state_aborted",
     "status": "draft",
-    "text": "Abgebrochen",
+    "text": "Unterbrochen",
     "source": "sha256:38d640d201acfa603eabb60f633fe08839c923c5828c09fee235e226b92e39d7"
   },
   {

@@ -248,7 +248,7 @@
   {
     "key": "history.unique_users",
     "status": "draft",
-    "text": "Einzelne Benutzer",
+    "text": "Verschiedene Benutzer",
     "source": "sha256:073378e96bdeeb42a7a1f3181b22a6e0368b5e1863dd6b8474d47917c4872489"
   },
   {
@@ -392,8 +392,11 @@
   {
     "key": "history.shown_range",
     "status": "draft",
-    "text": "Wiedergaben angezeigt: {from}–{to} von insgesamt {total}",
-    "source": "sha256:c93802e6c3e709dbae90e12f0b91693a56984067c5f4874342f6c8a5ff9205ad"
+    "forms": {
+      "one": "{from}–{to} von {total} Wiedergabe",
+      "other": "{from}–{to} von {total} Wiedergaben"
+    },
+    "source": "sha256:9dcd067df8622100b41428a1410a799710c6c99334499b66298f570a0b15af18"
   },
   {
     "key": "history.shown_zero",
@@ -728,8 +731,11 @@
   {
     "key": "history.import_checked",
     "status": "draft",
-    "text": "Wiedergaben geprüft: {processed} von insgesamt {total}",
-    "source": "sha256:26bf051ac1475426a22c237a4103c34cd990ca31732324259ba6bc6e3749f324"
+    "forms": {
+      "one": "{processed} von {total} Wiedergabe geprüft",
+      "other": "{processed} von {total} Wiedergaben geprüft"
+    },
+    "source": "sha256:359fc3f1488df7309c50e341d1037864dd783da4205a57330ecb8cd35f9c02eb"
   },
   {
     "key": "history.import_skipped",

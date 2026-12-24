@@ -476,7 +476,7 @@
   {
     "key": "playback.downloads_first_update",
     "status": "draft",
-    "text": "Warten auf erstes Update",
+    "text": "Warten auf die erste Aktualisierung",
     "source": "sha256:30342b101cda1ac56eb52867107cba21e5523451240bb8821497a33b38d6a27d"
   },
   {
@@ -807,7 +807,7 @@
       "key": "playback.subtitle_burn_in",
       "status": "draft",
       "source": "sha256:ca222249c47b91c0f672b8d24992b9d4e26b343a74c2d58a62aad580e658cb33",
-      "text": "Einbrennen"
+      "text": "Eingebrannt"
   },
   {
       "key": "playback.transcode_progress",

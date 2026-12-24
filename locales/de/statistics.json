@@ -596,7 +596,7 @@
     {
         "key": "statistics.versus_previous",
         "status": "draft",
-        "text": "{change} % gegenüber {period} zuvor",
+        "text": "{change} % zum Vorzeitraum ({period})",
         "source": "sha256:0d8cea8d417371f696318c3ce1d5d027007f222ad55494a3fb07a45a2b8acfc4"
     },
     {
@@ -873,8 +873,8 @@
         "key": "statistics.unique_viewers_count",
         "status": "draft",
         "forms": {
-            "one": "{count} einzelner Zuschauer",
-            "other": "{count} einzelne Zuschauer"
+            "one": "{count} Zuschauer",
+            "other": "{count} verschiedene Zuschauer"
         },
         "source": "sha256:36b50c277cda2c949c976d024d9aa3586bde2d47cddad5d02796b955f700ecd8"
     },
@@ -883,7 +883,7 @@
         "status": "draft",
         "forms": {
             "one": "Für {count} entfernten Film gibt es einen möglichen Ersatz. Prüfe ihn in den Einstellungen.",
-            "other": "Für {count} entfernte Filme gibt es möglichen Ersatz. Prüfe ihn in den Einstellungen."
+            "other": "Für {count} entfernte Filme gibt es mögliche Ersatzfilme. Prüfe sie in den Einstellungen."
         },
         "source": "sha256:3790b6e610159f543669da8bd4d3e2248677bb204fe183526c98d2ba3891fd12"
     },

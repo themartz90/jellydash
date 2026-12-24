@@ -368,8 +368,13 @@
   {
     "key": "history.shown_range",
     "status": "draft",
-    "text": "Zobrazeno {from}–{to} z {total} přehrání",
-    "source": "sha256:c93802e6c3e709dbae90e12f0b91693a56984067c5f4874342f6c8a5ff9205ad"
+    "forms": {
+      "one": "Zobrazeno {from}–{to} z {total} přehrání",
+      "few": "Zobrazeno {from}–{to} z {total} přehrání",
+      "many": "Zobrazeno {from}–{to} z {total} přehrání",
+      "other": "Zobrazeno {from}–{to} z {total} přehrání"
+    },
+    "source": "sha256:9dcd067df8622100b41428a1410a799710c6c99334499b66298f570a0b15af18"
   },
   {
     "key": "history.shown_zero",
@@ -722,8 +727,13 @@
   {
     "key": "history.import_checked",
     "status": "draft",
-    "text": "Zkontrolováno {processed} z {total} přehrání",
-    "source": "sha256:26bf051ac1475426a22c237a4103c34cd990ca31732324259ba6bc6e3749f324"
+    "forms": {
+      "one": "Zkontrolováno {processed} z {total} přehrání",
+      "few": "Zkontrolováno {processed} z {total} přehrání",
+      "many": "Zkontrolováno {processed} z {total} přehrání",
+      "other": "Zkontrolováno {processed} z {total} přehrání"
+    },
+    "source": "sha256:359fc3f1488df7309c50e341d1037864dd783da4205a57330ecb8cd35f9c02eb"
   },
   {
     "key": "history.import_result",

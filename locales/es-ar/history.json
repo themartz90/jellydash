@@ -368,8 +368,12 @@
     {
         "key": "history.shown_range",
         "status": "draft",
-        "text": "Reproducciones: {from}–{to} de {total}",
-        "source": "sha256:c93802e6c3e709dbae90e12f0b91693a56984067c5f4874342f6c8a5ff9205ad"
+        "forms": {
+            "one": "Reproducciones: {from}–{to} de {total}",
+            "many": "Reproducciones: {from}–{to} de {total}",
+            "other": "Reproducciones: {from}–{to} de {total}"
+        },
+        "source": "sha256:9dcd067df8622100b41428a1410a799710c6c99334499b66298f570a0b15af18"
     },
     {
         "key": "history.shown_zero",
@@ -722,8 +726,12 @@
     {
         "key": "history.import_checked",
         "status": "draft",
-        "text": "Reproducciones revisadas: {processed} de {total}",
-        "source": "sha256:26bf051ac1475426a22c237a4103c34cd990ca31732324259ba6bc6e3749f324"
+        "forms": {
+            "one": "Reproducciones revisadas: {processed} de {total}",
+            "many": "Reproducciones revisadas: {processed} de {total}",
+            "other": "Reproducciones revisadas: {processed} de {total}"
+        },
+        "source": "sha256:359fc3f1488df7309c50e341d1037864dd783da4205a57330ecb8cd35f9c02eb"
     },
     {
         "key": "history.import_result",
