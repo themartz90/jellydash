@@ -1,0 +1,19 @@
+{
+  "version": "2.6.0",
+  "auto_show": true,
+  "title": "Year in Review",
+  "summary": "Open Year in Review in Statistics and pick a day on the calendar to see what you watched.",
+  "highlights": [
+    "Hide names, profile pictures or titles before saving a monthly or yearly recap image.",
+    "Save History filters in this browser or see when a viewer played the same title. Admins can export filtered results as CSV.",
+    "Statistics shows the most common client for each transcode reason Jellyfin reports. Select a reason to see the matching plays.",
+    "Choose where each type of alert goes, delay playback alerts or turn on notifications when a server goes offline and comes back.",
+    "Statistics and recaps flag periods when Jellydash may have missed plays."
+  ],
+  "links": [
+    {
+      "label": "Full release notes",
+      "url": "https://github.com/themartz90/jellydash/releases/tag/v2.6.0"
+    }
+  ]
+}

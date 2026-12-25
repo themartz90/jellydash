@@ -316,5 +316,53 @@
         "params": {},
         "text": "Full release notes",
         "note": "Link to the GitHub release."
+    },
+    {
+        "key": "release_dialog.v2_6_0_title",
+        "params": {},
+        "text": "Year in Review",
+        "note": "Title for Jellydash 2.6.0."
+    },
+    {
+        "key": "release_dialog.v2_6_0_summary",
+        "params": {},
+        "text": "Open Year in Review in Statistics and pick a day on the calendar to see what you watched.",
+        "note": "Summary and calendar navigation for Jellydash 2.6.0."
+    },
+    {
+        "key": "release_dialog.v2_6_0_highlight_1",
+        "params": {},
+        "text": "Hide names, profile pictures or titles before saving a monthly or yearly recap image.",
+        "note": "Privacy options for exported recap images for Jellydash 2.6.0."
+    },
+    {
+        "key": "release_dialog.v2_6_0_highlight_2",
+        "params": {},
+        "text": "Save History filters in this browser or see when a viewer played the same title. Admins can export filtered results as CSV.",
+        "note": "History filters, timeline and admin CSV export for Jellydash 2.6.0."
+    },
+    {
+        "key": "release_dialog.v2_6_0_highlight_3",
+        "params": {},
+        "text": "Statistics shows the most common client for each transcode reason Jellyfin reports. Select a reason to see the matching plays.",
+        "note": "Transcode reasons in Statistics for Jellydash 2.6.0."
+    },
+    {
+        "key": "release_dialog.v2_6_0_highlight_4",
+        "params": {},
+        "text": "Choose where each type of alert goes, delay playback alerts or turn on notifications when a server goes offline and comes back.",
+        "note": "Notification settings for admins for Jellydash 2.6.0."
+    },
+    {
+        "key": "release_dialog.v2_6_0_highlight_5",
+        "params": {},
+        "text": "Statistics and recaps flag periods when Jellydash may have missed plays.",
+        "note": "Possible gaps in playback collection for Jellydash 2.6.0."
+    },
+    {
+        "key": "release_dialog.v2_6_0_link_1",
+        "params": {},
+        "text": "Full release notes",
+        "note": "Link to the GitHub release for Jellydash 2.6.0."
     }
 ]

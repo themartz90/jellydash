@@ -316,5 +316,53 @@
         "status": "draft",
         "text": "Notas de versión completas",
         "source": "sha256:1cc947b1eb645d26f0caf0f4ee534598a4e600549dc506b8d40bc14c26629b17"
+    },
+    {
+        "key": "release_dialog.v2_6_0_title",
+        "status": "draft",
+        "text": "Resumen anual",
+        "source": "sha256:849dcb16ad3f1e039e974054558c8e898d1075706c9ef3db36cb48b34229159e"
+    },
+    {
+        "key": "release_dialog.v2_6_0_summary",
+        "status": "draft",
+        "text": "Abrí el resumen anual en Estadísticas y elegí un día en el calendario para ver qué viste.",
+        "source": "sha256:b6f34a493b6ea0e5c9148075cc41fab3c5464fe1dfd64f068d1080acaaa23ce7"
+    },
+    {
+        "key": "release_dialog.v2_6_0_highlight_1",
+        "status": "draft",
+        "text": "Ocultá nombres, fotos de perfil o títulos antes de guardar el resumen mensual o anual como imagen.",
+        "source": "sha256:3d85672edcb30353d9016599ae2ac089161adb7d40942dd9d45345dbf3205e83"
+    },
+    {
+        "key": "release_dialog.v2_6_0_highlight_2",
+        "status": "draft",
+        "text": "En el historial podés guardar filtros en este navegador o ver cuándo reprodujo una persona el mismo título. Los administradores pueden exportar los resultados filtrados en CSV.",
+        "source": "sha256:50dbb1215bb8423fea710bcb9711bd8c3d81fbbded844df6095d408e573f7dd1"
+    },
+    {
+        "key": "release_dialog.v2_6_0_highlight_3",
+        "status": "draft",
+        "text": "Para cada motivo de transcodificación que indica Jellyfin, las estadísticas muestran el cliente más frecuente. Seleccioná un motivo para ver las reproducciones correspondientes.",
+        "source": "sha256:fb969c1c094163f60b4e2e349147c033a40a9af61edf7025baa7850bfb11c281"
+    },
+    {
+        "key": "release_dialog.v2_6_0_highlight_4",
+        "status": "draft",
+        "text": "Elegí dónde recibir cada tipo de aviso. También podés demorar los avisos de inicio de reproducción y activar las alertas cuando un servidor deje de responder y cuando vuelva a estar disponible.",
+        "source": "sha256:5427169f5cbdd1b0dcb62b54e5d9db36b2a0af9ec49ff5733ea0b8de9620a904"
+    },
+    {
+        "key": "release_dialog.v2_6_0_highlight_5",
+        "status": "draft",
+        "text": "Las estadísticas y los resúmenes señalan los períodos en los que Jellydash podría haber omitido alguna reproducción.",
+        "source": "sha256:ab73223cf32ec9ce359d8d308ea8e8c2f6015c21473ef5d9a681e74098b6d72e"
+    },
+    {
+        "key": "release_dialog.v2_6_0_link_1",
+        "status": "draft",
+        "text": "Notas de versión completas",
+        "source": "sha256:57ef0af119c4b5aa90d807953f59e71f82a671cb8201a4bca3cffc45c5536eee"
     }
 ]

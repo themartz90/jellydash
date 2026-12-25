@@ -316,5 +316,53 @@
         "status": "draft",
         "text": "Notes de version complètes",
         "source": "sha256:1cc947b1eb645d26f0caf0f4ee534598a4e600549dc506b8d40bc14c26629b17"
+    },
+    {
+        "key": "release_dialog.v2_6_0_title",
+        "status": "draft",
+        "text": "Bilan annuel",
+        "source": "sha256:849dcb16ad3f1e039e974054558c8e898d1075706c9ef3db36cb48b34229159e"
+    },
+    {
+        "key": "release_dialog.v2_6_0_summary",
+        "status": "draft",
+        "text": "Dans Statistiques, ouvrez le bilan annuel et choisissez un jour dans le calendrier pour voir ce que vous avez regardé.",
+        "source": "sha256:b6f34a493b6ea0e5c9148075cc41fab3c5464fe1dfd64f068d1080acaaa23ce7"
+    },
+    {
+        "key": "release_dialog.v2_6_0_highlight_1",
+        "status": "draft",
+        "text": "Masquez les noms, les photos de profil ou les titres avant d’enregistrer votre bilan mensuel ou annuel sous forme d’image.",
+        "source": "sha256:3d85672edcb30353d9016599ae2ac089161adb7d40942dd9d45345dbf3205e83"
+    },
+    {
+        "key": "release_dialog.v2_6_0_highlight_2",
+        "status": "draft",
+        "text": "Dans l’historique, enregistrez vos filtres dans ce navigateur ou retrouvez les dates auxquelles une personne a regardé le même titre. Les administrateurs peuvent exporter les résultats filtrés au format CSV.",
+        "source": "sha256:50dbb1215bb8423fea710bcb9711bd8c3d81fbbded844df6095d408e573f7dd1"
+    },
+    {
+        "key": "release_dialog.v2_6_0_highlight_3",
+        "status": "draft",
+        "text": "Pour chaque motif de transcodage signalé par Jellyfin, les statistiques indiquent le client le plus fréquent. Sélectionnez un motif pour afficher les lectures correspondantes.",
+        "source": "sha256:fb969c1c094163f60b4e2e349147c033a40a9af61edf7025baa7850bfb11c281"
+    },
+    {
+        "key": "release_dialog.v2_6_0_highlight_4",
+        "status": "draft",
+        "text": "Choisissez les canaux pour chaque type de notification. Vous pouvez aussi retarder les alertes de début de lecture et recevoir une alerte quand un serveur devient inaccessible puis quand il répond à nouveau.",
+        "source": "sha256:5427169f5cbdd1b0dcb62b54e5d9db36b2a0af9ec49ff5733ea0b8de9620a904"
+    },
+    {
+        "key": "release_dialog.v2_6_0_highlight_5",
+        "status": "draft",
+        "text": "Les statistiques et les bilans signalent les périodes où Jellydash a pu manquer des lectures.",
+        "source": "sha256:ab73223cf32ec9ce359d8d308ea8e8c2f6015c21473ef5d9a681e74098b6d72e"
+    },
+    {
+        "key": "release_dialog.v2_6_0_link_1",
+        "status": "draft",
+        "text": "Notes de version complètes",
+        "source": "sha256:57ef0af119c4b5aa90d807953f59e71f82a671cb8201a4bca3cffc45c5536eee"
     }
 ]
