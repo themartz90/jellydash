@@ -63,8 +63,54 @@ final class JellyfinSessionMapperTest extends TestCase
         $this->assertSame('MKV → TS', $stream['containerPath']);
         $this->assertSame('HEVC · AC3 · MKV', $stream['sourceMediaLabel']);
         $this->assertSame('HEVC · AAC · TS', $stream['outputMediaLabel']);
-        $this->assertContains('Audio codec not supported', $stream['transcodeReasons']);
+        $this->assertSame(['Image-based subtitles'], $stream['transcodeReasons']);
         $this->assertSame('stream-diagnostics-84097828fc31', $stream['diagnosticsId']);
+    }
+
+    public function testAudioTrackCannotClaimAConvertedVideoStream(): void
+    {
+        $session = $this->episodeSession();
+        $session['NowPlayingItem']['Type'] = 'Audio';
+        $session['NowPlayingItem']['MediaStreams'] = [['Type' => 'Audio', 'Codec' => 'ac3']];
+        $session['TranscodingInfo'] = ['IsVideoDirect' => false, 'IsAudioDirect' => false, 'AudioCodec' => 'aac'];
+        $stream = (new JellyfinSessionMapper())->map([$session])['streams'][0];
+        self::assertSame('Audio Transcode', $stream['methodLabel']);
+        self::assertSame('AC3 → AAC', $stream['quality']);
+        self::assertSame('', $stream['displayFacts']['quality']['suffix']);
+        self::assertSame('AC3 → AAC', $stream['displayFacts']['quality']['source']);
+    }
+
+    public function testConversionDoesNotImplyAnUnsupportedCodec(): void
+    {
+        $mapper = new JellyfinSessionMapper();
+        foreach ([
+            [false, true, ['ContainerBitrateExceedsLimit'], ['Container bitrate exceeds the limit']],
+            [true, false, ['AudioChannelsNotSupported'], ['Audio channel count not supported']],
+            [false, false, [], []],
+            [false, false, ['VideoCodecNotSupported', 'VideoCodecNotSupported'], ['Video codec not supported']],
+            [true, false, 'AudioCodecNotSupported, AudioChannelsNotSupported', ['Audio codec not supported', 'Audio channel count not supported']],
+            [true, false, [' ', null, ['invalid'], 5, 'FutureReason'], ['Future Reason']],
+        ] as [$video, $audio, $reasons, $expected]) {
+            $session = $this->episodeSession();
+            $session['TranscodingInfo'] = [
+                'IsVideoDirect' => $video, 'IsAudioDirect' => $audio, 'TranscodeReasons' => $reasons,
+            ];
+            $stream = $mapper->map([$session])['streams'][0];
+            self::assertSame($expected, $stream['transcodeReasons']);
+            self::assertSame($expected, array_column($stream['displayFacts']['reasons'], 'label'));
+        }
+    }
+
+    public function testMissingDirectFlagsKeepConversionTypeUnknown(): void
+    {
+        $session = $this->episodeSession();
+        unset($session['TranscodingInfo']);
+        $stream = (new JellyfinSessionMapper())->map([$session])['streams'][0];
+        self::assertNull($stream['isVideoDirect']);
+        self::assertNull($stream['isAudioDirect']);
+        self::assertSame('Transcoding', $stream['methodLabel']);
+        self::assertSame([], $stream['transcodeReasons']);
+        self::assertStringNotContainsString('Video transcode', $stream['quality']);
     }
 
     public function testDirectMovieMapsTitleAndRuntimeSubtitle(): void

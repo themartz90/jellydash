@@ -103,6 +103,19 @@ final class RouterTest extends TestCase
         $this->assertSame(200, http_response_code());
     }
 
+    public function testYearInReviewIsASeparateStatisticsView(): void
+    {
+        ob_start();
+        (new Router(new View()))->dispatch('year', 'statistics');
+        $output = (string) ob_get_clean();
+
+        self::assertSame(200, http_response_code());
+        self::assertStringContainsString('<h1>Year in Review</h1>', $output);
+        self::assertStringContainsString('class="recap-page recap-year"', $output);
+        self::assertStringContainsString('href="/statistics/year" aria-current="page"', $output);
+        self::assertStringContainsString('/assets/js/recap-year.js?v=' . View::ASSET_REVISION, $output);
+    }
+
     public function testMonthlyRecapRouteRendersWithoutSampleActivity(): void
     {
         ob_start();

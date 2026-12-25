@@ -218,7 +218,7 @@ final class PlaybackReportingParser
         }
 
         $titles = $this->titles($itemType, $tokens[4]);
-        $method = $this->playMethod($tokens[5]);
+        $method = $this->playMethod($tokens[5], $itemType);
         $endedAt = $this->endedAt($startedAt, $playDuration);
         $userId = $this->playbackId($tokens[1]);
         $canonicalUser = $userId !== '' ? $userId : trim($tokens[1]);
@@ -348,7 +348,7 @@ final class PlaybackReportingParser
      *     is_audio_direct: ?int
      * }
      */
-    private function playMethod(string $raw): array
+    private function playMethod(string $raw, string $itemType): array
     {
         $raw = trim($raw);
 
@@ -358,14 +358,13 @@ final class PlaybackReportingParser
             $videoDirect = $video === 'direct';
             $audioDirect = $audio === 'direct';
 
-            $detail = 'Video Transcode';
-            if ($video !== '' && $audio !== '') {
-                if ($videoDirect && $audioDirect) {
-                    $detail = 'Remux';
-                } elseif ($videoDirect) {
-                    $detail = 'Audio Transcode';
-                }
-            }
+            $detail = match (true) {
+                $video === '' || $audio === '' => 'Transcoding',
+                $videoDirect && $audioDirect => 'Remux',
+                !$audioDirect && ($videoDirect || $itemType === 'Audio') => 'Audio Transcode',
+                $itemType !== 'Audio' => 'Video Transcode',
+                default => 'Transcoding',
+            };
 
             return [
                 'play_method' => 'Transcode',

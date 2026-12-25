@@ -53,6 +53,17 @@ final class PlaybackStatisticsService
         );
     }
 
+    /** Earlier windows share only the all-time rankings, on the real cache clock.
+     * @return array<string, mixed>
+     */
+    public function historicalData(string $range, \DateTimeImmutable $through, \DateTimeImmutable $now): array
+    {
+        $directory = $this->source === null ? null : CACHE_DIR . '/statistics/' . $this->source->cacheKey();
+        $cache = $this->payloadCache ?? new StatisticsPayloadCache($directory);
+
+        return $this->buildData($range, $through, $cache, $this->cacheContextFingerprint(), $now);
+    }
+
     /**
      * @return array<string, mixed>
      */
@@ -69,13 +80,14 @@ final class PlaybackStatisticsService
         ?\DateTimeImmutable $now,
         ?StatisticsPayloadCache $mostWatchedCache,
         ?string $contextFingerprint,
+        ?\DateTimeImmutable $cacheTime = null,
     ): array {
         $range = array_key_exists($range, self::RANGES) ? $range : 'week';
         $now ??= new \DateTimeImmutable('now');
         $repository = $this->source?->history() ?? $this->repository ?? new PlayHistoryRepository();
         $periodStart = StatisticsPeriod::currentStart($range, $now);
         $periodEnd = $periodStart === null ? null : $now->setTime(0, 0)->modify('+1 day');
-        $rows = $repository->statisticsRowsForPeriod($periodStart, $periodEnd);
+        $rows = $repository->statisticsRowsForPeriod($periodStart, $periodEnd, includeConversion: true);
         $previousRows = $this->previousRows($repository, $range, $now);
 
         $users = array_map(function (array $user) use ($range, $periodStart, $periodEnd): array {
@@ -103,16 +115,32 @@ final class PlaybackStatisticsService
             );
         }
         $codecCounts = $this->counts($rows, 'source_video_codec');
-        $reasonCounts = $this->reasonCounts($rows);
-        $reasonSessions = $this->reasonSessionCount($rows);
+        $breakdown = TranscodeBreakdown::summarize($rows);
+        $reasonSessions = $breakdown['covered'];
+        $conversions = [];
+        foreach ($breakdown['types'] as $type => $count) {
+            $conversions[] = [
+                'type' => $type, 'count' => $count,
+                'href' => $this->historyUrl($range, $periodStart, $periodEnd, method: 'transcode-' . $type),
+            ];
+        }
+        $insights = $breakdown['insights'];
+        foreach ($insights as &$insight) {
+            $tokens = $breakdown['members'][$insight['name']];
+            $insight['href'] = $this->historyUrl($range, $periodStart, $periodEnd, method: 'transcode', reasons: $tokens);
+            $insight['clientHref'] = $this->historyUrl(
+                $range, $periodStart, $periodEnd, client: $insight['client'], method: 'transcode', reasons: $tokens,
+            );
+        }
+        unset($insight);
         $codecs = $this->bars($codecCounts, 'Other codecs', $this->codecMembers($rows));
         foreach ($codecs as &$codec) {
             $codec['href'] = $this->historyUrl($range, $periodStart, $periodEnd, codecs: $codec['members']);
         }
         unset($codec);
-        $reasons = $this->bars($reasonCounts, 'Other reasons', $this->reasonMembers($rows));
+        $reasons = $this->bars($breakdown['counts'], 'Other reasons', $breakdown['members']);
         foreach ($reasons as &$reason) {
-            $reason['href'] = $this->historyUrl($range, $periodStart, $periodEnd, reasons: $reason['members']);
+            $reason['href'] = $this->historyUrl($range, $periodStart, $periodEnd, method: 'transcode', reasons: $reason['members']);
         }
         unset($reason);
         $watchSeconds = $this->sumViewingSeconds($rows);
@@ -131,7 +159,7 @@ final class PlaybackStatisticsService
         $trending = $this->trending($rows, $range, $periodStart, $periodEnd, $allTimeTitleGroups);
         if ($mostWatchedCache !== null && $contextFingerprint !== null && $range !== 'all') {
             $mostWatched = $mostWatchedCache->rememberMostWatched(
-                $now,
+                $cacheTime ?? $now,
                 $contextFingerprint,
                 fn (): array => $this->mostWatched($repository, $range, $rows, null),
             );
@@ -203,6 +231,8 @@ final class PlaybackStatisticsService
             'hasCodecData' => $codecs !== [],
             'codecCoverage' => $this->codecCoverage(array_sum($codecCounts), $plays),
             'reasons' => $reasons,
+            'conversions' => $conversions,
+            'reasonInsights' => $insights,
             'hasReasonData' => $reasons !== [],
             'reasonCoverage' => $this->reasonCoverage($reasonSessions, $directness['transcode_count']),
             'clientsConic' => $clients['conic'],
@@ -1009,74 +1039,6 @@ final class PlaybackStatisticsService
         }
 
         return array_map(static fn (array $values): array => array_values(array_unique($values)), $members);
-    }
-
-    /**
-     * @param array<int, \Dibi\Row> $rows
-     * @return array<string, int>
-     */
-    private function reasonCounts(array $rows): array
-    {
-        $counts = [];
-
-        foreach ($rows as $row) {
-            foreach ($this->recordedReasons($row) as $reason) {
-                $label = trim($reason);
-                if ($label !== '') {
-                    $counts[$label] = ($counts[$label] ?? 0) + 1;
-                }
-            }
-        }
-
-        arsort($counts);
-
-        return $counts;
-    }
-
-    /** @return list<string> */
-    private function recordedReasons(\Dibi\Row $row): array
-    {
-        $decoded = json_decode((string) ($row['transcode_reasons'] ?? ''));
-        if (!is_array($decoded) || !array_is_list($decoded)) {
-            return [];
-        }
-
-        return array_values(array_filter($decoded, static fn (mixed $value): bool => is_string($value) && trim($value) !== ''));
-    }
-
-    /** @param array<int, \Dibi\Row> $rows
-     * @return array<string, list<string>>
-     */
-    private function reasonMembers(array $rows): array
-    {
-        $members = [];
-        foreach ($rows as $row) {
-            foreach ($this->recordedReasons($row) as $raw) {
-                $members[trim($raw)][] = $raw;
-            }
-        }
-
-        return array_map(static fn (array $values): array => array_values(array_unique($values)), $members);
-    }
-
-    /**
-     * @param array<int, \Dibi\Row> $rows
-     */
-    private function reasonSessionCount(array $rows): int
-    {
-        $sessions = 0;
-
-        foreach ($rows as $row) {
-            if ((string) ($row['play_method'] ?? '') !== 'Transcode') {
-                continue;
-            }
-
-            if ($this->recordedReasons($row) !== []) {
-                $sessions++;
-            }
-        }
-
-        return $sessions;
     }
 
     private function codecCoverage(int $covered, int $total): string

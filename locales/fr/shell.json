@@ -618,8 +618,8 @@
     {
         "key": "shell.worker_no_channel",
         "status": "draft",
-        "text": "Aucun canal de notification n’est configuré.",
-        "source": "sha256:7b62bd32065e4bca08e4e8cec905656aaef348f37a2933724501bfd85f45f93e"
+        "text": "Aucune des destinations sélectionnées n’est configurée.",
+        "source": "sha256:c78b9b9fbd558b659b46e15bb13da3fdb420347b2c1fbe0c4a41b377b9b0f146"
     },
     {
         "key": "shell.worker_source_disabled",
@@ -776,5 +776,11 @@
         "status": "draft",
         "text": "Paramètres de notification incomplets ou invalides : {channels}. Complétez-les ou effacez-les s’ils ne sont pas utilisés.",
         "source": "sha256:864a1f58ff8aebc9671051cf29c110d2e2207439e2b551e272aba7608a913837"
+    },
+    {
+        "key": "shell.worker_no_destination",
+        "status": "draft",
+        "text": "Aucune destination n’est sélectionnée pour cette alerte.",
+        "source": "sha256:f092d4dc3efa9721499bdd7bf27270df7d95854d19cf7ca73581c7869aa50985"
     }
 ]

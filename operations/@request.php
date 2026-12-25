@@ -183,6 +183,14 @@ use Mk\Framework\View;
                 \Mk\Framework\Notifications\NotificationPreferences::KEY_QUIET_END => $quietEnd,
                 \Mk\Framework\Notifications\NotificationPreferences::KEY_QUIET_ALLOW_SEERR => isset($_POST['notify_quiet_hours_allow_seerr']) ? '1' : '0',
             ];
+            if (array_key_exists('notification_routing_present', $_POST)) {
+                try {
+                    $routing = \Mk\Framework\Notifications\NotificationRouting::fromForm($_POST);
+                    $notificationRules[\Mk\Framework\Notifications\NotificationRouting::KEY] = $routing->encode();
+                } catch (\InvalidArgumentException) {
+                    $reject(400, 'settings.notify_routing_invalid', 'Check the notification delays and destinations, then save again.');
+                }
+            }
         }
 
         if ($all || $section === 'general') {

@@ -36,6 +36,10 @@
             <p class="settings-note">{{ t('settings.notify_event_seerr_help') }}</p>
         </fieldset>
 
+        {% if prefs.routing is defined %}
+            {% include 'settings/_notification_routing.twig' with {routing: prefs.routing} only %}
+        {% endif %}
+
         <fieldset class="settings-exclusion-group notify-rules-group">
             <legend>{{ t('settings.notify_quiet_heading') }}</legend>
             <label class="settings-check settings-check-toggle">

@@ -485,5 +485,171 @@
     "params": {},
     "text": "Unknown viewer",
     "note": "Fallback for an unavailable viewer name in the monthly recap."
+  },
+  {
+    "key": "recap.year_title",
+    "params": {},
+    "text": "Year in Review"
+  },
+  {
+    "key": "recap.year_subtitle",
+    "params": {},
+    "text": "Your viewing by calendar year."
+  },
+  {
+    "key": "recap.calendar_year",
+    "params": {},
+    "text": "Calendar year"
+  },
+  {
+    "key": "recap.year_empty",
+    "params": {},
+    "text": "No plays recorded for this selection. Try another viewer or year."
+  },
+  {
+    "key": "recap.through",
+    "params": {
+      "date": "text"
+    },
+    "text": "Through {date}",
+    "note": "The current year is still in progress. This date is included in the report."
+  },
+  {
+    "key": "recap.first_recorded",
+    "params": {
+      "date": "text"
+    },
+    "text": "The first play in this server’s visible History is from {date}.",
+    "note": "The first visible recorded play is later than January 1. This is not a claim about when recording started."
+  },
+  {
+    "key": "recap.year_coverage",
+    "params": {},
+    "text": "Only recorded plays are included. A blank day can also mean that History was unavailable."
+  },
+  {
+    "key": "recap.year_no_movies",
+    "params": {},
+    "text": "No movies to show this year."
+  },
+  {
+    "key": "recap.year_no_series",
+    "params": {},
+    "text": "No series to show this year."
+  },
+  {
+    "key": "recap.busiest_month",
+    "params": {},
+    "text": "Busiest month",
+    "note": "Month with the most viewing time."
+  },
+  {
+    "key": "recap.longest_day",
+    "params": {},
+    "text": "Longest viewing day"
+  },
+  {
+    "key": "recap.peak_hour",
+    "params": {},
+    "text": "Most popular hour"
+  },
+  {
+    "key": "recap.peak_weekday",
+    "params": {},
+    "text": "Most popular weekday"
+  },
+  {
+    "key": "recap.top_client",
+    "params": {},
+    "text": "Most used client"
+  },
+  {
+    "key": "recap.year_patterns",
+    "params": {},
+    "text": "Viewing habits"
+  },
+  {
+    "key": "recap.year_metric_note",
+    "params": {},
+    "text": "Month and day use watch time. Hour, weekday and client use the number of plays started."
+  },
+  {
+    "key": "recap.year_calendar",
+    "params": {},
+    "text": "Viewing calendar"
+  },
+  {
+    "key": "recap.calendar_help",
+    "params": {},
+    "text": "Darker cells mean less watch time. Select a month or a highlighted day to open History."
+  },
+  {
+    "key": "recap.monthly_watch",
+    "params": {},
+    "text": "Watch time by month"
+  },
+  {
+    "key": "recap.privacy",
+    "params": {},
+    "text": "Hide in this image"
+  },
+  {
+    "key": "recap.hide_names",
+    "params": {},
+    "text": "Viewer names and initials",
+    "note": "PNG privacy option. Removes the selected viewer’s name and all initials. Photos are controlled separately."
+  },
+  {
+    "key": "recap.hide_avatars",
+    "params": {},
+    "text": "Profile pictures"
+  },
+  {
+    "key": "recap.hide_titles",
+    "params": {},
+    "text": "Titles and posters"
+  },
+  {
+    "key": "recap.private_viewer",
+    "params": {
+      "rank": "number"
+    },
+    "text": "Viewer {rank}",
+    "note": "Anonymous label for a viewer in the exported recap."
+  },
+  {
+    "key": "recap.private_scope",
+    "params": {},
+    "text": "Personal recap"
+  },
+  {
+    "key": "recap.preview_hint",
+    "params": {},
+    "text": "Check the preview before sharing. Only the PNG is shared."
+  },
+  {
+    "key": "recap.year_share",
+    "params": {
+      "year": "text"
+    },
+    "text": "{year} in review",
+    "note": "Year banner and PNG share title. Year is ungrouped calendar digits."
+  },
+  {
+    "key": "recap.year_short",
+    "params": {},
+    "text": "Year so far"
+  },
+  {
+    "key": "recap.ranking_unconfirmed",
+    "params": {},
+    "text": "Rankings also skip titles whose library could not be confirmed.",
+    "note": "Shown only with a library exclusion. Watch time and play totals still include these plays."
+  },
+  {
+    "key": "recap.png_interrupted",
+    "params": {},
+    "text": "Some plays may be missing · Jellydash",
+    "note": "Short footer on exported images for dates with known interruptions. Never include a server or viewer name."
   }
 ]

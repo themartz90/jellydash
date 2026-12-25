@@ -118,6 +118,21 @@ final class Translator
         return (new DateTimeImmutable('@' . $epochSeconds))->setTimezone(new DateTimeZone($this->timezone))->format('H:i');
     }
 
+    /** Disambiguate repeated hours and elapsed times that cross a clock change. */
+    public function clockChangeSuffix(?int $epoch, ?int $other): string
+    {
+        if ($epoch === null) {
+            return '';
+        }
+        $zone = new DateTimeZone($this->timezone);
+        $local = (new DateTimeImmutable('@' . $epoch))->setTimezone($zone);
+        if ($local->setTime(0, 0)->getOffset() !== $local->setTime(23, 59, 59)->getOffset()
+            || ($other !== null && $local->getOffset() !== $zone->getOffset(new DateTimeImmutable('@' . $other)))) {
+            return ' UTC' . $local->format('P');
+        }
+        return '';
+    }
+
     public function date(int $epochSeconds): string
     {
         $local = (new DateTimeImmutable('@' . $epochSeconds))->setTimezone(new DateTimeZone($this->timezone));
@@ -140,6 +155,7 @@ final class Translator
             'weekday_month' => 'l j F',
             'chart_day' => 'M j',
             'chart_weekday' => 'D',
+            'weekday_name' => 'l',
             'chart_month' => 'M',
             default => throw new InvalidArgumentException('Unknown calendar display style.'),
         };
@@ -160,6 +176,7 @@ final class Translator
                 $style === 'month' => 'LLLL',
                 $style === 'chart_month' => 'LLL',
                 $style === 'chart_weekday' => 'EEE',
+                $style === 'weekday_name' => 'EEEE',
                 $skeleton !== null => (new IntlDatePatternGenerator($tag))->getBestPattern($skeleton),
                 default => null,
             };

@@ -1,0 +1,8 @@
+{% if history_interrupted|default(false) %}
+    <aside class="collection-notice" role="note">
+        <span>{{ t('statistics.collection_interrupted') }}</span>
+        {% if layout.can_manage_global|default(false) %}
+            <a href="/settings?section=system#history-interruptions">{{ t('settings.collection_title') }}</a>
+        {% endif %}
+    </aside>
+{% endif %}

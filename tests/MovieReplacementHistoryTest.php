@@ -99,7 +99,7 @@ final class MovieReplacementHistoryTest extends TestCase
         self::assertStringContainsString('item=phpunit-replacement-current&', $recap['movies'][0]['poster']);
 
         $row = $this->history->historyRows($this->filters('old-a'))[0];
-        $controller = (new ReflectionClass(HistoryController::class))->newInstanceWithoutConstructor();
+        $controller = new HistoryController(new Mk\Framework\View());
         $view = (new ReflectionMethod($controller, 'rowView'))->invoke($controller, $row, $now, new JellyfinUserAvatars());
         self::assertStringContainsString('item=phpunit-replacement-current&', $view['poster']);
         self::assertSame('phpunit-replacement-old-b', $row['item_id']);

@@ -103,7 +103,7 @@ final class LocalizedBrowseNavigationTest extends TestCase
                 self::assertSame($reason['href'], $czStats['reasons'][$i]['href']);
                 self::assertSame($reason['members'], $czStats['reasons'][$i]['members']);
             }
-            self::assertSame(2, count(array_filter(
+            self::assertSame(1, count(array_filter(
                 array_column($czStats['reasons'], 'name'),
                 static fn (string $name): bool => $name === $cs->text('playback.reason_audio_codec'),
             )));

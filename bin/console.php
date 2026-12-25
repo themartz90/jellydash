@@ -285,30 +285,17 @@ try {
 
                         $loggedStreams = 0;
                         (new Console\HistoryPoll(
-                            static function () use ($collectJellyfin, $monitor, $nowPlaying, &$loggedStreams): int {
+                            static function () use ($collectJellyfin, $monitor, $nowPlaying, $jellyfin, &$loggedStreams): int {
                                 if (!$collectJellyfin) {
                                     return 0;
                                 }
-                                $loggedStreams = $monitor->run('history', $nowPlaying->recordActivePlays(...), 'default');
+                                $loggedStreams = $monitor->collect($jellyfin, $nowPlaying->recordActivePlays(...));
                                 return $loggedStreams;
                             },
-                            static function () use ($monitor, $jellyfin): int {
-                                if (!Config::bool('PUSH_ENABLED', true)) {
-                                    return 0;
-                                }
-                                return $monitor->run('playback_notifications', static function () use ($jellyfin): int {
-                                    $dispatcher = new Notifications\NotificationDispatcher();
-
-                                    return $dispatcher->hasAnyChannel()
-                                        ? (new Push\PlaybackNotifier(
-                                            null,
-                                            $dispatcher,
-                                            connection: $jellyfin,
-                                            qualifyPrimary: false,
-                                        ))->dispatch()
-                                        : 0;
-                                }, 'default');
-                            },
+                            static fn (): int => $monitor->run('playback_notifications',
+                                static fn (): int => (new Push\PlaybackNotifier(connection: $jellyfin))->dispatch(),
+                                'default',
+                            ),
                             static function (\Throwable $error) use ($resetConnections): void {
                                 Log::logException($error);
                                 if ($error instanceof \Dibi\Exception || $error instanceof \PDOException) {
@@ -404,28 +391,19 @@ try {
             // Poll Jellyfin for active sessions and record them. Run on a timer
             // (Docker poller sidecar / cron) so history logs even when nobody
             // has the dashboard open. Stays quiet unless something is playing.
-            // Alert subscribed devices about plays that just started (skips the
-            // users in PUSH_IGNORE_USERS). No-op unless VAPID keys are set.
+            // Send eligible alerts through the selected notification channels.
             (new Console\HistoryPoll(
                 static fn (): int => $collectJellyfin
-                    ? $monitor->run('history', $nowPlaying->recordActivePlays(...), $source)
+                    ? $monitor->collect($jellyfin, $nowPlaying->recordActivePlays(...))
                     : 0,
-                static function () use ($monitor, $history, $jellyfin, $source): int {
-                    if (!Config::bool('PUSH_ENABLED', true)) {
-                        return 0;
-                    }
-                    return $monitor->run('playback_notifications', static function () use ($history, $jellyfin): int {
-                        $dispatcher = new Notifications\NotificationDispatcher();
-
-                        return $dispatcher->hasAnyChannel()
-                            ? (new Push\PlaybackNotifier(
-                                $history, $dispatcher, connection: $jellyfin,
-                                qualifyPrimary: $jellyfin->id === Jellyfin\JellyfinConnection::PRIMARY_ID
-                                    && $jellyfin->configured() && Jellyfin\JellyfinRuntime::hasEnabledSecondary(Container::db()),
-                            ))->dispatch()
-                            : 0;
-                    }, $source);
-                },
+                static fn (): int => $monitor->run('playback_notifications',
+                    static fn (): int => (new Push\PlaybackNotifier(
+                        $history, connection: $jellyfin,
+                        qualifyPrimary: $jellyfin->id === Jellyfin\JellyfinConnection::PRIMARY_ID
+                            && $jellyfin->configured() && Jellyfin\JellyfinRuntime::hasEnabledSecondary(Container::db()),
+                    ))->dispatch(),
+                    $source,
+                ),
                 static function (\Throwable $error): void {
                     Log::logException($error);
                 },
@@ -586,13 +564,9 @@ try {
                     }
 
                     try {
-                        $announced = 0;
-                        if (Notifications\NotificationPreferences::seerrEnabled()) {
-                            $dispatcher = new Notifications\NotificationDispatcher();
-                            if ($dispatcher->hasAnyChannel()) {
-                                $announced = $monitor->run('request_notifications', static fn (): int => (new Jellyseerr\RequestNotifier(null, $dispatcher))->dispatch());
-                            }
-                        }
+                        $announced = $monitor->run('request_notifications',
+                            static fn (): int => (new Jellyseerr\RequestNotifier())->dispatch(),
+                        );
                         if ($announced > 0) {
                             echo date('c') . " seerr:watch - sent {$announced} request alert(s)\n";
                         }
@@ -641,13 +615,9 @@ try {
             }
 
             try {
-                $announced = 0;
-                if (Notifications\NotificationPreferences::seerrEnabled()) {
-                    $dispatcher = new Notifications\NotificationDispatcher();
-                    if ($dispatcher->hasAnyChannel()) {
-                        $announced = $monitor->run('request_notifications', static fn (): int => (new Jellyseerr\RequestNotifier(null, $dispatcher))->dispatch());
-                    }
-                }
+                $announced = $monitor->run('request_notifications',
+                    static fn (): int => (new Jellyseerr\RequestNotifier())->dispatch(),
+                );
                 if ($announced > 0) {
                     echo date('c') . " seerr:poll - sent {$announced} request alert(s)\n";
                 }

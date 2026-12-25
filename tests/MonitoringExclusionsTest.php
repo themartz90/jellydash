@@ -5,8 +5,8 @@ declare(strict_types=1);
 use Mk\Framework\AppSettings;
 use Mk\Framework\ExclusionList;
 use Mk\Framework\Jellyfin\MonitoringExclusions;
-use Mk\Framework\Jellyfin\MonthlyRecapService;
 use Mk\Framework\Jellyfin\PlaybackStatisticsService;
+use Mk\Framework\Jellyfin\RecapSummary;
 use Mk\Framework\Push\PlaybackNotifier;
 use PHPUnit\Framework\TestCase;
 
@@ -87,9 +87,25 @@ final class MonitoringExclusionsTest extends TestCase
 
             AppSettings::set('trending_exclude_libraries', ExclusionList::storedValue(['Movies, 4K', 'Kids']));
             $statsExcluded = (new ReflectionMethod(PlaybackStatisticsService::class, 'excludedLibraries'))->invoke(new PlaybackStatisticsService());
-            $recapExcluded = (new ReflectionMethod(MonthlyRecapService::class, 'excludedLibraries'))->invoke(new MonthlyRecapService());
+            $summary = new RecapSummary();
             self::assertSame(['movies, 4k', 'kids'], $statsExcluded);
-            self::assertSame(['movies, 4k', 'kids'], $recapExcluded);
+            self::assertSame(['movies, 4k', 'kids'], $summary->excludedLibraries());
+
+            $rows = [];
+            foreach (['Movies, 4K', 'Movies', 'Kids'] as $index => $library) {
+                $rows[] = new \Dibi\Row([
+                    'item_id' => 'library-' . $index, 'item_name' => 'Film ' . $index,
+                    'item_type' => 'Movie', 'series_name' => null, 'user_name' => 'Sample',
+                    'library' => $library, 'library_resolved_at' => '2026-01-02 12:00:00',
+                    'started_at' => '2026-01-02 12:00:00', 'watch_duration_sec' => 100,
+                ]);
+            }
+            $start = new DateTimeImmutable('2026-01-01 UTC');
+            foreach ([null, $start->modify('+1 year -1 day')] as $through) {
+                $recap = $summary->build($rows, $start, '', $start->getTimezone(), $through);
+                self::assertSame(['Film 1'], array_column($recap['movies'], 'title'));
+                self::assertSame(3, $recap['plays']);
+            }
         } finally {
             AppSettings::set('ignore_users', $previousIgnore);
             AppSettings::set('push_ignore_users', $previousPushIgnore);

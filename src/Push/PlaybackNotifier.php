@@ -16,11 +16,12 @@ use Mk\Framework\Jellyfin\PlayHistoryRepository;
 use Mk\Framework\Notifications\ClaimedNotificationDelivery;
 use Mk\Framework\Notifications\NotificationDispatcher;
 use Mk\Framework\Notifications\NotificationPreferences;
+use Mk\Framework\Notifications\NotificationRouting;
 
 /**
  * Turns freshly-started plays into notifications ("Sarah started watching...").
  * Driven by the background poller after it records active streams; delivery
- * goes through the dispatcher to every configured channel.
+ * goes through the dispatcher to the selected channels.
  */
 final class PlaybackNotifier
 {
@@ -41,44 +42,41 @@ final class PlaybackNotifier
     }
 
     /**
-     * Detect new plays and notify every configured channel. Returns the number
+     * Detect new plays and notify the selected channels. Returns the number
      * of plays that reached at least one channel.
      */
     public function dispatch(): int
     {
-        if (!NotificationPreferences::envMasterEnabled()) {
-            return 0;
-        }
-
         $now = $this->clock !== null ? ($this->clock)() : null;
-        $suppress = !NotificationPreferences::playbackToggle()
-            || NotificationPreferences::suppressesPlayback($now);
-
-        $dispatcher = $this->dispatcher ?? new NotificationDispatcher();
-        if (!$suppress && !$dispatcher->hasAnyChannel()) {
+        $routes = NotificationRouting::current();
+        $dispatcher = NotificationPreferences::playbackEnabled() && !NotificationPreferences::suppressesPlayback($now)
+            ? ($this->dispatcher ?? new NotificationDispatcher())->forEvent('playback', $routes)
+            : null;
+        $serverId = $this->connection->id ?? JellyfinConnection::PRIMARY_ID;
+        $history = $this->history ?? new PlayHistoryRepository(connection: $this->connection);
+        if (!$dispatcher?->hasAnyChannel()) {
+            try {
+                $history->withCurrentPlayback(static fn () => $history->retirePlaybackNotifications($now?->getTimestamp()));
+            } catch (JellyfinConnectionException $error) {
+                if ($error->reason !== 'stale_connection') {
+                    throw $error;
+                }
+            }
             return 0;
         }
 
-        $serverId = $this->connection->id ?? JellyfinConnection::PRIMARY_ID;
-        $primary = $serverId === JellyfinConnection::PRIMARY_ID;
-        $history = $this->history ?? new PlayHistoryRepository(connection: $this->connection);
-        if (!$primary) {
-            return $this->dispatchSecondary($history, $dispatcher, $serverId, $suppress);
+        $delay = $routes->playbackDelay;
+        if ($serverId !== JellyfinConnection::PRIMARY_ID) {
+            return $this->dispatchSecondary($history, $dispatcher, $serverId, $delay, $now);
         }
         $plays = $history->claimUnnotifiedPlays(
             $this->ignoredUsers(),
             self::FRESH_WINDOW_SECONDS,
-            null,
+            $now,
             NotificationLibraryExclusions::names(true),
+            minimumWatchSeconds: $delay,
         );
         if ($plays === []) {
-            return 0;
-        }
-
-        if ($suppress) {
-            foreach ($plays as $play) {
-                $history->acknowledgeNotificationClaim((int) $play['id'], (string) $play['notification_claim_token']);
-            }
             return 0;
         }
 
@@ -99,42 +97,23 @@ final class PlaybackNotifier
         return $notified;
     }
 
-    private function dispatchSecondary(PlayHistoryRepository $history, NotificationDispatcher $dispatcher, string $serverId, bool $suppress = false): int
+    private function dispatchSecondary(
+        PlayHistoryRepository $history,
+        NotificationDispatcher $dispatcher,
+        string $serverId,
+        int $delay,
+        ?\DateTimeImmutable $now,
+    ): int
     {
         $notified = 0;
-        if ($suppress) {
-            for ($i = 0; $i < 20; ++$i) {
-                try {
-                    $handled = $history->withCurrentPlayback(static function () use ($history): bool {
-                        $rules = $history->secondaryExclusions();
-                        $plays = $history->claimUnnotifiedPlays($rules['notification_users'], self::FRESH_WINDOW_SECONDS,
-                            ignoreLibraries: $rules['notification_libraries'], claimLimit: 1);
-                        if ($plays === []) {
-                            return false;
-                        }
-                        $history->acknowledgeNotificationClaim((int) $plays[0]['id'], (string) $plays[0]['notification_claim_token']);
-                        return true;
-                    });
-                } catch (JellyfinConnectionException $error) {
-                    if ($error->reason !== 'stale_connection') {
-                        throw $error;
-                    }
-                    break;
-                }
-                if (!$handled) {
-                    break;
-                }
-            }
-            return 0;
-        }
-        ($this->monitor ?? new WorkerMonitor())->observe('playback_delivery', function () use ($history, $dispatcher, &$notified): bool {
+        ($this->monitor ?? new WorkerMonitor())->observe('playback_delivery', function () use ($history, $dispatcher, $now, $delay, &$notified): bool {
             $allDelivered = true;
             for ($i = 0; $i < 20; ++$i) {
                 try {
-                    $sent = $history->withCurrentPlayback(function () use ($history, $dispatcher): ?bool {
+                    $sent = $history->withCurrentPlayback(function () use ($history, $dispatcher, $now, $delay): ?bool {
                         $rules = $history->secondaryExclusions();
-                        $plays = $history->claimUnnotifiedPlays($rules['notification_users'], self::FRESH_WINDOW_SECONDS,
-                            ignoreLibraries: $rules['notification_libraries'], claimLimit: 1);
+                        $plays = $history->claimUnnotifiedPlays($rules['notification_users'], self::FRESH_WINDOW_SECONDS, $now,
+                            ignoreLibraries: $rules['notification_libraries'], claimLimit: 1, minimumWatchSeconds: $delay);
                         return $plays === [] ? null : $this->deliver($history, $dispatcher, $plays[0]);
                     });
                 } catch (JellyfinConnectionException $error) {
@@ -166,8 +145,8 @@ final class PlaybackNotifier
             static function () use ($history, $id, $token): void {
                 $history->acknowledgeNotificationClaim($id, $token);
             },
-            static function () use ($history, $id, $token): void {
-                $history->failNotificationClaim($id, $token);
+            function () use ($history, $id, $token): void {
+                $history->failNotificationClaim($id, $token, $this->clock !== null ? ($this->clock)()->getTimestamp() : null);
             },
         );
     }

@@ -1810,5 +1810,163 @@
         "status": "draft",
         "text": "El inicio y el fin del horario silencioso deben ser distintos.",
         "source": "sha256:7d042030c486684992812c5af65c63d5448bc69bf6a355fab55efd78a66083bf"
+    },
+    {
+        "key": "settings.notify_destinations",
+        "status": "draft",
+        "text": "Destinos",
+        "source": "sha256:3d56a64d73c54526a0b515b63ce4a45abfbe4d7310c90548342df39b3fc2b83d"
+    },
+    {
+        "key": "settings.notify_destinations_help",
+        "status": "draft",
+        "text": "Elige dónde recibir cada aviso. Solo se usarán los canales configurados. Deja una fila vacía para omitir ese evento.",
+        "source": "sha256:9a9a9bcfe50c6ef82d06c245a11059918cc36cda0c15d17b1dcebbca4084b89e"
+    },
+    {
+        "key": "settings.notify_event_unavailable",
+        "status": "draft",
+        "text": "Jellyfin no disponible",
+        "source": "sha256:06791bb6abfa9fe2406d598acb8e9989a956d398a18c263f3d9e210161272991"
+    },
+    {
+        "key": "settings.notify_event_recovered",
+        "status": "draft",
+        "text": "Jellyfin vuelve a estar disponible",
+        "source": "sha256:411cac5fe13f2e687d974775c6ceace798e7204b08982985996fe7ce4b448ec6"
+    },
+    {
+        "key": "settings.notify_delay_playback",
+        "status": "draft",
+        "text": "Enviar avisos de reproducción después de",
+        "source": "sha256:41b6c56b5c8eb18d758f378162be1b0ff6556d1df537c50dccfbd0c9d9d8a454"
+    },
+    {
+        "key": "settings.notify_delay_playback_help",
+        "status": "draft",
+        "text": "Solo cuenta el tiempo de reproducción. Pausar o adelantar el vídeo no anticipa el aviso.",
+        "source": "sha256:a811f04008ccdda56fa7dea3edb0f90998ab79c3f8334d07abada46e1d18a2ae"
+    },
+    {
+        "key": "settings.notify_delay_availability",
+        "status": "draft",
+        "text": "Avisar si Jellyfin no responde durante",
+        "source": "sha256:b855b3504b3309e8fc63167b10c2d1aad218f57c646a94ea72afd892cc94dcb6"
+    },
+    {
+        "key": "settings.notify_delay_availability_help",
+        "status": "draft",
+        "text": "La recopilación del historial comprueba cada servidor. Las interrupciones breves no generan ninguno de los dos avisos.",
+        "source": "sha256:2e5c70660e3f97836703dc82e19fc69a9df415b239d96d577ff2089d0b3acc74"
+    },
+    {
+        "key": "settings.notify_immediately",
+        "status": "draft",
+        "text": "Inmediatamente",
+        "source": "sha256:35d74ab2016821a1fab1a5ac1d259a113fef6dcd7a19573ab21745792be46fa8"
+    },
+    {
+        "key": "settings.notify_seconds",
+        "status": "draft",
+        "forms": {
+            "one": "{count} segundo",
+            "many": "{count} segundos",
+            "other": "{count} segundos"
+        },
+        "source": "sha256:e3b97b46eb8b60394d6262d9289d2fac4ba3a26d671862c0ad698292002e41c1"
+    },
+    {
+        "key": "settings.notify_minutes",
+        "status": "draft",
+        "forms": {
+            "one": "{count} minuto",
+            "many": "{count} minutos",
+            "other": "{count} minutos"
+        },
+        "source": "sha256:1b26c5c899e76b4a001c3c9959c02e5448061dc3cfdafc6c6042f5b31c7a5777"
+    },
+    {
+        "key": "settings.notify_routing_invalid",
+        "status": "draft",
+        "text": "Comprueba los tiempos de espera y los destinos de los avisos y vuelve a guardar.",
+        "source": "sha256:fc1759afda0283ff20ce1dd1431436d9e4ea12eebb2a5d1905cfccc952a42585"
+    },
+    {
+        "key": "settings.notify_routes_unreadable",
+        "status": "draft",
+        "text": "Jellydash no ha podido leer los destinos guardados. Los avisos están en pausa. Revisa las opciones antes de guardar.",
+        "source": "sha256:62cc513d2d1bb94efd92f0159533b168d6423e9bfec56bac81094d704f5546c8"
+    },
+    {
+        "key": "settings.notify_body_unavailable",
+        "status": "draft",
+        "text": "Jellydash no ha podido obtener la actividad de reproducción de {server}.",
+        "source": "sha256:1a58ebd69f823b300d22ce6aa3aa5b86e2615ea30c7df93090c8abc39f8b01be"
+    },
+    {
+        "key": "settings.notify_body_recovered",
+        "status": "draft",
+        "text": "Jellydash vuelve a recibir la actividad de reproducción de {server}.",
+        "source": "sha256:fa1226702738987399d771e3582a7e669f450d938b8e03cb14e7e93a91788a57"
+    },
+    {
+        "key": "settings.collection_title",
+        "status": "draft",
+        "text": "Interrupciones en la recopilación del historial",
+        "source": "sha256:266d3fec5d3773cf778e4294f04d0b7ce47ece719de12f3e2c56e8085026f77b"
+    },
+    {
+        "key": "settings.collection_help",
+        "status": "draft",
+        "text": "Es posible que falten reproducciones durante estos periodos. Jellydash guarda hasta 96 interrupciones por servidor durante 400 días. Las horas corresponden a la zona horaria {timezone}.",
+        "source": "sha256:36c911d7af83ccfb21648083e059136a4119c12f22ff14140aefc7da0b0b4ce4"
+    },
+    {
+        "key": "settings.collection_empty",
+        "status": "draft",
+        "text": "No se han registrado interrupciones.",
+        "source": "sha256:591f9ef19ea924ccd00c62e9e8a1e121141ac932810dc761405a8a3b12794db6"
+    },
+    {
+        "key": "settings.collection_error",
+        "status": "draft",
+        "text": "Jellydash no ha podido cargar el historial de interrupciones.",
+        "source": "sha256:c30132e48a151224402b28969234bb01b251fb077c309c37265f0a401a2ba084"
+    },
+    {
+        "key": "settings.collection_more",
+        "status": "draft",
+        "text": "Mostrar interrupciones anteriores",
+        "source": "sha256:894f2f558727383f77a35bc08fea0e83bfd8d6217116e9e139814550ac94162f"
+    },
+    {
+        "key": "settings.collection_ongoing",
+        "status": "draft",
+        "text": "en curso",
+        "source": "sha256:8134d7d75b32c5c132995ccb90efdb288e7034e29445264b71fac5b66a96d58a"
+    },
+    {
+        "key": "settings.collection_authentication",
+        "status": "draft",
+        "text": "Jellyfin ha denegado el acceso",
+        "source": "sha256:ace9b7f68256230141bb5fe08fada7c6bb911f4d6ae0652c5d917778b6380547"
+    },
+    {
+        "key": "settings.collection_busy",
+        "status": "draft",
+        "text": "El historial estaba ocupado y no se pudo registrar la reproducción",
+        "source": "sha256:6f1447150d6a5c20d8bed648ae1c69f220a93b95f8c4633513b4409eaf3ce89f"
+    },
+    {
+        "key": "settings.collection_worker",
+        "status": "draft",
+        "text": "No se registró ninguna comprobación",
+        "source": "sha256:6cfc5bde3588d02930517faf7a449f7a22d34eab5fa94cd56005f63cd565392c"
+    },
+    {
+        "key": "settings.collection_failed",
+        "status": "draft",
+        "text": "Error al recopilar el historial",
+        "source": "sha256:030d3e7ebccaa0a6bfe0a06bfb91127a1281f0d06b06716c5e4e4b58c330c27c"
     }
 ]

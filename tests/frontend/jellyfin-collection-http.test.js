@@ -184,6 +184,11 @@ switch ($argv[1]) {
         ])->execute();
         echo $day->format('Y-m');
         break;
+    case 'confirm-solo-library':
+        $db->getDibi()->update('play_history', [
+            'library' => 'Original library', 'library_resolved_at' => date('Y-m-d H:i:s'),
+        ])->where('session_key = %s', 'solo-enrichment')->execute();
+        break;
     case 'solo-offline-backup':
         echo json_encode((new PlaybackReportingImporter())->importFile($argv[2]), JSON_THROW_ON_ERROR);
         break;
@@ -302,6 +307,14 @@ require __DIR__ . '/public/index.php';
         const soloCookie = (soloSettings.headers.get('set-cookie') ?? '').split(';')[0];
         const soloCsrf = (await soloSettings.text()).match(/name="csrf-token" content="([^"]+)"/)?.[1];
         assert.ok(soloCookie && soloCsrf);
+        // A new server has neither another year nor another viewer to select.
+        const firstYear = await fetch(app + '/statistics/year');
+        assert.equal(firstYear.status, 200);
+        const firstPage = await firstYear.text();
+        assert.ok(firstPage.includes('No plays yet'));
+        assert.ok(firstPage.includes('class="empty-state-action" href="/history"'));
+        assert.ok(!firstPage.includes('class="recap-controls"'));
+        assert.ok(!firstPage.includes('data-recap-export='));
         const originalId = primary.id;
         primary.id = 'solo-replacement';
         const beforeSolo = [primary.plugin, primary.pluginProbes, primary.itemReads, primary.userReads, primary.libraries];
@@ -321,9 +334,29 @@ require __DIR__ . '/public/index.php';
         const soloStats = await fetch(app + '/statistics?range=all');
         assert.equal(soloStats.status, 200);
         assert.ok((await soloStats.text()).includes('Solo retained title'));
-        const soloRecap = await fetch(app + '/statistics/recap?month=' + soloMonth);
-        assert.equal(soloRecap.status, 200);
-        assert.ok((await soloRecap.text()).includes('Solo retained title'));
+        // A different server cannot supply evidence for a ranking exclusion.
+        // The play stays in day History, and local library evidence restores both recaps.
+        const soloDay = await fetch(app + '/api/recap-day.php?month=' + soloMonth + '&day=1');
+        assert.equal(soloDay.status, 200);
+        assert.equal((await soloDay.json()).entries[0].title, 'Solo retained title');
+        const recaps = ['/statistics/recap?month=' + soloMonth, '/statistics/year?year=' + soloMonth.slice(0, 4)];
+        for (const path of recaps) {
+            const response = await fetch(app + path);
+            assert.equal(response.status, 200);
+            const html = await response.text();
+            assert.ok(!html.includes('Solo retained title'));
+            assert.ok(html.includes('whose library could not be confirmed'));
+            if (path.startsWith('/statistics/year')) {
+                assert.ok(html.includes('action="/statistics/year"'));
+                assert.ok(html.includes('name="year"'));
+            }
+        }
+        await invoke(setup, ['confirm-solo-library']);
+        for (const path of recaps) {
+            const response = await fetch(app + path);
+            assert.equal(response.status, 200);
+            assert.ok((await response.text()).includes('Solo retained title'));
+        }
         assert.deepEqual([primary.plugin, primary.pluginProbes, primary.itemReads, primary.userReads, primary.libraries], beforeSolo);
 
         primary.offline = true;

@@ -1228,5 +1228,143 @@
       "status": "draft",
       "source": "sha256:2ca9c7e1c28ae8449bbd3d550b7005d421288e7ab5928d3bb7e0a2ca1946f63a",
       "text": "In Jellyfin öffnen"
+  },
+  {
+    "key": "history.this_month",
+    "status": "draft",
+    "text": "Dieser Monat",
+    "source": "sha256:228f44ea771bd39534453fb86dd09e74dc642aee9a6e7e38d6de9cafdee3aad5"
+  },
+  {
+    "key": "history.export_results",
+    "status": "draft",
+    "text": "Ergebnisse exportieren (CSV)",
+    "source": "sha256:e33f3e83cc8e71b72cfe81c0eaaf0e0d1b8cc97b226e2b600c331ca0e6e6f2c6"
+  },
+  {
+    "key": "history.export_results_all",
+    "status": "draft",
+    "text": "Alle passenden Wiedergaben von allen Seiten herunterladen",
+    "source": "sha256:84aa79382fd1474fee0369116200c426e1779d76caa5a765b19be72bc3f8d558"
+  },
+  {
+    "key": "history.saved_filters",
+    "status": "draft",
+    "text": "Gespeicherte Filter",
+    "source": "sha256:196fa3b93fd9310cd693f5d51abba98034134d7e4d228800506156fc8deb1bd1"
+  },
+  {
+    "key": "history.saved_scope",
+    "status": "draft",
+    "text": "Die Filter für diesen Server werden in diesem Browser gespeichert. Wer Zugriff auf dieses Browserprofil hat, kann die Namen und Werte der Filter sehen.",
+    "source": "sha256:41be1d60be3cac821a01af4ef0302498973c38dfbdf5f02fa14ab137635b10ae"
+  },
+  {
+    "key": "history.saved_name",
+    "status": "draft",
+    "text": "Filtername",
+    "source": "sha256:3330441a02da640631c764521ad017bc39c5cf6068ea4b35adbde2ed8b13f181"
+  },
+  {
+    "key": "history.save_current",
+    "status": "draft",
+    "text": "Aktuelle Filter speichern",
+    "source": "sha256:043d2842b566c6fe204a67e59283aaadbfb9f8edaa9c2a5c61e981ddbf112354"
+  },
+  {
+    "key": "history.saved_empty",
+    "status": "draft",
+    "text": "Noch keine gespeicherten Filter.",
+    "source": "sha256:09a0282b290977c97d4717f8387efa390083c9f3127d1e7d379d9203761ee4c4"
+  },
+  {
+    "key": "history.save_error",
+    "status": "draft",
+    "text": "Die Filter konnten nicht gespeichert werden. Prüfe den Website-Speicher im Browser.",
+    "source": "sha256:b32a1b7de8cb64ffaf3e95070540fa444749fb94bc515f12e42cc671bc4ec6d3"
+  },
+  {
+    "key": "history.saved_done",
+    "status": "draft",
+    "text": "Filter gespeichert.",
+    "source": "sha256:50f4d5de6955a525c3cec37bbab46a21cc704d3a9d85d30bbf646119334d5ffa"
+  },
+  {
+    "key": "history.saved_removed",
+    "status": "draft",
+    "text": "Filter entfernt.",
+    "source": "sha256:a08d1bc922da58354f9f03dcf408425cee1a1410ab716f3d96b7972de6db9d15"
+  },
+  {
+    "key": "history.saved_undo",
+    "status": "draft",
+    "text": "Rückgängig",
+    "source": "sha256:ce61738ffab3ae9388c34e02efe5bea9924c949242495bd889e31122d5118a08"
+  },
+  {
+    "key": "history.save_duplicate",
+    "status": "draft",
+    "text": "Wähle einen anderen Filternamen.",
+    "source": "sha256:68857e0852fa0fb1669febb0cbb52b0fa2e371d23ecf5e5d99e6a1e3c26069a6"
+  },
+  {
+    "key": "history.apply_first",
+    "status": "draft",
+    "text": "Wende zuerst die Änderungen an, um die Ergebnisse zu aktualisieren.",
+    "source": "sha256:575619fb7892de15d51f52513c506e942411c459370f10106cad89619aa129b8"
+  },
+  {
+    "key": "history.timeline",
+    "status": "draft",
+    "text": "Wiedergabeverlauf",
+    "source": "sha256:2b9c5d36cfcb3f4ebeb6389e0b15b04a989c5dc347d1d273ca906874380a3899"
+  },
+  {
+    "key": "history.timeline_back",
+    "status": "draft",
+    "text": "Zurück zu den Ergebnissen",
+    "source": "sha256:a23c079a7f7acfef94a5f5a44f8a0dec0bbe92bf6a763b5a230a177c2f2798d8"
+  },
+  {
+    "key": "history.timeline_help",
+    "status": "draft",
+    "text": "Alle sichtbaren Wiedergaben dieses Titels durch diesen Nutzer, die älteste zuerst. Zeiten und Positionen beruhen auf aufgezeichneten Messwerten. Eine neue Wiedergabe kann eine Fortsetzung oder ein Neustart sein.",
+    "source": "sha256:7b635652a04a84edb0c4871060d5b185196d437b0783afab350eb54159b2cf32"
+  },
+  {
+    "key": "history.timeline_by_name",
+    "status": "draft",
+    "text": "Es wurde keine Benutzer-ID erfasst. Hier erscheinen nur Wiedergaben mit demselben Namen und ohne Benutzer-ID.",
+    "source": "sha256:360a002326d3c76cd9e11b098134767332f2eeebd112f2b1a99154014a410e8f"
+  },
+  {
+    "key": "history.timeline_selected",
+    "status": "draft",
+    "text": "Ausgewählte Wiedergabe",
+    "source": "sha256:611fea5035d6b1fd03810b093c913655647cb6f206369cee679a4741bdfaf223"
+  },
+  {
+    "key": "history.timeline_end",
+    "status": "draft",
+    "text": "Erfasstes Ende",
+    "source": "sha256:14d9046de0b57d624fbec409a36b30eed373c9cf5c6c53369b2d1a65419d82f4"
+  },
+  {
+    "key": "history.timeline_no_end",
+    "status": "draft",
+    "text": "Kein Ende erfasst",
+    "source": "sha256:8769806aa8f6aad183b130448e4fadc1ef18a8fb21620773fa8c966406218888"
+  },
+  {
+    "key": "history.timeline_first",
+    "status": "draft",
+    "text": "Erste Position",
+    "source": "sha256:bd052fe07f07d2def34d64171b6f75013fd0c300e7eaccd35d5775e553fc8dcc"
+  },
+  {
+    "key": "history.timeline_last",
+    "status": "draft",
+    "text": "Letzte Position",
+    "source": "sha256:c001824e5c7e50bd7113fa1a0fa9b22a855848b9e61c9348aa3cb7f186053965"
   }
 ]

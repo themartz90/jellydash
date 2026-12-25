@@ -163,9 +163,10 @@ final class MariaDbToSqliteMigratorTest extends TestCase
         $this->assertSame('Movies', (string) $history['library']);
         $this->assertStringStartsWith('2026-08-11 12:00:00', (string) $history['library_resolved_at']);
         $this->assertSame(275, (int) $history['watch_duration_sec']);
-        $sample = $sqlite->select('last_sample_epoch, last_sample_position_sec, last_sample_paused, last_sample_rate')->from('play_history')->fetch();
+        $sample = $sqlite->select('last_sample_epoch, first_sample_position_sec, last_sample_position_sec, last_sample_paused, last_sample_rate')->from('play_history')->fetch();
         $this->assertNotFalse($sample);
         $this->assertSame(1786442700, (int) $sample['last_sample_epoch']);
+        $this->assertSame(25, (int) $sample['first_sample_position_sec']);
         $this->assertSame(300, (int) $sample['last_sample_position_sec']);
         $this->assertSame(0, (int) $sample['last_sample_paused']);
         $this->assertSame(0.5, (float) $sample['last_sample_rate']);
@@ -215,12 +216,14 @@ final class MariaDbToSqliteMigratorTest extends TestCase
         $this->assertSame(1, (int) $metadata['metadata_pending']);
         $this->assertSame(3, (int) $metadata['metadata_attempts']);
         $this->assertSame(1786450000, (int) $metadata['metadata_retry_at_epoch']);
-        $status = $sqlite->select('status, error_code, last_started_at, last_finished_at, last_success_at')
+        $status = $sqlite->select('status, error_code, last_started_at, last_finished_at, last_success_at, history_collection, availability_notice')
             ->from('system_status')->where('source_id = %s AND component = %s', 'default', 'history')->fetch();
         $this->assertNotFalse($status);
         $this->assertSame('failed', (string) $status['status']);
         $this->assertSame('request_failed', (string) $status['error_code']);
         $this->assertSame(1786442400, (int) $status['last_started_at']);
+        $this->assertSame('{"version":1,"last":1786442410}', $status['history_collection']);
+        $this->assertNull($status['availability_notice']);
         $this->assertSame(
             ['history', 'libraries', 'request_notifications'],
             array_map(
@@ -975,6 +978,7 @@ final class MariaDbToSqliteMigratorTest extends TestCase
             'watched_sec' => 300,
             'watch_duration_sec' => 275,
             'last_sample_epoch' => 1786442700,
+            'first_sample_position_sec' => 25,
             'last_sample_position_sec' => 300,
             'last_sample_paused' => 0,
             'last_sample_rate' => 0.5,
@@ -1077,6 +1081,8 @@ final class MariaDbToSqliteMigratorTest extends TestCase
             'last_started_at' => 1786442400,
             'last_finished_at' => 1786442410,
             'last_success_at' => 1786442300,
+            'history_collection' => '{"version":1,"last":1786442410}',
+            'availability_notice' => null,
         ])->execute();
         foreach (['request_notifications', 'libraries'] as $component) {
             $this->sourceConnection->insert('system_status', [

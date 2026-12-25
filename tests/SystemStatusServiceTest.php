@@ -2,7 +2,9 @@
 
 declare(strict_types=1);
 
+use Mk\Framework\AppSettings;
 use Mk\Framework\Health\StatusService;
+use Mk\Framework\Notifications\NotificationRouting;
 use PHPUnit\Framework\TestCase;
 
 final class SystemStatusServiceTest extends TestCase
@@ -180,6 +182,42 @@ final class SystemStatusServiceTest extends TestCase
         self::assertSame('failed', $service->snapshot(1000)['components'][3]['state']);
         putenv('TELEGRAM_CHAT_ID=fixture-chat');
         self::assertSame('healthy', $service->snapshot(1000)['components'][3]['state']);
+    }
+
+    public function testPlaybackHealthOnlyConsidersItsSelectedDestinations(): void
+    {
+        putenv('TELEGRAM_BOT_TOKEN=fixture-token');
+        putenv('TELEGRAM_CHAT_ID=fixture-chat');
+        putenv('DISCORD_WEBHOOK_URL=file:///invalid');
+        $service = new StatusService(fn (): array => ['playback_notifications' => $this->success()],
+            static fn (): array => ['pending_retries' => 0, 'in_flight' => 0, 'stalled' => 0]);
+        $old = AppSettings::get(NotificationRouting::KEY);
+        try {
+            $set = static function (array $playback): void {
+                AppSettings::set(NotificationRouting::KEY, NotificationRouting::fromForm([
+                    'playback_delay' => '15', 'availability_delay' => '300', 'routing_complete' => '1',
+                    'routes' => ['playback' => $playback, 'seerr' => ['discord']],
+                ])->encode());
+            };
+            $set(['telegram']);
+            self::assertSame('healthy', $service->snapshot(1000)['components'][3]['state']);
+            $set(['discord']);
+            $component = $service->snapshot(1000)['components'][3];
+            self::assertSame('failed', $component['state']);
+            self::assertStringContainsString('Discord', $component['message']);
+            $set([]);
+            $component = $service->snapshot(1000)['components'][3];
+            self::assertSame('disabled', $component['state']);
+            self::assertSame('No destination is selected for this alert.', $component['message']);
+            $set(['ntfy']);
+            $component = $service->snapshot(1000)['components'][3];
+            self::assertSame('disabled', $component['state']);
+            self::assertSame('None of the selected destinations are configured.', $component['message']);
+            AppSettings::set(NotificationRouting::KEY, '{');
+            self::assertSame('failed', $service->snapshot(1000)['components'][3]['state']);
+        } finally {
+            AppSettings::set(NotificationRouting::KEY, $old);
+        }
     }
 
     public function testConfigurationWarningNamesOnlyAffectedProvidersAndClearsWhenRemoved(): void

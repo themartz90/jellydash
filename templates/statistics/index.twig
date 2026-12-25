@@ -17,7 +17,9 @@
                     </svg>
                     {{ t('statistics.viewing_period') }}
                 </span>
-                {% if stats.range == default_range %}
+                {% if past|default(false) %}
+                    <a class="statistics-default-action" href="{{ current_period }}">{{ t('statistics.current_period') }}</a>
+                {% elseif stats.range == default_range %}
                     <span class="statistics-default-state">
                         <svg viewBox="0 0 24 24" role="img" focusable="false" aria-hidden="true"><path d="M5 12l5 5l10 -10"></path></svg>
                         {{ t('statistics.default_view') }}
@@ -39,6 +41,13 @@
                     <a class="{{ range.active ? 'is-active' : '' }}" href="{{ range.href }}"{{ range.active ? ' aria-current="page"' : '' }}>{{ range.label }}</a>
                 {% endfor %}
             </div>
+            {% if previous_period|default('') or next_period|default('') %}
+                <nav class="stats-period-nav" aria-label="{{ t('statistics.viewing_period') }}">
+                    {% if previous_period %}<a class="history-pager-btn" href="{{ previous_period }}" rel="prev">‹ {{ t('statistics.previous_period') }}</a>{% endif %}
+                    {% if next_period %}<a class="history-pager-btn" href="{{ next_period }}" rel="next">{{ t('statistics.next_period') }} ›</a>
+                    {% else %}<span class="history-pager-btn is-disabled">{{ t('statistics.next_period') }} ›</span>{% endif %}
+                </nav>
+            {% endif %}
         </div>
     </div>
 {% endblock %}
@@ -46,6 +55,7 @@
 {% block dashboard_content %}
     {% include '_poster_review_notice.twig' %}
     <div class="stats-page">
+        {% include 'statistics/_collection_notice.twig' %}
         <p class="stats-history-hint">
             <svg viewBox="0 0 24 24" role="img" focusable="false" aria-hidden="true">
                 <path d="M3 12a9 9 0 1 0 3 -6.7l-3 2.7"></path>
@@ -342,6 +352,9 @@
                     <p class="stats-empty-note">{{ t('statistics.reason_empty') }}</p>
                 {% endif %}
             </article>
+            {% if stats.conversions|default([]) %}
+                {% include 'statistics/_transcoding.twig' %}
+            {% endif %}
         </section>
 
         <header class="stats-section-header">
@@ -435,6 +448,7 @@
             </article>
         </section>
 
+        {% if not past|default(false) %}
         <div class="stats-devices-section" data-statistics-devices data-range="{{ stats.range }}" hidden>
             {% include "statistics/_device_icons.twig" %}
             <header class="stats-section-header">
@@ -462,6 +476,7 @@
                 <p class="stats-device-note" data-device-note hidden>{{ t('statistics.recent_six') }}</p>
             </section>
         </div>
+        {% endif %}
 
         <header class="stats-section-header">
             <h2>{{ t('statistics.users') }}</h2>

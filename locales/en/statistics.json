@@ -976,5 +976,86 @@
     "key": "statistics.peak_concurrent_empty",
     "params": {},
     "text": "No completed sessions with recorded end times in this period."
+  },
+  {
+    "key": "statistics.conversion_video",
+    "params": {},
+    "text": "Video transcoding",
+    "note": "History method filter and Statistics link. Includes plays where both audio and video were transcoded."
+  },
+  {
+    "key": "statistics.conversion_audio",
+    "params": {},
+    "text": "Audio only"
+  },
+  {
+    "key": "statistics.conversion_remux",
+    "params": {},
+    "text": "Remux"
+  },
+  {
+    "key": "statistics.conversion_unknown",
+    "params": {},
+    "text": "Unspecified conversion"
+  },
+  {
+    "key": "statistics.insights",
+    "params": {},
+    "text": "Transcoding insights"
+  },
+  {
+    "key": "statistics.converted_plays",
+    "params": {
+      "converted": "number",
+      "total": "number"
+    },
+    "text": "Transcoded plays: {converted} of {total}",
+    "note": "Links to all plays marked as transcoded in this period, including those with no record of the converted tracks."
+  },
+  {
+    "key": "statistics.top_reasons",
+    "params": {},
+    "text": "Most common reasons"
+  },
+  {
+    "key": "statistics.top_reason_client",
+    "params": {},
+    "text": "Most frequent client"
+  },
+  {
+    "key": "statistics.reason_count_hint",
+    "params": {},
+    "text": "A play can have more than one reason. Older records may include inferred codec issues."
+  },
+  {
+    "key": "statistics.client_of_reason",
+    "params": {
+      "client": "text",
+      "count": "number",
+      "total": "number"
+    },
+    "text": "{client} · {count} of {total}",
+    "note": "Link to plays for the leading client within one reason, e.g. Jellyfin Web · 31 of 38."
+  },
+  {
+    "key": "statistics.previous_period",
+    "params": {},
+    "text": "Previous period"
+  },
+  {
+    "key": "statistics.next_period",
+    "params": {},
+    "text": "Next period"
+  },
+  {
+    "key": "statistics.current_period",
+    "params": {},
+    "text": "Current period"
+  },
+  {
+    "key": "statistics.collection_interrupted",
+    "params": {},
+    "text": "History collection was interrupted during this period. Some plays may be missing.",
+    "note": "Warning on Statistics and recaps for the selected server and date range. An interruption is not proof of missing plays."
   }
 ]

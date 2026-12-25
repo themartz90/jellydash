@@ -129,6 +129,7 @@ final class NotificationPreferences
      *   quiet_hours_allow_seerr: bool,
      *   quiet_hours_active: bool,
      *   timezone: string,
+     *   routing: array<string, mixed>,
      * }
      */
     public static function snapshot(?\DateTimeImmutable $now = null): array
@@ -143,6 +144,7 @@ final class NotificationPreferences
             'quiet_hours_allow_seerr' => self::quietHoursAllowSeerr(),
             'quiet_hours_active' => self::isQuietNow($now),
             'timezone' => Config::timezone(),
+            'routing' => NotificationRouting::current()->form(),
         ];
     }
 

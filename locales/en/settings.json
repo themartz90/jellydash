@@ -1618,5 +1618,159 @@
         "note": "Validation error when Quiet Hours is enabled with identical start and end times",
         "params": {},
         "text": "Quiet Hours start and end times must be different."
+    },
+    {
+        "key": "settings.notify_destinations",
+        "params": {},
+        "text": "Destinations",
+        "note": "Destinations for each event in Settings > Notifications."
+    },
+    {
+        "key": "settings.notify_destinations_help",
+        "params": {},
+        "text": "Choose where each alert goes. Only configured channels can send alerts. Leave a row empty to skip that event."
+    },
+    {
+        "key": "settings.notify_event_unavailable",
+        "params": {},
+        "text": "Jellyfin unavailable",
+        "note": "An alert after repeated failures to reach Jellyfin while polling sessions."
+    },
+    {
+        "key": "settings.notify_event_recovered",
+        "params": {},
+        "text": "Jellyfin available again",
+        "note": "First successful collection after a confirmed interruption long enough for an alert."
+    },
+    {
+        "key": "settings.notify_delay_playback",
+        "params": {},
+        "text": "Send playback alerts after"
+    },
+    {
+        "key": "settings.notify_delay_playback_help",
+        "params": {},
+        "text": "Only time spent playing counts. Pausing or skipping ahead won’t trigger an alert sooner."
+    },
+    {
+        "key": "settings.notify_delay_availability",
+        "params": {},
+        "text": "Alert if Jellyfin is unreachable for"
+    },
+    {
+        "key": "settings.notify_delay_availability_help",
+        "params": {},
+        "text": "History collection checks each server. Brief interruptions won’t trigger either alert."
+    },
+    {
+        "key": "settings.notify_immediately",
+        "params": {},
+        "text": "Immediately"
+    },
+    {
+        "key": "settings.notify_seconds",
+        "params": {
+            "count": "number"
+        },
+        "plural": "count",
+        "forms": {
+            "one": "{count} second",
+            "other": "{count} seconds"
+        },
+        "note": "Duration in the alert delay menu, e.g. 15 or 30 seconds."
+    },
+    {
+        "key": "settings.notify_minutes",
+        "params": {
+            "count": "number"
+        },
+        "plural": "count",
+        "forms": {
+            "one": "{count} minute",
+            "other": "{count} minutes"
+        },
+        "note": "Duration in the alert delay menu, e.g. 1, 2, 5 or 30 minutes."
+    },
+    {
+        "key": "settings.notify_routing_invalid",
+        "params": {},
+        "text": "Check the notification delays and destinations, then save again."
+    },
+    {
+        "key": "settings.notify_routes_unreadable",
+        "params": {},
+        "text": "Jellydash couldn’t read the saved destinations. Alerts are paused. Check your choices before saving."
+    },
+    {
+        "key": "settings.notify_body_unavailable",
+        "params": {
+            "server": "text"
+        },
+        "text": "Jellydash couldn’t get playback activity from {server}.",
+        "note": "Notification body after repeated failed session checks. The server name is a display label, for example Cabin."
+    },
+    {
+        "key": "settings.notify_body_recovered",
+        "params": {
+            "server": "text"
+        },
+        "text": "Jellydash can read playback activity from {server} again.",
+        "note": "Recovery notification. A successful check may also mean nobody is playing anything."
+    },
+    {
+        "key": "settings.collection_title",
+        "params": {},
+        "text": "History collection interruptions"
+    },
+    {
+        "key": "settings.collection_help",
+        "params": {
+            "timezone": "text"
+        },
+        "text": "Some plays may be missing during these times. Jellydash keeps up to 96 interruptions per server for 400 days. Times are shown in {timezone}.",
+        "note": "Shown below System status. The timezone is the configured IANA name, e.g. Europe/Prague. Times describe observed interruptions, not confirmed lost plays."
+    },
+    {
+        "key": "settings.collection_empty",
+        "params": {},
+        "text": "No interruptions recorded."
+    },
+    {
+        "key": "settings.collection_error",
+        "params": {},
+        "text": "Jellydash couldn’t load the interruption history."
+    },
+    {
+        "key": "settings.collection_more",
+        "params": {},
+        "text": "Show older interruptions"
+    },
+    {
+        "key": "settings.collection_ongoing",
+        "params": {},
+        "text": "ongoing",
+        "note": "Replaces the end time of an open interruption in a date and time range."
+    },
+    {
+        "key": "settings.collection_authentication",
+        "params": {},
+        "text": "Jellyfin denied access"
+    },
+    {
+        "key": "settings.collection_busy",
+        "params": {},
+        "text": "History was busy before playback could be recorded",
+        "note": "An attempted poll could not capture a playback sample. This excludes samples already queued for later writing."
+    },
+    {
+        "key": "settings.collection_worker",
+        "params": {},
+        "text": "No check recorded",
+        "note": "A gap inferred between worker checks. It is not evidence that the remote server itself was down."
+    },
+    {
+        "key": "settings.collection_failed",
+        "params": {},
+        "text": "History collection failed"
     }
 ]

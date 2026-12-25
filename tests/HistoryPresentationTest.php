@@ -91,7 +91,7 @@ final class HistoryPresentationTest extends TestCase
 
     public function testShortRecordedViewingCanShowFullPositionWithoutClaimingFullWatchTime(): void
     {
-        $controller = (new ReflectionClass(Mk\Framework\Pages\HistoryController::class))->newInstanceWithoutConstructor();
+        $controller = new Mk\Framework\Pages\HistoryController(new Mk\Framework\View());
         $method = new ReflectionMethod($controller, 'rowView');
         $row = new Dibi\Row(['item_type' => 'Movie', 'item_id' => 'synthetic-movie', 'play_method' => 'DirectPlay',
             'watched_sec' => 7200, 'watch_duration_sec' => 780, 'runtime_sec' => 7200, 'is_finished' => 1,
@@ -138,7 +138,7 @@ final class HistoryPresentationTest extends TestCase
 
     public function testEmptyItemNameTreatsMovieTitleAsMissingAndKeepsEpisodeSubtitleClean(): void
     {
-        $controller = (new ReflectionClass(Mk\Framework\Pages\HistoryController::class))->newInstanceWithoutConstructor();
+        $controller = new Mk\Framework\Pages\HistoryController(new Mk\Framework\View());
         $method = new ReflectionMethod($controller, 'rowView');
         $avatars = new Mk\Framework\Jellyfin\JellyfinUserAvatars();
 

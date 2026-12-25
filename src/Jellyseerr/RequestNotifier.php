@@ -8,10 +8,11 @@ use Mk\Framework\Health\WorkerMonitor;
 use Mk\Framework\Notifications\ClaimedNotificationDelivery;
 use Mk\Framework\Notifications\NotificationDispatcher;
 use Mk\Framework\Notifications\NotificationPreferences;
+use Mk\Framework\Notifications\NotificationRouting;
 
 /**
  * Announces newly-seen Jellyseerr requests through the notification
- * dispatcher, so they reach every configured channel.
+ * dispatcher, using the destinations selected for requests.
  */
 final class RequestNotifier
 {
@@ -26,27 +27,21 @@ final class RequestNotifier
     }
 
     /**
-     * Notify every configured channel about requests not yet announced.
+     * Notify the selected channels about requests not yet announced.
      * Returns the number of requests that reached at least one channel.
      */
     public function dispatch(): int
     {
-        if (!NotificationPreferences::envMasterEnabled()) {
-            return 0;
-        }
-
         $now = $this->clock !== null ? ($this->clock)() : null;
-        if (!NotificationPreferences::seerrToggle() || NotificationPreferences::suppressesSeerr($now)) {
-            ($this->requests ?? new SeerrRequestRepository())->retireUnnotified();
-            return 0;
-        }
-
-        $dispatcher = $this->dispatcher ?? new NotificationDispatcher();
-        if (!$dispatcher->hasAnyChannel()) {
-            return 0;
-        }
-
+        $dispatcher = NotificationPreferences::seerrEnabled() && !NotificationPreferences::suppressesSeerr($now)
+            ? ($this->dispatcher ?? new NotificationDispatcher())->forEvent('seerr', NotificationRouting::current())
+            : null;
         $repo = $this->requests ?? new SeerrRequestRepository();
+        if (!$dispatcher?->hasAnyChannel()) {
+            $repo->retireUnnotified();
+            return 0;
+        }
+
         $pending = $repo->claimUnnotified();
         if ($pending === []) {
             return 0;

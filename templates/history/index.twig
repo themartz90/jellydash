@@ -1,4 +1,5 @@
 {% extends "_shell.twig" %}
+{% block page_styles %}<link rel="stylesheet" href="/assets/css/history.css?v={{ asset_revision }}">{% endblock %}
 {% set layout = layout|merge({header_class: 'dashboard-header-history'}) %}
 
 {% block dashboard_header %}
@@ -15,7 +16,7 @@
                 {% endif %}
                 {% for scope in filters.metadata_scopes|default([]) %}
                     <div class="history-media-scope">
-                        <span><strong>{{ t('history.scope', {label: t(scope.label_key), value: scope.values|join(', ')}) }}</strong></span>
+                        <span><strong>{{ t('history.scope', {label: t(scope.label_key), value: scope.display|default(scope.values)|join(', ')}) }}</strong></span>
                         <a href="{{ scope.clear_url }}" aria-label="{{ t('history.scope_filter_remove', {filter: t(scope.label_key)}) }}">{{ t('history.clear') }}</a>
                     </div>
                 {% endfor %}
@@ -81,10 +82,14 @@
                 <option value="direct-play" {{ filters.method == 'direct-play' ? 'selected' : '' }}>{{ t('history.direct_play') }}</option>
                 <option value="direct-stream" {{ filters.method == 'direct-stream' ? 'selected' : '' }}>{{ t('history.direct_stream') }}</option>
                 <option value="transcode" {{ filters.method == 'transcode' ? 'selected' : '' }}>{{ t('history.transcode') }}</option>
+                {% for kind in ['video', 'audio', 'remux', 'unknown'] %}
+                    <option value="transcode-{{ kind }}" {{ filters.method == ('transcode-' ~ kind) ? 'selected' : '' }}>{{ t('statistics.conversion_' ~ kind) }}</option>
+                {% endfor %}
             </select>
             <select name="range" aria-label="{{ t('history.range') }}" data-history-range>
                 <option value="7" {{ not filters.is_exact|default(false) and filters.range == '7' ? 'selected' : '' }}>{{ t('history.last_7_days') }}</option>
                 <option value="30" {{ not filters.is_exact|default(false) and filters.range == '30' ? 'selected' : '' }}>{{ t('history.last_30_days') }}</option>
+                <option value="month" {{ filters.range == 'month' ? 'selected' : '' }}>{{ t('history.this_month') }}</option>
                 <option value="all" {{ not filters.is_exact|default(false) and filters.range == 'all' ? 'selected' : '' }}>{{ t('history.all_time') }}</option>
                 <option value="custom" {{ filters.is_exact|default(false) ? 'selected' : '' }}>{{ filters.is_exact|default(false) ? filters.period_label : t('history.custom_range') }}</option>
             </select>
@@ -110,6 +115,7 @@
 
 {% block dashboard_content %}
     {% include '_poster_review_notice.twig' %}
+    {% if actions is defined %}{% include 'history/_actions.twig' %}{% endif %}
     {% if groups is empty %}
         {% include "history/_empty.twig" %}
     {% else %}
@@ -141,9 +147,10 @@
 {% endblock %}
 
 {% block browser_i18n %}
-    {% include "_i18n_bootstrap.twig" with {i18n_keys: shell_i18n_keys|merge(['history.show_details', 'history.hide_details'])} only %}
+    {% include "_i18n_bootstrap.twig" with {i18n_keys: shell_i18n_keys|merge(['history.show_details', 'history.hide_details', 'history.scope_filter_remove'])} only %}
 {% endblock %}
 
 {% block page_scripts %}
     <script src="/assets/js/history-filters.js?v={{ asset_revision }}"></script>
+    <script src="/assets/js/history-saved.js?v={{ asset_revision }}"></script>
 {% endblock %}

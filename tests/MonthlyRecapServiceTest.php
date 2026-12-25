@@ -231,6 +231,39 @@ final class MonthlyRecapServiceTest extends TestCase
         self::assertStringContainsString('libraries excluded in Statistics', $recap['rankingNote']);
     }
 
+    public function testUnverifiedTitlesStayOutOfAnnualRankingsUntilLibraryBackfill(): void
+    {
+        putenv('TRENDING_EXCLUDE_LIBRARIES=Blocked');
+        $_ENV['TRENDING_EXCLUDE_LIBRARIES'] = $_SERVER['TRENDING_EXCLUDE_LIBRARIES'] = 'Blocked';
+        [$database, $repository] = $this->repository();
+        $this->insert($database, '2026-03-04 10:00:00', 'Viewer', 'Movie', 'Pending', '', 'pending', 3600, 3600, 'Movies', false);
+        $this->insert($database, '2026-03-04 11:00:00', 'Viewer', 'Movie', 'Blocked film', '', 'hidden', 600, 600, 'Blocked', true);
+        $this->insert($database, '2026-03-05 11:00:00', 'Viewer', 'Movie', 'Unknown', '', '', 600, 600, '', false);
+        $now = new DateTimeImmutable('2026-09-14');
+        $service = new \Mk\Framework\Jellyfin\YearInReviewService($repository);
+        $dir = sys_get_temp_dir() . '/recap-filter-' . bin2hex(random_bytes(6));
+        try {
+            $recap = $service->cachedData('2026', '', $now, $dir)['recap'];
+            self::assertSame(3, $recap['plays']);
+            self::assertSame([], $recap['export']['titles']);
+            self::assertTrue($recap['unconfirmedRanking']);
+            $database->getDibi()->update('play_history', ['library_resolved_at' => '2026-06-03 15:00:00'])
+                ->where('item_id = %s', 'pending')->execute();
+            $recap = $service->cachedData('2026', '', $now, $dir)['recap'];
+            self::assertSame(['Pending'], array_column($recap['featured'], 'title'));
+            $database->getDibi()->delete('play_history')->where('item_id = %s', 'pending')->execute();
+            $monthly = (new MonthlyRecapService($repository))->data('2026-03', '', $now);
+            self::assertSame([], $monthly['recap']['export']['titles']);
+        } finally {
+            foreach (glob($dir . '/*') ?: [] as $file) {
+                unlink($file);
+            }
+            if (is_dir($dir)) {
+                rmdir($dir);
+            }
+        }
+    }
+
     public function testSeriesWithMixedLibraryResolutionStayTogether(): void
     {
         [$database, $repository] = $this->repository();
@@ -278,6 +311,13 @@ final class MonthlyRecapServiceTest extends TestCase
         $empty = $service->data('2026-08', '', $now);
         self::assertSame('', $empty['recap']['rankingNote']);
         self::assertStringContainsString('No viewing history for this month', $twig->render('statistics/recap.twig', $empty));
+
+        $empty['history_interrupted'] = true;
+        $partial = $twig->render('statistics/recap.twig', $empty);
+        self::assertStringContainsString('Some plays may be missing', $partial);
+        self::assertStringNotContainsString('#history-interruptions', $partial);
+        $empty['layout'] = ['can_manage_global' => true];
+        self::assertStringContainsString('#history-interruptions', $twig->render('statistics/recap.twig', $empty));
 
         $this->insert($database, '2026-08-02 10:00:00', $viewer, 'Movie', 'First film', '', 'first', 600, 600, 'Movies', true);
         $single = $service->data('2026-08', $viewer, $now);
@@ -411,7 +451,7 @@ final class MonthlyRecapServiceTest extends TestCase
         self::assertSame(['August', '2026', 'All viewers', 4], [$export['monthName'], $export['year'], $export['scope'], $export['plays']]);
         self::assertSame(['Sam', 'Alex Smith', 'No Id'], array_column($export['viewers'], 'name'));
         self::assertSame(['Dune', 'Example Show', 'Arrival'], array_column($export['titles'], 'title'));
-        self::assertSame('jellydash-recap-2026-08-alex-smith.png', $service->data('2026-08', 'Alex Smith', $now)['recap']['export']['file']);
+        self::assertSame('jellydash-recap-2026-08.png', $service->data('2026-08', 'Alex Smith', $now)['recap']['export']['file']);
         self::assertNull($service->data('2026-08', 'Alex Smith', $now)['recap']['export']['estimated']);
 
         $twig = $this->twig();

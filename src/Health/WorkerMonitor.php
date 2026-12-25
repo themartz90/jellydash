@@ -6,17 +6,73 @@ namespace Mk\Framework\Health;
 
 use Mk\Framework\Jellyfin\HistoryPollDeferredException;
 use Mk\Framework\Jellyfin\HistoryWriteBusyException;
+use Mk\Framework\Jellyfin\JellyfinConnection;
+use Mk\Framework\Jellyfin\JellyfinSessionUnavailable;
 use Mk\Framework\Log;
+use Mk\Framework\Notifications\AvailabilityNotifier;
+use Mk\Framework\Notifications\NotificationRouting;
 
 final class WorkerMonitor
 {
     private ?WorkerStatusRepository $repository;
     private readonly \Closure $repositoryFactory;
 
-    public function __construct(?WorkerStatusRepository $repository = null, ?\Closure $repositoryFactory = null)
-    {
+    /** @param (\Closure(): int)|null $clock */
+    public function __construct(
+        ?WorkerStatusRepository $repository = null,
+        ?\Closure $repositoryFactory = null,
+        private readonly ?AvailabilityNotifier $availability = null,
+        private readonly ?\Closure $clock = null,
+    ) {
         $this->repository = $repository;
         $this->repositoryFactory = $repositoryFactory ?? static fn (): WorkerStatusRepository => new WorkerStatusRepository();
+    }
+
+    /** Only pollers with a known server can record interruptions or send availability alerts. */
+    public function collect(JellyfinConnection $server, callable $worker): mixed
+    {
+        $source = HistoryCollectionLog::source($server);
+        if (!$server->enabled || !$server->configured()) {
+            return $this->run('history', $worker, $source);
+        }
+        $token = $this->safeStart('history', $source);
+        try {
+            $result = $worker();
+        } catch (\Throwable $error) {
+            $this->finishCollection($server, $token, $error);
+            throw $error;
+        }
+        $this->finishCollection($server, $token, null);
+        return $result;
+    }
+
+    private function finishCollection(JellyfinConnection $server, ?string $token, ?\Throwable $error): void
+    {
+        if ($token === null || $this->repository === null) {
+            return;
+        }
+        try {
+            $status = 'success';
+            $code = null;
+            if ($error instanceof HistoryWriteBusyException) {
+                $status = 'deferred';
+                $code = $error instanceof HistoryPollDeferredException ? $error->reason : 'history_busy';
+            } elseif ($error !== null) {
+                $status = 'failed';
+                $code = $error instanceof JellyfinSessionUnavailable ? 'jellyfin_unavailable' : $this->errorCode($error);
+            }
+            $now = $this->clock !== null ? ($this->clock)() : time();
+            $workers = $this->repository;
+            $workers->withCurrentServer($server, $token, $now, function () use ($workers, $server, $token, $status, $code, $now): void {
+                $routing = NotificationRouting::current();
+                $pending = $workers->finishHistory($server, $token, $status, $code, $routing->availabilityDelay, $now);
+                if ($pending !== null) {
+                    ($this->availability ?? new AvailabilityNotifier())->dispatch($workers, $server, $routing, $pending, $now);
+                }
+            });
+        } catch (\Throwable $statusError) {
+            $this->safeLog($statusError);
+        }
     }
 
     public function run(string $component, callable $worker, string $source = 'default'): mixed
@@ -67,7 +123,7 @@ final class WorkerMonitor
     {
         try {
             $repository = $this->repository ?? ($this->repositoryFactory)();
-            $token = $repository->start($component, $source);
+            $token = $repository->start($component, $source, $this->clock !== null ? ($this->clock)() : null);
             $this->repository = $repository;
 
             return $token;

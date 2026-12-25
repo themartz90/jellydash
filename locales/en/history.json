@@ -1235,5 +1235,126 @@
     "params": {},
     "text": "Open in Jellyfin",
     "note": "External link button inside an expanded History row."
+  },
+  {
+    "key": "history.this_month",
+    "params": {},
+    "text": "This month",
+    "note": "Current calendar month in the dashboard time zone. A saved filter follows the current month."
+  },
+  {
+    "key": "history.export_results",
+    "params": {},
+    "text": "Export results (CSV)",
+    "note": "Downloads all currently applied History results, across every page."
+  },
+  {
+    "key": "history.export_results_all",
+    "params": {},
+    "text": "Download all matching plays across all pages"
+  },
+  {
+    "key": "history.saved_filters",
+    "params": {},
+    "text": "Saved filters"
+  },
+  {
+    "key": "history.saved_scope",
+    "params": {},
+    "text": "Saved for this server in this browser. Anyone with access to this browser profile may see the filter names and values.",
+    "note": "Saved History filter settings include search terms and may include viewer names. Kept in local browser storage only."
+  },
+  {
+    "key": "history.saved_name",
+    "params": {},
+    "text": "Filter name"
+  },
+  {
+    "key": "history.save_current",
+    "params": {},
+    "text": "Save current filters"
+  },
+  {
+    "key": "history.saved_empty",
+    "params": {},
+    "text": "No saved filters yet."
+  },
+  {
+    "key": "history.save_error",
+    "params": {},
+    "text": "This browser couldn’t save the filters. Check site storage."
+  },
+  {
+    "key": "history.saved_done",
+    "params": {},
+    "text": "Filter saved."
+  },
+  {
+    "key": "history.saved_removed",
+    "params": {},
+    "text": "Filter removed."
+  },
+  {
+    "key": "history.saved_undo",
+    "params": {},
+    "text": "Undo"
+  },
+  {
+    "key": "history.save_duplicate",
+    "params": {},
+    "text": "Choose a different filter name."
+  },
+  {
+    "key": "history.apply_first",
+    "params": {},
+    "text": "Apply changes to update the results first."
+  },
+  {
+    "key": "history.timeline",
+    "params": {},
+    "text": "Playback timeline"
+  },
+  {
+    "key": "history.timeline_back",
+    "params": {},
+    "text": "Back to results"
+  },
+  {
+    "key": "history.timeline_help",
+    "params": {},
+    "text": "All visible plays of this item by this viewer, oldest first. Times and positions are based on recorded samples. A new play can be a continuation or a restart.",
+    "note": "Timeline spans all dates and clients on the selected server, independent of filters. No inferred resume events."
+  },
+  {
+    "key": "history.timeline_by_name",
+    "params": {},
+    "text": "No user ID was recorded. Only plays with the same name and no user ID are grouped here."
+  },
+  {
+    "key": "history.timeline_selected",
+    "params": {},
+    "text": "Selected play"
+  },
+  {
+    "key": "history.timeline_end",
+    "params": {},
+    "text": "Recorded end"
+  },
+  {
+    "key": "history.timeline_no_end",
+    "params": {},
+    "text": "No end recorded"
+  },
+  {
+    "key": "history.timeline_first",
+    "params": {},
+    "text": "First position",
+    "note": "First sampled position within the media, in minutes and seconds or hours, minutes and seconds."
+  },
+  {
+    "key": "history.timeline_last",
+    "params": {},
+    "text": "Last position",
+    "note": "Last observed playhead, which can be earlier than the furthest playback position."
   }
 ]

@@ -2,8 +2,8 @@
 
 declare(strict_types=1);
 
-use Mk\Framework\Jellyfin\MonthlyRecapService;
 use Mk\Framework\Jellyfin\PlaybackStatisticsService;
+use Mk\Framework\Jellyfin\RecapSummary;
 use PHPUnit\Framework\TestCase;
 
 final class MovieReplacementViewsTest extends TestCase
@@ -29,7 +29,7 @@ final class MovieReplacementViewsTest extends TestCase
         $other['item_id'] = 'different-film-with-same-name';
         unset($other['resolved_item_id']);
         $rows[] = $other;
-        $service = new MonthlyRecapService();
+        $service = new RecapSummary();
         $groups = (new ReflectionMethod($service, 'titleGroups'))->invoke($service, $rows);
 
         self::assertCount(2, $groups);

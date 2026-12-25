@@ -592,8 +592,8 @@
     {
         "key": "shell.worker_no_channel",
         "status": "draft",
-        "text": "No hay ningún canal de notificaciones configurado.",
-        "source": "sha256:7b62bd32065e4bca08e4e8cec905656aaef348f37a2933724501bfd85f45f93e"
+        "text": "Ninguno de los destinos seleccionados está configurado.",
+        "source": "sha256:c78b9b9fbd558b659b46e15bb13da3fdb420347b2c1fbe0c4a41b377b9b0f146"
     },
     {
         "key": "shell.worker_source_disabled",
@@ -776,5 +776,11 @@
         "status": "draft",
         "text": "Módulo desconocido.",
         "source": "sha256:581b1b37f285f264549066a8d260eefb5be1d12a1d9bf24889a4d3cc57205323"
+    },
+    {
+        "key": "shell.worker_no_destination",
+        "status": "draft",
+        "text": "No se seleccionó ningún destino para este aviso.",
+        "source": "sha256:f092d4dc3efa9721499bdd7bf27270df7d95854d19cf7ca73581c7869aa50985"
     }
 ]

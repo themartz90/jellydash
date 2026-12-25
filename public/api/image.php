@@ -293,6 +293,11 @@ http_response_code(404);
 
 function respondPosterPlaceholder(string $body, ?string $locale): never
 {
+    if (($_GET['client_fallback'] ?? '') === '1') {
+        header('Cache-Control: private, no-store');
+        http_response_code(204);
+        exit;
+    }
     header('Content-Type: image/svg+xml; charset=utf-8');
     if ($locale !== null) header('Content-Language: ' . $locale);
     header('Cache-Control: private, no-cache');

@@ -78,7 +78,11 @@ if (in_array($mode, ['chunked-large', '429-large'], true)) {
     $response = '{"error":"rate_limited"}';
     fwrite($connection, "HTTP/1.1 429 Too Many Requests\r\nRetry-After: 120\r\nContent-Type: application/json\r\nContent-Length: " . strlen($response) . "\r\nConnection: close\r\n\r\n" . $response);
 } else {
-    $response = '{"accepted":true}';
+    $response = match ($mode) {
+        'empty-sessions' => " \n[]",
+        'session-object' => '{}',
+        default => '{"accepted":true}',
+    };
     fwrite($connection, "HTTP/1.1 200 OK\r\nContent-Type: application/json\r\nContent-Length: " . strlen($response) . "\r\nConnection: close\r\n\r\n" . $response);
 }
 fclose($connection);

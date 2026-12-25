@@ -8,7 +8,7 @@
 {% set finished = play.positionFinished is defined ? (play.positionFinished ? t('history.position_threshold', {percent: play.completionThreshold|default(90)}) : t('history.marked_complete')) : play.finishedLabel|default(t('history.marked_complete')) %}
 {% set filter_urls = play.filterUrls|default({}) %}
 {% set has_details = play.details is defined and play.detailId is defined %}
-<article class="history-row{{ has_details ? ' is-expandable' : '' }}"{% if has_details %} data-history-row{% endif %}>
+<article{% if play.rowId|default(0) %} id="play-{{ play.rowId }}"{% endif %} class="history-row{{ has_details ? ' is-expandable' : '' }}"{% if has_details %} data-history-row{% endif %}>
     <div class="history-time">{{ play.time }}</div>
     <div class="history-user">
         {% include "_avatar.twig" with { initials: play.initials, bg: play.avatarBg, url: play.avatarUrl } only %}
@@ -125,12 +125,15 @@
                     </div>
                 </div>
             {% endif %}
-            {% if d.jellyfinUrl|default('') %}
+            {% if play.timeline|default('') or d.jellyfinUrl|default('') %}
                 <div class="history-detail-actions">
+                    {% if play.timeline|default('') %}<a class="history-detail-external" href="{{ play.timeline }}" data-history-timeline>{{ t('history.timeline') }}</a>{% endif %}
+                    {% if d.jellyfinUrl|default('') %}
                     <a class="history-detail-external" href="{{ d.jellyfinUrl }}" target="_blank" rel="noopener noreferrer">
                         <span>{{ t('history.open_in_jellyfin') }}</span>
                         <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 6H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6M11 13l9-9M15 4h5v5"></path></svg>
                     </a>
+                    {% endif %}
                 </div>
             {% endif %}
         </div>

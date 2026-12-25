@@ -3,7 +3,12 @@
 declare(strict_types=1);
 
 use Dotenv\Dotenv;
+use Mk\Framework\Authorization;
+use Mk\Framework\Container;
 use Mk\Framework\Health\StatusService;
+use Mk\Framework\Health\WorkerStatusRepository;
+use Mk\Framework\I18n\HistoryCollectionPresentation;
+use Mk\Framework\Jellyfin\JellyfinRuntime;
 use Mk\Framework\I18n\LocalePreference;
 use Mk\Framework\Log;
 
@@ -14,6 +19,7 @@ Dotenv::createImmutable(ROOT_DIR)->safeLoad();
 include_once ROOT_DIR . '/utils/@settings.php';
 include_once ROOT_DIR . '/utils/@api-guard.php';
 
+$includeCollection = ($_GET['collection'] ?? '') === '1' && (new Authorization())->can(Authorization::CAPABILITY_MANAGE_GLOBAL);
 if (session_status() === PHP_SESSION_ACTIVE) {
     session_write_close();
 }
@@ -23,7 +29,18 @@ header('Cache-Control: no-store, no-cache, must-revalidate');
 $translator = LocalePreference::apiTranslator();
 
 try {
-    echo json_encode((new StatusService(translator: $translator))->snapshot(), JSON_THROW_ON_ERROR);
+    $snapshot = (new StatusService(translator: $translator))->snapshot();
+    if ($includeCollection) {
+        try {
+            $database = Container::db();
+            $snapshot['history_collection'] = (new HistoryCollectionPresentation($translator))->recent(
+                new WorkerStatusRepository($database), JellyfinRuntime::connections($database), $snapshot['generated_at'],
+            );
+        } catch (\Throwable) {
+            $snapshot['history_collection'] = null;
+        }
+    }
+    echo json_encode($snapshot, JSON_THROW_ON_ERROR);
 } catch (\Throwable $error) {
     try {
         Log::logException($error);

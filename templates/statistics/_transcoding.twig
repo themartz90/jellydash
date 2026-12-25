@@ -1,0 +1,34 @@
+<article class="stats-card conversion-insights">
+    <div class="stats-list-head">
+        <strong>{{ t('statistics.insights') }}</strong>
+        <a class="stats-drilldown-link" href="{{ stats.kpis[3].href }}">{{ t('statistics.converted_plays', {converted: stats.transcodeCount, total: stats.playsRaw}) }} <i aria-hidden="true">↗</i></a>
+    </div>
+    <div class="conversion-grid">
+        <div class="conversion-types">
+            {% for item in stats.conversions %}
+                <a class="stats-drilldown-link" href="{{ item.href }}">
+                    <span><i class="dot-{{ {video: 'amber', audio: 'blue', remux: 'green', unknown: 'purple'}[item.type] }}"></i>{{ t('statistics.conversion_' ~ item.type) }}</span>
+                    <b>{{ locale_number(item.count) }}</b>
+                </a>
+            {% endfor %}
+        </div>
+        {% if stats.reasonInsights %}
+            <div class="conversion-reasons">
+                <div class="conversion-row conversion-heading"><span>{{ t('statistics.top_reasons') }}</span><span>{{ t('statistics.top_reason_client') }}</span></div>
+                {% for item in stats.reasonInsights %}
+                    <div class="conversion-row">
+                        <a class="stats-drilldown-link" id="conversion-reason-{{ loop.index }}" href="{{ item.href }}">
+                            <span>{{ item.name }}</span><b>{{ locale_number(item.count) }}</b>
+                        </a>
+                        <a class="stats-drilldown-link" href="{{ item.clientHref }}" aria-describedby="conversion-reason-{{ loop.index }}">
+                            <span>{{ t('statistics.client_of_reason', {client: item.client, count: item.clientCount, total: item.count}) }}</span><span aria-hidden="true">↗</span>
+                        </a>
+                    </div>
+                {% endfor %}
+                <p class="stats-card-subtitle">{{ t('statistics.reason_count_hint') }}</p>
+            </div>
+        {% else %}
+            <p class="stats-empty-note">{{ t('statistics.reason_empty') }}</p>
+        {% endif %}
+    </div>
+</article>

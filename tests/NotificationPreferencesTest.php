@@ -236,6 +236,11 @@ final class NotificationPreferencesTest extends TestCase
         self::assertStringContainsString('id="settings-notification-rules"', $html);
         self::assertStringContainsString('name="notify_playback_enabled"', $html);
         self::assertStringContainsString('name="notify_quiet_hours_start"', $html);
+        self::assertStringContainsString('name="playback_delay"', $html);
+        self::assertStringContainsString('name="availability_delay"', $html);
+        self::assertSame(6, substr_count($html, 'name="routes[unavailable][]"'));
+        self::assertSame(6, substr_count($html, 'name="routes[recovered][]"'));
+        self::assertStringContainsString('name="routing_complete" value="1"', $html);
     }
 
     private function clearPreferenceRows(): void

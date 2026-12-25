@@ -23,7 +23,7 @@ final class SchemaReadyCache
      * existing deployments re-verify their schema on the first request after
      * upgrading.
      */
-    public const SCHEMA_REVISION = 2;
+    public const SCHEMA_REVISION = 5;
 
     private static ?string $directoryOverride = null;
 

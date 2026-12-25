@@ -1,36 +1,65 @@
 {% extends "_shell.twig" %}
+{% set annual = annual|default(false) %}
+{% set title_key = annual ? 'recap.year_title' : 'recap.title' %}
 {% block page_styles %}<link rel="stylesheet" href="/assets/css/recap.css?v={{ asset_revision }}">{% endblock %}
 {% block dashboard_header %}
     <div class="header-copy">
-        <h1>{{ t('recap.title') }}</h1><p>{{ t('recap.subtitle') }}</p>
-        {% include 'statistics/_navigation.twig' with {current_view: 'recap', jellyfin_page_urls: jellyfin_page_urls|default({})} only %}
+        <h1>{{ t(title_key) }}</h1><p>{{ t(annual ? 'recap.year_subtitle' : 'recap.subtitle') }}</p>
+        {% include 'statistics/_navigation.twig' with {current_view: annual ? 'year' : 'recap', jellyfin_page_urls: jellyfin_page_urls|default({})} only %}
     </div>
 {% endblock %}
 {% block dashboard_content %}
 {% include '_poster_review_notice.twig' %}
-<div class="recap-page">
-    <form class="recap-controls" action="/statistics/recap" method="get">
+<div class="recap-page{{ annual ? ' recap-year' : '' }}">
+    {% set no_year_history = annual and recap.empty and recap.firstRecorded is null %}
+    {% if not no_year_history %}
+    <form class="recap-controls" action="{{ annual ? '/statistics/year' : '/statistics/recap' }}" method="get">
         {% if jellyfin_server_id|default('') %}<input type="hidden" name="server" value="{{ jellyfin_server_id }}">{% endif %}
+        {% if annual %}
+        <label><span>{{ t('recap.calendar_year') }}</span><select name="year">{% for value in years %}<option value="{{ value }}"{{ recap.year == value ? ' selected' : '' }}>{{ value }}</option>{% endfor %}</select></label>
+        {% else %}
         <label><span>{{ t('recap.completed_month') }}</span><select name="month">{% for value, label in months %}<option value="{{ value }}"{{ recap.month == value ? ' selected' : '' }}>{{ label }}</option>{% endfor %}</select></label>
+        {% endif %}
         <label><span>{{ t('recap.viewing_activity') }}</span><select name="viewer">{% for value, label in viewerOptions %}<option value="{{ value }}"{{ (value ~ '') is same as(viewer) ? ' selected' : '' }}>{{ label }}</option>{% endfor %}</select></label>
         <button class="recap-apply" type="submit">{{ t('recap.show_recap') }}</button>
         {% if not recap.empty %}<button class="recap-apply" type="button" data-recap-export="{{ recap.export|json_encode }}">{{ t('recap.export_png') }}</button>{% endif %}
     </form>
+    {% endif %}
+    {% include 'statistics/_collection_notice.twig' %}
     {% if recap.empty %}
     <section class="recap-empty">
+        {% if annual %}
+        <span class="recap-kicker">{{ t(title_key) }}</span>
+        <h2>{{ recap.year }}</h2>
+        {% if no_year_history %}
+        <h3>{{ t('history.no_plays') }}</h3>
+        <a class="empty-state-action" href="{{ jellyfin_page_urls.history|default('/history') }}">{{ t('libraries.view_history') }}</a>
+        {% else %}
+        <p>{{ t('recap.year_empty') }}</p>
+        {% endif %}
+        {% else %}
         <span class="recap-kicker">{{ recap.year }} / {{ t('recap.title') }}</span>
         <h2>{{ recap.monthName }}</h2>
         <h3>{{ t('recap.empty_title') }}</h3>
+        {% if viewer != '' or months|length > 1 %}
         <p>{{ viewer != '' ? t('recap.empty_viewer', {viewer: viewer, month: recap.label}) : t('recap.empty_month', {month: recap.label}) }}</p>
+        {% endif %}
         <p class="recap-muted">{{ t('recap.empty_qualifier') }}</p>
+        {% endif %}
     </section>
     {% else %}
     <section class="recap-cover{{ recap.featured is empty ? ' recap-cover-text-only' : '' }}" aria-labelledby="recap-month-title">
         <div class="recap-cover-copy">
+            {% if annual %}
+            <span class="recap-kicker">{{ t(recap.yearToDate ? 'recap.year_short' : 'recap.year_title') }}</span>
+            <h2 id="recap-month-title">{{ recap.year }}</h2>
+            <p class="recap-scope">{{ recap.scopeLabel }} · {{ recap.periodLabel }}</p>
+            {% else %}
             <span class="recap-kicker">{{ recap.year }} / {{ t('recap.title') }}</span>
             {% set cover_parts = t('recap.cover_title', {month: '__MONTH__'})|split('__MONTH__') %}
             <h2 id="recap-month-title">{% if cover_parts|length == 2 %}<span>{{ cover_parts[0] }}</span>{{ recap.monthName|capitalize }}<span>{{ cover_parts[1] }}</span>{% else %}{{ t('recap.cover_title', {month: recap.monthName|capitalize}) }}{% endif %}</h2>
             <p class="recap-scope">{{ recap.scopeLabel }} · {{ t('recap.recorded_history') }}</p>
+            {% endif %}
             <div class="recap-headline"><strong>{{ recap.watch }}</strong><span>{{ t(recap.hasEstimates ? 'recap.watch_with_estimates' : 'recap.watch_time') }}</span></div>
             <dl class="recap-numbers"><div><dt>{{ t('recap.plays') }}</dt><dd>{{ locale_number(recap.plays) }}</dd></div><div><dt>{{ t('recap.movies_series') }}</dt><dd>{{ locale_number(recap.titleCount) }}</dd></div><div><dt>{{ t('recap.active_days') }}</dt><dd>{{ locale_number(recap.activeDays) }}</dd></div></dl>
         </div>
@@ -47,12 +76,13 @@
     </section>
     <p class="recap-coverage">{{ recap.coverageNote }}{% if recap.hasEstimates %} {{ t('recap.estimated_part', {duration: recap.estimated}) }}{% endif %}</p>
 
+    {% if annual %}{% include 'statistics/_year_patterns.twig' %}{% endif %}
     <section class="recap-favourites" aria-labelledby="recap-favourites-title">
         <div class="recap-section-heading"><h2 id="recap-favourites-title">{{ t('recap.movies_series_watched') }}</h2><span>{{ t('recap.ranked_watch_time') }}</span></div>
         <div class="recap-title-groups">
-        {% for group in [{label: t('recap.movies'), titles: recap.movies, empty: t('recap.no_movies')}, {label: t('recap.series'), titles: recap.series, empty: t('recap.no_series')}] %}
+        {% for group in [{label: t('recap.movies'), titles: recap.movies, count: recap.movieCount|default(recap.movies|length), empty: t(annual ? 'recap.year_no_movies' : 'recap.no_movies')}, {label: t('recap.series'), titles: recap.series, count: recap.seriesCount|default(recap.series|length), empty: t(annual ? 'recap.year_no_series' : 'recap.no_series')}] %}
             <section class="recap-title-group" aria-label="{{ group.label }}">
-                <h3>{{ group.label }}<span>{{ t('recap.title_count', {count: group.titles|length}) }}</span></h3>
+                <h3>{{ group.label }}<span>{{ t('recap.title_count', {count: group.count}) }}</span></h3>
                 {% for title in group.titles|slice(0, 3) %}
                 <article class="recap-title-row">
                     <span class="recap-rank">{{ loop.index }}</span>
@@ -66,6 +96,9 @@
         </div>
     </section>
 
+    {% if annual %}
+        {% include 'statistics/_year_calendar.twig' %}
+    {% else %}
     <div class="recap-bottom-grid">
     <section class="recap-activity" aria-labelledby="recap-activity-title">
         <div class="recap-section-heading"><h2 id="recap-activity-title">{{ t('recap.activity_month') }}</h2><span>{{ t('recap.daily_watch_time') }}</span></div>
@@ -92,15 +125,22 @@
     </section>
     </div>
     {% endif %}
+    {% endif %}
     {% if not recap.empty %}
     <dialog class="release-dialog recap-export-dialog" data-recap-export-dialog aria-labelledby="recap-export-title" aria-describedby="recap-export-summary">
         <section class="release-dialog-card">
             <button class="release-dialog-close" type="button" data-recap-export-close aria-label="{{ t('recap.close_preview') }}">
                 <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18 6l-12 12"></path><path d="M6 6l12 12"></path></svg>
             </button>
-            <span class="release-dialog-kicker">{{ t('recap.title') }}</span>
+            <span class="release-dialog-kicker">{{ t(title_key) }}</span>
             <h2 id="recap-export-title">{{ t('recap.image') }}</h2>
-            <p id="recap-export-summary" class="release-dialog-summary">{{ t(recap.featured ? 'recap.export_summary_titles' : 'recap.export_summary_viewers', {month: recap.label, scope: recap.scopeLabel}) }}</p>
+            <p id="recap-export-summary" class="release-dialog-summary" data-private-summary="{{ t('recap.preview_hint') }}">{{ t(recap.featured ? 'recap.export_summary_titles' : 'recap.export_summary_viewers', {month: recap.label, scope: recap.scopeLabel}) }}</p>
+            <fieldset class="recap-privacy">
+                <legend>{{ t('recap.privacy') }}</legend>
+                <label><input type="checkbox" data-recap-hide="names">{{ t('recap.hide_names') }}</label>
+                <label><input type="checkbox" data-recap-hide="avatars">{{ t('recap.hide_avatars') }}</label>
+                {% if recap.featured %}<label><input type="checkbox" data-recap-hide="titles">{{ t('recap.hide_titles') }}</label>{% endif %}
+            </fieldset>
             <div class="recap-export-preview" data-recap-export-preview aria-busy="true">
                 <p class="recap-export-status" data-recap-export-status aria-live="polite">{{ t('recap.preparing_preview') }}</p>
                 <div class="recap-export-canvas" data-recap-export-image role="img" aria-label="{{ t('recap.preview_alt', {month: recap.label}) }}" hidden></div>
@@ -120,11 +160,14 @@
     {% set keys = shell_i18n_keys|merge([
         'recap.select_day_help', 'recap.estimated_short', 'recap.no_day_plays', 'recap.day_load_error',
         'recap.loading_history', 'recap.loading_more', 'recap.try_again', 'recap.load_more',
+        'recap.year_title', 'recap.year_share', 'recap.busiest_month', 'recap.longest_day', 'recap.monthly_watch',
+        'recap.private_viewer', 'recap.private_scope', 'recap.recorded_history', 'recap.all_viewers',
+        'recap.daily_watch_time', 'recap.busiest_day', 'recap.peak_hour', 'recap.peak_weekday',
         'recap.png_kicker', 'recap.cover_title', 'recap.watch_time', 'recap.plays', 'recap.movies_series',
         'recap.active_days', 'recap.estimated_label', 'recap.top_viewers', 'recap.watch_share',
-        'recap.play_count', 'recap.most_watched', 'recap.no_ranked_titles', 'recap.png_footer',
+        'recap.play_count', 'recap.most_watched', 'recap.no_ranked_titles', 'recap.png_footer', 'recap.png_interrupted',
         'recap.preparing_preview', 'recap.image_error', 'recap.share_title', 'recap.auth_expired', 'recap.offline'
     ]) %}
     {% include "_i18n_bootstrap.twig" with {i18n_keys: keys} only %}
 {% endblock %}
-{% block page_scripts %}<script src="/assets/js/recap.js?v={{ asset_revision }}"></script><script src="/assets/js/recap-export.js?v={{ asset_revision }}"></script>{% endblock %}
+{% block page_scripts %}<script src="/assets/js/recap.js?v={{ asset_revision }}"></script>{% if annual %}<script src="/assets/js/recap-year.js?v={{ asset_revision }}"></script>{% endif %}<script src="/assets/js/recap-export.js?v={{ asset_revision }}"></script>{% endblock %}

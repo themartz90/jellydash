@@ -537,7 +537,7 @@
   {
     "key": "shell.worker_no_channel",
     "params": {},
-    "text": "No notification channel is configured."
+    "text": "None of the selected destinations are configured."
   },
   {
     "key": "shell.worker_source_disabled",
@@ -697,5 +697,10 @@
     "key": "shell.unknown_module",
     "params": {},
     "text": "Unknown module."
+  },
+  {
+    "key": "shell.worker_no_destination",
+    "params": {},
+    "text": "No destination is selected for this alert."
   }
 ]

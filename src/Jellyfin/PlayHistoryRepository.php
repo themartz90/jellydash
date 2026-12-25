@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Mk\Framework\Jellyfin;
 
+use Mk\Framework\Config;
 use Mk\Framework\Container;
 use Mk\Framework\Database;
 use Mk\Framework\DatabasePlatform;
@@ -539,6 +540,7 @@ final class PlayHistoryRepository implements LibraryHistorySource
         $data['notification_claimed_at_epoch'] = null;
         $data['notification_next_attempt_at_epoch'] = null;
         $data['watch_duration_sec'] = 0;
+        $data['first_sample_position_sec'] = isset($stream['watchedSec']) ? $position : null;
         $data['last_sample_epoch'] = $now->getTimestamp();
         $data['last_sample_position_sec'] = $position;
         $data['last_sample_paused'] = $paused ? 1 : 0;
@@ -699,11 +701,12 @@ final class PlayHistoryRepository implements LibraryHistorySource
      * @param array<int, string> $ignoreLibraries
      * @return array<int, \Dibi\Row>
      */
-    public function claimUnnotifiedPlays(array $ignoreUsers, int $withinSeconds, ?\DateTimeImmutable $now = null, array $ignoreLibraries = [], ?int $claimLimit = null): array
+    public function claimUnnotifiedPlays(array $ignoreUsers, int $withinSeconds, ?\DateTimeImmutable $now = null, array $ignoreLibraries = [], ?int $claimLimit = null, int $minimumWatchSeconds = 0): array
     {
         $now ??= new \DateTimeImmutable('now');
         $nowEpoch = $now->getTimestamp();
-        $since = $now->modify('-' . max(1, $withinSeconds) . ' seconds')->format('Y-m-d H:i:s');
+        $sinceEpoch = $nowEpoch - max(1, $withinSeconds);
+        $since = $now->setTimestamp($sinceEpoch)->format('Y-m-d H:i:s');
 
         $this->recoverExpiredNotificationClaims($nowEpoch);
 
@@ -716,7 +719,7 @@ final class PlayHistoryRepository implements LibraryHistorySource
             'notification_next_attempt_at_epoch' => null,
         ])
             ->where('server_id = %s AND notified = 0', $this->serverId)
-            ->where('started_at < %s', $since)
+            ->where('(started_at_epoch < %i OR (started_at_epoch IS NULL AND started_at < %s))', $sinceEpoch, $since)
             ->execute();
 
         // Confirmed theme media can never become a playback alert. Retire any
@@ -731,16 +734,19 @@ final class PlayHistoryRepository implements LibraryHistorySource
             ->where('NOT (' . $this->visibleHistorySql() . ')')
             ->execute();
 
-        $rows = $this->db->select('*')
+        $selection = $this->db->select('*')
             ->from('play_history')->where('server_id = %s', $this->serverId)
             ->where('notified = 0')
-            ->where('started_at >= %s', $since)
+            ->where('(started_at_epoch >= %i OR (started_at_epoch IS NULL AND started_at >= %s))', $sinceEpoch, $since)
             ->where('notification_attempts < %i', 3)
             ->where('notification_claim_token IS NULL')
             ->where('(notification_next_attempt_at_epoch IS NULL OR notification_next_attempt_at_epoch <= %i)', $nowEpoch)
-            ->where($this->visibleHistorySql())
-            ->orderBy('started_at')->asc()
-            ->fetchAll();
+            ->where($this->visibleHistorySql());
+        if ($minimumWatchSeconds > 0) {
+            // Seeks, the initial playhead and wall time while paused are not time watched.
+            $selection->where('watch_duration_sec >= %i', $minimumWatchSeconds);
+        }
+        $rows = $selection->orderBy('started_at')->asc()->fetchAll();
 
         if ($rows === []) {
             return [];
@@ -797,6 +803,19 @@ final class PlayHistoryRepository implements LibraryHistorySource
         }
 
         return $claimed;
+    }
+
+    /** Skip queued alerts even when their delay, metadata or retry is still pending. */
+    public function retirePlaybackNotifications(?int $nowEpoch = null): void
+    {
+        $this->db->update('play_history', [
+            'notified' => 1,
+            'notification_claim_token' => null,
+            'notification_claimed_at_epoch' => null,
+            'notification_next_attempt_at_epoch' => null,
+        ])->where('server_id = %s AND notified = 0', $this->serverId)
+            ->where('(notification_claim_token IS NULL OR notification_claimed_at_epoch <= %i)', ($nowEpoch ?? time()) - 300)
+            ->execute();
     }
 
     public function acknowledgeNotificationClaim(int $id, string $token): void
@@ -874,7 +893,9 @@ final class PlayHistoryRepository implements LibraryHistorySource
     public function periodWatermark(?\DateTimeImmutable $start, ?\DateTimeImmutable $end): string
     {
         $selection = $this->db->select(
-            'COUNT(*) AS total, COALESCE(MAX(id), 0) AS max_id, COALESCE(MAX(updated_at), %s) AS max_updated',
+            'COUNT(*) AS total, COALESCE(MAX(id), 0) AS max_id, COALESCE(MAX(updated_at), %s) AS max_updated,
+            COUNT(library_resolved_at) AS resolved, COUNT(watch_duration_sec) AS measured,
+            COALESCE(SUM(watch_duration_sec), 0) AS measured_seconds',
             ''
         )
             ->from('play_history')
@@ -893,7 +914,11 @@ final class PlayHistoryRepository implements LibraryHistorySource
             $maxUpdated = $maxUpdated->format('Y-m-d H:i:s');
         }
 
-        return (int) ($row['total'] ?? 0) . ':' . (int) ($row['max_id'] ?? 0) . ':' . (string) $maxUpdated;
+        // Backfill and reporting repairs preserve the original playback timestamps.
+        return implode(':', [
+            (int) ($row['total'] ?? 0), (int) ($row['max_id'] ?? 0), (string) $maxUpdated,
+            (int) ($row['resolved'] ?? 0), (int) ($row['measured'] ?? 0), (int) ($row['measured_seconds'] ?? 0),
+        ]);
     }
 
     /**
@@ -969,6 +994,85 @@ final class PlayHistoryRepository implements LibraryHistorySource
     }
 
     /**
+     * Find the selected play in visible History first. A timeline may span filters
+     * and pages, but never other servers, hidden plays or unrelated accounts.
+     *
+     * @return array{anchor: \Dibi\Row, rows: list<\Dibi\Row>, total: int, page: int, pages: int, offset: int}|null
+     */
+    public function playbackTimeline(int $id, int $page = 0): ?array
+    {
+        if ($id < 1) {
+            return null;
+        }
+        $columns = 'id, user_id, user_name, item_id, item_type, item_name, series_name, season_ep,
+            session_key, client, device, started_at, started_at_epoch, ended_at, ended_at_epoch, first_sample_position_sec,
+            last_sample_position_sec, watched_sec, runtime_sec, watch_duration_sec, is_finished';
+        $anchor = $this->filteredSelection(new HistoryFilters(range: 'all'), null, $columns)
+            ->where('id = %i', $id)->fetch();
+        if (!$anchor || !PlaybackTimeline::available($anchor->toArray())) {
+            return null;
+        }
+
+        $userId = (string) $anchor['user_id'];
+        $filters = new HistoryFilters(
+            user: $userId === '' ? (string) $anchor['user_name'] : '',
+            range: 'all',
+            mediaType: 'item',
+            mediaId: (string) $anchor['item_id'],
+            mediaItemType: (string) $anchor['item_type'],
+            mediaTitle: (string) ($anchor['item_name'] ?: $anchor['item_id']),
+        );
+        $select = function (string $columns) use ($filters, $userId): \Dibi\Fluent {
+            $query = $this->filteredSelection($filters, null, $columns);
+            $field = $this->platform->isSqlite() ? 'user_id COLLATE BINARY' : 'BINARY user_id';
+            return $userId !== '' ? $query->where($field . ' = %s', $userId)
+                : $query->where('(user_id IS NULL OR ' . $field . ' = %s)', '');
+        };
+        $perPage = PlaybackTimeline::PER_PAGE;
+        $counts = $select('COUNT(*) AS total, COUNT(started_at_epoch) AS instants')->fetch();
+        $total = (int) $counts['total'];
+        if ($total === 0) {
+            return null;
+        }
+        $pages = (int) ceil($total / $perPage);
+        $known = (int) $counts['instants'];
+        if ($known > 0 && $known < $total) {
+            // Combine legacy wall times and observed instants in Jellydash's
+            // timezone. Only read the sort keys for this viewer and title.
+            $times = [];
+            $zone = new \DateTimeZone(Config::timezone());
+            foreach ($select('id, started_at, started_at_epoch')->orderBy('id')->asc() as $item) {
+                $times[(int) $item['id']] = $item['started_at_epoch'] !== null ? (int) $item['started_at_epoch']
+                    : (new \DateTimeImmutable((string) $item['started_at'], $zone))->getTimestamp();
+            }
+            asort($times, SORT_NUMERIC);
+            $ids = array_keys($times);
+            $page = $page < 1 ? 1 + intdiv((int) array_search($id, $ids, true), $perPage) : min($pages, $page);
+            $offset = ($page - 1) * $perPage;
+            $order = array_flip(array_slice($ids, $offset, $perPage));
+            $rows = $select($columns)->where('id IN %in', array_keys($order))->fetchAll();
+            usort($rows, static fn (\Dibi\Row $a, \Dibi\Row $b): int => $order[(int) $a['id']] <=> $order[(int) $b['id']]);
+        } else {
+            $field = $known === $total ? 'started_at_epoch' : 'started_at';
+            if ($page < 1) {
+                $value = $anchor[$field];
+                $start = $value instanceof \DateTimeInterface ? $value->format('Y-m-d H:i:s') : (string) $value;
+                $before = $select('COUNT(*)')
+                    ->where('(%n < %s OR (%n = %s AND id < %i))', $field, $start, $field, $start, $id)
+                    ->fetchSingle();
+                $page = 1 + intdiv((int) $before, $perPage);
+            }
+            $page = min($pages, $page);
+            $offset = ($page - 1) * $perPage;
+            $rows = $select($columns)->orderBy($field)->asc()->orderBy('id')->asc()
+                ->limit($perPage)->offset($offset)->fetchAll();
+        }
+
+        return ['anchor' => $anchor, 'rows' => $rows, 'total' => $total,
+            'page' => $page, 'pages' => $pages, 'offset' => $offset];
+    }
+
+    /**
      * Stream every filtered row in the same stable order as the History page.
      * Pagination is cursor-based so large exports do not live in PHP memory.
      *
@@ -976,12 +1080,38 @@ final class PlayHistoryRepository implements LibraryHistorySource
      */
     public function historyExportRows(HistoryFilters $filters, ?\DateTimeImmutable $now = null): \Generator
     {
+        yield from $this->historyBatches($filters, $now);
+    }
+
+    /** @return list<string> */
+    public function recordedYears(\DateTimeImmutable $until): array
+    {
+        $selection = $this->db->select('DISTINCT SUBSTR(started_at, 1, 4) AS recorded_year')
+            ->from('play_history')->where('server_id = %s', $this->serverId)
+            ->where('started_at < %s', $until->format('Y-m-d H:i:s'));
+        $this->excludeConfiguredUsers($selection);
+        $this->excludeHiddenPlayback($selection);
+
+        return array_map('strval', array_values($selection->orderBy('recorded_year')->desc()->fetchPairs(null, 'recorded_year')));
+    }
+
+    /** @return \Generator<int, \Dibi\Row> */
+    public function recapRows(HistoryFilters $filters): \Generator
+    {
+        yield from $this->historyBatches($filters, null, true);
+    }
+
+    /** @return \Generator<int, \Dibi\Row> */
+    private function historyBatches(HistoryFilters $filters, ?\DateTimeImmutable $now, bool $recap = false): \Generator
+    {
         $cursorStartedAt = null;
         $cursorId = 0;
-        $batchSize = 500;
+        $batchSize = $recap ? 2000 : 500;
+        $columns = $recap ? 'id, item_id, item_type, item_name, series_name, library, library_resolved_at, '
+            . 'user_id, user_name, client, watched_sec, watch_duration_sec, started_at' : '*';
 
         do {
-            $selection = $this->filteredSelection($filters, $now)
+            $selection = $this->filteredSelection($filters, $now, $columns)
                 ->orderBy('started_at')->desc()
                 ->orderBy('id')->desc()
                 ->limit($batchSize);
@@ -996,6 +1126,9 @@ final class PlayHistoryRepository implements LibraryHistorySource
             }
 
             $rows = $selection->fetchAll();
+            if ($recap) {
+                $rows = $this->withMovieReplacements($rows);
+            }
             foreach ($rows as $row) {
                 yield $row;
             }
@@ -1114,9 +1247,13 @@ final class PlayHistoryRepository implements LibraryHistorySource
     /**
      * @return array<int, \Dibi\Row>
      */
-    public function statisticsRowsForPeriod(?\DateTimeImmutable $start, ?\DateTimeImmutable $end): array
+    public function statisticsRowsForPeriod(?\DateTimeImmutable $start, ?\DateTimeImmutable $end, bool $includeConversion = false): array
     {
-        $selection = $this->db->select(implode(', ', self::STATISTICS_COLUMNS))->from('play_history')->where('server_id = %s', $this->serverId);
+        $columns = implode(', ', self::STATISTICS_COLUMNS);
+        if ($includeConversion) {
+            $columns .= ', ' . PlayHistoryFilterQuery::conversionSql() . ' AS conversion_type';
+        }
+        $selection = $this->db->select($columns)->from('play_history')->where('server_id = %s', $this->serverId);
         $this->excludeConfiguredUsers($selection);
         $this->excludeHiddenPlayback($selection);
 

@@ -1,0 +1,27 @@
+<section class="year-activity" aria-labelledby="year-calendar-title">
+    <div class="recap-section-heading">
+        <h2 id="year-calendar-title">{{ t('recap.year_calendar') }}</h2>
+        <span>{{ t('recap.daily_watch_time') }}</span>
+    </div>
+    <p class="recap-muted">{{ t('recap.calendar_help') }}</p>
+    <div class="year-calendar">
+        {% for month in recap.calendar %}
+            <section class="year-month{{ month.future ? ' is-future' : '' }}" aria-label="{{ month.label }}">
+                <h3>{% if month.href %}<a href="{{ month.href }}">{{ month.label }}<small>{{ month.duration }} ↗</small></a>{% else %}{{ month.label }}{% endif %}</h3>
+                <div class="year-week">
+                    {% for name in recap.weekdays %}<span aria-hidden="true">{{ name }}</span>{% endfor %}
+                </div>
+                <div class="year-days" style="--offset: {{ month.offset }}">
+                    {% for day in month.days %}
+                        {% if day.href %}
+                            <a class="year-day level-{{ day.level }}" href="{{ day.href }}" aria-label="{{ day.label }}" title="{{ day.label }}" data-year-day="{{ day.label }}">{{ day.day }}</a>
+                        {% else %}
+                            <span class="year-day{{ day.future ? ' is-future' : '' }}" {% if day.future %}aria-hidden="true"{% else %}title="{{ day.label }}"{% endif %}>{{ day.day }}</span>
+                        {% endif %}
+                    {% endfor %}
+                </div>
+                <p class="year-day-detail" data-year-detail aria-live="polite"></p>
+            </section>
+        {% endfor %}
+    </div>
+</section>

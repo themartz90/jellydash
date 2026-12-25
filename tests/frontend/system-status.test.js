@@ -23,6 +23,17 @@ const feedback = node();
 const manual = node(); manual.hidden = true;
 const manualText = node();
 const root = node();
+const journal = node();
+const logItems = node();
+const logEmpty = node();
+const logMore = node();
+const logFailure = node();
+journal.nodes = {
+    '[data-collection-items]': logItems,
+    '[data-collection-empty]': logEmpty,
+    '[data-collection-more]': logMore,
+    '[data-collection-failure]': logFailure,
+};
 let anchorScrolls = 0;
 root.scrollIntoView = () => { anchorScrolls++; };
 const nav = node();
@@ -30,6 +41,7 @@ const navLabel = node();
 const navDot = node();
 root.nodes = {
     '[data-system-status-summary]': summary,
+    '[data-collection-log]': journal,
     '[data-system-status-components]': components,
     '[data-system-status-copy]': copy,
     '[data-system-status-feedback]': feedback,
@@ -75,10 +87,26 @@ vm.runInNewContext(fs.readFileSync(path.resolve(__dirname, '../../public/assets/
     const yesterday = Math.floor(Date.now() / 1000) - 25 * 3600;
     hooks.systemStatus.render({ state: 'healthy', components: [{ label: 'History collector', state: 'healthy', message: 'Running.', last_success_at: yesterday }], diagnostics: { version: 'test', database: 'sqlite' } });
     assert.match(components.children[0].children[1].children[1].textContent, /Last successful check 1 day ago/);
+    const log = Array.from({length: 9}, (_, index) => ({
+        server: '<Cabin>', cause: 'Jellyfin unavailable', period: 'Dec 13, 16:00', duration: '5m', ongoing: index === 0,
+    }));
+    hooks.systemStatus.render({...await response.json(), history_collection: log});
+    assert.equal(logItems.children.length, 5);
+    assert.equal(logMore.hidden, false);
+    assert.equal(logEmpty.hidden, true);
+    assert.equal(logFailure.hidden, true);
+    assert.match(logItems.children[0].children[0].textContent, /<Cabin>/);
+    logMore.onclick();
+    assert.equal(logItems.children.length, 9);
+    assert.equal(logMore.hidden, true);
+    hooks.systemStatus.render({...await response.json(), history_collection: log});
+    assert.equal(logItems.children.length, 9);
     await hooks.systemStatus.copyDiagnostics();
     assert.deepEqual(JSON.parse(copied), { version: 'test', database: 'sqlite' });
 
     hooks.systemStatus.renderFailure({ status: 503 });
+    assert.equal(logItems.children.length, 0);
+    assert.equal(logFailure.hidden, false);
     assert.equal(summary.textContent, 'Status unavailable');
     assert.equal(navLabel.textContent, 'Status unknown');
     assert.equal(copy.disabled, true);

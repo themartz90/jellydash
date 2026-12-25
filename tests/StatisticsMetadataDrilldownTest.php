@@ -159,11 +159,67 @@ final class StatisticsMetadataDrilldownTest extends TestCase
         self::assertSame(1, $this->repository->historyTotal(HistoryFilters::fromQuery([
             'user' => self::USER, 'range' => 'all', 'reason' => 'A%_"雪\\reason',
         ])));
-        $counts = (new ReflectionMethod(PlaybackStatisticsService::class, 'reasonCounts'))->invoke(
-            new PlaybackStatisticsService($this->repository),
-            $this->repository->historyRows(HistoryFilters::fromQuery(['user' => self::USER, 'range' => 'all'])),
-        );
+        $stats = (new PlaybackStatisticsService($this->repository))->data('week', new DateTimeImmutable('2091-10-08 12:00:00'));
+        $counts = array_column($stats['reasons'], 'count', 'name');
         self::assertSame(1, $counts[$reason]);
+    }
+
+    public function testTranscodingInsightsAndClientLinksMatchOnlyTheIndicatedPlays(): void
+    {
+        $audio = ['isVideoDirect' => true, 'isAudioDirect' => false, 'client' => 'Browser'];
+        $this->play('one', $audio + ['transcodeReasons' => ['Audio codec not supported', 'AudioCodecNotSupported']]);
+        $this->play('two', $audio + ['transcodeReasons' => ['AudioCodecNotSupported', 'VideoBitrateNotSupported']]);
+        $this->play('three', ['client' => 'TV', 'isVideoDirect' => false, 'isAudioDirect' => false,
+            'transcodeReasons' => ['Audio codec not supported']]);
+        $this->play('four', ['isVideoDirect' => true, 'isAudioDirect' => true]);
+        $this->play('five');
+        $this->play('six', ['isVideoDirect' => false, 'isAudioDirect' => false, 'itemType' => 'Audio']);
+        $this->play('seven', ['playMethod' => 'DirectPlay', 'transcodeReasons' => ['AudioCodecNotSupported'], 'client' => 'Browser']);
+        $this->play('eight', ['isVideoDirect' => true]);
+        $stats = (new PlaybackStatisticsService($this->repository))->data('week', new DateTimeImmutable('2091-10-08 12:00:00'));
+        self::assertSame(7, $stats['transcodeCount']);
+        self::assertSame(3, $stats['reasonCovered']);
+        self::assertArrayHasKey('conversions', $stats);
+        self::assertEquals(['audio' => 3, 'video' => 1, 'remux' => 1, 'unknown' => 2], array_column($stats['conversions'], 'count', 'type'));
+        foreach ($stats['conversions'] as $conversion) {
+            parse_str((string) parse_url($conversion['href'], PHP_URL_QUERY), $query);
+            self::assertSame('transcode-' . $conversion['type'], $query['method']);
+            $filters = HistoryFilters::fromQuery($query);
+            self::assertSame($conversion['count'], $this->repository->historyTotal($filters));
+            self::assertCount($conversion['count'], iterator_to_array($this->repository->historyExportRows($filters)));
+        }
+        $insight = $stats['reasonInsights'][0];
+        self::assertSame('Audio codec not supported', $insight['name']);
+        self::assertSame(3, $insight['count']);
+        self::assertSame('Browser', $insight['client']);
+        self::assertSame(2, $insight['clientCount']);
+        foreach (['href' => 3, 'clientHref' => 2] as $link => $count) {
+            parse_str((string) parse_url($insight[$link], PHP_URL_QUERY), $query);
+            self::assertSame('2091-10-02', $query['start']);
+            self::assertSame('2091-10-09', $query['end']);
+            self::assertSame('transcode', $query['method']);
+            self::assertEqualsCanonicalizing(['Audio codec not supported', 'AudioCodecNotSupported'], $query['reason']);
+            self::assertSame($count, $this->repository->historyTotal(HistoryFilters::fromQuery($query)));
+        }
+    }
+
+    public function testEquivalentReasonsMergeBeforeRankingAndRetainAllRawMembers(): void
+    {
+        $this->play('one', ['transcodeReasons' => ['Audio codec not supported', 'AudioCodecNotSupported', 'Audio codec not supported']]);
+        $this->play('two', ['transcodeReasons' => ['AudioCodecNotSupported']]);
+        $this->play('three', ['transcodeReasons' => [' Audio codec not supported ', 'Container Bitrate Exceeds Limit']]);
+        $this->play('four', ['transcodeReasons' => ['ContainerBitrateExceedsLimit']]);
+        $this->play('five', ['transcodeReasons' => ['CustomReason', 'Custom Reason']]);
+        $stats = (new PlaybackStatisticsService($this->repository))->data('week', new DateTimeImmutable('2091-10-08 12:00:00'));
+        self::assertCount(4, $stats['reasons']);
+        self::assertSame([3, 2, 1, 1], array_column($stats['reasons'], 'count'));
+        self::assertSame(5, $stats['reasonCovered']);
+        self::assertSame('Audio codec not supported', $stats['reasons'][0]['name']);
+        foreach ($stats['reasons'] as $bar) {
+            parse_str((string) parse_url($bar['href'], PHP_URL_QUERY), $query);
+            self::assertSame($bar['count'], $this->repository->historyTotal(HistoryFilters::fromQuery($query)));
+        }
+        self::assertEqualsCanonicalizing(['Audio codec not supported', 'AudioCodecNotSupported', ' Audio codec not supported '], $stats['reasons'][0]['members']);
     }
 
     public function testOtherReasonsKeepTheirMembersAndDifferentOccurrenceDenominator(): void

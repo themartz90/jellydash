@@ -63,11 +63,18 @@ final class JellyfinClient implements LibraryOverviewClient
     {
         $payload = $this->getJson('/Sessions');
 
-        if (!is_array($payload)) {
+        if (!is_array($payload) || !array_is_list($payload)) {
             throw new \RuntimeException('Jellyfin /Sessions returned an invalid payload.');
         }
+        foreach ($payload as $session) {
+            if (!is_array($session) || array_is_list($session)
+                || !isset($session['Id']) && !isset($session['UserName']) && !isset($session['DeviceId'])
+                    && !isset($session['Client']) && !isset($session['ServerId']) && !isset($session['NowPlayingItem'])) {
+                throw new \RuntimeException('Jellyfin /Sessions returned an invalid session.');
+            }
+        }
 
-        $sessions = array_values(array_filter($payload, 'is_array'));
+        $sessions = $payload;
         $expectedServer = $this->connection?->boundServerId;
         if ($expectedServer !== null) {
             $identityObserved = false;
@@ -517,7 +524,14 @@ final class JellyfinClient implements LibraryOverviewClient
      */
     public function getJson(string $path, int $timeout = 8, int $maxBytes = 0): mixed
     {
-        return $this->requestJson($path, 'GET', null, $timeout, $maxBytes);
+        try {
+            return $this->requestJson($path, 'GET', null, $timeout, $maxBytes);
+        } catch (\RuntimeException $error) {
+            if ($path === '/Sessions' && in_array($error->getCode(), [500, 502, 503, 504], true)) {
+                throw new JellyfinSessionUnavailable('Jellyfin could not return active sessions.', $error->getCode(), $error);
+            }
+            throw $error;
+        }
     }
 
     /**
@@ -621,6 +635,12 @@ final class JellyfinClient implements LibraryOverviewClient
         }
 
         if ($body === false) {
+            if ($path === '/Sessions' && in_array(curl_errno($handle), [
+                CURLE_COULDNT_RESOLVE_HOST, CURLE_COULDNT_CONNECT, CURLE_OPERATION_TIMEDOUT,
+                CURLE_GOT_NOTHING, CURLE_SEND_ERROR, CURLE_RECV_ERROR,
+            ], true)) {
+                throw new JellyfinSessionUnavailable('Could not reach Jellyfin for active sessions.');
+            }
             throw new \RuntimeException('Jellyfin request failed: ' . $error);
         }
 
@@ -629,6 +649,10 @@ final class JellyfinClient implements LibraryOverviewClient
                 throw new \Mk\Framework\Http\RemoteRequestException($this->httpErrorMessage($path, $status), $status, $retryAfter);
             }
             throw new \RuntimeException($this->httpErrorMessage($path, $status), $status);
+        }
+
+        if ($path === '/Sessions' && !str_starts_with(ltrim($maxBytes > 0 ? $boundedBody : (string) $body), '[')) {
+            throw new \RuntimeException('Jellyfin /Sessions returned an invalid payload.');
         }
 
         try {

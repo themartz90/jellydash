@@ -6,6 +6,12 @@ namespace Mk\Framework\Health;
 
 use Mk\Framework\Container;
 use Mk\Framework\Database;
+use Mk\Framework\Jellyfin\HistoryPollDeferredException;
+use Mk\Framework\Jellyfin\HistoryWriteBusyException;
+use Mk\Framework\Jellyfin\JellyfinConnection;
+use Mk\Framework\Jellyfin\JellyfinConnectionException;
+use Mk\Framework\Jellyfin\JellyfinSecondaryActivity;
+use Mk\Framework\Notifications\AvailabilityNotice;
 use Mk\Framework\SchemaReadyCache;
 
 final class WorkerStatusRepository
@@ -29,6 +35,7 @@ final class WorkerStatusRepository
         'timeout',
         'authentication_failed',
         'database_failed',
+        'jellyfin_unavailable',
     ];
 
     private readonly Database $database;
@@ -77,6 +84,8 @@ final class WorkerStatusRepository
                     `last_started_at` bigint DEFAULT NULL,
                     `last_finished_at` bigint DEFAULT NULL,
                     `last_success_at` bigint DEFAULT NULL,
+                    `history_collection` TEXT DEFAULT NULL,
+                    `availability_notice` TEXT DEFAULT NULL,
                     PRIMARY KEY (`source_id`, `component`)
                 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci',
                 'CREATE TABLE IF NOT EXISTS `system_status` (
@@ -89,11 +98,15 @@ final class WorkerStatusRepository
                     `last_started_at` INTEGER DEFAULT NULL,
                     `last_finished_at` INTEGER DEFAULT NULL,
                     `last_success_at` INTEGER DEFAULT NULL,
+                    `history_collection` TEXT DEFAULT NULL,
+                    `availability_notice` TEXT DEFAULT NULL,
                     PRIMARY KEY (`source_id`, `component`)
                 )'
             );
 
             $columns = [
+                'history_collection' => ['`history_collection` TEXT DEFAULT NULL', '`history_collection` TEXT DEFAULT NULL'],
+                'availability_notice' => ['`availability_notice` TEXT DEFAULT NULL', '`availability_notice` TEXT DEFAULT NULL'],
                 'attempt_sequence' => ['`attempt_sequence` bigint NOT NULL DEFAULT 0', '`attempt_sequence` INTEGER NOT NULL DEFAULT 0'],
                 'attempt_token' => ['`attempt_token` char(64) DEFAULT NULL', '`attempt_token` TEXT DEFAULT NULL'],
                 'status' => ['`status` varchar(16) NOT NULL DEFAULT \'failed\'', '`status` TEXT NOT NULL DEFAULT \'failed\''],
@@ -191,23 +204,105 @@ final class WorkerStatusRepository
         return $result;
     }
 
-    private function complete(string $component, string $token, string $source, string $status, ?string $errorCode, ?int $now): void
+    /** Order completion and delivery against a secondary being edited or disabled mid-poll. */
+    public function withCurrentServer(JellyfinConnection $server, string $token, int $now, callable $finish): void
     {
-        $this->assertComponent($component);
-        $source = $this->normalizeSource($source);
-        $now ??= time();
-        $successSql = $status === 'success' ? ', `last_success_at` = %i' : '';
-        $arguments = [$status, $errorCode, $now];
-        if ($status === 'success') {
-            $arguments[] = $now;
+        if ($server->id === JellyfinConnection::PRIMARY_ID) {
+            $finish();
+            return;
         }
-        $arguments[] = $source;
-        $arguments[] = $component;
-        $arguments[] = $token;
-        $this->connection->query(
-            'UPDATE `system_status` SET `status` = %s, `error_code` = %s, `last_finished_at` = %i' . $successSql . ', `attempt_token` = NULL WHERE `source_id` = %s AND `component` = %s AND `attempt_token` = %s',
-            ...$arguments,
-        );
+        $activity = new JellyfinSecondaryActivity($this->database, $server->id);
+        try {
+            $activity->run(static function () use ($activity, $server, $finish): void {
+                $activity->assertCurrent($server);
+                $finish();
+            });
+        } catch (HistoryWriteBusyException) {
+            $this->deferHistory($token, 'history_busy', $server->id, $now);
+        } catch (JellyfinConnectionException $error) {
+            if ($error->reason !== 'stale_connection') {
+                throw $error;
+            }
+            $this->deferHistory($token, 'stale_connection', $server->id, $now);
+        }
+    }
+
+    public function collectionLog(JellyfinConnection $server): HistoryCollectionLog
+    {
+        $raw = $this->connection->select('history_collection')->from('system_status')
+            ->where('source_id = %s AND component = %s', HistoryCollectionLog::source($server), 'history')->fetchSingle();
+        return HistoryCollectionLog::restore($server, is_string($raw) ? $raw : null);
+    }
+
+    /**
+     * The same winning poll commits the worker status, the log and any new
+     * alert together. Notification delivery runs outside the write transaction.
+     */
+    public function finishHistory(
+        JellyfinConnection $server,
+        string $token,
+        string $status,
+        ?string $code,
+        int $delay,
+        int $now,
+    ): ?string {
+        $source = HistoryCollectionLog::source($server);
+        $row = $this->connection->select('history_collection, availability_notice')->from('system_status')
+            ->where('source_id = %s AND component = %s AND attempt_token = %s', $source, 'history', $token)->fetch();
+        if (!$row) {
+            return null;
+        }
+        $log = HistoryCollectionLog::restore($server, $row['history_collection']);
+        $cause = match (true) {
+            $status === 'success', $code === HistoryPollDeferredException::DRAIN, $code === HistoryPollDeferredException::CLASSIFICATION => null,
+            $code === 'jellyfin_unavailable' => 'unavailable',
+            $code === 'authentication_failed' => 'authentication',
+            $status === 'deferred' => 'busy',
+            default => 'failed',
+        };
+        $sameSource = $log->initialized();
+        $event = $log->record($now, $cause, HistoryCollectionLog::interval(), $delay);
+        $extra = ['history_collection' => $log->encode()];
+        $pending = $row['availability_notice'];
+        if ($event !== null) {
+            $pending = $extra['availability_notice'] = AvailabilityNotice::create($event, $now)->encode();
+        } elseif ($pending !== null) {
+            $notice = AvailabilityNotice::read($pending);
+            if (!$sameSource || $notice === null || ($notice->event === 'unavailable' ? $cause !== 'unavailable' : $cause !== null)) {
+                $pending = $extra['availability_notice'] = null;
+            }
+        }
+        return $this->complete('history', $token, $source, $status, $code, $now, $extra) ? $pending : null;
+    }
+
+    public function replaceNotice(JellyfinConnection $server, string $expected, ?string $replacement): bool
+    {
+        $this->connection->update('system_status', ['availability_notice' => $replacement])
+            ->where('source_id = %s AND component = %s AND availability_notice = %s', HistoryCollectionLog::source($server), 'history', $expected)
+            ->execute();
+        return $this->connection->getAffectedRows() === 1;
+    }
+
+    /** @param array<string, ?string> $extra */
+    private function complete(
+        string $component,
+        string $token,
+        string $source,
+        string $status,
+        ?string $errorCode,
+        ?int $now,
+        array $extra = [],
+    ): bool {
+        $this->assertComponent($component);
+        $now ??= time();
+        $values = ['status' => $status, 'error_code' => $errorCode, 'last_finished_at' => $now, 'attempt_token' => null];
+        if ($status === 'success') {
+            $values['last_success_at'] = $now;
+        }
+        $this->connection->update('system_status', $values + $extra)
+            ->where('source_id = %s AND component = %s AND attempt_token = %s', $this->normalizeSource($source), $component, $token)
+            ->execute();
+        return $this->connection->getAffectedRows() === 1;
     }
 
     private function rowExists(string $component, string $source): bool

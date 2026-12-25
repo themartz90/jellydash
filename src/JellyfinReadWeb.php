@@ -77,7 +77,7 @@ final class JellyfinReadWeb
             'jellyfin_server_id' => $selected,
             'server_navigation' => ['selected' => $selected, 'servers' => $servers],
             'jellyfin_page_urls' => array_map($this->path(...), [
-                'history' => '/history', 'statistics' => '/statistics', 'recap' => '/statistics/recap',
+                'history' => '/history', 'statistics' => '/statistics', 'recap' => '/statistics/recap', 'year' => '/statistics/year',
                 'libraries' => '/libraries', 'history_export' => '/api/history-export.php',
                 'recap_day' => '/api/recap-day.php', 'libraries_api' => '/api/libraries.php',
             ]),

@@ -2,12 +2,14 @@
 
 declare(strict_types=1);
 
+use Mk\Framework\AppSettings;
 use Mk\Framework\Database;
 use Mk\Framework\DatabasePlatform;
 use Mk\Framework\Jellyseerr\JellyseerrClient;
 use Mk\Framework\Jellyseerr\RequestBrowser;
 use Mk\Framework\Jellyseerr\RequestSyncService;
 use Mk\Framework\Jellyseerr\SeerrRequestRepository;
+use Mk\Framework\Notifications\NotificationRouting;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
@@ -225,12 +227,24 @@ final class RequestSyncServiceTest extends TestCase
             0 => $this->requests(101, 100, '2026-09-17T12:00:00Z'),
         ]);
         $previous = getenv($switch);
+        $routes = AppSettings::get(NotificationRouting::KEY);
 
         try {
-            putenv($switch . '=false');
+            if ($switch === 'routes') {
+                AppSettings::set(NotificationRouting::KEY, NotificationRouting::fromForm([
+                    'playback_delay' => '0', 'availability_delay' => '300', 'routing_complete' => '1',
+                    'routes' => ['playback' => ['telegram'], 'seerr' => []],
+                ])->encode());
+            } else {
+                putenv($switch . '=false');
+            }
             $this->assertSame(1, (new RequestSyncService($client, $this->repository))->sync());
         } finally {
-            putenv($previous === false ? $switch : $switch . '=' . $previous);
+            if ($switch === 'routes') {
+                AppSettings::set(NotificationRouting::KEY, $routes);
+            } else {
+                putenv($previous === false ? $switch : $switch . '=' . $previous);
+            }
         }
 
         $this->assertSame(1, (int) $this->database->getDibi()->select('notified')
@@ -243,7 +257,7 @@ final class RequestSyncServiceTest extends TestCase
     /** @return array<string, array{string}> */
     public static function disabledNotificationSwitches(): array
     {
-        return ['master' => ['PUSH_ENABLED'], 'requests' => ['SEERR_NOTIFY_ENABLED']];
+        return ['master' => ['PUSH_ENABLED'], 'requests' => ['SEERR_NOTIFY_ENABLED'], 'no destinations' => ['routes']];
     }
 
     public function testFailedLaterPageMakesNoPartialWrites(): void

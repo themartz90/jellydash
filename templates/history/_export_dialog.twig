@@ -28,7 +28,7 @@
             {% endif %}
             {% include 'history/_metadata_fields.twig' %}
             {% for scope in filters.metadata_scopes %}
-                <p class="history-export-scope" data-history-export-metadata-scope><strong>{{ t('history.scope', {label: t(scope.label_key), value: scope.values|join(', ')}) }}</strong></p>
+                <p class="history-export-scope" data-history-export-metadata-scope><strong>{{ t('history.scope', {label: t(scope.label_key), value: scope.display|default(scope.values)|join(', ')}) }}</strong></p>
             {% endfor %}
             {% if filters.is_exact %}
                 <input type="hidden" name="start" value="{{ filters.start }}">
@@ -77,6 +77,9 @@
                         <option value="direct-play" {{ filters.method == 'direct-play' ? 'selected' : '' }}>{{ t('history.direct_play') }}</option>
                         <option value="direct-stream" {{ filters.method == 'direct-stream' ? 'selected' : '' }}>{{ t('history.direct_stream') }}</option>
                         <option value="transcode" {{ filters.method == 'transcode' ? 'selected' : '' }}>{{ t('history.transcode') }}</option>
+                        {% for kind in ['video', 'audio', 'remux', 'unknown'] %}
+                            <option value="transcode-{{ kind }}" {{ filters.method == ('transcode-' ~ kind) ? 'selected' : '' }}>{{ t('statistics.conversion_' ~ kind) }}</option>
+                        {% endfor %}
                     </select>
                 </label>
             </div>
@@ -87,6 +90,7 @@
                     {% if filters.is_exact %}<label><input type="radio" name="range" value="custom" checked><span><strong>{{ filters.period_label }}</strong><small>{{ t('history.current_view') }}</small></span></label>{% endif %}
                     <label><input type="radio" name="range" value="7" {{ not filters.is_exact and filters.range == '7' ? 'checked' : '' }}><span><strong>{{ t('history.days_7') }}</strong><small>{{ t('history.recent_plays') }}</small></span></label>
                     <label><input type="radio" name="range" value="30" {{ not filters.is_exact and filters.range == '30' ? 'checked' : '' }}><span><strong>{{ t('history.days_30') }}</strong><small>{{ t('history.last_30_days') }}</small></span></label>
+                    <label><input type="radio" name="range" value="month" {{ filters.range == 'month' ? 'checked' : '' }}><span><strong>{{ t('history.this_month') }}</strong></span></label>
                     <label><input type="radio" name="range" value="all" {{ not filters.is_exact and filters.range == 'all' ? 'checked' : '' }}><span><strong>{{ t('history.all_time') }}</strong><small>{{ t('history.everything') }}</small></span></label>
                 </div>
             </fieldset>

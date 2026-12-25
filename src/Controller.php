@@ -32,7 +32,8 @@ abstract class Controller
     {
         $auth = new Authorization();
         $posterReviewCount = 0;
-        if ($auth->can(Authorization::CAPABILITY_MANAGE_GLOBAL)) {
+        $canManageGlobal = $auth->can(Authorization::CAPABILITY_MANAGE_GLOBAL);
+        if ($canManageGlobal) {
             try {
                 $posterReviewCount = (new \Mk\Framework\Jellyfin\ExternalPosterManager())->noticeCount();
             } catch (\Throwable) {
@@ -44,6 +45,7 @@ abstract class Controller
             'page' => PAGE,
             'user' => $auth->isUserLoggedIn() ? $auth->getUserData() : null,
             'poster_review_count' => $posterReviewCount,
+            'can_manage_global' => $canManageGlobal,
         ];
 
         return array_merge($base, $extra);

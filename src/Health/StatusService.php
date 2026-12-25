@@ -12,6 +12,7 @@ use Mk\Framework\Jellyfin\JellyfinRuntime;
 use Mk\Framework\Jellyseerr\SeerrConfigService;
 use Mk\Framework\Notifications\NotificationChannelConfigService;
 use Mk\Framework\Notifications\NotificationPreferences;
+use Mk\Framework\Notifications\NotificationRouting;
 use Mk\Framework\Push\PushSubscriptionRepository;
 use Mk\Framework\Push\WebPushSender;
 use Mk\Framework\View;
@@ -102,57 +103,53 @@ final class StatusService
                 'last_attempt_at' => null, 'last_success_at' => null, 'interval_seconds' => \Mk\Framework\Downloads\Collector::INTERVAL];
         }
 
-        $discordRuntime = NotificationChannelConfigService::runtimeChannel('discord');
-        $telegramRuntime = NotificationChannelConfigService::runtimeChannel('telegram');
-        $pushoverRuntime = NotificationChannelConfigService::runtimeChannel('pushover');
-        $ntfyRuntime = NotificationChannelConfigService::runtimeChannel('ntfy');
-        $gotifyRuntime = NotificationChannelConfigService::runtimeChannel('gotify');
-
-        $httpChannel = $telegramRuntime['configured']
-            || $pushoverRuntime['configured']
-            || $discordRuntime['configured']
-            || $ntfyRuntime['configured']
-            || $gotifyRuntime['configured'];
-        $webPush = (new WebPushSender())->isConfigured();
-
-        $incompleteNotifications = [];
-        if ($discordRuntime['incomplete']) {
-            $incompleteNotifications[] = 'Discord';
+        $routing = NotificationRouting::current();
+        $available = [];
+        $incomplete = [];
+        foreach (['discord', 'ntfy', 'gotify', 'webpush', 'telegram', 'pushover'] as $channel) {
+            $label = NotificationRouting::CHANNELS[$channel];
+            if ($channel === 'webpush') {
+                $configured = (new WebPushSender())->isConfigured();
+                $partial = (Config::get('VAPID_PUBLIC_KEY') !== null) !== (Config::get('VAPID_PRIVATE_KEY') !== null);
+            } else {
+                $runtime = NotificationChannelConfigService::runtimeChannel($channel);
+                $configured = $runtime['configured'];
+                $partial = $runtime['incomplete'];
+            }
+            if ($configured) {
+                $available[$channel] = $label;
+            }
+            if ($partial) {
+                $incomplete[$channel] = $label;
+            }
         }
         $appUrlRuntime = NotificationChannelConfigService::runtimeAppUrl();
-        if ($appUrlRuntime['url'] !== '' && !$appUrlRuntime['valid']) {
-            $incompleteNotifications[] = 'APP_URL';
-        }
-        if ($ntfyRuntime['incomplete']) {
-            $incompleteNotifications[] = 'ntfy';
-        }
-        if ($gotifyRuntime['incomplete']) {
-            $incompleteNotifications[] = 'Gotify';
-        }
-        if ((Config::get('VAPID_PUBLIC_KEY') !== null) !== (Config::get('VAPID_PRIVATE_KEY') !== null)) {
-            $incompleteNotifications[] = 'Web Push';
-        }
-        if ($telegramRuntime['incomplete']) {
-            $incompleteNotifications[] = 'Telegram';
-        }
-        if ($pushoverRuntime['incomplete']) {
-            $incompleteNotifications[] = 'Pushover';
-        }
-        $notificationsConfigured = $httpChannel || $webPush;
-        $notificationsEnabled = Config::bool('PUSH_ENABLED', true);
-        $hasDevices = !$notificationsEnabled || !$webPush || $httpChannel
-            || ($this->countSubscriptions ?? static fn (): int => (new PushSubscriptionRepository())->count())() > 0;
-
+        $notificationsEnabled = NotificationPreferences::envMasterEnabled();
+        $hasDevices = null;
         foreach ([
             ['playback_notifications', $this->text('worker_label_playback_notifications', 'Playback notifications'), 'playback_delivery', $historyInterval, $jellyfin === 'configured' && NotificationPreferences::playbackToggle()],
             ['request_notifications', $this->text('worker_label_request_notifications', 'Request notifications'), 'request_delivery', $requestInterval, $jellyseerr === 'configured' && NotificationPreferences::seerrToggle()],
         ] as [$id, $label, $deliveryId, $interval, $sourceEnabled]) {
-            $enabled = $notificationsEnabled && $sourceEnabled && $notificationsConfigured;
+            $event = $id === 'playback_notifications' ? 'playback' : 'seerr';
+            $selected = array_flip($routing->routes[$event]);
+            $active = array_intersect_key($available, $selected);
+            $incompleteNotifications = array_intersect_key($incomplete, $selected);
+            if ($selected !== [] && $appUrlRuntime['url'] !== '' && !$appUrlRuntime['valid']) {
+                $incompleteNotifications[] = 'APP_URL';
+            }
+            $enabled = $notificationsEnabled && $sourceEnabled && $active !== [];
+            $webPushOnly = array_keys($active) === ['webpush'];
+            if ($enabled && $webPushOnly && $hasDevices === null) {
+                $hasDevices = ($this->countSubscriptions ?? static fn (): int => (new PushSubscriptionRepository())->count())() > 0;
+            }
             $component = $this->worker($id, $label, $rows, $enabled ? 'configured' : 'disabled', $interval, $workersEnabled, $now);
             if (!$enabled) {
-                $component['message'] = $notificationsEnabled && $sourceEnabled
-                    ? $this->text('worker_no_channel', 'No notification channel is configured.') : $this->text('worker_source_disabled', 'Notifications are disabled for this source.');
-            } elseif (!$hasDevices) {
+                $component['message'] = match (true) {
+                    !$notificationsEnabled || !$sourceEnabled => $this->text('worker_source_disabled', 'Notifications are disabled for this source.'),
+                    $selected === [] => $this->text('worker_no_destination', 'No destination is selected for this alert.'),
+                    default => $this->text('worker_no_channel', 'None of the selected destinations are configured.'),
+                };
+            } elseif ($webPushOnly && !$hasDevices) {
                 $component['state'] = 'unknown';
                 $component['message'] = $this->text('worker_no_devices', 'Web Push is configured, but no devices are subscribed.');
             } else {
@@ -183,7 +180,11 @@ final class StatusService
                 $component['stalled'] = max(0, $queue['stalled']);
                 $component['last_delivery_at'] = $this->epoch($delivery['last_finished_at'] ?? null);
             }
-            if ($notificationsEnabled && $sourceEnabled && $incompleteNotifications !== []) {
+            if ($notificationsEnabled && $sourceEnabled && $routing->invalid) {
+                $component['state'] = 'failed';
+                $component['message'] = $this->translator?->text('settings.notify_routes_unreadable')
+                    ?? 'Jellydash couldn’t read the saved destinations. Alerts are paused. Check your choices before saving.';
+            } elseif ($notificationsEnabled && $sourceEnabled && $incompleteNotifications !== []) {
                 $component['state'] = 'failed';
                 $channels = implode(', ', $incompleteNotifications);
                 $component['message'] = $this->text('worker_incomplete_channels',

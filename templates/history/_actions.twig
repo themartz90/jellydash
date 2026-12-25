@@ -1,0 +1,46 @@
+<div class="history-result-actions" data-history-actions>
+    <button class="history-detail-external" type="button" aria-haspopup="dialog" data-saved-open hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v17l-6-4-6 4z"></path></svg>
+        {{ t('history.saved_filters') }}
+    </button>
+    {% if actions.export and summary.filtered_total > 0 %}
+        <a class="history-detail-external" href="{{ actions.export }}" data-history-results-csv title="{{ t('history.export_results_all') }}">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"></path></svg>
+            {{ t('history.export_results') }}
+        </a>
+    {% endif %}
+    <span data-history-dirty hidden>{{ t('history.apply_first') }}</span>
+</div>
+<dialog class="release-dialog history-saved" data-history-saved data-query="{{ actions.query }}" data-history="{{ actions.history }}" data-scope="{{ actions.scope }}"
+    aria-labelledby="saved-title" aria-describedby="saved-scope">
+    <section class="release-dialog-card">
+        <button class="release-dialog-close" type="button" data-saved-close aria-label="{{ t('history.close') }}">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6l-12 12"></path><path d="M6 6l12 12"></path></svg>
+        </button>
+        <h2 id="saved-title">{{ t('history.saved_filters') }}</h2>
+        <p class="release-dialog-summary" id="saved-scope">{{ t('history.saved_scope') }}</p>
+        <form data-saved-form>
+            <label>{{ t('history.saved_name') }}
+                <input required maxlength="60" pattern=".*\S.*" type="text" autocomplete="off" data-saved-name>
+            </label>
+            <button type="submit" class="filter-submit">{{ t('history.save_current') }}</button>
+        </form>
+        <p class="release-dialog-summary" data-saved-dirty hidden>{{ t('history.apply_first') }}</p>
+        <div class="history-saved-feedback" role="status">
+            <span data-saved-state="error" hidden>{{ t('history.save_error') }}</span>
+            <span data-saved-state="duplicate" hidden>{{ t('history.save_duplicate') }}</span>
+            <span data-saved-state="saved" hidden>{{ t('history.saved_done') }}</span>
+            <span data-saved-state="removed" hidden>{{ t('history.saved_removed') }} <button type="button" data-saved-undo>{{ t('history.saved_undo') }}</button></span>
+        </div>
+        <p class="release-dialog-summary" data-saved-empty hidden>{{ t('history.saved_empty') }}</p>
+        <ul class="history-saved-list" data-saved-list></ul>
+        <template data-saved-row>
+            <li>
+                <a class="history-filter-link"></a>
+                <button type="button" data-saved-remove>
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3m-9 0 1 14h10l1-14m-8 4v6m4-6v6"></path></svg>
+                </button>
+            </li>
+        </template>
+    </section>
+</dialog>

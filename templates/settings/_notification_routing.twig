@@ -1,0 +1,61 @@
+<fieldset class="settings-exclusion-group notify-rules-group notify-routing">
+    <legend>{{ t('settings.notify_destinations') }}</legend>
+    <p class="settings-note">{{ t('settings.notify_destinations_help') }}</p>
+    <input type="hidden" name="notification_routing_present" value="1">
+    {% if routing.invalid %}
+        <p class="settings-note notify-env-paused" role="alert">{{ t('settings.notify_routes_unreadable') }}</p>
+    {% endif %}
+
+    <table class="notify-destinations">
+        <thead>
+            <tr>
+                <th scope="col">{{ t('settings.notify_events_heading') }}</th>
+                {% for key, name in routing.channels %}
+                    <th scope="col" id="notify-channel-{{ key }}">{{ name }}</th>
+                {% endfor %}
+            </tr>
+        </thead>
+        <tbody>
+            {% for event in routing.events %}
+                <tr>
+                    <th scope="row" id="notify-event-{{ event }}">{{ t('settings.notify_event_' ~ event) }}</th>
+                    {% for key, name in routing.channels %}
+                        <td>
+                            <label>
+                                <input type="checkbox" name="routes[{{ event }}][]" value="{{ key }}"
+                                       aria-labelledby="notify-event-{{ event }} notify-channel-{{ key }}"
+                                       {{ key in routing.routes[event] ? 'checked' : '' }}>
+                                <span aria-hidden="true">{{ name }}</span>
+                            </label>
+                        </td>
+                    {% endfor %}
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <div class="notify-delays">
+        {% for event in ['playback', 'availability'] %}
+            <div>
+                <label class="settings-field">
+                    <span>{{ t('settings.notify_delay_' ~ event) }}</span>
+                    <select name="{{ event }}_delay">
+                        {% for seconds in routing[event ~ 'Delays'] %}
+                            <option value="{{ seconds }}" {{ routing[event ~ 'Delay'] == seconds ? 'selected' : '' }}>
+                                {%- if seconds == 0 -%}
+                                    {{ t('settings.notify_immediately') }}
+                                {%- elseif seconds < 60 -%}
+                                    {{ t('settings.notify_seconds', {count: seconds}) }}
+                                {%- else -%}
+                                    {{ t('settings.notify_minutes', {count: seconds // 60}) }}
+                                {%- endif -%}
+                            </option>
+                        {% endfor %}
+                    </select>
+                </label>
+                <p class="settings-note">{{ t('settings.notify_delay_' ~ event ~ '_help') }}</p>
+            </div>
+        {% endfor %}
+    </div>
+    <input type="hidden" name="routing_complete" value="1">
+</fieldset>

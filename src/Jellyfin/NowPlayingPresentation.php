@@ -221,16 +221,7 @@ final class NowPlayingPresentation
     /** @param array{code: string, label: string} $reason */
     private function reason(array $reason): string
     {
-        $key = match ($reason['code']) {
-            'AudioCodecNotSupported' => 'reason_audio_codec',
-            'VideoCodecNotSupported' => 'reason_video_codec',
-            'ContainerNotSupported' => 'reason_container',
-            'BitrateTooHigh' => 'reason_bitrate',
-            'SubtitleCodecNotSupported', 'SubtitleIsExternal', 'SubtitleIsImageBased' => 'reason_subtitles',
-            default => null,
-        };
-
-        return $key === null ? $reason['label'] : $this->t($key);
+        return TranscodeReason::display($reason['label'], $this->translator);
     }
 
     private function bitrate(int $bitrate): string

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Mk\Framework\Pages;
 
+use Mk\Framework\Authorization;
 use Mk\Framework\Controller;
 use Mk\Framework\I18n\LocalizedImageUrl;
 use Mk\Framework\Jellyfin\CompletionThreshold;
@@ -14,7 +15,9 @@ use Mk\Framework\Jellyfin\JellyfinRuntime;
 use Mk\Framework\Jellyfin\JellyfinUserAvatars;
 use Mk\Framework\Jellyfin\PlaybackReportingParser;
 use Mk\Framework\Jellyfin\PlaybackStatisticsService;
+use Mk\Framework\Jellyfin\PlaybackTimeline;
 use Mk\Framework\Jellyfin\PlayHistoryRepository;
+use Mk\Framework\Jellyfin\TranscodeReason;
 use Mk\Framework\JellyfinReadWeb;
 use Mk\Framework\Main;
 
@@ -36,6 +39,10 @@ final class HistoryController extends Controller
         }
         $filters = $this->filters();
         $repository = $this->server->source?->history() ?? new PlayHistoryRepository();
+        if (isset($_GET['timeline'])) {
+            $this->showTimeline($repository, $filters);
+            return;
+        }
         $aggregate = $repository->historyAggregate($filters);
         $totalFiltered = $aggregate['plays'];
         $page = $this->currentPage($totalFiltered, $filters->limit);
@@ -70,6 +77,7 @@ final class HistoryController extends Controller
                 'page' => 'history',
             ]),
             'groups' => $this->groups($rows, $filters),
+            'actions' => $this->historyActions($filters),
             'summary' => $summary,
             'pager' => $this->pager($page, $pages, $filters),
             'users' => $repository->users(),
@@ -98,6 +106,75 @@ final class HistoryController extends Controller
                 'active_chips' => $this->activeChips($filters),
             ],
         ] + $this->server->viewData($this->view->translator(), '/history'));
+    }
+
+    /** @return array{export: string, query: string, history: string, scope: string} */
+    private function historyActions(HistoryFilters $filters): array
+    {
+        $auth = new Authorization();
+        $account = $auth->user();
+        $connection = $this->server->source->connection ?? JellyfinRuntime::connection();
+        $scope = [
+            $connection->id, $connection->storageScope,
+            $account['id'] ?? null, $account['username'] ?? null,
+        ];
+        $query = http_build_query($filters->queryParameters() + ['range' => $filters->range], '', '&', PHP_QUERY_RFC3986);
+
+        return [
+            'history' => $this->sourcePath('/history'),
+            'query' => $query,
+            'scope' => hash('sha256', json_encode($scope, JSON_THROW_ON_ERROR)),
+            'export' => $auth->can(Authorization::CAPABILITY_MANAGE_GLOBAL)
+                ? $this->sourcePath('/api/history-export.php?' . $query)
+                : '',
+        ];
+    }
+
+    private function timelineUrl(HistoryFilters $filters, int $id, int $fromPage, int $step = 0): string
+    {
+        $query = $filters->queryParameters();
+        if ($fromPage > 1) {
+            $query['p'] = (string) $fromPage;
+        }
+        $query['timeline'] = (string) $id;
+        if ($step > 0) {
+            $query['step'] = (string) $step;
+        }
+
+        return $this->queryUrl($query) . ($step === 0 ? '#selected-play' : '');
+    }
+
+    private function showTimeline(PlayHistoryRepository $repository, HistoryFilters $filters): void
+    {
+        $id = (int) filter_var($_GET['timeline'] ?? null, FILTER_VALIDATE_INT);
+        $step = (int) filter_var($_GET['step'] ?? null, FILTER_VALIDATE_INT);
+        $sourcePage = max(1, (int) filter_var($_GET['p'] ?? null, FILTER_VALIDATE_INT));
+        $result = $repository->playbackTimeline($id, $step);
+        if ($result === null || $this->server === null) {
+            http_response_code(404);
+            $this->render('_404');
+            return;
+        }
+
+        $translator = $this->view->translator();
+        $page = $result['page'];
+        $pages = $result['pages'];
+        $this->render('history/timeline', [
+            'layout' => $this->layout([
+                'title' => 'Playback timeline',
+                'title_key' => 'history.timeline',
+                'page' => 'history',
+                'hide_footer' => true,
+            ]),
+            'timeline' => (new PlaybackTimeline($translator))->present($result),
+            'back' => $this->historyUrl($filters, $sourcePage) . '#play-' . $id,
+            'pager' => [
+                'page' => $page,
+                'pages' => $pages,
+                'prev_url' => $page > 1 ? $this->timelineUrl($filters, $id, $sourcePage, $page - 1) : '',
+                'next_url' => $page < $pages ? $this->timelineUrl($filters, $id, $sourcePage, $page + 1) : '',
+            ],
+        ] + $this->server->viewData($translator, '/history'));
     }
 
     private function filters(): HistoryFilters
@@ -167,6 +244,10 @@ final class HistoryController extends Controller
             unset($query[$key]);
             $scopes[] = [
                 'key' => $key, 'label' => $label, 'values' => $values,
+                'display' => $key === 'reason' ? array_values(array_unique(array_map(
+                    fn (string $value): string => TranscodeReason::display($value, $this->view->translator()),
+                    $values,
+                ))) : $values,
                 'label_key' => 'history.scope_' . $key,
                 'clear_url' => $this->sourcePath('/history' . ($query === [] ? '' : '?' . http_build_query($query))),
             ];
@@ -229,6 +310,10 @@ final class HistoryController extends Controller
                 'direct-play' => 'history.direct_play',
                 'direct-stream' => 'history.direct_stream',
                 'transcode' => 'history.transcode',
+                'transcode-video' => 'statistics.conversion_video',
+                'transcode-audio' => 'statistics.conversion_audio',
+                'transcode-remux' => 'statistics.conversion_remux',
+                'transcode-unknown' => 'statistics.conversion_unknown',
                 default => 'history.method',
             };
             $chips[] = [
@@ -253,7 +338,11 @@ final class HistoryController extends Controller
             $chips[] = [
                 'key' => 'range',
                 'label_key' => 'history.range',
-                'value' => $translator->text($filters->range === '7' ? 'history.last_7_days' : 'history.all_time'),
+                'value' => $translator->text(match ($filters->range) {
+                    '7' => 'history.last_7_days',
+                    'month' => 'history.this_month',
+                    default => 'history.all_time',
+                }),
                 'clear_url' => $this->queryUrl($query),
             ];
         }
@@ -397,6 +486,10 @@ final class HistoryController extends Controller
 
         return [
             'detailId' => $detailId,
+            'rowId' => $rowId,
+            'timeline' => $filters !== null && PlaybackTimeline::available($rowData)
+                ? $this->timelineUrl($filters, $rowId, 1 + intdiv($filters->offset, max(1, $filters->limit)))
+                : '',
             'time' => $startedAt->format('H:i'),
             'user' => $user,
             'initials' => $this->initials($user),
@@ -531,13 +624,13 @@ final class HistoryController extends Controller
         $targetContainer = trim((string) ($rowData['target_container'] ?? ''));
         $isVideoDirect = array_key_exists('is_video_direct', $rowData) && $rowData['is_video_direct'] !== null
             ? (bool) $rowData['is_video_direct']
-            : !$isTranscode;
+            : null;
         $isAudioDirect = array_key_exists('is_audio_direct', $rowData) && $rowData['is_audio_direct'] !== null
             ? (bool) $rowData['is_audio_direct']
             : true;
 
-        $videoPath = $this->mediaPath($sourceVideo, $targetVideo, $isTranscode && !$isVideoDirect);
-        $audioPath = $this->mediaPath($sourceAudio, $targetAudio, $isTranscode && !$isAudioDirect);
+        $videoPath = $this->mediaPath($sourceVideo, $targetVideo, $isTranscode && $isVideoDirect === false);
+        $audioPath = $this->mediaPath($sourceAudio, $targetAudio, $isTranscode && $isAudioDirect === false);
         $containerPath = $this->mediaPath($sourceContainer, $targetContainer, $isTranscode);
 
         $reasons = [];
@@ -545,12 +638,16 @@ final class HistoryController extends Controller
         if (is_array($rawReasons)) {
             foreach ($rawReasons as $reason) {
                 if (is_string($reason) && trim($reason) !== '') {
-                    $reasons[] = trim($reason);
+                    $reasons[] = TranscodeReason::display($reason, $this->view->translator());
                 }
             }
         }
 
         $methodDetail = trim((string) ($rowData['play_method_detail'] ?? ''));
+        if ($isTranscode && $methodDetail === 'Video Transcode' && $isVideoDirect === null
+            && str_starts_with((string) ($rowData['session_key'] ?? ''), PlaybackReportingParser::SESSION_PREFIX)) {
+            $methodDetail = 'Transcoding';
+        }
         if ($methodDetail === '') {
             $methodDetail = match ((string) ($rowData['play_method'] ?? '')) {
                 'DirectPlay' => 'Direct Play',
@@ -570,7 +667,15 @@ final class HistoryController extends Controller
             'endedTime' => $endedTime,
             'runtimeSeconds' => $runtimeSec,
             'runtimeLabel' => $runtimeSec > 0 ? $this->durationLabel($runtimeSec) : '',
-            'methodDetail' => $methodDetail,
+            'methodDetail' => match ($methodDetail) {
+                'Transcoding' => $this->view->translator()->text('playback.transcoding'),
+                'Video Transcode' => $this->view->translator()->text('playback.video_transcode'),
+                'Audio Transcode' => $this->view->translator()->text('playback.audio_transcode'),
+                'Direct Play' => $this->view->translator()->text('playback.direct_play'),
+                'Direct Stream' => $this->view->translator()->text('playback.direct_stream'),
+                'Remux' => $this->view->translator()->text('playback.remux'),
+                default => $methodDetail,
+            },
             'videoPath' => $videoPath,
             'audioPath' => $audioPath,
             'containerPath' => $containerPath,

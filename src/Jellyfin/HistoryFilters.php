@@ -36,12 +36,15 @@ final readonly class HistoryFilters
     public static function fromQuery(array $query): self
     {
         $range = self::queryString($query, 'range', '30');
-        if (!in_array($range, ['7', '30', 'all', 'custom'], true)) {
+        if (!in_array($range, ['7', '30', 'month', 'all', 'custom'], true)) {
             $range = '30';
         }
 
         $method = self::queryString($query, 'method');
-        if (!in_array($method, ['', 'direct', 'direct-play', 'direct-stream', 'transcode'], true)) {
+        if (!in_array($method, [
+            '', 'direct', 'direct-play', 'direct-stream', 'transcode',
+            'transcode-audio', 'transcode-video', 'transcode-remux', 'transcode-unknown',
+        ], true)) {
             $method = '';
         }
 
@@ -82,7 +85,7 @@ final readonly class HistoryFilters
 
         return new self(
             search: trim(self::queryString($query, 'search')),
-            user: trim(self::queryString($query, 'user')),
+            user: self::queryString($query, 'user'),
             library: trim(self::queryString($query, 'library')),
             client: self::queryString($query, 'client'),
             method: $method,

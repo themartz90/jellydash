@@ -44,10 +44,12 @@ final class SettingsLocaleTemplateTest extends TestCase
             $html = $twig->render('settings/index.twig', [
                 'ui_language_choices' => $translator->selectableLocales(), 'ui_language_choice_available' => true,
                 'ui_locale' => 'fr', 'can_manage_global' => $canManageGlobal, 'csrf_token' => 'fixture-csrf',
+                'notification_prefs' => $canManageGlobal ? ['timezone' => 'Europe/Prague'] : null,
             ]);
             $doc = new DOMDocument();
             self::assertTrue($doc->loadHTML('<?xml encoding="UTF-8">' . $html, LIBXML_NOERROR | LIBXML_NOWARNING));
             $xpath = new DOMXPath($doc);
+            self::assertSame((int) $canManageGlobal, (int) $xpath->evaluate('count(//*[@data-collection-log])'));
             $personal = '//form[@id="settings-language-form"]';
             $row = '//section[@aria-labelledby="settings-general-title"]//div[contains(@class,"settings-language-row")]';
             self::assertSame(1, (int) $xpath->evaluate('count(' . $personal . '[@method="post" and @action="?req=language" and not(ancestor::form)])'));

@@ -860,5 +860,167 @@
     },
     "text": "Ends {time}",
     "note": "Estimated finish clock time shown beside remaining playback minutes on an active stream card."
+  },
+  {
+    "key": "playback.reason_subtitle_codec",
+    "params": {},
+    "text": "Subtitle codec not supported",
+    "note": "Jellyfin reports SubtitleCodecNotSupported as a transcoding reason. Shown in stream details, Statistics and History."
+  },
+  {
+    "key": "playback.reason_external_subtitles",
+    "params": {},
+    "text": "External subtitles",
+    "note": "Jellyfin reports SubtitleIsExternal as a transcoding reason. Shown in stream details, Statistics and History."
+  },
+  {
+    "key": "playback.reason_image_subtitles",
+    "params": {},
+    "text": "Image-based subtitles",
+    "note": "Jellyfin reports SubtitleIsImageBased as a transcoding reason. Shown in stream details, Statistics and History."
+  },
+  {
+    "key": "playback.reason_external_audio",
+    "params": {},
+    "text": "External audio track",
+    "note": "Jellyfin reports AudioIsExternal as a transcoding reason. Shown in stream details, Statistics and History."
+  },
+  {
+    "key": "playback.reason_secondary_audio",
+    "params": {},
+    "text": "Secondary audio not supported",
+    "note": "Jellyfin reports SecondaryAudioNotSupported as a transcoding reason. Shown in stream details, Statistics and History."
+  },
+  {
+    "key": "playback.reason_stream_count",
+    "params": {},
+    "text": "Too many streams",
+    "note": "Jellyfin reports StreamCountExceedsLimit as a transcoding reason. Shown in stream details, Statistics and History."
+  },
+  {
+    "key": "playback.reason_video_profile",
+    "params": {},
+    "text": "Video profile not supported",
+    "note": "Jellyfin reports VideoProfileNotSupported as a transcoding reason. Shown in stream details, Statistics and History."
+  },
+  {
+    "key": "playback.reason_video_range",
+    "params": {},
+    "text": "Video dynamic range not supported",
+    "note": "Jellyfin reports VideoRangeTypeNotSupported as a transcoding reason. Shown in stream details, Statistics and History."
+  },
+  {
+    "key": "playback.reason_video_tag",
+    "params": {},
+    "text": "Video codec tag not supported",
+    "note": "Jellyfin reports VideoCodecTagNotSupported as a transcoding reason. Shown in stream details, Statistics and History."
+  },
+  {
+    "key": "playback.reason_video_level",
+    "params": {},
+    "text": "Video codec level not supported",
+    "note": "Jellyfin reports VideoLevelNotSupported as a transcoding reason. Shown in stream details, Statistics and History."
+  },
+  {
+    "key": "playback.reason_video_resolution",
+    "params": {},
+    "text": "Video resolution not supported",
+    "note": "Jellyfin reports VideoResolutionNotSupported as a transcoding reason. Shown in stream details, Statistics and History."
+  },
+  {
+    "key": "playback.reason_video_depth",
+    "params": {},
+    "text": "Video bit depth not supported",
+    "note": "Jellyfin reports VideoBitDepthNotSupported as a transcoding reason. Shown in stream details, Statistics and History."
+  },
+  {
+    "key": "playback.reason_video_framerate",
+    "params": {},
+    "text": "Frame rate not supported",
+    "note": "Jellyfin reports VideoFramerateNotSupported as a transcoding reason. Shown in stream details, Statistics and History."
+  },
+  {
+    "key": "playback.reason_rotation",
+    "params": {},
+    "text": "Video rotation not supported",
+    "note": "Jellyfin reports VideoRotationNotSupported as a transcoding reason. Shown in stream details, Statistics and History."
+  },
+  {
+    "key": "playback.reason_reference_frames",
+    "params": {},
+    "text": "Reference frames not supported",
+    "note": "Jellyfin reports RefFramesNotSupported as a transcoding reason. Shown in stream details, Statistics and History."
+  },
+  {
+    "key": "playback.reason_anamorphic",
+    "params": {},
+    "text": "Anamorphic video not supported",
+    "note": "Jellyfin reports AnamorphicVideoNotSupported as a transcoding reason. Shown in stream details, Statistics and History."
+  },
+  {
+    "key": "playback.reason_interlaced",
+    "params": {},
+    "text": "Interlaced video not supported",
+    "note": "Jellyfin reports InterlacedVideoNotSupported as a transcoding reason. Shown in stream details, Statistics and History."
+  },
+  {
+    "key": "playback.reason_audio_channels",
+    "params": {},
+    "text": "Audio channel count not supported",
+    "note": "Jellyfin reports AudioChannelsNotSupported as a transcoding reason. Shown in stream details, Statistics and History."
+  },
+  {
+    "key": "playback.reason_audio_profile",
+    "params": {},
+    "text": "Audio profile not supported",
+    "note": "Jellyfin reports AudioProfileNotSupported as a transcoding reason. Shown in stream details, Statistics and History."
+  },
+  {
+    "key": "playback.reason_audio_sample_rate",
+    "params": {},
+    "text": "Audio sample rate not supported",
+    "note": "Jellyfin reports AudioSampleRateNotSupported as a transcoding reason. Shown in stream details, Statistics and History."
+  },
+  {
+    "key": "playback.reason_audio_depth",
+    "params": {},
+    "text": "Audio bit depth not supported",
+    "note": "Jellyfin reports AudioBitDepthNotSupported as a transcoding reason. Shown in stream details, Statistics and History."
+  },
+  {
+    "key": "playback.reason_container_bitrate",
+    "params": {},
+    "text": "Container bitrate exceeds the limit",
+    "note": "Jellyfin reports ContainerBitrateExceedsLimit as a transcoding reason. Shown in stream details, Statistics and History."
+  },
+  {
+    "key": "playback.reason_video_bitrate",
+    "params": {},
+    "text": "Video bitrate not supported",
+    "note": "Jellyfin reports VideoBitrateNotSupported as a transcoding reason. Shown in stream details, Statistics and History."
+  },
+  {
+    "key": "playback.reason_audio_bitrate",
+    "params": {},
+    "text": "Audio bitrate not supported",
+    "note": "Jellyfin reports AudioBitrateNotSupported as a transcoding reason. Shown in stream details, Statistics and History."
+  },
+  {
+    "key": "playback.reason_unknown_video",
+    "params": {},
+    "text": "Video stream details unknown",
+    "note": "Jellyfin reports UnknownVideoStreamInfo as a transcoding reason. Shown in stream details, Statistics and History."
+  },
+  {
+    "key": "playback.reason_unknown_audio",
+    "params": {},
+    "text": "Audio stream details unknown",
+    "note": "Jellyfin reports UnknownAudioStreamInfo as a transcoding reason. Shown in stream details, Statistics and History."
+  },
+  {
+    "key": "playback.reason_direct_play",
+    "params": {},
+    "text": "Direct Play failed",
+    "note": "Jellyfin reports DirectPlayError as a transcoding reason. Shown in stream details, Statistics and History."
   }
 ]

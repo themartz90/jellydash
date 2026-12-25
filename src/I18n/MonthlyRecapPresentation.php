@@ -23,58 +23,19 @@ final class MonthlyRecapPresentation
         foreach ($data['months'] as $key => $label) {
             $data['months'][$key] = $this->translator->calendarDate($key . '-01', 'month_year');
         }
-        $all = $this->translator->text('recap.all_viewers');
-        $data['viewerOptions'][''] = $all;
-        $recap['scopeLabel'] = $data['viewer'] === '' ? $all : $data['viewer'];
-        $recap['watch'] = $this->translator->duration($recap['totalSeconds']);
-        $recap['estimated'] = $this->translator->duration($recap['estimatedSeconds']);
-        $recap['otherWatch'] = $this->translator->duration($recap['otherSeconds']);
-        $recap['bestDuration'] = $this->translator->duration($recap['bestSeconds']);
-        $recap['bestDay'] = $recap['bestDate'] === null ? null : $this->translator->calendarDate($recap['bestDate'], 'day_month');
+        $data['viewerOptions'][''] = $this->translator->text('recap.all_viewers');
+        $recap = (new RecapPresentation($this->translator))->summary($recap, $data['viewer']);
         $recap['coverageNote'] = $this->translator->text('recap.coverage', ['month' => $recap['label']]);
-        $notes = [];
-        if ($recap['excludesRankedLibraries']) {
-            $notes[] = $this->translator->text('recap.ranking_excluded');
-        }
-        if ($recap['hasOtherMedia']) {
-            $notes[] = $this->translator->text('recap.ranking_other', ['duration' => $recap['otherWatch']]);
-        }
-        $recap['rankingNote'] = implode(' ', $notes);
+        $recap['export']['monthName'] = $recap['monthName'];
+        $recap['export']['days'] = array_column($recap['days'], 'seconds');
+        $recap['export']['bestDay'] = $recap['bestDay'];
+        $recap['export']['bestDuration'] = $recap['bestDuration'];
         foreach ($recap['days'] as &$day) {
             $date = sprintf('%s-%02d', $recap['month'], $day['day']);
             $day['label'] = $this->translator->calendarDate($date, 'weekday_month');
             $day['duration'] = $day['known'] ? $this->translator->duration($day['seconds']) : $this->translator->text('recap.no_recorded_viewing');
         }
         unset($day);
-        foreach (['movies', 'series', 'featured'] as $field) {
-            foreach ($recap[$field] as &$title) {
-                if ($title['missingTitle']) {
-                    $title['title'] = $this->translator->text($title['type'] === 'Series' ? 'recap.unknown_series' : 'recap.untitled_movie');
-                }
-                $title['duration'] = $this->translator->duration($title['seconds']);
-            }
-            unset($title);
-        }
-        foreach ($recap['viewers'] as &$viewer) {
-            if ($viewer['missingName']) {
-                $viewer['name'] = $this->unknownViewer();
-                $viewer['initials'] = mb_strtoupper(mb_substr($viewer['name'], 0, 1));
-            }
-            $viewer['duration'] = $this->translator->duration($viewer['seconds']);
-        }
-        unset($viewer);
-
-        $export = $recap['export'];
-        $export['monthName'] = $recap['monthName'];
-        $export['scope'] = $recap['scopeLabel'];
-        $export['watch'] = $recap['watch'];
-        $export['estimated'] = $recap['hasEstimates'] ? $recap['estimated'] : null;
-        foreach (['viewers' => 'viewers', 'titles' => 'featured'] as $output => $source) {
-            foreach ($export[$output] as $i => $item) {
-                $export[$output][$i] = array_replace($item, array_intersect_key($recap[$source][$i], $item));
-            }
-        }
-        $recap['export'] = $export;
         $data['recap'] = $recap;
 
         return $data;

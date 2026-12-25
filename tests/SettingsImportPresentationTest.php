@@ -40,6 +40,7 @@ final class SettingsImportPresentationTest extends TestCase
 
         return $twig->render('settings/index.twig', [
             'can_manage_global' => true,
+            'notification_prefs' => ['timezone' => 'UTC'],
             'libraries' => [],
             'users' => [],
             'monitoring_ignored_users' => [],

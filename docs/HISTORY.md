@@ -19,6 +19,63 @@ History tracks both viewing time and furthest playback position.
   viewing time existed. Playback Reporting imports provide duration rather than
   a playback position, so their position is shown as unavailable.
 
+## Finding the same plays again
+
+Apply your filters, then open **Saved filters** and give the selection a name.
+For example, save your living room TV and the **Audio only** filter together.
+Relative periods such as **This month** move with the calendar. A specific
+date range stays fixed. Opening a saved filter starts on page one.
+
+Saved filters live in this browser, separately for each Jellydash account and
+Jellyfin server. They can include search terms and viewer names. On a shared
+computer, use separate browser profiles if you want to keep those private.
+Clearing site data removes them.
+
+Expand a play and open **Playback timeline** to see separate viewings of
+that item by the same viewer on this server. The timeline looks across all
+dates and keeps your place in the original results. Hidden plays stay hidden.
+For a movie, it also follows [confirmed replacements](MOVIE_REPLACEMENTS.md).
+If the selected play has no Jellyfin user ID, Jellydash can only match other
+plays without an ID that have the same recorded name.
+
+The first and last positions are the ones Jellydash actually sampled. Someone
+can seek backwards, so the last position can be earlier than the furthest
+point on the progress bar. Older plays may have no first position. A missing
+sample stays blank. Live TV has no playback timeline.
+
+## Statistics and recaps
+
+Use **Previous period** and **Next period** in Statistics to step through
+7 days, 30 days or 12 calendar months. For a transcoding reason, open the
+count to see all matching plays or the client beside it to see just that
+client's plays. A play with two different reasons counts once under each.
+Jellydash groups known spellings of the same reason together.
+
+The conversion type comes from Jellyfin's playback details. Converting video
+takes precedence if both tracks changed. **Audio only** means the video
+stayed direct and the audio changed. A remux keeps both tracks direct.
+If the details are insufficient, Jellydash leaves the conversion unspecified.
+Older entries may include codec reasons inferred by earlier versions. There's
+no reliable way to separate those from reasons Jellyfin actually reported.
+
+**Monthly recap** covers a completed month. **Year in Review** includes
+the current year so far and previous years with recorded plays. Both use
+visible History for the selected server and optional viewer. Titles are
+ranked by viewing time. If library exclusions are in use, a title can be
+missing from the rankings until Jellydash knows its library.
+
+The calendar groups plays by the day they started in Jellydash's timezone.
+Pick an active day or a month to open its History. Use the arrow keys to
+move between days and Enter to open a link. A quiet day can also be a day
+when Jellydash wasn't collecting. Check the [collection log](SYSTEM_STATUS.md#history-collection-interruptions)
+if a period looks incomplete.
+
+Before sharing a recap, check the image preview. **Hide in this image**
+lets you leave out viewer names and initials, profile pictures, or media
+titles and posters independently. These choices affect the image only.
+The filename contains the period, even for an individual viewer. The
+remaining numbers and viewing patterns may still identify someone.
+
 ## Background collection, stops, and restarts
 
 The background watcher runs continuously in the background, polling Jellyfin

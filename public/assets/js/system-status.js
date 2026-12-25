@@ -11,6 +11,11 @@
     const feedback = root && root.querySelector('[data-system-status-feedback]');
     const manual = root && root.querySelector('[data-system-status-manual]');
     const manualText = root && root.querySelector('[data-system-status-text]');
+    const journal = root && root.querySelector('[data-collection-log]');
+    const logItems = journal?.querySelector('[data-collection-items]');
+    const logMore = journal?.querySelector('[data-collection-more]');
+    let logLimit = 5;
+    let logEntries = null;
     const navLabel = document.querySelector('[data-system-status-nav-label]');
     const navDot = document.querySelector('[data-system-status-nav-dot]');
     const settingsDot = document.querySelector('[data-settings-system-dot]');
@@ -36,7 +41,9 @@
     let failureState = null;
 
     function settleInitialAnchor() {
-        if (firstResult && window.location.hash === '#system-status') {
+        if (firstResult && journal && window.location.hash === '#history-interruptions') {
+            journal.scrollIntoView({ block: 'start' });
+        } else if (firstResult && window.location.hash === '#system-status') {
             root.scrollIntoView({ block: 'start' });
         }
         firstResult = false;
@@ -75,6 +82,34 @@
         if (!components) return;
         while (components.firstChild) components.removeChild(components.firstChild);
     }
+
+    function renderLog(entries) {
+        if (!journal) return;
+        logEntries = Array.isArray(entries) ? entries : null;
+        journal.querySelector('[data-collection-failure]').hidden = logEntries !== null;
+        journal.querySelector('[data-collection-empty]').hidden = logEntries?.length !== 0;
+        const visible = (logEntries || []).slice(0, logLimit);
+        while (logItems.children.length > visible.length) logItems.removeChild(logItems.firstChild);
+        visible.forEach((entry, index) => {
+            const row = logItems.children[index] || document.createElement('li');
+            if (!row.firstChild) {
+                row.appendChild(document.createElement('strong'));
+                row.appendChild(document.createElement('span'));
+                logItems.appendChild(row);
+            }
+            row.className = entry.ongoing ? 'is-ongoing' : '';
+            const title = [entry.server, entry.cause].join(' · ');
+            const detail = [entry.period, entry.duration].join(' · ');
+            if (row.children[0].textContent !== title) row.children[0].textContent = title;
+            if (row.children[1].textContent !== detail) row.children[1].textContent = detail;
+        });
+        logMore.hidden = !logEntries || logLimit >= logEntries.length;
+    }
+
+    logMore?.addEventListener('click', () => {
+        logLimit += 10;
+        renderLog(logEntries);
+    });
 
     function render(payload) {
         if (!payload || !Array.isArray(payload.components) || !payload.diagnostics || Array.isArray(payload.diagnostics) || typeof payload.diagnostics !== 'object') {
@@ -127,6 +162,7 @@
             nextRows.forEach((entry) => components.appendChild(entry.row));
         }
         renderedRows = nextRows;
+        renderLog(payload.history_collection);
         const summaryText = payload.state === 'healthy' ? t('system_summary_healthy', 'Background checks are healthy') : payload.state === 'attention' ? t('system_summary_attention', 'Some checks need attention') : t('system_summary_unknown', 'System status is unknown');
         if (summary.textContent !== summaryText) summary.textContent = summaryText;
         copyButton.disabled = false;
@@ -143,6 +179,7 @@
         renderNav('unknown');
         if (!root) return;
         copyButton.disabled = true;
+        renderLog(null);
         manual.hidden = true;
         manualText.value = '';
         clearRows();
@@ -182,7 +219,8 @@
         activeController = controller;
         const timeout = window.setTimeout(() => controller && controller.abort(), 8000);
         try {
-            const response = await fetch('/api/system-status.php', { headers, cache: 'no-store', signal: controller ? controller.signal : undefined });
+            const url = journal ? '/api/system-status.php?collection=1' : '/api/system-status.php';
+            const response = await fetch(url, { headers, cache: 'no-store', signal: controller ? controller.signal : undefined });
             if (!response.ok) {
                 const error = new Error('System status request failed.');
                 error.status = response.status;

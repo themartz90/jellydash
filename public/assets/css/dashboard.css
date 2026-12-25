@@ -4537,10 +4537,14 @@ a.trending-card:hover .trending-poster {
 }
 
 .stats-kpi-label {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    hyphens: auto;
     padding-right: 16px;
 }
 
 .stats-kpi-label i {
+    flex-shrink: 0;
     width: 7px;
     height: 7px;
     border-radius: 999px;
@@ -4735,7 +4739,165 @@ dialog:modal .seerr-notification:not([hidden]) {
 }
 
 .stats-transcoding-grid {
-    grid-template-columns: 1fr 1fr 1.1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) minmax(0, 1.1fr);
+}
+
+.stats-transcoding-grid .stats-list-head,
+.stats-transcoding-grid .stats-donut-card > div:first-child {
+    flex-wrap: wrap;
+    row-gap: 6px;
+    overflow-wrap: anywhere;
+}
+
+.stats-transcoding-grid .stats-legend span,
+.stats-transcoding-grid .stats-bar-row p span {
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+.stats-period-nav {
+    display: flex;
+    gap: 6px;
+    margin-top: 6px;
+}
+
+.stats-period-nav .history-pager-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1.25;
+    flex: 1;
+    min-width: 0;
+    height: auto;
+    min-height: 36px;
+    padding: 6px;
+    white-space: normal;
+    text-align: center;
+    font-size: 11px;
+}
+
+.conversion-insights {
+    grid-column: 1 / -1;
+    container-type: inline-size;
+}
+
+.conversion-insights .stats-list-head {
+    margin-bottom: 16px;
+}
+
+.conversion-insights .stats-list-head a {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    color: #c8b8ff;
+}
+
+.conversion-grid,
+.conversion-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2.15fr);
+    gap: 24px;
+    align-items: start;
+    overflow-wrap: anywhere;
+}
+
+.conversion-types {
+    padding-right: 22px;
+    border-right: 1px solid rgba(255,255,255,.08);
+}
+
+.conversion-row {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    align-items: stretch;
+    border-bottom: 1px solid rgba(255,255,255,.06);
+}
+
+.conversion-grid a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-block: 0;
+    min-height: 44px;
+    color: #e9e7f3;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.conversion-grid a b {
+    flex-shrink: 0;
+    white-space: nowrap;
+    color: #c8b8ff;
+    font-family: var(--font-mono);
+}
+
+.conversion-types i {
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    margin-right: 9px;
+    border-radius: 50%;
+}
+
+.conversion-heading,
+.conversion-row a + a {
+    color: #bfb7d2;
+    font-size: 12px;
+}
+
+.conversion-heading {
+    padding-bottom: 8px;
+}
+
+.conversion-grid .stats-card-subtitle {
+    margin: 12px 0 0;
+    line-height: 1.5;
+}
+
+@media (max-width: 1000px) {
+    .stats-transcoding-grid > .stats-card:not(.conversion-insights) {
+        padding-inline: 16px;
+    }
+
+    .conversion-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 14px;
+    }
+
+    .conversion-types {
+        padding: 0;
+        border-right: 0;
+    }
+
+    .conversion-row {
+        gap: 14px;
+    }
+
+    .stats-period-nav .history-pager-btn {
+        min-height: 44px;
+    }
+}
+
+@container (max-width: 440px) {
+    .conversion-reasons .conversion-row {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0;
+    }
+
+    .conversion-reasons .conversion-heading {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px 8px;
+    }
+
+    .conversion-heading span + span::before {
+        content: "· ";
+    }
+
+    .conversion-row a + a {
+        padding-left: 12px;
+    }
 }
 
 .stats-client-grid {
@@ -5200,6 +5362,19 @@ dialog:modal .seerr-notification:not([hidden]) {
     height: 100%;
     border-radius: inherit;
     background: linear-gradient(90deg, #7c5cff, #3b9eff);
+}
+
+.stats-donut-card {
+    container-type: inline-size;
+}
+
+@container (max-width: 335px) {
+    .stats-donut-card .stats-donut-layout {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    .stats-donut-card .stats-donut { align-self: center; }
+    .stats-donut-card > div:first-child { flex-wrap: wrap; }
 }
 
 .stats-donut-layout {

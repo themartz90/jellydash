@@ -14,6 +14,15 @@ final class PlaybackReportingParserTest extends TestCase
         $this->parser = new PlaybackReportingParser();
     }
 
+    public function testUnspecifiedConversionDoesNotInventAVideoConversion(): void
+    {
+        $line = "2024-01-01 12:00:00.1234567\t0e394f8a9bc64abeba29f63cdc7a12a0\taaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\tMovie\tDune\tTranscode\tWeb\tChrome\t120";
+        $row = $this->parser->parseTsv($line)[0];
+        self::assertSame('Transcoding', $row['play_method_detail']);
+        self::assertNull($row['is_video_direct']);
+        self::assertNull($row['is_audio_direct']);
+    }
+
     public function testParseTsvMapsPluginBackupRows(): void
     {
         $contents = file_get_contents(ROOT_DIR . '/tests/fixtures/playback-reporting.tsv');

@@ -1,0 +1,23 @@
+<section class="recap-patterns" aria-labelledby="year-patterns-title">
+    <div class="recap-section-heading">
+        <h2 id="year-patterns-title">{{ t('recap.year_patterns') }}</h2>
+    </div>
+    <dl class="year-facts">
+        {% if recap.bestMonth %}
+            <div><dt>{{ t('recap.busiest_month') }}</dt><dd>{{ recap.bestMonthLabel }}<small>{{ recap.bestMonthDuration }}</small></dd></div>
+        {% endif %}
+        {% if recap.bestDay %}
+            <div><dt>{{ t('recap.longest_day') }}</dt><dd>{{ recap.bestDay }}<small>{{ recap.bestDuration }}</small></dd></div>
+        {% endif %}
+        {% if recap.hourLabel %}
+            <div><dt>{{ t('recap.peak_hour') }}</dt><dd>{{ recap.hourLabel }}<small>{{ t('recap.play_count', {count: recap.hourPlays}) }}</small></dd></div>
+        {% endif %}
+        {% if recap.weekdayLabel|default('') %}
+            <div><dt>{{ t('recap.peak_weekday') }}</dt><dd>{{ recap.weekdayLabel }}<small>{{ t('recap.play_count', {count: recap.weekdayPlays}) }}</small></dd></div>
+        {% endif %}
+        {% if recap.topClient is not null %}
+            <div><dt>{{ t('recap.top_client') }}</dt><dd>{{ recap.topClient }}<small>{{ t('recap.play_count', {count: recap.clientPlays}) }}</small></dd></div>
+        {% endif %}
+    </dl>
+    <p class="recap-coverage">{{ t('recap.year_metric_note') }}</p>
+</section>

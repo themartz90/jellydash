@@ -490,5 +490,185 @@
       "other": "{count} Titel"
     },
     "source": "sha256:a2cc611be4185559b3ee76e870e30a6606968475878b1669132637c81bb0aa01"
+  },
+  {
+    "key": "recap.year_title",
+    "status": "draft",
+    "text": "Jahresrückblick",
+    "source": "sha256:90da04265cd196339412eb31f9726a28cd3a582123fd5a16a43177978ea4f3c9"
+  },
+  {
+    "key": "recap.year_subtitle",
+    "status": "draft",
+    "text": "Deine Wiedergaben nach Kalenderjahr.",
+    "source": "sha256:867d4eea01940da7bbb645b76b7e25048292ff87167b578ec936fa714d272dbb"
+  },
+  {
+    "key": "recap.calendar_year",
+    "status": "draft",
+    "text": "Kalenderjahr",
+    "source": "sha256:72defb2059e7e8ea6d27eb0f83dca9ba49707ed7c2a015bc8049b1684b045d12"
+  },
+  {
+    "key": "recap.year_empty",
+    "status": "draft",
+    "text": "Für diese Auswahl gibt es keine Wiedergaben. Wähle einen anderen Zuschauer oder ein anderes Jahr.",
+    "source": "sha256:80cb3cf49437f8a0ffd62e99b8da19bf77c18060c39a4cb1c451ed23d4d0923a"
+  },
+  {
+    "key": "recap.through",
+    "status": "draft",
+    "text": "Bis einschließlich {date}",
+    "source": "sha256:c2dac501854b47b1d70bc9016ceca309abd6821ec15f0c7f657e1be5188cca23"
+  },
+  {
+    "key": "recap.first_recorded",
+    "status": "draft",
+    "text": "Die erste sichtbare Wiedergabe im Verlauf dieses Servers stammt vom {date}.",
+    "source": "sha256:f4ae6c760c1652c78b9534b39979b174dd9227b73e9c8fda8a5131832e72a90b"
+  },
+  {
+    "key": "recap.year_coverage",
+    "status": "draft",
+    "text": "Nur erfasste Wiedergaben zählen. An leeren Tagen kann auch die Aufzeichnung ausgefallen sein.",
+    "source": "sha256:b2066cd4370a62f03104d6bc0529b45048c97fc664336ba7bb98c8152652d1e8"
+  },
+  {
+    "key": "recap.year_no_movies",
+    "status": "draft",
+    "text": "Keine Filme in diesem Jahr.",
+    "source": "sha256:be4ef0c34322ef4ce122ff8c8a8d876856732a87ad2568c5cc09fb2bc01b017d"
+  },
+  {
+    "key": "recap.year_no_series",
+    "status": "draft",
+    "text": "Keine Serien in diesem Jahr.",
+    "source": "sha256:ba0e0bb7e2422ab0f2f663f2715cd4ccb6dd70fcee8d0fae830e097889421b4d"
+  },
+  {
+    "key": "recap.busiest_month",
+    "status": "draft",
+    "text": "Monat mit der längsten Wiedergabezeit",
+    "source": "sha256:2c037aa50b4566f32d069871bee9893eecff9bd7d962ac8d5b9f6ee780d07287"
+  },
+  {
+    "key": "recap.longest_day",
+    "status": "draft",
+    "text": "Tag mit der längsten Wiedergabezeit",
+    "source": "sha256:f8a8098498deef768cb751d4e472789ec46c7d99729d40f05ae2e0ab45cccb9a"
+  },
+  {
+    "key": "recap.peak_hour",
+    "status": "draft",
+    "text": "Häufigste Uhrzeit",
+    "source": "sha256:c03d430c19fdb4c146a8928f96bc5619823fca635ceb6307d5d53b58f6b766b4"
+  },
+  {
+    "key": "recap.peak_weekday",
+    "status": "draft",
+    "text": "Häufigster Wochentag",
+    "source": "sha256:1f8ca51402ff7347563d773a7c5c2efbeab949f98a6a5b0ec7a0ddf871e55d1e"
+  },
+  {
+    "key": "recap.top_client",
+    "status": "draft",
+    "text": "Meistgenutzter Client",
+    "source": "sha256:0c0949925c4a82d1a1e6b570208bea2fc8176ce396ceac523c403c719ebb67b3"
+  },
+  {
+    "key": "recap.year_patterns",
+    "status": "draft",
+    "text": "Wiedergabegewohnheiten",
+    "source": "sha256:24e6001c83b7c6a6f0a2c57d085866d5529828f51e3be86055198b98ef3bc0d9"
+  },
+  {
+    "key": "recap.year_metric_note",
+    "status": "draft",
+    "text": "Für Monat und Tag zählt die Wiedergabezeit. Für Uhrzeit, Wochentag und Client zählt die Anzahl der gestarteten Wiedergaben.",
+    "source": "sha256:7ca59be01ee75fd51d060b1ed4a8cd3eda9173e41f12c551435d52a4f1c12317"
+  },
+  {
+    "key": "recap.year_calendar",
+    "status": "draft",
+    "text": "Wiedergabekalender",
+    "source": "sha256:b0bbba6a134242e862ffb828af4881b54d89d5178fa69525486d36435d392d9e"
+  },
+  {
+    "key": "recap.calendar_help",
+    "status": "draft",
+    "text": "Dunklere Felder bedeuten weniger Wiedergabezeit. Wähle einen Monat oder einen markierten Tag, um den Verlauf zu öffnen.",
+    "source": "sha256:738bde3cbd99c62407e3839799d8d5a4c7dd53f1742df2808f6725c300d51995"
+  },
+  {
+    "key": "recap.monthly_watch",
+    "status": "draft",
+    "text": "Wiedergabezeit pro Monat",
+    "source": "sha256:fb73c024da977e2fd43a787cf6a87af4ea13190c051e990ea00d06704b71085e"
+  },
+  {
+    "key": "recap.privacy",
+    "status": "draft",
+    "text": "In diesem Bild ausblenden",
+    "source": "sha256:6bda6e269af84005f830b03c4ea10cbb6fcef103ffebe82a86046d4146229b00"
+  },
+  {
+    "key": "recap.hide_names",
+    "status": "draft",
+    "text": "Namen und Initialen",
+    "source": "sha256:b9b65decfc7b64c0a55f32671762f5ffb97f79a57751968cd4b2fff4d7e77f3a"
+  },
+  {
+    "key": "recap.hide_avatars",
+    "status": "draft",
+    "text": "Profilbilder",
+    "source": "sha256:65a9a33087fe7b008204706829c38b5fc2e37f5b954d11ef15fe9dc651e4c363"
+  },
+  {
+    "key": "recap.hide_titles",
+    "status": "draft",
+    "text": "Titel und Poster",
+    "source": "sha256:c9fd45b37c24eb888031cb97081f0d64dd3b49450069c0db24508df23fbb7eb7"
+  },
+  {
+    "key": "recap.private_viewer",
+    "status": "draft",
+    "text": "Zuschauer {rank}",
+    "source": "sha256:6eb555156601747baf75635ee621d092ca59208b7a18654049f9e1b561e04c40"
+  },
+  {
+    "key": "recap.private_scope",
+    "status": "draft",
+    "text": "Persönlicher Rückblick",
+    "source": "sha256:0f59f230bb75c618028ecdf17069ec0612be33a64b322c83115afa311fa83521"
+  },
+  {
+    "key": "recap.preview_hint",
+    "status": "draft",
+    "text": "Prüfe vor dem Teilen die Vorschau. Nur die PNG-Datei wird geteilt.",
+    "source": "sha256:ee72ba8d8fd858516973cdcff75b81506be3350b869ebcbd21df167b2fea16be"
+  },
+  {
+    "key": "recap.year_share",
+    "status": "draft",
+    "text": "Jahresrückblick {year}",
+    "source": "sha256:31b1099a6be08f59b8d3baad6062ff6bf0beacb0b4a559d385351eb4d649390e"
+  },
+  {
+    "key": "recap.year_short",
+    "status": "draft",
+    "text": "Bisher in diesem Jahr",
+    "source": "sha256:9ff86f329dd6ceb405deb7023dd2b97d0b0d907f07b0c4c400c6405aa5418d29"
+  },
+  {
+    "key": "recap.ranking_unconfirmed",
+    "status": "draft",
+    "text": "Titel ohne bestätigte Bibliothek fehlen ebenfalls in den Ranglisten.",
+    "source": "sha256:5d13529cf2428180158a0e5eca0c73df85c5446d45485b042d1ebd17a8118742"
+  },
+  {
+    "key": "recap.png_interrupted",
+    "status": "draft",
+    "text": "Einige Wiedergaben fehlen möglicherweise · Jellydash",
+    "source": "sha256:58daec0001cd677e268073b936502f550b7ebd753568b1affaef4bd4e296f225"
   }
 ]

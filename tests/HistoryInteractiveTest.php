@@ -14,6 +14,58 @@ use Twig\TwigFunction;
 
 final class HistoryInteractiveTest extends TestCase
 {
+    public function testHistoricalUnspecifiedReportingConversionDoesNotClaimAVideoTranscode(): void
+    {
+        $controller = new HistoryController(new \Mk\Framework\View());
+        $raw = ['play_method' => 'Transcode', 'play_method_detail' => 'Video Transcode', 'session_key' => 'pr-example'];
+        $details = (new ReflectionMethod($controller, 'rowDetails'))->invoke($controller, $raw, new DateTimeImmutable(), true, 600, '', 'Movie');
+        self::assertSame('Transcoding', $details['methodDetail']);
+        self::assertSame('Video Transcode', $raw['play_method_detail']);
+    }
+
+    public function testHistoryActionsUseTheAppliedFiltersWithoutPagingOrUnrelatedQueryKeys(): void
+    {
+        $controller = new HistoryController(new \Mk\Framework\View());
+        $filters = HistoryFilters::fromQuery([
+            'range' => 'custom', 'start' => '2025-01-02', 'end' => '2025-01-05',
+            'search' => 'A & B?', 'user' => 'Ann', 'method' => 'transcode-audio',
+            'reason' => ['Audio codec not supported', 'AudioCodecNotSupported'],
+            'media_type' => 'item', 'media_title' => 'Test', 'media_id' => '1', 'media_item_type' => 'Movie',
+            'p' => '5', 'timeline' => '2', 'server' => 'foreign', 'preview' => '1',
+        ]);
+        $actions = (new ReflectionMethod($controller, 'historyActions'))->invoke($controller, $filters);
+        self::assertSame('/api/history-export.php', parse_url($actions['export'], PHP_URL_PATH));
+        parse_str((string) parse_url($actions['export'], PHP_URL_QUERY), $query);
+        self::assertSame($filters->queryParameters(), $query);
+        parse_str($actions['query'], $saved);
+        self::assertSame($query, $saved);
+        self::assertSame('/history', $actions['history']);
+        $default = (new ReflectionMethod($controller, 'historyActions'))->invoke($controller, new HistoryFilters());
+        self::assertSame('range=30', $default['query']);
+    }
+
+    public function testSavedFilterScopeFollowsTheServerEvenOnASingleServerInstall(): void
+    {
+        $controller = new HistoryController(new \Mk\Framework\View());
+        $server = new ReflectionProperty($controller, 'server');
+        $actions = new ReflectionMethod($controller, 'historyActions');
+        $filters = new HistoryFilters();
+        $implicit = $actions->invoke($controller, $filters)['scope'];
+        $server->setValue($controller, \Mk\Framework\JellyfinReadWeb::resolve(['server' => 'jellyfin-primary']));
+        self::assertSame($implicit, $actions->invoke($controller, $filters)['scope']);
+        $database = \Mk\Framework\Container::db();
+        $primary = \Mk\Framework\Jellyfin\JellyfinRuntime::connection();
+        foreach ([['cabin', $primary->storageScope], [$primary->id, 'changed-scope']] as [$id, $scope]) {
+            $connection = new \Mk\Framework\Jellyfin\JellyfinConnection('database', 'https://other.invalid', 'test', true, 1, $scope, id: $id);
+            $source = new \Mk\Framework\Jellyfin\JellyfinReadContext($database, $connection);
+            $web = new ReflectionClass(\Mk\Framework\JellyfinReadWeb::class);
+            $selection = $web->newInstanceWithoutConstructor();
+            $web->getConstructor()->invoke($selection, $source);
+            $server->setValue($controller, $selection);
+            self::assertNotSame($implicit, $actions->invoke($controller, $filters)['scope']);
+        }
+    }
+
     public function testRowViewBuildsDiagnosticsDetailsAndClickToFilterUrls(): void
     {
         $controller = new HistoryController(new \Mk\Framework\View());
@@ -65,6 +117,7 @@ final class HistoryInteractiveTest extends TestCase
         );
 
         self::assertSame('history-detail-42', $play['detailId']);
+        self::assertSame('/history?range=all&timeline=42#selected-play', $play['timeline']);
         self::assertSame('/history?range=all&user=Alice', $play['filterUrls']['user']);
         self::assertSame('/history?range=all&library=4K+Movies', $play['filterUrls']['library']);
         self::assertSame('/history?range=all&client=Jellyfin+Web', $play['filterUrls']['client']);

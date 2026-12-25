@@ -82,6 +82,69 @@ final class WorkerStatusRepositoryTest extends TestCase
         $this->assertSame('success', $this->repository->all()['libraries']['status']);
     }
 
+    public function testCollectionUpgradePreservesExistingWorkerAndStaleResultsCannotChangeLogOrRetry(): void
+    {
+        $db = $this->database->getDibi();
+        $server = new \Mk\Framework\Jellyfin\JellyfinConnection('database', 'https://test.invalid', 'test', true, 1, 'source');
+        $this->repository->succeed('history', $this->repository->start('history', now: 120), now: 122);
+        foreach (['history_collection', 'availability_notice'] as $name) {
+            $db->query('ALTER TABLE system_status DROP COLUMN %n', $name);
+        }
+        WorkerStatusRepository::ensureSchema($this->database);
+        WorkerStatusRepository::ensureSchema($this->database);
+        self::assertSame(122, $this->repository->all()['history']['last_success_at']);
+        self::assertSame([], $this->repository->collectionLog($server)->entries(999, 10));
+        $first = $this->repository->start('history', now: 130);
+        self::assertNull($this->repository->finishHistory($server, $first, 'failed', 'jellyfin_unavailable', 60, 130));
+        $stale = $this->repository->start('history', now: 190);
+        $new = $this->repository->start('history', now: 190);
+        self::assertNull($this->repository->finishHistory($server, $stale, 'failed', 'jellyfin_unavailable', 60, 190));
+        $pending = $this->repository->finishHistory($server, $new, 'failed', 'jellyfin_unavailable', 60, 190);
+        self::assertNotNull($pending);
+        self::assertNull($this->repository->finishHistory($server, $stale, 'success', null, 60, 191));
+        self::assertTrue($this->repository->replaceNotice($server, $pending, 'other'));
+        self::assertFalse($this->repository->replaceNotice($server, $pending, null));
+        self::assertSame([['start' => 130, 'end' => null, 'cause' => 'unavailable']],
+            $this->repository->collectionLog($server)->entries(195, 10));
+        $status = $this->repository->all()['history'];
+        self::assertSame('failed', $status['status']);
+        self::assertArrayNotHasKey('history_collection', $status);
+        self::assertArrayNotHasKey('availability_notice', $status);
+    }
+
+    public function testReportAndRecentJournalUseTheSelectedServerAndLocalizedBoundaries(): void
+    {
+        $primary = new \Mk\Framework\Jellyfin\JellyfinConnection('database', 'https://test.invalid', 'test', true, 1, 'source', name: 'Living room');
+        $secondary = new \Mk\Framework\Jellyfin\JellyfinConnection('database', 'https://other.invalid', 'test', true, 1, 'other',
+            id: 'cabinet', name: 'Guest room');
+        $first = new DateTimeImmutable('2026-03-29 01:45:00 Europe/Prague');
+        $last = new DateTimeImmutable('2026-03-29 03:15:00 Europe/Prague');
+        for ($epoch = $first->getTimestamp(); $epoch < $last->getTimestamp(); $epoch += 60) {
+            $token = $this->repository->start('history', now: $epoch);
+            $this->repository->finishHistory($primary, $token, 'failed', 'jellyfin_unavailable', 60, $epoch);
+        }
+        $now = $last->getTimestamp();
+        $this->repository->finishHistory($primary, $this->repository->start('history', now: $now), 'success', null, 60, $now);
+        $source = new \Mk\Framework\Jellyfin\JellyfinReadContext($this->database, $primary);
+        $other = new \Mk\Framework\Jellyfin\JellyfinReadContext($this->database, $secondary);
+        self::assertTrue(\Mk\Framework\Health\HistoryCoverage::interrupted($source, $first, $last, $now));
+        self::assertFalse(\Mk\Framework\Health\HistoryCoverage::interrupted($other, $first, $last, $now));
+        self::assertFalse(\Mk\Framework\Health\HistoryCoverage::interrupted($source, null, $first, $now));
+        self::assertFalse(\Mk\Framework\Health\HistoryCoverage::interrupted($source, $last, $last->modify('+1 day'), $now));
+        $translator = new \Mk\Framework\I18n\Translator(new \Mk\Framework\I18n\Catalog(ROOT_DIR . '/locales'), 'en', 'Europe/Prague');
+        $view = new \Mk\Framework\I18n\HistoryCollectionPresentation($translator);
+        $recent = $view->recent($this->repository, [$primary, $secondary], $now);
+        self::assertCount(1, $recent);
+        self::assertSame('Living room', $recent[0]['server']);
+        self::assertSame('Jellyfin unavailable', $recent[0]['cause']);
+        self::assertStringContainsString('01:45 UTC+01:00', $recent[0]['period']);
+        self::assertStringContainsString('03:15 UTC+02:00', $recent[0]['period']);
+        self::assertSame('30m', $recent[0]['duration']);
+        self::assertFalse($recent[0]['ongoing']);
+        self::assertStringNotContainsString('test.invalid', json_encode($recent, JSON_THROW_ON_ERROR));
+        self::assertSame([], $view->recent($this->repository, [$secondary], $now));
+    }
+
     public function testSourcesAreIndependent(): void
     {
         $this->repository->succeed('libraries', $this->repository->start('libraries', 'second', 10), 'second', 11);

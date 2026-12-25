@@ -10,10 +10,8 @@ use Mk\Framework\Push\PushSubscriptionRepository;
 use Mk\Framework\Push\WebPushSender;
 
 /**
- * Fans one notification out to every configured delivery channel: Web Push
- * subscriptions plus the configured HTTP channels.
- * Producers (playback and Jellyseerr alerts) only build the message; where it
- * goes is decided here, purely by which env config exists.
+ * Sends to configured destinations. Event delivery uses a filtered copy,
+ * leaving explicit channel tests independent of event preferences.
  */
 final class NotificationDispatcher
 {
@@ -21,6 +19,7 @@ final class NotificationDispatcher
     private array $channels;
 
     private WebPushSender $webPush;
+    private bool $allowWebPush = true;
     private ?PushSubscriptionRepository $subscriptions;
 
     /**
@@ -42,13 +41,23 @@ final class NotificationDispatcher
         ];
     }
 
+    public function forEvent(string $event, NotificationRouting $rules): self
+    {
+        $dispatcher = clone $this;
+        $dispatcher->allowWebPush = $rules->allows($event, 'webpush');
+        $dispatcher->channels = array_filter($this->channels,
+            static fn (NotificationChannel $channel): bool => $rules->allows($event, $channel->name()));
+
+        return $dispatcher;
+    }
+
     /**
      * True when at least one delivery path is configured, so producers can
      * skip claiming work that could never be delivered.
      */
     public function hasAnyChannel(): bool
     {
-        if ($this->webPush->isConfigured()) {
+        if ($this->allowWebPush && $this->webPush->isConfigured()) {
             return true;
         }
 
@@ -72,7 +81,7 @@ final class NotificationDispatcher
         $notification = $this->withAbsoluteUrl($notification);
         $delivered = 0;
 
-        if ($this->webPush->isConfigured()) {
+        if ($this->allowWebPush && $this->webPush->isConfigured()) {
             try {
                 $subs = $this->subscriptions()->deliverySubscriptions(Config::bool('AUTH_ENABLED', false));
                 if ($subs !== []) {

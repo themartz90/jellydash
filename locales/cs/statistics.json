@@ -988,5 +988,89 @@
       "status": "draft",
       "source": "sha256:0c5cafeb9fcce6a4bf24f429ec3cafa9f55995a3edb4cfe21d6af1050688481a",
       "text": "V tomto období nejsou žádné dokončené relace se zaznamenaným koncem."
+  },
+  {
+    "key": "statistics.conversion_video",
+    "status": "draft",
+    "text": "Převod videa",
+    "source": "sha256:10db0bc929c79b883dc054cc87550eaaf670986d407a13440412d6d5554f5ad1"
+  },
+  {
+    "key": "statistics.conversion_audio",
+    "status": "draft",
+    "text": "Pouze zvuk",
+    "source": "sha256:9ac6f0ec5fa62c8789aae7fb04384ba6d40720d773113d168f88e9edd710b5a9"
+  },
+  {
+    "key": "statistics.conversion_remux",
+    "status": "draft",
+    "text": "Změna kontejneru",
+    "source": "sha256:705ed74619f4341fc00b105d8700abfc6964aa940817cabe81325ca90f269bd7"
+  },
+  {
+    "key": "statistics.conversion_unknown",
+    "status": "draft",
+    "text": "Neurčený převod",
+    "source": "sha256:2670d47f4c5ff4f97bd33f41f87d8b19a3dcb2c5875d4a3759b49e34c3e8cd9a"
+  },
+  {
+    "key": "statistics.insights",
+    "status": "draft",
+    "text": "Přehled převodů",
+    "source": "sha256:76426a65ef22a0f4c7d4eba0774b4c9db7c9d20100339fd2f4605f71962fd75b"
+  },
+  {
+    "key": "statistics.converted_plays",
+    "status": "draft",
+    "text": "Přehrávání s převodem: {converted} z {total}",
+    "source": "sha256:43cf18eb1d3147b0cca442225cbe9a73d4d56a3356e88efbf0d688b06435a88e"
+  },
+  {
+    "key": "statistics.top_reasons",
+    "status": "draft",
+    "text": "Nejčastější důvody",
+    "source": "sha256:72115665d98255ce085ae5323c983ef70d46d22659fb1378e417c01f30270e10"
+  },
+  {
+    "key": "statistics.top_reason_client",
+    "status": "draft",
+    "text": "Nejčastější klient",
+    "source": "sha256:5ef47ff970d342722650af178a2982d4c0eec1e23cd1d9bb526f04203a216a17"
+  },
+  {
+    "key": "statistics.reason_count_hint",
+    "status": "draft",
+    "text": "Jedno přehrávání může mít víc důvodů. U starších záznamů mohl být problém s kodekem jen odhadnutý.",
+    "source": "sha256:f20521e85b194187239b5ea5852a87c18d650cc9a40272734be998312518a8bb"
+  },
+  {
+    "key": "statistics.client_of_reason",
+    "status": "draft",
+    "text": "{client} · {count} z {total}",
+    "source": "sha256:287bd369f5658f2538396f59264358a1e72c8ed7415fdba92ffb40950df270c3"
+  },
+  {
+    "key": "statistics.previous_period",
+    "status": "draft",
+    "text": "Předchozí období",
+    "source": "sha256:98fa5a3f43760897c3dce76b30d8d7e7ba0551d5aff168359c5e60407e875af3"
+  },
+  {
+    "key": "statistics.next_period",
+    "status": "draft",
+    "text": "Další období",
+    "source": "sha256:cf6ab1170750b13b31da6f55fc535c514718a258f9451063c1ae7f54fc652efc"
+  },
+  {
+    "key": "statistics.current_period",
+    "status": "draft",
+    "text": "Aktuální období",
+    "source": "sha256:2ddf31b9788baad6d4bacf3e2fa94dc6c3cc61ddadc3343a159547eb96ffb97c"
+  },
+  {
+    "key": "statistics.collection_interrupted",
+    "status": "draft",
+    "text": "V tomto období došlo k výpadku sběru historie. Některá přehrání mohou chybět.",
+    "source": "sha256:38f0eda19b58040690a2736ffef38501e0fe7bd0f050b2fe85e350232c7d4e67"
   }
 ]

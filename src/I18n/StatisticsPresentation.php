@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace Mk\Framework\I18n;
 
+use Mk\Framework\Jellyfin\TranscodeReason;
+
 final class StatisticsPresentation
 {
     public function __construct(private Translator $translator)
@@ -89,19 +91,15 @@ final class StatisticsPresentation
                 $item['name'] = $this->text('other_reasons');
                 continue;
             }
-            $reason = match ($item['name']) {
-                'AudioCodecNotSupported', 'Audio codec not supported' => 'reason_audio_codec',
-                'VideoCodecNotSupported', 'Video codec not supported' => 'reason_video_codec',
-                'ContainerNotSupported', 'Container not supported' => 'reason_container',
-                'BitrateTooHigh', 'Bitrate too high' => 'reason_bitrate',
-                'SubtitleCodecNotSupported', 'SubtitleIsExternal', 'SubtitleIsImageBased', 'Subtitle burn-in' => 'reason_subtitles',
-                default => null,
-            };
-            if ($reason !== null) {
-                $item['name'] = $this->translator->text('playback.' . $reason);
-            }
+            $item['name'] = TranscodeReason::display($item['name'], $this->translator);
         }
         unset($item);
+        foreach ($stats['reasonInsights'] ?? [] as $index => $insight) {
+            $stats['reasonInsights'][$index]['name'] = TranscodeReason::display($insight['name'], $this->translator);
+            if ($insight['missingClient']) {
+                $stats['reasonInsights'][$index]['client'] = $this->translator->text('playback.unknown_client');
+            }
+        }
         foreach (['topUsers', 'usersTable'] as $table) {
             foreach ($stats[$table] as &$user) {
                 $user['watch'] = $this->translator->duration($user['watchSeconds']);

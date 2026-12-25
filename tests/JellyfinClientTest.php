@@ -34,6 +34,56 @@ final class JellyfinClientTest extends TestCase
         rmdir($this->httpDirectory);
     }
 
+    public function testHistorySessionsMustBeAListOfRecordsIncludingWhenNobodyIsPlaying(): void
+    {
+        foreach ([['error' => 'busy'], [null, 'bad'], [[]], [['Error' => 'unavailable']], [['Id' => 'a'], false]] as $payload) {
+            try {
+                (new JellyfinClient(requester: static fn () => $payload))->sessions();
+            } catch (RuntimeException $error) {
+                self::assertNotInstanceOf(\Mk\Framework\Jellyfin\JellyfinSessionUnavailable::class, $error);
+                continue;
+            }
+            self::fail('Corrupt response treated as successful collection');
+        }
+        self::assertSame([], (new JellyfinClient(requester: static fn (): array => []))->sessions());
+        self::assertCount(1, (new JellyfinClient(requester: static fn (): array => [['Id' => '1']]))->sessions());
+    }
+
+    public function testRawEmptyObjectCannotCloseAnInterruption(): void
+    {
+        $client = new JellyfinClient($this->startHttpFixture('session-object'), 'fixture-token');
+        $this->expectException(RuntimeException::class);
+        $this->expectExceptionMessage('invalid payload');
+        $client->sessions();
+    }
+
+    public function testRawEmptySessionListWithWhitespaceIsIdle(): void
+    {
+        $client = new JellyfinClient($this->startHttpFixture('empty-sessions'), 'fixture-token');
+        self::assertSame([], $client->sessions());
+    }
+
+    public function testOnlyUnavailableSessionsCanTriggerAnOutage(): void
+    {
+        $server = new \Mk\Framework\Jellyfin\JellyfinConnection('database', 'https://test.invalid', 'test', true, 1, 'source', str_repeat('c', 32));
+        foreach ([['/Sessions', 503, true], ['/Sessions', 500, true], ['/System/Info', 503, false],
+            ['/Sessions', 401, false], ['/Sessions', 429, false], ['/Sessions', 403, false]] as [$failurePath, $status, $outage]) {
+            $client = new JellyfinClient(requester: static function (string $path) use ($failurePath, $status): array {
+                if ($failurePath === $path) {
+                    throw new \Mk\Framework\Http\RemoteRequestException('Synthetic failure', $status);
+                }
+                return [];
+            }, connection: $server);
+            try {
+                $client->sessions();
+                self::fail('The failed request was not reported.');
+            } catch (RuntimeException $error) {
+                self::assertSame($outage, $error instanceof \Mk\Framework\Jellyfin\JellyfinSessionUnavailable);
+                self::assertSame($status, $error->getCode());
+            }
+        }
+    }
+
     public function testPostJsonSendsPayloadAndDecodesBoundedResponse(): void
     {
         $payload = ['Name' => 'Café', 'Ids' => ['series-1', 'movie-2']];

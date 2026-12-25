@@ -1,0 +1,50 @@
+{% extends "_shell.twig" %}
+{% block page_styles %}<link rel="stylesheet" href="/assets/css/history.css?v={{ asset_revision }}">{% endblock %}
+
+{% block dashboard_header %}
+    <div class="header-copy">
+        <h1>{{ t('history.timeline') }}</h1>
+        <p>{{ timeline.user }} · {{ t('history.play_count', {count: timeline.total}) }}</p>
+    </div>
+    <a class="history-detail-external history-back" href="{{ back }}">‹ {{ t('history.timeline_back') }}</a>
+{% endblock %}
+
+{% block dashboard_content %}
+    <section class="history-timeline" aria-labelledby="timeline-title">
+        <h2 id="timeline-title">{{ timeline.title }}</h2>
+        <p>{{ t('history.timeline_help') }}{% if timeline.byName %} {{ t('history.timeline_by_name') }}{% endif %}</p>
+        {% include "history/_pager.twig" %}
+        <ol class="timeline-plays" start="{{ timeline.entries[0].number|default(1) }}">
+            {% for entry in timeline.entries %}
+                <li{% if entry.selected %} id="selected-play" aria-current="true"{% endif %}>
+                    <span class="timeline-number" aria-hidden="true">{{ locale_number(entry.number) }}</span>
+                    <div class="timeline-session">
+                        <div class="timeline-when">
+                            <strong>{{ entry.start }}</strong>
+                            <span>{% if entry.end %}{{ t('history.timeline_end') }} · {{ entry.end }}{% else %}{{ t('history.timeline_no_end') }}{% endif %}</span>
+                            {% if entry.selected %}<small>{{ t('history.timeline_selected') }}</small>{% endif %}
+                        </div>
+                        <div class="timeline-client">
+                            <strong>{{ entry.client ?: t('playback.unknown_client') }}</strong>
+                            <span>{{ t('history.viewing_time') }} · {{ entry.estimated ? t('history.duration_estimated', {duration: entry.watch}) : entry.watch }}</span>
+                        </div>
+                        <dl class="timeline-position">
+                            {% if entry.first is not null %}
+                                <div><dt>{{ t('history.timeline_first') }}</dt><dd>{{ entry.first }}</dd></div>
+                            {% endif %}
+                            {% if entry.last is not null %}
+                                <div><dt>{{ t('history.timeline_last') }}</dt><dd>{{ entry.last }}</dd></div>
+                            {% endif %}
+                            {% if entry.percent is not null %}
+                                <div><dt>{{ t('history.position_accessible') }}</dt><dd>{{ t('history.position', {percent: entry.percent}) }}</dd></div>
+                            {% elseif entry.first is null and entry.last is null %}
+                                <div><dt>{{ t('history.position_unavailable') }}</dt></div>
+                            {% endif %}
+                        </dl>
+                    </div>
+                </li>
+            {% endfor %}
+        </ol>
+        {% include "history/_pager.twig" %}
+    </section>
+{% endblock %}

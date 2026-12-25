@@ -469,6 +469,16 @@
                             <label for="system-status-diagnostics">{{ t('settings.manual_diagnostics') }}</label>
                             <textarea id="system-status-diagnostics" data-system-status-text readonly></textarea>
                         </div>
+                        {% if can_manage_global %}
+                            <section id="history-interruptions" class="collection-log" data-collection-log aria-labelledby="collection-title">
+                                <h3 id="collection-title">{{ t('settings.collection_title') }}</h3>
+                                <p class="settings-note">{{ t('settings.collection_help', {timezone: notification_prefs.timezone}) }}</p>
+                                <p class="settings-note" data-collection-empty hidden>{{ t('settings.collection_empty') }}</p>
+                                <p class="settings-note" data-collection-failure hidden>{{ t('settings.collection_error') }}</p>
+                                <ol data-collection-items></ol>
+                                <button class="settings-secondary-btn" data-collection-more type="button" hidden>{{ t('settings.collection_more') }}</button>
+                            </section>
+                        {% endif %}
                     </section>
                 </div>
             </div>

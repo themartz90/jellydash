@@ -35,10 +35,14 @@ With several Jellyfin servers, Docker uses `history:watch` to poll each active s
 `POLLER_ENABLED=false` disables the built-in Docker loops; recorded checks
 from an external schedule can still appear.
 
+For playback and Seerr alerts, Jellydash checks the destinations selected
+for that event. A working channel selected only for Seerr doesn't count
+towards playback notification health.
+
 Notification health shows worker freshness, pending retries, expired delivery
 leases, and the last attempted delivery batch. A failed delivery remains
 visible through idle runs until a later batch succeeds. Success means at
-least one configured channel accepted each notification in that batch.
+least one selected channel accepted each notification in that batch.
 It does not confirm delivery through every channel or that a person read it.
 Older delivery failures from before this feature are not reconstructed.
 
@@ -47,11 +51,39 @@ logs. For access failures, check the token and permissions. For timeouts,
 check the service connection. For delayed workers, check their schedules.
 The separate CPU and RAM card describes the machine running Jellydash.
 
+## History collection interruptions
+
+If you manage Settings, open **History collection interruptions** in
+System status to see when each server's checks stopped or failed and when
+collection resumed. A poll that couldn't save its sample can leave a gap.
+A later delay in processing a sample already saved for retry doesn't.
+
+Jellydash also flags a gap when more than three polling intervals pass
+without a check, with a minimum allowance of 90 seconds. It counts from
+the first expected check that didn't arrive. This can happen when the
+poller is stopped, including during maintenance.
+
+Statistics, Monthly recap and Year in Review warn anyone viewing an affected
+period that some plays may be missing. A gap can't tell you whether anyone
+was actually watching. Each server keeps up to 96 interruptions that were
+ongoing or ended within the last 400 days. The log starts with the first
+check after the feature is installed. It can't reconstruct earlier gaps.
+
+To get an alert, choose a destination for **Jellyfin unavailable** or
+**Jellyfin available again** under **Settings > Notifications > Alerts &
+Quiet Hours**. Jellydash needs repeated failures to reach the sessions
+endpoint, or repeated HTTP 500, 502, 503 or 504 responses, spanning the
+wait you chose. A successful check after a confirmed outage can send a
+recovery alert even if you only enabled recovery. A stopped poller, rejected
+credentials or a busy database alone won't trigger an outage alert. A
+stopped poller can't send alerts while it's down.
+
 ## Copy diagnostics
 
 **Copy diagnostics** copies Jellydash and PHP versions, database type,
 timezone, check states, timestamps, intervals, and retry counts. It excludes
-credentials, service URLs, user names, viewing titles, and raw logs. If the
+credentials, service URLs, user names, viewing titles, the interruption log,
+and raw logs. If the
 browser cannot copy automatically, a text box lets you select and copy it.
 
 The endpoint follows the same optional login rules as Settings. Nothing is

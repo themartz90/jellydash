@@ -24,6 +24,9 @@ final class PlayHistoryFilterQuery
         if ($filters->hasExactPeriod() && $filters->start !== null && $filters->end !== null) {
             $selection->where('started_at >= %s', $filters->start->format('Y-m-d H:i:s'));
             $selection->where('started_at < %s', $filters->end->format('Y-m-d H:i:s'));
+        } elseif ($filters->range === 'month') {
+            $start = ($now ?? new \DateTimeImmutable('now'))->modify('first day of this month')->setTime(0, 0);
+            $selection->where('started_at >= %s AND started_at < %s', $start->format('Y-m-d H:i:s'), $start->modify('+1 month')->format('Y-m-d H:i:s'));
         } elseif (($rangeDays = $filters->rangeDays()) !== null) {
             $now ??= new \DateTimeImmutable('now');
             $since = $now->modify('-' . $rangeDays . ' days')->format('Y-m-d H:i:s');
@@ -252,6 +255,16 @@ final class PlayHistoryFilterQuery
         $selection->where('(' . implode(' OR ', $predicates) . ')', ...$parameters);
     }
 
+    /** Shared by Statistics and its History links. Missing flags stay unclassified. */
+    public static function conversionSql(): string
+    {
+        return "CASE
+            WHEN is_audio_direct = 0 AND (item_type = 'Audio' OR is_video_direct = 1) THEN 'audio'
+            WHEN is_video_direct = 0 AND item_type <> 'Audio' THEN 'video'
+            WHEN is_video_direct = 1 AND is_audio_direct = 1 THEN 'remux'
+            ELSE 'unknown' END";
+    }
+
     private function applyMethodFilter(\Dibi\Fluent $selection, string $method): void
     {
         $exact = fn (string $value): string => $this->db->translate(
@@ -267,7 +280,10 @@ final class PlayHistoryFilterQuery
             $value,
         );
 
-        if ($method === 'transcode') {
+        if (str_starts_with($method, 'transcode-')) {
+            $selection->where($exact('Transcode'));
+            $selection->where(self::conversionSql() . ' = %s', substr($method, strlen('transcode-')));
+        } elseif ($method === 'transcode') {
             $selection->where($exact('Transcode'));
         } elseif ($method === 'direct-stream') {
             $selection->where($exact('DirectStream'));

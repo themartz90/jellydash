@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Mk\Framework\Pages;
 
 use Mk\Framework\Controller;
+use Mk\Framework\Health\HistoryCoverage;
 use Mk\Framework\I18n\MonthlyRecapPresentation;
 use Mk\Framework\Jellyfin\JellyfinConnectionException;
 use Mk\Framework\Jellyfin\MonthlyRecapService;
@@ -27,6 +28,9 @@ final class MonthlyRecapController extends Controller
             Main::captureGetString('viewer'),
         );
         $data = (new MonthlyRecapPresentation($this->view->translator()))->page($data);
+        $start = new \DateTimeImmutable($data['recap']['month'] . '-01');
+        $data['history_interrupted'] = HistoryCoverage::interrupted($server->source, $start, $start->modify('+1 month'));
+        $data['recap']['export']['interrupted'] = $data['history_interrupted'];
         $this->render('statistics/recap', array_merge($data, [
             'layout' => $this->layout([
                 'title' => 'Monthly recap',

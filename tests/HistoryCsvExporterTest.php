@@ -229,6 +229,9 @@ final class HistoryCsvExporterTest extends TestCase
 
         $this->assertStringContainsString("'/utils/@api-guard.php'", $endpoint);
         $this->assertStringContainsString('HistoryFilters::fromQuery($_GET)', $endpoint);
+        $this->assertStringContainsString('Authorization::CAPABILITY_MANAGE_GLOBAL', $endpoint);
+        $this->assertStringContainsString('http_response_code(403)', $endpoint);
+        $this->assertLessThan(strpos($endpoint, 'session_write_close()'), strpos($endpoint, 'Authorization::CAPABILITY_MANAGE_GLOBAL'));
         $this->assertStringContainsString('Content-Type: text/csv; charset=utf-8', $endpoint);
         $this->assertStringContainsString('Content-Disposition: attachment;', $endpoint);
         $this->assertStringContainsString('php://temp/maxmemory:5242880', $endpoint);

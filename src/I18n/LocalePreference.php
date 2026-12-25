@@ -15,9 +15,10 @@ final class LocalePreference
     private const BROWSE_ROUTES = [
         'now-playing' => ['/now-playing', []],
         'history' => ['/history', ['search', 'user', 'library', 'client', 'method', 'range', 'start', 'end',
-            'media_type', 'media_id', 'media_item_type', 'media_title', 'media_library', 'codec', 'reason', 'p']],
+            'media_type', 'media_id', 'media_item_type', 'media_title', 'media_library', 'codec', 'reason', 'p', 'timeline', 'step']],
         'libraries' => ['/libraries', []],
-        'statistics' => ['/statistics', ['range']],
+        'statistics' => ['/statistics', ['range', 'through']],
+        'statistics-year' => ['/statistics/year', ['year', 'viewer']],
         'statistics-recap' => ['/statistics/recap', ['month', 'viewer']],
         'server-activity' => ['/server-activity', ['range', 'type', 'severity', 'actor', 'start', 'end', 'anchor', 'page']],
         'jellyseerr' => ['/jellyseerr', ['filter', 'p', 'request']],

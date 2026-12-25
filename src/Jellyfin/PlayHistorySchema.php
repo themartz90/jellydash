@@ -50,6 +50,7 @@ final class PlayHistorySchema
                 `watched_sec` int NOT NULL DEFAULT 0,
                 `watch_duration_sec` int DEFAULT NULL,
                 `last_sample_epoch` bigint DEFAULT NULL,
+                `first_sample_position_sec` int DEFAULT NULL,
                 `last_sample_position_sec` int DEFAULT NULL,
                 `last_sample_paused` tinyint(1) DEFAULT NULL,
                 `last_sample_rate` decimal(6,3) DEFAULT NULL,
@@ -104,6 +105,7 @@ final class PlayHistorySchema
                 `watched_sec` INTEGER NOT NULL DEFAULT 0,
                 `watch_duration_sec` INTEGER DEFAULT NULL,
                 `last_sample_epoch` INTEGER DEFAULT NULL,
+                `first_sample_position_sec` INTEGER DEFAULT NULL,
                 `last_sample_position_sec` INTEGER DEFAULT NULL,
                 `last_sample_paused` INTEGER DEFAULT NULL,
                 `last_sample_rate` REAL DEFAULT NULL,
@@ -146,6 +148,7 @@ final class PlayHistorySchema
         self::ensureColumn($platform, 'transcode_reasons', '`transcode_reasons` text DEFAULT NULL AFTER `is_audio_direct`', '`transcode_reasons` TEXT DEFAULT NULL');
         self::ensureColumn($platform, 'watch_duration_sec', '`watch_duration_sec` int DEFAULT NULL', '`watch_duration_sec` INTEGER DEFAULT NULL');
         self::ensureColumn($platform, 'last_sample_epoch', '`last_sample_epoch` bigint DEFAULT NULL', '`last_sample_epoch` INTEGER DEFAULT NULL');
+        self::ensureColumn($platform, 'first_sample_position_sec', '`first_sample_position_sec` int DEFAULT NULL', '`first_sample_position_sec` INTEGER DEFAULT NULL');
         self::ensureColumn($platform, 'last_sample_position_sec', '`last_sample_position_sec` int DEFAULT NULL', '`last_sample_position_sec` INTEGER DEFAULT NULL');
         self::ensureColumn($platform, 'last_sample_paused', '`last_sample_paused` tinyint(1) DEFAULT NULL', '`last_sample_paused` INTEGER DEFAULT NULL');
         self::ensureColumn($platform, 'last_sample_rate', '`last_sample_rate` decimal(6,3) DEFAULT NULL', '`last_sample_rate` REAL DEFAULT NULL');

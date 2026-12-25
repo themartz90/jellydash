@@ -75,23 +75,23 @@ The viewing activity is fictional. Movie and TV artwork comes from [TMDB](https:
 
 ## Features
 
-- **Now Playing.** Live cards for every active stream: artwork, user, quality, progress and the playback method (Direct Play, Remux or Transcode, including the reason why). Live TV channels from tuners like Tunarr show up too, with real program progress and a red on-air badge.
+- **Now Playing.** Live cards for every active stream: artwork, user, quality, progress and the playback method (Direct Play, Remux or Transcode, with the reasons Jellyfin reports). Live TV channels from tuners like Tunarr show up too, with real program progress and a red on-air badge.
 
-- **Multiple Jellyfin servers.** Connect additional Jellyfin servers from **Settings > Connections**. See active streams from every connected server together on **Now Playing > All servers**, or pick one server in the sidebar for its History, Statistics, Monthly recap, Libraries and Server Activity.
+- **Multiple Jellyfin servers.** Connect additional Jellyfin servers from **Settings > Connections**. See active streams from every connected server together on **Now Playing > All servers**, or pick one server in the sidebar for its History, Statistics, recaps, Libraries and Server Activity.
 
-- **History.** Jellydash records play history in the background, even when nobody has the dashboard open. Search it, filter by user or library, and enjoy the poster art. History CSV exports and existing Jellyfin or Emby Playback Reporting imports live under **Settings > Data & Media**. See [History and viewing time](docs/HISTORY.md) for how recorded time, position and separate viewings work.
+- **History.** Jellydash records play history in the background, even when nobody has the dashboard open. Save a filter you use often, export the matching plays or open a movie's playback timeline to see where someone stopped and picked it up again. You can also import existing Jellyfin or Emby Playback Reporting history under **Settings > Data & Media**. See [History and viewing time](docs/HISTORY.md) for how recorded time, position and separate viewings work.
 
 - **Saved posters.** Keep Jellyfin's selected posters, including custom artwork, with recorded History after media is deleted. Online recovery fills missing posters using verified TMDB IDs, with manager review for uncertain matches. It can also help older entries whose images were already lost. See [Saved posters](docs/ARTWORK.md).
 
-- **Statistics.** Watch time trends, top users, device activity, clients, codecs and transcode reasons. Open linked watch-time totals, chart bars, source video codecs and transcoding reasons in History to see matching plays. There is a Trending strip for what is hot right now, and all-time Most Watched charts for both shows and movies.
+- **Statistics.** Step through previous periods and open a chart in History to see the plays behind it. The Transcoding insights section separates video conversions, audio-only conversions and remuxes. You can see which client came up most often for each reason. There is a Trending strip for what is hot right now, and all-time Most Watched charts for both shows and movies.
 
-- **Monthly recap.** Open Monthly recap from Statistics to look back at a completed month, with watch time, movie and series rankings, daily activity and a viewer filter. Viewing time inferred from older history is labelled as an estimate.
+- **Monthly recap and Year in Review.** Open Statistics to look back at a completed month or any year in History, for the whole server or one viewer. Pick a day on the yearly calendar to open those plays in History. You can hide names, profile pictures and titles before saving a recap image.
 
 - **Libraries.** An overview of all your libraries with item counts and type breakdowns. New libraries are picked up automatically.
 
 - **Server Activity.** A dedicated page for Jellyfin maintenance tasks, recent task results and activity events, with date, type, severity and user/system filters. With Jellydash login enabled, it is available to owners and admins. See [Server Activity](docs/SERVER_ACTIVITY.md) for access and activity log limits.
 
-- **System status.** Check background collection, library refreshes, optional request sync, and notification retries from Settings. Copy a diagnostic summary without service URLs, credentials, or viewing details. See [System status](docs/SYSTEM_STATUS.md) for what the checks mean.
+- **System status.** Check when History collection was interrupted, whether the library refresh and request sync ran, and which notification retries are waiting. Copy a diagnostic summary without service URLs, credentials, or viewing details. See [System status](docs/SYSTEM_STATUS.md) for what the checks mean.
 
 - **Monitoring exclusions.** Hide selected Jellyfin users from Now Playing, History, Statistics, and history exports, and stop collecting new activity for them. Existing rows are kept. See [Monitoring exclusions](docs/MONITORING_EXCLUSIONS.md) before enabling this setting.
 
@@ -165,7 +165,7 @@ Leave `user` out to keep the default setup. Jellydash starts as root and prepare
 
 Open **Settings > Connections > Jellyfin servers > Add server**. Enter the URL and an API key from the other Jellyfin server. Choose **Test** to see its reported name, edit the label if you like, and save. Everyone who can view this Jellydash installation can see activity from all connected servers.
 
-With two or more servers connected, **Now Playing > All servers** shows streams from all of them. Each card names its server. Pick an individual server in the sidebar or mobile menu to see its History, Statistics, Monthly recap, Libraries and Server Activity. You can keep a different server open in each tab. When importing History, check the destination shown in the preview before confirming.
+With two or more servers connected, **Now Playing > All servers** shows streams from all of them. Each card names its server. Pick an individual server in the sidebar or mobile menu to see its History, Statistics, recaps, Libraries and Server Activity. You can keep a different server open in each tab. When importing History, check the destination shown in the preview before confirming.
 
 Use **Disable** under **Settings > Connections** if you stop monitoring a server. Its saved History stays available for browsing and export. Downloads still shows the installation's download clients, and the Seerr queue stays associated with the original Jellyfin server.
 
@@ -298,13 +298,17 @@ Keep Standard and 4K libraries in separate directories. Jellydash compares the p
 
 ## Notifications
 
-Jellydash can ping you when someone starts playing and when a new Seerr request comes in. Pick whichever channels you already use.
+Under **Settings > Notifications > Alerts & Quiet Hours**, choose where to send each kind of alert. For example, you can send playback alerts to Telegram, new Seerr requests to Discord and Jellyfin availability alerts to ntfy.
 
-Jellydash sends each alert through every configured channel. If any channel accepts it, the alert is marked as delivered, and failed channels aren't retried separately. If all channels fail, the alert goes into the retry queue.
+- **Playback started** and **New Seerr request** use all configured channels by default. Clear a row to skip that alert.
+- Playback alerts can go out immediately or after 15, 30, 60 or 120 seconds of measured viewing time. If someone opens a movie, skips ahead to check subtitles and stops, that jump doesn't count. The worker checks on each poll. Plays older than ten minutes no longer qualify.
+- **Jellyfin unavailable** and **Jellyfin available again** start off. Select a destination for either or both. The default wait is five minutes. [System status](docs/SYSTEM_STATUS.md#history-collection-interruptions) explains what counts as an outage.
+
+Jellydash sends an alert to the selected channels that are configured. Once one channel accepts it, Jellydash marks it as delivered. If every attempt fails, Jellydash retries up to twice. If no selected channel is configured, Jellydash skips the alert.
 
 Configure Telegram, Pushover, Discord, ntfy and Gotify directly under **Settings > Notifications**, or keep using `.env`. Each channel has a **Send test** button, an enable toggle, and a **Use .env** or **Remove** option when saved in Jellydash. Existing `.env` settings keep working as a fallback; saving a channel in Jellydash overrides its `.env` values without modifying `.env`, and secrets stay on the server. Web Push still uses `.env` for its VAPID server keys, and enrolled browser devices appear at the bottom of **Settings > Notifications**.
 
-Under **Settings > Notifications > Alerts & Quiet Hours**, you can turn playback-started alerts or new Seerr request alerts on or off separately, and set a daily Quiet Hours window (using Jellydash's configured timezone). Alerts that happen during Quiet Hours are skipped instead of piling up afterward, with an optional toggle to let Seerr request alerts through. Test notifications still send during Quiet Hours.
+You can also turn playback and request alerts on or off separately. Quiet Hours use Jellydash's timezone. Alerts skipped during that window stay skipped. You can allow Seerr requests through. Test notifications still send during Quiet Hours and ignore the destination choices for individual events.
 
 If you prefer configuring channels in `.env`, recreate the app container after changing them with `docker compose up -d --force-recreate app`. If you run the separate SQLite file with `-f docker-compose.sqlite.yml`, keep that option in this command too. A plain container restart does not reload Compose environment values.
 
@@ -404,7 +408,7 @@ AUTH_ADMIN_PASSWORD=pick-a-strong-one
 
 The password needs at least 8 characters. The admin user is created automatically on the next start. More users can be added with `docker compose exec app php bin/console.php user:add`.
 
-Owners and administrators manage global Settings, imports, History repair and server-wide notification tests. Regular users can read the dashboard and manage their own browser notification devices. Guests have read-only access.
+Owners and administrators manage global Settings, imports, History repair, CSV exports and server-wide notification tests. They can also see details of past interruptions in History collection. Regular users can read the dashboard and manage their own browser notification devices. Guests have read-only access.
 
 Notification devices registered before account ownership was added stay paused while login is enabled until the same browser enrolls again. They continue working when login is disabled.
 
@@ -424,7 +428,7 @@ Open **Settings > Tracking & Exclusions** to manage these options. When addition
 | --- | --- | --- |
 | Monitoring | Selected users from Now Playing, History, Statistics, library playback summaries and CSV exports. New plays and history imports for those users are skipped. | `IGNORE_USERS` |
 | Notifications | Playback alerts for selected users or libraries. Their activity is still recorded unless the user is also excluded from monitoring. | `PUSH_IGNORE_USERS`, `PUSH_IGNORE_LIBRARIES` |
-| Statistics | Selected libraries from Trending, Most Watched and Monthly recap title rankings. Viewing totals and History remain visible. | `TRENDING_EXCLUDE_LIBRARIES` |
+| Statistics | Selected libraries from Trending, Most Watched and the title rankings in both recaps. Viewing totals and History remain visible. | `TRENDING_EXCLUDE_LIBRARIES` |
 
 Environment values are comma-separated names, for example `IGNORE_USERS=Admin,Test`. Saved Settings values take priority over the environment, including an empty selection. To change a saved exclusion, use Settings. For Docker environment changes, recreate the app container so it receives the new values.
 
@@ -441,7 +445,7 @@ Plays stay in the database, so lowering the value makes them visible again. The 
 
 ## Exporting History
 
-Open **Settings > Data & Media** and choose **Export CSV** to pick a search, user, library, client, playback method and time period before downloading. Jellydash shows the exact number of matching plays, and the export is never limited to a single page. You can import the exported file back into Jellydash. See [History CSV format](docs/HISTORY_CSV.md) for format versions and compatibility details.
+Apply your filters in **History** and choose **Export results (CSV)** to download every matching play across all pages. To pick filters separately and preview the count, open **Settings > Data & Media > Export CSV**. You can import the exported file back into Jellydash. See [History CSV format](docs/HISTORY_CSV.md) for format versions and compatibility details.
 
 To restore that file, open **Settings > Data & Media > Import play history** and choose **Jellydash CSV**. Jellydash previews new and already-present plays before asking you to confirm. Imports are transactional, skip duplicates and never trigger playback notifications.
 

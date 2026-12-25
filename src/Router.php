@@ -18,6 +18,7 @@ use Mk\Framework\Pages\NowPlayingController;
 use Mk\Framework\Pages\ServerActivityController;
 use Mk\Framework\Pages\SettingsController;
 use Mk\Framework\Pages\StatisticsController;
+use Mk\Framework\Pages\YearInReviewController;
 
 /**
  * Maps a request (page / category) to a page controller via an explicit table.
@@ -37,6 +38,7 @@ final class Router
         'history' => HistoryController::class,
         'statistics' => StatisticsController::class,
         'statistics/recap' => MonthlyRecapController::class,
+        'statistics/year' => YearInReviewController::class,
         'settings' => SettingsController::class,
         'login' => LoginController::class,
         'setup' => JellyfinSetupController::class,

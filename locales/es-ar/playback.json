@@ -846,5 +846,167 @@
         "status": "draft",
         "text": "Termina a las {time}",
         "source": "sha256:561138e44501945dacaf2ba375703ad3f6de7c498873077a05f25f36f43c4d23"
+    },
+    {
+        "key": "playback.reason_subtitle_codec",
+        "status": "draft",
+        "text": "Códec de subtítulos no compatible",
+        "source": "sha256:a0a4526ab3c029ca9ba4c0c0bb00e2052fdf6edc9db709c1b5320838f63a3fc1"
+    },
+    {
+        "key": "playback.reason_external_subtitles",
+        "status": "draft",
+        "text": "Subtítulos externos",
+        "source": "sha256:c9101c49efa61144a48c84b3a5d6cddff7f3eea33bf7085a758337a5cff524c7"
+    },
+    {
+        "key": "playback.reason_image_subtitles",
+        "status": "draft",
+        "text": "Subtítulos de imagen",
+        "source": "sha256:fc1cd308a593de22fc5d46a5a7e0290115a818b52086e6dbbd33d5e26c2fa76f"
+    },
+    {
+        "key": "playback.reason_external_audio",
+        "status": "draft",
+        "text": "Pista de audio externa",
+        "source": "sha256:44ca558c3bcd9da00d357568da45d2fea5fad822b950e0795e772cb2526a98c0"
+    },
+    {
+        "key": "playback.reason_secondary_audio",
+        "status": "draft",
+        "text": "Audio secundario no compatible",
+        "source": "sha256:8b65d04860219790f253e92c3a9f07d30de44d71e79111749e1c055d483381a0"
+    },
+    {
+        "key": "playback.reason_stream_count",
+        "status": "draft",
+        "text": "Demasiados streams",
+        "source": "sha256:72263a5fadcec004bda2c19b717b1f7ed49a49f71c30040d444825d1e31120bd"
+    },
+    {
+        "key": "playback.reason_video_profile",
+        "status": "draft",
+        "text": "Perfil de video no compatible",
+        "source": "sha256:68417a554e58ada3f6df795b5250a9c3f6198725edcb373e339ba6a0f6263b3b"
+    },
+    {
+        "key": "playback.reason_video_range",
+        "status": "draft",
+        "text": "Rango dinámico de video no compatible",
+        "source": "sha256:102d9d177385c4c2f7f4daf875b8af0d7ac4f4ed99d9a5e806e8f1c0ce06729a"
+    },
+    {
+        "key": "playback.reason_video_tag",
+        "status": "draft",
+        "text": "Etiqueta del códec de video no compatible",
+        "source": "sha256:3fa75ec772a4c2ebe66b2decc176389235a768c0119a6f7d201ac65ead10b625"
+    },
+    {
+        "key": "playback.reason_video_level",
+        "status": "draft",
+        "text": "Nivel del códec de video no compatible",
+        "source": "sha256:0ef7178f12a12795cbb733e24e246203b8699777635188d29835b8b97be5f0ac"
+    },
+    {
+        "key": "playback.reason_video_resolution",
+        "status": "draft",
+        "text": "Resolución de video no compatible",
+        "source": "sha256:a5ed7061803aa790c14fb3137864294efbcba4f0f10a1419b16c993383b58eb1"
+    },
+    {
+        "key": "playback.reason_video_depth",
+        "status": "draft",
+        "text": "Profundidad de bits de video no compatible",
+        "source": "sha256:f792a039af42425a16e736141a6302dfb3b070b0132a714f5433349b894abf45"
+    },
+    {
+        "key": "playback.reason_video_framerate",
+        "status": "draft",
+        "text": "Frecuencia de cuadros no compatible",
+        "source": "sha256:93b49433a4c23047296ef133c1b3d2e58e798d1c71b6f6455cd7bb58da6a8bea"
+    },
+    {
+        "key": "playback.reason_rotation",
+        "status": "draft",
+        "text": "Rotación de video no compatible",
+        "source": "sha256:5b7c24c9fb6379a63760454a790bbf6efcad0c6c312318133c488c450e851a85"
+    },
+    {
+        "key": "playback.reason_reference_frames",
+        "status": "draft",
+        "text": "Cuadros de referencia no compatibles",
+        "source": "sha256:238728053124cf2f925a0bb9e6e5f7d3b37999cf86e5d3e4ffc714d8b375720d"
+    },
+    {
+        "key": "playback.reason_anamorphic",
+        "status": "draft",
+        "text": "Video anamórfico no compatible",
+        "source": "sha256:78563f5c8450c15e1dccebfc7fcc8ec197753c5826b67f7c79435f0656f0026f"
+    },
+    {
+        "key": "playback.reason_interlaced",
+        "status": "draft",
+        "text": "Video entrelazado no compatible",
+        "source": "sha256:6705a638bbbfc58cdd3c728a5ef30c785b750ebdd3e853fe53f37f0bb92f5fb5"
+    },
+    {
+        "key": "playback.reason_audio_channels",
+        "status": "draft",
+        "text": "Cantidad de canales de audio no compatible",
+        "source": "sha256:64bebddd6d31ff63a29babe191e83498599c1ac5f7b22e8fbc839178731ed6bc"
+    },
+    {
+        "key": "playback.reason_audio_profile",
+        "status": "draft",
+        "text": "Perfil de audio no compatible",
+        "source": "sha256:d9190608d0a6394006c82c2d1d88e1e967a120af4de2a0451c0234e0f7647b9c"
+    },
+    {
+        "key": "playback.reason_audio_sample_rate",
+        "status": "draft",
+        "text": "Frecuencia de muestreo de audio no compatible",
+        "source": "sha256:fb598f322f6cfa9bf26234f3db966246d96c5bc99798897182b714dea7c08988"
+    },
+    {
+        "key": "playback.reason_audio_depth",
+        "status": "draft",
+        "text": "Profundidad de bits de audio no compatible",
+        "source": "sha256:c9513de9dd787d3f2c9ea0b70891e854418e949dae603e92cf2522012bc99fbc"
+    },
+    {
+        "key": "playback.reason_container_bitrate",
+        "status": "draft",
+        "text": "La tasa de bits del contenedor supera el límite",
+        "source": "sha256:507829c8a9d360968f1c459c46a9503dc7eee2ca20de72253b1203b882154be7"
+    },
+    {
+        "key": "playback.reason_video_bitrate",
+        "status": "draft",
+        "text": "Tasa de bits de video no compatible",
+        "source": "sha256:36a587cd17233eeb7c2228e3dc213a619e0eb716d014273efe0ee2ce1e02720c"
+    },
+    {
+        "key": "playback.reason_audio_bitrate",
+        "status": "draft",
+        "text": "Tasa de bits de audio no compatible",
+        "source": "sha256:74de9f4dca17538db4b2dd7c6ca450e4c0665fa57218d9b7adffca24f6612095"
+    },
+    {
+        "key": "playback.reason_unknown_video",
+        "status": "draft",
+        "text": "Se desconocen los datos del stream de video",
+        "source": "sha256:4ee7996cf27fe4e3c78d052f975e3d74d9c8506c6f0b414c2da2cda83b0d7215"
+    },
+    {
+        "key": "playback.reason_unknown_audio",
+        "status": "draft",
+        "text": "Se desconocen los datos del stream de audio",
+        "source": "sha256:e516a9e69d59be19676d4745b7f1618f82600aa91828906dea40144554fc7295"
+    },
+    {
+        "key": "playback.reason_direct_play",
+        "status": "draft",
+        "text": "Error en la reproducción directa",
+        "source": "sha256:c67ff449aebe16163b334889f4eb2c29bfa595d84f746b37dc820b6b23738b29"
     }
 ]

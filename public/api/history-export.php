@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use Dotenv\Dotenv;
+use Mk\Framework\Authorization;
 use Mk\Framework\I18n\LocalePreference;
 use Mk\Framework\Jellyfin\HistoryCsvExporter;
 use Mk\Framework\Jellyfin\HistoryFilters;
@@ -28,12 +29,20 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') !== 'GET') {
     exit(LocalePreference::apiTranslator()->textOr('history.export_method', 'Method not allowed.'));
 }
 
+$preview = ($_GET['preview'] ?? '') === '1';
+if (!(new Authorization())->can(Authorization::CAPABILITY_MANAGE_GLOBAL)) {
+    http_response_code(403);
+    header('Cache-Control: no-store');
+    header('Content-Type: ' . ($preview ? 'application/json' : 'text/plain') . '; charset=utf-8');
+    $message = LocalePreference::apiTranslator()->textOr('shell.forbidden', 'Forbidden');
+    exit($preview ? json_encode(['error' => $message], JSON_THROW_ON_ERROR) : $message);
+}
+
 if (session_status() === PHP_SESSION_ACTIVE) {
     session_write_close();
 }
 
 $filters = HistoryFilters::fromQuery($_GET);
-$preview = ($_GET['preview'] ?? '') === '1';
 try {
     $server = JellyfinReadWeb::resolve($_GET);
 } catch (JellyfinConnectionException) {

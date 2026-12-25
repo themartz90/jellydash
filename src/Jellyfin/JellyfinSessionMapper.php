@@ -125,17 +125,12 @@ final class JellyfinSessionMapper
         $targetVideoCodec = is_array($transcoding) ? $this->codecLabel((string) ($transcoding['VideoCodec'] ?? '')) : '';
         $targetAudioCodec = is_array($transcoding) ? $this->codecLabel((string) ($transcoding['AudioCodec'] ?? '')) : '';
         $targetContainer = is_array($transcoding) ? strtoupper((string) ($transcoding['Container'] ?? '')) : '';
-        $isVideoDirect = is_array($transcoding) ? filter_var($transcoding['IsVideoDirect'] ?? !$isTranscode, FILTER_VALIDATE_BOOL) : !$isTranscode;
-        $isAudioDirect = is_array($transcoding) ? filter_var($transcoding['IsAudioDirect'] ?? true, FILTER_VALIDATE_BOOL) : true;
-        $transcodeReasons = is_array($transcoding) ? $this->transcodeReasons($transcoding) : [];
+        $isVideoDirect = $isTranscode ? self::directFlag($transcoding, 'IsVideoDirect') : true;
+        $isAudioDirect = $isTranscode ? self::directFlag($transcoding, 'IsAudioDirect') : true;
+        $transcodeReasons = TranscodeReason::reported($transcoding['TranscodeReasons'] ?? []);
         $subtitleTrack = $this->subtitleTrackLabel($subtitleStream);
-        $subtitleBurnIn = $subtitleTrack !== '' && (
-            strtolower(trim((string) ($subtitleStream['DeliveryMethod'] ?? ''))) === 'encode'
-            || ($isTranscode && array_intersect(
-                array_column($transcodeReasons, 'code'),
-                ['SubtitleCodecNotSupported', 'SubtitleIsExternal', 'SubtitleIsImageBased'],
-            ) !== [])
-        );
+        $subtitleBurnIn = $subtitleTrack !== ''
+            && strtolower(trim((string) ($subtitleStream['DeliveryMethod'] ?? ''))) === 'encode';
         $transcodeProgressPct = $isTranscode && is_array($transcoding)
             && isset($transcoding['CompletionPercentage']) && is_numeric($transcoding['CompletionPercentage'])
             ? min(100, max(0, (int) round((float) $transcoding['CompletionPercentage'])))
@@ -161,8 +156,13 @@ final class JellyfinSessionMapper
             $isAudioDirect ? $sourceAudioCodec : ($targetAudioCodec !== '' ? $targetAudioCodec : $sourceAudioCodec),
             $targetContainer !== '' ? $targetContainer : $sourceContainer,
         );
-        $quality = $this->quality($video, $transcoding, $isTranscode);
-        $method = $this->method($playMethod, $transcoding, $isTranscode);
+        $audioPath = $this->mediaPath($sourceAudioCodec, $targetAudioCodec, $isTranscode && $isAudioDirect === false);
+        $quality = $type === 'Audio' ? [
+            'legacy' => $audioPath !== '' ? $audioPath : 'Unknown',
+            'source' => $audioPath, 'sourceMissing' => $audioPath === '',
+            'codec' => '', 'target' => '', 'suffix' => '',
+        ] : $this->quality($video, $transcoding, $isTranscode);
+        $method = $this->method($playMethod, $isTranscode, $isVideoDirect, $isAudioDirect, $type);
 
         $stream = [
             'id' => $streamId,
@@ -228,8 +228,8 @@ final class JellyfinSessionMapper
             'targetContainer' => $targetContainer,
             'isVideoDirect' => $isVideoDirect,
             'isAudioDirect' => $isAudioDirect,
-            'videoPath' => $this->mediaPath($sourceVideoCodec, $targetVideoCodec, $isTranscode && !$isVideoDirect),
-            'audioPath' => $this->mediaPath($sourceAudioCodec, $targetAudioCodec, $isTranscode && !$isAudioDirect),
+            'videoPath' => $this->mediaPath($sourceVideoCodec, $targetVideoCodec, $isTranscode && $isVideoDirect === false),
+            'audioPath' => $audioPath,
             'containerPath' => $this->mediaPath($sourceContainer, $targetContainer, $isTranscode),
             'sourceMediaLabel' => $sourceMediaLabel !== '' ? $sourceMediaLabel : 'Source unknown',
             'outputMediaLabel' => $outputMediaLabel !== '' ? $outputMediaLabel : 'Output unknown',
@@ -535,10 +535,10 @@ final class JellyfinSessionMapper
         $source = $this->sourceVideoLabel($video);
         $target = $suffix = '';
         $legacy = $source;
-        if ($isTranscode && !is_array($transcoding)) {
+        if ($isTranscode && self::directFlag($transcoding, 'IsVideoDirect') === null) {
             $suffix = 'transcoding';
             $legacy .= ' | Transcoding';
-        } elseif ($isTranscode && !filter_var($transcoding['IsVideoDirect'] ?? false, FILTER_VALIDATE_BOOL)) {
+        } elseif ($isTranscode && self::directFlag($transcoding, 'IsVideoDirect') === false) {
             $target = $this->targetVideoLabel($transcoding);
             if ($target !== '' && $target !== $source) {
                 $legacy .= ' -> ' . $target;
@@ -559,28 +559,29 @@ final class JellyfinSessionMapper
         ];
     }
 
-    private function method(string $playMethod, mixed $transcoding, bool $isTranscode): string
+    private static function directFlag(mixed $info, string $key): ?bool
+    {
+        $flag = $info[$key] ?? null;
+
+        return is_bool($flag) ? $flag : match ($flag) {
+            0, '0', 'false' => false,
+            1, '1', 'true' => true,
+            default => null,
+        };
+    }
+
+    private function method(string $playMethod, bool $isTranscode, ?bool $videoDirect, ?bool $audioDirect, string $type): string
     {
         if (!$isTranscode) {
             return $playMethod === 'DirectStream' ? 'direct_stream' : 'direct_play';
         }
 
-        if (!is_array($transcoding)) {
-            return 'transcoding';
-        }
-
-        $isVideoDirect = filter_var($transcoding['IsVideoDirect'] ?? false, FILTER_VALIDATE_BOOL);
-        $isAudioDirect = filter_var($transcoding['IsAudioDirect'] ?? true, FILTER_VALIDATE_BOOL);
-
-        if ($isVideoDirect && !$isAudioDirect) {
-            return 'audio_transcode';
-        }
-
-        if ($isVideoDirect) {
-            return 'remux';
-        }
-
-        return 'video_transcode';
+        return match (true) {
+            $audioDirect === false && ($type === 'Audio' || $videoDirect === true) => 'audio_transcode',
+            $videoDirect === false && $type !== 'Audio' => 'video_transcode',
+            $videoDirect === true && $audioDirect === true => 'remux',
+            default => 'transcoding',
+        };
     }
 
     /**
@@ -785,55 +786,6 @@ final class JellyfinSessionMapper
         }
 
         return '';
-    }
-
-    /**
-     * @param array<string, mixed> $transcoding
-     * @return list<array{code: string, label: string}>
-     */
-    private function transcodeReasons(array $transcoding): array
-    {
-        $rawReasons = $transcoding['TranscodeReasons'] ?? [];
-        $rawReasons = is_array($rawReasons) ? $rawReasons : [];
-
-        $isVideoDirect = filter_var($transcoding['IsVideoDirect'] ?? true, FILTER_VALIDATE_BOOL);
-        $isAudioDirect = filter_var($transcoding['IsAudioDirect'] ?? true, FILTER_VALIDATE_BOOL);
-
-        if (!$isAudioDirect) {
-            $rawReasons[] = 'AudioCodecNotSupported';
-        }
-
-        if (!$isVideoDirect) {
-            $rawReasons[] = 'VideoCodecNotSupported';
-        }
-
-        $reasons = [];
-        foreach ($rawReasons as $reason) {
-            $code = trim((string) $reason);
-            $label = $this->reasonLabel($code);
-            if ($label !== '' && !isset($reasons[$label])) {
-                $reasons[$label] = ['code' => $code, 'label' => $label];
-            }
-        }
-
-        return array_values($reasons);
-    }
-
-    private function reasonLabel(string $reason): string
-    {
-        $reason = trim($reason);
-
-        return match ($reason) {
-            'AudioCodecNotSupported' => 'Audio codec not supported',
-            'VideoCodecNotSupported' => 'Video codec not supported',
-            'ContainerNotSupported' => 'Container not supported',
-            'BitrateTooHigh' => 'Bitrate too high',
-            'SubtitleCodecNotSupported',
-            'SubtitleIsExternal',
-            'SubtitleIsImageBased' => 'Subtitle burn-in',
-            '' => '',
-            default => trim((string) preg_replace('/(?<!^)[A-Z]/', ' $0', $reason)),
-        };
     }
 
     private function bitrateLabel(int $bitrate): string

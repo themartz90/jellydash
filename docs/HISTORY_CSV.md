@@ -1,9 +1,11 @@
 # History CSV format
 
-Open **Settings > Data & Media** and choose **Export CSV** to export every play
-matching the filters chosen in the History export dialog. The dialog shows the
-exact number of matching plays and can reset to all History. The download is not
-limited to a single page.
+Apply filters on **History** and choose **Export results (CSV)** to download
+all matching plays on the selected server, including those on other pages.
+If you change a filter, apply it before downloading. You can also choose
+**Settings > Data & Media > Export CSV** to set filters separately, preview
+the count or reset to all History. With login enabled, both the preview
+and the download require an owner or administrator account.
 
 The file uses UTF-8 with a byte order mark, comma separators, RFC 4180 quoting
 and one play per row. Dates use `YYYY-MM-DD HH:MM:SS`. The source installation's
@@ -85,6 +87,11 @@ apps interpret as formulas. Jellydash prefixes those cells with an apostrophe.
 A literal value that already begins with an apostrophe receives a second one.
 This keeps the export safe to open and makes the transformation reversible for
 the native importer.
+
+The CSV keeps the furthest position and viewing time. The first and last
+sampled positions on the playback timeline, saved filters and collection
+interruptions aren't part of this format. Keep a database backup if you
+need the original playback samples and interruption log.
 
 The database row ID and notification flag are intentionally excluded. They are
 local implementation details and must not be reused when moving plays between
