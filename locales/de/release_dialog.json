@@ -364,5 +364,53 @@
         "status": "draft",
         "text": "Vollständige Versionshinweise",
         "source": "sha256:57ef0af119c4b5aa90d807953f59e71f82a671cb8201a4bca3cffc45c5536eee"
+    },
+    {
+        "key": "release_dialog.v2_7_0_title",
+        "text": "Kontoverwaltung und Zuschauerprofile",
+        "status": "draft",
+        "source": "sha256:812074ce892c5f77977ffc2ab08a6c2111691ec5657ae5e09f2c9ed9757547b2"
+    },
+    {
+        "key": "release_dialog.v2_7_0_summary",
+        "text": "Richte Jellydash ein und verwalte Konten direkt im Browser, erkunde Statistiken pro Zuschauer und aktiviere optionale Wiedergabesteuerungen und Benachrichtigungen.",
+        "status": "draft",
+        "source": "sha256:e654b84019e2aa1b170111f531eb90d9f3878de326d2112c7437d8c9618355e9"
+    },
+    {
+        "key": "release_dialog.v2_7_0_highlight_1",
+        "text": "Verwalte Anmeldung und Benutzerkonten unter Einstellungen > Konten oder erstelle ein Besitzerkonto während der neuen zweistufigen Einrichtung.",
+        "status": "draft",
+        "source": "sha256:5cea6e7bcc6e76aeaf593377361cb22bcb9811ac81f1cf83879c2824feedd36f"
+    },
+    {
+        "key": "release_dialog.v2_7_0_highlight_2",
+        "text": "Öffne ein Zuschauerprofil in den Statistiken für Wiedergabezeit, aktivste Zeiten, Top-Titel, Clients und Geräte eines einzelnen Kontos.",
+        "status": "draft",
+        "source": "sha256:658c67b7831ecc9379fa7926dea24ec24e5dff105a85deb185750a4022a9ae3c"
+    },
+    {
+        "key": "release_dialog.v2_7_0_highlight_3",
+        "text": "Aktiviere optionale Sitzungssteuerungen unter Aktuelle Wiedergabe zum Pausieren, Senden von Nachrichten oder Stoppen von Streams sowie das Starten geplanter Aufgaben in der Serveraktivität.",
+        "status": "draft",
+        "source": "sha256:1dc830f25a52aec5302284d7d269ba881c85397e14de43c1776441c0d1d0ed3c"
+    },
+    {
+        "key": "release_dialog.v2_7_0_highlight_4",
+        "text": "Leite vier neue optionale Warnungen unter Einstellungen > Benachrichtigungen weiter: kürzlich hinzugefügte Medien, hohe Stream- oder Transcoding-Last, fehlgeschlagene Aufgaben und wöchentliche oder monatliche Zusammenfassungen.",
+        "status": "draft",
+        "source": "sha256:2a1a77ac7b6a759cc5b53bed4708aecb5ec5da070f739e7a58350ec9cee47fb3"
+    },
+    {
+        "key": "release_dialog.v2_7_0_highlight_5",
+        "text": "Sieh LAN- und Extern-Hinweise bei laufenden Streams, entferne einzelne Einträge im Verlauf, öffne genaue Gerätefilter aus den Statistiken und prüfe den Wiedergabeanteil in den Bibliotheken.",
+        "status": "draft",
+        "source": "sha256:5c4de82af210a15848418fd1448bd4bf957fee7ad33b88af51a144406f3cdae4"
+    },
+    {
+        "key": "release_dialog.v2_7_0_link_1",
+        "text": "Vollständige Versionshinweise",
+        "status": "draft",
+        "source": "sha256:3bb4acc395d80cdad28d7d5891789e1f7d468c6107956e14bf3ac86f31b1762e"
     }
 ]

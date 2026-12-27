@@ -364,5 +364,53 @@
         "status": "draft",
         "text": "Úplné poznámky k vydání",
         "source": "sha256:57ef0af119c4b5aa90d807953f59e71f82a671cb8201a4bca3cffc45c5536eee"
+    },
+    {
+        "key": "release_dialog.v2_7_0_title",
+        "text": "Správa účtů a profily diváků",
+        "status": "draft",
+        "source": "sha256:812074ce892c5f77977ffc2ab08a6c2111691ec5657ae5e09f2c9ed9757547b2"
+    },
+    {
+        "key": "release_dialog.v2_7_0_summary",
+        "text": "Nastavte Jellydash a spravujte účty přímo v prohlížeči, prozkoumejte statistiky jednotlivých diváků a zapněte volitelné ovládání přehrávání a upozornění.",
+        "status": "draft",
+        "source": "sha256:e654b84019e2aa1b170111f531eb90d9f3878de326d2112c7437d8c9618355e9"
+    },
+    {
+        "key": "release_dialog.v2_7_0_highlight_1",
+        "text": "Spravujte přihlášení a uživatelské účty v Nastavení > Účty nebo vytvořte účet vlastníka během nového dvoukrokového nastavení.",
+        "status": "draft",
+        "source": "sha256:5cea6e7bcc6e76aeaf593377361cb22bcb9811ac81f1cf83879c2824feedd36f"
+    },
+    {
+        "key": "release_dialog.v2_7_0_highlight_2",
+        "text": "Otevřete profil diváka ve Statistikách a zobrazte dobu sledování, nejrušnější hodiny, nejsledovanější tituly, klienty a zařízení jednoho účtu.",
+        "status": "draft",
+        "source": "sha256:658c67b7831ecc9379fa7926dea24ec24e5dff105a85deb185750a4022a9ae3c"
+    },
+    {
+        "key": "release_dialog.v2_7_0_highlight_3",
+        "text": "Zapněte volitelné ovládání přehrávání v Právě hraje pro pozastavení, zprávu nebo zastavení streamu, nebo povolte spouštění naplánovaných úloh v Aktivitě serveru.",
+        "status": "draft",
+        "source": "sha256:1dc830f25a52aec5302284d7d269ba881c85397e14de43c1776441c0d1d0ed3c"
+    },
+    {
+        "key": "release_dialog.v2_7_0_highlight_4",
+        "text": "Směrujte čtyři nová volitelná upozornění v Nastavení > Oznámení: nově přidaný obsah, vysoké zatížení, selhané naplánované úlohy a týdenní nebo měsíční souhrny.",
+        "status": "draft",
+        "source": "sha256:2a1a77ac7b6a759cc5b53bed4708aecb5ec5da070f739e7a58350ec9cee47fb3"
+    },
+    {
+        "key": "release_dialog.v2_7_0_highlight_5",
+        "text": "Zobrazte štítky LAN a Vzdálené v Právě hraje, odebírejte jednotlivá přehrání v Historii, otevírejte přesné filtry zařízení ze Statistik a sledujte podíl přehrání v Knihovnách.",
+        "status": "draft",
+        "source": "sha256:5c4de82af210a15848418fd1448bd4bf957fee7ad33b88af51a144406f3cdae4"
+    },
+    {
+        "key": "release_dialog.v2_7_0_link_1",
+        "text": "Celé poznámky k vydání",
+        "status": "draft",
+        "source": "sha256:3bb4acc395d80cdad28d7d5891789e1f7d468c6107956e14bf3ac86f31b1762e"
     }
 ]

@@ -364,5 +364,53 @@
         "params": {},
         "text": "Full release notes",
         "note": "Link to the GitHub release for Jellydash 2.6.0."
+    },
+    {
+        "key": "release_dialog.v2_7_0_title",
+        "params": {},
+        "text": "Account management and viewer profiles",
+        "note": "Title for Jellydash 2.7.0."
+    },
+    {
+        "key": "release_dialog.v2_7_0_summary",
+        "params": {},
+        "text": "Set up Jellydash and manage accounts in the browser, explore per-viewer statistics, and turn on optional playback controls and alerts.",
+        "note": "Summary for Jellydash 2.7.0."
+    },
+    {
+        "key": "release_dialog.v2_7_0_highlight_1",
+        "params": {},
+        "text": "Manage login access and user accounts from Settings > Accounts, or create an owner account during the new two-step setup.",
+        "note": "Browser account management and onboarding for Jellydash 2.7.0."
+    },
+    {
+        "key": "release_dialog.v2_7_0_highlight_2",
+        "params": {},
+        "text": "Open a viewer profile in Statistics to see watch time, peak hours, top titles, clients, and devices for one account.",
+        "note": "Viewer profile view in Statistics for Jellydash 2.7.0."
+    },
+    {
+        "key": "release_dialog.v2_7_0_highlight_3",
+        "params": {},
+        "text": "Turn on optional Now Playing session controls to pause, message, or stop active streams, or enable running Jellyfin scheduled tasks from Server Activity.",
+        "note": "Opt-in session controls and task triggers for Jellydash 2.7.0."
+    },
+    {
+        "key": "release_dialog.v2_7_0_highlight_4",
+        "params": {},
+        "text": "Route four new opt-in alerts in Settings > Notifications: recently added media, high stream or transcode load, failed scheduled tasks, and weekly or monthly digests.",
+        "note": "Additional opt-in notification triggers for Jellydash 2.7.0."
+    },
+    {
+        "key": "release_dialog.v2_7_0_highlight_5",
+        "params": {},
+        "text": "See LAN and Remote badges on Now Playing, remove individual plays in History, open exact device filters from Statistics, and view play-share insights on Libraries.",
+        "note": "Now Playing, History, Statistics, and Libraries improvements for Jellydash 2.7.0."
+    },
+    {
+        "key": "release_dialog.v2_7_0_link_1",
+        "params": {},
+        "text": "Full release notes",
+        "note": "Link to the GitHub release for Jellydash 2.7.0."
     }
 ]

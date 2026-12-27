@@ -364,5 +364,53 @@
         "status": "draft",
         "text": "Notes de version complètes",
         "source": "sha256:57ef0af119c4b5aa90d807953f59e71f82a671cb8201a4bca3cffc45c5536eee"
+    },
+    {
+        "key": "release_dialog.v2_7_0_title",
+        "text": "Gestion des comptes et profils de spectateurs",
+        "status": "draft",
+        "source": "sha256:812074ce892c5f77977ffc2ab08a6c2111691ec5657ae5e09f2c9ed9757547b2"
+    },
+    {
+        "key": "release_dialog.v2_7_0_summary",
+        "text": "Configurez Jellydash et gérez les comptes dans le navigateur, consultez les statistiques par spectateur et activez des contrôles de lecture et alertes en option.",
+        "status": "draft",
+        "source": "sha256:e654b84019e2aa1b170111f531eb90d9f3878de326d2112c7437d8c9618355e9"
+    },
+    {
+        "key": "release_dialog.v2_7_0_highlight_1",
+        "text": "Gérez l’accès par connexion et les comptes dans Paramètres > Comptes, ou créez un compte propriétaire lors de la nouvelle configuration en deux étapes.",
+        "status": "draft",
+        "source": "sha256:5cea6e7bcc6e76aeaf593377361cb22bcb9811ac81f1cf83879c2824feedd36f"
+    },
+    {
+        "key": "release_dialog.v2_7_0_highlight_2",
+        "text": "Ouvrez un profil de spectateur dans Statistiques pour voir le temps de lecture, les heures de pointe, les titres les plus regardés, les clients et les appareils d’un compte.",
+        "status": "draft",
+        "source": "sha256:658c67b7831ecc9379fa7926dea24ec24e5dff105a85deb185750a4022a9ae3c"
+    },
+    {
+        "key": "release_dialog.v2_7_0_highlight_3",
+        "text": "Activez les contrôles optionnels dans En cours de lecture pour mettre en pause, envoyer un message ou arrêter un flux, ou autorisez le lancement de tâches planifiées depuis Activité du serveur.",
+        "status": "draft",
+        "source": "sha256:1dc830f25a52aec5302284d7d269ba881c85397e14de43c1776441c0d1d0ed3c"
+    },
+    {
+        "key": "release_dialog.v2_7_0_highlight_4",
+        "text": "Acheminez quatre nouvelles alertes optionnelles dans Paramètres > Notifications : médias ajoutés récemment, charge élevée de flux ou de transcodage, tâches échouées et résumés hebdomadaires ou mensuels.",
+        "status": "draft",
+        "source": "sha256:2a1a77ac7b6a759cc5b53bed4708aecb5ec5da070f739e7a58350ec9cee47fb3"
+    },
+    {
+        "key": "release_dialog.v2_7_0_highlight_5",
+        "text": "Voyez les badges LAN et Distant sur En cours de lecture, supprimez des lectures précises dans l’Historique, ouvrez des filtres d’appareil exacts depuis Statistiques et suivez la part de lecture dans Bibliothèques.",
+        "status": "draft",
+        "source": "sha256:5c4de82af210a15848418fd1448bd4bf957fee7ad33b88af51a144406f3cdae4"
+    },
+    {
+        "key": "release_dialog.v2_7_0_link_1",
+        "text": "Notes de version complètes",
+        "status": "draft",
+        "source": "sha256:3bb4acc395d80cdad28d7d5891789e1f7d468c6107956e14bf3ac86f31b1762e"
     }
 ]
