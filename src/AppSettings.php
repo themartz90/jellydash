@@ -131,6 +131,21 @@ final class AppSettings
         }
     }
 
+    public static function taskControlsKey(bool $authEnabled): string
+    {
+        return $authEnabled ? 'server_activity_tasks_authenticated' : 'server_activity_tasks_open';
+    }
+
+    /** Null means the preference could not be read. Defaults off in both modes. */
+    public static function taskControls(bool $authEnabled): ?bool
+    {
+        try {
+            return self::getFresh(self::taskControlsKey($authEnabled), requireAvailable: true) === '1';
+        } catch (\RuntimeException) {
+            return null;
+        }
+    }
+
     /**
      * @return array<string, string>
      */

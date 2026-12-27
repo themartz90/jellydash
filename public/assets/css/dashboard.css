@@ -7476,3 +7476,112 @@ dialog:modal .seerr-notification:not([hidden]) {
         justify-content: center;
     }
 }
+
+/* Now Playing LAN vs. Remote badge */
+.network-chip {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 7px;
+    border-radius: 6px;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: .4px;
+    text-transform: uppercase;
+    border: 1px solid rgba(255, 255, 255, .14);
+    background: rgba(15, 14, 24, .68);
+    color: rgba(255, 255, 255, .82);
+}
+
+.network-chip.is-lan {
+    border-color: rgba(70, 224, 176, .35);
+    background: rgba(16, 48, 38, .72);
+    color: #5eeab9;
+}
+
+.network-chip.is-remote {
+    border-color: rgba(59, 158, 255, .38);
+    background: rgba(18, 36, 62, .74);
+    color: #82c4ff;
+}
+
+/* History row delete button & confirmation dialog */
+.history-detail-delete {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 32px;
+    padding: 5px 12px;
+    border-radius: 8px;
+    border: 1px solid rgba(241, 132, 148, .35);
+    background: rgba(241, 132, 148, .08);
+    color: #f495a4;
+    font: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.history-detail-delete:hover {
+    background: rgba(241, 132, 148, .18);
+}
+
+.history-detail-delete.is-confirm {
+    border-color: rgba(241, 132, 148, .55);
+    background: rgba(220, 68, 92, .24);
+    color: #ffd7de;
+}
+
+.history-detail-delete:disabled {
+    opacity: .5;
+    cursor: default;
+}
+
+.history-detail-delete:focus-visible {
+    outline: 2px solid #f495a4;
+    outline-offset: 2px;
+}
+
+.history-delete-dialog {
+    padding: 0;
+    border: 1px solid rgba(255, 255, 255, .12);
+    border-radius: 16px;
+    background: #171625;
+    color: var(--color-text);
+    max-width: min(440px, calc(100vw - 32px));
+    box-shadow: 0 24px 64px rgba(0, 0, 0, .55);
+}
+
+.history-delete-dialog::backdrop {
+    background: rgba(6, 5, 12, .72);
+    backdrop-filter: blur(4px);
+}
+
+.history-delete-card {
+    padding: 22px;
+    display: grid;
+    gap: 14px;
+}
+
+.history-delete-card h2 {
+    margin: 0;
+    font-size: 17px;
+}
+
+.history-delete-card p {
+    margin: 0;
+    color: rgba(255, 255, 255, .72);
+    font-size: 13.5px;
+    line-height: 1.5;
+}
+
+.history-delete-error {
+    color: #f495a4 !important;
+    font-size: 12.5px !important;
+}
+
+.history-delete-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 4px;
+}

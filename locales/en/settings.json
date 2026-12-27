@@ -2412,5 +2412,40 @@
             "title": "text"
         },
         "text": "{plays} plays · {watch} watched · {viewers} viewers · Top: {title}"
+    },
+    {
+        "key": "settings.task_controls_open",
+        "params": {},
+        "text": "Allow running scheduled tasks from Server Activity"
+    },
+    {
+        "key": "settings.task_controls_auth",
+        "params": {},
+        "text": "Allow owners and admins to run scheduled tasks"
+    },
+    {
+        "key": "settings.task_controls_open_help",
+        "params": {},
+        "text": "Off by default. Anyone who can reach this dashboard can trigger Jellyfin scheduled tasks when enabled."
+    },
+    {
+        "key": "settings.task_controls_auth_help",
+        "params": {},
+        "text": "Off by default. Adds a Run button with confirmation to recent scheduled tasks in Server Activity."
+    },
+    {
+        "key": "settings.task_controls_changed",
+        "params": {},
+        "text": "Scheduled task settings changed. Reload Settings and try again."
+    },
+    {
+        "key": "settings.task_controls_unavailable",
+        "params": {},
+        "text": "Scheduled task settings are unavailable. Try again later."
+    },
+    {
+        "key": "settings.task_controls_invalid",
+        "params": {},
+        "text": "Invalid scheduled task setting."
     }
 ]

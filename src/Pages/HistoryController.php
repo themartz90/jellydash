@@ -79,6 +79,8 @@ final class HistoryController extends Controller
             ]),
             'groups' => $this->groups($rows, $filters),
             'actions' => $this->historyActions($filters),
+            'can_delete_history' => (new Authorization())->can(Authorization::CAPABILITY_MANAGE_GLOBAL),
+            'history_delete_url' => $this->sourcePath('/api/history-delete.php'),
             'summary' => $summary,
             'pager' => $this->pager($page, $pages, $filters),
             'users' => $repository->users(),

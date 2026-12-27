@@ -255,4 +255,27 @@ final class StatisticsPayloadCache
     {
         return $this->cacheDirectory . DIRECTORY_SEPARATOR . 'statistics-' . $range . '.json';
     }
+
+    /**
+     * Best-effort removal of cached Statistics and Recap payloads after a
+     * manual History edit or deletion.
+     */
+    public static function invalidateAll(?string $cacheRoot = null): void
+    {
+        $root = rtrim($cacheRoot ?? CACHE_DIR, '/\\');
+        foreach ([$root . DIRECTORY_SEPARATOR . 'statistics', $root . DIRECTORY_SEPARATOR . 'recap'] as $dir) {
+            if (!is_dir($dir)) {
+                continue;
+            }
+            $iterator = new \RecursiveIteratorIterator(
+                new \RecursiveDirectoryIterator($dir, \FilesystemIterator::SKIP_DOTS),
+                \RecursiveIteratorIterator::LEAVES_ONLY,
+            );
+            foreach ($iterator as $file) {
+                if ($file instanceof \SplFileInfo && $file->isFile() && $file->getExtension() === 'json') {
+                    @unlink($file->getPathname());
+                }
+            }
+        }
+    }
 }

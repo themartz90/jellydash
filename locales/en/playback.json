@@ -1211,5 +1211,15 @@
         "key": "playback.control_failed",
         "params": {},
         "text": "Could not send command to Jellyfin."
+    },
+    {
+        "key": "playback.network_lan",
+        "params": {},
+        "text": "LAN"
+    },
+    {
+        "key": "playback.network_remote",
+        "params": {},
+        "text": "Remote"
     }
 ]

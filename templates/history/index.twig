@@ -128,6 +128,19 @@
         {% endfor %}
         {% include "history/_pager.twig" %}
     {% endif %}
+    {% if can_delete_history|default(false) %}
+        <dialog class="history-delete-dialog" data-history-delete-dialog data-delete-url="{{ history_delete_url|default('/api/history-delete.php') }}" data-csrf-token="{{ csrf_token }}" aria-labelledby="history-delete-title">
+            <form method="dialog" class="history-delete-card">
+                <h2 id="history-delete-title">{{ t('history.remove_play_title') }}</h2>
+                <p data-history-delete-body></p>
+                <p class="history-delete-error" data-history-delete-error role="alert" hidden></p>
+                <div class="history-delete-actions">
+                    <button type="button" class="history-pager-btn" data-history-delete-cancel>{{ t('history.remove_play_cancel') }}</button>
+                    <button type="button" class="history-detail-delete is-confirm" data-history-delete-confirm>{{ t('history.remove_play_confirm') }}</button>
+                </div>
+            </form>
+        </dialog>
+    {% endif %}
 {% endblock %}
 
 {% block dashboard_footer %}
@@ -150,10 +163,11 @@
 {% endblock %}
 
 {% block browser_i18n %}
-    {% include "_i18n_bootstrap.twig" with {i18n_keys: shell_i18n_keys|merge(['history.show_details', 'history.hide_details', 'history.scope_filter_remove'])} only %}
+    {% include "_i18n_bootstrap.twig" with {i18n_keys: shell_i18n_keys|merge(['history.show_details', 'history.hide_details', 'history.scope_filter_remove', 'history.remove_play_body', 'history.remove_play_failed'])} only %}
 {% endblock %}
 
 {% block page_scripts %}
     <script src="/assets/js/history-filters.js?v={{ asset_revision }}"></script>
     <script src="/assets/js/history-saved.js?v={{ asset_revision }}"></script>
+    {% if can_delete_history|default(false) %}<script src="/assets/js/history-delete.js?v={{ asset_revision }}"></script>{% endif %}
 {% endblock %}

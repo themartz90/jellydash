@@ -10,6 +10,9 @@
             <div class="playback-stack">
                 {% include "_badge.twig" with { item: stream|merge({methodLabel: display.methodLabel}) } %}
                 <span class="quality-chip">{{ display.quality }}</span>
+                {% if stream.networkType|default('') in ['lan', 'remote'] %}
+                    <span class="network-chip is-{{ stream.networkType }}">{{ t('playback.network_' ~ stream.networkType) }}</span>
+                {% endif %}
             </div>
         </div>
 

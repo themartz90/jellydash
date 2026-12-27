@@ -1230,5 +1230,17 @@
         "status": "draft",
         "text": "No se pudo enviar el comando a Jellyfin.",
         "source": "sha256:73de0c918d201fafbf16b7fb51aa5b5745e1e82f970e614c172d9d537995548b"
+    },
+    {
+        "key": "playback.network_lan",
+        "text": "LAN",
+        "status": "draft",
+        "source": "sha256:ea49139458b4cacdafe99a9c14aa0c0e265b2f0e70831deb6ff9eda8817d00c2"
+    },
+    {
+        "key": "playback.network_remote",
+        "text": "Remoto",
+        "status": "draft",
+        "source": "sha256:8e122b129ab2f4b2aa3ed9dd6f500ff633e48ca7e3de64c10f77aefc44686746"
     }
 ]

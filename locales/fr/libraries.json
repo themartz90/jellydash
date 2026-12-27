@@ -550,5 +550,17 @@
         "status": "draft",
         "source": "sha256:680f4ef0269526486c8d673a068c7899eb78b771e2a50172a983d6ecddd98b7f",
         "text": "Voir l'historique de {library}"
+    },
+    {
+        "key": "libraries.share_of_plays",
+        "text": "{percent} des lectures du serveur",
+        "status": "draft",
+        "source": "sha256:4ba45fb740f67087632af792a777c10b899b14cdc171edc1d0593d466990e50c"
+    },
+    {
+        "key": "libraries.never_played_insight",
+        "text": "Aucune lecture enregistrée pour le moment",
+        "status": "draft",
+        "source": "sha256:0b80c04b9450921988f71c6c91345332c9404e37acd8e92382bebc0810e2f118"
     }
 ]

@@ -2681,5 +2681,47 @@
         "text": "{plays} přehrání · {watch} sledováno · {viewers} diváků · Nejvíce: {title}",
         "status": "draft",
         "source": "sha256:f7ee88264c8961d18b389a91b27fd8b36ad13792dedf4b25700a717b5b042239"
+    },
+    {
+        "key": "settings.task_controls_open",
+        "text": "Povolit spouštění naplánovaných úloh v Aktivitě serveru",
+        "status": "draft",
+        "source": "sha256:4dc04d72ba4c7b719109a8baa699006d0712299850e739ffc37701af1c74b60b"
+    },
+    {
+        "key": "settings.task_controls_auth",
+        "text": "Povolit vlastníkům a správcům spouštět naplánované úlohy",
+        "status": "draft",
+        "source": "sha256:7fa021eb18166fcef67f0b9aea35a907dedd442dc39332f38e237a24cc115bfb"
+    },
+    {
+        "key": "settings.task_controls_open_help",
+        "text": "Ve výchozím nastavení vypnuto. Po zapnutí může kdokoli s přístupem spouštět úlohy v Jellyfinu.",
+        "status": "draft",
+        "source": "sha256:ea73f4f02adf58e84af4dfb99db7140022423a500d91f51e80031663280a3b66"
+    },
+    {
+        "key": "settings.task_controls_auth_help",
+        "text": "Ve výchozím nastavení vypnuto. Přidá tlačítko Spustit s potvrzením k nedávným úlohám v Aktivitě serveru.",
+        "status": "draft",
+        "source": "sha256:5fc87275bfd51ba81e9532a8474431549bb4699c51eba2ff3350d930b3ad081f"
+    },
+    {
+        "key": "settings.task_controls_changed",
+        "text": "Nastavení naplánovaných úloh se změnilo. Znovu načtěte Nastavení a zkuste to znovu.",
+        "status": "draft",
+        "source": "sha256:4b5e7f145396cff105abfe049c6ee8c12f034cb2d59d463dc3780ac37a5c5104"
+    },
+    {
+        "key": "settings.task_controls_unavailable",
+        "text": "Nastavení naplánovaných úloh je nedostupné. Zkuste to později.",
+        "status": "draft",
+        "source": "sha256:2637cc61e98080f85811572d8be33bfeb127c22c99a4d93d24e13da5cfe4f035"
+    },
+    {
+        "key": "settings.task_controls_invalid",
+        "text": "Neplatné nastavení naplánovaných úloh.",
+        "status": "draft",
+        "source": "sha256:175dbe1a03dead3df3ddd1dee94468429aa65076be47e363c185b7f86a7727dd"
     }
 ]

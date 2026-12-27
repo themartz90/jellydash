@@ -186,11 +186,15 @@
         return base + separator + 'library=' + encodeURIComponent(name) + '&range=all';
     }
 
-    function renderLibrary(library, generatedAt) {
+    function renderLibrary(library, generatedAt, totalServerPlays = 0) {
         const breakdown = Array.isArray(library.breakdown) ? library.breakdown : [];
         const unavailable = library.available === false;
         const playbackUnavailable = library.playbackAvailable === false;
-        const idle = rawCount(library.totalPlaysRaw, library.totalPlays) === 0;
+        const playsCount = rawCount(library.totalPlaysRaw, library.totalPlays) ?? 0;
+        const idle = playsCount === 0;
+        const sharePct = (!playbackUnavailable && totalServerPlays > 0 && playsCount > 0)
+            ? Math.max(1, Math.round((playsCount / totalServerPlays) * 100))
+            : 0;
         const displayName = String(library.originalName ?? library.name ?? '').trim();
         const drilldownUrl = !playbackUnavailable && !idle ? historyUrl(displayName) : '';
         const type = { tv: 'tv', anime: 'anime', movies: 'movies', music: 'music', videos: 'videos', standup: 'standup', events: 'events', mixed: 'library' }[library.kind];
@@ -237,6 +241,16 @@
                         <small>${escapeHtml(lastUser)}</small>
                     </div>
 
+                    ${!playbackUnavailable ? (sharePct > 0
+                        ? `<div class="library-share-insight">
+                            <div class="library-share-head">
+                                <span>${escapeHtml(t('share_of_plays', sharePct + '% of server plays', { percent: sharePct + '%' }))}</span>
+                            </div>
+                            <span class="library-share-track"><i style="width: ${sharePct}%"></i></span>
+                        </div>`
+                        : `<p class="library-idle-insight">${escapeHtml(t('never_played_insight', 'No recorded plays yet'))}</p>`
+                    ) : ''}
+
                     ${breakdown.length ? `<div class="library-breakdown">
                         ${breakdown.map(renderBreakdown).join('')}
                     </div>` : ''}
@@ -275,7 +289,11 @@
             return;
         }
 
-        gridRoot.innerHTML = libraries.map(library => renderLibrary(library, generatedAt)).join('');
+        const totalServerPlays = libraries.reduce((sum, lib) => {
+            if (lib.playbackAvailable === false) return sum;
+            return sum + (rawCount(lib.totalPlaysRaw, lib.totalPlays) ?? 0);
+        }, 0);
+        gridRoot.innerHTML = libraries.map(library => renderLibrary(library, generatedAt, totalServerPlays)).join('');
     }
 
     function setStatus(text, state = 'ok') {

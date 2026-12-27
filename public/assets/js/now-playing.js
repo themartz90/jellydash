@@ -277,6 +277,7 @@
                         <div class="playback-stack">
                             ${methodBadge(stream)}
                             <span class="quality-chip">${escapeHtml(stream.quality || '')}</span>
+                            ${stream.networkType === 'lan' || stream.networkType === 'remote' ? `<span class="network-chip is-${stream.networkType}">${escapeHtml(t('network_' + stream.networkType, stream.networkType === 'lan' ? 'LAN' : 'Remote'))}</span>` : ''}
                         </div>
                     </div>
 

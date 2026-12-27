@@ -186,7 +186,7 @@
         } catch { link.hidden = true; }
     }
 
-    function renderTasks(section) {
+    function renderTasks(section, canRunTasks = false) {
         const target = find('running');
         target.setAttribute('aria-busy', 'false');
         message('tasks-message', sectionMessage(section));
@@ -229,7 +229,41 @@
             const copy = element('div');
             copy.append(element('div', 'activity-task-name', task.name));
             copy.append(element('p', 'activity-task-caption', [formattedDate(task.ended_at, { hour: '2-digit', minute: '2-digit', month: 'short', day: 'numeric' }), duration(task.duration)].filter(Boolean).join(' · ')));
-            row.append(copy, element('span', `activity-result-status is-${task.status.toLowerCase()}`, stateLabel(task.status)));
+            const statusNode = element('span', `activity-result-status is-${task.status.toLowerCase()}`, stateLabel(task.status));
+            if (canRunTasks && !section.stale && task.id) {
+                const actions = element('div', 'activity-task-actions');
+                const runBtn = element('button', 'activity-task-run', t('run_task', 'Run'));
+                runBtn.type = 'button';
+                runBtn.setAttribute('aria-label', t('run_task_for', `Run ${task.name}`, { name: task.name }));
+                runBtn.addEventListener('click', async () => {
+                    if (typeof window.confirm === 'function' && !window.confirm(t('run_task_confirm', `Run "${task.name}" on Jellyfin now?`, { name: task.name }))) return;
+                    runBtn.disabled = true;
+                    try {
+                        const url = root.dataset.serverId
+                            ? `/api/server-task-run.php?server=${encodeURIComponent(root.dataset.serverId)}`
+                            : '/api/server-task-run.php';
+                        const res = await fetch(url, {
+                            method: 'POST',
+                            headers: { ...headers, 'Content-Type': 'application/json' },
+                            body: JSON.stringify({ task_id: task.id, csrf_token: root.dataset.csrfToken || '' }),
+                        });
+                        if (!res.ok) {
+                            message('tasks-message', t('run_task_failed', 'Could not start this scheduled task.'));
+                            return;
+                        }
+                        message('tasks-message', '');
+                        loadOverview();
+                    } catch (_) {
+                        message('tasks-message', t('run_task_failed', 'Could not start this scheduled task.'));
+                    } finally {
+                        runBtn.disabled = false;
+                    }
+                });
+                actions.append(statusNode, runBtn);
+                row.append(copy, actions);
+            } else {
+                row.append(copy, statusNode);
+            }
             results.append(row);
         }
     }
@@ -305,7 +339,7 @@
             const payload = await request(new URLSearchParams({ section: 'overview' }), overviewController);
             if (!payload || id !== overviewRequest || stopped) return;
             applyTimezone(payload);
-            renderServer(payload.server); renderTasks(payload.tasks);
+            renderServer(payload.server); renderTasks(payload.tasks, payload.can_run_tasks === true);
             overviewReady = [payload.server, payload.tasks].every((section) => section.state === 'ready' && !section.stale);
             checkedAt = Math.floor(Date.now() / 1000);
             refreshLabel();

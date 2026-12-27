@@ -1380,5 +1380,47 @@
         "status": "draft",
         "text": "Última posición",
         "source": "sha256:c001824e5c7e50bd7113fa1a0fa9b22a855848b9e61c9348aa3cb7f186053965"
+    },
+    {
+        "key": "history.remove_play",
+        "text": "Quitar reproducción",
+        "status": "draft",
+        "source": "sha256:02099df7abfed5757ee2fefd05a03f0227213115f0e3ee7ed56913cf5484f070"
+    },
+    {
+        "key": "history.remove_play_title",
+        "text": "¿Quitar reproducción del historial?",
+        "status": "draft",
+        "source": "sha256:43f6d0827828abe3e16ef21fd27491b62eb503a995bace494c913f41b93aa4c9"
+    },
+    {
+        "key": "history.remove_play_body",
+        "text": "¿Quitar \"{title}\" de {user} del historial? Las estadísticas y resúmenes se van a actualizar.",
+        "status": "draft",
+        "source": "sha256:66824aa3511803c69e65b95e33502fb4bb9934dfaabf27c712eec773d413d524"
+    },
+    {
+        "key": "history.remove_play_confirm",
+        "text": "Quitar",
+        "status": "draft",
+        "source": "sha256:02099df7abfed5757ee2fefd05a03f0227213115f0e3ee7ed56913cf5484f070"
+    },
+    {
+        "key": "history.remove_play_cancel",
+        "text": "Cancelar",
+        "status": "draft",
+        "source": "sha256:c0228cf1ef67f609f6b24bade8d5199e803ed85e4f043e1203dc1934404ae158"
+    },
+    {
+        "key": "history.remove_play_failed",
+        "text": "No se pudo quitar esta reproducción.",
+        "status": "draft",
+        "source": "sha256:8d7f912e1251479774635022603620787d1497265aedacba5494eab42031af6d"
+    },
+    {
+        "key": "history.remove_play_not_found",
+        "text": "Esta reproducción ya había sido quitada.",
+        "status": "draft",
+        "source": "sha256:e67fef560e82f8f52fe922e00e65085307fa510880da58b1581ce9d762f54217"
     }
 ]

@@ -66,6 +66,7 @@ try {
     if ($section === 'overview') {
         $payload['server'] = $localize($payload['server']);
         $payload['tasks'] = $localize($payload['tasks']);
+        $payload['can_run_tasks'] = \Mk\Framework\AppSettings::taskControls(\Mk\Framework\AuthMode::isEnabled()) === true;
         $dates = [$payload['server']['updated_at'], $payload['tasks']['updated_at']];
         foreach ($payload['tasks']['data']['recent'] ?? [] as $task) {
             $dates[] = $task['ended_at'];

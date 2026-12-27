@@ -355,6 +355,20 @@ use Mk\Framework\View;
             }
             $sessionControls = isset($_POST['session_controls_enabled']) ? '1' : '0';
         }
+        $taskControls = null;
+        if (($all || $section === 'general') && array_key_exists('task_controls_mode', $_POST)) {
+            $mode = $authEnabled ? 'authenticated' : 'open';
+            if ($_POST['task_controls_mode'] !== $mode) {
+                $reject(409, 'settings.task_controls_changed', 'Scheduled task settings changed. Reload Settings and try again.');
+            }
+            if (AppSettings::taskControls($authEnabled) === null) {
+                $reject(503, 'settings.task_controls_unavailable', 'Scheduled task settings are unavailable. Try again later.');
+            }
+            if (array_key_exists('task_controls_enabled', $_POST) && $_POST['task_controls_enabled'] !== '1') {
+                $reject(400, 'settings.task_controls_invalid', 'Invalid scheduled task setting.');
+            }
+            $taskControls = isset($_POST['task_controls_enabled']) ? '1' : '0';
+        }
         if (($all || $section === 'seerr') && array_key_exists('seerr_management_mode', $_POST)) {
             $mode = $authEnabled ? 'authenticated' : 'open';
             if ($_POST['seerr_management_mode'] !== $mode || !(new JellyseerrClient())->isConfigured()) {
@@ -468,6 +482,9 @@ use Mk\Framework\View;
         }
         if ($sessionControls !== null) {
             AppSettings::set(AppSettings::sessionControlsKey($authEnabled), $sessionControls);
+        }
+        if ($taskControls !== null) {
+            AppSettings::set(AppSettings::taskControlsKey($authEnabled), $taskControls);
         }
         if ($all || $section === 'exclusions') {
             $exclude = is_array($_POST['trending_exclude'] ?? null) ? $_POST['trending_exclude'] : [];

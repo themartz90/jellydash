@@ -107,6 +107,7 @@
         'playback.status_playing', 'playback.status_paused', 'playback.status_live', 'playback.transcoding',
         'playback.direct_play', 'playback.direct_stream', 'playback.unknown', 'playback.unknown_title',
         'playback.unknown_user', 'playback.unknown_remaining', 'playback.source_unknown', 'playback.output_unknown', 'playback.open_jellyfin',
+        'playback.network_lan', 'playback.network_remote',
     ]) %}
     {% if can_control_sessions|default(false) %}
         {% set keys = keys|merge([

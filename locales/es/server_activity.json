@@ -776,5 +776,35 @@
             "other": "{count} eventos"
         },
         "source": "sha256:42d761c21c886302d9dd8e54253ab12cadacc2be325d45573fd0b4408397a00e"
+    },
+    {
+        "key": "server_activity.run_task",
+        "text": "Ejecutar",
+        "status": "draft",
+        "source": "sha256:c5fc0b642898bf18295582675e75871769ac0a3bf86537e064b551fca82e90df"
+    },
+    {
+        "key": "server_activity.run_task_for",
+        "text": "Ejecutar {name}",
+        "status": "draft",
+        "source": "sha256:387f9c70d31b797b24d2cca41ff759e31ebd1d534811d6e312925d2d44cfdbf0"
+    },
+    {
+        "key": "server_activity.run_task_confirm",
+        "text": "¿Ejecutar \"{name}\" en Jellyfin ahora?",
+        "status": "draft",
+        "source": "sha256:96585c1085dae7dc765e699d89a32dca9fb6ebfc2af1b9ba191ff6880dff6bd3"
+    },
+    {
+        "key": "server_activity.run_task_failed",
+        "text": "No se pudo iniciar esta tarea programada.",
+        "status": "draft",
+        "source": "sha256:056c11471e034210e3ce44661d787f1d80eabaab057a25abba4358d02f868639"
+    },
+    {
+        "key": "server_activity.run_task_disabled",
+        "text": "Ejecutar tareas programadas está desactivado en Ajustes.",
+        "status": "draft",
+        "source": "sha256:2dfcdbb0d3c0b50da5685793e0fd3f9e8c2109adfc6fe42df375c4d3258c5735"
     }
 ]

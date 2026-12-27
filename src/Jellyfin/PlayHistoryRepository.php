@@ -1204,6 +1204,24 @@ final class PlayHistoryRepository implements LibraryHistorySource
     }
 
     /**
+     * Delete a single play row scoped to this server. Works on both MariaDB
+     * and SQLite.
+     */
+    public function deletePlayById(int $id): bool
+    {
+        if ($id <= 0) {
+            return false;
+        }
+
+        $this->db->delete('play_history')
+            ->where('id = %i', $id)
+            ->where('server_id = %s', $this->serverId)
+            ->execute();
+
+        return $this->db->getAffectedRows() > 0;
+    }
+
+    /**
      * @return array<int, \Dibi\Row>
      */
     public function statisticsRows(string $range, ?\DateTimeImmutable $now = null): array

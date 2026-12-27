@@ -98,6 +98,22 @@
 .activity-task { padding: 16px 0; border-top: 1px solid var(--color-border); }
 .activity-task:first-child { border-top: 0; padding-top: 0; }
 .activity-task-head { display: flex; justify-content: space-between; gap: 12px; align-items: start; }
+.activity-task-actions { display: inline-flex; align-items: center; gap: 8px; flex: 0 0 auto; }
+.activity-task-run {
+    min-height: 28px;
+    padding: 4px 10px;
+    border: 1px solid rgba(124, 92, 255, .32);
+    border-radius: 7px;
+    background: rgba(124, 92, 255, .12);
+    color: var(--color-purple-soft);
+    font: inherit;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+}
+.activity-task-run:hover { background: rgba(124, 92, 255, .22); }
+.activity-task-run:disabled { opacity: .45; cursor: default; }
+.activity-task-run:focus-visible { outline: 2px solid var(--color-purple-soft); outline-offset: 2px; }
 .activity-task-name { font-size: 12px; font-weight: 600; line-height: 1.6; overflow-wrap: anywhere; }
 .activity-task-caption { margin: 6px 0 0; color: var(--color-muted); font-size: 11px; line-height: 1.7; }
 .activity-progress { margin-top: 12px; height: 5px; border-radius: 3px; overflow: hidden; background: rgba(255, 255, 255, .065); }

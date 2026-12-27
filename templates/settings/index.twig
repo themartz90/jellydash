@@ -88,6 +88,16 @@
                                             <small class="settings-note">{{ t(session_controls_auth_enabled ? 'settings.session_controls_auth_help' : 'settings.session_controls_open_help') }}</small>
                                         </div>
                                     {% endif %}
+                                    {% if can_configure_task_controls|default(false) %}
+                                        <div class="settings-toggle-option">
+                                            <input type="hidden" name="task_controls_mode" value="{{ task_controls_auth_enabled ? 'authenticated' : 'open' }}">
+                                            <label class="settings-check settings-check-toggle">
+                                                <input type="checkbox" name="task_controls_enabled" value="1" {{ task_controls_enabled ? 'checked' : '' }}>
+                                                <span>{{ t(task_controls_auth_enabled ? 'settings.task_controls_auth' : 'settings.task_controls_open') }}</span>
+                                            </label>
+                                            <small class="settings-note">{{ t(task_controls_auth_enabled ? 'settings.task_controls_auth_help' : 'settings.task_controls_open_help') }}</small>
+                                        </div>
+                                    {% endif %}
                                 </div>
                                 <div class="settings-card-actions">
                                     <button type="submit" class="settings-save-btn">{{ t('settings.save') }}</button>
