@@ -24,7 +24,7 @@
         const params = new URLSearchParams(query);
         if (!params.has('range')) return null;
         for (const [key, value] of params) {
-            if (!/^(?:search|user|library|client|method|range|start|end|media_(?:type|id|item_type|title|library)|(?:reason|codec)\[\d+\])$/.test(key)) return null;
+            if (!/^(?:search|user|library|client|device|method|range|start|end|media_(?:type|id|item_type|title|library)|(?:reason|codec)\[\d+\])$/.test(key)) return null;
             url.searchParams.append(key, value);
         }
         return url.pathname + url.search;

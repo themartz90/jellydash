@@ -6,6 +6,8 @@ use Dotenv\Dotenv;
 use Mk\Framework\Config;
 use Mk\Framework\I18n\LocalePreference;
 use Mk\Framework\Jellyfin\DeviceActivityService;
+use Mk\Framework\Jellyfin\JellyfinConnectionException;
+use Mk\Framework\JellyfinReadWeb;
 use Mk\Framework\Log;
 
 define('ROOT_DIR', dirname(__DIR__, 2));
@@ -31,7 +33,19 @@ header('Vary: Cookie, X-Jellydash-Locale');
 $range = isset($_GET['range']) && is_string($_GET['range']) ? $_GET['range'] : 'week';
 
 try {
-    echo json_encode((new DeviceActivityService())->payload($range, $translator), JSON_THROW_ON_ERROR);
+    $server = JellyfinReadWeb::resolve($_GET);
+} catch (JellyfinConnectionException) {
+    http_response_code(404);
+    echo json_encode([
+        'error' => $translator->text('statistics.devices_load_error'),
+    ], JSON_THROW_ON_ERROR);
+    exit;
+}
+
+try {
+    $client = $server->source?->verifiedClient();
+    $history = $server->source?->history();
+    echo json_encode((new DeviceActivityService($client, $history, $server->source))->payload($range, $translator), JSON_THROW_ON_ERROR);
 } catch (\Throwable $e) {
     Log::logException($e);
     http_response_code(502);

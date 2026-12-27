@@ -57,6 +57,12 @@ final class PlayHistoryFilterQuery
             }
         }
 
+        if ($filters->device !== '') {
+            $selection->where($this->platform->isSqlite()
+                ? 'device COLLATE BINARY = %s'
+                : 'BINARY device = %s', $filters->device);
+        }
+
         if ($filters->method !== '') {
             $this->applyMethodFilter($selection, $filters->method);
         }

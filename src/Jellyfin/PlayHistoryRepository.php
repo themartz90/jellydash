@@ -1897,6 +1897,45 @@ final class PlayHistoryRepository implements LibraryHistorySource
         return array_map('strval', array_keys($clients));
     }
 
+    /**
+     * Exact (client, device) pairs present in visible History for the given
+     * [start, end) period. Used by Statistics to link only unambiguous devices.
+     *
+     * @return array<string, true>
+     */
+    public function recordedDeviceClientPairs(?\DateTimeImmutable $start = null, ?\DateTimeImmutable $end = null): array
+    {
+        $selection = $this->db->select(
+            $this->platform->isSqlite()
+                ? 'DISTINCT client COLLATE BINARY AS client, device COLLATE BINARY AS device'
+                : 'DISTINCT BINARY client AS client, BINARY device AS device'
+        )
+            ->from('play_history')
+            ->where('server_id = %s', $this->serverId)
+            ->where('client IS NOT NULL AND client <> %s', '')
+            ->where('device IS NOT NULL AND device <> %s', '');
+        $this->excludeConfiguredUsers($selection);
+        $this->excludeHiddenPlayback($selection);
+
+        if ($start !== null) {
+            $selection->where('started_at >= %s', $start->format('Y-m-d H:i:s'));
+        }
+        if ($end !== null) {
+            $selection->where('started_at < %s', $end->format('Y-m-d H:i:s'));
+        }
+
+        $pairs = [];
+        foreach ($selection->fetchAll() as $row) {
+            $client = (string) ($row['client'] ?? '');
+            $device = (string) ($row['device'] ?? '');
+            if ($client !== '' && $device !== '') {
+                $pairs[$client . "\0" . $device] = true;
+            }
+        }
+
+        return $pairs;
+    }
+
     private function ensureSchema(): void
     {
         self::$schemaConnections ??= new \WeakMap();

@@ -27,6 +27,7 @@ final readonly class HistoryFilters
         public string $mediaLibrary = '',
         public array $codecs = [],
         public array $reasons = [],
+        public string $device = '',
     ) {
     }
 
@@ -99,6 +100,7 @@ final readonly class HistoryFilters
             mediaLibrary: $mediaLibrary,
             codecs: self::queryValues($query, 'codec'),
             reasons: self::queryValues($query, 'reason'),
+            device: self::queryString($query, 'device'),
         );
     }
 
@@ -151,6 +153,7 @@ final readonly class HistoryFilters
                 'user' => $this->user,
                 'library' => $this->library,
                 'client' => $this->client,
+                'device' => $this->device,
                 'method' => $this->method,
             ], $media, $metadata, [
                 'range' => 'custom',
@@ -164,6 +167,7 @@ final readonly class HistoryFilters
             'user' => $this->user,
             'library' => $this->library,
             'client' => $this->client,
+            'device' => $this->device,
             'method' => $this->method,
         ], $media, $metadata, [
             'range' => $this->range !== '30' ? $this->range : '',

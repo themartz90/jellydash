@@ -32,6 +32,9 @@
     <form class="filter-bar" method="get" action="/history" data-history-filter-form>
         {% if jellyfin_server_id|default('') %}<input type="hidden" name="server" value="{{ jellyfin_server_id }}">{% endif %}
         {% include 'history/_metadata_fields.twig' %}
+        {% if filters.device|default('') != '' %}
+            <input type="hidden" name="device" value="{{ filters.device }}" data-history-device-field>
+        {% endif %}
         <input type="hidden" name="start" value="{{ filters.start }}" data-history-start-hidden>
         <input type="hidden" name="end" value="{{ filters.end }}" data-history-end-hidden>
         {% if filters.has_media|default(false) %}
@@ -105,7 +108,7 @@
             </div>
             <div class="filter-bar-actions">
                 <button type="submit" class="filter-submit">{{ t('history.apply') }}</button>
-                {% if filters.search or filters.user or filters.library or filters.client or filters.method or filters.is_exact or filters.has_media or filters.metadata_scopes %}
+                {% if filters.search or filters.user or filters.library or filters.client or filters.device|default('') or filters.method or filters.is_exact or filters.has_media or filters.metadata_scopes %}
                     <a class="history-clear-filters" href="/history?range=all{% if jellyfin_server_id|default('') %}&amp;server={{ jellyfin_server_id|url_encode }}{% endif %}">{{ t('history.clear_filters') }}</a>
                 {% endif %}
             </div>

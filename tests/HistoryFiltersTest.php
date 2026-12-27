@@ -208,6 +208,27 @@ final class HistoryFiltersTest extends TestCase
         $this->assertSame(['range' => 'all'], $filters->queryParameters());
     }
 
+    public function testDeviceFilterPreservesExactValueWithClientAndCustomRange(): void
+    {
+        $filters = HistoryFilters::fromQuery([
+            'client' => 'Jellyfin Web',
+            'device' => '  Living Room TV  ',
+            'range' => 'custom',
+            'start' => '2026-08-13',
+            'end' => '2026-08-20',
+        ]);
+
+        $this->assertSame('Jellyfin Web', $filters->client);
+        $this->assertSame('  Living Room TV  ', $filters->device);
+        $this->assertSame([
+            'client' => 'Jellyfin Web',
+            'device' => '  Living Room TV  ',
+            'range' => 'custom',
+            'start' => '2026-08-13',
+            'end' => '2026-08-20',
+        ], $filters->queryParameters());
+    }
+
     /** @return iterable<string, array{array<string, mixed>}> */
     public static function invalidMediaScopeProvider(): iterable
     {

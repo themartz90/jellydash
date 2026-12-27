@@ -202,4 +202,128 @@ final class DeviceActivityServiceTest extends TestCase
             $this->assertSame($expected, $payload['items'][0]['icon'], $app . ' on ' . $name);
         }
     }
+
+    public function testUnambiguousRecordedDevicesLinkToExactPeriodHistoryWithoutLeakingIds(): void
+    {
+        $recordedPairs = [
+            "Jellyfin Web\0Living Room" => true,
+            "Android TV\0Shield Pro" => true,
+            "Jellyfin Android\0Pixel 9" => true,
+            "Jellyfin Android\0Phone" => true,
+            "Jellyfin Web\0Chrome" => true,
+            "Infuse\0Apple TV" => true,
+        ];
+
+        $payload = $this->service->fromApiPayloads([
+            'Items' => [
+                [
+                    'Id' => 'secret-device-living-room',
+                    'Name' => 'LG TV',
+                    'CustomName' => 'Living Room',
+                    'AppName' => 'Jellyfin Web',
+                    'LastUserName' => 'Regina',
+                    'DateLastActivity' => '2026-08-19T11:58:00Z',
+                ],
+                [
+                    'Id' => 'secret-device-renamed',
+                    'Name' => 'Phone',
+                    'CustomName' => 'Pixel 9',
+                    'AppName' => 'Jellyfin Android',
+                    'DateLastActivity' => '2026-08-19T11:00:00Z',
+                ],
+                [
+                    'Id' => 'secret-device-chrome-1',
+                    'Name' => 'Chrome',
+                    'AppName' => 'Jellyfin Web',
+                    'DateLastActivity' => '2026-08-19T10:30:00Z',
+                ],
+                [
+                    'Id' => 'secret-device-zero-plays',
+                    'Name' => 'Guest iPad',
+                    'AppName' => 'Jellyfin iOS',
+                    'DateLastActivity' => '2026-08-19T10:00:00Z',
+                ],
+                [
+                    'Id' => 'secret-device-shield',
+                    'Name' => 'Shield Pro',
+                    'AppName' => 'Android TV',
+                    'DateLastActivity' => '2026-08-19T09:00:00Z',
+                ],
+                [
+                    'Id' => 'secret-device-sixth',
+                    'Name' => 'Bedroom TV',
+                    'AppName' => 'Jellyfin for WebOS',
+                    'DateLastActivity' => '2026-08-19T08:00:00Z',
+                ],
+                // Outside top 6, still collides with Chrome #1!
+                [
+                    'Id' => 'secret-device-chrome-2',
+                    'Name' => 'chrome',
+                    'AppName' => 'jellyfin web',
+                    'DateLastActivity' => '2026-08-19T07:00:00Z',
+                ],
+            ],
+        ], [['DeviceId' => 'secret-device-living-room', 'NowPlayingItem' => ['Id' => 'm1']]], 'week', $this->now, null, $recordedPairs);
+
+        $byName = [];
+        foreach ($payload['items'] as $item) {
+            $byName[$item['name']] = $item;
+        }
+
+        // CustomName matches one recorded pair uniquely -> linked with custom period.
+        $this->assertSame(
+            '/history?client=Jellyfin%20Web&device=Living%20Room&range=custom&start=2026-08-13&end=2026-08-20',
+            $byName['Living Room']['href'] ?? null,
+        );
+        $this->assertSame(
+            'Open Living Room (Jellyfin Web) plays in History',
+            $byName['Living Room']['hrefLabel'] ?? null,
+        );
+        // Unambiguous Name match -> linked.
+        $this->assertSame(
+            '/history?client=Android%20TV&device=Shield%20Pro&range=custom&start=2026-08-13&end=2026-08-20',
+            $byName['Shield Pro']['href'] ?? null,
+        );
+        // Renamed mid-period (both CustomName and Name have plays) -> unlinked.
+        $this->assertArrayNotHasKey('href', $byName['Pixel 9']);
+        // Ambiguous collision with a 7th registered device outside top 6 -> unlinked.
+        $this->assertArrayNotHasKey('href', $byName['Chrome']);
+        // Zero plays recorded -> unlinked.
+        $this->assertArrayNotHasKey('href', $byName['Guest iPad']);
+
+        $encoded = json_encode($payload, JSON_THROW_ON_ERROR);
+        $this->assertStringNotContainsString('secret-device-', $encoded);
+    }
+
+    public function testAllTimeDeviceLinkUsesAllRangeAndSecondaryServerPrefix(): void
+    {
+        $connection = new \Mk\Framework\Jellyfin\JellyfinConnection(
+            source: 'database',
+            endpoint: 'https://backup.example.com',
+            key: 'token',
+            verifyTls: true,
+            revision: 1,
+            storageScope: 'scope-2',
+            boundServerId: 'server-2',
+            id: '0123456789abcdef0123456789abcdef',
+            name: 'Backup',
+            enabled: true,
+        );
+        $context = new \Mk\Framework\Jellyfin\JellyfinReadContext(\Mk\Framework\Container::db(), $connection);
+        $service = new DeviceActivityService(source: $context);
+
+        $payload = $service->fromApiPayloads([
+            'Items' => [[
+                'Id' => 'dev-1',
+                'Name' => 'Living TV',
+                'AppName' => 'Infuse',
+                'DateLastActivity' => '2026-08-19T11:00:00Z',
+            ]],
+        ], [], 'all', $this->now, null, ["Infuse\0Living TV" => true]);
+
+        $this->assertSame(
+            '/history?client=Infuse&device=Living%20TV&range=all&server=0123456789abcdef0123456789abcdef',
+            $payload['items'][0]['href'] ?? null,
+        );
+    }
 }

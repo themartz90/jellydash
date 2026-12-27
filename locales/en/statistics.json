@@ -1057,5 +1057,14 @@
     "params": {},
     "text": "History collection was interrupted during this period. Some plays may be missing.",
     "note": "Warning on Statistics and recaps for the selected server and date range. An interruption is not proof of missing plays."
+  },
+  {
+    "key": "statistics.device_history_link",
+    "params": {
+      "device": "text",
+      "client": "text"
+    },
+    "text": "Open {device} ({client}) plays in History",
+    "note": "Accessible label for a clickable device card in Statistics > Devices that opens History filtered to that exact client and device."
   }
 ]

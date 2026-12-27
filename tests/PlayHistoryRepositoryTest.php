@@ -879,6 +879,76 @@ final class PlayHistoryRepositoryTest extends TestCase
         $this->assertSame('First inserted', $rows[1]['item_name']);
     }
 
+    public function testExactDeviceFilterAndRecordedDeviceClientPairsRespectVisibility(): void
+    {
+        $now = new \DateTimeImmutable('2026-08-20 12:00:00');
+        $user = 'PHPUnit Device User';
+        $this->insertPlay([
+            'user_name' => $user,
+            'item_name' => 'Matched Upper',
+            'client' => 'Jellyfin Web',
+            'device' => 'Living Room',
+            'started_at' => '2026-08-18 20:00:00',
+            'watch_duration_sec' => 1200,
+        ]);
+        $this->insertPlay([
+            'user_name' => $user,
+            'item_name' => 'Different Case Device',
+            'client' => 'Jellyfin Web',
+            'device' => 'living room',
+            'started_at' => '2026-08-18 21:00:00',
+            'watch_duration_sec' => 1200,
+        ]);
+        $this->insertPlay([
+            'user_name' => $user,
+            'item_name' => 'Out Of Range Device',
+            'client' => 'Android TV',
+            'device' => 'Shield',
+            'started_at' => '2026-07-01 20:00:00',
+            'watch_duration_sec' => 1200,
+        ]);
+        $this->insertPlay([
+            'user_name' => $user,
+            'item_name' => 'Missing Device',
+            'client' => 'Jellyfin Web',
+            'device' => '',
+            'started_at' => '2026-08-18 22:00:00',
+            'watch_duration_sec' => 1200,
+        ]);
+
+        $filtered = new HistoryFilters(
+            user: $user,
+            client: 'Jellyfin Web',
+            device: 'Living Room',
+            range: 'all',
+        );
+        $rows = $this->repository->historyRows($filtered, $now);
+        $this->assertCount(1, $rows);
+        $this->assertSame('Matched Upper', $rows[0]['item_name']);
+        $this->assertSame(1, $this->repository->historyTotal($filtered, $now));
+
+        $csv = fopen('php://temp', 'w+b');
+        $this->assertIsResource($csv);
+        try {
+            $exported = (new \Mk\Framework\Jellyfin\HistoryCsvExporter($this->repository))->write($filtered, $csv, $now);
+            $this->assertSame(1, $exported);
+        } finally {
+            fclose($csv);
+        }
+
+        $pairs = $this->repository->recordedDeviceClientPairs(
+            new \DateTimeImmutable('2026-08-13 00:00:00'),
+            new \DateTimeImmutable('2026-08-20 00:00:00'),
+        );
+        $this->assertArrayHasKey("Jellyfin Web\0Living Room", $pairs);
+        $this->assertArrayHasKey("Jellyfin Web\0living room", $pairs);
+        $this->assertArrayNotHasKey("Android TV\0Shield", $pairs);
+        $this->assertArrayNotHasKey("Jellyfin Web\0", $pairs);
+
+        $allPairs = $this->repository->recordedDeviceClientPairs();
+        $this->assertArrayHasKey("Android TV\0Shield", $allPairs);
+    }
+
     public function testImportHistoricalPlaysInsertsThenSkipsDuplicates(): void
     {
         $parser = new PlaybackReportingParser();

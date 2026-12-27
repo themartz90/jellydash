@@ -145,6 +145,12 @@
         form.querySelectorAll('[data-history-export-metadata-scope]').forEach(function (scope) {
             scope.hidden = true;
         });
+        form.querySelectorAll('[data-history-device-field]').forEach(function (field) {
+            field.value = '';
+        });
+        form.querySelectorAll('[data-history-export-device-scope]').forEach(function (scope) {
+            scope.hidden = true;
+        });
         form.querySelectorAll('[data-history-media-field]').forEach(function (field) {
             field.value = '';
         });

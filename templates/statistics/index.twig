@@ -449,7 +449,7 @@
         </section>
 
         {% if not past|default(false) %}
-        <div class="stats-devices-section" data-statistics-devices data-range="{{ stats.range }}" hidden>
+        <div class="stats-devices-section" data-statistics-devices data-range="{{ stats.range }}" hidden{% if jellyfin_server_id|default('') %} data-server-id="{{ jellyfin_server_id }}"{% endif %}>
             {% include "statistics/_device_icons.twig" %}
             <header class="stats-section-header">
                 <h2>{{ t('statistics.devices') }}</h2>

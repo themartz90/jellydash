@@ -1072,5 +1072,11 @@
     "status": "draft",
     "text": "V tomto období došlo k výpadku sběru historie. Některá přehrání mohou chybět.",
     "source": "sha256:38f0eda19b58040690a2736ffef38501e0fe7bd0f050b2fe85e350232c7d4e67"
+  },
+  {
+      "key": "statistics.device_history_link",
+      "status": "draft",
+      "text": "Otevřít přehrání zařízení {device} ({client}) v historii",
+      "source": "sha256:7dc96b0bfa7cf918958c1434f70f5fdb9e1d8f04089fafff3a0af5f69e80b972"
   }
 ]

@@ -64,6 +64,7 @@ final class HistoryController extends Controller
             mediaLibrary: $filters->mediaLibrary,
             codecs: $filters->codecs,
             reasons: $filters->reasons,
+            device: $filters->device,
         );
         $rows = $repository->historyRows($filters);
         $pages = max(1, (int) ceil($totalFiltered / max(1, $filters->limit)));
@@ -88,6 +89,7 @@ final class HistoryController extends Controller
                 'user' => $filters->user,
                 'library' => $filters->library,
                 'client' => $filters->client,
+                'device' => $filters->device,
                 'method' => $filters->method,
                 'range' => $filters->range,
                 'is_exact' => $filters->hasExactPeriod(),
@@ -299,6 +301,16 @@ final class HistoryController extends Controller
                 'key' => 'client',
                 'label_key' => 'history.client',
                 'value' => $filters->client === 'Unknown client' ? $translator->text('playback.unknown_client') : $filters->client,
+                'clear_url' => $this->queryUrl($query),
+            ];
+        }
+        if ($filters->device !== '') {
+            $query = $filters->queryParameters();
+            unset($query['device']);
+            $chips[] = [
+                'key' => 'device',
+                'label_key' => 'history.device',
+                'value' => $filters->device,
                 'clear_url' => $this->queryUrl($query),
             ];
         }

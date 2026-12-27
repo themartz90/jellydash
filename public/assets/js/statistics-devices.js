@@ -18,10 +18,30 @@
         return element;
     }
 
+    function safeHistoryHref(value) {
+        if (typeof value !== 'string' || !value.startsWith('/history?')) {
+            return null;
+        }
+        try {
+            const url = new URL(value, window.location.origin);
+            if (url.origin === window.location.origin && url.pathname === '/history' && url.search.length > 1) {
+                return `${url.pathname}${url.search}`;
+            }
+        } catch (error) {
+            return null;
+        }
+        return null;
+    }
+
     function renderDevice(item) {
-        const card = document.createElement('article');
+        const href = safeHistoryHref(item.href);
+        const card = document.createElement(href ? 'a' : 'article');
         const status = ['active', 'recent', 'older'].includes(item.status) ? item.status : 'older';
-        card.className = `stats-device-row is-${status}`;
+        card.className = href ? `stats-device-row stats-device-link is-${status}` : `stats-device-row is-${status}`;
+        if (href) {
+            card.href = href;
+            card.setAttribute('aria-label', String(item.hrefLabel || `Open ${item.name || 'device'} plays in History`));
+        }
 
         const iconKind = iconKinds.has(item.icon) ? item.icon : 'device';
         const icon = document.createElement('span');
@@ -117,6 +137,8 @@
 
     async function loadDevices() {
         const range = section.dataset.range || 'week';
+        const serverId = section.dataset.serverId || '';
+        const serverParam = serverId ? `&server=${encodeURIComponent(serverId)}` : '';
         const headers = { Accept: 'application/json' };
         const locale = document.documentElement?.lang;
         if (locale) headers['X-Jellydash-Locale'] = locale;
@@ -124,7 +146,7 @@
         const timer = window.setTimeout(() => controller?.abort(), 8000);
         let response;
         try {
-            response = await fetch(`/api/client-activity.php?range=${encodeURIComponent(range)}`, {
+            response = await fetch(`/api/client-activity.php?range=${encodeURIComponent(range)}${serverParam}`, {
                 headers,
                 cache: 'no-store',
                 signal: controller?.signal,

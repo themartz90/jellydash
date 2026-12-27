@@ -5745,6 +5745,27 @@ dialog:modal .seerr-notification:not([hidden]) {
     background: rgba(255, 255, 255, .018);
 }
 
+.stats-device-link {
+    color: inherit;
+    text-decoration: none;
+    cursor: pointer;
+    transition: border-color .16s ease, background .16s ease;
+}
+
+.stats-device-link:hover {
+    border-color: rgba(137, 108, 255, .34);
+    background: rgba(124, 92, 255, .08);
+}
+
+.stats-device-link:active {
+    background: rgba(124, 92, 255, .14);
+}
+
+.stats-device-link:focus-visible {
+    outline: 2px solid var(--color-purple-soft);
+    outline-offset: 2px;
+}
+
 .stats-device-icon {
     position: relative;
     display: grid;

@@ -82,4 +82,18 @@ final class StatisticsDevicesFrontendTest extends TestCase
         $this->assertStringContainsString('.stats-device-row.is-active .stats-device-activity small::before {', $stylesheet);
         $this->assertStringContainsString('background: #34d8a6;', $stylesheet);
     }
+
+    public function testDeviceLinkStylingAndSafeHrefChecksArePresent(): void
+    {
+        $script = file_get_contents(ROOT_DIR . '/public/assets/js/statistics-devices.js');
+        $stylesheet = file_get_contents(ROOT_DIR . '/public/assets/css/dashboard.css');
+
+        $this->assertIsString($script);
+        $this->assertIsString($stylesheet);
+        $this->assertStringContainsString('safeHistoryHref', $script);
+        $this->assertStringContainsString("value.startsWith('/history?')", $script);
+        $this->assertStringContainsString('stats-device-link', $script);
+        $this->assertStringContainsString('.stats-device-link {', $stylesheet);
+        $this->assertStringContainsString('.stats-device-link:focus-visible {', $stylesheet);
+    }
 }
