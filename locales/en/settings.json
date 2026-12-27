@@ -2189,5 +2189,228 @@
         "key": "settings.account_error_not_found",
         "params": {},
         "text": "Account not found."
+    },
+    {
+        "key": "settings.notify_event_recently_added",
+        "params": {},
+        "text": "Recently added media"
+    },
+    {
+        "key": "settings.notify_event_high_load",
+        "params": {},
+        "text": "High stream or transcode load"
+    },
+    {
+        "key": "settings.notify_event_task_failed",
+        "params": {},
+        "text": "Failed scheduled task"
+    },
+    {
+        "key": "settings.notify_event_digest",
+        "params": {},
+        "text": "Summary digest"
+    },
+    {
+        "key": "settings.notify_triggers_invalid",
+        "params": {},
+        "text": "Check the alert thresholds and digest schedule, then save again."
+    },
+    {
+        "key": "settings.notify_high_load_streams",
+        "params": {},
+        "text": "Stream threshold"
+    },
+    {
+        "key": "settings.notify_high_load_transcodes",
+        "params": {},
+        "text": "Transcode threshold"
+    },
+    {
+        "key": "settings.notify_high_load_cooldown",
+        "params": {},
+        "text": "Cooldown"
+    },
+    {
+        "key": "settings.notify_threshold_off",
+        "params": {},
+        "text": "Off"
+    },
+    {
+        "key": "settings.notify_high_load_help",
+        "params": {},
+        "text": "Alerts when either threshold is reached and at least one channel is checked above. Resets once load drops below both thresholds."
+    },
+    {
+        "key": "settings.notify_digest_frequency",
+        "params": {},
+        "text": "Frequency"
+    },
+    {
+        "key": "settings.notify_digest_weekly",
+        "params": {},
+        "text": "Weekly"
+    },
+    {
+        "key": "settings.notify_digest_monthly",
+        "params": {},
+        "text": "Monthly"
+    },
+    {
+        "key": "settings.notify_digest_day",
+        "params": {},
+        "text": "Weekly day"
+    },
+    {
+        "key": "settings.notify_digest_hour",
+        "params": {},
+        "text": "Send hour"
+    },
+    {
+        "key": "settings.notify_digest_help",
+        "params": {
+            "timezone": "text"
+        },
+        "text": "Sent once per completed period using {timezone} time when at least one channel is checked above. Idle periods with zero plays are skipped."
+    },
+    {
+        "key": "settings.notify_weekday_1",
+        "params": {},
+        "text": "Monday"
+    },
+    {
+        "key": "settings.notify_weekday_2",
+        "params": {},
+        "text": "Tuesday"
+    },
+    {
+        "key": "settings.notify_weekday_3",
+        "params": {},
+        "text": "Wednesday"
+    },
+    {
+        "key": "settings.notify_weekday_4",
+        "params": {},
+        "text": "Thursday"
+    },
+    {
+        "key": "settings.notify_weekday_5",
+        "params": {},
+        "text": "Friday"
+    },
+    {
+        "key": "settings.notify_weekday_6",
+        "params": {},
+        "text": "Saturday"
+    },
+    {
+        "key": "settings.notify_weekday_7",
+        "params": {},
+        "text": "Sunday"
+    },
+    {
+        "key": "settings.notify_recently_added_single",
+        "params": {
+            "server": "text",
+            "title": "text"
+        },
+        "text": "Added to {server}: {title}"
+    },
+    {
+        "key": "settings.notify_recently_added_batch",
+        "params": {
+            "server": "text",
+            "count": "number"
+        },
+        "plural": "count",
+        "forms": {
+            "one": "Added {count} new item to {server}",
+            "other": "Added {count} new items to {server}"
+        }
+    },
+    {
+        "key": "settings.notify_recently_added_more",
+        "params": {
+            "titles": "text",
+            "extra": "number"
+        },
+        "text": "{titles} (+{extra} more)"
+    },
+    {
+        "key": "settings.notify_high_load_title",
+        "params": {
+            "server": "text"
+        },
+        "text": "High load on {server}"
+    },
+    {
+        "key": "settings.notify_high_load_body",
+        "params": {
+            "streams": "number",
+            "transcodes": "number"
+        },
+        "text": "{streams} active streams ({transcodes} transcoding)"
+    },
+    {
+        "key": "settings.notify_task_failed_single",
+        "params": {
+            "server": "text",
+            "task": "text"
+        },
+        "text": "Task failed on {server}: {task}"
+    },
+    {
+        "key": "settings.notify_task_failed_body_single",
+        "params": {
+            "task": "text",
+            "status": "text"
+        },
+        "text": "{task} ended with status {status}."
+    },
+    {
+        "key": "settings.notify_task_failed_batch",
+        "params": {
+            "server": "text",
+            "count": "number"
+        },
+        "plural": "count",
+        "forms": {
+            "one": "{count} scheduled task failed on {server}",
+            "other": "{count} scheduled tasks failed on {server}"
+        }
+    },
+    {
+        "key": "settings.notify_digest_weekly_title",
+        "params": {
+            "server": "text",
+            "period": "text"
+        },
+        "text": "Weekly summary for {server} ({period})"
+    },
+    {
+        "key": "settings.notify_digest_monthly_title",
+        "params": {
+            "server": "text",
+            "period": "text"
+        },
+        "text": "Monthly summary for {server} ({period})"
+    },
+    {
+        "key": "settings.notify_digest_body",
+        "params": {
+            "plays": "number",
+            "watch": "text",
+            "viewers": "number"
+        },
+        "text": "{plays} plays · {watch} watched · {viewers} viewers"
+    },
+    {
+        "key": "settings.notify_digest_body_top",
+        "params": {
+            "plays": "number",
+            "watch": "text",
+            "viewers": "number",
+            "title": "text"
+        },
+        "text": "{plays} plays · {watch} watched · {viewers} viewers · Top: {title}"
     }
 ]

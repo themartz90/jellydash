@@ -1403,6 +1403,25 @@
     outline-offset: 3px;
 }
 
+.notify-trigger-options {
+    display: grid;
+    gap: 18px;
+    margin-top: 20px;
+    padding-top: 18px;
+    border-top: 1px solid rgba(255, 255, 255, .07);
+}
+
+.notify-trigger-group .notify-delays {
+    margin-top: 10px;
+}
+
+.notify-trigger-heading {
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--color-text);
+}
+
 @container (max-width: 640px) {
     .notify-destinations,
     .notify-destinations tbody,

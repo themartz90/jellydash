@@ -2458,5 +2458,223 @@
         "status": "draft",
         "text": "No se encontró la cuenta.",
         "source": "sha256:fc8136bd4a56a4cc1b4e3394014aae1ffa8d8429552c1fdb116b20557d92207f"
+    },
+    {
+        "key": "settings.notify_event_recently_added",
+        "text": "Contenido recién añadido",
+        "status": "draft",
+        "source": "sha256:efcac29fd2f626f398bb499a59dbbca360609ae55449e9fb7796c2f23b5ec50a"
+    },
+    {
+        "key": "settings.notify_event_high_load",
+        "text": "Carga alta de streams o transcodificación",
+        "status": "draft",
+        "source": "sha256:ee09339bffbfeeedd3b0655318c27077446439cfecc6f258f99c7fa735dbf49e"
+    },
+    {
+        "key": "settings.notify_event_task_failed",
+        "text": "Tarea programada fallida",
+        "status": "draft",
+        "source": "sha256:e2ccba18fd5be13864892dc7e2845d01505ce39b7305e162a058695253558c8f"
+    },
+    {
+        "key": "settings.notify_event_digest",
+        "text": "Resumen periódico",
+        "status": "draft",
+        "source": "sha256:4ba84d6dd662d4fe7d4fb7e39e638d99e70a2bbd49508c4ba7dd742230023022"
+    },
+    {
+        "key": "settings.notify_triggers_invalid",
+        "text": "Revisa los umbrales de alerta y la programación del resumen e inténtalo de nuevo.",
+        "status": "draft",
+        "source": "sha256:0bb728a9bde53116974c3b386bbbaab4c3bad39354870585dff7fe179b3d6f7b"
+    },
+    {
+        "key": "settings.notify_high_load_streams",
+        "text": "Umbral de streams",
+        "status": "draft",
+        "source": "sha256:9c5c096cf21cfd739fcba1c855f70d0564efb2a3ab0c297b128de912c02cb85c"
+    },
+    {
+        "key": "settings.notify_high_load_transcodes",
+        "text": "Umbral de transcodificación",
+        "status": "draft",
+        "source": "sha256:3b973f48c255203c8947f0f6312df0e0e7592c94f5063e1269bcbad8e8c49c4a"
+    },
+    {
+        "key": "settings.notify_high_load_cooldown",
+        "text": "Espera entre alertas",
+        "status": "draft",
+        "source": "sha256:dcb8df7e58ba69998edf659e2809c63c80009da41badea6dcf21142ba5e7f74c"
+    },
+    {
+        "key": "settings.notify_threshold_off",
+        "text": "Desactivado",
+        "status": "draft",
+        "source": "sha256:9b39cd7e7ce3e24ee26c43f5d0e35cf83b62d1c1db8e88e565ea447f764eacb0"
+    },
+    {
+        "key": "settings.notify_high_load_help",
+        "text": "Avisa cuando se alcanza cualquiera de los umbrales y hay al menos un canal marcado arriba. Se reactiva cuando la carga baja de ambos.",
+        "status": "draft",
+        "source": "sha256:14b48770fb5555e444194270d75d5c66e580d760e52fb00da182e3a3136d18b5"
+    },
+    {
+        "key": "settings.notify_digest_frequency",
+        "text": "Frecuencia",
+        "status": "draft",
+        "source": "sha256:140831bbc1de2fe446d0971f9014a34a8e265e92abbb3ede8922a808d33648a0"
+    },
+    {
+        "key": "settings.notify_digest_weekly",
+        "text": "Semanal",
+        "status": "draft",
+        "source": "sha256:3f389e463580b6832b5ca641e55b0680771a96278625e5013cab30172797bac9"
+    },
+    {
+        "key": "settings.notify_digest_monthly",
+        "text": "Mensual",
+        "status": "draft",
+        "source": "sha256:0874a9e463337f3c5c5ed0db02b2c5ecf76f5a63e6d36ee8976c142956c2c9ea"
+    },
+    {
+        "key": "settings.notify_digest_day",
+        "text": "Día semanal",
+        "status": "draft",
+        "source": "sha256:8e20c68229326499bd7f1a5687933b6dd61f5d70031f0209bdb84973a7affc91"
+    },
+    {
+        "key": "settings.notify_digest_hour",
+        "text": "Hora de envío",
+        "status": "draft",
+        "source": "sha256:f85413392d47eb3576fa6f3344030c9bab398d6e177fd7b0068621906668093f"
+    },
+    {
+        "key": "settings.notify_digest_help",
+        "text": "Se envía una vez por periodo completado en hora de {timezone} si hay al menos un canal marcado arriba. Los periodos sin reproducciones se omiten.",
+        "status": "draft",
+        "source": "sha256:cf58ab6ae31451f8b585d3206bd681dd95365106f8bb63b06ceffda6e6f022f6"
+    },
+    {
+        "key": "settings.notify_weekday_1",
+        "text": "Lunes",
+        "status": "draft",
+        "source": "sha256:2b56b712273d1959418cb40753923a04f674c423ac1b34f1a9af5c3dba809b6c"
+    },
+    {
+        "key": "settings.notify_weekday_2",
+        "text": "Martes",
+        "status": "draft",
+        "source": "sha256:0012c0eba291c7ebd00ef72e2279a259ae0fa251a17e53b8dc4b4ec8d6e3aab2"
+    },
+    {
+        "key": "settings.notify_weekday_3",
+        "text": "Miércoles",
+        "status": "draft",
+        "source": "sha256:7a9c21959edc4f0adc2ddd1ce5115bb364ca624dacd2be4c6ad6a6bb60ef6106"
+    },
+    {
+        "key": "settings.notify_weekday_4",
+        "text": "Jueves",
+        "status": "draft",
+        "source": "sha256:1518cfe750531b801637d0f720ba372009fb4938968aa539f2a2d317ec721673"
+    },
+    {
+        "key": "settings.notify_weekday_5",
+        "text": "Viernes",
+        "status": "draft",
+        "source": "sha256:1acb97d0bbc906b39a66153ce6b9956ba65dd30d14d7c0b8227c2b8057e50102"
+    },
+    {
+        "key": "settings.notify_weekday_6",
+        "text": "Sábado",
+        "status": "draft",
+        "source": "sha256:d3c37291bdeee25f12a71c2b1d6b2a02095c0072e55ccf501848c933b42a4d4a"
+    },
+    {
+        "key": "settings.notify_weekday_7",
+        "text": "Domingo",
+        "status": "draft",
+        "source": "sha256:9cf92a45583fb128b3918fccdf282a3192e9eee9594fa9062ed0bb66a0edd6f4"
+    },
+    {
+        "key": "settings.notify_recently_added_single",
+        "text": "Añadido a {server}: {title}",
+        "status": "draft",
+        "source": "sha256:d1242d228deca833f3aa7a2316902ef4730b252c11d13693f016873d4bfc05de"
+    },
+    {
+        "key": "settings.notify_recently_added_batch",
+        "forms": {
+            "one": "{count} elemento nuevo en {server}",
+            "many": "{count} elementos nuevos en {server}",
+            "other": "{count} elementos nuevos en {server}"
+        },
+        "status": "draft",
+        "source": "sha256:1e59d1b984dd7e45035762f5899624224e3e58749fcece07e37a110c4329c24c"
+    },
+    {
+        "key": "settings.notify_recently_added_more",
+        "text": "{titles} (+{extra} más)",
+        "status": "draft",
+        "source": "sha256:651be746e20a2a20915c602a3f7838d75a909f0686fd03ea84b5f6a894c02109"
+    },
+    {
+        "key": "settings.notify_high_load_title",
+        "text": "Carga alta en {server}",
+        "status": "draft",
+        "source": "sha256:f1bace750dcb971e721718b80fa8d890f2c518e9a04ffad4863da25ddadf852c"
+    },
+    {
+        "key": "settings.notify_high_load_body",
+        "text": "{streams} streams activos ({transcodes} transcodificando)",
+        "status": "draft",
+        "source": "sha256:644ab847169febbe0042a2f3eb234c4dbf8c796873bc261a227c370d75df4ab1"
+    },
+    {
+        "key": "settings.notify_task_failed_single",
+        "text": "Tarea fallida en {server}: {task}",
+        "status": "draft",
+        "source": "sha256:d4ede24a8a1af250561caac7c92258640e0dcef60e01b783296288ff5d664817"
+    },
+    {
+        "key": "settings.notify_task_failed_body_single",
+        "text": "{task} terminó con estado {status}.",
+        "status": "draft",
+        "source": "sha256:870e8f66976c25c633e14d3340a3feb37ab5164df88fe7effe4c9eab1500f129"
+    },
+    {
+        "key": "settings.notify_task_failed_batch",
+        "forms": {
+            "one": "{count} tarea programada falló en {server}",
+            "many": "{count} tareas programadas fallaron en {server}",
+            "other": "{count} tareas programadas fallaron en {server}"
+        },
+        "status": "draft",
+        "source": "sha256:dc054b2c0d3140075880b716059c5f6efdcd3ac86a68dceee0540ca6d5bab5f1"
+    },
+    {
+        "key": "settings.notify_digest_weekly_title",
+        "text": "Resumen semanal de {server} ({period})",
+        "status": "draft",
+        "source": "sha256:a4b347bea38d61a51e4605d638966da6f2339f6fb045270c621e4957241a7fd5"
+    },
+    {
+        "key": "settings.notify_digest_monthly_title",
+        "text": "Resumen mensual de {server} ({period})",
+        "status": "draft",
+        "source": "sha256:87186eefadd0ed8a1dfcab260620f870440d5d3f8428569dabcbf35f5c584528"
+    },
+    {
+        "key": "settings.notify_digest_body",
+        "text": "{plays} reproducciones · {watch} vistos · {viewers} espectadores",
+        "status": "draft",
+        "source": "sha256:79e74e2ea74103c18cf665a77abf18a1e48c97ab7327831ce99af256aa818d4e"
+    },
+    {
+        "key": "settings.notify_digest_body_top",
+        "text": "{plays} reproducciones · {watch} vistos · {viewers} espectadores · Destacado: {title}",
+        "status": "draft",
+        "source": "sha256:f7ee88264c8961d18b389a91b27fd8b36ad13792dedf4b25700a717b5b042239"
     }
 ]

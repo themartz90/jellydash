@@ -311,6 +311,7 @@ try {
                             try {
                                 if ($jellyfin->configured()) {
                                     (new Jellyfin\MovieRecoveryService(client: $cachedClient))->runBatch();
+                                    (new Notifications\ScheduledAlertRunner())->runForServer($jellyfin, client: $cachedClient);
                                 }
                             } catch (\Throwable $error) {
                                 Log::logException($error);
@@ -414,6 +415,9 @@ try {
             try {
                 if ($primary && $jellyfin->configured()) {
                     (new Jellyfin\MovieRecoveryService())->runBatch();
+                }
+                if ($jellyfin->configured()) {
+                    (new Notifications\ScheduledAlertRunner())->runForServer($jellyfin);
                 }
             } catch (\Throwable $error) {
                 Log::logException($error);
@@ -827,6 +831,25 @@ try {
             }
             break;
 
+        case 'notifications:alerts':
+            $db = Container::db();
+            $runner = new Notifications\ScheduledAlertRunner();
+            foreach (Jellyfin\JellyfinRuntime::connections($db) as $connection) {
+                if (!$connection->enabled || !$connection->configured()) {
+                    continue;
+                }
+                $counts = $runner->runForServer($connection);
+                echo sprintf(
+                    "%s: recently_added=%d high_load=%d task_failed=%d digest=%d\n",
+                    $connection->id,
+                    $counts['recently_added'],
+                    $counts['high_load'],
+                    $counts['task_failed'],
+                    $counts['digest'],
+                );
+            }
+            break;
+
         default:
             echo "MK Framework console\n\n";
             echo "Usage:\n";
@@ -835,6 +858,7 @@ try {
             echo "  php bin/console.php user:role <username> <role 1-4>\n";
             echo "  php bin/console.php user:list\n";
             echo "  php bin/console.php history:poll [--server=ID|--all-servers] (record currently-playing sessions)\n";
+            echo "  php bin/console.php notifications:alerts (check opt-in media, load, task, and digest alerts)\n";
             echo "  php bin/console.php artwork:poll [--server=ID|--all-servers] (save and refresh historical posters)\n";
             echo "  php bin/console.php artwork:expire (remove expired online poster data without network requests)\n";
             echo "  php bin/console.php history:replace-movie <old-id> <current-id> [--apply --confirm-same-movie]\n";

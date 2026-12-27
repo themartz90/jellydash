@@ -422,6 +422,29 @@ use Mk\Framework\View;
                     $reject(400, 'settings.notify_routing_invalid', 'Check the notification delays and destinations, then save again.');
                 }
             }
+            if (array_key_exists('notification_triggers_present', $_POST)) {
+                $streamsRaw = trim((string) ($_POST['notify_high_load_streams'] ?? ''));
+                $transcodesRaw = trim((string) ($_POST['notify_high_load_transcodes'] ?? ''));
+                $cooldownRaw = trim((string) ($_POST['notify_high_load_cooldown'] ?? ''));
+                $digestFreq = trim((string) ($_POST['notify_digest_frequency'] ?? ''));
+                $digestDayRaw = trim((string) ($_POST['notify_digest_day'] ?? ''));
+                $digestHourRaw = trim((string) ($_POST['notify_digest_hour'] ?? ''));
+
+                if (!ctype_digit($streamsRaw) || (int) $streamsRaw > 50
+                    || !ctype_digit($transcodesRaw) || (int) $transcodesRaw > 20
+                    || !ctype_digit($cooldownRaw) || !in_array((int) $cooldownRaw, \Mk\Framework\Notifications\NotificationPreferences::HIGH_LOAD_COOLDOWNS, true)
+                    || !in_array($digestFreq, \Mk\Framework\Notifications\NotificationPreferences::DIGEST_FREQUENCIES, true)
+                    || !ctype_digit($digestDayRaw) || (int) $digestDayRaw < 1 || (int) $digestDayRaw > 7
+                    || !ctype_digit($digestHourRaw) || (int) $digestHourRaw > 23) {
+                    $reject(400, 'settings.notify_triggers_invalid', 'Check the alert thresholds and digest schedule, then save again.');
+                }
+                $notificationRules[\Mk\Framework\Notifications\NotificationPreferences::KEY_HIGH_LOAD_STREAMS] = (string) (int) $streamsRaw;
+                $notificationRules[\Mk\Framework\Notifications\NotificationPreferences::KEY_HIGH_LOAD_TRANSCODES] = (string) (int) $transcodesRaw;
+                $notificationRules[\Mk\Framework\Notifications\NotificationPreferences::KEY_HIGH_LOAD_COOLDOWN] = (string) (int) $cooldownRaw;
+                $notificationRules[\Mk\Framework\Notifications\NotificationPreferences::KEY_DIGEST_FREQUENCY] = $digestFreq;
+                $notificationRules[\Mk\Framework\Notifications\NotificationPreferences::KEY_DIGEST_DAY] = (string) (int) $digestDayRaw;
+                $notificationRules[\Mk\Framework\Notifications\NotificationPreferences::KEY_DIGEST_HOUR] = (string) (int) $digestHourRaw;
+            }
         }
 
         if ($all || $section === 'general') {

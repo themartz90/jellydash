@@ -37,7 +37,7 @@
         </fieldset>
 
         {% if prefs.routing is defined %}
-            {% include 'settings/_notification_routing.twig' with {routing: prefs.routing} only %}
+            {% include 'settings/_notification_routing.twig' with {routing: prefs.routing, prefs: prefs} only %}
         {% endif %}
 
         <fieldset class="settings-exclusion-group notify-rules-group">

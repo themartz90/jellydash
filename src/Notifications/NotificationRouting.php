@@ -12,7 +12,17 @@ final readonly class NotificationRouting
     public const KEY = 'notify_delivery_rules';
     public const CHANNELS = ['webpush' => 'Web Push', 'telegram' => 'Telegram', 'pushover' => 'Pushover',
         'discord' => 'Discord', 'ntfy' => 'ntfy', 'gotify' => 'Gotify'];
-    public const EVENTS = ['playback', 'seerr', 'unavailable', 'recovered'];
+    public const CORE_EVENTS = ['playback', 'seerr', 'unavailable', 'recovered'];
+    public const EVENTS = [
+        'playback',
+        'seerr',
+        'unavailable',
+        'recovered',
+        'recently_added',
+        'high_load',
+        'task_failed',
+        'digest',
+    ];
     public const PLAYBACK_DELAYS = [0, 15, 30, 60, 120];
     public const AVAILABILITY_DELAYS = [60, 120, 300, 600, 900, 1800];
 
@@ -32,11 +42,14 @@ final readonly class NotificationRouting
             $stored = AppSettings::get(self::KEY, requireAvailable: true);
             if ($stored === null) {
                 $all = array_keys(self::CHANNELS);
-                return new self(0, 300, ['playback' => $all, 'seerr' => $all, 'unavailable' => [], 'recovered' => []], legacy: true);
+                $defaults = array_fill_keys(self::EVENTS, []);
+                $defaults['playback'] = $all;
+                $defaults['seerr'] = $all;
+                return new self(0, 300, $defaults, legacy: true);
             }
             $data = json_decode($stored, true, 8, JSON_THROW_ON_ERROR);
             if (is_array($data) && ($data['version'] ?? null) === 1 && is_array($data['routes'] ?? null)
-                && array_diff(self::EVENTS, array_keys($data['routes'])) === []) {
+                && array_diff(self::CORE_EVENTS, array_keys($data['routes'])) === []) {
                 return self::fromForm(['routing_complete' => '1'] + $data);
             }
         } catch (\Throwable) {
@@ -92,6 +105,11 @@ final readonly class NotificationRouting
         }
 
         return in_array($channel, $this->routes[$event] ?? [], true);
+    }
+
+    public function hasAnyRoute(string $event): bool
+    {
+        return ($this->routes[$event] ?? []) !== [];
     }
 
     /** @return array<string, mixed> */

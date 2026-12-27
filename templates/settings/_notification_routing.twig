@@ -57,5 +57,89 @@
             </div>
         {% endfor %}
     </div>
+
+    {% if prefs is defined %}
+        <input type="hidden" name="notification_triggers_present" value="1">
+        <div class="notify-trigger-options">
+            <div class="notify-trigger-group">
+                <strong class="notify-trigger-heading">{{ t('settings.notify_event_high_load') }}</strong>
+                <div class="notify-delays">
+                    <div>
+                        <label class="settings-field">
+                            <span>{{ t('settings.notify_high_load_streams') }}</span>
+                            <select name="notify_high_load_streams">
+                                {% for value in [0, 2, 3, 4, 5, 6, 8, 10, 12, 15, 20] %}
+                                    <option value="{{ value }}" {{ prefs.high_load_streams|default(5) == value ? 'selected' : '' }}>
+                                        {{ value == 0 ? t('settings.notify_threshold_off') : value }}
+                                    </option>
+                                {% endfor %}
+                            </select>
+                        </label>
+                    </div>
+                    <div>
+                        <label class="settings-field">
+                            <span>{{ t('settings.notify_high_load_transcodes') }}</span>
+                            <select name="notify_high_load_transcodes">
+                                {% for value in [0, 1, 2, 3, 4, 5, 6, 8, 10] %}
+                                    <option value="{{ value }}" {{ prefs.high_load_transcodes|default(3) == value ? 'selected' : '' }}>
+                                        {{ value == 0 ? t('settings.notify_threshold_off') : value }}
+                                    </option>
+                                {% endfor %}
+                            </select>
+                        </label>
+                    </div>
+                    <div>
+                        <label class="settings-field">
+                            <span>{{ t('settings.notify_high_load_cooldown') }}</span>
+                            <select name="notify_high_load_cooldown">
+                                {% for seconds in [900, 1800, 3600, 7200] %}
+                                    <option value="{{ seconds }}" {{ prefs.high_load_cooldown|default(1800) == seconds ? 'selected' : '' }}>
+                                        {{ t('settings.notify_minutes', {count: seconds // 60}) }}
+                                    </option>
+                                {% endfor %}
+                            </select>
+                        </label>
+                    </div>
+                </div>
+                <p class="settings-note">{{ t('settings.notify_high_load_help') }}</p>
+            </div>
+
+            <div class="notify-trigger-group">
+                <strong class="notify-trigger-heading">{{ t('settings.notify_event_digest') }}</strong>
+                <div class="notify-delays">
+                    <div>
+                        <label class="settings-field">
+                            <span>{{ t('settings.notify_digest_frequency') }}</span>
+                            <select name="notify_digest_frequency">
+                                <option value="weekly" {{ prefs.digest_frequency|default('weekly') == 'weekly' ? 'selected' : '' }}>{{ t('settings.notify_digest_weekly') }}</option>
+                                <option value="monthly" {{ prefs.digest_frequency|default('weekly') == 'monthly' ? 'selected' : '' }}>{{ t('settings.notify_digest_monthly') }}</option>
+                            </select>
+                        </label>
+                    </div>
+                    <div>
+                        <label class="settings-field">
+                            <span>{{ t('settings.notify_digest_day') }}</span>
+                            <select name="notify_digest_day">
+                                {% for day in 1..7 %}
+                                    <option value="{{ day }}" {{ prefs.digest_day|default(1) == day ? 'selected' : '' }}>{{ t('settings.notify_weekday_' ~ day) }}</option>
+                                {% endfor %}
+                            </select>
+                        </label>
+                    </div>
+                    <div>
+                        <label class="settings-field">
+                            <span>{{ t('settings.notify_digest_hour') }}</span>
+                            <select name="notify_digest_hour">
+                                {% for hour in 0..23 %}
+                                    <option value="{{ hour }}" {{ prefs.digest_hour|default(9) == hour ? 'selected' : '' }}>{{ '%02d:00'|format(hour) }}</option>
+                                {% endfor %}
+                            </select>
+                        </label>
+                    </div>
+                </div>
+                <p class="settings-note">{{ t('settings.notify_digest_help', {timezone: prefs.timezone}) }}</p>
+            </div>
+        </div>
+    {% endif %}
     <input type="hidden" name="routing_complete" value="1">
 </fieldset>
