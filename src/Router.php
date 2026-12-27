@@ -56,7 +56,7 @@ final class Router
         // screen requires a session. Off by default: LAN-only deployments can
         // stay frictionless; anything internet-facing should turn it on.
         if (
-            Config::bool('AUTH_ENABLED', false)
+            AuthMode::isEnabled()
             && $key !== LOGIN_PAGE
             && !(new Authorization())->isUserLoggedIn()
         ) {

@@ -45,7 +45,7 @@
             if (!response.ok || !data.ok) throw new Error(typeof data.error === 'string' ? data.error : status.dataset.error);
             if (action !== 'test') update(data.connection);
             status.textContent = action === 'test' ? status.dataset.testOk : action === 'restore' ? status.dataset.restored : status.dataset.saved;
-            if (action === 'save' && root.dataset.onboarding === 'true') window.location.assign('/now-playing');
+            if (action === 'save' && root.dataset.onboarding === 'true') window.location.assign(root.dataset.nextUrl || '/now-playing');
         } catch (error) {
             status.classList.add('is-error');
             status.textContent = error instanceof TypeError || error instanceof SyntaxError ? status.dataset.error : (error.message || status.dataset.error);

@@ -20,7 +20,7 @@ final class JellyfinConnectionWeb
     public static function beforeWrite(Authorization $authorization, int $actor): \Closure
     {
         return static function () use ($authorization, $actor): void {
-            if (!Config::bool('AUTH_ENABLED', false)) {
+            if (!AuthMode::isEnabled()) {
                 return;
             }
             $user = $authorization->verifiedUserForWrite();

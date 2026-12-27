@@ -25,34 +25,61 @@
     <p class="login-hint">{{ t('login.heading') }}</p>
 
     {% if no_users %}
-        <div class="login-notice" role="alert">
-            {{ t('login.no_users') }}
+        <div class="login-notice" role="status">
+            {{ t('login.claim_intro') }}
         </div>
-    {% elseif error_msg %}
-        <div class="login-error" role="alert">{{ error_msg == 'Invalid username or password.' ? t('login.invalid_credentials') : error_msg }}</div>
-    {% endif %}
+        {% if error_msg %}
+            <div class="login-error" role="alert">{{ error_msg == 'Invalid username or password.' ? t('login.invalid_credentials') : error_msg }}</div>
+        {% endif %}
+        <form action="?auth=claim-owner" method="post">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+            {% if seerr_request is not null %}<input type="hidden" name="seerr_request" value="{{ seerr_request }}">{% endif %}
+            {% if playback_server|default('') %}<input type="hidden" name="playback_server" value="{{ playback_server }}">{% endif %}
+            <label class="settings-field">
+                <span>{{ t('login.username') }}</span>
+                <input type="text" name="username" minlength="2" maxlength="50" autocomplete="username" autofocus required>
+            </label>
+            <label class="settings-field">
+                <span>{{ t('settings.account_display_name') }}</span>
+                <input type="text" name="display_name" maxlength="80" autocomplete="name" placeholder="{{ t('settings.account_display_name_optional') }}">
+            </label>
+            <label class="settings-field">
+                <span>{{ t('login.password') }}</span>
+                <input type="password" name="pwd" minlength="8" maxlength="256" autocomplete="new-password" required>
+            </label>
+            <label class="settings-field">
+                <span>{{ t('settings.account_confirm_password') }}</span>
+                <input type="password" name="pwd_confirm" minlength="8" maxlength="256" autocomplete="new-password" required>
+            </label>
+            <button type="submit" class="settings-save-btn login-submit">{{ t('login.claim_submit') }}</button>
+        </form>
+    {% else %}
+        {% if error_msg %}
+            <div class="login-error" role="alert">{{ error_msg == 'Invalid username or password.' ? t('login.invalid_credentials') : error_msg }}</div>
+        {% endif %}
 
-    <form action="?auth=login" method="post">
-        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
-        {% if seerr_request is not null %}<input type="hidden" name="seerr_request" value="{{ seerr_request }}">{% endif %}
-        {% if playback_server|default('') %}<input type="hidden" name="playback_server" value="{{ playback_server }}">{% endif %}
-        <label class="settings-field">
-            <span>{{ t('login.username') }}</span>
-            <input type="text" name="username" autocomplete="username" autofocus required>
-        </label>
-        <label class="settings-field">
-            <span>{{ t('login.password') }}</span>
-            <input type="password" name="pwd" autocomplete="current-password" required>
-        </label>
-        <label class="login-remember">
-            <input type="checkbox" name="remember_me" value="1">
-            <span>
-                <strong>{{ t('login.remember') }}</strong>
-                <small>{{ t('login.remember_help') }}</small>
-            </span>
-        </label>
-        <button type="submit" class="settings-save-btn login-submit">{{ t('login.submit') }}</button>
-    </form>
+        <form action="?auth=login" method="post">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+            {% if seerr_request is not null %}<input type="hidden" name="seerr_request" value="{{ seerr_request }}">{% endif %}
+            {% if playback_server|default('') %}<input type="hidden" name="playback_server" value="{{ playback_server }}">{% endif %}
+            <label class="settings-field">
+                <span>{{ t('login.username') }}</span>
+                <input type="text" name="username" autocomplete="username" autofocus required>
+            </label>
+            <label class="settings-field">
+                <span>{{ t('login.password') }}</span>
+                <input type="password" name="pwd" autocomplete="current-password" required>
+            </label>
+            <label class="login-remember">
+                <input type="checkbox" name="remember_me" value="1">
+                <span>
+                    <strong>{{ t('login.remember') }}</strong>
+                    <small>{{ t('login.remember_help') }}</small>
+                </span>
+            </label>
+            <button type="submit" class="settings-save-btn login-submit">{{ t('login.submit') }}</button>
+        </form>
+    {% endif %}
     {% include '_language_picker.twig' with {language_return_page: 'login'} %}
 </main>
 {% include "_seerr_notification.twig" %}

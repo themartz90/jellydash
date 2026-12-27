@@ -14,8 +14,58 @@
 <body class="login-body">
 <main class="login-card jellyfin-setup">
     <div class="login-brand"><span class="brand-mark" aria-hidden="true"><img src="/assets/img/jellydash_logo.svg" alt=""></span><strong>Jellydash</strong></div>
-    {% include 'jellyfin/_connection_form.twig' with {connection_onboarding: true} %}
+    {% set active_step = setup_step|default('jellyfin') %}
+    {% if setup_show_steps|default(false) or active_step == 'access' %}
+        <ol class="onboarding-steps" aria-label="{{ t('settings.onboarding_steps') }}">
+            <li class="{{ active_step == 'jellyfin' ? 'is-active' : 'is-done' }}"><span>1</span>{{ t('settings.onboarding_step_jellyfin') }}</li>
+            <li class="{{ active_step == 'access' ? 'is-active' : '' }}"><span>2</span>{{ t('settings.onboarding_step_access') }}</li>
+        </ol>
+    {% endif %}
+    {% if active_step == 'access' %}
+        <header class="jellyfin-connection-heading">
+            <h1>{{ t('settings.onboarding_access_title') }}</h1>
+            <p>{{ t('settings.onboarding_access_intro') }}</p>
+        </header>
+        <div class="onboarding-access-options">
+            <section class="onboarding-access-card">
+                <h2>{{ t('settings.onboarding_open_title') }}</h2>
+                <p>{{ t('settings.onboarding_open_help') }}</p>
+                <a class="settings-secondary-btn onboarding-open-link" href="/now-playing">{{ t('settings.onboarding_open_continue') }}</a>
+            </section>
+            <section class="onboarding-access-card is-primary">
+                <h2>{{ t('settings.onboarding_login_title') }}</h2>
+                <p>{{ t('settings.onboarding_login_help') }}</p>
+                {% if setup_error|default('') %}
+                    <div class="login-error" role="alert">{{ setup_error }}</div>
+                {% endif %}
+                <form action="?req=onboarding-owner" method="post" class="onboarding-owner-form">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                    <label class="settings-field">
+                        <span>{{ t('login.username') }}</span>
+                        <input type="text" name="username" value="{{ setup_username|default('') }}" minlength="2" maxlength="50" autocomplete="username" required>
+                    </label>
+                    <label class="settings-field">
+                        <span>{{ t('settings.account_display_name') }}</span>
+                        <input type="text" name="display_name" value="{{ setup_name|default('') }}" maxlength="80" autocomplete="name" placeholder="{{ t('settings.account_display_name_optional') }}">
+                    </label>
+                    <label class="settings-field">
+                        <span>{{ t('login.password') }}</span>
+                        <input type="password" name="pwd" minlength="8" maxlength="256" autocomplete="new-password" required>
+                    </label>
+                    <label class="settings-field">
+                        <span>{{ t('settings.account_confirm_password') }}</span>
+                        <input type="password" name="pwd_confirm" minlength="8" maxlength="256" autocomplete="new-password" required>
+                    </label>
+                    <button type="submit" class="settings-save-btn">{{ t('settings.onboarding_create_owner') }}</button>
+                </form>
+            </section>
+        </div>
+    {% else %}
+        {% include 'jellyfin/_connection_form.twig' with {connection_onboarding: true} %}
+    {% endif %}
 </main>
+{% if setup_step|default('jellyfin') != 'access' %}
 <script src="/assets/js/jellyfin-connection.js?v={{ asset_revision }}"></script>
+{% endif %}
 </body>
 </html>

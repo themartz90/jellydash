@@ -2,6 +2,9 @@
 {% if can_manage_global or ui_language_choice_available %}
     {% set nav_sections = nav_sections|merge([{id: 'general', label: t('settings.general'), icon: 'general'}]) %}
 {% endif %}
+{% if can_manage_accounts|default(false) or can_change_own_password|default(false) %}
+    {% set nav_sections = nav_sections|merge([{id: 'accounts', label: t('settings.section_accounts'), icon: 'accounts'}]) %}
+{% endif %}
 {% if can_manage_global %}
     {% set nav_sections = nav_sections|merge([
         {id: 'connections', label: t('settings.section_connections'), icon: 'connections'},
@@ -23,6 +26,8 @@
 {% macro section_icon(icon) %}
     {% if icon == 'general' %}
         <svg viewBox="0 0 24 24" focusable="false"><path d="M4 6h16M4 12h16M4 18h16M8 6a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0 -3 0M14 12a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0 -3 0M9 18a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0 -3 0"></path></svg>
+    {% elseif icon == 'accounts' %}
+        <svg viewBox="0 0 24 24" focusable="false"><path d="M9 7m-4 0a4 4 0 1 0 8 0a4 4 0 1 0 -8 0"></path><path d="M3 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path><path d="M21 21v-2a4 4 0 0 0 -3 -3.85"></path></svg>
     {% elseif icon == 'connections' %}
         <svg viewBox="0 0 24 24" focusable="false"><path d="M9.785 6l8.215 8.215l-2.054 2.054a5.81 5.81 0 1 1 -8.215 -8.215l2.054 -2.054zM4 20l3.5 -3.5M15 4l-3.5 3.5M20 9l-3.5 3.5"></path></svg>
     {% elseif icon == 'notifications' %}

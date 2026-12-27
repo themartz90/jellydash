@@ -398,7 +398,9 @@ One installation stores up to 100 browser notification devices by default, with 
 
 ## Optional login
 
-Set this in `.env`:
+Login is off by default for trusted home networks. During first-run setup after connecting Jellyfin, you can keep Jellydash open or create your first owner account and turn login on right in the browser. You can also turn login on later and add accounts, change roles, reset passwords or sign out remembered browsers under **Settings > Accounts**. Every signed-in user can change their own password there.
+
+If you prefer environment setup (or want to lock login on so it cannot be turned off from the browser), set this in `.env`:
 
 ```bash
 AUTH_ENABLED=true
@@ -406,7 +408,7 @@ AUTH_ADMIN_USER=admin
 AUTH_ADMIN_PASSWORD=pick-a-strong-one
 ```
 
-The password needs at least 8 characters. The admin user is created automatically on the next start. More users can be added with `docker compose exec app php bin/console.php user:add`.
+The password needs at least 8 characters. If you set `AUTH_ENABLED=true` without the admin variables on a fresh database, the sign-in screen lets you create the first owner account once. You can also keep using `docker compose exec app php bin/console.php user:add` and `user:role`.
 
 Owners and administrators manage global Settings, imports, History repair, CSV exports and server-wide notification tests. They can also see details of past interruptions in History collection. Regular users can read the dashboard and manage their own browser notification devices. Guests have read-only access.
 

@@ -52,5 +52,17 @@
         "status": "draft",
         "text": "Nom d’utilisateur ou mot de passe incorrect.",
         "source": "sha256:ab68a4f31ab45561585ad1af2e802149dc9ec476e90c43d1a301f974a9dc9c1f"
+    },
+    {
+        "key": "login.claim_intro",
+        "status": "draft",
+        "text": "Aucun compte n’existe encore. Créez votre compte propriétaire pour terminer la configuration de Jellydash.",
+        "source": "sha256:099482214f124790716a4455e8c106ba9d9f2c69ca4d24d0895a02a5a932ecd9"
+    },
+    {
+        "key": "login.claim_submit",
+        "status": "draft",
+        "text": "Créer le compte propriétaire",
+        "source": "sha256:5afe113c4b88430bfd91adca11157ac8c11d692666620b3d499972976dc17d10"
     }
 ]

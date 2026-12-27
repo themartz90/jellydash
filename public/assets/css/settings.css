@@ -1474,3 +1474,189 @@
         min-height: 44px;
     }
 }
+
+.account-feedback-error {
+    margin-bottom: 14px;
+    padding: 12px 15px;
+    color: #ffd5dc;
+    font-size: 13px;
+    font-weight: 600;
+    border: 1px solid rgba(244, 63, 94, .42);
+    border-radius: 12px;
+    background: rgba(244, 63, 94, .12);
+}
+
+.account-list {
+    display: grid;
+    gap: 10px;
+    margin-top: 12px;
+}
+
+.account-row {
+    display: grid;
+    gap: 12px;
+    padding: 14px;
+    border: 1px solid rgba(255, 255, 255, .08);
+    border-radius: 12px;
+    background: rgba(255, 255, 255, .02);
+}
+
+.account-row-main {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.account-row-identity {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+}
+
+.account-row-identity strong {
+    color: var(--color-text);
+    font-size: 14px;
+}
+
+.account-username {
+    color: var(--color-low);
+    font-size: 13px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.account-meta {
+    color: var(--color-low);
+    font-size: 12px;
+}
+
+.account-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    border: 1px solid rgba(255, 255, 255, .14);
+    color: var(--color-muted);
+    background: rgba(255, 255, 255, .05);
+}
+
+.account-badge.is-role-owner {
+    color: #d7cbff;
+    border-color: rgba(146, 116, 237, .45);
+    background: rgba(124, 92, 255, .18);
+}
+
+.account-badge.is-role-admin {
+    color: #9dd1ff;
+    border-color: rgba(83, 158, 255, .4);
+    background: rgba(83, 158, 255, .14);
+}
+
+.account-badge.is-self {
+    color: #82e5c1;
+    border-color: rgba(52, 216, 166, .35);
+    background: rgba(52, 216, 166, .12);
+}
+
+.account-row-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+
+.account-role-form {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+
+.account-role-form select {
+    min-height: 36px;
+    padding: 0 10px;
+    color: var(--color-text);
+    font: inherit;
+    font-size: 13px;
+    border: 1px solid rgba(255, 255, 255, .14);
+    border-radius: 9px;
+    background: rgba(13, 11, 24, .78);
+}
+
+.account-row-disclosures {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 18px;
+}
+
+.account-disclosure {
+    margin-top: 8px;
+    min-width: 0;
+    width: 100%;
+}
+
+.account-row-disclosures .account-disclosure {
+    margin-top: 0;
+    width: auto;
+    flex: 1 1 220px;
+}
+
+.account-disclosure summary {
+    cursor: pointer;
+    color: var(--color-purple-soft);
+    font-size: 13px;
+    font-weight: 600;
+    list-style-position: inside;
+    padding: 4px 0;
+}
+
+.account-disclosure.is-danger summary {
+    color: #ff9faf;
+}
+
+.account-inline-form {
+    display: grid;
+    gap: 12px;
+    margin-top: 10px;
+}
+
+.account-form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 12px;
+}
+
+.account-form-grid select {
+    width: 100%;
+    min-height: 40px;
+    padding: 0 10px;
+    color: var(--color-text);
+    font: inherit;
+    font-size: 14px;
+    border: 1px solid rgba(255, 255, 255, .14);
+    border-radius: 10px;
+    background: rgba(13, 11, 24, .78);
+}
+
+.account-danger-btn {
+    color: #ffd1d7;
+    border-color: rgba(244, 63, 94, .45);
+    background: rgba(244, 63, 94, .16);
+    justify-self: start;
+}
+
+.account-danger-btn:hover {
+    border-color: rgba(244, 63, 94, .7);
+    background: rgba(244, 63, 94, .28);
+}
+
+.account-add-disclosure {
+    margin-top: 16px;
+    padding-top: 12px;
+    border-top: 1px solid rgba(255, 255, 255, .07);
+}

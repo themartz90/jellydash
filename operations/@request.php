@@ -2,7 +2,10 @@
 
 declare(strict_types=1);
 
+use Mk\Framework\AccountException;
+use Mk\Framework\AccountService;
 use Mk\Framework\AppSettings;
+use Mk\Framework\AuthMode;
 use Mk\Framework\Authorization;
 use Mk\Framework\Config;
 use Mk\Framework\Container;
@@ -82,6 +85,216 @@ use Mk\Framework\View;
         exit;
     }
 
+    // FIRST OWNER CLAIM ON LOGIN (when login is enabled with zero accounts) ------------------------------------------
+    if ($requests->authIs('claim-owner') && $isPost) {
+        Csrf::check($translator);
+        $accounts = new AccountService();
+        if (!AuthMode::isEnabled() || $accounts->hasAnyUsers()) {
+            Pager::login(RequestLink::id($_POST['seerr_request'] ?? null), Pager::playbackServerId($_POST['playback_server'] ?? null));
+        }
+
+        $username = (string) ($_POST['username'] ?? '');
+        $displayName = (string) ($_POST['display_name'] ?? '');
+        $password = (string) ($_POST['pwd'] ?? '');
+        $confirm = (string) ($_POST['pwd_confirm'] ?? '');
+        $requestId = RequestLink::id($_POST['seerr_request'] ?? null);
+        $serverId = Pager::playbackServerId($_POST['playback_server'] ?? null);
+
+        if ($password !== $confirm) {
+            (new LoginController(new View($translator)))
+                ->withError($translator->text('settings.account_error_password_mismatch'))
+                ->handle();
+            exit;
+        }
+
+        try {
+            $owner = $accounts->claimFirstOwner($username, $password, $displayName, enableAuth: true);
+            (new Authorization())->signInUserRecord($owner);
+            \Mk\Framework\Log::logInfoMessage('First owner account created from login screen.', AccountService::class);
+            Pager::afterLogin($requestId, $serverId);
+        } catch (AccountException $error) {
+            (new LoginController(new View($translator)))
+                ->withError($translator->textOr('settings.account_error_' . $error->reason, 'Could not create the owner account.'))
+                ->handle();
+            exit;
+        }
+    }
+
+    // ONBOARDING OWNER CREATION (Step 2 of /setup) --------------------------------------------------------------------
+    if ($requests->requestIs('onboarding-owner') && $isPost) {
+        Csrf::check($translator);
+        $accounts = new AccountService();
+        if (AuthMode::isEnabled() || $accounts->hasAnyUsers()) {
+            header('Location: /now-playing', true, 303);
+            exit;
+        }
+
+        $username = (string) ($_POST['username'] ?? '');
+        $displayName = (string) ($_POST['display_name'] ?? '');
+        $password = (string) ($_POST['pwd'] ?? '');
+        $confirm = (string) ($_POST['pwd_confirm'] ?? '');
+
+        $renderSetupError = static function (string $message) use ($translator, $username, $displayName): never {
+            (new View($translator))->render('jellyfin/setup', [
+                'jellyfin_connection' => JellyfinConnectionWeb::present(JellyfinConnectionWeb::service()->resolve()),
+                'setup_step' => 'access',
+                'setup_show_steps' => true,
+                'setup_next_url' => '/now-playing',
+                'setup_error' => $message,
+                'setup_username' => $username,
+                'setup_name' => $displayName,
+            ]);
+            exit;
+        };
+
+        if ($password !== $confirm) {
+            $renderSetupError($translator->text('settings.account_error_password_mismatch'));
+        }
+
+        try {
+            $owner = $accounts->claimFirstOwner($username, $password, $displayName, enableAuth: true);
+            (new Authorization())->signInUserRecord($owner);
+            \Mk\Framework\Log::logInfoMessage('First owner account created during onboarding.', AccountService::class);
+            header('Location: /now-playing', true, 303);
+            exit;
+        } catch (AccountException $error) {
+            $renderSetupError($translator->textOr('settings.account_error_' . $error->reason, 'Could not create the owner account.'));
+        }
+    }
+
+    // BROWSER ACCOUNT MANAGEMENT --------------------------------------------------------------------------------------
+    if ($requests->requestIs('accounts') && $isPost) {
+        Csrf::check($translator);
+        $auth = new Authorization();
+        $accounts = new AccountService();
+        $action = Main::capturePostString('account_action') ?? '';
+        $redirectBase = '/settings?section=accounts';
+        $authEnabled = AuthMode::isEnabled();
+        $actor = $authEnabled ? $auth->verifiedUserForWrite() : null;
+
+        if ($action === 'change_own_password') {
+            if (!$authEnabled || $actor === null) {
+                $reject(403, 'shell.forbidden', 'Forbidden');
+            }
+            $current = (string) ($_POST['current_password'] ?? '');
+            $newPassword = (string) ($_POST['pwd'] ?? '');
+            $confirm = (string) ($_POST['pwd_confirm'] ?? '');
+            if ($newPassword !== $confirm) {
+                header('Location: ' . $redirectBase . '&account_error=password_mismatch#settings-password', true, 303);
+                exit;
+            }
+            try {
+                $generation = $accounts->changeOwnPassword($actor['id'], $current, $newPassword);
+                $auth->syncOwnAuthGeneration($generation);
+                header('Location: ' . $redirectBase . '&account_notice=password_changed#settings-password', true, 303);
+                exit;
+            } catch (AccountException $error) {
+                header('Location: ' . $redirectBase . '&account_error=' . rawurlencode($error->reason) . '#settings-password', true, 303);
+                exit;
+            }
+        }
+
+        if (!$auth->isOwner()) {
+            $reject(403, 'shell.forbidden', 'Forbidden');
+        }
+
+        try {
+            switch ($action) {
+                case 'claim_owner':
+                    $password = (string) ($_POST['pwd'] ?? '');
+                    $confirm = (string) ($_POST['pwd_confirm'] ?? '');
+                    if ($password !== $confirm) {
+                        header('Location: ' . $redirectBase . '&account_error=password_mismatch#settings-accounts', true, 303);
+                        exit;
+                    }
+                    $owner = $accounts->claimFirstOwner(
+                        (string) ($_POST['username'] ?? ''),
+                        $password,
+                        (string) ($_POST['display_name'] ?? ''),
+                        enableAuth: true,
+                    );
+                    $auth->signInUserRecord($owner);
+                    header('Location: ' . $redirectBase . '&account_notice=login_enabled#settings-accounts', true, 303);
+                    exit;
+
+                case 'enable_login':
+                    $accounts->setLoginEnabled(true);
+                    header('Location: /login', true, 303);
+                    exit;
+
+                case 'disable_login':
+                    $accounts->setLoginEnabled(false, $actor['id'] ?? null, (string) ($_POST['current_password'] ?? ''));
+                    $auth->userLogout();
+                    header('Location: ' . $redirectBase . '&account_notice=login_disabled#settings-accounts', true, 303);
+                    exit;
+
+                case 'create_account':
+                    $password = (string) ($_POST['pwd'] ?? '');
+                    $confirm = (string) ($_POST['pwd_confirm'] ?? '');
+                    if ($password !== $confirm) {
+                        header('Location: ' . $redirectBase . '&account_error=password_mismatch#settings-accounts-list', true, 303);
+                        exit;
+                    }
+                    $role = (int) ($_POST['role'] ?? Authorization::ROLE_USER);
+                    $accounts->createAccount(
+                        (string) ($_POST['username'] ?? ''),
+                        $password,
+                        (string) ($_POST['display_name'] ?? ''),
+                        $role,
+                    );
+                    header('Location: ' . $redirectBase . '&account_notice=created#settings-accounts-list', true, 303);
+                    exit;
+
+                case 'update_role':
+                    $targetId = (int) ($_POST['user_id'] ?? 0);
+                    $role = (int) ($_POST['role'] ?? 0);
+                    $generation = $accounts->updateRole($targetId, $role, $actor['id'] ?? null);
+                    if ($actor !== null && $targetId === $actor['id']) {
+                        $auth->syncOwnAuthGeneration($generation);
+                    }
+                    header('Location: ' . $redirectBase . '&account_notice=role_updated#settings-accounts-list', true, 303);
+                    exit;
+
+                case 'reset_password':
+                    $targetId = (int) ($_POST['user_id'] ?? 0);
+                    $password = (string) ($_POST['pwd'] ?? '');
+                    $confirm = (string) ($_POST['pwd_confirm'] ?? '');
+                    if ($password !== $confirm) {
+                        header('Location: ' . $redirectBase . '&account_error=password_mismatch#settings-accounts-list', true, 303);
+                        exit;
+                    }
+                    $generation = $accounts->resetPassword($targetId, $password);
+                    if ($actor !== null && $targetId === $actor['id']) {
+                        $auth->syncOwnAuthGeneration($generation);
+                    }
+                    header('Location: ' . $redirectBase . '&account_notice=password_reset#settings-accounts-list', true, 303);
+                    exit;
+
+                case 'revoke_sessions':
+                    $targetId = (int) ($_POST['user_id'] ?? 0);
+                    $generation = $accounts->revokeSessions($targetId);
+                    if ($actor !== null && $targetId === $actor['id']) {
+                        $auth->syncOwnAuthGeneration($generation);
+                    }
+                    header('Location: ' . $redirectBase . '&account_notice=sessions_revoked#settings-accounts-list', true, 303);
+                    exit;
+
+                case 'delete_account':
+                    $targetId = (int) ($_POST['user_id'] ?? 0);
+                    $accounts->deleteAccount($targetId, $actor['id'] ?? null);
+                    header('Location: ' . $redirectBase . '&account_notice=deleted#settings-accounts-list', true, 303);
+                    exit;
+
+                default:
+                    header('Location: ' . $redirectBase . '&account_error=invalid_request', true, 303);
+                    exit;
+            }
+        } catch (AccountException $error) {
+            header('Location: ' . $redirectBase . '&account_error=' . rawurlencode($error->reason), true, 303);
+            exit;
+        }
+    }
+
     // SETTINGS --------------------------------------------------------------------------------------------------------
     if ($requests->requestIs('server-exclusions') && $isPost) {
         Csrf::check($translator);
@@ -123,7 +336,7 @@ use Mk\Framework\View;
 
         $seerrManagement = null;
         $seerrFileRemoval = null;
-        $authEnabled = Config::bool('AUTH_ENABLED', false);
+        $authEnabled = AuthMode::isEnabled();
         $sessionControls = null;
         if (($all || $section === 'general') && array_key_exists('session_controls_mode', $_POST)) {
             $auth = new Authorization();
@@ -302,7 +515,7 @@ use Mk\Framework\View;
         if (!$auth_class->can(Authorization::CAPABILITY_MANAGE_OWN_PUSH)) {
             $reject(403, 'shell.forbidden', 'Forbidden');
         }
-        $authEnabled = \Mk\Framework\Config::bool('AUTH_ENABLED', false);
+        $authEnabled = \Mk\Framework\AuthMode::isEnabled();
         $verifiedUser = $authEnabled ? $auth_class->verifiedUser() : null;
         $userId = $verifiedUser !== null ? $verifiedUser['id'] : null;
         $canManageAll = $auth_class->can(Authorization::CAPABILITY_MANAGE_ALL_PUSH);

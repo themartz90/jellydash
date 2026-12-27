@@ -1,0 +1,276 @@
+{% set notice_map = {
+    'login_enabled': 'settings.account_notice_login_enabled',
+    'login_disabled': 'settings.account_notice_login_disabled',
+    'created': 'settings.account_notice_created',
+    'role_updated': 'settings.account_notice_role_updated',
+    'password_reset': 'settings.account_notice_password_reset',
+    'password_changed': 'settings.account_notice_password_changed',
+    'sessions_revoked': 'settings.account_notice_sessions_revoked',
+    'deleted': 'settings.account_notice_deleted',
+} %}
+{% set error_map = {
+    'invalid_username': 'settings.account_error_invalid_username',
+    'invalid_name': 'settings.account_error_invalid_name',
+    'invalid_password': 'settings.account_error_invalid_password',
+    'password_mismatch': 'settings.account_error_password_mismatch',
+    'invalid_role': 'settings.account_error_invalid_role',
+    'duplicate_username': 'settings.account_error_duplicate_username',
+    'already_claimed': 'settings.account_error_already_claimed',
+    'wrong_password': 'settings.account_error_wrong_password',
+    'last_owner': 'settings.account_error_last_owner',
+    'cannot_demote_self': 'settings.account_error_cannot_demote_self',
+    'cannot_delete_self': 'settings.account_error_cannot_delete_self',
+    'owner_required': 'settings.account_error_owner_required',
+    'env_locked': 'settings.account_error_env_locked',
+    'not_found': 'settings.account_error_not_found',
+    'forbidden': 'shell.forbidden',
+    'invalid_request': 'settings.jellyfin_api_request',
+} %}
+
+{% if account_notice|default('') and notice_map[account_notice] is defined %}
+    <div class="settings-saved" role="status">{{ t(notice_map[account_notice]) }}</div>
+{% endif %}
+{% if account_error|default('') and error_map[account_error] is defined %}
+    <div class="settings-error account-feedback-error" role="alert">{{ t(error_map[account_error]) }}</div>
+{% endif %}
+
+{% if can_manage_accounts|default(false) %}
+    <section class="settings-card" id="settings-accounts" aria-labelledby="settings-accounts-title">
+        <header class="settings-card-head jellyfin-card-head">
+            <span class="settings-card-mark" aria-hidden="true">
+                <svg viewBox="0 0 24 24" focusable="false"><path d="M12 3a12 12 0 0 0 8.5 3a12 12 0 0 1 -8.5 15a12 12 0 0 1 -8.5 -15a12 12 0 0 0 8.5 -3"></path><path d="M9 12l2 2l4 -4"></path></svg>
+            </span>
+            <span class="settings-card-copy">
+                <strong id="settings-accounts-title">{{ t('settings.accounts_login_title') }}</strong>
+                <span>{{ t('settings.accounts_login_intro') }}</span>
+            </span>
+            <span class="jellyfin-source-pill {{ auth_enabled_effective|default(false) ? 'is-database' : 'is-unconfigured' }}">
+                {{ t(auth_enabled_effective|default(false) ? 'settings.accounts_status_on' : 'settings.accounts_status_off') }}
+            </span>
+        </header>
+
+        {% if auth_env_enforced|default(false) %}
+            <p class="settings-note">{{ t('settings.accounts_env_locked_help') }}</p>
+        {% elseif auth_enabled_effective|default(false) %}
+            <p class="settings-note">{{ t('settings.accounts_browser_on_help') }}</p>
+            <details class="account-disclosure">
+                <summary>{{ t('settings.accounts_disable_login') }}</summary>
+                <form action="?req=accounts" method="post" class="account-inline-form">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                    <input type="hidden" name="account_action" value="disable_login">
+                    <p class="settings-note">{{ t('settings.accounts_disable_login_warning') }}</p>
+                    <label class="settings-field">
+                        <span>{{ t('settings.account_current_password') }}</span>
+                        <input type="password" name="current_password" autocomplete="current-password" required>
+                    </label>
+                    <button type="submit" class="settings-secondary-btn account-danger-btn">{{ t('settings.accounts_disable_login_confirm') }}</button>
+                </form>
+            </details>
+        {% elseif accounts_has_owner|default(false) %}
+            <p class="settings-note">{{ t('settings.accounts_enable_existing_help') }}</p>
+            <form action="?req=accounts" method="post" class="settings-card-actions">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                <input type="hidden" name="account_action" value="enable_login">
+                <button type="submit" class="settings-save-btn">{{ t('settings.accounts_enable_login') }}</button>
+            </form>
+        {% else %}
+            <p class="settings-note">{{ t('settings.accounts_enable_first_help') }}</p>
+            <form action="?req=accounts" method="post" class="account-inline-form">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                <input type="hidden" name="account_action" value="claim_owner">
+                <div class="account-form-grid">
+                    <label class="settings-field">
+                        <span>{{ t('login.username') }}</span>
+                        <input type="text" name="username" minlength="2" maxlength="50" autocomplete="username" required>
+                    </label>
+                    <label class="settings-field">
+                        <span>{{ t('settings.account_display_name') }}</span>
+                        <input type="text" name="display_name" maxlength="80" autocomplete="name" placeholder="{{ t('settings.account_display_name_optional') }}">
+                    </label>
+                    <label class="settings-field">
+                        <span>{{ t('login.password') }}</span>
+                        <input type="password" name="pwd" minlength="8" maxlength="256" autocomplete="new-password" required>
+                    </label>
+                    <label class="settings-field">
+                        <span>{{ t('settings.account_confirm_password') }}</span>
+                        <input type="password" name="pwd_confirm" minlength="8" maxlength="256" autocomplete="new-password" required>
+                    </label>
+                </div>
+                <div class="settings-card-actions">
+                    <button type="submit" class="settings-save-btn">{{ t('settings.onboarding_create_owner') }}</button>
+                </div>
+            </form>
+        {% endif %}
+    </section>
+
+    <section class="settings-card" id="settings-accounts-list" aria-labelledby="settings-accounts-list-title">
+        <header class="settings-card-head">
+            <span class="settings-card-mark" aria-hidden="true">
+                <svg viewBox="0 0 24 24" focusable="false"><path d="M9 7m-4 0a4 4 0 1 0 8 0a4 4 0 1 0 -8 0"></path><path d="M3 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path><path d="M21 21v-2a4 4 0 0 0 -3 -3.85"></path></svg>
+            </span>
+            <span class="settings-card-copy">
+                <strong id="settings-accounts-list-title">{{ t('settings.accounts_users_title') }}</strong>
+                <span>{{ t('settings.accounts_users_intro') }}</span>
+            </span>
+        </header>
+
+        {% set owner_count = 0 %}
+        {% for account in accounts_list|default([]) %}
+            {% if account.role == 1 %}{% set owner_count = owner_count + 1 %}{% endif %}
+        {% endfor %}
+
+        {% if accounts_list|default([]) is not empty %}
+            <div class="account-list">
+                {% for account in accounts_list %}
+                    {% set is_self = current_account is defined and current_account is not null and current_account.id == account.id %}
+                    {% set is_last_owner = account.role == 1 and owner_count <= 1 %}
+                    {% set role_key = account.role == 1 ? 'owner' : (account.role == 2 ? 'admin' : (account.role == 3 ? 'user' : 'guest')) %}
+                    <article class="account-row">
+                        <div class="account-row-main">
+                            <div class="account-row-identity">
+                                <strong>{{ account.name }}</strong>
+                                <span class="account-username">@{{ account.username }}</span>
+                                {% if is_self %}<span class="account-badge is-self">{{ t('settings.account_you') }}</span>{% endif %}
+                                <span class="account-badge is-role-{{ role_key }}">{{ t('settings.account_role_' ~ role_key) }}</span>
+                            </div>
+                            <small class="account-meta">{{ t('settings.account_remembered_count', {count: account.remembered_devices}) }}</small>
+                        </div>
+
+                        <div class="account-row-controls">
+                            {% if not (is_self and account.role == 1) and not is_last_owner %}
+                                <form action="?req=accounts" method="post" class="account-role-form">
+                                    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                                    <input type="hidden" name="account_action" value="update_role">
+                                    <input type="hidden" name="user_id" value="{{ account.id }}">
+                                    <select name="role" aria-label="{{ t('settings.account_role_for', {name: account.username}) }}">
+                                        <option value="1"{{ account.role == 1 ? ' selected' : '' }}>{{ t('settings.account_role_owner') }}</option>
+                                        <option value="2"{{ account.role == 2 ? ' selected' : '' }}>{{ t('settings.account_role_admin') }}</option>
+                                        <option value="3"{{ account.role == 3 ? ' selected' : '' }}>{{ t('settings.account_role_user') }}</option>
+                                        <option value="4"{{ account.role == 4 ? ' selected' : '' }}>{{ t('settings.account_role_guest') }}</option>
+                                    </select>
+                                    <button type="submit" class="settings-secondary-btn">{{ t('settings.account_save_role') }}</button>
+                                </form>
+                            {% endif %}
+                            <form action="?req=accounts" method="post">
+                                <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                                <input type="hidden" name="account_action" value="revoke_sessions">
+                                <input type="hidden" name="user_id" value="{{ account.id }}">
+                                <button type="submit" class="settings-secondary-btn">{{ t('settings.account_revoke_sessions') }}</button>
+                            </form>
+                        </div>
+
+                        <div class="account-row-disclosures">
+                            <details class="account-disclosure">
+                                <summary>{{ t('settings.account_reset_password') }}</summary>
+                                <form action="?req=accounts" method="post" class="account-inline-form">
+                                    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                                    <input type="hidden" name="account_action" value="reset_password">
+                                    <input type="hidden" name="user_id" value="{{ account.id }}">
+                                    <div class="account-form-grid">
+                                        <label class="settings-field">
+                                            <span>{{ t('settings.account_new_password') }}</span>
+                                            <input type="password" name="pwd" minlength="8" maxlength="256" autocomplete="new-password" required>
+                                        </label>
+                                        <label class="settings-field">
+                                            <span>{{ t('settings.account_confirm_password') }}</span>
+                                            <input type="password" name="pwd_confirm" minlength="8" maxlength="256" autocomplete="new-password" required>
+                                        </label>
+                                    </div>
+                                    <button type="submit" class="settings-secondary-btn">{{ t('settings.account_reset_password_submit') }}</button>
+                                </form>
+                            </details>
+
+                            {% if not is_self and not is_last_owner %}
+                                <details class="account-disclosure is-danger">
+                                    <summary>{{ t('settings.account_delete') }}</summary>
+                                    <form action="?req=accounts" method="post" class="account-inline-form">
+                                        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                                        <input type="hidden" name="account_action" value="delete_account">
+                                        <input type="hidden" name="user_id" value="{{ account.id }}">
+                                        <p class="settings-note">{{ t('settings.account_delete_warning', {name: account.username}) }}</p>
+                                        <button type="submit" class="settings-secondary-btn account-danger-btn">{{ t('settings.account_delete_confirm') }}</button>
+                                    </form>
+                                </details>
+                            {% endif %}
+                        </div>
+                    </article>
+                {% endfor %}
+            </div>
+        {% else %}
+            <p class="settings-note">{{ t('settings.accounts_empty') }}</p>
+        {% endif %}
+
+        <details class="account-disclosure account-add-disclosure">
+            <summary>{{ t('settings.account_add') }}</summary>
+            <form action="?req=accounts" method="post" class="account-inline-form">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                <input type="hidden" name="account_action" value="create_account">
+                <div class="account-form-grid">
+                    <label class="settings-field">
+                        <span>{{ t('login.username') }}</span>
+                        <input type="text" name="username" minlength="2" maxlength="50" autocomplete="off" required>
+                    </label>
+                    <label class="settings-field">
+                        <span>{{ t('settings.account_display_name') }}</span>
+                        <input type="text" name="display_name" maxlength="80" autocomplete="off" placeholder="{{ t('settings.account_display_name_optional') }}">
+                    </label>
+                    <label class="settings-field">
+                        <span>{{ t('settings.account_role') }}</span>
+                        <select name="role">
+                            <option value="2">{{ t('settings.account_role_admin') }}</option>
+                            <option value="3" selected>{{ t('settings.account_role_user') }}</option>
+                            <option value="4">{{ t('settings.account_role_guest') }}</option>
+                            <option value="1">{{ t('settings.account_role_owner') }}</option>
+                        </select>
+                    </label>
+                    <label class="settings-field">
+                        <span>{{ t('login.password') }}</span>
+                        <input type="password" name="pwd" minlength="8" maxlength="256" autocomplete="new-password" required>
+                    </label>
+                    <label class="settings-field">
+                        <span>{{ t('settings.account_confirm_password') }}</span>
+                        <input type="password" name="pwd_confirm" minlength="8" maxlength="256" autocomplete="new-password" required>
+                    </label>
+                </div>
+                <div class="settings-card-actions">
+                    <button type="submit" class="settings-save-btn">{{ t('settings.account_add_submit') }}</button>
+                </div>
+            </form>
+        </details>
+    </section>
+{% endif %}
+
+{% if can_change_own_password|default(false) %}
+    <section class="settings-card" id="settings-password" aria-labelledby="settings-password-title">
+        <header class="settings-card-head">
+            <span class="settings-card-mark" aria-hidden="true">
+                <svg viewBox="0 0 24 24" focusable="false"><path d="M5 13a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v6a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2v-6z"></path><path d="M11 16a1 1 0 1 0 2 0a1 1 0 0 0 -2 0"></path><path d="M8 11v-4a4 4 0 1 1 8 0v4"></path></svg>
+            </span>
+            <span class="settings-card-copy">
+                <strong id="settings-password-title">{{ t('settings.account_change_password') }}</strong>
+                <span>{{ t('settings.account_change_password_help') }}</span>
+            </span>
+        </header>
+        <form action="?req=accounts" method="post" class="account-inline-form">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+            <input type="hidden" name="account_action" value="change_own_password">
+            <div class="account-form-grid">
+                <label class="settings-field">
+                    <span>{{ t('settings.account_current_password') }}</span>
+                    <input type="password" name="current_password" autocomplete="current-password" required>
+                </label>
+                <label class="settings-field">
+                    <span>{{ t('settings.account_new_password') }}</span>
+                    <input type="password" name="pwd" minlength="8" maxlength="256" autocomplete="new-password" required>
+                </label>
+                <label class="settings-field">
+                    <span>{{ t('settings.account_confirm_password') }}</span>
+                    <input type="password" name="pwd_confirm" minlength="8" maxlength="256" autocomplete="new-password" required>
+                </label>
+            </div>
+            <div class="settings-card-actions">
+                <button type="submit" class="settings-save-btn">{{ t('settings.account_change_password_submit') }}</button>
+            </div>
+        </form>
+    </section>
+{% endif %}

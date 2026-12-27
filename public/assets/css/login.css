@@ -110,3 +110,103 @@
     outline: 2px solid var(--color-purple-soft);
     outline-offset: 2px;
 }
+
+.onboarding-steps {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0 0 18px;
+    padding: 0;
+    list-style: none;
+}
+
+.onboarding-steps li {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 5px 10px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, .1);
+    color: var(--color-low);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.onboarding-steps li span {
+    display: inline-grid;
+    place-items: center;
+    width: 18px;
+    height: 18px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, .08);
+    font-size: 11px;
+}
+
+.onboarding-steps li.is-active {
+    color: var(--color-text);
+    border-color: rgba(146, 116, 237, .45);
+    background: rgba(124, 92, 255, .16);
+}
+
+.onboarding-steps li.is-active span {
+    background: var(--color-purple);
+    color: #fff;
+}
+
+.onboarding-steps li.is-done {
+    color: #82e5c1;
+    border-color: rgba(52, 216, 166, .35);
+}
+
+.onboarding-access-options {
+    display: grid;
+    gap: 14px;
+    margin-top: 14px;
+}
+
+.onboarding-access-card {
+    display: grid;
+    gap: 10px;
+    padding: 16px;
+    border: 1px solid rgba(255, 255, 255, .1);
+    border-radius: 14px;
+    background: rgba(255, 255, 255, .025);
+}
+
+.onboarding-access-card.is-primary {
+    border-color: rgba(146, 116, 237, .38);
+    background: rgba(124, 92, 255, .07);
+}
+
+.onboarding-access-card h2 {
+    margin: 0;
+    color: var(--color-text);
+    font-size: 16px;
+}
+
+.onboarding-access-card p {
+    margin: 0;
+    color: var(--color-muted);
+    font-size: 13px;
+    line-height: 1.45;
+}
+
+.onboarding-open-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 40px;
+    text-decoration: none;
+    justify-self: start;
+}
+
+.onboarding-owner-form {
+    display: grid;
+    gap: 10px;
+}
+
+.onboarding-owner-form .settings-save-btn {
+    width: 100%;
+    min-height: 42px;
+    margin-top: 4px;
+}

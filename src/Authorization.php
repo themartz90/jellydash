@@ -119,7 +119,7 @@ class Authorization
 
     public function can(string $capability): bool
     {
-        if (!Config::bool('AUTH_ENABLED', false)) {
+        if (!AuthMode::isEnabled()) {
             return true;
         }
 
@@ -140,28 +140,35 @@ class Authorization
         };
     }
 
+    public function isOwner(): bool
+    {
+        return AuthMode::isEnabled()
+            ? $this->hasRole(self::ROLE_OWNER)
+            : $this->can(self::CAPABILITY_MANAGE_GLOBAL);
+    }
+
     public function canManageSeerrRequests(?JellyseerrClient $client = null): bool
     {
         return ($client ?? new JellyseerrClient())->isConfigured()
             && $this->can(self::CAPABILITY_MANAGE_GLOBAL)
-            && AppSettings::seerrRequestManagement(Config::bool('AUTH_ENABLED', false)) === true;
+            && AppSettings::seerrRequestManagement(AuthMode::isEnabled()) === true;
     }
 
     public function canRemoveSeerrFiles(?JellyseerrClient $client = null): bool
     {
         return $this->canManageSeerrRequests($client)
-            && AppSettings::seerrFileRemoval(Config::bool('AUTH_ENABLED', false)) === true;
+            && AppSettings::seerrFileRemoval(AuthMode::isEnabled()) === true;
     }
 
     public function canControlSessions(): bool
     {
         return $this->can(self::CAPABILITY_CONTROL_SESSIONS)
-            && AppSettings::sessionControls(Config::bool('AUTH_ENABLED', false)) === true;
+            && AppSettings::sessionControls(AuthMode::isEnabled()) === true;
     }
 
     public function canConfigureSessionControls(): bool
     {
-        return Config::bool('AUTH_ENABLED', false)
+        return AuthMode::isEnabled()
             ? $this->hasRole(self::ROLE_OWNER)
             : $this->can(self::CAPABILITY_MANAGE_GLOBAL);
     }
@@ -170,7 +177,41 @@ class Authorization
     {
         // Keep other open-dashboard capabilities unchanged, but require a
         // signed-in manager before one request alerts every channel.
-        return Config::bool('AUTH_ENABLED', false) && $this->can(self::CAPABILITY_MANAGE_GLOBAL);
+        return AuthMode::isEnabled() && $this->can(self::CAPABILITY_MANAGE_GLOBAL);
+    }
+
+    /** @param array{id: int, username: string, name: string, role: int, auth_generation: int} $user */
+    public function signInUserRecord(array $user, bool $remember = false): void
+    {
+        $this->regenerateId();
+        $_SESSION[self::SESSION_USER] = [
+            'id' => (int) $user['id'],
+            'username' => (string) $user['username'],
+            'name' => (string) $user['name'],
+            'role' => (int) $user['role'],
+            'auth_generation' => (int) $user['auth_generation'],
+        ];
+        $now = $this->now();
+        $_SESSION[self::SESSION_LOGIN_TIME] = $now;
+        $_SESSION[self::SESSION_LAST_ACTIVITY] = $now;
+
+        if ($remember) {
+            $token = $this->tokens()->issueForGeneration((int) $user['id'], (int) $user['auth_generation'], $now, self::REMEMBER_LIFETIME);
+            if ($token !== null) {
+                $this->setRememberCookie($token, $now + self::REMEMBER_LIFETIME);
+            }
+        } else {
+            $this->clearRememberCookie();
+        }
+    }
+
+    public function syncOwnAuthGeneration(int $newGeneration): void
+    {
+        if (isset($_SESSION[self::SESSION_USER]) && is_array($_SESSION[self::SESSION_USER])) {
+            $_SESSION[self::SESSION_USER]['auth_generation'] = $newGeneration;
+            $_SESSION[self::SESSION_LAST_ACTIVITY] = $this->now();
+            $this->regenerateId();
+        }
     }
 
     /** @return array{id: int, username: string, name: string, role: int, auth_generation: int}|null */

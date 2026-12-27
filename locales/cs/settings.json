@@ -2012,5 +2012,454 @@
         "status": "draft",
         "text": "Neplatné nastavení ovládání relací.",
         "source": "sha256:338f5708f4f2da86f9af214c8683cc5e13c457ba9ea947aff6aad6a20bd484fa"
+    },
+    {
+        "key": "settings.section_accounts",
+        "status": "draft",
+        "text": "Účty",
+        "source": "sha256:d270f6c94082305befb6c12198ce21c7a9804e084411430d1ca917da3a21d864"
+    },
+    {
+        "key": "settings.onboarding_steps",
+        "status": "draft",
+        "text": "Kroky nastavení",
+        "source": "sha256:17d0e33a4899860f9edc4612a869a97c28ff30e379ce8d8c2e405c235bc27efb"
+    },
+    {
+        "key": "settings.onboarding_step_jellyfin",
+        "status": "draft",
+        "text": "Připojit Jellyfin",
+        "source": "sha256:227380f22be6c071122654b7d8d1442cad335f5da17c64ba56a11c35b982c480"
+    },
+    {
+        "key": "settings.onboarding_step_access",
+        "status": "draft",
+        "text": "Přístup k nástěnce",
+        "source": "sha256:b661e72a791b6a876778e3880356fa9965539db22d928708f01db4f6ba02fca4"
+    },
+    {
+        "key": "settings.onboarding_access_title",
+        "status": "draft",
+        "text": "Zvolte způsob přístupu k Jellydash",
+        "source": "sha256:867cc566573bd3561f440be14dcc3dade41db7e848b19f65732b529ebf34b03b"
+    },
+    {
+        "key": "settings.onboarding_access_intro",
+        "status": "draft",
+        "text": "Jellyfin je připojen. Můžete ponechat nástěnku otevřenou v domácí síti, nebo rovnou vytvořit účet vlastníka.",
+        "source": "sha256:c9ec38c69b81729b7e2e46310029cd171697a7417f5792f62d911c0c184290f4"
+    },
+    {
+        "key": "settings.onboarding_open_title",
+        "status": "draft",
+        "text": "Ponechat otevřené v domácí síti",
+        "source": "sha256:49b4238627c16bd897186caf958da86f556c14170ee9c96a50f760ab5b3240fd"
+    },
+    {
+        "key": "settings.onboarding_open_help",
+        "status": "draft",
+        "text": "Ideální pro soukromou LAN nebo Tailscale. Kdokoli s přístupem k této adrese může Jellydash používat. Přihlášení lze zapnout později v Nastavení.",
+        "source": "sha256:2a1aada8fa838a08da09e67460d4d6d2224fd45461d76c89c113232978af3fee"
+    },
+    {
+        "key": "settings.onboarding_open_continue",
+        "status": "draft",
+        "text": "Pokračovat bez přihlášení",
+        "source": "sha256:01ad05a5cf9c35ff0429999c51f79dd531ed78f098a22c1d0fd7124aee09f0fa"
+    },
+    {
+        "key": "settings.onboarding_login_title",
+        "status": "draft",
+        "text": "Chránit přihlášením",
+        "source": "sha256:5593b7cffb528d3be65d4665bf5bf2afc39cefd2e0270a88bffb689c0a6f199b"
+    },
+    {
+        "key": "settings.onboarding_login_help",
+        "status": "draft",
+        "text": "Vytvořte teď první účet vlastníka. Okamžitě vás přihlásíme a další účty můžete přidat později.",
+        "source": "sha256:de80b207e197b99acd44695a5312ec8a6be907b80d4064c33174ef8fcc35d6e9"
+    },
+    {
+        "key": "settings.onboarding_create_owner",
+        "status": "draft",
+        "text": "Vytvořit vlastníka a zapnout přihlášení",
+        "source": "sha256:13f1b5f0e4028e569a88012b40c8967df080ebda7c380f6a33f0fcf6e86789b9"
+    },
+    {
+        "key": "settings.account_display_name",
+        "status": "draft",
+        "text": "Zobrazované jméno",
+        "source": "sha256:acfde289f9eabc71d47be53942c5d171d32b0f609f607ed3aef7c6326faa4508"
+    },
+    {
+        "key": "settings.account_display_name_optional",
+        "status": "draft",
+        "text": "Volitelné",
+        "source": "sha256:cb565697a76d5824b000b5a6762c36384cdcb3e44778a008ebc5a9b2a71c6284"
+    },
+    {
+        "key": "settings.account_confirm_password",
+        "status": "draft",
+        "text": "Potvrzení hesla",
+        "source": "sha256:ad661fdb68499eecc63013c076c7806170eb4b0d27736f707b026259b5402da8"
+    },
+    {
+        "key": "settings.account_current_password",
+        "status": "draft",
+        "text": "Současné heslo",
+        "source": "sha256:d5519c0a6f3b659810dc65a0f4547f2e465bdbc3c9c3e3f4494253ed6b13d6f4"
+    },
+    {
+        "key": "settings.account_new_password",
+        "status": "draft",
+        "text": "Nové heslo",
+        "source": "sha256:aec9c91ebe7611854e145cfc0ffec13e32de0e9cd3e067ad38793121d8bcf23c"
+    },
+    {
+        "key": "settings.accounts_login_title",
+        "status": "draft",
+        "text": "Přihlášení",
+        "source": "sha256:5f0b13ccdcb9b9094014812d642f2ca02dc168cb89a130b50842095403f6f8ad"
+    },
+    {
+        "key": "settings.accounts_login_intro",
+        "status": "draft",
+        "text": "Určete, zda návštěvníci potřebují účet Jellydash.",
+        "source": "sha256:f030ccbbaa166df9bd99c22d9a79fe9a735de878db23676e1ce1d0bf8da16800"
+    },
+    {
+        "key": "settings.accounts_status_on",
+        "status": "draft",
+        "text": "Přihlášení zapnuto",
+        "source": "sha256:89f2590809a4606eb6bae8015c99ee026c3b3d7c9dbba4fe25c12e7fbe0c2807"
+    },
+    {
+        "key": "settings.accounts_status_off",
+        "status": "draft",
+        "text": "Otevřená nástěnka",
+        "source": "sha256:850b54b7c839a4184ea67871690eea8c78fbbaf877d4b5b68d8e35efea5d5a82"
+    },
+    {
+        "key": "settings.accounts_env_locked_help",
+        "status": "draft",
+        "text": "Přihlášení je vynuceno proměnnou AUTH_ENABLED=true v prostředí serveru. Pro vypnutí tuto proměnnou změňte a restartujte Jellydash.",
+        "source": "sha256:12d88bcdc5d0613b8077eaf6b77a4cabdc83ad577db8eebdbb576b37c6610913"
+    },
+    {
+        "key": "settings.accounts_browser_on_help",
+        "status": "draft",
+        "text": "Přihlášení se spravuje z nastavení Jellydash. Každý návštěvník se musí přihlásit některým z účtů níže.",
+        "source": "sha256:1eb0281e88154118c5ad7f9c1440e90eca8eabe6e653b05c039c76a6b4458c35"
+    },
+    {
+        "key": "settings.accounts_disable_login",
+        "status": "draft",
+        "text": "Vypnout přihlášení",
+        "source": "sha256:5425fb5ef545ce94be33c5297bc088257662108a73d9347ff3a091537d3ec16e"
+    },
+    {
+        "key": "settings.accounts_disable_login_warning",
+        "status": "draft",
+        "text": "Po vypnutí přihlášení bude nástěnka otevřená komukoli, kdo se k ní dostane. Pokračujte potvrzením hesla.",
+        "source": "sha256:ef5a89fb071b80bf90375f3fc95e1759b21976c73a3c9f4a5cafd621d1670cc5"
+    },
+    {
+        "key": "settings.accounts_disable_login_confirm",
+        "status": "draft",
+        "text": "Vypnout přihlášení",
+        "source": "sha256:2a4e7168ec7feff107efbff8596048cff83ae7416fa3f1d8368bb94693a9dff7"
+    },
+    {
+        "key": "settings.accounts_enable_existing_help",
+        "status": "draft",
+        "text": "Účet vlastníka už existuje. Zapněte přihlášení, aby bylo před zobrazením nástěnky vyžadováno.",
+        "source": "sha256:01f0645050e3de93249e283907dca3ff6b5b8af960b410ae3b71e9c80e857d90"
+    },
+    {
+        "key": "settings.accounts_enable_login",
+        "status": "draft",
+        "text": "Zapnout přihlášení",
+        "source": "sha256:6feed459056e7bfdf56fef52f8093df6b335b5653747219e1b7828af66199d87"
+    },
+    {
+        "key": "settings.accounts_enable_first_help",
+        "status": "draft",
+        "text": "Vytvořte první účet vlastníka a zapněte přihlášení přímo v prohlížeči bez úprav .env.",
+        "source": "sha256:bc704d408d4d8c8e19e8b56bbff526364edc66d59206aa9e816dda897bd90db2"
+    },
+    {
+        "key": "settings.accounts_users_title",
+        "status": "draft",
+        "text": "Uživatelské účty",
+        "source": "sha256:02c85a6e6d92be0a192f60119c75413f5ed49c1d73c6859d501b8bfa6f347705"
+    },
+    {
+        "key": "settings.accounts_users_intro",
+        "status": "draft",
+        "text": "Přidávejte účty, měňte role, resetujte hesla nebo odhlašte zapamatované prohlížeče.",
+        "source": "sha256:81a07188ff3d7b8d2f132e201466d388e6c34b4d80f93a57ee989fb5bca6c902"
+    },
+    {
+        "key": "settings.accounts_empty",
+        "status": "draft",
+        "text": "Zatím neexistují žádné účty.",
+        "source": "sha256:eea21944991f15355ace88b062ab8514a669e30b36f2293b1ac88c55a68c3fc5"
+    },
+    {
+        "key": "settings.account_you",
+        "status": "draft",
+        "text": "Vy",
+        "source": "sha256:3e99ce785dfd1d503fb5152a11151c4fa9cb42d1bb9764aacf6bc86bb9644fb0"
+    },
+    {
+        "key": "settings.account_role",
+        "status": "draft",
+        "text": "Role",
+        "source": "sha256:371e2d1c0ba812ba6ba9f2502bc4b6fc6cf58e4a5a8eb16cdd08131975e675b1"
+    },
+    {
+        "key": "settings.account_role_for",
+        "status": "draft",
+        "text": "Role pro {name}",
+        "source": "sha256:edcc8bfa5afde611798566e844e96c1f4a6a9e421310525c0f2f56d18fe870a6"
+    },
+    {
+        "key": "settings.account_role_owner",
+        "status": "draft",
+        "text": "Vlastník",
+        "source": "sha256:84a3a6dbe784b6e72c291225684621330416ade87d02bf51f3e5d73ef743efd3"
+    },
+    {
+        "key": "settings.account_role_admin",
+        "status": "draft",
+        "text": "Správce",
+        "source": "sha256:565ae84e06fa110869e7dfb6e5d2658da28fd4825a7288242cc74d3b83798702"
+    },
+    {
+        "key": "settings.account_role_user",
+        "status": "draft",
+        "text": "Uživatel",
+        "source": "sha256:2f6751ce06e76ff35dcdcaf3657282b71c6b7ef98fc7ae306b32873f1c20e277"
+    },
+    {
+        "key": "settings.account_role_guest",
+        "status": "draft",
+        "text": "Host",
+        "source": "sha256:cd86927506a8a62ea636cc11d76849ad431085f2eeaf61d8921bcab7bf845c75"
+    },
+    {
+        "key": "settings.account_save_role",
+        "status": "draft",
+        "text": "Uložit roli",
+        "source": "sha256:1c0a45a45a760aa281e9d7e46b4ad1c511a6238cae5ecd11293945aa524f2554"
+    },
+    {
+        "key": "settings.account_remembered_count",
+        "status": "draft",
+        "forms": {
+            "one": "{count} zapamatovaný prohlížeč",
+            "few": "{count} zapamatované prohlížeče",
+            "many": "{count} zapamatovaného prohlížeče",
+            "other": "{count} zapamatovaných prohlížečů"
+        },
+        "source": "sha256:14d74b18484a2aab066c45b1b8ca5f6e3959fc323748af220cb14ad727587ba0"
+    },
+    {
+        "key": "settings.account_revoke_sessions",
+        "status": "draft",
+        "text": "Odhlásit zařízení",
+        "source": "sha256:b623573beda5c9f94b88a24f74973800287f215d043e9e5b74077764024b0a7c"
+    },
+    {
+        "key": "settings.account_reset_password",
+        "status": "draft",
+        "text": "Resetovat heslo",
+        "source": "sha256:8582bfa7636973389c32869c069cfb3248ba965efe6d6c68c93c7f52b1e37999"
+    },
+    {
+        "key": "settings.account_reset_password_submit",
+        "status": "draft",
+        "text": "Aktualizovat heslo",
+        "source": "sha256:9754894ebcc83c49ab565c58ea971691136a6276157cf29a67f7e5860b187b83"
+    },
+    {
+        "key": "settings.account_delete",
+        "status": "draft",
+        "text": "Smazat účet",
+        "source": "sha256:865f17e114aac3571642f5cc14f7db3e1c546c81841a31b4ee2458b0f5e39829"
+    },
+    {
+        "key": "settings.account_delete_warning",
+        "status": "draft",
+        "text": "Smazat @{name} a odhlásit všechna jeho zařízení? Tuto akci nelze vrátit.",
+        "source": "sha256:d9409371f6515885f1b02b04ff98ab091af4d78731f6bf837e921b15a1828ed2"
+    },
+    {
+        "key": "settings.account_delete_confirm",
+        "status": "draft",
+        "text": "Potvrdit smazání",
+        "source": "sha256:ece8120c7e7bf318262bc37991abc0f93355c70769edbcd336c4c3d2cfed5931"
+    },
+    {
+        "key": "settings.account_add",
+        "status": "draft",
+        "text": "Přidat účet",
+        "source": "sha256:5d1fad00b7828cd3062def66345d236f019e75bd935fb88e9d847da3d5c18526"
+    },
+    {
+        "key": "settings.account_add_submit",
+        "status": "draft",
+        "text": "Vytvořit účet",
+        "source": "sha256:7538911b6efe6dfac14d22d8994d1c765aa6332fdbf2616d4bc45b52fddfd7e6"
+    },
+    {
+        "key": "settings.account_change_password",
+        "status": "draft",
+        "text": "Změnit moje heslo",
+        "source": "sha256:509072954b74be5bf2a64fb89b1b3ce372876012fe07730562bd161cc8fbbcc6"
+    },
+    {
+        "key": "settings.account_change_password_help",
+        "status": "draft",
+        "text": "Ostatní prohlížeče a zapamatovaná zařízení budou odhlášena. Tento prohlížeč zůstane přihlášen.",
+        "source": "sha256:3e47c630733231601fb3626a317ad587251e8eb6390cd50328cf77e70128c59e"
+    },
+    {
+        "key": "settings.account_change_password_submit",
+        "status": "draft",
+        "text": "Změnit heslo",
+        "source": "sha256:0c269a904a34803b4921864ebe08ad690437247d5924c12bb081e20f93af0452"
+    },
+    {
+        "key": "settings.account_notice_login_enabled",
+        "status": "draft",
+        "text": "Přihlášení je nyní zapnuté.",
+        "source": "sha256:020c9829416d1f46442cbef9f5c8fb6ebb3f7d6347094ac7323ab2fac373519f"
+    },
+    {
+        "key": "settings.account_notice_login_disabled",
+        "status": "draft",
+        "text": "Přihlášení je nyní vypnuté.",
+        "source": "sha256:cfdde1348f286eead6ed51ca64cf29fda1112dce8907ff14eb4ff818240c6ec6"
+    },
+    {
+        "key": "settings.account_notice_created",
+        "status": "draft",
+        "text": "Účet vytvořen.",
+        "source": "sha256:548b095b2f8735ce1b55412b03e0b56addb839ee4db1b483b8e5a90b3eabf9c5"
+    },
+    {
+        "key": "settings.account_notice_role_updated",
+        "status": "draft",
+        "text": "Role byla aktualizována.",
+        "source": "sha256:7bf1015abb90d18626948ea52c69240de9eb8556bdeff0b3281bec497224982b"
+    },
+    {
+        "key": "settings.account_notice_password_reset",
+        "status": "draft",
+        "text": "Heslo bylo změněno a existující relace odhlášeny.",
+        "source": "sha256:cf89f30ebb477d17449f9f031fa10866da7fccc1537c389d9ad943293e840214"
+    },
+    {
+        "key": "settings.account_notice_password_changed",
+        "status": "draft",
+        "text": "Vaše heslo bylo změněno.",
+        "source": "sha256:8c787256a5760d170f6c7af656a85be760af3b5d5fa67fcc47713ef1c7f4671e"
+    },
+    {
+        "key": "settings.account_notice_sessions_revoked",
+        "status": "draft",
+        "text": "Všechny ostatní relace a zapamatované prohlížeče byly odhlášeny.",
+        "source": "sha256:d66dac3ea2fc53193d2d8218065a5182e04b29a0a168a25314c4ab2a1efb0fcb"
+    },
+    {
+        "key": "settings.account_notice_deleted",
+        "status": "draft",
+        "text": "Účet byl smazán.",
+        "source": "sha256:37db38c214e77b430909eeea033d7ddea887f4b7a74479b92702c4e83d654e08"
+    },
+    {
+        "key": "settings.account_error_invalid_username",
+        "status": "draft",
+        "text": "Použijte 2 až 50 malých písmen, číslic, teček, podtržítek nebo pomlček.",
+        "source": "sha256:05e69b8b493fa8b0f07f99a21ea43002cbf1ba70b9031e8bd5a4bcef9c3a8e91"
+    },
+    {
+        "key": "settings.account_error_invalid_name",
+        "status": "draft",
+        "text": "Zobrazované jméno může mít nejvýše 80 znaků.",
+        "source": "sha256:9e9b2f12673ac1137b541e57dfc63ef7f9d7a446686d637109b98d461507536d"
+    },
+    {
+        "key": "settings.account_error_invalid_password",
+        "status": "draft",
+        "text": "Heslo musí mít 8 až 256 znaků.",
+        "source": "sha256:b3499ae0e93c18db1738b962cb938ef9bee6751e565d948a2bacae6dfe28e1fe"
+    },
+    {
+        "key": "settings.account_error_password_mismatch",
+        "status": "draft",
+        "text": "Hesla se neshodují.",
+        "source": "sha256:b8ea93d4e288206bab52bc7981c7c34c4f56c91b32eec9d2085cec9f1e7dfc68"
+    },
+    {
+        "key": "settings.account_error_invalid_role",
+        "status": "draft",
+        "text": "Vyberte platnou roli účtu.",
+        "source": "sha256:744fab1804637c6ab46f3d259e8c6de00e94216bcf3dd4e479b45c9de9917181"
+    },
+    {
+        "key": "settings.account_error_duplicate_username",
+        "status": "draft",
+        "text": "Toto uživatelské jméno už existuje.",
+        "source": "sha256:c9288e1ed472b05301402bdc186976ab9c4b32709d3ea949aeefbb1e4c0a5093"
+    },
+    {
+        "key": "settings.account_error_already_claimed",
+        "status": "draft",
+        "text": "Účet už existuje. Přihlaste se prosím.",
+        "source": "sha256:f0391c2c0e707ce3f685f9fdeded159207805814f3dd82356a87c43bd42c76c2"
+    },
+    {
+        "key": "settings.account_error_wrong_password",
+        "status": "draft",
+        "text": "Současné heslo není správné.",
+        "source": "sha256:b67c57b9355d1e3eae255e3876c22a2d2c87ca747373a95baa9f12c7fdae2a30"
+    },
+    {
+        "key": "settings.account_error_last_owner",
+        "status": "draft",
+        "text": "Musí zůstat alespoň jeden účet vlastníka.",
+        "source": "sha256:fa9f5e39b7292d32e65328bbf30c1aa6b4641dee64ce062332cb18033a1ddd1e"
+    },
+    {
+        "key": "settings.account_error_cannot_demote_self",
+        "status": "draft",
+        "text": "Nemůžete odebrat roli vlastníka svému vlastnímu účtu.",
+        "source": "sha256:80731d93e5115030f25d484b276445dc15e8b8f5824d23f90a9c72103b7abd2a"
+    },
+    {
+        "key": "settings.account_error_cannot_delete_self",
+        "status": "draft",
+        "text": "Nemůžete smazat svůj vlastní účet.",
+        "source": "sha256:ff2b0b50037859371532d7982a5c56deca95ec3bc4bba6f99b6da6b79a42f053"
+    },
+    {
+        "key": "settings.account_error_owner_required",
+        "status": "draft",
+        "text": "Před zapnutím přihlášení nejprve vytvořte účet vlastníka.",
+        "source": "sha256:9e68e06d4eeb9b7463e62cea0581c74f600b4f7332d2356a09bf21fa27c1ecf3"
+    },
+    {
+        "key": "settings.account_error_env_locked",
+        "status": "draft",
+        "text": "Přihlášení je uzamčeno proměnnou AUTH_ENABLED=true v prostředí serveru.",
+        "source": "sha256:b05d39fb82d7d74c27ed555ada67d071820c1a4cfaad08c5d432030f2ca27247"
+    },
+    {
+        "key": "settings.account_error_not_found",
+        "status": "draft",
+        "text": "Účet nebyl nalezen.",
+        "source": "sha256:fc8136bd4a56a4cc1b4e3394014aae1ffa8d8429552c1fdb116b20557d92207f"
     }
 ]

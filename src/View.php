@@ -113,7 +113,7 @@ class View
         $this->twig->addGlobal('app_version', self::version());
 
         // Optional authentication: the sidebar shows a sign-out row when on.
-        $this->twig->addGlobal('auth_enabled', Config::bool('AUTH_ENABLED', false));
+        $this->twig->addGlobal('auth_enabled', AuthMode::isEnabled());
 
         // Module contributions: sidebar entries + globally loaded assets.
         $moduleAssets = Modules::globalAssets();

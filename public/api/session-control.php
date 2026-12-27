@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use Dotenv\Dotenv;
+use Mk\Framework\AuthMode;
 use Mk\Framework\Authorization;
 use Mk\Framework\Config;
 use Mk\Framework\Container;
@@ -70,7 +71,7 @@ if (!is_string($csrfToken) || !Csrf::validate($csrfToken)) {
 
 $auth = new Authorization();
 $actorName = 'open';
-if (Config::bool('AUTH_ENABLED', false)) {
+if (AuthMode::isEnabled()) {
     $actor = $auth->verifiedUserForWrite();
     if ($actor === null) {
         http_response_code(401);

@@ -83,7 +83,7 @@ final class NotificationDispatcher
 
         if ($this->allowWebPush && $this->webPush->isConfigured()) {
             try {
-                $subs = $this->subscriptions()->deliverySubscriptions(Config::bool('AUTH_ENABLED', false));
+                $subs = $this->subscriptions()->deliverySubscriptions(\Mk\Framework\AuthMode::isEnabled());
                 if ($subs !== []) {
                     $result = $this->webPush->send($subs, $notification);
                     if ($result['sent'] > 0) {
@@ -132,7 +132,7 @@ final class NotificationDispatcher
         ];
         if ($webPush['configured']) {
             try {
-                $subs = $this->subscriptions()->deliverySubscriptions(Config::bool('AUTH_ENABLED', false));
+                $subs = $this->subscriptions()->deliverySubscriptions(\Mk\Framework\AuthMode::isEnabled());
                 $webPush['subscriptions'] = count($subs);
                 if ($subs !== []) {
                     $result = $this->webPush->send($subs, $notification);

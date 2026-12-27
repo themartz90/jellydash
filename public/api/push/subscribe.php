@@ -45,7 +45,7 @@ if (!Csrf::validateHeader()) {
     return;
 }
 
-$authEnabled = Config::bool('AUTH_ENABLED', false);
+$authEnabled = \Mk\Framework\AuthMode::isEnabled();
 $authorization = new Authorization();
 if (!$authorization->can(Authorization::CAPABILITY_ENROLL_PUSH)) {
     http_response_code(403);

@@ -1,4 +1,4 @@
-<div class="jellyfin-connection" data-jellyfin-connection data-locale="{{ ui_locale }}" data-onboarding="{{ connection_onboarding ? 'true' : 'false' }}" data-revision="{{ jellyfin_connection.revision }}" data-source="{{ jellyfin_connection.source }}" data-has-secret="{{ jellyfin_connection.hasSecret ? 'true' : 'false' }}">
+<div class="jellyfin-connection" data-jellyfin-connection data-locale="{{ ui_locale }}" data-onboarding="{{ connection_onboarding ? 'true' : 'false' }}"{% if connection_onboarding %} data-next-url="{{ setup_next_url|default('/now-playing') }}"{% endif %} data-revision="{{ jellyfin_connection.revision }}" data-source="{{ jellyfin_connection.source }}" data-has-secret="{{ jellyfin_connection.hasSecret ? 'true' : 'false' }}">
     {% if connection_onboarding %}
     <header class="jellyfin-connection-heading">
         <h1 id="jellyfin-connection-title">{{ t('settings.jellyfin_title') }}</h1>

@@ -27,7 +27,7 @@
 
   <Config Name="Database driver" Target="DB_DRIVER" Default="sqlite3" Description="SQLite mode for this single-container template. Leave as sqlite3." Type="Variable" Display="advanced" Required="true" Mask="false"/>
   <Config Name="Database file" Target="DB_NAME" Default="/var/www/html/var/data/jellydash.sqlite" Description="SQLite file inside the Appdata mount. Leave at this path for a new install." Type="Variable" Display="advanced" Required="true" Mask="false"/>
-  <Config Name="Login enabled" Target="AUTH_ENABLED" Default="false" Description="Set to true only after filling in both initial admin fields below." Type="Variable" Display="advanced" Required="false" Mask="false"/>
-  <Config Name="Initial admin user" Target="AUTH_ADMIN_USER" Default="" Description="Initial username if login is enabled. Existing users are not changed on restart." Type="Variable" Display="advanced" Required="false" Mask="false"/>
-  <Config Name="Initial admin password" Target="AUTH_ADMIN_PASSWORD" Default="" Description="Initial password if login is enabled. Change it inside Jellydash after setup." Type="Variable" Display="advanced" Required="false" Mask="true"/>
+  <Config Name="Login enabled" Target="AUTH_ENABLED" Default="false" Description="Optional environment lock. Leave false to choose open mode or enable login from the browser during setup or under Settings, Accounts. Setting true forces login on." Type="Variable" Display="advanced" Required="false" Mask="false"/>
+  <Config Name="Initial admin user" Target="AUTH_ADMIN_USER" Default="" Description="Optional initial username if you prefer environment setup. You can also create the first owner account in the browser." Type="Variable" Display="advanced" Required="false" Mask="false"/>
+  <Config Name="Initial admin password" Target="AUTH_ADMIN_PASSWORD" Default="" Description="Optional initial password if you prefer environment setup. Change it inside Jellydash after setup." Type="Variable" Display="advanced" Required="false" Mask="true"/>
 </Container>

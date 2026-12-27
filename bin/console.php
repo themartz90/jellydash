@@ -665,7 +665,7 @@ try {
             $devices = (new Push\PushSubscriptionRepository($db))->devices(
                 null,
                 true,
-                Config::bool('AUTH_ENABLED', false),
+                AuthMode::isEnabled(),
                 null,
             );
             if ($devices === []) {

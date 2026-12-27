@@ -244,4 +244,12 @@ function boot({ search = '', hash = '', initialSection = 'general', sections = [
     assert.equal(env.targets['notification-devices'].scrolled, 1);
 }
 
+// 8. Accounts anchors resolve to the Accounts panel.
+{
+    const env = boot({ hash: '#settings-password', initialSection: 'general', sections: ['general', 'accounts', 'system'] });
+    assert.equal(env.tabs.accounts.getAttribute('aria-current'), 'page');
+    assert.equal(env.panels.accounts.hidden, false);
+    assert.equal(env.panels.general.hidden, true);
+}
+
 console.log('Settings navigation frontend checks passed');

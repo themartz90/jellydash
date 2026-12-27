@@ -18,7 +18,9 @@ Jellydash listens on container port 80. The template maps it to host port 8080 b
 
 ## Optional login
 
-Login is off by default. If you enable it in the template's advanced settings, also enter an initial admin username and password before starting the container. The startup script creates the admin user only if it does not already exist. You can change the password inside Jellydash later.
+Login is off by default. After connecting Jellyfin during first-run setup, you can either keep Jellydash open on your home network or create the first owner account and turn login on in the browser. You can also turn login on later and manage accounts under **Settings > Accounts**.
+
+If you prefer environment setup, set `AUTH_ENABLED=true` and enter an initial admin username and password in the template's advanced settings. An explicit `AUTH_ENABLED=true` keeps login locked on even if someone changes settings in the browser. You can manage accounts and passwords inside Jellydash afterward.
 
 If you make Jellydash reachable from outside your trusted network, read the [optional login guidance](https://github.com/themartz90/jellydash#optional-login) first.
 

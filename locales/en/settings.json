@@ -1809,5 +1809,385 @@
         "key": "settings.session_controls_invalid",
         "params": {},
         "text": "Invalid session control setting."
+    },
+    {
+        "key": "settings.section_accounts",
+        "params": {},
+        "text": "Accounts"
+    },
+    {
+        "key": "settings.onboarding_steps",
+        "params": {},
+        "text": "Setup steps"
+    },
+    {
+        "key": "settings.onboarding_step_jellyfin",
+        "params": {},
+        "text": "Connect Jellyfin"
+    },
+    {
+        "key": "settings.onboarding_step_access",
+        "params": {},
+        "text": "Dashboard access"
+    },
+    {
+        "key": "settings.onboarding_access_title",
+        "params": {},
+        "text": "Choose how people access Jellydash"
+    },
+    {
+        "key": "settings.onboarding_access_intro",
+        "params": {},
+        "text": "Jellyfin is connected. Keep the dashboard open on a trusted home network or create an owner login right here."
+    },
+    {
+        "key": "settings.onboarding_open_title",
+        "params": {},
+        "text": "Keep open on my home network"
+    },
+    {
+        "key": "settings.onboarding_open_help",
+        "params": {},
+        "text": "Best for a private LAN or Tailscale setup. Anyone who can reach this address can use Jellydash. You can turn login on later in Settings."
+    },
+    {
+        "key": "settings.onboarding_open_continue",
+        "params": {},
+        "text": "Continue without login"
+    },
+    {
+        "key": "settings.onboarding_login_title",
+        "params": {},
+        "text": "Protect with a login"
+    },
+    {
+        "key": "settings.onboarding_login_help",
+        "params": {},
+        "text": "Create the first owner account now. You will be signed in immediately and can add other accounts later."
+    },
+    {
+        "key": "settings.onboarding_create_owner",
+        "params": {},
+        "text": "Create owner & enable login"
+    },
+    {
+        "key": "settings.account_display_name",
+        "params": {},
+        "text": "Display name"
+    },
+    {
+        "key": "settings.account_display_name_optional",
+        "params": {},
+        "text": "Optional"
+    },
+    {
+        "key": "settings.account_confirm_password",
+        "params": {},
+        "text": "Confirm password"
+    },
+    {
+        "key": "settings.account_current_password",
+        "params": {},
+        "text": "Current password"
+    },
+    {
+        "key": "settings.account_new_password",
+        "params": {},
+        "text": "New password"
+    },
+    {
+        "key": "settings.accounts_login_title",
+        "params": {},
+        "text": "Login access"
+    },
+    {
+        "key": "settings.accounts_login_intro",
+        "params": {},
+        "text": "Control whether visitors need a Jellydash account to sign in."
+    },
+    {
+        "key": "settings.accounts_status_on",
+        "params": {},
+        "text": "Login enabled"
+    },
+    {
+        "key": "settings.accounts_status_off",
+        "params": {},
+        "text": "Open dashboard"
+    },
+    {
+        "key": "settings.accounts_env_locked_help",
+        "params": {},
+        "text": "Login is locked on by AUTH_ENABLED=true in the server environment. To turn it off, change that variable and restart Jellydash."
+    },
+    {
+        "key": "settings.accounts_browser_on_help",
+        "params": {},
+        "text": "Login is managed from Jellydash settings. Every visitor must sign in with an account below."
+    },
+    {
+        "key": "settings.accounts_disable_login",
+        "params": {},
+        "text": "Turn off login"
+    },
+    {
+        "key": "settings.accounts_disable_login_warning",
+        "params": {},
+        "text": "Turning off login makes the dashboard open to anyone who can reach it. Confirm your password to continue."
+    },
+    {
+        "key": "settings.accounts_disable_login_confirm",
+        "params": {},
+        "text": "Disable login"
+    },
+    {
+        "key": "settings.accounts_enable_existing_help",
+        "params": {},
+        "text": "An owner account already exists. Turn login on to require signing in before viewing the dashboard."
+    },
+    {
+        "key": "settings.accounts_enable_login",
+        "params": {},
+        "text": "Enable login"
+    },
+    {
+        "key": "settings.accounts_enable_first_help",
+        "params": {},
+        "text": "Create your first owner account to enable login directly from the browser without editing .env."
+    },
+    {
+        "key": "settings.accounts_users_title",
+        "params": {},
+        "text": "User accounts"
+    },
+    {
+        "key": "settings.accounts_users_intro",
+        "params": {},
+        "text": "Add accounts, change roles, reset passwords, or sign out remembered browsers."
+    },
+    {
+        "key": "settings.accounts_empty",
+        "params": {},
+        "text": "No accounts exist yet."
+    },
+    {
+        "key": "settings.account_you",
+        "params": {},
+        "text": "You"
+    },
+    {
+        "key": "settings.account_role",
+        "params": {},
+        "text": "Role"
+    },
+    {
+        "key": "settings.account_role_for",
+        "params": {
+            "name": "text"
+        },
+        "text": "Role for {name}"
+    },
+    {
+        "key": "settings.account_role_owner",
+        "params": {},
+        "text": "Owner"
+    },
+    {
+        "key": "settings.account_role_admin",
+        "params": {},
+        "text": "Admin"
+    },
+    {
+        "key": "settings.account_role_user",
+        "params": {},
+        "text": "User"
+    },
+    {
+        "key": "settings.account_role_guest",
+        "params": {},
+        "text": "Guest"
+    },
+    {
+        "key": "settings.account_save_role",
+        "params": {},
+        "text": "Save role"
+    },
+    {
+        "key": "settings.account_remembered_count",
+        "params": {
+            "count": "number"
+        },
+        "plural": "count",
+        "forms": {
+            "one": "{count} remembered browser",
+            "other": "{count} remembered browsers"
+        }
+    },
+    {
+        "key": "settings.account_revoke_sessions",
+        "params": {},
+        "text": "Sign out devices"
+    },
+    {
+        "key": "settings.account_reset_password",
+        "params": {},
+        "text": "Reset password"
+    },
+    {
+        "key": "settings.account_reset_password_submit",
+        "params": {},
+        "text": "Update password"
+    },
+    {
+        "key": "settings.account_delete",
+        "params": {},
+        "text": "Delete account"
+    },
+    {
+        "key": "settings.account_delete_warning",
+        "params": {
+            "name": "text"
+        },
+        "text": "Delete @{name} and sign out all of their devices? This cannot be undone."
+    },
+    {
+        "key": "settings.account_delete_confirm",
+        "params": {},
+        "text": "Confirm delete"
+    },
+    {
+        "key": "settings.account_add",
+        "params": {},
+        "text": "Add account"
+    },
+    {
+        "key": "settings.account_add_submit",
+        "params": {},
+        "text": "Create account"
+    },
+    {
+        "key": "settings.account_change_password",
+        "params": {},
+        "text": "Change my password"
+    },
+    {
+        "key": "settings.account_change_password_help",
+        "params": {},
+        "text": "Other browsers and remembered devices will be signed out. This browser stays signed in."
+    },
+    {
+        "key": "settings.account_change_password_submit",
+        "params": {},
+        "text": "Change password"
+    },
+    {
+        "key": "settings.account_notice_login_enabled",
+        "params": {},
+        "text": "Login is now enabled."
+    },
+    {
+        "key": "settings.account_notice_login_disabled",
+        "params": {},
+        "text": "Login is now turned off."
+    },
+    {
+        "key": "settings.account_notice_created",
+        "params": {},
+        "text": "Account created."
+    },
+    {
+        "key": "settings.account_notice_role_updated",
+        "params": {},
+        "text": "Role updated."
+    },
+    {
+        "key": "settings.account_notice_password_reset",
+        "params": {},
+        "text": "Password updated and existing sessions signed out."
+    },
+    {
+        "key": "settings.account_notice_password_changed",
+        "params": {},
+        "text": "Your password has been updated."
+    },
+    {
+        "key": "settings.account_notice_sessions_revoked",
+        "params": {},
+        "text": "All other sessions and remembered browsers were signed out."
+    },
+    {
+        "key": "settings.account_notice_deleted",
+        "params": {},
+        "text": "Account deleted."
+    },
+    {
+        "key": "settings.account_error_invalid_username",
+        "params": {},
+        "text": "Use 2 to 50 lowercase letters, numbers, dots, underscores, or hyphens."
+    },
+    {
+        "key": "settings.account_error_invalid_name",
+        "params": {},
+        "text": "Display name must be 80 characters or fewer."
+    },
+    {
+        "key": "settings.account_error_invalid_password",
+        "params": {},
+        "text": "Password must be between 8 and 256 characters."
+    },
+    {
+        "key": "settings.account_error_password_mismatch",
+        "params": {},
+        "text": "The passwords do not match."
+    },
+    {
+        "key": "settings.account_error_invalid_role",
+        "params": {},
+        "text": "Choose a valid account role."
+    },
+    {
+        "key": "settings.account_error_duplicate_username",
+        "params": {},
+        "text": "That username is already in use."
+    },
+    {
+        "key": "settings.account_error_already_claimed",
+        "params": {},
+        "text": "An account already exists. Sign in instead."
+    },
+    {
+        "key": "settings.account_error_wrong_password",
+        "params": {},
+        "text": "Current password is incorrect."
+    },
+    {
+        "key": "settings.account_error_last_owner",
+        "params": {},
+        "text": "At least one owner account must remain."
+    },
+    {
+        "key": "settings.account_error_cannot_demote_self",
+        "params": {},
+        "text": "You cannot remove owner access from your own account."
+    },
+    {
+        "key": "settings.account_error_cannot_delete_self",
+        "params": {},
+        "text": "You cannot delete your own account."
+    },
+    {
+        "key": "settings.account_error_owner_required",
+        "params": {},
+        "text": "Create an owner account before enabling login."
+    },
+    {
+        "key": "settings.account_error_env_locked",
+        "params": {},
+        "text": "Login is locked on by AUTH_ENABLED=true in the server environment."
+    },
+    {
+        "key": "settings.account_error_not_found",
+        "params": {},
+        "text": "Account not found."
     }
 ]

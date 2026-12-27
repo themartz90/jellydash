@@ -39,6 +39,10 @@
     var hashSectionFallback = {
         'general': 'general',
         'settings-general': 'general',
+        'accounts': 'accounts',
+        'settings-accounts': 'accounts',
+        'settings-accounts-list': 'accounts',
+        'settings-password': 'accounts',
         'connections': 'connections',
         'settings-jellyfin': 'connections',
         'jellyfin-servers': 'connections',
@@ -135,6 +139,8 @@
         }
         params.set('section', sectionId);
         params.delete('saved');
+        params.delete('account_notice');
+        params.delete('account_error');
         if (sectionId !== 'tracking') {
             params.delete('exclusions');
         }

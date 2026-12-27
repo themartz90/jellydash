@@ -6,7 +6,9 @@ namespace Mk\Framework\Pages;
 
 use DateTimeImmutable;
 use DateTimeZone;
+use Mk\Framework\AccountService;
 use Mk\Framework\AppSettings;
+use Mk\Framework\AuthMode;
 use Mk\Framework\Authorization;
 use Mk\Framework\Config;
 use Mk\Framework\Container;
@@ -41,10 +43,13 @@ final class SettingsController extends Controller
     public function handle(): void
     {
         $authorization = new Authorization();
-        $authEnabled = Config::bool('AUTH_ENABLED', false);
+        $authEnabled = AuthMode::isEnabled();
         $verifiedUser = $authEnabled ? $authorization->verifiedUser() : null;
         $userId = $verifiedUser !== null ? $verifiedUser['id'] : null;
         $canManageGlobal = $authorization->can(Authorization::CAPABILITY_MANAGE_GLOBAL);
+        $canManageAccounts = $authorization->isOwner();
+        $canChangeOwnPassword = $authEnabled && $verifiedUser !== null;
+        $accountService = $canManageAccounts ? new AccountService() : null;
         $canManagePush = $authorization->can(Authorization::CAPABILITY_MANAGE_OWN_PUSH);
         $canManageAllPush = $authorization->can(Authorization::CAPABILITY_MANAGE_ALL_PUSH);
         $seerrConnection = $canManageGlobal ? (new SeerrConfigService())->present() : null;
@@ -229,9 +234,15 @@ final class SettingsController extends Controller
             }
         }
 
-        $allowedSections = $canManageGlobal
-            ? ['general', 'connections', 'notifications', 'tracking', 'data', 'system']
-            : ($canManagePush ? ['general', 'notifications', 'system'] : ['general', 'system']);
+        $allowedSections = ['general', 'system'];
+        if ($canManageAccounts || $canChangeOwnPassword) {
+            $allowedSections[] = 'accounts';
+        }
+        if ($canManageGlobal) {
+            array_push($allowedSections, 'connections', 'notifications', 'tracking', 'data');
+        } elseif ($canManagePush) {
+            $allowedSections[] = 'notifications';
+        }
         $requestedSection = Main::captureGetString('section') ?? '';
         if (in_array($requestedSection, $allowedSections, true)) {
             $activeSection = $requestedSection;
@@ -257,6 +268,15 @@ final class SettingsController extends Controller
             'saved' => isset($_GET['saved']),
             'active_section' => $activeSection,
             'can_manage_global' => $canManageGlobal,
+            'auth_enabled_effective' => $authEnabled,
+            'auth_env_enforced' => AuthMode::envEnforcesLogin(),
+            'can_manage_accounts' => $canManageAccounts,
+            'can_change_own_password' => $canChangeOwnPassword,
+            'current_account' => $verifiedUser,
+            'accounts_list' => $accountService !== null ? $accountService->listAccounts() : [],
+            'accounts_has_owner' => $accountService !== null ? $accountService->hasAnyOwner() : false,
+            'account_notice' => Main::captureGetString('account_notice') ?? '',
+            'account_error' => Main::captureGetString('account_error') ?? '',
             'secondary_server_management' => $canManageGlobal,
             'secondary_exclusion_form' => $exclusionForm,
             'enabled_secondary_servers' => $enabledSecondaryServers,

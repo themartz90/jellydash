@@ -101,6 +101,12 @@
                 </div>
                 {% endif %}
 
+                {% if can_manage_accounts|default(false) or can_change_own_password|default(false) %}
+                <div class="settings-panel" data-settings-panel="accounts"{{ current_section != 'accounts' ? ' hidden' : '' }}>
+                    {% include 'settings/_accounts.twig' %}
+                </div>
+                {% endif %}
+
                 {% if can_manage_global %}
                 <div class="settings-panel" data-settings-panel="connections"{{ current_section != 'connections' ? ' hidden' : '' }}>
                     {% if jellyfin_connection is defined %}
