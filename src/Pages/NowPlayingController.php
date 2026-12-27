@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace Mk\Framework\Pages;
 
+use Mk\Framework\AppSettings;
+use Mk\Framework\Authorization;
 use Mk\Framework\Controller;
 use Mk\Framework\Container;
 use Mk\Framework\Jellyfin\JellyfinConnection;
@@ -51,8 +53,14 @@ final class NowPlayingController extends Controller
                 $serverNavigation = $this->navigation($connections, $active);
             }
         }
+        $auth = new Authorization();
+        $canControlSessions = $auth->canControlSessions();
+        $controlDefaultHeader = trim((string) (AppSettings::get('server_label') ?? '')) ?: 'Jellydash';
+
         $this->render('now_playing/index', [
             'now_playing_server_id' => $singleServerId,
+            'can_control_sessions' => $canControlSessions,
+            'session_controls_default_header' => $controlDefaultHeader,
             'layout' => $this->layout([
                 'title' => 'Now Playing',
                 'title_key' => 'playback.header',
@@ -95,7 +103,13 @@ final class NowPlayingController extends Controller
         }
         $navigation = $this->navigation($connections, $selected);
         $visible = $servers;
+        $auth = new Authorization();
+        $canControlSessions = $auth->canControlSessions();
+        $controlDefaultHeader = trim((string) (AppSettings::get('server_label') ?? '')) ?: 'Jellydash';
+
         $this->render('now_playing/multiple', [
+            'can_control_sessions' => $canControlSessions,
+            'session_controls_default_header' => $controlDefaultHeader,
             'layout' => $this->layout(['title_key' => 'playback.header', 'page' => 'now-playing',
                 'header_class' => 'dashboard-header-now-playing', 'content_class' => 'dashboard-content-now-playing',
                 'hide_footer' => true]),

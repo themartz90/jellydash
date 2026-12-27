@@ -1968,5 +1968,47 @@
         "status": "draft",
         "text": "Échec de la collecte de l’historique",
         "source": "sha256:030d3e7ebccaa0a6bfe0a06bfb91127a1281f0d06b06716c5e4e4b58c330c27c"
+    },
+    {
+        "key": "settings.session_controls_auth",
+        "status": "draft",
+        "text": "Autoriser les propriétaires à contrôler les lectures actives",
+        "source": "sha256:7cf4a536546ae4d17d4fb8ee24029cd3cbde844952a34a87ac27e81a60233aaa"
+    },
+    {
+        "key": "settings.session_controls_auth_help",
+        "status": "draft",
+        "text": "Affiche les boutons Pause, Reprendre, Message et Arrêter sur les cartes compatibles de Lecture en cours pour les comptes propriétaires uniquement.",
+        "source": "sha256:df50d08d47d32fea73b437533747e5adfe62d05a40738ca1538306205c71adee"
+    },
+    {
+        "key": "settings.session_controls_open",
+        "status": "draft",
+        "text": "Autoriser les visiteurs à contrôler les lectures actives",
+        "source": "sha256:305ec820b63199dc062a5a3dc205ecef18561deb795131532810a8e02605310b"
+    },
+    {
+        "key": "settings.session_controls_open_help",
+        "status": "draft",
+        "text": "Affiche les boutons Pause, Reprendre, Message et Arrêter sur les cartes compatibles de Lecture en cours. Sans connexion activée, toute personne ayant accès à Jellydash peut les utiliser.",
+        "source": "sha256:b991a7960f95cdf314149940c70c217d9bd193e724c158c132e55477ff0a1f0e"
+    },
+    {
+        "key": "settings.session_controls_changed",
+        "status": "draft",
+        "text": "Les réglages de contrôle des sessions ont changé. Rechargez les paramètres et réessayez.",
+        "source": "sha256:5f23d4611ed38d1caa87881a748a796fcaf91c49d7c31ea55d68afdb893eb74b"
+    },
+    {
+        "key": "settings.session_controls_unavailable",
+        "status": "draft",
+        "text": "Les réglages de contrôle des sessions sont indisponibles. Réessayez plus tard.",
+        "source": "sha256:528fa7f58ede1f053d4e005ae92360b6fd60a039d170d2f5f71825cb63ae504c"
+    },
+    {
+        "key": "settings.session_controls_invalid",
+        "status": "draft",
+        "text": "Réglage de contrôle des sessions invalide.",
+        "source": "sha256:338f5708f4f2da86f9af214c8683cc5e13c457ba9ea947aff6aad6a20bd484fa"
     }
 ]

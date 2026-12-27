@@ -1772,5 +1772,42 @@
         "key": "settings.collection_failed",
         "params": {},
         "text": "History collection failed"
+    },
+    {
+        "key": "settings.session_controls_auth",
+        "params": {},
+        "text": "Allow owners to control active streams",
+        "note": "Toggle in Settings > General when login is enabled. Off by default."
+    },
+    {
+        "key": "settings.session_controls_auth_help",
+        "params": {},
+        "text": "Shows Pause, Resume, Message, and Stop controls on compatible Now Playing cards for owner accounts only."
+    },
+    {
+        "key": "settings.session_controls_open",
+        "params": {},
+        "text": "Allow visitors to control active streams",
+        "note": "Toggle in Settings > General when login is disabled. Off by default."
+    },
+    {
+        "key": "settings.session_controls_open_help",
+        "params": {},
+        "text": "Shows Pause, Resume, Message, and Stop controls on compatible Now Playing cards. On an open dashboard, anyone who can reach Jellydash can use them."
+    },
+    {
+        "key": "settings.session_controls_changed",
+        "params": {},
+        "text": "Session control settings changed. Reload Settings and try again."
+    },
+    {
+        "key": "settings.session_controls_unavailable",
+        "params": {},
+        "text": "Session control settings are unavailable. Try again later."
+    },
+    {
+        "key": "settings.session_controls_invalid",
+        "params": {},
+        "text": "Invalid session control setting."
     }
 ]

@@ -59,6 +59,33 @@
             </div>
         </div>
 
+        {% if can_control_sessions|default(false) and (stream.supportsRemoteControl|default(false) or stream.supportsMessage|default(false)) %}
+            <div class="stream-controls" role="group" aria-label="{{ t('playback.control_actions_label') }}"
+                data-stream-controls
+                data-control-session-id="{{ stream.rawSessionId|default(stream.id) }}"
+                data-control-server-id="{{ stream.controlServerId|default(now_playing_server_id|default('')) }}"
+                data-control-item-id="{{ stream.itemId|default('') }}"
+                data-control-user="{{ display.user }}"
+                data-control-title="{{ display.title }}"
+                data-control-device="{{ display.device|default('') }}">
+                {% if stream.supportsRemoteControl|default(false) %}
+                    <button class="stream-control-btn" type="button" data-session-action="{{ stream.isPaused|default(false) ? 'unpause' : 'pause' }}">
+                        {{ t(stream.isPaused|default(false) ? 'playback.control_resume' : 'playback.control_pause') }}
+                    </button>
+                {% endif %}
+                {% if stream.supportsMessage|default(false) %}
+                    <button class="stream-control-btn" type="button" data-session-action="message">
+                        {{ t('playback.control_message') }}
+                    </button>
+                {% endif %}
+                {% if stream.supportsRemoteControl|default(false) %}
+                    <button class="stream-control-btn is-danger" type="button" data-session-action="stop">
+                        {{ t('playback.control_stop') }}
+                    </button>
+                {% endif %}
+            </div>
+        {% endif %}
+
         {% if stream.isTranscode %}
             <section class="stream-diagnostics-overlay" id="{{ stream.diagnosticsId }}" data-diagnostics-overlay aria-hidden="true" aria-label="{{ t('playback.transcode_details_for', {title: display.title}) }}" inert>
                 <header class="stream-diagnostics-header">

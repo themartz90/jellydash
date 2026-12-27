@@ -317,4 +317,24 @@ final class NowPlayingFrontendTest extends TestCase
             $stylesheet,
         );
     }
+
+    public function testOptInSessionControlsAssetsAndGatingAreWired(): void
+    {
+        $single = file_get_contents(TEMPLATES_DIR . '/now_playing/index.twig');
+        $multi = file_get_contents(TEMPLATES_DIR . '/now_playing/multiple.twig');
+        $dialogs = file_get_contents(TEMPLATES_DIR . '/now_playing/_session_controls_dialogs.twig');
+        $api = file_get_contents(ROOT_DIR . '/public/api/session-control.php');
+
+        $this->assertIsString($single);
+        $this->assertIsString($multi);
+        $this->assertIsString($dialogs);
+        $this->assertIsString($api);
+        $this->assertStringContainsString("data-session-controls=\"{{ can_control_sessions|default(false) ? '1' : '0' }}\"", $single);
+        $this->assertStringContainsString("data-session-controls=\"{{ can_control_sessions|default(false) ? '1' : '0' }}\"", $multi);
+        $this->assertStringContainsString('session-controls.js?v={{ asset_revision }}', $single);
+        $this->assertStringContainsString('data-session-message-dialog', $dialogs);
+        $this->assertStringContainsString('data-session-stop-dialog', $dialogs);
+        $this->assertStringContainsString('Csrf::validate', $api);
+        $this->assertStringContainsString('canControlSessions()', $api);
+    }
 }

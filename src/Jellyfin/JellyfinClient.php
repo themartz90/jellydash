@@ -544,6 +544,85 @@ final class JellyfinClient implements LibraryOverviewClient
     }
 
     /**
+     * Send a POST command to Jellyfin that may return 204 No Content or an empty body.
+     *
+     * @param array<string, mixed>|null $payload
+     */
+    public function postCommand(string $path, ?array $payload = null, int $timeout = 8): void
+    {
+        if ($this->requester !== null) {
+            ($this->requester)($path, 'POST', $payload, $timeout);
+            return;
+        }
+
+        if (!$this->configured()) {
+            throw new \RuntimeException('Jellyfin URL or API token is missing.');
+        }
+
+        if (!function_exists('curl_init')) {
+            throw new \RuntimeException('The PHP cURL extension is required.');
+        }
+
+        if ($this->curlHandle === null) {
+            $handle = curl_init();
+            if ($handle === false) {
+                throw new \RuntimeException('Could not initialize cURL.');
+            }
+            $this->curlHandle = $handle;
+        } else {
+            curl_reset($this->curlHandle);
+        }
+        $handle = $this->curlHandle;
+
+        $headers = [
+            'Authorization: MediaBrowser Token="' . $this->token . '"',
+        ];
+        if ($payload !== null) {
+            $bodyPayload = json_encode($payload, JSON_THROW_ON_ERROR | JSON_UNESCAPED_SLASHES);
+            $headers[] = 'Content-Type: application/json';
+        } else {
+            $bodyPayload = '';
+            $headers[] = 'Content-Length: 0';
+        }
+
+        $retryAfter = 0;
+        curl_setopt_array($handle, [
+            CURLOPT_URL => $this->baseUrl . $path,
+            CURLOPT_RETURNTRANSFER => true,
+            CURLOPT_CONNECTTIMEOUT => 3,
+            CURLOPT_TIMEOUT => max(1, $timeout),
+            CURLOPT_SSL_VERIFYPEER => $this->verifySsl,
+            CURLOPT_SSL_VERIFYHOST => $this->verifySsl ? 2 : 0,
+            CURLOPT_POST => true,
+            CURLOPT_POSTFIELDS => $bodyPayload,
+            CURLOPT_HTTPHEADER => $headers,
+            CURLOPT_HEADERFUNCTION => static function ($curl, string $line) use (&$retryAfter): int {
+                if (str_starts_with($line, 'HTTP/')) {
+                    $retryAfter = 0;
+                } elseif (stripos($line, 'Retry-After:') === 0) {
+                    $retryAfter = max($retryAfter, \Mk\Framework\Http\RemoteRequestException::parseRetryAfter(substr($line, 12), time()));
+                }
+                return strlen($line);
+            },
+        ]);
+
+        $body = curl_exec($handle);
+        $status = (int) curl_getinfo($handle, CURLINFO_RESPONSE_CODE);
+        $error = curl_error($handle);
+        if ($body === false) {
+            $this->curlHandle = null;
+            throw new \RuntimeException('Jellyfin request failed: ' . $error);
+        }
+
+        if ($status < 200 || $status >= 300) {
+            if (in_array($status, [429, 503], true)) {
+                throw new \Mk\Framework\Http\RemoteRequestException($this->httpErrorMessage($path, $status), $status, $retryAfter);
+            }
+            throw new \RuntimeException($this->httpErrorMessage($path, $status), $status);
+        }
+    }
+
+    /**
      * @param array<string, mixed>|null $payload
      * @return mixed
      */

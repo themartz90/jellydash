@@ -114,9 +114,10 @@
         entry.streamKeys.clear();
     }
     function buildScopedCard(entry, stream) {
+        const rawSessionId = String(stream.rawSessionId || stream.id || '');
         const key = `${entry.id}:${String(stream.id || '')}`;
         const diagnostics = `${entry.id}-${String(stream.diagnosticsId || '')}`;
-        const scoped = {...stream, id:key, diagnosticsId:diagnostics, display:{...stream.display, id:key, diagnosticsId:diagnostics}};
+        const scoped = {...stream, id:key, rawSessionId, controlServerId:String(entry.id || ''), diagnosticsId:diagnostics, display:{...stream.display, id:key, diagnosticsId:diagnostics}};
         const template = document.createElement('template');
         template.innerHTML = window.JellydashMultiCard(scoped).trim();
         const card = template.content.firstElementChild;
@@ -283,6 +284,16 @@
         expire();
         entries.forEach(entry => enqueue(entry));
     }
+    window.JellydashRefreshMultiSource = (serverId) => {
+        const entry = entries.find(item => item.id === serverId);
+        if (entry) {
+            if (entry.timer !== null) {
+                window.clearTimeout(entry.timer);
+                entry.timer = null;
+            }
+            enqueue(entry);
+        }
+    };
     document.addEventListener('visibilitychange', () => document.hidden ? pause() : resume());
     window.addEventListener('pagehide', pause);
     window.addEventListener('pageshow', resume);

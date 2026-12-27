@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use Dotenv\Dotenv;
+use Mk\Framework\Authorization;
 use Mk\Framework\Config;
 use Mk\Framework\Container;
 use Mk\Framework\I18n\LocalePreference;
@@ -20,6 +21,8 @@ Dotenv::createImmutable(ROOT_DIR)->safeLoad();
 
 include_once ROOT_DIR . '/utils/@settings.php';
 include_once ROOT_DIR . '/utils/@api-guard.php';
+
+$canControlSessions = (new Authorization())->canControlSessions();
 
 // Read-only endpoint: release the session lock so this 5s poll never blocks
 // other requests from the same browser on the session lock.
@@ -52,8 +55,12 @@ try {
     foreach ($payload['streams'] as &$stream) {
         $stream['display'] = $presentation->stream($stream);
         unset($stream['displayFacts']);
+        if (!$canControlSessions) {
+            unset($stream['hasSessionId'], $stream['supportsRemoteControl'], $stream['supportsMessage']);
+        }
     }
     unset($stream);
+    $payload['session_controls'] = $canControlSessions;
     $payload['stats']['display'] = $presentation->stats($payload['stats']);
     $payload['refreshed_time'] = $translator->time((new DateTimeImmutable($payload['refreshed_at']))->getTimestamp());
     echo json_encode($payload, JSON_THROW_ON_ERROR);

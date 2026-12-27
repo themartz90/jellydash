@@ -108,6 +108,19 @@ final class JellyfinSessionMapper
         $lastPlaybackCheckIn = $this->utcTimestamp((string) ($session['LastPlaybackCheckIn'] ?? ''));
         $itemId = (string) ($item['Id'] ?? '');
         $sessionId = trim((string) ($session['Id'] ?? ''));
+        $supportedCommands = [];
+        if (is_array($session['SupportedCommands'] ?? null)) {
+            foreach ($session['SupportedCommands'] as $command) {
+                if (is_string($command) && trim($command) !== '') {
+                    $supportedCommands[] = trim($command);
+                }
+            }
+        }
+        $supportsRemoteControl = $sessionId !== '' && filter_var($session['SupportsRemoteControl'] ?? false, FILTER_VALIDATE_BOOL);
+        $supportsMessage = $sessionId !== '' && (
+            in_array('DisplayMessage', $supportedCommands, true)
+            || ($supportsRemoteControl && $supportedCommands === [])
+        );
         $streamId = $sessionId !== '' ? $sessionId : 'stream-' . substr(hash('sha256', implode("\0", [
             (string) ($session['DeviceId'] ?? $session['DeviceName'] ?? ''),
             (string) ($session['UserId'] ?? ''),
@@ -164,8 +177,12 @@ final class JellyfinSessionMapper
         ] : $this->quality($video, $transcoding, $isTranscode);
         $method = $this->method($playMethod, $isTranscode, $isVideoDirect, $isAudioDirect, $type);
 
+        /** @var array<string, mixed> $stream */
         $stream = [
             'id' => $streamId,
+            'hasSessionId' => $sessionId !== '',
+            'supportsRemoteControl' => $supportsRemoteControl,
+            'supportsMessage' => $supportsMessage,
             'playbackOwner' => hash('sha256', json_encode([(string) ($session['UserId'] ?? ''), (string) ($session['DeviceId'] ?? ''), (string) ($session['Client'] ?? '')], JSON_THROW_ON_ERROR)),
             'playbackServer' => hash('sha256', (string) ($item['ServerId'] ?? $session['ServerId'] ?? '')),
             'diagnosticsId' => 'stream-diagnostics-' . substr(hash('sha256', $streamId), 0, 12),

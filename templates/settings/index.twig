@@ -78,6 +78,16 @@
                                         </label>
                                         <small class="settings-note">{{ t('settings.show_recent_help') }}</small>
                                     </div>
+                                    {% if can_configure_session_controls|default(false) %}
+                                        <div class="settings-toggle-option">
+                                            <input type="hidden" name="session_controls_mode" value="{{ session_controls_auth_enabled ? 'authenticated' : 'open' }}">
+                                            <label class="settings-check settings-check-toggle">
+                                                <input type="checkbox" name="session_controls_enabled" value="1" {{ session_controls_enabled ? 'checked' : '' }}>
+                                                <span>{{ t(session_controls_auth_enabled ? 'settings.session_controls_auth' : 'settings.session_controls_open') }}</span>
+                                            </label>
+                                            <small class="settings-note">{{ t(session_controls_auth_enabled ? 'settings.session_controls_auth_help' : 'settings.session_controls_open_help') }}</small>
+                                        </div>
+                                    {% endif %}
                                 </div>
                                 <div class="settings-card-actions">
                                     <button type="submit" class="settings-save-btn">{{ t('settings.save') }}</button>

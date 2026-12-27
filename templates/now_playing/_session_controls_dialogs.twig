@@ -1,0 +1,55 @@
+<div class="session-control-feedback" data-session-control-feedback data-csrf="{{ csrf_token }}" data-default-header="{{ session_controls_default_header|default('Jellydash') }}" role="status" aria-live="polite" hidden></div>
+
+<dialog class="release-dialog session-control-dialog" data-session-message-dialog aria-labelledby="session-message-title" aria-describedby="session-message-target">
+    <section class="release-dialog-card session-control-card">
+        <button class="release-dialog-close" type="button" data-session-dialog-close aria-label="{{ t('playback.control_close') }}">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18 6l-12 12"></path><path d="M6 6l12 12"></path></svg>
+        </button>
+        <span class="release-dialog-kicker">{{ t('playback.control_kicker') }}</span>
+        <h2 id="session-message-title">{{ t('playback.control_message_title') }}</h2>
+        <p id="session-message-target" class="release-dialog-summary session-control-target" data-session-message-target></p>
+        <form class="session-control-form" data-session-message-form novalidate>
+            <label class="settings-field">
+                <span>{{ t('playback.control_message_header') }}</span>
+                <input type="text" name="header" maxlength="80" autocomplete="off" data-session-message-header>
+            </label>
+            <label class="settings-field">
+                <span>{{ t('playback.control_message_text') }}</span>
+                <textarea name="text" rows="3" maxlength="300" required placeholder="{{ t('playback.control_message_placeholder') }}" data-session-message-text></textarea>
+                <small class="session-control-count" data-session-message-count>0 / 300</small>
+            </label>
+            <label class="settings-field">
+                <span>{{ t('playback.control_message_duration') }}</span>
+                <select name="timeout_ms" data-session-message-timeout>
+                    <option value="10000" selected>{{ t('playback.control_duration_10s') }}</option>
+                    <option value="15000">{{ t('playback.control_duration_15s') }}</option>
+                    <option value="30000">{{ t('playback.control_duration_30s') }}</option>
+                    <option value="60000">{{ t('playback.control_duration_60s') }}</option>
+                    <option value="0">{{ t('playback.control_duration_keep') }}</option>
+                </select>
+            </label>
+            <p class="session-control-error" data-session-message-error role="alert" hidden></p>
+            <div class="release-dialog-actions session-control-actions">
+                <button class="release-dialog-import" type="submit" data-session-message-submit>{{ t('playback.control_message_send') }}</button>
+                <button class="release-dialog-dismiss" type="button" data-session-dialog-close>{{ t('playback.control_cancel') }}</button>
+            </div>
+        </form>
+    </section>
+</dialog>
+
+<dialog class="release-dialog session-control-dialog" data-session-stop-dialog aria-labelledby="session-stop-title" aria-describedby="session-stop-warning">
+    <section class="release-dialog-card session-control-card">
+        <button class="release-dialog-close" type="button" data-session-dialog-close aria-label="{{ t('playback.control_close') }}">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18 6l-12 12"></path><path d="M6 6l12 12"></path></svg>
+        </button>
+        <span class="release-dialog-kicker">{{ t('playback.control_kicker') }}</span>
+        <h2 id="session-stop-title">{{ t('playback.control_stop_title') }}</h2>
+        <p class="release-dialog-summary session-control-target" data-session-stop-target></p>
+        <p id="session-stop-warning" class="release-dialog-summary">{{ t('playback.control_stop_warning') }}</p>
+        <p class="session-control-error" data-session-stop-error role="alert" hidden></p>
+        <div class="release-dialog-actions session-control-actions">
+            <button class="release-dialog-import is-danger" type="button" data-session-stop-confirm>{{ t('playback.control_stop_confirm') }}</button>
+            <button class="release-dialog-dismiss" type="button" data-session-dialog-close>{{ t('playback.control_cancel') }}</button>
+        </div>
+    </section>
+</dialog>

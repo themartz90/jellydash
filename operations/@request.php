@@ -124,6 +124,24 @@ use Mk\Framework\View;
         $seerrManagement = null;
         $seerrFileRemoval = null;
         $authEnabled = Config::bool('AUTH_ENABLED', false);
+        $sessionControls = null;
+        if (($all || $section === 'general') && array_key_exists('session_controls_mode', $_POST)) {
+            $auth = new Authorization();
+            if (!$auth->canConfigureSessionControls()) {
+                $reject(403, 'shell.forbidden', 'Forbidden');
+            }
+            $mode = $authEnabled ? 'authenticated' : 'open';
+            if ($_POST['session_controls_mode'] !== $mode) {
+                $reject(409, 'settings.session_controls_changed', 'Session control settings changed. Reload Settings and try again.');
+            }
+            if (AppSettings::sessionControls($authEnabled) === null) {
+                $reject(503, 'settings.session_controls_unavailable', 'Session control settings are unavailable. Try again later.');
+            }
+            if (array_key_exists('session_controls_enabled', $_POST) && $_POST['session_controls_enabled'] !== '1') {
+                $reject(400, 'settings.session_controls_invalid', 'Invalid session control setting.');
+            }
+            $sessionControls = isset($_POST['session_controls_enabled']) ? '1' : '0';
+        }
         if (($all || $section === 'seerr') && array_key_exists('seerr_management_mode', $_POST)) {
             $mode = $authEnabled ? 'authenticated' : 'open';
             if ($_POST['seerr_management_mode'] !== $mode || !(new JellyseerrClient())->isConfigured()) {
@@ -211,6 +229,9 @@ use Mk\Framework\View;
         }
         if ($seerrFileRemoval !== null) {
             AppSettings::set(AppSettings::seerrFileRemovalKey($authEnabled), $seerrFileRemoval);
+        }
+        if ($sessionControls !== null) {
+            AppSettings::set(AppSettings::sessionControlsKey($authEnabled), $sessionControls);
         }
         if ($all || $section === 'exclusions') {
             $exclude = is_array($_POST['trending_exclude'] ?? null) ? $_POST['trending_exclude'] : [];

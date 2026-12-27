@@ -116,6 +116,21 @@ final class AppSettings
         }
     }
 
+    public static function sessionControlsKey(bool $authEnabled): string
+    {
+        return $authEnabled ? 'session_controls_authenticated' : 'session_controls_open';
+    }
+
+    /** Null means the preference could not be read. Defaults off in both modes. */
+    public static function sessionControls(bool $authEnabled): ?bool
+    {
+        try {
+            return self::getFresh(self::sessionControlsKey($authEnabled), requireAvailable: true) === '1';
+        } catch (\RuntimeException) {
+            return null;
+        }
+    }
+
     /**
      * @return array<string, string>
      */

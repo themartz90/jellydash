@@ -26,6 +26,7 @@ class Authorization
     public const CAPABILITY_ENROLL_PUSH = 'enroll_push';
     public const CAPABILITY_MANAGE_OWN_PUSH = 'manage_own_push';
     public const CAPABILITY_MANAGE_ALL_PUSH = 'manage_all_push';
+    public const CAPABILITY_CONTROL_SESSIONS = 'control_sessions';
 
     private const SESSION_USER = 'auth_user';
     private const SESSION_LOGIN_TIME = 'auth_login_time';
@@ -130,6 +131,7 @@ class Authorization
         $role = (int) $user['role'];
 
         return match ($capability) {
+            self::CAPABILITY_CONTROL_SESSIONS => $role === self::ROLE_OWNER,
             self::CAPABILITY_MANAGE_GLOBAL,
             self::CAPABILITY_MANAGE_ALL_PUSH => $role <= self::ROLE_ADMIN,
             self::CAPABILITY_ENROLL_PUSH,
@@ -149,6 +151,19 @@ class Authorization
     {
         return $this->canManageSeerrRequests($client)
             && AppSettings::seerrFileRemoval(Config::bool('AUTH_ENABLED', false)) === true;
+    }
+
+    public function canControlSessions(): bool
+    {
+        return $this->can(self::CAPABILITY_CONTROL_SESSIONS)
+            && AppSettings::sessionControls(Config::bool('AUTH_ENABLED', false)) === true;
+    }
+
+    public function canConfigureSessionControls(): bool
+    {
+        return Config::bool('AUTH_ENABLED', false)
+            ? $this->hasRole(self::ROLE_OWNER)
+            : $this->can(self::CAPABILITY_MANAGE_GLOBAL);
     }
 
     public function canSendGlobalNotificationTest(): bool

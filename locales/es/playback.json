@@ -1008,5 +1008,227 @@
         "status": "draft",
         "text": "Error en la reproducción directa",
         "source": "sha256:c67ff449aebe16163b334889f4eb2c29bfa595d84f746b37dc820b6b23738b29"
+    },
+    {
+        "key": "playback.control_actions_label",
+        "status": "draft",
+        "text": "Controles de sesión",
+        "source": "sha256:034e686a6f906eb2bc7c587388fca92fa520b4488ae1db77ba97dc2a9f0098d9"
+    },
+    {
+        "key": "playback.control_pause",
+        "status": "draft",
+        "text": "Pausar",
+        "source": "sha256:3110f9f8d62ce4eb9480649f78fa788e39dbd2f7c16cdcebb70fa9ba02078c72"
+    },
+    {
+        "key": "playback.control_resume",
+        "status": "draft",
+        "text": "Reanudar",
+        "source": "sha256:50579687c66665857f0d76f73f3b9d339e865be196e3b3a1eee9ca7eca12b11b"
+    },
+    {
+        "key": "playback.control_message",
+        "status": "draft",
+        "text": "Mensaje",
+        "source": "sha256:187ebe56b8324f21a33505068c315aa70d2a5ac329819c36f4c17533607c1e29"
+    },
+    {
+        "key": "playback.control_stop",
+        "status": "draft",
+        "text": "Detener",
+        "source": "sha256:cb8a981d0af65659db8072b18dd8942c307b8fa17e895bef34fe1c334391c7c5"
+    },
+    {
+        "key": "playback.control_kicker",
+        "status": "draft",
+        "text": "Sesión activa",
+        "source": "sha256:e1e53a2057f97e0ec5871f9ef283f356d9f86ecb88a817cf380e530e1da5fcf6"
+    },
+    {
+        "key": "playback.control_close",
+        "status": "draft",
+        "text": "Cerrar",
+        "source": "sha256:887f862350b332fd411d935d832265fe4c5bbf7e48460bb41003765974f03d4d"
+    },
+    {
+        "key": "playback.control_cancel",
+        "status": "draft",
+        "text": "Cancelar",
+        "source": "sha256:c0228cf1ef67f609f6b24bade8d5199e803ed85e4f043e1203dc1934404ae158"
+    },
+    {
+        "key": "playback.control_sending",
+        "status": "draft",
+        "text": "Enviando...",
+        "source": "sha256:84210694fe683201b04a0b1228ec0ded671e4f02731b8bfa95d7114923bc5c14"
+    },
+    {
+        "key": "playback.control_target_format",
+        "status": "draft",
+        "text": "{title} ({viewer})",
+        "source": "sha256:6ca738fee43b57e710cac2bc13c4b2ce7b4144ffc780d959875f0ea7177f363c"
+    },
+    {
+        "key": "playback.control_message_title",
+        "status": "draft",
+        "text": "Enviar mensaje en pantalla",
+        "source": "sha256:38acf04922e2293e28a0c59c6418c759cdb968126afe73c92f3797f4a0c225ac"
+    },
+    {
+        "key": "playback.control_message_header",
+        "status": "draft",
+        "text": "Título",
+        "source": "sha256:c29cfb23296d9774d573471f02473fee8442502db42315abe7c4edd4e02e543d"
+    },
+    {
+        "key": "playback.control_message_text",
+        "status": "draft",
+        "text": "Mensaje",
+        "source": "sha256:187ebe56b8324f21a33505068c315aa70d2a5ac329819c36f4c17533607c1e29"
+    },
+    {
+        "key": "playback.control_message_placeholder",
+        "status": "draft",
+        "text": "Escribe un mensaje breve para esta pantalla",
+        "source": "sha256:19b140a928fc1e1883007e2bb4c4d18551bccb70c6e8285542aa93609c1023d7"
+    },
+    {
+        "key": "playback.control_message_duration",
+        "status": "draft",
+        "text": "Duración en pantalla",
+        "source": "sha256:54af8d4e4a9bf5dbf6867679f67c27a46ca36cbc5bdc6de5d4b25cdf23fed0b9"
+    },
+    {
+        "key": "playback.control_duration_10s",
+        "status": "draft",
+        "text": "10 segundos",
+        "source": "sha256:94923aba01647f1537874d3e06ffba638b69ae8671e50b3381c04ee4825a33ec"
+    },
+    {
+        "key": "playback.control_duration_15s",
+        "status": "draft",
+        "text": "15 segundos",
+        "source": "sha256:eb8db08464d9f3bc6d0b70f2476b2f0feef01377cfec3934825bc51204181faf"
+    },
+    {
+        "key": "playback.control_duration_30s",
+        "status": "draft",
+        "text": "30 segundos",
+        "source": "sha256:0c5aa34cbea015ada47d04cfc7af48a6b84a8cf589a02c39cc76f8c381a16926"
+    },
+    {
+        "key": "playback.control_duration_60s",
+        "status": "draft",
+        "text": "60 segundos",
+        "source": "sha256:5c96912c3685bcf1c64c432b4888267a9260535fa1b37ced916e65521dde5be0"
+    },
+    {
+        "key": "playback.control_duration_keep",
+        "status": "draft",
+        "text": "Hasta que se cierre",
+        "source": "sha256:3e2716870014773ea72d66d5b65f9563c87d6edbd8bbe5a768d5faf5c6ed6095"
+    },
+    {
+        "key": "playback.control_message_send",
+        "status": "draft",
+        "text": "Enviar mensaje",
+        "source": "sha256:c01f2d403c30f59b3acb1c3e3db591ae32a118f9342ca2bb7389a0ede607ce0f"
+    },
+    {
+        "key": "playback.control_message_required",
+        "status": "draft",
+        "text": "Introduce un mensaje para mostrar.",
+        "source": "sha256:119a0c7bec263b4b12399b1ff6935081cfef0d66a1c969677ba04412f349ce6f"
+    },
+    {
+        "key": "playback.control_stop_title",
+        "status": "draft",
+        "text": "¿Detener la reproducción?",
+        "source": "sha256:d7b38f031c6202fb215049a414ca2575673338311f634e32aa75136375f5de36"
+    },
+    {
+        "key": "playback.control_stop_warning",
+        "status": "draft",
+        "text": "Esto detiene la reproducción de inmediato en el dispositivo del usuario.",
+        "source": "sha256:da5beacb9434e2d39128fdffe7d3196d056fb038a6fbe550ef886c49915f0b80"
+    },
+    {
+        "key": "playback.control_stop_confirm",
+        "status": "draft",
+        "text": "Detener reproducción",
+        "source": "sha256:4b629c2a2fdf0f711198095a19d7af2da6311dcbfca4ef99bae62cc09bd8f62c"
+    },
+    {
+        "key": "playback.control_paused_ok",
+        "status": "draft",
+        "text": "Reproducción en pausa.",
+        "source": "sha256:12da71ea52fe7a1a794c7bead2b9eac2303a7d9c234555fe3cef7461e03dd7ca"
+    },
+    {
+        "key": "playback.control_resumed_ok",
+        "status": "draft",
+        "text": "Reproducción reanudada.",
+        "source": "sha256:9896838b208fdeb03cecfa50d3331dd9190bd9e4a198de85f7af9da08a314b7b"
+    },
+    {
+        "key": "playback.control_stopped_ok",
+        "status": "draft",
+        "text": "Reproducción detenida.",
+        "source": "sha256:04aefa791095f6810add511e0a05aa799abc8ba1d862b02c0b479d6a41cd60af"
+    },
+    {
+        "key": "playback.control_message_ok",
+        "status": "draft",
+        "text": "Mensaje enviado.",
+        "source": "sha256:88e9632c2aa58b1847f11efac1bba829f7fc9763b45faa19688b6d9dd5dadc17"
+    },
+    {
+        "key": "playback.control_method_error",
+        "status": "draft",
+        "text": "Usa POST para controlar la sesión.",
+        "source": "sha256:de62f0f0823974ed4e9f1f0cfabaefe797f9b150fd45a1d1467bf9e10baa34a1"
+    },
+    {
+        "key": "playback.control_invalid_request",
+        "status": "draft",
+        "text": "Revisa los datos del comando e inténtalo de nuevo.",
+        "source": "sha256:88eae1af9dfed692208b2a4330c79b2bf40162cb818c52f222f7aaf62c43dea6"
+    },
+    {
+        "key": "playback.control_forbidden",
+        "status": "draft",
+        "text": "Los controles de sesión están desactivados o requieren una cuenta de propietario.",
+        "source": "sha256:f499d64198d15bbd5bb1b965f02f85851d26239ea00342f095d42955fc686844"
+    },
+    {
+        "key": "playback.control_server_unavailable",
+        "status": "draft",
+        "text": "Este servidor Jellyfin no está disponible en este momento.",
+        "source": "sha256:b25dae6e9e7186300ce1014d2fe3d69dc7067b360c3df8bb91588b8a79403a37"
+    },
+    {
+        "key": "playback.control_session_gone",
+        "status": "draft",
+        "text": "Esta sesión de reproducción ya no está activa.",
+        "source": "sha256:d16d940d1d393f9440cd820fd75e71c0bb5f5149644001902f1bddcbe5263fe0"
+    },
+    {
+        "key": "playback.control_session_changed",
+        "status": "draft",
+        "text": "El usuario empezó a reproducir otro título. Espera a que se actualice e inténtalo de nuevo.",
+        "source": "sha256:2a9df685b78bfc5b5ca0079be54e0dfd832c2846ca7b93f4a2225131e40fb7d2"
+    },
+    {
+        "key": "playback.control_unsupported",
+        "status": "draft",
+        "text": "Este cliente no admite ese comando.",
+        "source": "sha256:be58143017afe142e80f5d2d7897043092e91c34604a57f5e95c9b81213181fc"
+    },
+    {
+        "key": "playback.control_failed",
+        "status": "draft",
+        "text": "No se pudo enviar el comando a Jellyfin.",
+        "source": "sha256:73de0c918d201fafbf16b7fb51aa5b5745e1e82f970e614c172d9d537995548b"
     }
 ]

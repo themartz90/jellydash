@@ -218,6 +218,46 @@
         }
     }
 
+    function sessionControls(stream) {
+        if (root.dataset?.sessionControls !== '1') {
+            return '';
+        }
+        const canRemote = Boolean(stream.supportsRemoteControl);
+        const canMessage = Boolean(stream.supportsMessage);
+        if (!canRemote && !canMessage) {
+            return '';
+        }
+        const rawSessionId = String(stream.rawSessionId || stream.id || '');
+        if (!rawSessionId) {
+            return '';
+        }
+        const serverId = String(stream.controlServerId ?? root.dataset?.serverId ?? '');
+        const buttons = [];
+        if (canRemote) {
+            const action = stream.isPaused ? 'unpause' : 'pause';
+            const labelText = stream.isPaused ? t('control_resume', 'Resume') : t('control_pause', 'Pause');
+            buttons.push(`<button class="stream-control-btn" type="button" data-session-action="${action}">${escapeHtml(labelText)}</button>`);
+        }
+        if (canMessage) {
+            buttons.push(`<button class="stream-control-btn" type="button" data-session-action="message">${escapeHtml(t('control_message', 'Message'))}</button>`);
+        }
+        if (canRemote) {
+            buttons.push(`<button class="stream-control-btn is-danger" type="button" data-session-action="stop">${escapeHtml(t('control_stop', 'Stop'))}</button>`);
+        }
+        return `
+            <div class="stream-controls" role="group" aria-label="${escapeAttr(t('control_actions_label', 'Session controls'))}"
+                data-stream-controls
+                data-control-session-id="${escapeAttr(rawSessionId)}"
+                data-control-server-id="${escapeAttr(serverId)}"
+                data-control-item-id="${escapeAttr(stream.itemId || '')}"
+                data-control-user="${escapeAttr(stream.user || '')}"
+                data-control-title="${escapeAttr(stream.title || '')}"
+                data-control-device="${escapeAttr(stream.device || '')}">
+                ${buttons.join('')}
+            </div>
+        `;
+    }
+
     function card(stream) {
         stream = { ...stream, ...stream.display };
         const itemUrl = safeJellyfinUrl(stream.jellyfinUrl);
@@ -251,6 +291,7 @@
                     ${watcher(stream, false)}
                     ${streamDetails(stream)}
                     ${progress(stream, false)}
+                    ${sessionControls(stream)}
                     ${transcodeDiagnostics(stream)}
                 </div>
             </article>
@@ -310,7 +351,11 @@
 
             const interactionAttributes = current.hasAttribute('data-diagnostics-overlay')
                 ? ['aria-hidden', 'inert']
-                : (current.hasAttribute('data-diagnostics-open') ? ['aria-expanded', 'disabled'] : []);
+                : (current.hasAttribute('data-diagnostics-open')
+                    ? ['aria-expanded', 'disabled']
+                    : (current.hasAttribute('data-session-action') && current.hasAttribute('data-control-busy')
+                        ? ['disabled', 'data-control-busy']
+                        : []));
             if (current.hasAttribute('data-avatar-img') && next.hasAttribute('data-avatar-img')) {
                 interactionAttributes.push('data-avatar-bound');
             }
@@ -709,6 +754,12 @@
             if (resumePending) { resumePending = false; refreshNowPlaying().catch(renderError); }
         }
     }
+
+    window.JellydashRefreshNowPlaying = () => {
+        if (!multiView) {
+            refreshNowPlaying().catch(renderError);
+        }
+    };
 
     if (multiView) {
         window.JellydashMultiCard = card;

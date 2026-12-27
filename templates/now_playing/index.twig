@@ -51,7 +51,7 @@
 
 {% block dashboard_content %}
     <div class="now-playing-page" data-now-playing-page data-server-id="{{ now_playing_server_id|default('') }}">
-        <div class="now-playing-live{{ streams is not empty ? ' has-streams' : '' }}" data-now-playing-root data-server-id="{{ now_playing_server_id|default('') }}">
+        <div class="now-playing-live{{ streams is not empty ? ' has-streams' : '' }}" data-now-playing-root data-server-id="{{ now_playing_server_id|default('') }}" data-session-controls="{{ can_control_sessions|default(false) ? '1' : '0' }}">
             {% if is_loading|default(false) %}
                 {% include "now_playing/_loading.twig" %}
             {% elseif streams is empty %}
@@ -87,6 +87,9 @@
             </section>
         {% endif %}
     </div>
+    {% if can_control_sessions|default(false) %}
+        {% include "now_playing/_session_controls_dialogs.twig" %}
+    {% endif %}
 {% endblock %}
 
 {% block browser_i18n %}
@@ -105,6 +108,16 @@
         'playback.direct_play', 'playback.direct_stream', 'playback.unknown', 'playback.unknown_title',
         'playback.unknown_user', 'playback.unknown_remaining', 'playback.source_unknown', 'playback.output_unknown', 'playback.open_jellyfin',
     ]) %}
+    {% if can_control_sessions|default(false) %}
+        {% set keys = keys|merge([
+            'playback.control_pause', 'playback.control_resume', 'playback.control_message', 'playback.control_stop',
+            'playback.control_actions_label', 'playback.control_paused_ok', 'playback.control_resumed_ok',
+            'playback.control_stopped_ok', 'playback.control_message_ok', 'playback.control_message_required',
+            'playback.control_failed', 'playback.control_session_gone', 'playback.control_session_changed',
+            'playback.control_unsupported', 'playback.control_sending', 'playback.control_message_send',
+            'playback.control_stop_confirm', 'playback.control_target_format',
+        ]) %}
+    {% endif %}
     {% if show_recently_added %}
         {% set keys = keys|merge([
             'playback.show', 'playback.hide', 'playback.open_jellyfin', 'playback.media',
@@ -131,6 +144,9 @@
 {% block page_scripts %}
     {% if downloads_configured %}<script src="/assets/js/download-indicator.js?v={{ asset_revision }}"></script>{% endif %}
     <script src="/assets/js/now-playing.js?v={{ asset_revision }}"></script>
+    {% if can_control_sessions|default(false) %}
+        <script src="/assets/js/session-controls.js?v={{ asset_revision }}"></script>
+    {% endif %}
     {% if show_recently_added %}
         <script src="/assets/js/recently-added.js?v={{ asset_revision }}"></script>
     {% endif %}

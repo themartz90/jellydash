@@ -2499,6 +2499,134 @@ svg.icon-filled {
     pointer-events: auto;
 }
 
+.stream-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+}
+
+.stream-control-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 34px;
+    padding: 0 12px;
+    color: rgba(255, 255, 255, .92);
+    font: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1;
+    cursor: pointer;
+    border: 1px solid rgba(255, 255, 255, .16);
+    border-radius: 9px;
+    background: rgba(15, 13, 28, .66);
+    transition: background .16s ease, border-color .16s ease, color .16s ease, opacity .16s ease;
+}
+
+.stream-control-btn:hover:not(:disabled) {
+    border-color: rgba(137, 108, 255, .48);
+    background: rgba(124, 92, 255, .2);
+}
+
+.stream-control-btn:focus-visible {
+    outline: 2px solid var(--color-purple-soft);
+    outline-offset: 2px;
+}
+
+.stream-control-btn.is-danger {
+    color: #ffd1d7;
+    border-color: rgba(244, 63, 94, .34);
+    background: rgba(244, 63, 94, .14);
+}
+
+.stream-control-btn.is-danger:hover:not(:disabled) {
+    border-color: rgba(244, 63, 94, .6);
+    background: rgba(244, 63, 94, .26);
+}
+
+.stream-control-btn:disabled {
+    opacity: .6;
+    cursor: wait;
+}
+
+.session-control-feedback {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    z-index: 80;
+    max-width: min(360px, calc(100vw - 32px));
+    padding: 11px 15px;
+    color: #e9fff7;
+    font-size: 13px;
+    font-weight: 600;
+    border: 1px solid rgba(52, 216, 166, .42);
+    border-radius: 12px;
+    background: rgba(12, 34, 29, .95);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, .42);
+}
+
+.session-control-feedback.is-error {
+    color: #ffe2e6;
+    border-color: rgba(244, 63, 94, .48);
+    background: rgba(45, 13, 21, .95);
+}
+
+.session-control-card {
+    max-width: 440px;
+}
+
+.session-control-target {
+    color: #fff;
+    font-weight: 600;
+}
+
+.session-control-form {
+    display: grid;
+    gap: 12px;
+    margin-top: 14px;
+}
+
+.session-control-form textarea,
+.session-control-form select {
+    width: 100%;
+    padding: 10px 12px;
+    color: #fff;
+    font: inherit;
+    font-size: 14px;
+    border: 1px solid rgba(255, 255, 255, .14);
+    border-radius: 10px;
+    background: rgba(13, 11, 24, .78);
+}
+
+.session-control-form textarea {
+    min-height: 84px;
+    resize: vertical;
+}
+
+.session-control-count {
+    color: rgba(255, 255, 255, .52);
+    font-size: 11px;
+    text-align: right;
+}
+
+.session-control-error {
+    margin: 10px 0 0;
+    color: #ffb4be;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.session-control-actions .is-danger {
+    color: #fff;
+    border-color: rgba(244, 63, 94, .65);
+    background: #be123c;
+}
+
+.session-control-actions .is-danger:hover:not(:disabled) {
+    background: #e11d48;
+}
+
 .stream-diagnostics-header {
     display: flex;
     align-items: flex-start;

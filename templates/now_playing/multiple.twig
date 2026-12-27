@@ -31,7 +31,7 @@
 {% endblock %}
 
 {% block dashboard_content %}
-<div class="multi-now-playing" data-multi-now-playing data-now-playing-root
+<div class="multi-now-playing" data-multi-now-playing data-now-playing-root data-session-controls="{{ can_control_sessions|default(false) ? '1' : '0' }}"
      data-sources="{{ multi_servers|json_encode|e('html_attr') }}">
     {% for server in multi_servers %}
         <section class="multi-source" data-source-id="{{ server.id }}" aria-labelledby="multi-source-title-{{ loop.index }}">
@@ -40,6 +40,9 @@
         </section>
     {% endfor %}
 </div>
+{% if can_control_sessions|default(false) %}
+    {% include "now_playing/_session_controls_dialogs.twig" %}
+{% endif %}
 {% endblock %}
 
 {% block browser_i18n %}
@@ -50,5 +53,8 @@
 {% block page_scripts %}
     {% if downloads_configured %}<script src="/assets/js/download-indicator.js?v={{ asset_revision }}"></script>{% endif %}
     <script src="/assets/js/now-playing.js?v={{ asset_revision }}"></script>
+    {% if can_control_sessions|default(false) %}
+        <script src="/assets/js/session-controls.js?v={{ asset_revision }}"></script>
+    {% endif %}
     <script src="/assets/js/multi-now-playing.js?v={{ asset_revision }}"></script>
 {% endblock %}

@@ -75,7 +75,7 @@ The viewing activity is fictional. Movie and TV artwork comes from [TMDB](https:
 
 ## Features
 
-- **Now Playing.** Live cards for every active stream: artwork, user, quality, progress and the playback method (Direct Play, Remux or Transcode, with the reasons Jellyfin reports). Live TV channels from tuners like Tunarr show up too, with real program progress and a red on-air badge.
+- **Now Playing.** Live cards for every active stream: artwork, user, quality, progress and the playback method (Direct Play, Remux or Transcode, with the reasons Jellyfin reports). Live TV channels from tuners like Tunarr show up too, with real program progress and a red on-air badge. Optional session controls (pause, resume, stop, and on-screen messages) are off by default; turn them on under **Settings > General**. When login is enabled, only owners can enable or use them.
 
 - **Multiple Jellyfin servers.** Connect additional Jellyfin servers from **Settings > Connections**. See active streams from every connected server together on **Now Playing > All servers**, or pick one server in the sidebar for its History, Statistics, recaps, Libraries and Server Activity.
 
