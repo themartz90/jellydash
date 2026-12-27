@@ -1072,5 +1072,159 @@
         "status": "draft",
         "text": "Abrir las reproducciones de {device} ({client}) en el historial",
         "source": "sha256:7dc96b0bfa7cf918958c1434f70f5fdb9e1d8f04089fafff3a0af5f69e80b972"
+    },
+    {
+        "key": "statistics.viewer_profile",
+        "text": "Perfil del espectador",
+        "status": "draft",
+        "source": "sha256:a95e575ebbe891bed9fc354eaf8175b1997cffb798cc944d80d33dddeeeb50ab"
+    },
+    {
+        "key": "statistics.viewer_profile_link",
+        "text": "Abrir el perfil de {name} ({watch})",
+        "status": "draft",
+        "source": "sha256:832f334d5af37219338e2bcb1045f014a424b7df543af6d6a561409f6e8f9776"
+    },
+    {
+        "key": "statistics.viewer_table_link",
+        "text": "Abrir el perfil de {user}: {watch}, {plays}, promedio de {average} por reproducción, {share} del tiempo total",
+        "status": "draft",
+        "source": "sha256:f038228d904ab8697ded729f0c969745e48f3115cb016dca5236702e67c5fdfd"
+    },
+    {
+        "key": "statistics.viewer_select_label",
+        "text": "Espectador",
+        "status": "draft",
+        "source": "sha256:cc290deae7787b91f5b9299fe148cc54052e9b506f482077588764a70c02376d"
+    },
+    {
+        "key": "statistics.viewer_switch",
+        "text": "Mostrar",
+        "status": "draft",
+        "source": "sha256:7fa4d7d5848abf6d409e300fb64221fa53b4c60a5a53cc4e213be6346c9ddd19"
+    },
+    {
+        "key": "statistics.viewer_no_viewers_title",
+        "text": "Todavía no hay espectadores registrados",
+        "status": "draft",
+        "source": "sha256:aa4be0241af444dbd6e37b4bb6cc5cbc618b5d6a5d1d5e3ce6a78ee95e382996"
+    },
+    {
+        "key": "statistics.viewer_no_viewers_body",
+        "text": "Los perfiles van a aparecer acá cuando Jellydash registre historial de reproducción en este servidor.",
+        "status": "draft",
+        "source": "sha256:425487e9634fa9c4786cf8203a50f92187d8443d79672488849c792f4213201d"
+    },
+    {
+        "key": "statistics.viewer_summary",
+        "text": "Resumen del espectador",
+        "status": "draft",
+        "source": "sha256:afa137b08a8bf7a98a581dd08d33e2a394b946d6f98862971d441849c7e40475"
+    },
+    {
+        "key": "statistics.viewer_share_pill",
+        "text": "{share} del tiempo del servidor",
+        "status": "draft",
+        "source": "sha256:95f7976faf8abdba299bd5afa5cb4813cdc993c8a76787966ee48adc9fee734d"
+    },
+    {
+        "key": "statistics.viewer_first_seen",
+        "text": "Primera vez el {date}",
+        "status": "draft",
+        "source": "sha256:f70dbc17a82ff79ce82e5a8dd5c398450ad00ee3605a36781f6f60d3b8bd3aba"
+    },
+    {
+        "key": "statistics.viewer_last_seen",
+        "text": "Última vez el {date}",
+        "status": "draft",
+        "source": "sha256:03fbde4f937b4483cae42f5c018fcbf26248e32314ae9ccdeec1b4767774304e"
+    },
+    {
+        "key": "statistics.viewer_lifetime_totals",
+        "text": "{watch} en {plays} reproducciones totales",
+        "status": "draft",
+        "source": "sha256:20d9d23ffd379d7041ed31391008747d76fb7dc190fd84e1110ae86fbd001b0b"
+    },
+    {
+        "key": "statistics.viewer_open_history",
+        "text": "Ver en Historial",
+        "status": "draft",
+        "source": "sha256:26842f38cf14c6474ff8477de2cfb6d7cf1eac03e404ff50f412dcd1f1d9a69c"
+    },
+    {
+        "key": "statistics.viewer_empty_period_title",
+        "text": "Sin actividad en este período",
+        "status": "draft",
+        "source": "sha256:95a0479073b590cdd9bbd739d2315f1b0237366662f25b4ec35d17ec171fa33b"
+    },
+    {
+        "key": "statistics.viewer_empty_period_body",
+        "text": "{name} no tiene reproducciones registradas en este período. Probá otro rango o todo el tiempo.",
+        "status": "draft",
+        "source": "sha256:29627f12caa830db9068a350c8bdb306fded8d4fdf2d34104a53917f2ce7b550"
+    },
+    {
+        "key": "statistics.viewer_activity_subtitle",
+        "text": "Evolución del tiempo de reproducción y horarios pico",
+        "status": "draft",
+        "source": "sha256:92582322fbf9d7a1ce9b08f72d35af5bb2c2694020f2da52346d380e8ddea0c4"
+    },
+    {
+        "key": "statistics.viewer_top_titles",
+        "text": "Títulos más vistos",
+        "status": "draft",
+        "source": "sha256:991526d9d2f2416365315fa3e00deb4d28af5978d9a1e3de34f45a2e93a1c5a4"
+    },
+    {
+        "key": "statistics.viewer_top_titles_subtitle",
+        "text": "Ordenado por tiempo de reproducción en este período",
+        "status": "draft",
+        "source": "sha256:3808d3bac4ee86200d2d60668a0239b6e3fde7f236c18fd0f0be0285825b66b3"
+    },
+    {
+        "key": "statistics.viewer_playback_subtitle",
+        "text": "Métodos de reproducción y motivos de transcodificación",
+        "status": "draft",
+        "source": "sha256:48e226340383f1265632ace9fa82993e24b412b1cc08a4851b4fdfe761f5e353"
+    },
+    {
+        "key": "statistics.viewer_devices_subtitle",
+        "text": "Aplicaciones y dispositivos preferidos",
+        "status": "draft",
+        "source": "sha256:6952fe81eca12d1e47153f6b6f310a25b6108b4275c02c3dcabe235ecd706f8d"
+    },
+    {
+        "key": "statistics.viewer_device_breakdown",
+        "text": "por tiempo de reproducción",
+        "status": "draft",
+        "source": "sha256:fea92699da5156b399f67b2a88d353f43067051bd74df10005b4e165566a1065"
+    },
+    {
+        "key": "statistics.viewer_no_devices",
+        "text": "No hay actividad de dispositivos en este período.",
+        "status": "draft",
+        "source": "sha256:5caa9ae3635ad4709c7c2ecb86d048321c645451409898b88184e18311a032e0"
+    },
+    {
+        "key": "statistics.viewer_unknown_device",
+        "text": "Dispositivo desconocido",
+        "status": "draft",
+        "source": "sha256:a38e11d0847299136b940cd1f3bc68f2e4bbd6565482d31de781d650c431ceac"
+    },
+    {
+        "key": "statistics.viewer_title_meta",
+        "text": "{plays} · {duration}",
+        "status": "draft",
+        "source": "sha256:523cebac93300dee7ee08e5f600300d52a2f585136be2cc79bac97e91c8b88a2"
+    },
+    {
+        "key": "statistics.viewer_active_days",
+        "forms": {
+            "one": "{count} día activo",
+            "many": "{count} días activos",
+            "other": "{count} días activos"
+        },
+        "status": "draft",
+        "source": "sha256:7bd3a4103360c942a665aca5eeca92c6c642794000d909cdb7c347c974b9b7fa"
     }
 ]

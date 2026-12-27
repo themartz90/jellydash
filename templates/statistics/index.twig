@@ -174,8 +174,9 @@
                 </div>
                 <div class="stats-user-list">
                     {% for user in stats.topUsers %}
-                        {% if user.href is defined %}
-                            <a class="stats-user-row stats-user-link" href="{{ user.href }}" aria-label="{{ t('statistics.watch_history', {name: user.user, watch: user.watch}) }}">
+                        {% set user_target = user.profileHref|default(user.href|default('')) %}
+                        {% if user_target %}
+                            <a class="stats-user-row stats-user-link" href="{{ user_target }}" aria-label="{{ user.profileHref is defined ? t('statistics.viewer_profile_link', {name: user.user, watch: user.watch}) : t('statistics.watch_history', {name: user.user, watch: user.watch}) }}">
                         {% else %}
                             <div class="stats-user-row">
                         {% endif %}
@@ -184,7 +185,7 @@
                                 <p><strong>{{ user.user }}</strong><small>{{ user.watch }}</small></p>
                                 <span class="stats-track"><i style="width: {{ user.w }}; background: {{ user.color }}"></i></span>
                             </div>
-                        {% if user.href is defined %}</a>{% else %}</div>{% endif %}
+                        {% if user_target %}</a>{% else %}</div>{% endif %}
                     {% else %}
                         <p class="stats-empty-note">{{ t('statistics.no_user_history') }}</p>
                     {% endfor %}
@@ -493,8 +494,9 @@
                 <span>{{ t('statistics.share') }}</span>
             </div>
             {% for user in stats.usersTable %}
-                {% if user.href is defined %}
-                    <a class="stats-user-table-row stats-user-table-link" href="{{ user.href }}" aria-label="{{ t('statistics.user_table_link', {user: user.user, watch: user.watch, plays: t('statistics.plays_label_value', {count: user.plays}), average: user.avg, share: user.shareLabel|default(user.share)}) }}">
+                {% set user_target = user.profileHref|default(user.href|default('')) %}
+                {% if user_target %}
+                    <a class="stats-user-table-row stats-user-table-link" href="{{ user_target }}" aria-label="{{ user.profileHref is defined ? t('statistics.viewer_table_link', {user: user.user, watch: user.watch, plays: t('statistics.plays_label_value', {count: user.plays}), average: user.avg, share: user.shareLabel|default(user.share)}) : t('statistics.user_table_link', {user: user.user, watch: user.watch, plays: t('statistics.plays_label_value', {count: user.plays}), average: user.avg, share: user.shareLabel|default(user.share)}) }}">
                 {% else %}
                     <article class="stats-user-table-row">
                 {% endif %}
@@ -506,7 +508,7 @@
                     <span class="history-mono" data-label="{{ t('statistics.plays') }}">{{ user.plays }}</span>
                     <span class="history-mono" data-label="{{ t('statistics.average_play') }}">{{ user.avg }}</span>
                     <span class="stats-track"><i style="width: {{ user.share }}"></i><span class="visually-hidden">{{ t('statistics.total_watch_share', {share: user.shareLabel|default(user.share)}) }}</span></span>
-                {% if user.href is defined %}</a>{% else %}</article>{% endif %}
+                {% if user_target %}</a>{% else %}</article>{% endif %}
             {% else %}
                 <article class="stats-user-table-row is-empty">
                     <span>{{ t('statistics.no_user_statistics') }}</span>

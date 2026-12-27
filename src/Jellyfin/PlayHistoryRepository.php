@@ -1247,9 +1247,12 @@ final class PlayHistoryRepository implements LibraryHistorySource
     /**
      * @return array<int, \Dibi\Row>
      */
-    public function statisticsRowsForPeriod(?\DateTimeImmutable $start, ?\DateTimeImmutable $end, bool $includeConversion = false): array
+    public function statisticsRowsForPeriod(?\DateTimeImmutable $start, ?\DateTimeImmutable $end, bool $includeConversion = false, bool $includeDevice = false): array
     {
         $columns = implode(', ', self::STATISTICS_COLUMNS);
+        if ($includeDevice) {
+            $columns .= ', device';
+        }
         if ($includeConversion) {
             $columns .= ', ' . PlayHistoryFilterQuery::conversionSql() . ' AS conversion_type';
         }
@@ -1307,6 +1310,54 @@ final class PlayHistoryRepository implements LibraryHistorySource
         } catch (\Exception) {
             return null;
         }
+    }
+
+    /**
+     * Lifetime bounds and totals for a single visible viewer on this server.
+     * Compatible with both MariaDB (ONLY_FULL_GROUP_BY) and SQLite.
+     *
+     * @return array{first_started_at: ?string, last_started_at: ?string, plays: int, watch_seconds: int}
+     */
+    public function viewerLifetimeSummary(string $userName): array
+    {
+        $empty = [
+            'first_started_at' => null,
+            'last_started_at' => null,
+            'plays' => 0,
+            'watch_seconds' => 0,
+        ];
+        if ($userName === '') {
+            return $empty;
+        }
+
+        $selection = $this->db->select(
+            'MIN(started_at) AS first_started_at, MAX(started_at) AS last_started_at, '
+            . 'COUNT(*) AS plays, COALESCE(SUM(COALESCE(watch_duration_sec, watched_sec, 0)), 0) AS watch_seconds'
+        )
+            ->from('play_history')
+            ->where('server_id = %s', $this->serverId)
+            ->where(
+                $this->platform->isSqlite()
+                    ? 'user_name = %s COLLATE BINARY'
+                    : 'BINARY user_name = %s',
+                $userName
+            );
+        $this->excludeConfiguredUsers($selection);
+        $this->excludeHiddenPlayback($selection);
+        $row = $selection->fetch();
+        if ($row === null) {
+            return $empty;
+        }
+
+        $first = trim((string) ($row['first_started_at'] ?? ''));
+        $last = trim((string) ($row['last_started_at'] ?? ''));
+
+        return [
+            'first_started_at' => $first !== '' ? $first : null,
+            'last_started_at' => $last !== '' ? $last : null,
+            'plays' => max(0, (int) ($row['plays'] ?? 0)),
+            'watch_seconds' => max(0, (int) ($row['watch_seconds'] ?? 0)),
+        ];
     }
 
     public static function isPlayFinished(int $watchedSec, int $runtimeSec, ?int $thresholdPercent = null): bool

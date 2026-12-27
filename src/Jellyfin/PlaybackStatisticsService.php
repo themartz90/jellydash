@@ -90,9 +90,13 @@ final class PlaybackStatisticsService
         $rows = $repository->statisticsRowsForPeriod($periodStart, $periodEnd, includeConversion: true);
         $previousRows = $this->previousRows($repository, $range, $now);
 
-        $users = array_map(function (array $user) use ($range, $periodStart, $periodEnd): array {
+        $throughDate = $range !== 'all' && $cacheTime !== null && $now->setTime(0, 0) < $cacheTime->setTime(0, 0)
+            ? $now->format('Y-m-d')
+            : null;
+        $users = array_map(function (array $user) use ($range, $periodStart, $periodEnd, $throughDate): array {
             if ((bool) $user['filterable']) {
                 $user['href'] = $this->historyUrl($range, $periodStart, $periodEnd, (string) $user['user']);
+                $user['profileHref'] = $this->viewerProfileUrl($range, (string) $user['user'], $throughDate);
             }
 
             unset($user['filterable']);
@@ -746,6 +750,20 @@ final class PlaybackStatisticsService
         }
 
         $path = '/history?' . http_build_query($query, '', '&', PHP_QUERY_RFC3986);
+        return $this->source?->path($path) ?? $path;
+    }
+
+    private function viewerProfileUrl(string $range, string $user, ?string $through = null): string
+    {
+        $query = [
+            'user' => $user,
+            'range' => $range,
+        ];
+        if ($through !== null && $range !== 'all') {
+            $query['through'] = $through;
+        }
+        $path = '/statistics/user?' . http_build_query($query, '', '&', PHP_QUERY_RFC3986);
+
         return $this->source?->path($path) ?? $path;
     }
 

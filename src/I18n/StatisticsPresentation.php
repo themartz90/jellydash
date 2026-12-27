@@ -150,6 +150,159 @@ final class StatisticsPresentation
         return $stats;
     }
 
+    /** @param array<string, mixed> $profile @return array<string, mixed> */
+    public function viewerProfile(array $profile): array
+    {
+        $range = (string) ($profile['range'] ?? 'week');
+        $rangeKey = 'range_' . $range;
+        $profile['rangeLabel'] = $this->text($rangeKey);
+        foreach ($profile['ranges'] as &$option) {
+            $option['label'] = $this->text('range_' . $option['key']);
+        }
+        unset($option);
+
+        $period = match (true) {
+            ($profile['periodStart'] ?? null) === null => $this->text($rangeKey . '_sub'),
+            $this->translator->locale === 'en' => (new \DateTimeImmutable((string) $profile['periodStart']))->format('j M Y')
+                . ' to ' . (new \DateTimeImmutable((string) $profile['periodLastDay']))->format('j M Y'),
+            default => $this->translator->calendarDate((string) $profile['periodStart'], 'medium') . ' - '
+                . $this->translator->calendarDate((string) $profile['periodLastDay'], 'medium'),
+        };
+        $profile['subLabel'] = $this->text('range_all_libraries', ['range' => $period]);
+        $profile['trendUnit'] = $this->text('trend_' . $range);
+        $profile['totalWatch'] = $this->translator->duration((int) ($profile['watchSeconds'] ?? 0));
+        $profile['reasonCoverage'] = (int) ($profile['transcodeCount'] ?? 0) === 0
+            ? $this->text('no_transcodes')
+            : $this->text('reason_coverage', ['covered' => (int) ($profile['reasonCovered'] ?? 0), 'total' => (int) ($profile['transcodeCount'] ?? 0)]);
+
+        $viewer = is_array($profile['viewer'] ?? null) ? $profile['viewer'] : [];
+        $firstSeen = $viewer['firstSeenDate'] ?? null;
+        $lastSeen = $viewer['lastSeenDate'] ?? null;
+        $viewer['firstSeenLabel'] = is_string($firstSeen) && $firstSeen !== ''
+            ? $this->translator->calendarDate($firstSeen, 'medium')
+            : '';
+        $viewer['lastSeenLabel'] = is_string($lastSeen) && $lastSeen !== ''
+            ? $this->translator->calendarDate($lastSeen, 'medium')
+            : '';
+        $viewer['lifetimeWatch'] = $this->translator->duration((int) ($viewer['lifetimeWatchSeconds'] ?? 0));
+        $viewer['lifetimePlays'] = $this->translator->number((int) ($viewer['lifetimePlaysRaw'] ?? 0));
+        $viewer['shareOfServerLabel'] = $this->translator->percent((int) ($viewer['shareOfServerRaw'] ?? 0));
+        $profile['viewer'] = $viewer;
+
+        $activeDays = (int) ($profile['activeDaysRaw'] ?? 0);
+        foreach ($profile['kpis'] as &$kpi) {
+            $metric = (string) ($kpi['metric'] ?? '');
+            $kpi['label'] = match ($metric) {
+                'watch_time' => $this->text(!empty($profile['watchTimeEstimated']) ? 'estimated_watch_time' : 'total_watch_time'),
+                'total_plays' => $this->text('total_plays'),
+                'average_play' => $this->text('average_play'),
+                'transcode_rate' => $this->text('transcode_rate'),
+                default => (string) ($kpi['label'] ?? ''),
+            };
+            $kpi['value'] = match ($metric) {
+                'watch_time' => $profile['totalWatch'],
+                'total_plays' => $this->translator->number((int) ($profile['playsRaw'] ?? 0)),
+                'average_play' => $this->translator->duration((int) ($profile['avgSeconds'] ?? 0)),
+                'transcode_rate' => $this->translator->percent((int) ($profile['transcodeRateRaw'] ?? 0)),
+                default => (string) ($kpi['value'] ?? ''),
+            };
+            $change = $kpi['deltaChange'] ?? null;
+            $signed = $change === null ? '' : ($change >= 0 ? '+' : '') . $this->translator->number((int) $change);
+            $deltaKey = (string) ($kpi['deltaKey'] ?? '');
+            if ($deltaKey === 'active_days_count') {
+                $kpi['delta'] = $this->text('viewer_active_days', ['count' => $activeDays]);
+            } else {
+                $params = match ($deltaKey) {
+                    'versus_previous' => ['change' => $signed, 'period' => $profile['rangeLabel']],
+                    'points_previous' => ['change' => $signed],
+                    default => [],
+                };
+                $kpi['delta'] = $this->text($deltaKey, $params);
+            }
+        }
+        unset($kpi);
+
+        foreach ($profile['trend'] as &$bar) {
+            $axisStyle = match ($range) {
+                'week' => 'chart_weekday',
+                'month' => 'chart_day',
+                'year' => 'chart_month',
+                default => null,
+            };
+            if ($axisStyle !== null) {
+                $bar['label'] = $this->translator->calendarDate((string) $bar['date'], $axisStyle);
+                $bar['periodLabel'] = $this->translator->calendarDate((string) $bar['date'], $range === 'year' ? 'month_year' : 'medium');
+            }
+            $bar['value'] = $this->translator->duration((int) $bar['seconds']);
+        }
+        unset($bar);
+
+        if (is_array($profile['activityHeatmap'] ?? null)) {
+            $profile['activityHeatmap'] = $this->heatmap($profile['activityHeatmap']);
+        }
+
+        $profile['directVal'] = $this->translator->percent((int) $profile['directVal']);
+        foreach ($profile['directnessLegend'] as &$item) {
+            $item['label'] = $this->translator->text('history.' . str_replace('-', '_', (string) $item['method']));
+            $item['pct'] = $this->translator->percent((int) $item['pct']);
+        }
+        unset($item);
+
+        foreach ($profile['reasons'] as &$item) {
+            $item['pct'] = $this->translator->percent((int) $item['pct']);
+            $item['name'] = !empty($item['grouped'])
+                ? $this->text('other_reasons')
+                : TranscodeReason::display((string) $item['name'], $this->translator);
+        }
+        unset($item);
+
+        foreach ($profile['clients'] as &$client) {
+            if (!empty($client['missingName'])) {
+                $client['name'] = $this->text('unknown_client');
+            }
+            $client['sessions'] = $this->translator->number((int) ($client['sessionsRaw'] ?? 0));
+            $client['watch'] = $this->translator->duration((int) ($client['watchSeconds'] ?? 0));
+            $client['transcodeVal'] = $this->text('transcoded_percent', ['percent' => (int) ($client['transcodePercent'] ?? 0)]);
+            $client['transcodePctLabel'] = $this->translator->percent((int) ($client['transcodePctStr'] ?? 0));
+            $client['directPctLabel'] = $this->translator->percent((int) ($client['directPct'] ?? 0));
+        }
+        unset($client);
+
+        foreach ($profile['devices'] as &$device) {
+            if (!empty($device['missingDevice'])) {
+                $device['device'] = $this->text('viewer_unknown_device');
+            }
+            if (!empty($device['missingClient'])) {
+                $device['client'] = $this->text('unknown_client');
+            }
+            $device['sessions'] = $this->translator->number((int) ($device['sessionsRaw'] ?? 0));
+            $device['watch'] = $this->translator->duration((int) ($device['watchSeconds'] ?? 0));
+        }
+        unset($device);
+
+        foreach ($profile['topTitles'] as &$cards) {
+            $cards = array_map($this->viewerTitle(...), $cards);
+        }
+        unset($cards);
+
+        return $profile;
+    }
+
+    /** @param array<string, mixed> $item @return array<string, mixed> */
+    private function viewerTitle(array $item): array
+    {
+        $item['poster'] = LocalizedImageUrl::pinBackground((string) $item['poster'], $this->translator->locale);
+        if (!empty($item['missingTitle'])) {
+            $item['title'] = $this->translator->text('playback.unknown_title');
+        }
+        $item['meta'] = $this->text('viewer_title_meta', [
+            'plays' => $this->translator->text('history.play_count', ['count' => (int) ($item['plays'] ?? 0)]),
+            'duration' => $this->translator->duration((int) ($item['watchedSeconds'] ?? 0)),
+        ]);
+
+        return $item;
+    }
+
     /** @param array<string, mixed> $heatmap @return array<string, mixed> */
     private function heatmap(array $heatmap): array
     {

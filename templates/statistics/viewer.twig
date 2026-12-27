@@ -1,0 +1,341 @@
+{% extends "_shell.twig" %}
+
+{% block page_styles %}<link rel="stylesheet" href="/assets/css/recap.css?v={{ asset_revision }}">{% endblock %}
+
+{% block dashboard_header %}
+    <div class="header-copy">
+        <h1>{{ profile.hasViewers and profile.viewer.name ? profile.viewer.name : t('statistics.viewer_profile') }}</h1>
+        <p>{{ profile.subLabel }}</p>
+        {% include 'statistics/_navigation.twig' with {current_view: 'viewer', jellyfin_page_urls: jellyfin_page_urls|default({})} only %}
+    </div>
+    <div class="header-actions statistics-header-actions">
+        <div class="statistics-range-picker">
+            {% if profile.hasViewers %}
+            <form class="stats-viewer-picker" action="/statistics/user" method="get" data-viewer-picker>
+                {% if jellyfin_server_id|default('') %}<input type="hidden" name="server" value="{{ jellyfin_server_id }}">{% endif %}
+                <input type="hidden" name="range" value="{{ profile.range }}">
+                {% if through_param|default('') %}<input type="hidden" name="through" value="{{ through_param }}">{% endif %}
+                <label class="stats-viewer-picker-label">
+                    <span class="statistics-range-label">{{ t('statistics.viewer_select_label') }}</span>
+                    <select name="user" aria-label="{{ t('statistics.viewer_select_label') }}" data-viewer-select>
+                        {% for name in profile.viewerOptions %}
+                            <option value="{{ name }}"{{ name is same as(profile.viewer.name) ? ' selected' : '' }}>{{ name }}</option>
+                        {% endfor %}
+                    </select>
+                </label>
+                <button class="stats-viewer-picker-submit" type="submit" data-viewer-submit>{{ t('statistics.viewer_switch') }}</button>
+            </form>
+            {% endif %}
+            <div class="statistics-range-meta">
+                <span class="statistics-range-label">
+                    <svg class="icon-filled" viewBox="0 0 24 24" role="img" focusable="false" aria-hidden="true">
+                        <path d="M16 2a1 1 0 0 1 .993 .883l.007 .117v1h1a3 3 0 0 1 2.995 2.824l.005 .176v12a3 3 0 0 1 -2.824 2.995l-.176 .005h-12a3 3 0 0 1 -2.995 -2.824l-.005 -.176v-12a3 3 0 0 1 2.824 -2.995l.176 -.005h1v-1a1 1 0 0 1 1.993 -.117l.007 .117v1h6v-1a1 1 0 0 1 1 -1m3 8h-14v8.625c0 .705 .386 1.286 .883 1.366l.117 .009h12c.513 0 .936 -.53 .993 -1.215l.007 -.16zm-9 4a1 1 0 0 1 1 1v2a1 1 0 0 1 -1 1h-2a1 1 0 0 1 -1 -1v-2a1 1 0 0 1 1 -1z"></path>
+                    </svg>
+                    {{ t('statistics.viewing_period') }}
+                </span>
+                {% if past|default(false) %}
+                    <a class="statistics-default-action" href="{{ current_period }}">{{ t('statistics.current_period') }}</a>
+                {% endif %}
+            </div>
+            <div class="segmented-control statistics-range-control" aria-label="{{ t('statistics.range') }}">
+                {% for range in profile.ranges %}
+                    <a class="{{ range.active ? 'is-active' : '' }}" href="{{ range.href }}"{{ range.active ? ' aria-current="page"' : '' }}>{{ range.label }}</a>
+                {% endfor %}
+            </div>
+            {% if previous_period|default('') or next_period|default('') %}
+                <nav class="stats-period-nav" aria-label="{{ t('statistics.viewing_period') }}">
+                    {% if previous_period %}<a class="history-pager-btn" href="{{ previous_period }}" rel="prev">‹ {{ t('statistics.previous_period') }}</a>{% endif %}
+                    {% if next_period %}<a class="history-pager-btn" href="{{ next_period }}" rel="next">{{ t('statistics.next_period') }} ›</a>
+                    {% else %}<span class="history-pager-btn is-disabled">{{ t('statistics.next_period') }} ›</span>{% endif %}
+                </nav>
+            {% endif %}
+        </div>
+    </div>
+{% endblock %}
+
+{% block dashboard_content %}
+    {% include '_poster_review_notice.twig' %}
+    <div class="stats-page">
+        {% include 'statistics/_collection_notice.twig' %}
+
+        {% if not profile.hasViewers %}
+            <section class="stats-card stats-viewer-empty">
+                <h2>{{ t('statistics.viewer_no_viewers_title') }}</h2>
+                <p class="stats-empty-note">{{ t('statistics.viewer_no_viewers_body') }}</p>
+                <a class="empty-state-action" href="{{ jellyfin_page_urls.statistics|default('/statistics') }}">{{ t('statistics.overview') }}</a>
+            </section>
+        {% else %}
+            <section class="stats-card stats-viewer-hero" aria-label="{{ t('statistics.viewer_summary') }}">
+                <div class="stats-viewer-identity">
+                    {% include "_avatar.twig" with { initials: profile.viewer.initials, bg: profile.viewer.avatarBg, url: profile.viewer.avatarUrl } only %}
+                    <div class="stats-viewer-meta">
+                        <div class="stats-viewer-title-row">
+                            <h2>{{ profile.viewer.name }}</h2>
+                            {% if not profile.isEmpty %}
+                                <span class="stats-mono-chip">{{ t('statistics.viewer_share_pill', {share: profile.viewer.shareOfServerLabel}) }}</span>
+                            {% endif %}
+                        </div>
+                        <p class="stats-viewer-facts">
+                            {% if profile.viewer.firstSeenLabel %}
+                                <span>{{ t('statistics.viewer_first_seen', {date: profile.viewer.firstSeenLabel}) }}</span>
+                            {% endif %}
+                            {% if profile.viewer.lastSeenLabel %}
+                                <span>{{ t('statistics.viewer_last_seen', {date: profile.viewer.lastSeenLabel}) }}</span>
+                            {% endif %}
+                            <span>{{ t('statistics.viewer_lifetime_totals', {watch: profile.viewer.lifetimeWatch, plays: profile.viewer.lifetimePlays}) }}</span>
+                        </p>
+                    </div>
+                </div>
+                <div class="stats-viewer-actions">
+                    <a class="stats-viewer-action is-primary" href="{{ profile.historyHref }}">{{ t('statistics.viewer_open_history') }} <span aria-hidden="true">↗</span></a>
+                    <a class="stats-viewer-action" href="{{ profile.recapHref }}">{{ t('statistics.monthly_recap') }}</a>
+                    <a class="stats-viewer-action" href="{{ profile.yearHref }}">{{ t('recap.year_title') }}</a>
+                </div>
+            </section>
+
+            <section class="stats-kpi-grid" aria-label="{{ t('statistics.key_metrics') }}">
+                {% for kpi in profile.kpis %}
+                    <article class="stats-kpi{{ kpi.href is defined ? ' has-link' : '' }}">
+                        {% if kpi.href is defined %}
+                            <a class="stats-kpi-link" href="{{ kpi.href }}" aria-label="{{ t(kpi.isTranscodeRate|default(false) ? 'statistics.transcoded_history' : 'statistics.value_history', {label: kpi.label, value: kpi.value}) }}">
+                        {% endif %}
+                        <span class="stats-kpi-label"><i style="background: {{ kpi.color }}"></i>{{ kpi.label }}</span>
+                        <strong>{{ kpi.value }}</strong>
+                        <small style="color: {{ kpi.deltaColor }}">{{ kpi.delta }}</small>
+                        {% if kpi.href is defined %}
+                            </a>
+                        {% endif %}
+                    </article>
+                {% endfor %}
+            </section>
+
+            {% if profile.isEmpty %}
+                <section class="stats-card stats-viewer-empty">
+                    <h2>{{ t('statistics.viewer_empty_period_title') }}</h2>
+                    <p class="stats-empty-note">{{ t('statistics.viewer_empty_period_body', {name: profile.viewer.name}) }}</p>
+                    <a class="stats-drilldown-link" href="{{ profile.ranges[3].href|default(profile.historyHref) }}">{{ t('statistics.range_all') }} <span aria-hidden="true">↗</span></a>
+                </section>
+            {% else %}
+                <header class="stats-section-header">
+                    <h2>{{ t('statistics.viewing_activity') }}</h2>
+                    <span>{{ t('statistics.viewer_activity_subtitle') }}</span>
+                    <i></i>
+                </header>
+
+                <section class="stats-patterns-grid">
+                    <article class="stats-card stats-watch-card">
+                        <div class="stats-card-head">
+                            <div class="stats-chart-heading">
+                                <h3>{{ t('statistics.watch_over_time') }}</h3>
+                                <a class="stats-watch-total-link stats-drilldown-link" href="{{ profile.totalWatchHref }}" aria-label="{{ t('statistics.watch_total_link', {label: t(profile.watchTimeEstimated ? 'statistics.estimated_watch_time' : 'statistics.total_watch_time'), value: profile.totalWatch}) }}">{{ t(profile.watchTimeEstimated ? 'statistics.watch_total_estimated_text' : 'statistics.watch_total_text', {duration: profile.totalWatch}) }} <span aria-hidden="true">↗</span></a>
+                            </div>
+                            <span class="stats-mono-chip">{{ profile.trendUnit }}</span>
+                        </div>
+                        <div class="stats-trend-bars" aria-label="{{ t('statistics.watch_trend') }}" style="--trend-count: {{ profile.trend|length }}">
+                            {% for bar in profile.trend %}
+                                <a href="{{ bar.href }}" aria-label="{{ t('statistics.trend_link', {period: bar.periodLabel, value: bar.value}) }}" title="{{ bar.periodLabel }}: {{ bar.value }}" data-trend-detail="{{ bar.periodLabel }}: {{ bar.value }}">
+                                    <i style="height: {{ bar.h }}" title="{{ bar.value }}"></i>
+                                    <b aria-hidden="true">{{ bar.label }}</b>
+                                </a>
+                            {% endfor %}
+                        </div>
+                        <p class="stats-trend-detail" aria-live="polite"></p>
+                    </article>
+
+                    {% if profile.activityHeatmap is defined %}
+                        {% set heatmap = profile.activityHeatmap %}
+                        <article class="stats-card stats-heatmap-card">
+                            <div class="stats-card-head">
+                                <div class="stats-chart-heading">
+                                    <h3>{{ t('statistics.peak_viewing_hours') }}</h3>
+                                    <span class="stats-card-subtitle">{{ t('statistics.heatmap_subtitle') }}</span>
+                                </div>
+                                {% if heatmap.peakLabel|default('') %}
+                                    <span class="stats-mono-chip">{{ heatmap.peakLabel }}</span>
+                                {% endif %}
+                            </div>
+                            {% if heatmap.hasData|default(false) %}
+                                <div class="stats-heatmap" data-stats-heatmap role="group" aria-label="{{ t('statistics.peak_viewing_hours') }}">
+                                    <div class="stats-heatmap-hours" aria-hidden="true">
+                                        <span></span>
+                                        <div class="stats-heatmap-hour-axis">
+                                            <span>00</span>
+                                            <span>06</span>
+                                            <span>12</span>
+                                            <span>18</span>
+                                            <span>23</span>
+                                        </div>
+                                    </div>
+                                    <div class="stats-heatmap-rows">
+                                        {% for row in heatmap.rows %}
+                                            <div class="stats-heatmap-row">
+                                                <span class="stats-heatmap-day">{{ row.label }}</span>
+                                                <div class="stats-heatmap-cells">
+                                                    {% for cell in row.cells %}
+                                                        <button type="button"
+                                                            class="stats-heatmap-cell level-{{ cell.level }}"
+                                                            data-heatmap-cell
+                                                            data-heatmap-detail="{{ cell.detail }}"
+                                                            title="{{ cell.detail }}"
+                                                            aria-label="{{ cell.detail }}">
+                                                        </button>
+                                                    {% endfor %}
+                                                </div>
+                                            </div>
+                                        {% endfor %}
+                                    </div>
+                                    <div class="stats-heatmap-footer">
+                                        <p class="stats-heatmap-detail" data-heatmap-output aria-live="polite"></p>
+                                        <div class="stats-heatmap-legend" aria-hidden="true">
+                                            <span>{{ t('statistics.heatmap_less') }}</span>
+                                            <i class="level-0"></i>
+                                            <i class="level-1"></i>
+                                            <i class="level-2"></i>
+                                            <i class="level-3"></i>
+                                            <i class="level-4"></i>
+                                            <span>{{ t('statistics.heatmap_more') }}</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            {% else %}
+                                <p class="stats-empty-note">{{ t('statistics.heatmap_empty') }}</p>
+                            {% endif %}
+                        </article>
+                    {% endif %}
+                </section>
+
+                {% if profile.hasTopTitles %}
+                    <header class="stats-section-header">
+                        <h2>{{ t('statistics.viewer_top_titles') }}</h2>
+                        <span>{{ t('statistics.viewer_top_titles_subtitle') }}</span>
+                        <i></i>
+                    </header>
+
+                    <section class="trending-section stats-viewer-titles" aria-label="{{ t('statistics.viewer_top_titles') }}">
+                        {% if profile.topTitles.series is not empty %}
+                            <span class="trending-strip-label">{{ t('statistics.tv_shows') }}</span>
+                            <div class="trending-row">
+                                {% for item in profile.topTitles.series %}
+                                    {% include "statistics/_title_card.twig" with { item: item, rank: loop.index } only %}
+                                {% endfor %}
+                            </div>
+                        {% endif %}
+                        {% if profile.topTitles.movies is not empty %}
+                            <span class="trending-strip-label">{{ t('statistics.movies') }}</span>
+                            <div class="trending-row">
+                                {% for item in profile.topTitles.movies %}
+                                    {% include "statistics/_title_card.twig" with { item: item, rank: loop.index } only %}
+                                {% endfor %}
+                            </div>
+                        {% endif %}
+                    </section>
+                {% endif %}
+
+                <header class="stats-section-header">
+                    <h2>{{ t('statistics.transcoding') }}</h2>
+                    <span>{{ t('statistics.viewer_playback_subtitle') }}</span>
+                    <i></i>
+                </header>
+
+                <section class="stats-general-grid">
+                    <article class="stats-card stats-donut-card">
+                        <div>
+                            <strong>{{ t('statistics.playback_methods') }}</strong>
+                            <span>{{ t('statistics.session_share') }}</span>
+                        </div>
+                        <div class="stats-donut-layout">
+                            <div class="stats-donut" style="background: {{ profile.directnessConic }}">
+                                <span><strong>{{ profile.directVal }}</strong><small>{{ t('statistics.direct') }}</small></span>
+                            </div>
+                            <div class="stats-legend">
+                                {% for item in profile.directnessLegend %}
+                                    <a class="stats-legend-row stats-drilldown-link" href="{{ item.href }}" aria-label="{{ t('statistics.share_history', {label: item.label, percent: item.pct}) }}"><i style="background: {{ item.color }}"></i><span>{{ item.label }}</span><b>{{ item.pct }}</b></a>
+                                {% endfor %}
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="stats-card">
+                        <div class="stats-list-head">
+                            <strong>{{ t('statistics.transcode_reasons') }}</strong>
+                            <span>{{ t('statistics.reason_coverage_label', {coverage: profile.reasonCoverage}) }}</span>
+                        </div>
+                        {% if profile.hasReasonData %}
+                            <div class="stats-bars">
+                                {% for item in profile.reasons %}
+                                    <a class="stats-bar-row stats-drilldown-link" href="{{ item.href }}" aria-label="{{ t('statistics.reason_history', {reason: item.name, percent: item.pct}) }}">
+                                        <p><span>{{ item.name }}</span><b>{{ item.pct }}</b></p>
+                                        <span class="stats-track"><i style="width: {{ item.w }}; background: {{ item.color }}"></i></span>
+                                    </a>
+                                {% endfor %}
+                            </div>
+                        {% else %}
+                            <p class="stats-empty-note">{{ t('statistics.reason_empty') }}</p>
+                        {% endif %}
+                    </article>
+                </section>
+
+                <header class="stats-section-header">
+                    <h2>{{ t('statistics.clients') }}</h2>
+                    <span>{{ t('statistics.viewer_devices_subtitle') }}</span>
+                    <i></i>
+                </header>
+
+                <section class="stats-general-grid">
+                    <article class="stats-card">
+                        <div class="stats-list-head">
+                            <strong>{{ t('statistics.popular_clients') }}</strong>
+                            <span>{{ t('statistics.ranked_sessions') }}</span>
+                        </div>
+                        <div class="stats-bars">
+                            {% for item in profile.clients %}
+                                {% if item.href is defined %}
+                                    <a class="stats-ranked-row stats-drilldown-link" href="{{ item.href }}" aria-label="{{ t('statistics.client_sessions_link', {name: item.name, sessions: t('statistics.sessions_label_value', {count: item.sessions})}) }}">
+                                {% else %}
+                                    <div class="stats-ranked-row">
+                                {% endif %}
+                                    <b>{{ loop.index }}</b>
+                                    <div>
+                                        <p><span>{{ item.name }}</span><small>{{ t('statistics.sessions_label_value', {count: item.sessions}) }} · {{ item.watch }}</small></p>
+                                        <span class="stats-track"><i style="width: {{ item.w }}; background: {{ item.color }}"></i></span>
+                                    </div>
+                                {% if item.href is defined %}</a>{% else %}</div>{% endif %}
+                            {% else %}
+                                <p class="stats-empty-note">{{ t('statistics.no_client_sessions') }}</p>
+                            {% endfor %}
+                        </div>
+                    </article>
+
+                    <article class="stats-card">
+                        <div class="stats-list-head">
+                            <strong>{{ t('statistics.devices') }}</strong>
+                            <span>{{ t('statistics.viewer_device_breakdown') }}</span>
+                        </div>
+                        <div class="stats-bars">
+                            {% for item in profile.devices %}
+                                {% if item.href is defined %}
+                                    <a class="stats-bar-row stats-drilldown-link stats-viewer-device-row" href="{{ item.href }}" aria-label="{{ t('statistics.device_history_link', {device: item.device, client: item.client}) }}">
+                                {% else %}
+                                    <div class="stats-bar-row stats-viewer-device-row">
+                                {% endif %}
+                                    <p>
+                                        <span class="stats-viewer-device-label"><strong>{{ item.device }}</strong><small>{{ item.client }}</small></span>
+                                        <b>{{ item.watch }}</b>
+                                    </p>
+                                    <span class="stats-track"><i style="width: {{ item.w }}; background: {{ item.color }}"></i></span>
+                                {% if item.href is defined %}</a>{% else %}</div>{% endif %}
+                            {% else %}
+                                <p class="stats-empty-note">{{ t('statistics.viewer_no_devices') }}</p>
+                            {% endfor %}
+                        </div>
+                    </article>
+                </section>
+            {% endif %}
+        {% endif %}
+    </div>
+{% endblock %}
+
+{% block page_scripts %}
+    <script src="/assets/js/statistics-trend.js?v={{ asset_revision }}"></script>
+    <script src="/assets/js/statistics-viewer.js?v={{ asset_revision }}"></script>
+{% endblock %}

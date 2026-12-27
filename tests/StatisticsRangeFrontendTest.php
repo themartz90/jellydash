@@ -53,9 +53,10 @@ final class StatisticsRangeFrontendTest extends TestCase
         $this->assertIsString($template);
         $this->assertIsString($stylesheet);
         $this->assertStringContainsString('class="stats-kpi-link" href="{{ kpi.href }}"', $template);
-        $this->assertStringContainsString('class="stats-user-row stats-user-link" href="{{ user.href }}"', $template);
-        $this->assertStringContainsString('class="stats-user-table-row stats-user-table-link" href="{{ user.href }}"', $template);
-        $this->assertStringContainsString('{% if user.href is defined %}', $template);
+        $this->assertStringContainsString("{% set user_target = user.profileHref|default(user.href|default('')) %}", $template);
+        $this->assertStringContainsString('class="stats-user-row stats-user-link" href="{{ user_target }}"', $template);
+        $this->assertStringContainsString('class="stats-user-table-row stats-user-table-link" href="{{ user_target }}"', $template);
+        $this->assertStringContainsString('{% if user_target %}', $template);
         $this->assertStringContainsString('.stats-kpi-link:focus-visible,', $stylesheet);
         $this->assertStringContainsString(".stats-user-link {\n    min-height: 44px;", $stylesheet);
         $this->assertStringContainsString('class="stats-legend-row stats-drilldown-link" href="{{ item.href }}"', $template);

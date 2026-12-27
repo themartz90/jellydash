@@ -18,6 +18,7 @@ use Mk\Framework\Pages\NowPlayingController;
 use Mk\Framework\Pages\ServerActivityController;
 use Mk\Framework\Pages\SettingsController;
 use Mk\Framework\Pages\StatisticsController;
+use Mk\Framework\Pages\ViewerProfileController;
 use Mk\Framework\Pages\YearInReviewController;
 
 /**
@@ -37,6 +38,7 @@ final class Router
         'server-activity' => ServerActivityController::class,
         'history' => HistoryController::class,
         'statistics' => StatisticsController::class,
+        'statistics/user' => ViewerProfileController::class,
         'statistics/recap' => MonthlyRecapController::class,
         'statistics/year' => YearInReviewController::class,
         'settings' => SettingsController::class,
