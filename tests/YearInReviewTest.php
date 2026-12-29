@@ -97,7 +97,7 @@ final class YearInReviewTest extends TestCase
         self::assertFalse($r['days'][87]['future']);
         self::assertSame($snapshot, $service->cachedData(null, '01', $now, $this->dir));
         $catalog = new Catalog(ROOT_DIR . '/locales');
-        foreach (['en', 'cs', 'de', 'es', 'es-ar', 'fr'] as $locale) {
+        foreach (['en', 'cs', 'de', 'es', 'es-ar', 'fr', 'it'] as $locale) {
             $translator = new Translator($catalog, $locale, 'Europe/Prague');
             $view = (new YearInReviewPresentation($translator))->page($snapshot);
             $recap = $view['recap'];

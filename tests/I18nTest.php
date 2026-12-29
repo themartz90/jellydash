@@ -99,7 +99,7 @@ final class I18nTest extends TestCase
         self::assertSame(LocaleRegistry::localizationAvailable() ? 'cs' : 'en', $locales->resolve('cs'));
         self::assertSame(LocaleRegistry::localizationAvailable() ? 'de' : 'en', $locales->resolve('de'));
         self::assertSame(LocaleRegistry::localizationAvailable() ? 'fr' : 'en', $locales->resolve('fr'));
-        foreach (['en', 'cs', 'de', 'fr'] as $required) {
+        foreach (['en', 'cs', 'de', 'fr', 'it'] as $required) {
             self::assertContains($required, $locales->ids());
         }
         self::assertSame(['one', 'other'], $locales->cardinals('de'));
@@ -113,7 +113,7 @@ final class I18nTest extends TestCase
         ], LocalePreference::cookieOptions(true, 100));
     }
 
-    public function testSpanishVariantsKeepSeparateDefaultsAndBrowserChoices(): void
+    public function testLanguageDefaultsAndBrowserChoicesStaySeparate(): void
     {
         if (!LocaleRegistry::localizationAvailable()) {
             self::markTestSkipped('Regional language choices require native Intl.');
@@ -122,15 +122,15 @@ final class I18nTest extends TestCase
         $oldDefault = getenv('APP_DEFAULT_LANGUAGE');
         $oldCookies = $_COOKIE;
         try {
-            foreach (['es-ar' => 'es-AR', 'es' => 'es-ES'] as $locale => $tag) {
+            foreach (['es-ar' => 'es-AR', 'es' => 'es-ES', 'it' => 'it-IT'] as $locale => $tag) {
                 unset($_COOKIE[LocalePreference::COOKIE]);
                 putenv('APP_DEFAULT_LANGUAGE=' . $locale);
                 $translator = LocalePreference::translator();
                 self::assertSame($locale, $translator->locale);
                 self::assertSame($tag, $registry->tag($locale));
                 self::assertSame(['one', 'many', 'other'], $registry->cardinals($locale));
-                self::assertSame('1 transmisión', $translator->text('now_playing.stream_count', ['count' => 1]));
-                self::assertSame('2 transmisiones', $translator->text('now_playing.stream_count', ['count' => 2]));
+                self::assertSame($locale === 'it' ? '1 flusso' : '1 transmisión', $translator->text('now_playing.stream_count', ['count' => 1]));
+                self::assertSame($locale === 'it' ? '2 flussi' : '2 transmisiones', $translator->text('now_playing.stream_count', ['count' => 2]));
                 $saved = $locale === 'es' ? 'es-ar' : 'es';
                 $_COOKIE[LocalePreference::COOKIE] = $saved;
                 self::assertSame($saved, LocalePreference::translator()->locale);
@@ -156,7 +156,7 @@ final class I18nTest extends TestCase
             Locale::setDefault('sv_SE');
             $ordered = (new LocaleRegistry($extra))->selectable();
             self::assertSame(['qaa', 'qab', 'qad', 'qac', 'qae'], array_keys(array_intersect_key($ordered, $extra)));
-            self::assertSame(['cs', 'de', 'en', 'fr'], array_values(array_intersect(array_keys($ordered), ['en', 'cs', 'de', 'fr'])));
+            self::assertSame(['cs', 'de', 'en', 'fr', 'it'], array_values(array_intersect(array_keys($ordered), ['en', 'cs', 'de', 'fr', 'it'])));
             self::assertSame($ordered, (new LocaleRegistry(array_reverse($extra, true)))->selectable());
         } finally {
             Locale::setDefault($previous);

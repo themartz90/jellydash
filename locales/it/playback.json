@@ -1,0 +1,1246 @@
+[
+    {
+        "key": "playback.header",
+        "status": "draft",
+        "text": "In riproduzione",
+        "source": "sha256:dd4dfd42e07599ab7bccfe993c48f23ec939809008ee3e2be8603f17509509be"
+    },
+    {
+        "key": "playback.loading_sessions",
+        "status": "draft",
+        "text": "Caricamento delle sessioni",
+        "source": "sha256:66447086fded2e923842038dd32ff2293b6f07360858e35e4584b4c1ddffcc24"
+    },
+    {
+        "key": "playback.loading_sessions_ellipsis",
+        "status": "draft",
+        "text": "Caricamento delle sessioni...",
+        "source": "sha256:b0ec3a6e389fb7ddb791192ba91580d100a8418cebc86db3c620a4a8d66d0be6"
+    },
+    {
+        "key": "playback.waiting_data",
+        "status": "draft",
+        "text": "In attesa dei dati di riproduzione di Jellyfin...",
+        "source": "sha256:6cf1f7672356d1ec09e667172aede2a8049ea0851d75e10168fed92078a4e4ca"
+    },
+    {
+        "key": "playback.telemetry",
+        "status": "draft",
+        "text": "Dati di riproduzione",
+        "source": "sha256:9b46aea7ca38d2722ce3e3e640d9321353cfe08f3efd86ba86629deba563e546"
+    },
+    {
+        "key": "playback.today",
+        "status": "draft",
+        "text": "Oggi",
+        "source": "sha256:626a7d490a3a74c75d197c1a666bb3a8fe31ae699e0d280fdb046bd02c72b6fa"
+    },
+    {
+        "key": "playback.bandwidth",
+        "status": "draft",
+        "text": "Banda",
+        "source": "sha256:2d7f2e16eb6af8faa5875c81e91bf2779e66f6a7b0c8f30dc14c4244d51a9446"
+    },
+    {
+        "key": "playback.transcoding",
+        "status": "draft",
+        "text": "Transcodifica",
+        "source": "sha256:4f2e645101048d1c23cf7b9430018001eab6a2a165983deabe0f339e5a060cee"
+    },
+    {
+        "key": "playback.idle",
+        "status": "draft",
+        "text": "Inattivo",
+        "source": "sha256:f19604ab72663979f509404bf8a5985ec80cc93daf94a69b760b6b3f21edde2b"
+    },
+    {
+        "key": "playback.none",
+        "status": "draft",
+        "text": "Nessuno",
+        "source": "sha256:502537c422038095ee57303d3fe5c40150a4a2894c5004c8f45012cb79350813"
+    },
+    {
+        "key": "playback.unavailable",
+        "status": "draft",
+        "text": "Non disponibile",
+        "source": "sha256:93eb2f333a2c6d7964ed37dfb1f7f8903e2fed5d49a103840e50263b19aa300a"
+    },
+    {
+        "key": "playback.empty_title",
+        "status": "draft",
+        "text": "Tutto tranquillo sul server",
+        "source": "sha256:9f6ff44269a3a4901bef42dc29d4c052ddb43f13912a66b55aa2cd3902b3a1a5"
+    },
+    {
+        "key": "playback.empty_description",
+        "status": "draft",
+        "text": "Al momento non ci sono riproduzioni attive. I nuovi flussi compariranno qui automaticamente.",
+        "source": "sha256:2c1fa8f7615e1078bdde1a0449f9bfc13908a94c42417c380cc42ee0c9de5d39"
+    },
+    {
+        "key": "playback.checking_sessions",
+        "status": "draft",
+        "text": "Ricerca delle sessioni...",
+        "source": "sha256:90e5780165758ac65000144bf20df07d22ee45a5a3213123c4a1c57be53269cb"
+    },
+    {
+        "key": "playback.load_error",
+        "status": "draft",
+        "text": "Impossibile caricare le sessioni",
+        "source": "sha256:5c1f6a78ac65ee240672fbc69f910028d0eb7214a052ffc62dd2b02b4abdc17b"
+    },
+    {
+        "key": "playback.load_error_description",
+        "status": "draft",
+        "text": "Jellyfin non ha risposto a questa richiesta. Jellydash continuerà a riprovare automaticamente.",
+        "source": "sha256:cb4a840d0ceb1ee2be56ea16b94e8f012863b09af5c40d8d511b6b6e4fac333c"
+    },
+    {
+        "key": "playback.waiting_jellyfin",
+        "status": "draft",
+        "text": "in attesa di Jellyfin...",
+        "source": "sha256:239e5b6e9f0bf6f63668aaf6194d5ecbab37b23abbaa25d523a56df09d39ce8e"
+    },
+    {
+        "key": "playback.collection_delayed",
+        "status": "draft",
+        "text": "La raccolta della Cronologia di riproduzione è in ritardo.",
+        "source": "sha256:99fbd37bbf4871b48077bc15ec6f2a8e200e4db69da5ad3c71f196d6727f083c"
+    },
+    {
+        "key": "playback.metadata_unavailable",
+        "status": "draft",
+        "text": "Alcuni dettagli della riproduzione non sono disponibili.",
+        "source": "sha256:147f473f592efa0741072b4e96100855845d1730dec07bab2bfd8f069fe5952d"
+    },
+    {
+        "key": "playback.session_expired",
+        "status": "draft",
+        "text": "Sessione scaduta.",
+        "source": "sha256:c054914eec53f73158739e6220c1ccf38c56ec8d43c4b9b7d33f13ba16431365"
+    },
+    {
+        "key": "playback.sign_in_again",
+        "status": "draft",
+        "text": "Accedi di nuovo",
+        "source": "sha256:4c7a7a6e41fb426a4407df830677cf8aa486f20ed94f978d59cf2ed39bac8a9f"
+    },
+    {
+        "key": "playback.updates_paused",
+        "status": "draft",
+        "text": "Aggiornamenti in pausa.",
+        "source": "sha256:bc821b859b728c58a957da1676cce19637567af1d3fc82ca7100cae1364beb59"
+    },
+    {
+        "key": "playback.status_playing",
+        "status": "draft",
+        "text": "In riproduzione",
+        "source": "sha256:f7ad3a3ebbadae11e75cc2b2b0d7ad262984ab8b10e62b198930f4d91b34094b"
+    },
+    {
+        "key": "playback.status_paused",
+        "status": "draft",
+        "text": "In pausa",
+        "source": "sha256:c3e403cb31f015ae5ad8cc7bf712c84debd218c1c4cc180710a9c2e7c0bf432c"
+    },
+    {
+        "key": "playback.status_live",
+        "status": "draft",
+        "text": "In diretta",
+        "source": "sha256:298aaa8b73d8357e85804cf96fcb1f1f03cf223ec755d34fbf00a0af337430b9"
+    },
+    {
+        "key": "playback.live_tv",
+        "status": "draft",
+        "text": "TV in diretta",
+        "source": "sha256:fdc340a72b9393bfdcc7182fb04361034cf1f3143dfd78285c14d95a921ed6be"
+    },
+    {
+        "key": "playback.direct_play",
+        "status": "draft",
+        "text": "Riproduzione diretta",
+        "source": "sha256:3dfb87b7c449aa0b7ec1887b062e8fd3b8b8cfb0da7eac9bed4e19046ae99dec"
+    },
+    {
+        "key": "playback.direct_stream",
+        "status": "draft",
+        "text": "Flusso diretto",
+        "source": "sha256:018e29ac78ebcd72b0244824156225d36a0f35971635987f5488493dee8b7e0b"
+    },
+    {
+        "key": "playback.audio_transcode",
+        "status": "draft",
+        "text": "Transcodifica audio",
+        "source": "sha256:aa95772928a203c039d1451e50e2d79b0cd862212bf95c5fb848c7d5d248cf44"
+    },
+    {
+        "key": "playback.video_transcode",
+        "status": "draft",
+        "text": "Transcodifica video",
+        "source": "sha256:8944b3fb13173fd7d9a0f315c1de12b55b242d749f823ab81e84b4ad01fc6466"
+    },
+    {
+        "key": "playback.remux",
+        "status": "draft",
+        "text": "Remux",
+        "source": "sha256:662b05813d7684600a9b73aa41e03f7d647d4ac5587a109055ad122e236cfd4a"
+    },
+    {
+        "key": "playback.unknown_title",
+        "status": "draft",
+        "text": "Titolo sconosciuto",
+        "source": "sha256:81da33f86c4696e74c7d2a8e84bb7627aab56270ea2e367ddfd22adac6bd0abf"
+    },
+    {
+        "key": "playback.unknown_episode",
+        "status": "draft",
+        "text": "Episodio sconosciuto",
+        "source": "sha256:bdedda96323b2a5cae4163bb8c4943af4e9ea0963a3ff021a7dd6b8e9b55c905"
+    },
+    {
+        "key": "playback.unknown_user",
+        "status": "draft",
+        "text": "Utente sconosciuto",
+        "source": "sha256:899fd4c46754feac770942d826f7bacb93c6866c04cc3267f718f13f7d27fcac"
+    },
+    {
+        "key": "playback.unknown_device",
+        "status": "draft",
+        "text": "Dispositivo sconosciuto",
+        "source": "sha256:a38e11d0847299136b940cd1f3bc68f2e4bbd6565482d31de781d650c431ceac"
+    },
+    {
+        "key": "playback.unknown_client",
+        "status": "draft",
+        "text": "Client sconosciuto",
+        "source": "sha256:f20d5184e5049258a196c6bb5564a3f14d1b87e5881a1d7da3184f47d0706550"
+    },
+    {
+        "key": "playback.unknown",
+        "status": "draft",
+        "text": "Sconosciuto",
+        "source": "sha256:ce82bb1896f242d63f953975ce44ddbb9711a5b4db73f2425a3ee5fea3abca94"
+    },
+    {
+        "key": "playback.unknown_remaining",
+        "status": "draft",
+        "text": "Tempo rimanente sconosciuto",
+        "source": "sha256:89539b594e93d5021865f6e60ccdf4b1486909679b3cf31d77e55eac8e3b6f32"
+    },
+    {
+        "key": "playback.source_unknown",
+        "status": "draft",
+        "text": "Origine sconosciuta",
+        "source": "sha256:c44cddd934b41226c53e9cd3593aad083c77a72307d7f01e31d26e96e11d6a23"
+    },
+    {
+        "key": "playback.output_unknown",
+        "status": "draft",
+        "text": "Destinazione sconosciuta",
+        "source": "sha256:a2973e510a02a3f00ef0a46c93b738f38f92f2e48e359e80b312ec7b3636c644"
+    },
+    {
+        "key": "playback.transcode_summary",
+        "status": "draft",
+        "text": "Riepilogo transcodifica",
+        "source": "sha256:4677ae8bc06229ffc496efa9a2f3f74f3741913b328ef879009a420645959355"
+    },
+    {
+        "key": "playback.playback_details",
+        "status": "draft",
+        "text": "Dettagli di riproduzione",
+        "source": "sha256:4a03a1ec2cf8b590072b0b3dfad84341df3cff412cb2ddbc28ab2a0fc8a692ef"
+    },
+    {
+        "key": "playback.video",
+        "status": "draft",
+        "text": "Video",
+        "source": "sha256:f6a9389023a9f3338cbc4bb77e7dcf6d10ff879c0fadb1d7193ff1e946ad725f"
+    },
+    {
+        "key": "playback.audio",
+        "status": "draft",
+        "text": "Audio",
+        "source": "sha256:cac08ec5368adbfacc212292c6e7e590315025bec3bb8ccbcbc16332c2a924e8"
+    },
+    {
+        "key": "playback.source",
+        "status": "draft",
+        "text": "Origine",
+        "source": "sha256:ff4501cf0895bc9b35c86b486b9fc46b85ec03123b9b58176f2d70d871fc7c8e"
+    },
+    {
+        "key": "playback.output",
+        "status": "draft",
+        "text": "Destinazione",
+        "source": "sha256:aff3d8e67bb3011f72ede6b1d66b2f5d3b98718447a808bea28d31cc61179604"
+    },
+    {
+        "key": "playback.output_bitrate",
+        "status": "draft",
+        "text": "Bitrate di uscita",
+        "source": "sha256:b65ef6cf9aeeaa28d29907d422ed41ee5268532235b5412b35a8f28ed1d413c6"
+    },
+    {
+        "key": "playback.why_converted",
+        "status": "draft",
+        "text": "Perché Jellyfin l’ha convertito",
+        "source": "sha256:97f0cf3f387a89dc8af3c7815b60f3b6636e380d68a625c24c7e333db05975e2"
+    },
+    {
+        "key": "playback.close_transcode",
+        "status": "draft",
+        "text": "Chiudi dettagli transcodifica",
+        "source": "sha256:49b921ea2b4ccc9bf68cebda1c42cf40473027a1c7ff2a6cb922149ec613c1d2"
+    },
+    {
+        "key": "playback.reason_audio_codec",
+        "status": "draft",
+        "text": "Codec audio non supportato",
+        "source": "sha256:5e9357962d3c089b10c55faa73ea4114b5bd245370bc39ea9f3c90d6cf60bcd7"
+    },
+    {
+        "key": "playback.reason_video_codec",
+        "status": "draft",
+        "text": "Codec video non supportato",
+        "source": "sha256:7e0e9f221b8af3f74a2b4cd10dd4d08bd43e57146213ad9e6e9217c0f08bcae8"
+    },
+    {
+        "key": "playback.reason_container",
+        "status": "draft",
+        "text": "Contenitore non supportato",
+        "source": "sha256:b0a08dd1669e7e80a3416906242eeb3c8122670be8a1d24edfa404d86f770817"
+    },
+    {
+        "key": "playback.reason_bitrate",
+        "status": "draft",
+        "text": "Bitrate troppo alto",
+        "source": "sha256:32c5dc3fbfa7994899e72fb4b8c953419e5b8954fd3b102970e26ca1b78eb1cb"
+    },
+    {
+        "key": "playback.reason_subtitles",
+        "status": "draft",
+        "text": "Sottotitoli impressi nel video",
+        "source": "sha256:2b9052d2715b4ba8303cf7be09aa5f6fe7cfcdc0c2634197cf7e42765ed1f597"
+    },
+    {
+        "key": "playback.kind_episode",
+        "status": "draft",
+        "text": "TV - Episodio",
+        "source": "sha256:71190f4d61f0baccffa56bba3fd23e11327896af73e7be06f2ba9b94713fb138"
+    },
+    {
+        "key": "playback.kind_music",
+        "status": "draft",
+        "text": "Musica",
+        "source": "sha256:39c9033143847608ecedafa6bb36827cb450f65ce3be92f919645b6a852221bc"
+    },
+    {
+        "key": "playback.kind_video",
+        "status": "draft",
+        "text": "Video",
+        "source": "sha256:afe1439262f5d9ac502f4515b271025b8cae7220c5d9757ab3f82ec5ec4129a9"
+    },
+    {
+        "key": "playback.kind_movie",
+        "status": "draft",
+        "text": "Film",
+        "source": "sha256:141ed384f06b7488616162228e04929965172550c71cff5e4379709f8bdf50af"
+    },
+    {
+        "key": "playback.recent_title",
+        "status": "draft",
+        "text": "Aggiunti di recente",
+        "source": "sha256:e5c6cc0ab1a8453611f9927c53793687bbc2984bce47f2a1ea47804222ce4401"
+    },
+    {
+        "key": "playback.recent_source",
+        "status": "draft",
+        "text": "Nuovi contenuti da Jellyfin",
+        "source": "sha256:d42d85fce7ac5a4a3c1657d4e977bd95eccc5c16cb96c0646e6044ed8dfffe6d"
+    },
+    {
+        "key": "playback.recent_media",
+        "status": "draft",
+        "text": "Contenuti aggiunti di recente",
+        "source": "sha256:efcac29fd2f626f398bb499a59dbbca360609ae55449e9fb7796c2f23b5ec50a"
+    },
+    {
+        "key": "playback.show",
+        "status": "draft",
+        "text": "Mostra",
+        "source": "sha256:83cc5e0a068cffcb33d0bd8c715cbfdce35fc8bfbb73df5d4817068e25771ae5"
+    },
+    {
+        "key": "playback.hide",
+        "status": "draft",
+        "text": "Nascondi",
+        "source": "sha256:e578b31774c8780dbc73490af88b4d79a33dc0f1b5c43937d6896350a04a493c"
+    },
+    {
+        "key": "playback.media",
+        "status": "draft",
+        "text": "Contenuto",
+        "source": "sha256:3a46d8ba2ab7666cb0b08856e5138e0eeaa3ed87cfdfaa59efae0f974e6de520"
+    },
+    {
+        "key": "playback.recent_today",
+        "status": "draft",
+        "text": "Oggi",
+        "source": "sha256:b9c2181ace1542c164d4311651f1febf4f4e21e1e67a3ebd9ff9525ede2d0bd0"
+    },
+    {
+        "key": "playback.recent_yesterday",
+        "status": "draft",
+        "text": "Ieri",
+        "source": "sha256:808cbaba5785d7b69620575592b90c89e4422e43d848f32bafdee25f70c0a0c0"
+    },
+    {
+        "key": "playback.new_series",
+        "status": "draft",
+        "text": "Nuova serie",
+        "source": "sha256:0108151535f69c962a7eb17fdfc54786839ef073fd05fdc0df7cabb749176e64"
+    },
+    {
+        "key": "playback.downloads_monitoring_off",
+        "status": "draft",
+        "text": "Monitoraggio dei download disattivato",
+        "source": "sha256:34238f9dd79af4c0960be2a8a5d648a76ce46f8be1f478bdd7076d01bed9d6f1"
+    },
+    {
+        "key": "playback.downloads_unavailable",
+        "status": "draft",
+        "text": "Download non disponibili",
+        "source": "sha256:eeff303ed1fd5c86a4fff3745122cdd7418bb10a1710f30d93e51d1d63e0a4e3"
+    },
+    {
+        "key": "playback.downloads_waiting",
+        "status": "draft",
+        "text": "In attesa della prima sincronizzazione dei download",
+        "source": "sha256:759747e09e2760518c42c4e432305d69abd50a73892feb9fdde33d80463a083e"
+    },
+    {
+        "key": "playback.downloads_delayed",
+        "status": "draft",
+        "text": "Aggiornamento dei download in ritardo",
+        "source": "sha256:584c8cfe1ae1dc74f236bce1e059265498283efaa3586eb3dd67262fbde69387"
+    },
+    {
+        "key": "playback.downloads_activity_unavailable",
+        "status": "draft",
+        "text": "Attività dei download non disponibile",
+        "source": "sha256:d3b5987986c2395902cc9becc7524a9f964912b70c96326f693438316e77584f"
+    },
+    {
+        "key": "playback.downloads_idle",
+        "status": "draft",
+        "text": "Download inattivi",
+        "source": "sha256:06336ae8f97f24a52413562d967f4272664363da220044e286be96a09419d9b6"
+    },
+    {
+        "key": "playback.downloading",
+        "status": "draft",
+        "text": "In download",
+        "source": "sha256:7252970feb7298d410a13a0ffa618d7bddcc5b9d1eda4f09c7801e42d9ab20c7"
+    },
+    {
+        "key": "playback.downloads_checking",
+        "status": "draft",
+        "text": "Controllo attività",
+        "source": "sha256:e61ec82afc5d25b563af543931408ed624002456986cdc9db319f26ed4f28a8e"
+    },
+    {
+        "key": "playback.downloads_monitoring_off_short",
+        "status": "draft",
+        "text": "Monitoraggio disattivato",
+        "source": "sha256:1e072729005c61ead14e6a9b7b3f768830feed634ae33a92869525ee013d3a17"
+    },
+    {
+        "key": "playback.downloads_clients_unavailable",
+        "status": "draft",
+        "text": "Client non disponibili",
+        "source": "sha256:323071f202e535d5198913e97779caf2e970f89458a286e9f3040724609616d5"
+    },
+    {
+        "key": "playback.downloads_activity_unavailable_short",
+        "status": "draft",
+        "text": "Attività non disponibile",
+        "source": "sha256:3a86dc6c055f39fb9aed9e0316992f0c97474b3d1224e35dbe8887dbd7b96392"
+    },
+    {
+        "key": "playback.downloads_none_active",
+        "status": "draft",
+        "text": "Nessun download attivo",
+        "source": "sha256:4afa46d69cec1b31b0968815640f7fa9e09e08ffd82a12239bb6992a96f5256b"
+    },
+    {
+        "key": "playback.downloads_first_update",
+        "status": "draft",
+        "text": "In attesa del primo aggiornamento",
+        "source": "sha256:30342b101cda1ac56eb52867107cba21e5523451240bb8821497a33b38d6a27d"
+    },
+    {
+        "key": "playback.downloads_updates_delayed",
+        "status": "draft",
+        "text": "Aggiornamenti in ritardo",
+        "source": "sha256:661cc3e40298e1c7538e3d4cd9ef8e005902a5ab22e72cb5b63af034e8108dbf"
+    },
+    {
+        "key": "playback.downloads_status_unavailable",
+        "status": "draft",
+        "text": "Stato non disponibile",
+        "source": "sha256:53e5843127b8dbb5dd0f8762c907b85a8e4e86e4af93d20317d7780c429ea657"
+    },
+    {
+        "key": "playback.downloads_session_expired",
+        "status": "draft",
+        "text": "Sessione Download scaduta. Accedi di nuovo.",
+        "source": "sha256:22f65c27de5abc18d24003b63fa7d7bd0a821428ee7f4f92917992180bc0d479"
+    },
+    {
+        "key": "playback.header_summary",
+        "status": "draft",
+        "text": "{streams} · {users}",
+        "source": "sha256:c79c5b2d6f51ad537a4761714eb7106280789de03a0ef75f46f2be4e8f12c688"
+    },
+    {
+        "key": "playback.updates_paused_since",
+        "status": "draft",
+        "text": "Aggiornamenti in pausa da {time}.",
+        "source": "sha256:b033e9f136f5ad0bd8346b94e5f5268ab03424af7df26100b53644f90d0daa51"
+    },
+    {
+        "key": "playback.transcode_details_for",
+        "status": "draft",
+        "text": "Dettagli della transcodifica di {title}",
+        "source": "sha256:9b180245ecad8518865a735866a816d9591717b49c375e8e18cd3dcca4bf6afb"
+    },
+    {
+        "key": "playback.open_jellyfin",
+        "status": "draft",
+        "text": "Apri {title} su Jellyfin",
+        "source": "sha256:922f75484bab4aab7b5a572be5a7e848eae2ae2be4dba91c90fde6cfadbb0117"
+    },
+    {
+        "key": "playback.downloads_open",
+        "status": "draft",
+        "text": "{summary}. Apri Download.",
+        "source": "sha256:2ca2bc658800eddecea7309abb64d28e73aa39c51b06e9c99da7aa49d4c49ee4"
+    },
+    {
+        "key": "playback.downloads_idle_offline",
+        "status": "draft",
+        "text": "Download inattivi · {offline}",
+        "source": "sha256:e58997d3e11b4a149e9bb65906cae09a2a0b1c6c3773bf60eebe0b1374f163d3"
+    },
+    {
+        "key": "playback.downloads_with_offline",
+        "status": "draft",
+        "text": "{summary} · {offline}",
+        "source": "sha256:a1e21c526baa7589cbd2df7b49574bfd8b4834308d2b3dae8dc22a34c08126ad"
+    },
+    {
+        "key": "playback.downloads_with_speed",
+        "status": "draft",
+        "text": "{summary} · {speed}",
+        "source": "sha256:6894c58f67e074a5ffc3290eb971b22572e49d4e0073170b20f59ce8d97a2c3f"
+    },
+    {
+        "key": "playback.downloads_last_response",
+        "status": "draft",
+        "text": "Download non disponibili · ultima risposta {age} fa",
+        "source": "sha256:d26bc9e30f67f95260222976d57d248e9967729e879153ed11c092a97bb81d04"
+    },
+    {
+        "key": "playback.minutes_left",
+        "status": "draft",
+        "text": "mancano {count} min",
+        "source": "sha256:223294568f8f2bec27d782c01a9c648df2669bd7d3d05bb3603a3a88d709fa35"
+    },
+    {
+        "key": "playback.short_days",
+        "status": "draft",
+        "text": "{count}g",
+        "source": "sha256:4c0ab98ed039f64f92f640d609d1ff32d8d79511e341c16b38dd273fc78cb00d"
+    },
+    {
+        "key": "playback.last_response_seconds",
+        "status": "draft",
+        "text": "{count}s",
+        "source": "sha256:2ba123456a2478920830fa97b9631b1cb779c05fde7a60755be4c3db15858e0d"
+    },
+    {
+        "key": "playback.last_response_minutes",
+        "status": "draft",
+        "text": "{count}m",
+        "source": "sha256:14439d40b0707b820e348408dd1d7c6a0482553d3f6a21b8ddf37c260688ee40"
+    },
+    {
+        "key": "playback.last_response_hours",
+        "status": "draft",
+        "text": "{count}h",
+        "source": "sha256:7631c14d6b5ad99d1f04e43a6173f1152f771904a76388f407795d93dbc2992b"
+    },
+    {
+        "key": "playback.user_count",
+        "status": "draft",
+        "forms": {
+            "one": "{count} utente",
+            "many": "{count} utenti",
+            "other": "{count} utenti"
+        },
+        "source": "sha256:28ab79299d49eb63526ae123a4bdaadb2d8f17f6f1ae8a653ced3356ba05ec3f"
+    },
+    {
+        "key": "playback.reason_count",
+        "status": "draft",
+        "forms": {
+            "one": "{count} motivo",
+            "many": "{count} motivi",
+            "other": "{count} motivi"
+        },
+        "source": "sha256:bed8502921c4adf71cb2642e83af801e6dfb6ac86e2660538cc52f9cd3f420f8"
+    },
+    {
+        "key": "playback.recent_window",
+        "status": "draft",
+        "forms": {
+            "one": "Ultimo {count} giorno",
+            "many": "Ultimi {count} giorni",
+            "other": "Ultimi {count} giorni"
+        },
+        "source": "sha256:7381b4bf1c86e1103d4d43e90f5f8be481756678cabb7be224ccd6eabf04bae6"
+    },
+    {
+        "key": "playback.recent_count",
+        "status": "draft",
+        "forms": {
+            "one": "{count} nuovo",
+            "many": "{count} nuovi",
+            "other": "{count} nuovi"
+        },
+        "source": "sha256:158179c8363ab7ef40a9dac700f29286248acf31903da3adb1c872fda886505d"
+    },
+    {
+        "key": "playback.recent_days_ago",
+        "status": "draft",
+        "forms": {
+            "one": "{count} giorno fa",
+            "many": "{count} giorni fa",
+            "other": "{count} giorni fa"
+        },
+        "source": "sha256:af865f61e7c355bf00fe0ba302451853b5e97b7455c2c19d6be7613954a1beab"
+    },
+    {
+        "key": "playback.episode_count",
+        "status": "draft",
+        "forms": {
+            "one": "{count} episodio",
+            "many": "{count} episodi",
+            "other": "{count} episodi"
+        },
+        "source": "sha256:7a66e1a5f30af650a7742ac481f460b3bfe27567a0d3ea4aaabc125457ca360a"
+    },
+    {
+        "key": "playback.downloads_active_count",
+        "status": "draft",
+        "forms": {
+            "one": "{count} in download",
+            "many": "{count} in download",
+            "other": "{count} in download"
+        },
+        "source": "sha256:d104f7b621e11e73543c60419f9d150b292405988b8d78c7244c01907780b100"
+    },
+    {
+        "key": "playback.downloads_offline_count",
+        "status": "draft",
+        "forms": {
+            "one": "{count} non in linea",
+            "many": "{count} non in linea",
+            "other": "{count} non in linea"
+        },
+        "source": "sha256:4d97e651e036f5e93425eb836035fcdf071ff44a1270cb1e3feff93378ab36c4"
+    },
+    {
+        "key": "playback.duration_under_minute",
+        "status": "draft",
+        "text": "<1m",
+        "source": "sha256:d4f008754ede86b2494e6abd5a002763e25a169bb02044682d7c584bf9979e9a"
+    },
+    {
+        "key": "playback.duration_minutes",
+        "status": "draft",
+        "text": "{minutes}m",
+        "source": "sha256:9b4e855ef22b4f963b32d5b0365942bef775b58a66e64685a75c58e273503e82"
+    },
+    {
+        "key": "playback.duration_hours_minutes",
+        "status": "draft",
+        "text": "{hours}h {minutes}m",
+        "source": "sha256:b66892b72236fbf84e8e2a16a8c6de94c4b47fb82de96f4a8c84694919082df1"
+    },
+    {
+        "key": "playback.duration_estimate",
+        "status": "draft",
+        "text": "circa {duration}",
+        "source": "sha256:42c6b7358565532c340b00eabb05a9d827562709b811f7e72043c16110f627d1"
+    },
+    {
+        "key": "playback.recent_season",
+        "status": "draft",
+        "text": "Stagione {season}",
+        "source": "sha256:689fe7ef0003f1249e9ab1a70e3c62ca2eac7752763e2ee7ac143b0760d569f3"
+    },
+    {
+        "key": "playback.recent_season_episodes",
+        "status": "draft",
+        "text": "{season} · {episodes}",
+        "source": "sha256:8d2370d81aa590d97402b687e57d70a753245d5b3e2e9f87f7bf903b59d35644"
+    },
+    {
+        "key": "playback.recent_series_episodes",
+        "status": "draft",
+        "text": "Nuova serie · {episodes}",
+        "source": "sha256:c2ce36a090af28ae42598e0b639f9f5b634665f042f24cdda54907e70a5d8d1b"
+    },
+    {
+        "key": "playback.recent_movie_year",
+        "status": "draft",
+        "text": "Film · {year}",
+        "source": "sha256:3b03e1c31386cf961ede6d14acc070d43105631581014a54414bd5d5014ac938"
+    },
+    {
+        "key": "playback.recent_unnumbered_episode",
+        "status": "draft",
+        "text": "Episodio",
+        "source": "sha256:03d0e8f4e9b04c678c002eaba1a676a8ef4f35365841309b937ccf67136ac881"
+    },
+    {
+        "key": "playback.recent_episode_title",
+        "status": "draft",
+        "text": "{episode} · {title}",
+        "source": "sha256:1ec9a9faaadba806172d46420a4a494477524901978a8f5c3c39478f483da646"
+    },
+    {
+        "key": "playback.downloads_session_expired_short",
+        "status": "draft",
+        "text": "Sessione scaduta",
+        "source": "sha256:28803c309e0a081e90e01f7c5033d20541b09b7c4259daa77d0cc009757f7cba"
+    },
+    {
+        "key": "playback.sessions_load_error",
+        "status": "draft",
+        "text": "Impossibile caricare le sessioni Jellyfin.",
+        "source": "sha256:464be135237d08059a031eaf322dda7692852a31ffa33326296f9ae292d38687"
+    },
+    {
+        "key": "playback.recent_load_error",
+        "status": "draft",
+        "text": "Impossibile caricare i contenuti aggiunti di recente.",
+        "source": "sha256:9b1549113759961d2ab231d1c8ec9bd12db5e30cc419762ecfa6f2437914dd2d"
+    },
+    {
+        "key": "playback.multi_primary",
+        "status": "draft",
+        "text": "Server principale",
+        "source": "sha256:1db0269b3c58ce17c241698b9951bceaaa08ffe001c105b15ee8c446e294d10d"
+    },
+    {
+        "key": "playback.multi_checking",
+        "status": "draft",
+        "text": "Controllo dei server…",
+        "source": "sha256:45ba44737e537d971c1afffe65d48e4aa7023f2b805a562c00318652b77f15de"
+    },
+    {
+        "key": "playback.multi_idle",
+        "status": "draft",
+        "text": "Nessuna sessione attiva",
+        "source": "sha256:22ad3b5c79616795c75969e15b6c1bce8d6f7b6476f0b72047fbf3b8050c3db8"
+    },
+    {
+        "key": "playback.multi_active",
+        "status": "draft",
+        "text": "In riproduzione",
+        "source": "sha256:fcd95a6ebc276d5536a3da57fd44fb5f5c7762a0dfee36f82fb411d6ca1cbf1c"
+    },
+    {
+        "key": "playback.multi_offline",
+        "status": "draft",
+        "text": "Non disponibile",
+        "source": "sha256:e8cf20a5e378616e0845d2bd688733a0630214869a60e735eb2d6a78e43e7215"
+    },
+    {
+        "key": "playback.multi_updated",
+        "status": "draft",
+        "text": "Aggiornato alle {time}",
+        "source": "sha256:5e9230a430d05601b1b11fab4dd2d78f975b3b7fdf3424e3d2532e9575cd74e7"
+    },
+    {
+        "key": "playback.multi_summary",
+        "status": "draft",
+        "text": "Flussi: {streams} · Spettatori: {users} · Server che rispondono: {reported} su {total}",
+        "source": "sha256:c696a5acaebda31edbf3c9948aefbd1b00e24568204c9e40744b5079db107435"
+    },
+    {
+        "key": "playback.multi_no_reports",
+        "status": "draft",
+        "text": "Nessun server sta rispondendo.",
+        "source": "sha256:a82878c7de6052b12892c83ffd98dbdf18ebeba663f5bb9c7208774960336b33"
+    },
+    {
+        "key": "playback.multi_paused",
+        "status": "draft",
+        "text": "Visualizzazione in pausa mentre i dettagli sono aperti.",
+        "source": "sha256:43f72362f822bbb233469e23751a72cb512cceb4b9f2d7b6b3236cbbf98bab29"
+    },
+    {
+        "key": "playback.multi_offline_last",
+        "status": "draft",
+        "text": "Non disponibile · Ultimo dato alle {time}",
+        "source": "sha256:cbb32eb8e7c3958e04a016a5d13b0ab6c9003a43164de042201777dde65f2f94"
+    },
+    {
+        "key": "playback.multi_stale",
+        "status": "draft",
+        "text": "Ultimo dato alle {time}",
+        "source": "sha256:d0d824a4f4637ab8ab3dd604a5ee9c40a44fcf5efb5ea3642427067afcfee133"
+    },
+    {
+        "key": "playback.subtitles",
+        "status": "draft",
+        "text": "Sottotitoli",
+        "source": "sha256:2fd624764188df046c677eec3fbb15bc6cc07bfa2d833db3c1ae7c7f74ce1c39"
+    },
+    {
+        "key": "playback.subtitle_burn_in",
+        "status": "draft",
+        "text": "Impressi",
+        "source": "sha256:ca222249c47b91c0f672b8d24992b9d4e26b343a74c2d58a62aad580e658cb33"
+    },
+    {
+        "key": "playback.transcode_progress",
+        "status": "draft",
+        "text": "Transcodificato",
+        "source": "sha256:d9d9d4fcf4b229811e949c3b6a6ec1c6378128110dd618eb4802615bb693da5b"
+    },
+    {
+        "key": "playback.transcode_speed",
+        "status": "draft",
+        "text": "Velocità",
+        "source": "sha256:7df11481af1a731ecc98e758d88f2498ef8ba878da7eeecf0892097c570b1008"
+    },
+    {
+        "key": "playback.transcode_throttled",
+        "status": "draft",
+        "text": "Limitata",
+        "source": "sha256:d557d092648fcf745dcf7b78df801b0a6b61ff8e464ef77bbe8c2cd80a35bb88"
+    },
+    {
+        "key": "playback.transcode_hw",
+        "status": "draft",
+        "text": "Hardware",
+        "source": "sha256:827389927f726cbc0405386ac47accef1deb852aaf1b5a57055a0f4c4321dca5"
+    },
+    {
+        "key": "playback.ends_at",
+        "status": "draft",
+        "text": "Termina alle {time}",
+        "source": "sha256:561138e44501945dacaf2ba375703ad3f6de7c498873077a05f25f36f43c4d23"
+    },
+    {
+        "key": "playback.reason_subtitle_codec",
+        "status": "draft",
+        "text": "Codec dei sottotitoli non supportato",
+        "source": "sha256:a0a4526ab3c029ca9ba4c0c0bb00e2052fdf6edc9db709c1b5320838f63a3fc1"
+    },
+    {
+        "key": "playback.reason_external_subtitles",
+        "status": "draft",
+        "text": "Sottotitoli esterni",
+        "source": "sha256:c9101c49efa61144a48c84b3a5d6cddff7f3eea33bf7085a758337a5cff524c7"
+    },
+    {
+        "key": "playback.reason_image_subtitles",
+        "status": "draft",
+        "text": "Sottotitoli basati su immagini",
+        "source": "sha256:fc1cd308a593de22fc5d46a5a7e0290115a818b52086e6dbbd33d5e26c2fa76f"
+    },
+    {
+        "key": "playback.reason_external_audio",
+        "status": "draft",
+        "text": "Traccia audio esterna",
+        "source": "sha256:44ca558c3bcd9da00d357568da45d2fea5fad822b950e0795e772cb2526a98c0"
+    },
+    {
+        "key": "playback.reason_secondary_audio",
+        "status": "draft",
+        "text": "Traccia audio secondaria non supportata",
+        "source": "sha256:8b65d04860219790f253e92c3a9f07d30de44d71e79111749e1c055d483381a0"
+    },
+    {
+        "key": "playback.reason_stream_count",
+        "status": "draft",
+        "text": "Troppe tracce",
+        "source": "sha256:72263a5fadcec004bda2c19b717b1f7ed49a49f71c30040d444825d1e31120bd"
+    },
+    {
+        "key": "playback.reason_video_profile",
+        "status": "draft",
+        "text": "Profilo video non supportato",
+        "source": "sha256:68417a554e58ada3f6df795b5250a9c3f6198725edcb373e339ba6a0f6263b3b"
+    },
+    {
+        "key": "playback.reason_video_range",
+        "status": "draft",
+        "text": "Gamma dinamica video non supportata",
+        "source": "sha256:102d9d177385c4c2f7f4daf875b8af0d7ac4f4ed99d9a5e806e8f1c0ce06729a"
+    },
+    {
+        "key": "playback.reason_video_tag",
+        "status": "draft",
+        "text": "Tag del codec video non supportato",
+        "source": "sha256:3fa75ec772a4c2ebe66b2decc176389235a768c0119a6f7d201ac65ead10b625"
+    },
+    {
+        "key": "playback.reason_video_level",
+        "status": "draft",
+        "text": "Livello del codec video non supportato",
+        "source": "sha256:0ef7178f12a12795cbb733e24e246203b8699777635188d29835b8b97be5f0ac"
+    },
+    {
+        "key": "playback.reason_video_resolution",
+        "status": "draft",
+        "text": "Risoluzione video non supportata",
+        "source": "sha256:a5ed7061803aa790c14fb3137864294efbcba4f0f10a1419b16c993383b58eb1"
+    },
+    {
+        "key": "playback.reason_video_depth",
+        "status": "draft",
+        "text": "Profondità colore video non supportata",
+        "source": "sha256:f792a039af42425a16e736141a6302dfb3b070b0132a714f5433349b894abf45"
+    },
+    {
+        "key": "playback.reason_video_framerate",
+        "status": "draft",
+        "text": "Frequenza dei fotogrammi non supportata",
+        "source": "sha256:93b49433a4c23047296ef133c1b3d2e58e798d1c71b6f6455cd7bb58da6a8bea"
+    },
+    {
+        "key": "playback.reason_rotation",
+        "status": "draft",
+        "text": "Rotazione video non supportata",
+        "source": "sha256:5b7c24c9fb6379a63760454a790bbf6efcad0c6c312318133c488c450e851a85"
+    },
+    {
+        "key": "playback.reason_reference_frames",
+        "status": "draft",
+        "text": "Fotogrammi di riferimento non supportati",
+        "source": "sha256:238728053124cf2f925a0bb9e6e5f7d3b37999cf86e5d3e4ffc714d8b375720d"
+    },
+    {
+        "key": "playback.reason_anamorphic",
+        "status": "draft",
+        "text": "Video anamorfico non supportato",
+        "source": "sha256:78563f5c8450c15e1dccebfc7fcc8ec197753c5826b67f7c79435f0656f0026f"
+    },
+    {
+        "key": "playback.reason_interlaced",
+        "status": "draft",
+        "text": "Video interlacciato non supportato",
+        "source": "sha256:6705a638bbbfc58cdd3c728a5ef30c785b750ebdd3e853fe53f37f0bb92f5fb5"
+    },
+    {
+        "key": "playback.reason_audio_channels",
+        "status": "draft",
+        "text": "Numero di canali audio non supportato",
+        "source": "sha256:64bebddd6d31ff63a29babe191e83498599c1ac5f7b22e8fbc839178731ed6bc"
+    },
+    {
+        "key": "playback.reason_audio_profile",
+        "status": "draft",
+        "text": "Profilo audio non supportato",
+        "source": "sha256:d9190608d0a6394006c82c2d1d88e1e967a120af4de2a0451c0234e0f7647b9c"
+    },
+    {
+        "key": "playback.reason_audio_sample_rate",
+        "status": "draft",
+        "text": "Frequenza di campionamento audio non supportata",
+        "source": "sha256:fb598f322f6cfa9bf26234f3db966246d96c5bc99798897182b714dea7c08988"
+    },
+    {
+        "key": "playback.reason_audio_depth",
+        "status": "draft",
+        "text": "Profondità audio non supportata",
+        "source": "sha256:c9513de9dd787d3f2c9ea0b70891e854418e949dae603e92cf2522012bc99fbc"
+    },
+    {
+        "key": "playback.reason_container_bitrate",
+        "status": "draft",
+        "text": "Il bitrate del contenitore supera il limite",
+        "source": "sha256:507829c8a9d360968f1c459c46a9503dc7eee2ca20de72253b1203b882154be7"
+    },
+    {
+        "key": "playback.reason_video_bitrate",
+        "status": "draft",
+        "text": "Bitrate video non supportato",
+        "source": "sha256:36a587cd17233eeb7c2228e3dc213a619e0eb716d014273efe0ee2ce1e02720c"
+    },
+    {
+        "key": "playback.reason_audio_bitrate",
+        "status": "draft",
+        "text": "Bitrate audio non supportato",
+        "source": "sha256:74de9f4dca17538db4b2dd7c6ca450e4c0665fa57218d9b7adffca24f6612095"
+    },
+    {
+        "key": "playback.reason_unknown_video",
+        "status": "draft",
+        "text": "Dettagli del flusso video sconosciuti",
+        "source": "sha256:4ee7996cf27fe4e3c78d052f975e3d74d9c8506c6f0b414c2da2cda83b0d7215"
+    },
+    {
+        "key": "playback.reason_unknown_audio",
+        "status": "draft",
+        "text": "Dettagli del flusso audio sconosciuti",
+        "source": "sha256:e516a9e69d59be19676d4745b7f1618f82600aa91828906dea40144554fc7295"
+    },
+    {
+        "key": "playback.reason_direct_play",
+        "status": "draft",
+        "text": "Riproduzione diretta non riuscita",
+        "source": "sha256:c67ff449aebe16163b334889f4eb2c29bfa595d84f746b37dc820b6b23738b29"
+    },
+    {
+        "key": "playback.control_actions_label",
+        "status": "draft",
+        "text": "Controlli sessione",
+        "source": "sha256:034e686a6f906eb2bc7c587388fca92fa520b4488ae1db77ba97dc2a9f0098d9"
+    },
+    {
+        "key": "playback.control_pause",
+        "status": "draft",
+        "text": "Metti in pausa",
+        "source": "sha256:3110f9f8d62ce4eb9480649f78fa788e39dbd2f7c16cdcebb70fa9ba02078c72"
+    },
+    {
+        "key": "playback.control_resume",
+        "status": "draft",
+        "text": "Riprendi",
+        "source": "sha256:50579687c66665857f0d76f73f3b9d339e865be196e3b3a1eee9ca7eca12b11b"
+    },
+    {
+        "key": "playback.control_message",
+        "status": "draft",
+        "text": "Messaggio",
+        "source": "sha256:187ebe56b8324f21a33505068c315aa70d2a5ac329819c36f4c17533607c1e29"
+    },
+    {
+        "key": "playback.control_stop",
+        "status": "draft",
+        "text": "Interrompi",
+        "source": "sha256:cb8a981d0af65659db8072b18dd8942c307b8fa17e895bef34fe1c334391c7c5"
+    },
+    {
+        "key": "playback.control_kicker",
+        "status": "draft",
+        "text": "Sessione attiva",
+        "source": "sha256:e1e53a2057f97e0ec5871f9ef283f356d9f86ecb88a817cf380e530e1da5fcf6"
+    },
+    {
+        "key": "playback.control_close",
+        "status": "draft",
+        "text": "Chiudi",
+        "source": "sha256:887f862350b332fd411d935d832265fe4c5bbf7e48460bb41003765974f03d4d"
+    },
+    {
+        "key": "playback.control_cancel",
+        "status": "draft",
+        "text": "Annulla",
+        "source": "sha256:c0228cf1ef67f609f6b24bade8d5199e803ed85e4f043e1203dc1934404ae158"
+    },
+    {
+        "key": "playback.control_sending",
+        "status": "draft",
+        "text": "Invio...",
+        "source": "sha256:84210694fe683201b04a0b1228ec0ded671e4f02731b8bfa95d7114923bc5c14"
+    },
+    {
+        "key": "playback.control_target_format",
+        "status": "draft",
+        "text": "{title} ({viewer})",
+        "source": "sha256:6ca738fee43b57e710cac2bc13c4b2ce7b4144ffc780d959875f0ea7177f363c"
+    },
+    {
+        "key": "playback.control_message_title",
+        "status": "draft",
+        "text": "Invia un messaggio sullo schermo",
+        "source": "sha256:38acf04922e2293e28a0c59c6418c759cdb968126afe73c92f3797f4a0c225ac"
+    },
+    {
+        "key": "playback.control_message_header",
+        "status": "draft",
+        "text": "Titolo",
+        "source": "sha256:c29cfb23296d9774d573471f02473fee8442502db42315abe7c4edd4e02e543d"
+    },
+    {
+        "key": "playback.control_message_text",
+        "status": "draft",
+        "text": "Messaggio",
+        "source": "sha256:187ebe56b8324f21a33505068c315aa70d2a5ac329819c36f4c17533607c1e29"
+    },
+    {
+        "key": "playback.control_message_placeholder",
+        "status": "draft",
+        "text": "Scrivi un breve messaggio per questo schermo",
+        "source": "sha256:19b140a928fc1e1883007e2bb4c4d18551bccb70c6e8285542aa93609c1023d7"
+    },
+    {
+        "key": "playback.control_message_duration",
+        "status": "draft",
+        "text": "Durata di visualizzazione",
+        "source": "sha256:54af8d4e4a9bf5dbf6867679f67c27a46ca36cbc5bdc6de5d4b25cdf23fed0b9"
+    },
+    {
+        "key": "playback.control_duration_10s",
+        "status": "draft",
+        "text": "10 secondi",
+        "source": "sha256:94923aba01647f1537874d3e06ffba638b69ae8671e50b3381c04ee4825a33ec"
+    },
+    {
+        "key": "playback.control_duration_15s",
+        "status": "draft",
+        "text": "15 secondi",
+        "source": "sha256:eb8db08464d9f3bc6d0b70f2476b2f0feef01377cfec3934825bc51204181faf"
+    },
+    {
+        "key": "playback.control_duration_30s",
+        "status": "draft",
+        "text": "30 secondi",
+        "source": "sha256:0c5aa34cbea015ada47d04cfc7af48a6b84a8cf589a02c39cc76f8c381a16926"
+    },
+    {
+        "key": "playback.control_duration_60s",
+        "status": "draft",
+        "text": "60 secondi",
+        "source": "sha256:5c96912c3685bcf1c64c432b4888267a9260535fa1b37ced916e65521dde5be0"
+    },
+    {
+        "key": "playback.control_duration_keep",
+        "status": "draft",
+        "text": "Finché non viene chiuso",
+        "source": "sha256:3e2716870014773ea72d66d5b65f9563c87d6edbd8bbe5a768d5faf5c6ed6095"
+    },
+    {
+        "key": "playback.control_message_send",
+        "status": "draft",
+        "text": "Invia messaggio",
+        "source": "sha256:c01f2d403c30f59b3acb1c3e3db591ae32a118f9342ca2bb7389a0ede607ce0f"
+    },
+    {
+        "key": "playback.control_message_required",
+        "status": "draft",
+        "text": "Inserisci il messaggio da mostrare.",
+        "source": "sha256:119a0c7bec263b4b12399b1ff6935081cfef0d66a1c969677ba04412f349ce6f"
+    },
+    {
+        "key": "playback.control_stop_title",
+        "status": "draft",
+        "text": "Interrompere la riproduzione?",
+        "source": "sha256:d7b38f031c6202fb215049a414ca2575673338311f634e32aa75136375f5de36"
+    },
+    {
+        "key": "playback.control_stop_warning",
+        "status": "draft",
+        "text": "La riproduzione si interromperà subito sul dispositivo dello spettatore.",
+        "source": "sha256:da5beacb9434e2d39128fdffe7d3196d056fb038a6fbe550ef886c49915f0b80"
+    },
+    {
+        "key": "playback.control_stop_confirm",
+        "status": "draft",
+        "text": "Interrompi riproduzione",
+        "source": "sha256:4b629c2a2fdf0f711198095a19d7af2da6311dcbfca4ef99bae62cc09bd8f62c"
+    },
+    {
+        "key": "playback.control_paused_ok",
+        "status": "draft",
+        "text": "Riproduzione in pausa.",
+        "source": "sha256:12da71ea52fe7a1a794c7bead2b9eac2303a7d9c234555fe3cef7461e03dd7ca"
+    },
+    {
+        "key": "playback.control_resumed_ok",
+        "status": "draft",
+        "text": "Riproduzione ripresa.",
+        "source": "sha256:9896838b208fdeb03cecfa50d3331dd9190bd9e4a198de85f7af9da08a314b7b"
+    },
+    {
+        "key": "playback.control_stopped_ok",
+        "status": "draft",
+        "text": "Riproduzione interrotta.",
+        "source": "sha256:04aefa791095f6810add511e0a05aa799abc8ba1d862b02c0b479d6a41cd60af"
+    },
+    {
+        "key": "playback.control_message_ok",
+        "status": "draft",
+        "text": "Messaggio inviato.",
+        "source": "sha256:88e9632c2aa58b1847f11efac1bba829f7fc9763b45faa19688b6d9dd5dadc17"
+    },
+    {
+        "key": "playback.control_method_error",
+        "status": "draft",
+        "text": "Usa POST per controllare le sessioni.",
+        "source": "sha256:de62f0f0823974ed4e9f1f0cfabaefe797f9b150fd45a1d1467bf9e10baa34a1"
+    },
+    {
+        "key": "playback.control_invalid_request",
+        "status": "draft",
+        "text": "Controlla i dettagli del comando e riprova.",
+        "source": "sha256:88eae1af9dfed692208b2a4330c79b2bf40162cb818c52f222f7aaf62c43dea6"
+    },
+    {
+        "key": "playback.control_forbidden",
+        "status": "draft",
+        "text": "I controlli sessione sono disattivati o richiedono un account proprietario.",
+        "source": "sha256:f499d64198d15bbd5bb1b965f02f85851d26239ea00342f095d42955fc686844"
+    },
+    {
+        "key": "playback.control_server_unavailable",
+        "status": "draft",
+        "text": "Questo server Jellyfin al momento non è disponibile.",
+        "source": "sha256:b25dae6e9e7186300ce1014d2fe3d69dc7067b360c3df8bb91588b8a79403a37"
+    },
+    {
+        "key": "playback.control_session_gone",
+        "status": "draft",
+        "text": "Questa sessione di riproduzione non è più attiva.",
+        "source": "sha256:d16d940d1d393f9440cd820fd75e71c0bb5f5149644001902f1bddcbe5263fe0"
+    },
+    {
+        "key": "playback.control_session_changed",
+        "status": "draft",
+        "text": "Questo spettatore ha avviato un altro contenuto. Attendi l’aggiornamento e riprova.",
+        "source": "sha256:2a9df685b78bfc5b5ca0079be54e0dfd832c2846ca7b93f4a2225131e40fb7d2"
+    },
+    {
+        "key": "playback.control_unsupported",
+        "status": "draft",
+        "text": "Questo client non supporta il comando.",
+        "source": "sha256:be58143017afe142e80f5d2d7897043092e91c34604a57f5e95c9b81213181fc"
+    },
+    {
+        "key": "playback.control_failed",
+        "status": "draft",
+        "text": "Impossibile inviare il comando a Jellyfin.",
+        "source": "sha256:73de0c918d201fafbf16b7fb51aa5b5745e1e82f970e614c172d9d537995548b"
+    },
+    {
+        "key": "playback.network_lan",
+        "status": "draft",
+        "text": "LAN",
+        "source": "sha256:ea49139458b4cacdafe99a9c14aa0c0e265b2f0e70831deb6ff9eda8817d00c2"
+    },
+    {
+        "key": "playback.network_remote",
+        "status": "draft",
+        "text": "Remoto",
+        "source": "sha256:8e122b129ab2f4b2aa3ed9dd6f500ff633e48ca7e3de64c10f77aefc44686746"
+    }
+]

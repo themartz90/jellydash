@@ -18,6 +18,7 @@ final class LocaleRegistry
         'es-ar' => ['tag' => 'es-AR', 'label' => 'Español (Argentina)', 'cardinals' => ['one', 'many', 'other']],
         'es' => ['tag' => 'es-ES', 'label' => 'Español (España)', 'cardinals' => ['one', 'many', 'other']],
         'fr' => ['tag' => 'fr-FR', 'label' => 'Français', 'cardinals' => ['one', 'many', 'other']],
+        'it' => ['tag' => 'it-IT', 'label' => 'Italiano', 'cardinals' => ['one', 'many', 'other']],
     ];
 
     /** @var array<string, array{tag: string, label: string, cardinals: list<string>}> */
