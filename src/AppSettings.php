@@ -146,6 +146,21 @@ final class AppSettings
         }
     }
 
+    public static function arrSearchControlsKey(bool $authEnabled): string
+    {
+        return $authEnabled ? 'arrs_search_controls_authenticated' : 'arrs_search_controls_open';
+    }
+
+    /** Null means the preference could not be read. Defaults off in both modes. */
+    public static function arrSearchControls(bool $authEnabled): ?bool
+    {
+        try {
+            return self::getFresh(self::arrSearchControlsKey($authEnabled), requireAvailable: true) === '1';
+        } catch (\RuntimeException) {
+            return null;
+        }
+    }
+
     /**
      * @return array<string, string>
      */

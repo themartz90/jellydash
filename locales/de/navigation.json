@@ -118,5 +118,11 @@
         "status": "draft",
         "text": "Sprache ändern",
         "source": "sha256:d4e8a276ca0feb4c2ea277724470cb1dc75a6f9ae71ae47a2da311c041da4977"
+    },
+    {
+        "key": "navigation.arrs",
+        "status": "draft",
+        "text": "Arrs",
+        "source": "sha256:3d9ac38dda1b00173dae04587849bc077bc43059b4b1bf22b08f4edcf3df84a8"
     }
 ]

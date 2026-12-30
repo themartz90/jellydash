@@ -5,6 +5,7 @@
     <link rel="stylesheet" href="/assets/css/jellyfin-connection.css?v={{ asset_revision }}">
     {% if secondary_server_management|default(false) %}<link rel="stylesheet" href="/assets/css/jellyfin-servers.css?v={{ asset_revision }}">{% endif %}
     <link rel="stylesheet" href="/assets/css/downloads.css?v={{ asset_revision }}-release-polish-1">
+    <link rel="stylesheet" href="/assets/css/arrs.css?v={{ asset_revision }}">
     <link rel="stylesheet" href="/assets/css/artwork.css?v={{ asset_revision }}">
     {% if can_manage_global %}
         <link rel="stylesheet" href="/assets/css/external-posters.css?v={{ asset_revision }}">
@@ -167,6 +168,12 @@
                     {% if seerr_connection is defined and seerr_connection is not null %}
                         <section class="settings-card service-integration-card" id="settings-seerr" aria-labelledby="seerr-settings-title">
                             {% include "settings/_seerr_connection.twig" %}
+                        </section>
+                    {% endif %}
+
+                    {% if arrs_connections is defined and arrs_connections is not null %}
+                        <section class="settings-card service-integration-card" id="settings-arrs" aria-labelledby="arrs-settings-title">
+                            {% include "settings/_arrs_connections.twig" %}
                         </section>
                     {% endif %}
                 </div>
@@ -558,7 +565,7 @@
         ]) %}
     {% endif %}
     {% if can_manage_global %}
-        {% set keys = keys|merge(i18n_domain_keys('artwork'))|merge(i18n_domain_keys('external_posters')) %}
+        {% set keys = keys|merge(i18n_domain_keys('artwork'))|merge(i18n_domain_keys('external_posters'))|merge(i18n_domain_keys('arrs')) %}
         {% set keys = keys|merge([
             'history.cancel', 'history.checking_matches', 'history.close', 'history.export_count_error',
             'history.export_expired', 'history.export_failed', 'history.export_none', 'history.export_ready',
@@ -590,6 +597,7 @@
         <script src="/assets/js/jellyfin-connection.js?v={{ asset_revision }}"></script>
         {% if secondary_server_management|default(false) %}<script src="/assets/js/jellyfin-servers.js?v={{ asset_revision }}"></script>{% endif %}
         <script src="/assets/js/service-integrations.js?v={{ asset_revision }}"></script>
+        <script src="/assets/js/arrs-settings.js?v={{ asset_revision }}"></script>
         <script src="/assets/js/artwork.js?v={{ asset_revision }}"></script>
         <script src="/assets/js/external-posters.js?v={{ asset_revision }}"></script>
         {% include "_import_history_dialog.twig" %}

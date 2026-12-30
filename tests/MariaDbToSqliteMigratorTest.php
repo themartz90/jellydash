@@ -2,6 +2,8 @@
 
 declare(strict_types=1);
 
+use Mk\Framework\Arrs\ArrConnectionInput;
+use Mk\Framework\Arrs\ArrConnectionRepository;
 use Mk\Framework\Config;
 use Mk\Framework\Database;
 use Mk\Framework\DatabasePlatform;
@@ -88,6 +90,39 @@ final class MariaDbToSqliteMigratorTest extends TestCase
             self::assertSame($saved->storageScope, $migrated->storageScope);
             self::assertSame($saved->boundServerId, $migrated->boundServerId);
             self::assertSame('migration-fixture-key', $migrated->apiKey());
+        } finally {
+            $destination->getDibi()->disconnect();
+        }
+    }
+
+    public function testMigratesArrConnectionsIncludingCredentialsAndExternalUrl(): void
+    {
+        $sourceRepo = new ArrConnectionRepository($this->source);
+        $saved = $sourceRepo->create(ArrConnectionInput::validate(
+            'sonarr',
+            'Sonarr Anime',
+            'http://sonarr-anime:8989',
+            'https://anime.example.test',
+            false,
+            true,
+            'migration-arr-secret-key',
+        ));
+        $counts = (new MariaDbToSqliteMigrator($this->source))->migrate($this->destinationPath);
+        self::assertSame(1, $counts['arr_connections']);
+
+        $destination = Database::sqlite($this->destinationPath);
+        try {
+            $destRepo = new ArrConnectionRepository($destination);
+            $migrated = $destRepo->find($saved->id);
+            self::assertNotNull($migrated);
+            self::assertSame('sonarr', $migrated->serviceType);
+            self::assertSame('Sonarr Anime', $migrated->displayName);
+            self::assertSame('http://sonarr-anime:8989', $migrated->endpoint);
+            self::assertSame('https://anime.example.test', $migrated->externalUrl);
+            self::assertFalse($migrated->verifyTls);
+            self::assertTrue($migrated->enabled);
+            self::assertSame(1, $migrated->configRevision);
+            self::assertSame('migration-arr-secret-key', $destRepo->decodeApiKey($migrated));
         } finally {
             $destination->getDibi()->disconnect();
         }

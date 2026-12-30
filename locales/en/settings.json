@@ -2447,5 +2447,20 @@
         "key": "settings.task_controls_invalid",
         "params": {},
         "text": "Invalid scheduled task setting."
+    },
+    {
+        "key": "settings.arrs_search_changed",
+        "params": {},
+        "text": "Arrs search settings changed. Reload Settings and try again."
+    },
+    {
+        "key": "settings.arrs_search_unavailable",
+        "params": {},
+        "text": "Arrs search settings are unavailable. Try again later."
+    },
+    {
+        "key": "settings.arrs_search_invalid",
+        "params": {},
+        "text": "Invalid Arrs search setting."
     }
 ]

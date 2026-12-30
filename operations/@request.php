@@ -330,7 +330,7 @@ use Mk\Framework\View;
 
         $section = Main::capturePostString('settings_section') ?? '';
         $all = $section === '';
-        if (!$all && !in_array($section, ['general', 'downloads', 'seerr', 'notifications', 'short-plays', 'exclusions'], true)) {
+        if (!$all && !in_array($section, ['general', 'downloads', 'seerr', 'arrs', 'notifications', 'short-plays', 'exclusions'], true)) {
             $reject(400, 'settings.jellyfin_api_request', 'Invalid request.');
         }
 
@@ -354,6 +354,20 @@ use Mk\Framework\View;
                 $reject(400, 'settings.session_controls_invalid', 'Invalid session control setting.');
             }
             $sessionControls = isset($_POST['session_controls_enabled']) ? '1' : '0';
+        }
+        $arrSearchControls = null;
+        if (($all || $section === 'arrs') && array_key_exists('arrs_search_controls_mode', $_POST)) {
+            $mode = $authEnabled ? 'authenticated' : 'open';
+            if ($_POST['arrs_search_controls_mode'] !== $mode) {
+                $reject(409, 'settings.arrs_search_changed', 'Arrs search settings changed. Reload Settings and try again.');
+            }
+            if (AppSettings::arrSearchControls($authEnabled) === null) {
+                $reject(503, 'settings.arrs_search_unavailable', 'Arrs search settings are unavailable. Try again later.');
+            }
+            if (array_key_exists('arrs_search_controls_enabled', $_POST) && $_POST['arrs_search_controls_enabled'] !== '1') {
+                $reject(400, 'settings.arrs_search_invalid', 'Invalid Arrs search setting.');
+            }
+            $arrSearchControls = isset($_POST['arrs_search_controls_enabled']) ? '1' : '0';
         }
         $taskControls = null;
         if (($all || $section === 'general') && array_key_exists('task_controls_mode', $_POST)) {
@@ -486,6 +500,9 @@ use Mk\Framework\View;
         if ($taskControls !== null) {
             AppSettings::set(AppSettings::taskControlsKey($authEnabled), $taskControls);
         }
+        if ($arrSearchControls !== null) {
+            AppSettings::set(AppSettings::arrSearchControlsKey($authEnabled), $arrSearchControls);
+        }
         if ($all || $section === 'exclusions') {
             $exclude = is_array($_POST['trending_exclude'] ?? null) ? $_POST['trending_exclude'] : [];
             $ignore = is_array($_POST['push_ignore'] ?? null) ? $_POST['push_ignore'] : [];
@@ -516,6 +533,7 @@ use Mk\Framework\View;
             'general' => '/settings?section=general&saved=1',
             'downloads' => '/settings?section=connections&saved=1#settings-downloads',
             'seerr' => '/settings?section=connections&saved=1#settings-seerr',
+            'arrs' => '/settings?section=connections&saved=1#settings-arrs',
             'notifications' => '/settings?section=notifications&saved=1#settings-notification-rules',
             'short-plays' => '/settings?section=tracking&saved=1#settings-short-plays',
             'exclusions' => '/settings?section=tracking&saved=1#settings-exclusions',

@@ -99,6 +99,8 @@ The viewing activity is fictional. Movie and TV artwork comes from [TMDB](https:
 
 - **Downloads** (optional). Follow SABnzbd, qBittorrent, Transmission, Deluge and NZBGet clients on one page. See current jobs and up to 20 recent matching results. Jellydash only reads their status; queue changes still happen in the downloader. See [Downloads setup](docs/DOWNLOADS.md).
 
+- **Arrs** (optional). Connect one or more Sonarr and Radarr instances right in **Settings > Connections** (no `.env` variables needed). See an upcoming calendar, active queue with import warnings, system health, library status counts, disk space, and missing items. The sidebar link stays hidden until at least one instance is enabled. An optional single-item Search trigger for missing entries is off by default.
+
 - **Notifications** (optional). "Anna started watching The Office" straight to your phone or desktop, even with the app closed. Delivered through Telegram, Pushover, a Discord webhook, ntfy, Gotify, Web Push, or any combination of them.
 
 - **Optional login.** Login is off by default for use on a trusted home network. Enable it with `AUTH_ENABLED=true` and set an initial admin username and password as described in [Optional login](#optional-login). Enable login if you expose Jellydash to the internet. For remote access, I recommend Tailscale.

@@ -8,6 +8,7 @@ use DateTimeImmutable;
 use DateTimeZone;
 use Mk\Framework\AccountService;
 use Mk\Framework\AppSettings;
+use Mk\Framework\Arrs\ArrConnectionService;
 use Mk\Framework\AuthMode;
 use Mk\Framework\Authorization;
 use Mk\Framework\Config;
@@ -53,6 +54,8 @@ final class SettingsController extends Controller
         $canManagePush = $authorization->can(Authorization::CAPABILITY_MANAGE_OWN_PUSH);
         $canManageAllPush = $authorization->can(Authorization::CAPABILITY_MANAGE_ALL_PUSH);
         $seerrConnection = $canManageGlobal ? (new SeerrConfigService())->present() : null;
+        $arrsConnections = $canManageGlobal ? (new ArrConnectionService())->presentAll() : null;
+        $arrsSearchControls = $canManageGlobal ? AppSettings::arrSearchControls($authEnabled) : null;
         $notificationChannels = $canManageGlobal ? (new NotificationChannelConfigService())->presentAll() : null;
         $seerrConfigured = $canManageGlobal && ($seerrConnection['configured'] ?? false);
         $seerrManagement = $canManageGlobal ? AppSettings::seerrRequestManagement($authEnabled) : null;
@@ -328,6 +331,10 @@ final class SettingsController extends Controller
             'completion_threshold_pct' => CompletionThreshold::percent(),
             'downloads_enabled' => Feature::enabled(),
             'seerr_connection' => $seerrConnection,
+            'arrs_connections' => $arrsConnections,
+            'arrs_search_controls' => $arrsSearchControls,
+            'arrs_auth_enabled' => $authEnabled,
+            'arrs_configured' => ($arrsConnections['enabled_count'] ?? 0) > 0,
             'notification_channels' => $notificationChannels,
             'notification_prefs' => $canManageGlobal ? NotificationPreferences::snapshot() : null,
             'seerr_configured' => $seerrConfigured,

@@ -142,6 +142,43 @@ svg.icon-filled {
     border-right: 1px solid rgba(255, 255, 255, .06);
 }
 
+/* Keep the desktop sidebar scrollbar-free on laptop heights (e.g. 1366x768)
+   when optional sections like Downloads, Arrs, and Seerr are all enabled. */
+@media (min-width: 961px) and (max-height: 820px) {
+    .dashboard-sidebar {
+        gap: 12px;
+        padding: 14px 14px;
+    }
+
+    .dashboard-sidebar .dashboard-nav {
+        gap: 2px;
+    }
+
+    .dashboard-sidebar .nav-section {
+        margin: 2px 0;
+    }
+
+    .dashboard-sidebar .nav-item {
+        padding: 7px 10px;
+    }
+
+    .dashboard-sidebar .server-card {
+        padding: 10px 12px;
+    }
+
+    .dashboard-sidebar .server-card-header {
+        margin-bottom: 6px;
+    }
+
+    .dashboard-sidebar .server-meter {
+        margin-top: 5px;
+    }
+
+    .dashboard-sidebar .settings-row {
+        padding: 7px 10px;
+    }
+}
+
 .brand {
     display: flex;
     align-items: center;
@@ -4293,6 +4330,10 @@ a.history-pager-btn:hover {
     background: var(--color-amber);
 }
 
+.dot-red {
+    background: var(--color-red);
+}
+
 .stats-page {
     padding-bottom: 8px;
 }
@@ -6272,6 +6313,77 @@ dialog:modal .seerr-notification:not([hidden]) {
 
     .dashboard-sidebar .logout-form {
         margin-top: 0;
+    }
+
+    /* Compact mobile drawer spacing when multiple optional sections are enabled. */
+    @media (max-height: 760px) {
+        .dashboard-sidebar {
+            gap: 8px;
+            padding: 12px 14px;
+        }
+
+        .dashboard-sidebar .nav-section {
+            margin: 2px 0;
+        }
+
+        .dashboard-sidebar .nav-item {
+            min-height: 36px;
+            padding: 6px 10px;
+            font-size: 13px;
+        }
+
+        .dashboard-sidebar .server-card {
+            padding: 8px 10px;
+        }
+
+        .dashboard-sidebar .server-card-header {
+            margin-bottom: 6px;
+        }
+
+        .dashboard-sidebar .server-meter {
+            margin-top: 4px;
+        }
+
+        .dashboard-sidebar .settings-row {
+            min-height: 38px;
+            padding: 5px 10px;
+        }
+    }
+
+    @media (max-height: 640px) {
+        .dashboard-sidebar {
+            gap: 5px;
+            padding: 8px 10px;
+        }
+
+        .dashboard-sidebar .sidebar-brand-row {
+            padding-bottom: 2px;
+        }
+
+        .dashboard-sidebar .nav-section {
+            margin: 1px 0;
+            font-size: 9px;
+        }
+
+        .dashboard-sidebar .nav-item {
+            min-height: 31px;
+            padding: 4px 8px;
+            font-size: 12.5px;
+        }
+
+        .dashboard-sidebar .settings-row {
+            min-height: 31px;
+            padding: 3px 8px;
+        }
+
+        .dashboard-sidebar .server-card {
+            padding: 6px 8px;
+        }
+
+        .dashboard-sidebar .update-status {
+            padding: 3px 6px;
+            font-size: 11px;
+        }
     }
 
     .app-shell.nav-open .dashboard-sidebar {

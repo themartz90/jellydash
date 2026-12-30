@@ -104,6 +104,13 @@ class View
             }
         }
         $this->twig->addGlobal('downloads_configured', $downloadsConfigured);
+        $arrsConfigured = false;
+        try {
+            $arrsConfigured = (new Arrs\ArrConnectionRepository())->hasEnabled();
+        } catch (\Throwable) {
+            $arrsConfigured = false;
+        }
+        $this->twig->addGlobal('arrs_configured', $arrsConfigured);
         $this->twig->addGlobal('downloads_can_manage', Downloads\DownloadAccess::canManage());
         $this->twig->addGlobal('server_activity_allowed', (new Authorization())->can(Authorization::CAPABILITY_MANAGE_GLOBAL));
         $this->twig->addGlobal('movie_recovery_allowed', trim(JellyfinRuntime::connection()->endpoint) !== ''

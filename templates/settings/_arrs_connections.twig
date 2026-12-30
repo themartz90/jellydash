@@ -1,0 +1,158 @@
+{% set arrs_data = arrs_connections|default({connections: [], max_connections: 10, enabled_count: 0}) %}
+<div class="arrs-settings"
+     data-arrs-settings
+     data-csrf="{{ csrf_token }}"
+     data-max="{{ arrs_data.max_connections }}">
+    <header class="settings-card-head">
+        <span class="settings-card-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" focusable="false"><path d="M4 7a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2v-12z"></path><path d="M16 3v4M8 3v4M4 11h16M8 15h2M14 15h2"></path></svg>
+        </span>
+        <span class="settings-card-copy">
+            <strong id="arrs-settings-title">{{ t('arrs.settings_title') }}</strong>
+            <span>{{ t('arrs.settings_intro') }}</span>
+        </span>
+    </header>
+
+    <p class="settings-note">{{ t('arrs.settings_browser_only') }}</p>
+
+    <div class="arrs-instance-list" data-arrs-instance-list aria-live="polite">
+        {% if arrs_data.connections is empty %}
+            <p class="arrs-instance-empty" data-arrs-empty>{{ t('arrs.settings_empty') }}</p>
+        {% else %}
+            {% for conn in arrs_data.connections %}
+                <article class="arrs-instance-row{{ conn.enabled ? '' : ' is-disabled' }}"
+                         data-arrs-instance-row
+                         data-id="{{ conn.id }}"
+                         data-revision="{{ conn.revision }}"
+                         data-service-type="{{ conn.service_type }}"
+                         data-display-name="{{ conn.display_name }}"
+                         data-endpoint="{{ conn.endpoint }}"
+                         data-external-url="{{ conn.external_url }}"
+                         data-verify-tls="{{ conn.verify_tls ? '1' : '0' }}"
+                         data-enabled="{{ conn.enabled ? '1' : '0' }}"
+                         data-has-secret="{{ conn.has_secret ? '1' : '0' }}">
+                    <div class="arrs-instance-main">
+                        <span class="arrs-app-badge is-{{ conn.service_type }}">{{ conn.service_type == 'sonarr' ? 'Sonarr' : 'Radarr' }}</span>
+                        <div class="arrs-instance-meta">
+                            <strong>{{ conn.display_name }}</strong>
+                            <small>{{ conn.endpoint }}{% if conn.external_url %} · {{ t('arrs.settings_external_link_set') }}{% endif %}</small>
+                        </div>
+                        <span class="arrs-state-pill {{ conn.enabled ? 'is-enabled' : 'is-disabled' }}">
+                            {{ conn.enabled ? t('arrs.settings_enabled') : t('arrs.settings_disabled') }}
+                        </span>
+                    </div>
+                    <div class="arrs-instance-actions">
+                        <button type="button" class="settings-secondary-btn" data-arrs-test-row>{{ t('settings.jellyfin_test') }}</button>
+                        <button type="button" class="settings-secondary-btn" data-arrs-edit-row>{{ t('arrs.settings_edit') }}</button>
+                        <button type="button" class="settings-secondary-btn" data-arrs-toggle-row>{{ conn.enabled ? t('arrs.settings_disable') : t('arrs.settings_enable') }}</button>
+                        <button type="button" class="settings-secondary-btn is-danger" data-arrs-delete-row>{{ t('settings.remove') }}</button>
+                    </div>
+                </article>
+            {% endfor %}
+        {% endif %}
+    </div>
+
+    <p class="jellyfin-result" data-arrs-settings-status role="status" aria-live="polite" hidden></p>
+
+    <div class="settings-card-actions arrs-settings-actions">
+        <button type="button" class="settings-save-btn" data-arrs-add>{{ t('arrs.settings_add') }}</button>
+        {% if arrs_data.enabled_count > 0 %}
+            <a class="settings-secondary-btn arrs-open-link-btn" href="/arrs" data-arrs-open-link>{{ t('arrs.settings_open_page') }} <span aria-hidden="true">→</span></a>
+        {% endif %}
+    </div>
+
+    <div class="arrs-permissions-wrap" data-arrs-permissions-wrap {{ arrs_data.enabled_count > 0 ? '' : 'hidden' }}>
+        <form class="settings-form" id="settings-arrs-form" action="?req=settings" method="post" data-settings-form>
+            <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+            <input type="hidden" name="settings_section" value="arrs">
+            {% if arrs_search_controls is not null %}
+                <input type="hidden" name="arrs_search_controls_mode" value="{{ arrs_auth_enabled ? 'authenticated' : 'open' }}">
+            {% endif %}
+            <div class="seerr-permissions-head">
+                <strong>{{ t('arrs.settings_search_heading') }}</strong>
+                <span>{{ t('arrs.settings_search_intro') }}</span>
+            </div>
+            <label class="settings-check settings-check-toggle">
+                <input type="checkbox" name="arrs_search_controls_enabled" value="1" aria-describedby="arrs-search-help"
+                    {{ arrs_search_controls ? 'checked' : '' }} {{ arrs_search_controls is null ? 'disabled' : '' }}>
+                <span>{{ arrs_auth_enabled ? t('arrs.settings_search_auth') : t('arrs.settings_search_open') }}</span>
+            </label>
+            <p class="settings-note" id="arrs-search-help">
+                {% if arrs_search_controls is null %}
+                    {{ t('settings.arrs_search_unavailable') }}
+                {% else %}
+                    {{ t('arrs.settings_search_help') }}
+                {% endif %}
+            </p>
+            <div class="settings-card-actions">
+                <button type="submit" class="settings-save-btn">{{ t('settings.save') }}</button>
+            </div>
+        </form>
+    </div>
+
+    <dialog class="arrs-dialog" data-arrs-dialog aria-labelledby="arrs-dialog-title">
+        <div class="arrs-dialog-frame">
+            <header class="arrs-dialog-head">
+                <h2 id="arrs-dialog-title" data-arrs-dialog-title>{{ t('arrs.settings_add') }}</h2>
+                <button class="release-dialog-close" type="button" data-arrs-dialog-close aria-label="{{ t('history.close') }}">
+                    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18 6l-12 12"></path><path d="M6 6l12 12"></path></svg>
+                </button>
+            </header>
+            <form class="arrs-dialog-form" data-arrs-dialog-form novalidate>
+                <input type="hidden" name="id" value="">
+                <input type="hidden" name="revision" value="0">
+
+                <div class="service-field-grid">
+                    <label class="settings-field">
+                        <span>{{ t('arrs.settings_service_type') }}</span>
+                        <select name="service_type" data-arrs-field-type>
+                            <option value="sonarr">Sonarr</option>
+                            <option value="radarr">Radarr</option>
+                        </select>
+                    </label>
+                    <label class="settings-field">
+                        <span>{{ t('arrs.settings_display_name') }}</span>
+                        <input type="text" name="display_name" maxlength="64" required placeholder="Sonarr" autocomplete="off">
+                    </label>
+                </div>
+
+                <label class="settings-field">
+                    <span>{{ t('arrs.settings_url') }}</span>
+                    <input type="url" name="endpoint" required placeholder="http://sonarr:8989" autocomplete="off" spellcheck="false">
+                    <small>{{ t('arrs.settings_url_help') }}</small>
+                </label>
+
+                <label class="settings-field">
+                    <span>{{ t('arrs.settings_external_url') }}</span>
+                    <input type="url" name="external_url" placeholder="https://sonarr.example.com" autocomplete="off" spellcheck="false">
+                    <small>{{ t('arrs.settings_external_url_help') }}</small>
+                </label>
+
+                <label class="settings-field">
+                    <span>{{ t('arrs.settings_api_key') }}</span>
+                    <input type="password" name="api_key" autocomplete="new-password" placeholder="{{ t('arrs.settings_api_key_placeholder') }}">
+                    <small data-arrs-key-help>{{ t('arrs.settings_api_key_help') }}</small>
+                </label>
+
+                <div class="service-check-row">
+                    <label class="settings-check settings-check-toggle">
+                        <input type="checkbox" name="verify_tls" value="1" checked>
+                        <span>{{ t('arrs.settings_verify_tls') }}</span>
+                    </label>
+                    <label class="settings-check settings-check-toggle">
+                        <input type="checkbox" name="enabled" value="1" checked>
+                        <span>{{ t('arrs.settings_enabled') }}</span>
+                    </label>
+                </div>
+
+                <p class="jellyfin-result" data-arrs-dialog-status role="status" aria-live="polite" hidden></p>
+
+                <div class="jellyfin-actions">
+                    <button type="submit" class="settings-save-btn" data-arrs-dialog-save>{{ t('settings.save') }}</button>
+                    <button type="button" class="settings-secondary-btn" data-arrs-dialog-test>{{ t('settings.jellyfin_test') }}</button>
+                    <button type="button" class="settings-secondary-btn" data-arrs-dialog-cancel>{{ t('history.cancel') }}</button>
+                </div>
+            </form>
+        </div>
+    </dialog>
+</div>

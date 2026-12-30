@@ -1,0 +1,848 @@
+[
+    {
+        "key": "arrs.title",
+        "status": "draft",
+        "text": "Arrs",
+        "source": "sha256:9125520b83bdeaa18911b7e5bae9b3b6d5f50ada5adbd41efce19448a1a2b19c"
+    },
+    {
+        "key": "arrs.subtitle",
+        "status": "draft",
+        "text": "Sorties à venir, état de la file et éléments manquants.",
+        "source": "sha256:bbab999e2c754c24dc6f9429ab98396ec953398c825d945f6cf902df9b6b81da"
+    },
+    {
+        "key": "arrs.subtitle_overview",
+        "status": "draft",
+        "text": "Sorties à venir, état de la file et éléments manquants sur {count} instances.",
+        "source": "sha256:8860baa1a8cf3be3ffa851890fd49e6def8ad9d1cbac675c938d3a9d9d5819f7"
+    },
+    {
+        "key": "arrs.subtitle_sonarr",
+        "status": "draft",
+        "text": "Épisodes à venir, file active et séries manquantes.",
+        "source": "sha256:d1ad7414a49ce76c71b3418c1030936c2245e1ce1cad00abc316db9e0711d868"
+    },
+    {
+        "key": "arrs.subtitle_radarr",
+        "status": "draft",
+        "text": "Films à venir, dates de sortie, file active et titres manquants.",
+        "source": "sha256:dc4248c4cfed7d7abbfb588344e1e17b13eecae77385c03f2704ee9ec62e2f0b"
+    },
+    {
+        "key": "arrs.metrics_label",
+        "status": "draft",
+        "text": "Indicateurs Arrs",
+        "source": "sha256:93f5b85acb4a00b9b1548ab26ca77eddb7071af025309ae71295367b1aa4b685"
+    },
+    {
+        "key": "arrs.refresh",
+        "status": "draft",
+        "text": "Actualiser",
+        "source": "sha256:ddc71f9becfe05b4088ead94b04d55c327f9d4cf6246d365849b87fd27abb06d"
+    },
+    {
+        "key": "arrs.tabs_label",
+        "status": "draft",
+        "text": "Vues Arr",
+        "source": "sha256:98a7ce6c6e1e276ed6e784c2b86f8b52d675d48a8534984a4614090805fdce1d"
+    },
+    {
+        "key": "arrs.tab_overview",
+        "status": "draft",
+        "text": "Aperçu",
+        "source": "sha256:eea9a475b1804e366accaea32b8bcbc96743bd4fe3600ee3d98a4bd0c8a9e2d5"
+    },
+    {
+        "key": "arrs.instance_filter",
+        "status": "draft",
+        "text": "Filtrer par instance",
+        "source": "sha256:cc8a10233be3c547548507b535b0394b9a411c20097f69b2c0eafc6b0a0a945d"
+    },
+    {
+        "key": "arrs.loading",
+        "status": "draft",
+        "text": "Chargement des données Sonarr et Radarr...",
+        "source": "sha256:179eb8ee0d5b577523a0531fabd1395c233ce6979818eb5b7481fb73cf20a594"
+    },
+    {
+        "key": "arrs.load_error",
+        "status": "draft",
+        "text": "Impossible de charger les données Arr pour le moment.",
+        "source": "sha256:b65cd2d1b46a3cc7643603ebc49ffb6f75b897b067c9c1f1ba36fdf70a57e0cf"
+    },
+    {
+        "key": "arrs.not_configured_title",
+        "status": "draft",
+        "text": "Aucune instance Arr connectée",
+        "source": "sha256:0ead6067c2a11d626b4cf9724f57bd7d4673ff95162525b0f27e37d54f7276e6"
+    },
+    {
+        "key": "arrs.not_configured_help",
+        "status": "draft",
+        "text": "Ajoutez Sonarr ou Radarr dans les Paramètres pour afficher le calendrier, les alertes de file et les éléments manquants.",
+        "source": "sha256:7bf67ee278e577b2cef46b3e364c16cacb71245c47495828415304acb866c4e1"
+    },
+    {
+        "key": "arrs.open_settings",
+        "status": "draft",
+        "text": "Ouvrir les paramètres Arrs",
+        "source": "sha256:221a1c9efbc9158fb4377b08457edcfdfde04311331f8101abeb4f7087d3da84"
+    },
+    {
+        "key": "arrs.metric_series",
+        "status": "draft",
+        "text": "Séries",
+        "source": "sha256:92e37240e4003d45a41ff205ebea8ceaad3a8f4fe3476bde7932c125e54d4ff5"
+    },
+    {
+        "key": "arrs.metric_movies",
+        "status": "draft",
+        "text": "Films",
+        "source": "sha256:5a3e236a606ad519382c3d920e2539a018837b47236082de7fd98e8666423f36"
+    },
+    {
+        "key": "arrs.metric_upcoming",
+        "status": "draft",
+        "text": "À venir",
+        "source": "sha256:bab3e9661c486cd837754bebcb3e0cb4576224fe39c0ce96801103c29e4ae955"
+    },
+    {
+        "key": "arrs.metric_missing",
+        "status": "draft",
+        "text": "Manquants",
+        "source": "sha256:4133bac4efd4fce59168f0b5cf65d863a4b37ab1c23b65748c7baeefdb171a7b"
+    },
+    {
+        "key": "arrs.metric_queue",
+        "status": "draft",
+        "text": "File",
+        "source": "sha256:93e34edf8c4113710d70d94ab528b3eb3a3f1c68e7edaf23937ea189d4785c6c"
+    },
+    {
+        "key": "arrs.metric_health",
+        "status": "draft",
+        "text": "Santé",
+        "source": "sha256:8dde534e916fc4983ca10862c2387819cf33ab9406f756b168f94f916d815234"
+    },
+    {
+        "key": "arrs.calendar_heading",
+        "status": "draft",
+        "text": "Calendrier à venir",
+        "source": "sha256:ede591a80ecf3046ee0d9d306ed61b20be09b021a8fa46df398685e53f676b33"
+    },
+    {
+        "key": "arrs.day_strip_label",
+        "status": "draft",
+        "text": "7 prochains jours",
+        "source": "sha256:f32a5a5ebc16f941244086a3537535fe4015a93b4e62689bddb80500f479437b"
+    },
+    {
+        "key": "arrs.day_today_short",
+        "status": "draft",
+        "text": "Auj.",
+        "source": "sha256:8b89e3f3c69e48ff5c7e9ad2255f9221dab1d13e011aa2e35c76193a3ce98ff0"
+    },
+    {
+        "key": "arrs.clear_day",
+        "status": "draft",
+        "text": "Tous les jours",
+        "source": "sha256:0aaae8d2495a08697fa4828b6efcb7b4d9cd5f02abe8426f8af52e712597a290"
+    },
+    {
+        "key": "arrs.group_today",
+        "status": "draft",
+        "text": "Aujourd'hui",
+        "source": "sha256:88e3622b4203fa91d0894977a14a2b3ecb7f32662b5326785c86aeef1e5548eb"
+    },
+    {
+        "key": "arrs.group_tomorrow",
+        "status": "draft",
+        "text": "Demain",
+        "source": "sha256:7fee3f0f08ad2d0fd5fda5c294eedf0b1531315435a1dfe89e58f0aa28b19a96"
+    },
+    {
+        "key": "arrs.group_this_week",
+        "status": "draft",
+        "text": "Cette semaine",
+        "source": "sha256:814994a5940f0ce792fb5fa783b71a60ab874c7ce2ec9acb180854182ad572ce"
+    },
+    {
+        "key": "arrs.group_later",
+        "status": "draft",
+        "text": "Plus tard",
+        "source": "sha256:07bd91edf119bd0c3516aa6079799b8501d081832e5530d19bbd1a97669ff945"
+    },
+    {
+        "key": "arrs.calendar_empty",
+        "status": "draft",
+        "text": "Aucune sortie à venir ne correspond à ces filtres.",
+        "source": "sha256:e3f83e5b99a23099f09cab1a9ed4c9c799497f99f913fb126675d56d10b21201"
+    },
+    {
+        "key": "arrs.calendar_empty_day",
+        "status": "draft",
+        "text": "Rien de prévu pour ce jour.",
+        "source": "sha256:1e04ef2eb59bda8dff9145b72af53081da9c58e2a2138bd5b744c8a928c828b8"
+    },
+    {
+        "key": "arrs.filter_all",
+        "status": "draft",
+        "text": "Tout",
+        "source": "sha256:403a8d7788a5dd7ae2dc193114915806f59be93e13349616d687e3d2a129ddee"
+    },
+    {
+        "key": "arrs.filter_waiting",
+        "status": "draft",
+        "text": "En attente",
+        "source": "sha256:5be147e35bb8d630d9be9e13511e2a2f784ae57410d98cb94e630869e0171502"
+    },
+    {
+        "key": "arrs.filter_downloaded",
+        "status": "draft",
+        "text": "Téléchargé",
+        "source": "sha256:e25ad375fc141c1d7764b6706e52c0d1c2f811a2de353fc2d5b8e3d8e41db517"
+    },
+    {
+        "key": "arrs.filter_tv",
+        "status": "draft",
+        "text": "Séries",
+        "source": "sha256:9aedacb6282aa2d6fb34caef5d05a4de3107aaf8765c887a20088b6acdc17f20"
+    },
+    {
+        "key": "arrs.filter_movies",
+        "status": "draft",
+        "text": "Films",
+        "source": "sha256:3c831b1ab0cc21316085dd713d9efa694461a5fe842f38c3d6199265aa854d11"
+    },
+    {
+        "key": "arrs.filter_type",
+        "status": "draft",
+        "text": "Type de média",
+        "source": "sha256:246719a9768e633143553bd820e95271bbb87b964e083245dbb798f2bed22d32"
+    },
+    {
+        "key": "arrs.filter_status",
+        "status": "draft",
+        "text": "Statut",
+        "source": "sha256:3c6973902fccf9eec0a204a601e9f119049dcde0973098569ba78e391c90422b"
+    },
+    {
+        "key": "arrs.filter_range",
+        "status": "draft",
+        "text": "Période",
+        "source": "sha256:9657f22f25fedce3e8afd2ff249ec13b0d20f27d04e63d18f0c8353ab9eb01fc"
+    },
+    {
+        "key": "arrs.status_downloaded",
+        "status": "draft",
+        "text": "Téléchargé",
+        "source": "sha256:9426f2a83b05b9baf2b02f8cc5b5f5f97fd12f36188bb0d69b820fce130d9df9"
+    },
+    {
+        "key": "arrs.status_queued",
+        "status": "draft",
+        "text": "En file",
+        "source": "sha256:375e016901e1ababb0538dab1cdd10b1505f04d590b4161dd24f2d1b6d3a285a"
+    },
+    {
+        "key": "arrs.status_airing",
+        "status": "draft",
+        "text": "Auj.",
+        "source": "sha256:9c2061a6d541b018f16222e6555a789dfa463dc4e06d151d773e9a179a0e1a91"
+    },
+    {
+        "key": "arrs.status_upcoming",
+        "status": "draft",
+        "text": "À venir",
+        "source": "sha256:8f5345de55a462e18a362854f229de871dbc52c9c6fbb5c51190af44a8ff4599"
+    },
+    {
+        "key": "arrs.status_missing",
+        "status": "draft",
+        "text": "Manquant",
+        "source": "sha256:750748d670b4cd78acba537fa2e7efa6dc3407bea93c3674c5fbf164269b5b38"
+    },
+    {
+        "key": "arrs.release_cinemas",
+        "status": "draft",
+        "text": "Au cinéma",
+        "source": "sha256:56ed6c83de2b05e385e817d54f54fa39d1ea81107489c47404c02d29823ddb18"
+    },
+    {
+        "key": "arrs.release_digital",
+        "status": "draft",
+        "text": "Numérique",
+        "source": "sha256:e2d119e7b21f8864476ec328aa8051239090fd6b44799688e1c7c210d19fa182"
+    },
+    {
+        "key": "arrs.release_physical",
+        "status": "draft",
+        "text": "Physique",
+        "source": "sha256:2a32dc9b154ef6b49374d282a3eeb8513363d47cd7958f9f115b987d7c327b60"
+    },
+    {
+        "key": "arrs.queue_heading",
+        "status": "draft",
+        "text": "Activité et file",
+        "source": "sha256:57b96ad2f9d1885c5a00d85c927b21d58f76d9a822d23ac39542c0cc5e1472b5"
+    },
+    {
+        "key": "arrs.queue_clear",
+        "status": "draft",
+        "text": "La file est vide. Aucun téléchargement actif ni alerte d'import.",
+        "source": "sha256:a0fba5e7592334152a81b36195994234521b507528190b4d4029590c3081c6b3"
+    },
+    {
+        "key": "arrs.queue_count_warnings",
+        "status": "draft",
+        "text": "{total} · {warnings} problème(s)",
+        "source": "sha256:530de0b6b2cfa9bebfaae7b7e22b499f485980a6777e881031f9193a9727acfe"
+    },
+    {
+        "key": "arrs.queue_failed",
+        "status": "draft",
+        "text": "Erreur",
+        "source": "sha256:77397b52840fbd9fd0713e6ccb11b02e238e240676dfe5f53a9f7ce40af82db8"
+    },
+    {
+        "key": "arrs.queue_blocked",
+        "status": "draft",
+        "text": "Attention requise",
+        "source": "sha256:37dac3da832dc636a0c5d72b5f5f461b3c7f7f76fa8d826007745bf9d8703407"
+    },
+    {
+        "key": "arrs.queue_downloading",
+        "status": "draft",
+        "text": "Téléchargement",
+        "source": "sha256:1aedd4dd19bc7ebea6955d19beeabce68261d05028ad8924686ce7551d7ad9ab"
+    },
+    {
+        "key": "arrs.queue_eta",
+        "status": "draft",
+        "text": "Reste {time}",
+        "source": "sha256:8bc7f2491c8b92fa08d646ac0b83c46f893239ff35828e4e3f993633b3daae04"
+    },
+    {
+        "key": "arrs.open_queue",
+        "status": "draft",
+        "text": "File",
+        "source": "sha256:9a885d47af449e14112dbc888f62209a6cbede6f16ac65486c4a0d7c6ca00647"
+    },
+    {
+        "key": "arrs.open_queue_full",
+        "status": "draft",
+        "text": "Ouvrir dans l'app",
+        "source": "sha256:2f27c4ccfa81b60a8e700763fa2b036a16036416f60084cf99830c84ad155dd8"
+    },
+    {
+        "key": "arrs.open_app",
+        "status": "draft",
+        "text": "Ouvrir",
+        "source": "sha256:bb1979cbcb1442b198214a704cc6e8c76ab1a5f8677f861abdac436f12f69d49"
+    },
+    {
+        "key": "arrs.health_notice",
+        "status": "draft",
+        "text": "Santé",
+        "source": "sha256:2c58d562eb89ddc63f20c204bcda8a3ec093c0bca8b5663067f69b8862acdcd8"
+    },
+    {
+        "key": "arrs.health_heading",
+        "status": "draft",
+        "text": "État du système",
+        "source": "sha256:f035d7676f0399c2cdead347a517292a55c70930d90e97d6a05d750cad6ae926"
+    },
+    {
+        "key": "arrs.jump_issues",
+        "status": "draft",
+        "text": "{count} problème(s) de file ou d'état à vérifier",
+        "source": "sha256:893c4e7d6ecb5cd3df964a9afbc6d1938616170dcd6a6b536e3537ac309ed2df"
+    },
+    {
+        "key": "arrs.anchor_queue_issues",
+        "status": "draft",
+        "text": "{count} problème(s) en file",
+        "source": "sha256:b8192c4ef50c5204bbf306050cb9ecef94cbd6a382ad21718df6c11fc17385e8"
+    },
+    {
+        "key": "arrs.anchor_active_queue",
+        "status": "draft",
+        "text": "{count} actif(s) en file",
+        "source": "sha256:a5b898f6e60edc36b85afc35a2059c725117e7b9484532b1d62cedfd3c7b6fab"
+    },
+    {
+        "key": "arrs.anchor_health_alerts",
+        "status": "draft",
+        "text": "{count} alerte(s) système",
+        "source": "sha256:4c43a876f5de76d8245ccd4f1b350d990c8cebb2beb5ea36a1ff3007d6c25b75"
+    },
+    {
+        "key": "arrs.jump_view",
+        "status": "draft",
+        "text": "Voir",
+        "source": "sha256:4b8d14c0b64994f62917eb323dd53fc4853e928568ea49b56902409b94e3cff6"
+    },
+    {
+        "key": "arrs.instance_unreachable",
+        "status": "draft",
+        "text": "Impossible de joindre cette instance pour le moment.",
+        "source": "sha256:1ea3c0d5df52f8013f4b6b409e46330bf7355b7bbcff72795d1627ccd3691337"
+    },
+    {
+        "key": "arrs.summary_disk_heading",
+        "status": "draft",
+        "text": "Bibliothèque et espace disque",
+        "source": "sha256:6531686ef8d88b93dbd46d9ece6ea462c5679340a57c770067fb14b0cdc503bd"
+    },
+    {
+        "key": "arrs.toggle_details",
+        "status": "draft",
+        "text": "Détails",
+        "source": "sha256:730cca7b17f655164798e32f9d58c4a8658a4acf215ff0fe03b320668a80d17e"
+    },
+    {
+        "key": "arrs.library_summary",
+        "status": "draft",
+        "text": "Résumé de la bibliothèque",
+        "source": "sha256:2d1be096de43a7c649b8ead82bf4cf952eb497473c49b30751608c5b2d98b660"
+    },
+    {
+        "key": "arrs.summary_unavailable",
+        "status": "draft",
+        "text": "Le résumé de la bibliothèque est temporairement indisponible.",
+        "source": "sha256:f83bf4e9a7ed87325d688846fccd4d4225636be2849384a7f942d871c8194cbd"
+    },
+    {
+        "key": "arrs.stat_complete",
+        "status": "draft",
+        "text": "Complètes",
+        "source": "sha256:30a3f5c944ea3581921515a0231709a467905fdeb23a7020f33c818e54449b68"
+    },
+    {
+        "key": "arrs.stat_missing_eps",
+        "status": "draft",
+        "text": "Épisodes manquants",
+        "source": "sha256:b76bbc2be49483c513155211d5985fe62a6d875951af6b6e93dd1a9389211812"
+    },
+    {
+        "key": "arrs.stat_continuing",
+        "status": "draft",
+        "text": "En cours",
+        "source": "sha256:15283af909630e45b1c7d20ee989faa250f4cbe47daea796be0b236c8a3098f4"
+    },
+    {
+        "key": "arrs.stat_ended",
+        "status": "draft",
+        "text": "Terminées",
+        "source": "sha256:c817071a73ae76d1b7dcb6643ef683ffc7beb6afafb61416b7ac9d9bea464c3c"
+    },
+    {
+        "key": "arrs.stat_announced",
+        "status": "draft",
+        "text": "Annoncés",
+        "source": "sha256:53d00b7add7d83be1cff3600d5999309af6940f65069c9ab50b81522acf2f7f0"
+    },
+    {
+        "key": "arrs.stat_unmonitored",
+        "status": "draft",
+        "text": "Non suivis",
+        "source": "sha256:15bb1bd736a827086abdc647b1ce9ca8ecf136c9f883706a9976e00e2fc4065b"
+    },
+    {
+        "key": "arrs.disk_space",
+        "status": "draft",
+        "text": "Espace disque",
+        "source": "sha256:513fe2454f46af4bbbe352fe94e347a8cba7f629e8a96116b51dadadba9cd7f5"
+    },
+    {
+        "key": "arrs.disk_free",
+        "status": "draft",
+        "text": "{free} libres",
+        "source": "sha256:9978c10292f5e38efd0a4975909085784a5f5f2a6b5ae30722762158b633b387"
+    },
+    {
+        "key": "arrs.wanted_heading",
+        "status": "draft",
+        "text": "Recherchés / Manquants",
+        "source": "sha256:1217fae954e86a0936d80b54d84f7d404f3b3c7728cc322192eef694a5394f79"
+    },
+    {
+        "key": "arrs.wanted_empty",
+        "status": "draft",
+        "text": "Rien ne manque pour le moment.",
+        "source": "sha256:48e42c77cf18bfcc2c0ef7b73737d25ec5534d94cbe197d18bab3d4f3c6b6454"
+    },
+    {
+        "key": "arrs.wanted_pages",
+        "status": "draft",
+        "text": "Pages des manquants",
+        "source": "sha256:8dcfe9036bae3f67b198d25647d9b52d00961d765952d9b18064686c81d9e11b"
+    },
+    {
+        "key": "arrs.previous",
+        "status": "draft",
+        "text": "Précédent",
+        "source": "sha256:75034582376abcf18390b6c93172a22a696e3e6d7324ab789c2826253ef2a5b3"
+    },
+    {
+        "key": "arrs.next",
+        "status": "draft",
+        "text": "Suivant",
+        "source": "sha256:31111a5ee95f6572aeef43ccc584c42fb55bb7328f7f1f6d984cb231c708133f"
+    },
+    {
+        "key": "arrs.page_of",
+        "status": "draft",
+        "text": "Page {page} sur {pages}",
+        "source": "sha256:fcb23e5fe0925cb43c2c5a4f17c4b617f1c90d53d57d4ce9d55fc28b3d903e0a"
+    },
+    {
+        "key": "arrs.search_missing",
+        "status": "draft",
+        "text": "Rechercher le manquant",
+        "source": "sha256:59bd159285c5ea1e89f8ae7c31b45c6796a73c5cd90ec86cc971019a7186a014"
+    },
+    {
+        "key": "arrs.search_btn",
+        "status": "draft",
+        "text": "Chercher",
+        "source": "sha256:3f2fe46156045ae68e584cb9c6e05c4a40f970036b2a019808ba05f4195fc1ba"
+    },
+    {
+        "key": "arrs.search_started",
+        "status": "draft",
+        "text": "Recherche lancée dans l'app.",
+        "source": "sha256:7dcc5ba42afa7361d9550347e31be8d5be0255eafd1027f20c8162aca56fd33f"
+    },
+    {
+        "key": "arrs.search_started_short",
+        "status": "draft",
+        "text": "Recherche",
+        "source": "sha256:a249d1fc0b051c6ceb0b7b6fc0d143470e41636c748d46a65ac3783ebe90a2bf"
+    },
+    {
+        "key": "arrs.search_failed",
+        "status": "draft",
+        "text": "Impossible de lancer la recherche.",
+        "source": "sha256:a4145d3158cdcc84e781e0c3cce4d3140895a106aab4a1710f4c8dbe2f638667"
+    },
+    {
+        "key": "arrs.search_disabled",
+        "status": "draft",
+        "text": "Les recherches manuelles sont désactivées dans les Paramètres.",
+        "source": "sha256:5580eff6cfeb9f2d826e1f951813be72f5921cc0337e8c60f07a0842e91a036d"
+    },
+    {
+        "key": "arrs.settings_title",
+        "status": "draft",
+        "text": "Arrs",
+        "source": "sha256:b291828db2c5f8c63f0412deb3be277fed6ba924cd158dfa3ded9bd98ec2ca4e"
+    },
+    {
+        "key": "arrs.settings_intro",
+        "status": "draft",
+        "text": "Connectez Sonarr et Radarr pour les sorties à venir, les alertes de file et les manquants.",
+        "source": "sha256:ed914b8cec5824799ac22aa714100b778aaf51d16995e1501fbc681d973e0e68"
+    },
+    {
+        "key": "arrs.settings_browser_only",
+        "status": "draft",
+        "text": "Configuré ici dans le navigateur. Ajoutez plusieurs instances si besoin, comme Sonarr Anime ou Radarr 4K. Le menu Arrs reste masqué tant qu'aucune instance n'est activée.",
+        "source": "sha256:38e3e5356c62269003fd7ce103678b42b08b456d1addd2cd9604dffd69446d1e"
+    },
+    {
+        "key": "arrs.settings_empty",
+        "status": "draft",
+        "text": "Aucune instance Sonarr ou Radarr ajoutée pour le moment.",
+        "source": "sha256:36c15768171ba4708216fe730cbfc8efa2bd6b39618b08b310871ba4b8c8c985"
+    },
+    {
+        "key": "arrs.settings_add",
+        "status": "draft",
+        "text": "Ajouter une instance",
+        "source": "sha256:55aed8de2ef8b6937cb5d8a6f4a9b480ddac3629ce818e0d537ec69641708dbf"
+    },
+    {
+        "key": "arrs.settings_edit",
+        "status": "draft",
+        "text": "Modifier",
+        "source": "sha256:3409785c3dd7f45ed786784365b0cc621d7ec0d40a0d562d3b49a11492907033"
+    },
+    {
+        "key": "arrs.settings_edit_title",
+        "status": "draft",
+        "text": "Modifier l'instance Arr",
+        "source": "sha256:45ca01a7de8a2be7147d9a6cd253e96ea757c98a3337e0a6dc5239a1fb2de4be"
+    },
+    {
+        "key": "arrs.settings_enable",
+        "status": "draft",
+        "text": "Activer",
+        "source": "sha256:7c1e80d55969da8ce166e192ebde32b5e963ceb3e3b8a2860e80e254cdd22cf3"
+    },
+    {
+        "key": "arrs.settings_disable",
+        "status": "draft",
+        "text": "Désactiver",
+        "source": "sha256:266efc16b7db6b35b87d33fe3825d591993a6686a440e2ba71758716609f8d06"
+    },
+    {
+        "key": "arrs.settings_enabled",
+        "status": "draft",
+        "text": "Activée",
+        "source": "sha256:22c2c44a6e39fbb856904dc968f04d0b29f19d5622d6fe972675bc8fe35dec01"
+    },
+    {
+        "key": "arrs.settings_disabled",
+        "status": "draft",
+        "text": "Désactivée",
+        "source": "sha256:b171e738118c897e9a0105310c941b6a359cc3deba921fa751c9217c7abf1d39"
+    },
+    {
+        "key": "arrs.settings_external_link_set",
+        "status": "draft",
+        "text": "Lien externe défini",
+        "source": "sha256:6d9a5974a5492748d33542a34ff17eede0d4800a21cc8a209c1e2be6c69c20ce"
+    },
+    {
+        "key": "arrs.settings_open_page",
+        "status": "draft",
+        "text": "Ouvrir Arrs",
+        "source": "sha256:10938d305ac41ed3e2662a85de47f79738faf916797cc32f7aaae00963468834"
+    },
+    {
+        "key": "arrs.settings_service_type",
+        "status": "draft",
+        "text": "Application",
+        "source": "sha256:69b715ef746d5945d78b85bf243b9ed365c494135620dd38aaf43f2fa0bb84df"
+    },
+    {
+        "key": "arrs.settings_display_name",
+        "status": "draft",
+        "text": "Nom affiché",
+        "source": "sha256:594a27bd9a7ed71a5ad3675d7bfb02684341406d2dc0a32583a7e55a4b2eece5"
+    },
+    {
+        "key": "arrs.settings_url",
+        "status": "draft",
+        "text": "URL de connexion",
+        "source": "sha256:3740ed085745208b3118078b6741ffbbcb50728b0194c701fc87c2b98db5fe1f"
+    },
+    {
+        "key": "arrs.settings_url_help",
+        "status": "draft",
+        "text": "URL utilisée par Jellydash pour joindre l'app (par exemple http://sonarr:8989 ou http://192.168.1.10:8989).",
+        "source": "sha256:a81521c81aa240fe8c74aff079dd973312c713064eb5b2fa1f9dd6fdc5c7c35a"
+    },
+    {
+        "key": "arrs.settings_external_url",
+        "status": "draft",
+        "text": "URL externe du navigateur (facultatif)",
+        "source": "sha256:5ef05f987fd48e0141d21caea6ac90dcee27d35f9980bb619e0aded4430c155a"
+    },
+    {
+        "key": "arrs.settings_external_url_help",
+        "status": "draft",
+        "text": "Utilisée pour les liens Ouvrir dans l'app si votre navigateur passe par une autre adresse, comme un reverse proxy ou Tailscale.",
+        "source": "sha256:ddfa1b6cf90d15d57b67c9c8acb77b214ef19e834aafb6cf6667be519597d8c3"
+    },
+    {
+        "key": "arrs.settings_api_key",
+        "status": "draft",
+        "text": "Clé API",
+        "source": "sha256:a06a0beafffa178034433d0fff89bcb65e07ca2dcad17211217100c8ddac9e9c"
+    },
+    {
+        "key": "arrs.settings_api_key_placeholder",
+        "status": "draft",
+        "text": "Coller la clé API",
+        "source": "sha256:55ed14c6642c251db888fb7a2a9958dd128255ef03d6f89d4919c4e2b6ec86bc"
+    },
+    {
+        "key": "arrs.settings_api_key_keep",
+        "status": "draft",
+        "text": "Laisser vide pour garder la clé enregistrée",
+        "source": "sha256:c2feabc17e7e06dfb69cceeebe9a550c74b3eefe649dc97e18f542ce4513db1e"
+    },
+    {
+        "key": "arrs.settings_api_key_help",
+        "status": "draft",
+        "text": "Disponible sous Settings, General, Security dans Sonarr ou Radarr. Stockée côté serveur et jamais renvoyée au navigateur.",
+        "source": "sha256:f5462c5b5eab76fdd1d3e694b23bfe0d800318a11fbe1214fb9932e2d9ed7680"
+    },
+    {
+        "key": "arrs.settings_api_key_edit_help",
+        "status": "draft",
+        "text": "Laissez vide pour conserver la clé API enregistrée.",
+        "source": "sha256:9e783c3fc6fd8ed4c852df8076823817f86a88beb66713ba9c26fbcaa409343d"
+    },
+    {
+        "key": "arrs.settings_verify_tls",
+        "status": "draft",
+        "text": "Vérifier le certificat TLS",
+        "source": "sha256:548efb8bc58662e43018843945c9ba480fbbc898cbe0b39ae6f684b1e209d0ba"
+    },
+    {
+        "key": "arrs.settings_testing",
+        "status": "draft",
+        "text": "Test de la connexion...",
+        "source": "sha256:09ac8418ddbb6f3fe5b41ea2804262f22811d931e5200317008dd6495954ede2"
+    },
+    {
+        "key": "arrs.settings_test_ok",
+        "status": "draft",
+        "text": "Connecté à {app} {version}.",
+        "source": "sha256:708ec60e34b72ad98813481c454707b4d37ee42a86a0181ef5a1f2afa8cc02c6"
+    },
+    {
+        "key": "arrs.settings_saving",
+        "status": "draft",
+        "text": "Enregistrement...",
+        "source": "sha256:5ea7b5ef9911ae7c9ee2e7dbe81c2114e6a28faf3c076d4a14f803dce0e8a647"
+    },
+    {
+        "key": "arrs.settings_saved",
+        "status": "draft",
+        "text": "Enregistré. Actualisez la page pour mettre à jour la barre latérale.",
+        "source": "sha256:1971fe5d419c011789ae842e9239c929049e11e9bcd8a808db6da867998e2ab2"
+    },
+    {
+        "key": "arrs.settings_removed",
+        "status": "draft",
+        "text": "Instance supprimée.",
+        "source": "sha256:2b0207550e69b0d8b2b34cc4fb961fa33fe11884b8b2bd3abe07e2351b5cda16"
+    },
+    {
+        "key": "arrs.settings_delete_confirm",
+        "status": "draft",
+        "text": "Supprimer {name} de Jellydash ?",
+        "source": "sha256:fefacd7e25ae39d8226690b49a0a69ef22133753875555034f85a8f7b768fe3b"
+    },
+    {
+        "key": "arrs.settings_search_heading",
+        "status": "draft",
+        "text": "Recherche des manquants",
+        "source": "sha256:60e22e6aa0a539cfee627764fb8e8f75ef3954679a33076ac4a6b3a662b94606"
+    },
+    {
+        "key": "arrs.settings_search_intro",
+        "status": "draft",
+        "text": "Bouton optionnel de recherche unitaire sur les éléments manquants du calendrier et de la liste.",
+        "source": "sha256:febd3b9cb814186b979d3fb2bce4078039ca73982061f3d3a0403b43d79e5b60"
+    },
+    {
+        "key": "arrs.settings_search_auth",
+        "status": "draft",
+        "text": "Autoriser les propriétaires et admins à lancer des recherches d'éléments manquants",
+        "source": "sha256:043cf1105dc68c3fa773b5ab807bad820eef3ee2172647043eb6b9c50e6171c1"
+    },
+    {
+        "key": "arrs.settings_search_open",
+        "status": "draft",
+        "text": "Autoriser les recherches d'éléments manquants sans connexion",
+        "source": "sha256:ceea6030d78d9599472c41b8beb401821938301377935b96c7a9b88e00f9dce9"
+    },
+    {
+        "key": "arrs.settings_search_help",
+        "status": "draft",
+        "text": "Désactivé par défaut. Lance uniquement des recherches unitaires dans Sonarr ou Radarr; rien n'est supprimé ni bloqué.",
+        "source": "sha256:5836be748903ffd158ea9d0bea714bfef891a566874db4783c32c981a0d022dd"
+    },
+    {
+        "key": "arrs.error_invalid_url",
+        "status": "draft",
+        "text": "Saisissez une URL http:// ou https:// valide sans identifiants ni paramètres.",
+        "source": "sha256:0de15b46f5d7c89498dff0d322265cd2edd102e1412b3cb81c6c184f30cf0b3a"
+    },
+    {
+        "key": "arrs.error_invalid_external_url",
+        "status": "draft",
+        "text": "Saisissez une URL externe http:// ou https:// valide ou laissez vide.",
+        "source": "sha256:35b1e987fd607974dbe5f535f084e17149cdb9bffb09c424397c44bf0b03725b"
+    },
+    {
+        "key": "arrs.error_invalid_service",
+        "status": "draft",
+        "text": "Choisissez Sonarr ou Radarr.",
+        "source": "sha256:40f594a86bca3fd3603cd0b8a55461cf59a808cad722283515f1fac6e692b84a"
+    },
+    {
+        "key": "arrs.error_invalid_name",
+        "status": "draft",
+        "text": "Saisissez un nom affiché de 64 caractères maximum.",
+        "source": "sha256:37fa8670c1d7fbc087493c3e3bb2d75f30049fe271b73a6a8f2251f21f6b0107"
+    },
+    {
+        "key": "arrs.error_secret_required",
+        "status": "draft",
+        "text": "Saisissez une clé API pour cette instance.",
+        "source": "sha256:4d1d2951704a1b2e9e9775d68c96d1dc5ff28562d80b6b190c4f3b07c9a59cd5"
+    },
+    {
+        "key": "arrs.error_duplicate",
+        "status": "draft",
+        "text": "Une instance avec cette URL et ce type existe déjà.",
+        "source": "sha256:91268d28a23065239b2eeb58f222cc8ed6525c960f60b39f64bbfc6933a63794"
+    },
+    {
+        "key": "arrs.error_limit_reached",
+        "status": "draft",
+        "text": "10 instances Arr maximum sont prises en charge.",
+        "source": "sha256:91d0415bf8ee3ddb3e22ee446a21d303521df2d84c44a26c2e7cfb08c28143b8"
+    },
+    {
+        "key": "arrs.error_not_found",
+        "status": "draft",
+        "text": "Instance introuvable.",
+        "source": "sha256:22b76402467e5ea8ae20e220bd4affda2baf412087d5688e777c0fa5d951cb4d"
+    },
+    {
+        "key": "arrs.error_conflict",
+        "status": "draft",
+        "text": "Cette instance a changé dans un autre onglet. Rechargez et réessayez.",
+        "source": "sha256:4942d2db4268600750ec494fa83e57c7c9a8d3c383eaa3ee47c1e1c4252bde0a"
+    },
+    {
+        "key": "arrs.error_unauthorized",
+        "status": "draft",
+        "text": "Échec d'authentification. Vérifiez la clé API.",
+        "source": "sha256:522cd52c2dd96d7ed1259afe9d1c2489c4e6d627e92bae8c84ada55f2e040861"
+    },
+    {
+        "key": "arrs.error_unreachable",
+        "status": "draft",
+        "text": "Serveur injoignable. Vérifiez l'URL et le réseau.",
+        "source": "sha256:e96195d00dab75dcb2de630f3c9d0ebf97ea4f5f871c5282faad3e1e8bfc3dde"
+    },
+    {
+        "key": "arrs.error_timeout",
+        "status": "draft",
+        "text": "La requête a expiré.",
+        "source": "sha256:bac2725f06b993a2b9a63b171ce548bda4b2e96ce9d786575c8d1cc7b07aa1fd"
+    },
+    {
+        "key": "arrs.error_response_too_large",
+        "status": "draft",
+        "text": "La réponse du serveur était trop volumineuse.",
+        "source": "sha256:3145eba3b892740f7d29f94212d1f415f7ef10a5ca106f6c0dbf85941a8c057b"
+    },
+    {
+        "key": "arrs.error_service_mismatch",
+        "status": "draft",
+        "text": "L'URL a répondu, mais ne correspond pas au type d'application choisi.",
+        "source": "sha256:619dab2a77ffa429345f07a052b5fb209557d0d31c503000e88e8f3b844de918"
+    },
+    {
+        "key": "arrs.error_api_error",
+        "status": "draft",
+        "text": "Impossible de terminer la requête.",
+        "source": "sha256:96e9ad98b9e22068573087d160db863ffc71497a3670d5d684f7d4b9db5f9f34"
+    },
+    {
+        "key": "arrs.error_permission",
+        "status": "draft",
+        "text": "Vous n'avez pas l'autorisation de gérer les connexions Arr.",
+        "source": "sha256:d035a9de4b0e3a7e431e9f1da75c36f698cf4c1755dc5b355f1d842ef941c911"
+    }
+]

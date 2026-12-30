@@ -2718,5 +2718,23 @@
         "status": "draft",
         "text": "Impostazione delle operazioni pianificate non valida.",
         "source": "sha256:175dbe1a03dead3df3ddd1dee94468429aa65076be47e363c185b7f86a7727dd"
+    },
+    {
+        "key": "settings.arrs_search_changed",
+        "status": "draft",
+        "text": "Le impostazioni di ricerca Arrs sono cambiate. Ricarica Impostazioni e riprova.",
+        "source": "sha256:08e33d704ce109ff1c710de060b836feaa6e39193fa1545f963dbc7b3404a4d3"
+    },
+    {
+        "key": "settings.arrs_search_unavailable",
+        "status": "draft",
+        "text": "Le impostazioni di ricerca Arrs non sono disponibili. Riprova più tardi.",
+        "source": "sha256:78a6951f7b251627f3d4f113c032b26526ee058233e41553777d4ee3c837d6c4"
+    },
+    {
+        "key": "settings.arrs_search_invalid",
+        "status": "draft",
+        "text": "Impostazione di ricerca Arrs non valida.",
+        "source": "sha256:add1ecf8f4bb0c06eeb86abb0199f37343e9eeb222ba38a671e6ff700926c358"
     }
 ]

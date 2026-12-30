@@ -1,0 +1,95 @@
+{% extends "_shell.twig" %}
+
+{% block page_styles %}
+    <link rel="stylesheet" href="/assets/css/arrs.css?v={{ asset_revision }}">
+{% endblock %}
+
+{% block dashboard_header %}
+    <div class="header-copy arrs-header-copy">
+        <h1>{{ t('arrs.title') }}</h1>
+        <p data-arrs-subtitle>{{ t('arrs.subtitle') }}</p>
+    </div>
+    {% if arrs_page_configured %}
+        <div class="arrs-header-right">
+            {% embed "_header_metrics.twig" %}
+                {% block metrics_attributes %}data-arrs-metrics aria-label="{{ t('arrs.metrics_label') }}" hidden{% endblock %}
+                {% block metrics %}
+                    <div class="now-playing-metric" data-arrs-metric-slot="0"><dt><i></i><span></span></dt><dd></dd></div>
+                    <div class="now-playing-metric" data-arrs-metric-slot="1"><dt><i></i><span></span></dt><dd></dd></div>
+                    <div class="now-playing-metric" data-arrs-metric-slot="2"><dt><i></i><span></span></dt><dd></dd></div>
+                    <div class="now-playing-metric" data-arrs-metric-slot="3"><dt><i></i><span></span></dt><dd></dd></div>
+                {% endblock %}
+            {% endembed %}
+            <div class="arrs-header-actions">
+                <div class="arrs-ext-links" data-arrs-ext-links hidden></div>
+                <button class="arrs-refresh-btn" type="button" data-arrs-refresh aria-label="{{ t('arrs.refresh') }}">
+                    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 11a8.1 8.1 0 0 0 -15.5 -2m-.5 -4v4h4M4 13a8.1 8.1 0 0 0 15.5 2m.5 4v-4h-4"></path></svg>
+                    <span>{{ t('arrs.refresh') }}</span>
+                </button>
+            </div>
+        </div>
+    {% endif %}
+{% endblock %}
+
+{% block dashboard_content %}
+    {% if arrs_page_configured %}
+        <div class="arrs-workspace"
+             data-arrs-root
+             data-csrf="{{ csrf_token }}"
+             data-active-tab="{{ arrs_active_tab }}"
+             data-show-tabs="{{ arrs_show_tabs ? '1' : '0' }}"
+             data-locale="{{ ui_locale }}"
+             data-search-enabled="{{ arrs_search_controls_enabled ? '1' : '0' }}">
+
+            <div class="arrs-topbar">
+                {% if arrs_show_tabs %}
+                    <nav class="statistics-view-nav arrs-tabs" aria-label="{{ t('arrs.tabs_label') }}" data-arrs-tabs>
+                        <a href="/arrs?tab=overview" data-arrs-tab="overview"{{ arrs_active_tab == 'overview' ? ' aria-current="page"' : '' }}>
+                            {{ t('arrs.tab_overview') }}
+                        </a>
+                        <a href="/arrs?tab=sonarr" data-arrs-tab="sonarr"{{ arrs_active_tab == 'sonarr' ? ' aria-current="page"' : '' }}>
+                            <span class="arrs-tab-app-dot is-sonarr" aria-hidden="true"></span>
+                            Sonarr
+                            <span class="arrs-tab-badge" data-arrs-tab-badge="sonarr" hidden></span>
+                        </a>
+                        <a href="/arrs?tab=radarr" data-arrs-tab="radarr"{{ arrs_active_tab == 'radarr' ? ' aria-current="page"' : '' }}>
+                            <span class="arrs-tab-app-dot is-radarr" aria-hidden="true"></span>
+                            Radarr
+                            <span class="arrs-tab-badge" data-arrs-tab-badge="radarr" hidden></span>
+                        </a>
+                    </nav>
+                {% endif %}
+
+                <div class="arrs-topbar-right" data-arrs-topbar-right hidden>
+                    <div class="arrs-instance-pills" data-arrs-instances hidden aria-label="{{ t('arrs.instance_filter') }}"></div>
+                </div>
+            </div>
+
+            <div class="arrs-content" data-arrs-content aria-busy="true">
+                <div class="arrs-loading" role="status">
+                    <span class="arrs-loading-spinner" aria-hidden="true"></span>
+                    <span>{{ t('arrs.loading') }}</span>
+                </div>
+            </div>
+
+            <p class="arrs-toast" data-arrs-toast role="status" aria-live="polite" hidden></p>
+        </div>
+    {% else %}
+        <div class="empty-state">
+            <h2>{{ t('arrs.not_configured_title') }}</h2>
+            <p>{{ t('arrs.not_configured_help') }}</p>
+            {% if can_manage_global %}
+                <p><a class="settings-secondary-btn" href="/settings?section=connections#settings-arrs">{{ t('arrs.open_settings') }}</a></p>
+            {% endif %}
+        </div>
+    {% endif %}
+{% endblock %}
+
+{% block browser_i18n %}
+    {% set keys = shell_i18n_keys|merge(i18n_domain_keys('arrs')) %}
+    {% include "_i18n_bootstrap.twig" with {i18n_keys: keys} only %}
+{% endblock %}
+
+{% block page_scripts %}
+    {% if arrs_page_configured %}<script src="/assets/js/arrs.js?v={{ asset_revision }}"></script>{% endif %}
+{% endblock %}

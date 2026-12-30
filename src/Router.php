@@ -7,6 +7,7 @@ namespace Mk\Framework;
 use Mk\Framework\Jellyseerr\RequestLink;
 use Mk\Framework\Jellyfin\JellyfinRuntime;
 use Mk\Framework\Pages\HistoryController;
+use Mk\Framework\Pages\ArrsController;
 use Mk\Framework\Pages\DownloadsController;
 use Mk\Framework\Pages\HomeController;
 use Mk\Framework\Pages\JellyseerrController;
@@ -33,6 +34,7 @@ final class Router
         'homepage' => HomeController::class,
         'now-playing' => NowPlayingController::class,
         'downloads' => DownloadsController::class,
+        'arrs' => ArrsController::class,
         'jellyseerr' => JellyseerrController::class,
         'libraries' => LibrariesController::class,
         'server-activity' => ServerActivityController::class,

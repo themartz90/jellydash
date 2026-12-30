@@ -24,6 +24,12 @@
     "note": "Conditional sidebar destination."
   },
   {
+    "key": "navigation.arrs",
+    "params": {},
+    "text": "Arrs",
+    "note": "Conditional sidebar destination for Sonarr and Radarr."
+  },
+  {
     "key": "navigation.history",
     "params": {},
     "text": "History",

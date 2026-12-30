@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Mk\Framework;
 
+use Mk\Framework\Arrs\ArrConnectionRepository;
 use Mk\Framework\Downloads\DownloadRepository;
 use Mk\Framework\Health\WorkerStatusRepository;
 use Mk\Framework\Integrations\ConnectionRepository;
@@ -35,5 +36,6 @@ final class DatabaseSchemaInitializer
         ConnectionRepository::ensureSchema($database);
         ServiceConfigRepository::ensureSchema($database);
         DownloadRepository::ensureSchemaOnce($database);
+        ArrConnectionRepository::ensureSchema($database);
     }
 }
