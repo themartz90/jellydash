@@ -466,5 +466,65 @@
         "text": "Aider à traduire",
         "status": "draft",
         "source": "sha256:7e04e78c6cfb1cdee634067404f811ae391554844bc9f25a26af37e827b850e7"
+    },
+    {
+        "key": "release_dialog.v2_8_1_title",
+        "text": "Intégration Arrs et italien (correctif)",
+        "status": "draft",
+        "source": "sha256:990c5c1e229b43278b2af9774b4da2591a6b767cfc18ab42865d2ed12e79c684"
+    },
+    {
+        "key": "release_dialog.v2_8_1_summary",
+        "text": "Corrige le chargement des affiches Sonarr et Radarr ainsi que les libellés de disque Linux bruts, en plus de la nouvelle vue Arrs et de la traduction italienne de la version 2.8.0.",
+        "status": "draft",
+        "source": "sha256:cb5202c0774e8cbc362b2174e433699031dc80395f265f6d969d828e2718aaa4"
+    },
+    {
+        "key": "release_dialog.v2_8_1_highlight_1",
+        "text": "Correctif (2.8.1) : corrige les affiches manquantes dans Sonarr v4 et Radarr en prenant en charge /api/v3/mediacover et les chemins avec préfixe d'URL, ajoute un repli propre en cas d'erreur de chargement et affiche les chemins de montage au lieu des libellés UUID dans Espace disque.",
+        "status": "draft",
+        "source": "sha256:e2b6b5d31abfc7d19678b0bd7e5fbd5594d0c469ec121126941054dcabc302e5"
+    },
+    {
+        "key": "release_dialog.v2_8_1_highlight_2",
+        "text": "Connectez une ou plusieurs instances Sonarr et Radarr dans Paramètres > Connexions, avec des liens externes facultatifs pour le navigateur. La page Arrs reste masquée tant qu'aucune instance n'est ajoutée.",
+        "status": "draft",
+        "source": "sha256:8055de930916eae18c1893d65e6955e86e2c8ec76c0b0375d6b9e0ce2511e91b"
+    },
+    {
+        "key": "release_dialog.v2_8_1_highlight_3",
+        "text": "Suivez les épisodes et films à venir dans un calendrier sur 7, 14 ou 30 jours avec affiches relayées par le serveur, ou passez de la vue d'ensemble combinée aux onglets de chaque service.",
+        "status": "draft",
+        "source": "sha256:c0e6805481cc56a0c4aadf7e15c03e0eaabe7795a023914b2cc575026992b2d6"
+    },
+    {
+        "key": "release_dialog.v2_8_1_highlight_4",
+        "text": "Consultez la progression et les alertes d'importation dans Activité et file, les avis d'état du système, l'espace disque et la répartition de la bibliothèque.",
+        "status": "draft",
+        "source": "sha256:e479bcfc365f561a1fae254849bed97a9bf48d2afd78379641d45911aed95f50"
+    },
+    {
+        "key": "release_dialog.v2_8_1_highlight_5",
+        "text": "Parcourez les éléments manquants par instance et activez en option la recherche d'un élément manquant dans Paramètres > Connexions (désactivée par défaut ; réservée au propriétaire et aux administrateurs lorsque la connexion est activée).",
+        "status": "draft",
+        "source": "sha256:b4cdc67339ce52d921f1ff9881acc39ed6eb7303621a639831b39b77499e800f"
+    },
+    {
+        "key": "release_dialog.v2_8_1_highlight_6",
+        "text": "L'italien (Italiano) est désormais disponible comme septième langue de Jellydash sur l'écran de connexion, dans Paramètres > Général et via APP_DEFAULT_LANGUAGE=it.",
+        "status": "draft",
+        "source": "sha256:70eabd43bd76aa9f4def2f2c9e9c89adc0a723267396b9ab41ee7c747eda0841"
+    },
+    {
+        "key": "release_dialog.v2_8_1_link_1",
+        "text": "Notes de version complètes",
+        "status": "draft",
+        "source": "sha256:5b09e5874cc3cb34ab185b9d90305bc158fee38b45bba8426a86812151f008d3"
+    },
+    {
+        "key": "release_dialog.v2_8_1_link_2",
+        "text": "Aider à traduire",
+        "status": "draft",
+        "source": "sha256:d3cac85cb57f147411982e8416a3456eba5379d30fad849f4bad2ea51a7fc385"
     }
 ]

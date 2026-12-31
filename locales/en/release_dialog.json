@@ -466,5 +466,65 @@
         "params": {},
         "text": "Help with translations",
         "note": "Link to the translation contributor guide for Jellydash 2.8.0."
+    },
+    {
+        "key": "release_dialog.v2_8_1_title",
+        "params": {},
+        "text": "Arrs integration and Italian (hotfix)",
+        "note": "Title for Jellydash 2.8.1."
+    },
+    {
+        "key": "release_dialog.v2_8_1_summary",
+        "params": {},
+        "text": "Fixes Sonarr and Radarr poster loading and raw Linux disk labels, alongside the new Arrs companion view and Italian translation from 2.8.0.",
+        "note": "Summary for Jellydash 2.8.1."
+    },
+    {
+        "key": "release_dialog.v2_8_1_highlight_1",
+        "params": {},
+        "text": "Hotfix (2.8.1): fixes missing Sonarr v4 and Radarr poster art by supporting /api/v3/mediacover and URL-base paths, adds a clean poster fallback on load errors, and shows mount paths instead of raw UUID labels in Disk space.",
+        "note": "Hotfix summary for Jellydash 2.8.1."
+    },
+    {
+        "key": "release_dialog.v2_8_1_highlight_2",
+        "params": {},
+        "text": "Connect one or more Sonarr and Radarr instances under Settings > Connections, with optional external browser links. The Arrs page stays hidden until you add an instance.",
+        "note": "Arrs browser connection setup for Jellydash 2.8.1."
+    },
+    {
+        "key": "release_dialog.v2_8_1_highlight_3",
+        "params": {},
+        "text": "Follow upcoming episodes and movies on a 7, 14, or 30 day calendar with proxied posters, or switch between the combined Overview and individual service tabs.",
+        "note": "Arrs calendar and view tabs for Jellydash 2.8.1."
+    },
+    {
+        "key": "release_dialog.v2_8_1_highlight_4",
+        "params": {},
+        "text": "Review Activity & Queue progress and import warnings, System Health notices, disk space, and library status counts.",
+        "note": "Arrs Activity & Queue, System Health, disk space, and library status for Jellydash 2.8.1."
+    },
+    {
+        "key": "release_dialog.v2_8_1_highlight_5",
+        "params": {},
+        "text": "Page through Wanted / Missing items per instance, and optionally enable single-item missing search under Settings > Connections (off by default, owner and admin only when login is enabled).",
+        "note": "Arrs Wanted / Missing pagination and opt-in missing search for Jellydash 2.8.1."
+    },
+    {
+        "key": "release_dialog.v2_8_1_highlight_6",
+        "params": {},
+        "text": "Italian (Italiano) is now available as Jellydash's seventh language on the sign-in screen, under Settings > General, and via APP_DEFAULT_LANGUAGE=it.",
+        "note": "Italian language addition for Jellydash 2.8.1."
+    },
+    {
+        "key": "release_dialog.v2_8_1_link_1",
+        "params": {},
+        "text": "Full release notes",
+        "note": "Link to the GitHub release for Jellydash 2.8.1."
+    },
+    {
+        "key": "release_dialog.v2_8_1_link_2",
+        "params": {},
+        "text": "Help with translations",
+        "note": "Link to the translation contributor guide for Jellydash 2.8.1."
     }
 ]

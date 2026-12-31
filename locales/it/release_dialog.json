@@ -466,5 +466,65 @@
         "status": "draft",
         "text": "Aiuto con le traduzioni",
         "source": "sha256:7e04e78c6cfb1cdee634067404f811ae391554844bc9f25a26af37e827b850e7"
+    },
+    {
+        "key": "release_dialog.v2_8_1_title",
+        "status": "draft",
+        "text": "Integrazione Arrs e italiano (correzione)",
+        "source": "sha256:990c5c1e229b43278b2af9774b4da2591a6b767cfc18ab42865d2ed12e79c684"
+    },
+    {
+        "key": "release_dialog.v2_8_1_summary",
+        "status": "draft",
+        "text": "Corregge il caricamento delle locandine di Sonarr e Radarr e le etichette dei dischi Linux non formattate, insieme alla nuova vista Arrs e alla traduzione in italiano della versione 2.8.0.",
+        "source": "sha256:cb5202c0774e8cbc362b2174e433699031dc80395f265f6d969d828e2718aaa4"
+    },
+    {
+        "key": "release_dialog.v2_8_1_highlight_1",
+        "status": "draft",
+        "text": "Correzione (2.8.1): risolve le locandine mancanti in Sonarr v4 e Radarr supportando /api/v3/mediacover e i percorsi con prefisso URL, aggiunge un segnaposto pulito in caso di errore di caricamento e mostra i percorsi di montaggio invece delle etichette UUID in Spazio su disco.",
+        "source": "sha256:e2b6b5d31abfc7d19678b0bd7e5fbd5594d0c469ec121126941054dcabc302e5"
+    },
+    {
+        "key": "release_dialog.v2_8_1_highlight_2",
+        "status": "draft",
+        "text": "Collega una o più istanze di Sonarr e Radarr in Impostazioni > Connessioni, con collegamenti esterni facoltativi per il browser. La pagina Arrs resta nascosta finché non aggiungi un'istanza.",
+        "source": "sha256:8055de930916eae18c1893d65e6955e86e2c8ec76c0b0375d6b9e0ce2511e91b"
+    },
+    {
+        "key": "release_dialog.v2_8_1_highlight_3",
+        "status": "draft",
+        "text": "Segui i prossimi episodi e film su un calendario a 7, 14 o 30 giorni con locandine gestite tramite proxy, oppure passa dalla panoramica combinata alle schede dei singoli servizi.",
+        "source": "sha256:c0e6805481cc56a0c4aadf7e15c03e0eaabe7795a023914b2cc575026992b2d6"
+    },
+    {
+        "key": "release_dialog.v2_8_1_highlight_4",
+        "status": "draft",
+        "text": "Controlla l'avanzamento e gli avvisi di importazione in Attività e coda, gli avvisi di stato del sistema, lo spazio su disco e il riepilogo della libreria.",
+        "source": "sha256:e479bcfc365f561a1fae254849bed97a9bf48d2afd78379641d45911aed95f50"
+    },
+    {
+        "key": "release_dialog.v2_8_1_highlight_5",
+        "status": "draft",
+        "text": "Sfoglia gli elementi mancanti per singola istanza e, se vuoi, attiva la ricerca di un singolo elemento mancante in Impostazioni > Connessioni (disattivata per impostazione predefinita; riservata a proprietario e amministratori quando l'accesso è attivo).",
+        "source": "sha256:b4cdc67339ce52d921f1ff9881acc39ed6eb7303621a639831b39b77499e800f"
+    },
+    {
+        "key": "release_dialog.v2_8_1_highlight_6",
+        "status": "draft",
+        "text": "L'italiano (Italiano) è ora disponibile come settima lingua di Jellydash nella schermata di accesso, in Impostazioni > Generale e tramite APP_DEFAULT_LANGUAGE=it.",
+        "source": "sha256:70eabd43bd76aa9f4def2f2c9e9c89adc0a723267396b9ab41ee7c747eda0841"
+    },
+    {
+        "key": "release_dialog.v2_8_1_link_1",
+        "status": "draft",
+        "text": "Note di rilascio complete",
+        "source": "sha256:5b09e5874cc3cb34ab185b9d90305bc158fee38b45bba8426a86812151f008d3"
+    },
+    {
+        "key": "release_dialog.v2_8_1_link_2",
+        "status": "draft",
+        "text": "Aiuto con le traduzioni",
+        "source": "sha256:d3cac85cb57f147411982e8416a3456eba5379d30fad849f4bad2ea51a7fc385"
     }
 ]
