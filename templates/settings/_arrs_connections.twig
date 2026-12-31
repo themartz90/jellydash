@@ -56,9 +56,7 @@
 
     <div class="settings-card-actions arrs-settings-actions">
         <button type="button" class="settings-save-btn" data-arrs-add>{{ t('arrs.settings_add') }}</button>
-        {% if arrs_data.enabled_count > 0 %}
-            <a class="settings-secondary-btn arrs-open-link-btn" href="/arrs" data-arrs-open-link>{{ t('arrs.settings_open_page') }} <span aria-hidden="true">→</span></a>
-        {% endif %}
+        <a class="settings-secondary-btn arrs-open-link-btn" href="/arrs" data-arrs-open-link{{ arrs_data.enabled_count > 0 ? '' : ' hidden' }}>{{ t('arrs.settings_open_page') }} <span aria-hidden="true">→</span></a>
     </div>
 
     <div class="arrs-permissions-wrap" data-arrs-permissions-wrap {{ arrs_data.enabled_count > 0 ? '' : 'hidden' }}>

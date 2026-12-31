@@ -14,19 +14,19 @@
     {
         "key": "arrs.subtitle_overview",
         "status": "draft",
-        "text": "Nadcházející vydání, stav fronty a chybějící položky z {count} instancí.",
-        "source": "sha256:8860baa1a8cf3be3ffa851890fd49e6def8ad9d1cbac675c938d3a9d9d5819f7"
+        "text": "Premiéry a stahování · Počet serverů {count}",
+        "source": "sha256:815f27de88b54b0e35a1e7962d16f5b29587f360f2f27ac6052c50e385ce3092"
     },
     {
         "key": "arrs.subtitle_sonarr",
         "status": "draft",
-        "text": "Nadcházející epizody, aktivní fronta a chybějící seriály.",
+        "text": "Premiéry epizod, stahování a chybějící díly.",
         "source": "sha256:d1ad7414a49ce76c71b3418c1030936c2245e1ce1cad00abc316db9e0711d868"
     },
     {
         "key": "arrs.subtitle_radarr",
         "status": "draft",
-        "text": "Nadcházející filmy, data vydání, aktivní fronta a chybějící tituly.",
+        "text": "Filmové premiéry, stahování a chybějící filmy.",
         "source": "sha256:dc4248c4cfed7d7abbfb588344e1e17b13eecae77385c03f2704ee9ec62e2f0b"
     },
     {
@@ -62,7 +62,7 @@
     {
         "key": "arrs.loading",
         "status": "draft",
-        "text": "Načítání dat ze Sonarr a Radarr...",
+        "text": "Načítání dat ze Sonarru a Radarru...",
         "source": "sha256:179eb8ee0d5b577523a0531fabd1395c233ce6979818eb5b7481fb73cf20a594"
     },
     {
@@ -80,7 +80,7 @@
     {
         "key": "arrs.not_configured_help",
         "status": "draft",
-        "text": "Přidej Sonarr nebo Radarr v Nastavení pro nadcházející kalendář, upozornění fronty a chybějící položky.",
+        "text": "V Nastavení přidejte Sonarr nebo Radarr. Zobrazí se kalendář premiér, fronta stahování a chybějící tituly.",
         "source": "sha256:7bf67ee278e577b2cef46b3e364c16cacb71245c47495828415304acb866c4e1"
     },
     {
@@ -104,7 +104,7 @@
     {
         "key": "arrs.metric_upcoming",
         "status": "draft",
-        "text": "Nadcházející",
+        "text": "Brzy",
         "source": "sha256:bab3e9661c486cd837754bebcb3e0cb4576224fe39c0ce96801103c29e4ae955"
     },
     {
@@ -128,8 +128,8 @@
     {
         "key": "arrs.calendar_heading",
         "status": "draft",
-        "text": "Nadcházející kalendář",
-        "source": "sha256:ede591a80ecf3046ee0d9d306ed61b20be09b021a8fa46df398685e53f676b33"
+        "text": "Kalendář",
+        "source": "sha256:ce6726b6cefea9d0c7750a53bf9feb02a53d259f9e1c479cb6ada63b524280f0"
     },
     {
         "key": "arrs.day_strip_label",
@@ -296,8 +296,13 @@
     {
         "key": "arrs.queue_count_warnings",
         "status": "draft",
-        "text": "{total} · {warnings} problém(y)",
-        "source": "sha256:530de0b6b2cfa9bebfaae7b7e22b499f485980a6777e881031f9193a9727acfe"
+        "source": "sha256:8d82a6a5e793e6047a7cd728023249ea33b71b38ebb72811bc5633e1e673ff1b",
+        "forms": {
+            "one": "{total} · {warnings} problém",
+            "few": "{total} · {warnings} problémy",
+            "many": "{total} · {warnings} problému",
+            "other": "{total} · {warnings} problémů"
+        }
     },
     {
         "key": "arrs.queue_failed",
@@ -352,36 +357,6 @@
         "status": "draft",
         "text": "Stav systému",
         "source": "sha256:f035d7676f0399c2cdead347a517292a55c70930d90e97d6a05d750cad6ae926"
-    },
-    {
-        "key": "arrs.jump_issues",
-        "status": "draft",
-        "text": "{count} problém(y) ve frontě nebo stavu systému",
-        "source": "sha256:893c4e7d6ecb5cd3df964a9afbc6d1938616170dcd6a6b536e3537ac309ed2df"
-    },
-    {
-        "key": "arrs.anchor_queue_issues",
-        "status": "draft",
-        "text": "{count} problém(y) ve frontě",
-        "source": "sha256:b8192c4ef50c5204bbf306050cb9ecef94cbd6a382ad21718df6c11fc17385e8"
-    },
-    {
-        "key": "arrs.anchor_active_queue",
-        "status": "draft",
-        "text": "{count} aktivních ve frontě",
-        "source": "sha256:a5b898f6e60edc36b85afc35a2059c725117e7b9484532b1d62cedfd3c7b6fab"
-    },
-    {
-        "key": "arrs.anchor_health_alerts",
-        "status": "draft",
-        "text": "{count} upozornění stavu",
-        "source": "sha256:4c43a876f5de76d8245ccd4f1b350d990c8cebb2beb5ea36a1ff3007d6c25b75"
-    },
-    {
-        "key": "arrs.jump_view",
-        "status": "draft",
-        "text": "Zobrazit",
-        "source": "sha256:4b8d14c0b64994f62917eb323dd53fc4853e928568ea49b56902409b94e3cff6"
     },
     {
         "key": "arrs.instance_unreachable",
@@ -464,7 +439,7 @@
     {
         "key": "arrs.wanted_heading",
         "status": "draft",
-        "text": "Chybějící / Hledané",
+        "text": "Chybějící tituly",
         "source": "sha256:1217fae954e86a0936d80b54d84f7d404f3b3c7728cc322192eef694a5394f79"
     },
     {
@@ -542,13 +517,13 @@
     {
         "key": "arrs.settings_intro",
         "status": "draft",
-        "text": "Připoj Sonarr a Radarr pro nadcházející vydání, chyby fronty a chybějící položky.",
+        "text": "Připojte Sonarr a Radarr a sledujte premiéry, frontu stahování a chybějící tituly.",
         "source": "sha256:ed914b8cec5824799ac22aa714100b778aaf51d16995e1501fbc681d973e0e68"
     },
     {
         "key": "arrs.settings_browser_only",
         "status": "draft",
-        "text": "Nastavuje se přímo tady v prohlížeči. Můžeš přidat víc instancí, třeba Sonarr Anime nebo Radarr 4K. Menu Arrs zůstane skryté, dokud není zapnutá aspoň jedna instance.",
+        "text": "Můžete přidat více instancí, třeba Sonarr Anime nebo Radarr 4K. Arrs se v nabídce zobrazí, až zapnete první instanci.",
         "source": "sha256:38e3e5356c62269003fd7ce103678b42b08b456d1addd2cd9604dffd69446d1e"
     },
     {
@@ -656,26 +631,26 @@
     {
         "key": "arrs.settings_api_key_placeholder",
         "status": "draft",
-        "text": "Vlož API klíč",
+        "text": "Vložte API klíč",
         "source": "sha256:55ed14c6642c251db888fb7a2a9958dd128255ef03d6f89d4919c4e2b6ec86bc"
     },
     {
         "key": "arrs.settings_api_key_keep",
         "status": "draft",
-        "text": "Nech prázdné pro zachování uloženého klíče",
+        "text": "Pro zachování klíče nechte prázdné",
         "source": "sha256:c2feabc17e7e06dfb69cceeebe9a550c74b3eefe649dc97e18f542ce4513db1e"
     },
     {
         "key": "arrs.settings_api_key_help",
         "status": "draft",
-        "text": "Najdeš ho v Sonarr nebo Radarr pod Settings, General, Security. Ukládá se na serveru a nikdy se neposílá zpět do prohlížeče.",
+        "text": "Klíč najdete v Sonarru nebo Radarru v části Settings → General → Security. Ukládá se na serveru a neposílá se zpět do prohlížeče.",
         "source": "sha256:f5462c5b5eab76fdd1d3e694b23bfe0d800318a11fbe1214fb9932e2d9ed7680"
     },
     {
         "key": "arrs.settings_api_key_edit_help",
         "status": "draft",
-        "text": "Nech prázdné, pokud chceš zachovat aktuálně uložený API klíč.",
-        "source": "sha256:9e783c3fc6fd8ed4c852df8076823817f86a88beb66713ba9c26fbcaa409343d"
+        "text": "Pole můžete nechat prázdné. Při změně adresy serveru nebo vypnutí ověřování certifikátu HTTPS zadejte klíč znovu.",
+        "source": "sha256:384580237b80906c419edc9232bacc656e9583189791f4e7a03e629fc2644fdd"
     },
     {
         "key": "arrs.settings_verify_tls",
@@ -704,7 +679,7 @@
     {
         "key": "arrs.settings_saved",
         "status": "draft",
-        "text": "Uloženo. Obnov stránku pro aktualizaci bočního menu.",
+        "text": "Uloženo. Boční nabídka se aktualizuje po obnovení stránky.",
         "source": "sha256:1971fe5d419c011789ae842e9239c929049e11e9bcd8a808db6da867998e2ab2"
     },
     {
@@ -716,19 +691,19 @@
     {
         "key": "arrs.settings_delete_confirm",
         "status": "draft",
-        "text": "Odebrat {name} z Jellydash?",
+        "text": "Odebrat {name} z Jellydashe?",
         "source": "sha256:fefacd7e25ae39d8226690b49a0a69ef22133753875555034f85a8f7b768fe3b"
     },
     {
         "key": "arrs.settings_search_heading",
         "status": "draft",
-        "text": "Spouštění vyhledávání chybějících",
+        "text": "Hledání chybějících titulů",
         "source": "sha256:60e22e6aa0a539cfee627764fb8e8f75ef3954679a33076ac4a6b3a662b94606"
     },
     {
         "key": "arrs.settings_search_intro",
         "status": "draft",
-        "text": "Volitelné tlačítko pro vyhledání jedné položky u chybějících položek v kalendáři a seznamu Chybějící.",
+        "text": "U chybějících titulů v kalendáři a v seznamu se zobrazí tlačítko Hledat.",
         "source": "sha256:febd3b9cb814186b979d3fb2bce4078039ca73982061f3d3a0403b43d79e5b60"
     },
     {
@@ -746,37 +721,37 @@
     {
         "key": "arrs.settings_search_help",
         "status": "draft",
-        "text": "Ve výchozím stavu vypnuto. Spouští jen vyhledání jedné položky v Sonarr nebo Radarr; nic se nemaže ani neblokuje.",
+        "text": "Ve výchozím nastavení je hledání vypnuté. V Sonarru nebo Radarru se hledá vždy jen vybraný titul. Nic se nemaže ani neblokuje.",
         "source": "sha256:5836be748903ffd158ea9d0bea714bfef891a566874db4783c32c981a0d022dd"
     },
     {
         "key": "arrs.error_invalid_url",
         "status": "draft",
-        "text": "Zadej platnou adresu http:// nebo https:// bez přihlašovacích údajů nebo parametrů.",
+        "text": "Zadejte platnou adresu http:// nebo https:// bez přihlašovacích údajů nebo parametrů.",
         "source": "sha256:0de15b46f5d7c89498dff0d322265cd2edd102e1412b3cb81c6c184f30cf0b3a"
     },
     {
         "key": "arrs.error_invalid_external_url",
         "status": "draft",
-        "text": "Zadej platnou externí adresu http:// nebo https://, nebo pole nech prázdné.",
+        "text": "Zadejte platnou externí adresu http:// nebo https://, nebo pole nechte prázdné.",
         "source": "sha256:35b1e987fd607974dbe5f535f084e17149cdb9bffb09c424397c44bf0b03725b"
     },
     {
         "key": "arrs.error_invalid_service",
         "status": "draft",
-        "text": "Vyber Sonarr nebo Radarr.",
+        "text": "Vyberte Sonarr nebo Radarr.",
         "source": "sha256:40f594a86bca3fd3603cd0b8a55461cf59a808cad722283515f1fac6e692b84a"
     },
     {
         "key": "arrs.error_invalid_name",
         "status": "draft",
-        "text": "Zadej zobrazovaný název do 64 znaků.",
+        "text": "Zadejte zobrazovaný název do 64 znaků.",
         "source": "sha256:37fa8670c1d7fbc087493c3e3bb2d75f30049fe271b73a6a8f2251f21f6b0107"
     },
     {
         "key": "arrs.error_secret_required",
         "status": "draft",
-        "text": "Zadej API klíč pro tuto instanci.",
+        "text": "Zadejte API klíč pro tuto instanci.",
         "source": "sha256:4d1d2951704a1b2e9e9775d68c96d1dc5ff28562d80b6b190c4f3b07c9a59cd5"
     },
     {
@@ -800,19 +775,19 @@
     {
         "key": "arrs.error_conflict",
         "status": "draft",
-        "text": "Tato instance se změnila na jiné kartě. Obnov stránku a zkus to znovu.",
+        "text": "Tato instance se změnila na jiné kartě. Obnovte stránku a zkuste to znovu.",
         "source": "sha256:4942d2db4268600750ec494fa83e57c7c9a8d3c383eaa3ee47c1e1c4252bde0a"
     },
     {
         "key": "arrs.error_unauthorized",
         "status": "draft",
-        "text": "Ověření selhalo. Zkontroluj API klíč.",
+        "text": "Ověření selhalo. Zkontrolujte API klíč.",
         "source": "sha256:522cd52c2dd96d7ed1259afe9d1c2489c4e6d627e92bae8c84ada55f2e040861"
     },
     {
         "key": "arrs.error_unreachable",
         "status": "draft",
-        "text": "Server není dostupný. Zkontroluj adresu a síťové připojení.",
+        "text": "Server není dostupný. Zkontrolujte adresu a síťové připojení.",
         "source": "sha256:e96195d00dab75dcb2de630f3c9d0ebf97ea4f5f871c5282faad3e1e8bfc3dde"
     },
     {
@@ -842,7 +817,31 @@
     {
         "key": "arrs.error_permission",
         "status": "draft",
-        "text": "Nemáš oprávnění spravovat připojení Arr.",
+        "text": "Nemáte oprávnění spravovat připojení Arr.",
         "source": "sha256:d035a9de4b0e3a7e431e9f1da75c36f698cf4c1755dc5b355f1d842ef941c911"
+    },
+    {
+        "key": "arrs.incomplete",
+        "status": "draft",
+        "text": "Některá data se nepodařilo načíst.",
+        "source": "sha256:1dc29d231f7fa00ba13d3285b6aaf7223b292e230771a1163532953d9789f074"
+    },
+    {
+        "key": "arrs.queue_paused",
+        "status": "draft",
+        "text": "Pozastaveno",
+        "source": "sha256:2d7c40b7a7321412be882803ef7a98c39dc3e6e0116f0927109d0b6f4b7b4071"
+    },
+    {
+        "key": "arrs.search_changed",
+        "status": "draft",
+        "text": "Položka nebo připojení se změnily. Obnovte stránku a zkuste to znovu.",
+        "source": "sha256:2a77b3d0e46589dd271cb6a66c6864d905c65b75d58582fc5a1125be5ae2ec25"
+    },
+    {
+        "key": "arrs.range_days",
+        "status": "draft",
+        "text": "{days} d",
+        "source": "sha256:dc9344c638b4d5e80296777ccc98370cf00f15a7133bfebdfc3369533207a24e"
     }
 ]

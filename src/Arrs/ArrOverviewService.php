@@ -6,6 +6,7 @@ namespace Mk\Framework\Arrs;
 
 use DateTimeImmutable;
 use DateTimeZone;
+use Mk\Framework\Config;
 
 final class ArrOverviewService
 {
@@ -35,11 +36,13 @@ final class ArrOverviewService
      * @param array<string, mixed> $options
      * @return array<string, mixed>
      */
-    public function build(array $options = []): array
+    public function build(array $options = [], ?DateTimeImmutable $now = null): array
     {
         $enabled = $this->repository->enabled();
-        $availableTypes = $this->repository->enabledTypes();
-        $nowUtc = new DateTimeImmutable('now', new DateTimeZone('UTC'));
+        $availableTypes = array_values(array_intersect(ArrConnection::SERVICE_TYPES, array_column($enabled, 'serviceType')));
+        $now ??= new DateTimeImmutable('now', new DateTimeZone(Config::timezone()));
+        $utc = new DateTimeZone('UTC');
+        $nowUtc = $now->setTimezone($utc);
 
         if ($enabled === []) {
             return [
@@ -57,7 +60,6 @@ final class ArrOverviewService
                     'range' => self::DEFAULT_RANGE_OVERVIEW,
                     'calendarFilter' => 'all',
                     'typeFilter' => 'all',
-                    'wantedPage' => 1,
                 ],
                 'metrics' => [],
                 'calendar' => [],
@@ -116,9 +118,14 @@ final class ArrOverviewService
             }
         }
 
-        // Start slightly behind "now" (start of yesterday UTC) so aired-today / missed-yesterday items stay visible.
-        $windowStart = $nowUtc->setTime(0, 0)->modify('-1 day');
-        $windowEnd = $nowUtc->setTime(23, 59, 59)->modify('+' . $range . ' days');
+        $windowStart = $now->setTime(0, 0);
+        $windowEnd = $windowStart->modify('+' . $range . ' days')->modify('-1 second');
+        // Radarr release dates refer to a day, independent of the viewer's time zone.
+        $movieStart = new DateTimeImmutable($windowStart->format('Y-m-d'), $utc);
+        $movieEnd = new DateTimeImmutable($windowEnd->format('Y-m-d 23:59:59'), $utc);
+        $unavailable = array_fill_keys(['queue', 'health', 'calendar', 'summary', 'diskSpace', 'wanted'], false);
+        $queueTotal = 0;
+        $queuePartial = false;
 
         $allCalendar = [];
         $allQueue = [];
@@ -137,13 +144,8 @@ final class ArrOverviewService
         $sonarrSeriesTotal = 0;
         $radarrMoviesTotal = 0;
         $summaryList = [];
-        $wantedResult = [
-            'page' => $wantedPage,
-            'pageSize' => self::WANTED_PAGE_SIZE,
-            'totalRecords' => 0,
-            'totalPages' => 1,
-            'records' => [],
-        ];
+        $wantedResult = ['totalRecords' => 0, 'groups' => []];
+        $pages = is_array($options['wanted_pages'] ?? null) ? $options['wanted_pages'] : [];
 
         $selectedIds = [];
         foreach ($selectedConnections as $c) {
@@ -172,17 +174,24 @@ final class ArrOverviewService
 
             $isSelected = isset($selectedIds[$connection->id]);
             $instanceErrors = [];
+            $queueKnown = false;
+            $badgeUnavailable = false;
 
             // Queue
             try {
-                /** @var array{totalRecords: int, records: list<array<string, mixed>>} $queueData */
                 $queueData = $this->cache->remember(
                     $connection,
-                    'queue',
+                    'queue-v2',
                     ArrCache::TTL_QUEUE,
-                    static fn (): array => $getClient()->queue(1, 50),
+                    static fn (): array => $getClient()->queueSnapshot(),
                     $forceRefresh && $isSelected,
                 );
+                $queueKnown = $queueData['complete'];
+                $badgeUnavailable = !$queueKnown;
+                if ($isSelected) {
+                    $queueTotal += $queueData['totalRecords'];
+                    $queuePartial = $queuePartial || !$queueKnown;
+                }
                 $tabBadges[$connection->serviceType]['queue'] += $queueData['totalRecords'];
                 foreach ($queueData['records'] as $item) {
                     $severity = (string) ($item['severity'] ?? 'active');
@@ -206,7 +215,9 @@ final class ArrOverviewService
                     }
                 }
             } catch (ArrApiException $e) {
+                $badgeUnavailable = true;
                 if ($isSelected) {
+                    $unavailable['queue'] = true;
                     $instanceErrors[] = $e->reason;
                 }
             }
@@ -237,17 +248,30 @@ final class ArrOverviewService
                     }
                 }
             } catch (ArrApiException $e) {
-                if ($isSelected && $instanceErrors === []) {
+                $badgeUnavailable = true;
+                if ($isSelected) {
+                    $unavailable['health'] = true;
                     $instanceErrors[] = $e->reason;
                 }
             }
 
+            if ($badgeUnavailable) {
+                $tabBadges[$connection->serviceType]['errors']++;
+            }
             if (!$isSelected) {
                 continue;
             }
 
             // If both queue and health failed, surface error and skip further timeouts on this unreachable instance.
-            if (count($instanceErrors) > 0 && in_array($instanceErrors[0], [ArrApiException::REASON_UNREACHABLE, ArrApiException::REASON_TIMEOUT, ArrApiException::REASON_UNAUTHORIZED], true)) {
+            if (count($instanceErrors) === 2 && in_array($instanceErrors[0], [ArrApiException::REASON_UNREACHABLE, ArrApiException::REASON_TIMEOUT, ArrApiException::REASON_UNAUTHORIZED], true)) {
+                $unavailable = array_fill_keys(array_keys($unavailable), true);
+                if ($activeTab !== 'overview') {
+                    $wantedResult['groups'][] = [
+                        'connectionId' => $connection->id,
+                        'instanceName' => $connection->displayName,
+                        'unavailable' => true,
+                    ];
+                }
                 $errors[] = [
                     'connectionId' => $connection->id,
                     'instanceName' => $connection->displayName,
@@ -259,20 +283,26 @@ final class ArrOverviewService
 
             // Calendar
             try {
-                $calSlice = 'calendar-' . $range . '-' . $windowStart->format('Ymd');
+                [$start, $end] = $connection->serviceType === ArrConnection::SERVICE_RADARR
+                    ? [$movieStart, $movieEnd]
+                    : [$windowStart, $windowEnd];
+                $calSlice = 'calendar-' . $start->getTimestamp() . '-' . $end->getTimestamp();
                 /** @var list<array<string, mixed>> $calData */
                 $calData = $this->cache->remember(
                     $connection,
                     $calSlice,
                     ArrCache::TTL_CALENDAR,
-                    static fn (): array => $getClient()->calendar($windowStart, $windowEnd),
+                    static fn (): array => $getClient()->calendar($start, $end),
                     $forceRefresh,
                 );
                 foreach ($calData as $entry) {
-                    $item = self::enrichCalendarItem($connection, $entry, $nowUtc, $queuedItemKeys);
-                    $allCalendar[] = $item;
+                    $item = self::enrichCalendarItem($connection, $entry, $now, $queuedItemKeys, $queueKnown);
+                    if ($item['day'] >= $windowStart->format('Y-m-d') && $item['day'] <= $windowEnd->format('Y-m-d')) {
+                        $allCalendar[] = $item;
+                    }
                 }
             } catch (ArrApiException $e) {
+                $unavailable['calendar'] = true;
                 $instanceErrors[] = $e->reason;
             }
 
@@ -287,7 +317,10 @@ final class ArrOverviewService
                     $forceRefresh,
                 );
                 $summaryList[] = $summary + ['serviceType' => $connection->serviceType, 'instanceName' => $connection->displayName];
-                if (!($summary['unavailable'] ?? false)) {
+                if ($summary['unavailable'] ?? false) {
+                    $unavailable['summary'] = true;
+                    $instanceErrors[] = ArrApiException::REASON_API_ERROR;
+                } else {
                     if ($connection->serviceType === ArrConnection::SERVICE_SONARR) {
                         $sonarrSeriesTotal += (int) ($summary['total'] ?? 0);
                         $sonarrMissingTotal += (int) ($summary['missingEpisodes'] ?? 0);
@@ -296,7 +329,9 @@ final class ArrOverviewService
                         $radarrMissingTotal += (int) ($summary['missing'] ?? 0);
                     }
                 }
-            } catch (ArrApiException) {
+            } catch (ArrApiException $e) {
+                $unavailable['summary'] = true;
+                $instanceErrors[] = $e->reason;
                 $summaryList[] = ['unavailable' => true, 'serviceType' => $connection->serviceType, 'instanceName' => $connection->displayName];
             }
 
@@ -317,47 +352,59 @@ final class ArrOverviewService
                             'instanceName' => $connection->displayName,
                         ];
                     }
-                } catch (ArrApiException) {
-                    // Non-fatal
+                } catch (ArrApiException $e) {
+                    $unavailable['diskSpace'] = true;
+                    $instanceErrors[] = $e->reason;
                 }
 
-                // Fetch wanted/missing for the first selected connection (or chosen instance)
-                if ($wantedResult['totalRecords'] === 0 || count($selectedConnections) === 1) {
-                    try {
-                        $wantedSlice = 'wanted-p' . $wantedPage;
-                        /** @var array{page: int, pageSize: int, totalRecords: int, records: list<array<string, mixed>>} $wanted */
-                        $wanted = $this->cache->remember(
-                            $connection,
-                            $wantedSlice,
-                            ArrCache::TTL_WANTED,
-                            static fn (): array => $getClient()->wantedMissing($wantedPage, self::WANTED_PAGE_SIZE),
-                            $forceRefresh,
-                        );
-                        $totalRecs = $wanted['totalRecords'];
-                        $pageSize = max(1, $wanted['pageSize']);
-                        $wantedResult['page'] = $wanted['page'];
-                        $wantedResult['pageSize'] = $pageSize;
-                        $wantedResult['totalRecords'] += $totalRecs;
-                        foreach ($wanted['records'] as $rec) {
-                            $posterPath = is_string($rec['posterPath'] ?? null) ? $rec['posterPath'] : null;
-                            $wantedResult['records'][] = $rec + [
-                                'connectionId' => $connection->id,
-                                'instanceName' => $connection->displayName,
-                                'serviceType' => $connection->serviceType,
-                                'posterUrl' => $posterPath !== null
-                                    ? '/api/arrs-poster.php?connection=' . rawurlencode($connection->id) . '&path=' . rawurlencode($posterPath)
-                                    : null,
-                                'externalItemUrl' => $connection->itemUrl((string) ($rec['slug'] ?? '')),
-                                'queued' => isset($queuedItemKeys[$connection->id . ':' . (int) ($rec['id'] ?? 0)]),
-                            ];
-                        }
-                    } catch (ArrApiException) {
-                        // Non-fatal
+                $page = max(1, (int) ($pages[$connection->id] ?? $wantedPage));
+                $group = ['connectionId' => $connection->id, 'instanceName' => $connection->displayName];
+                try {
+                    $fetchPage = fn (int $number): array => $this->cache->remember(
+                        $connection,
+                        'wanted-p' . $number,
+                        ArrCache::TTL_WANTED,
+                        static fn (): array => $getClient()->wantedMissing($number, self::WANTED_PAGE_SIZE),
+                        $forceRefresh,
+                    );
+                    $wanted = $fetchPage($page);
+                    $lastPage = max(1, (int) ceil($wanted['totalRecords'] / max(1, $wanted['pageSize'])));
+                    if ($page > $lastPage) {
+                        $wanted = $fetchPage($lastPage);
                     }
+                    $wantedResult['totalRecords'] += $wanted['totalRecords'];
+                    $group['page'] = $wanted['page'];
+                    $group['totalRecords'] = $wanted['totalRecords'];
+                    $group['totalPages'] = max(1, (int) ceil($wanted['totalRecords'] / max(1, $wanted['pageSize'])));
+                    $group['records'] = [];
+                    foreach ($wanted['records'] as $rec) {
+                        $posterPath = $rec['posterPath'] ?? null;
+                        $id = (int) ($rec['id'] ?? 0);
+                        $queued = isset($queuedItemKeys[$connection->id . ':' . $id]);
+                        $group['records'][] = $rec + [
+                            'connectionId' => $connection->id,
+                            'revision' => $connection->configRevision,
+                            'serviceType' => $connection->serviceType,
+                            'posterUrl' => is_string($posterPath)
+                                ? '/api/arrs-poster.php?connection=' . rawurlencode($connection->id) . '&path=' . rawurlencode($posterPath)
+                                : null,
+                            'externalItemUrl' => $connection->itemUrl((string) ($rec['slug'] ?? '')),
+                            'queued' => $queued,
+                            'searchable' => $queueKnown && !$queued && $id > 0 && ($rec['monitored'] ?? false),
+                        ];
+                    }
+                } catch (ArrApiException $e) {
+                    $group['unavailable'] = true;
+                    $unavailable['wanted'] = true;
+                    $instanceErrors[] = $e->reason;
                 }
+                $wantedResult['groups'][] = $group;
             }
 
             if ($instanceErrors !== []) {
+                if (!$badgeUnavailable) {
+                    $tabBadges[$connection->serviceType]['errors']++;
+                }
                 $errors[] = [
                     'connectionId' => $connection->id,
                     'instanceName' => $connection->displayName,
@@ -386,7 +433,8 @@ final class ArrOverviewService
         ));
 
         usort($filteredCalendar, static fn (array $a, array $b): int =>
-            strcmp((string) $a['dateUtc'], (string) $b['dateUtc'])
+            strcmp($a['day'], $b['day'])
+            ?: strcmp((string) $a['dateUtc'], (string) $b['dateUtc'])
             ?: strcmp((string) $a['serviceType'], (string) $b['serviceType'])
             ?: strcasecmp((string) $a['title'], (string) $b['title']));
 
@@ -395,8 +443,6 @@ final class ArrOverviewService
         usort($allQueue, static fn (array $a, array $b): int =>
             ($severityRank[(string) $a['severity']] ?? 3) <=> ($severityRank[(string) $b['severity']] ?? 3)
             ?: strcasecmp((string) $a['title'], (string) $b['title']));
-
-        $wantedResult['totalPages'] = max(1, (int) ceil($wantedResult['totalRecords'] / max(1, $wantedResult['pageSize'])));
 
         // Build summary roll-up for active tab
         $aggregatedSummary = null;
@@ -411,29 +457,38 @@ final class ArrOverviewService
         usort($allHealth, static fn (array $a, array $b): int =>
             ($healthRank[$a['type']] ?? 3) <=> ($healthRank[$b['type']] ?? 3));
 
-        $queueWarningCount = count(array_filter($allQueue, static fn (array $q): bool => $q['severity'] === 'error' || $q['severity'] === 'warning'));
-        $healthIssueCount = count(array_filter($allHealth, static fn (array $h): bool => $h['type'] === 'error' || $h['type'] === 'warning'));
-
-        $metrics = $activeTab === ArrConnection::SERVICE_SONARR
-            ? [
-                ['key' => 'series', 'value' => $sonarrSeriesTotal, 'tone' => 'blue'],
-                ['key' => 'upcoming', 'value' => count($allCalendar), 'tone' => 'purple'],
-                ['key' => 'missing', 'value' => $sonarrMissingTotal, 'tone' => $sonarrMissingTotal > 0 ? 'amber' : 'green'],
-                ['key' => 'queue', 'value' => count($allQueue), 'tone' => $queueWarningCount > 0 ? 'red' : 'blue'],
-            ]
-            : ($activeTab === ArrConnection::SERVICE_RADARR
-                ? [
-                    ['key' => 'movies', 'value' => $radarrMoviesTotal, 'tone' => 'amber'],
-                    ['key' => 'upcoming', 'value' => count($allCalendar), 'tone' => 'purple'],
-                    ['key' => 'missing', 'value' => $radarrMissingTotal, 'tone' => $radarrMissingTotal > 0 ? 'amber' : 'green'],
-                    ['key' => 'queue', 'value' => count($allQueue), 'tone' => $queueWarningCount > 0 ? 'red' : 'blue'],
-                ]
-                : [
-                    ['key' => 'upcoming', 'value' => count($allCalendar), 'tone' => 'purple'],
-                    ['key' => 'queue', 'value' => count($allQueue), 'tone' => $queueWarningCount > 0 ? 'red' : 'blue'],
-                    ['key' => 'missing', 'value' => $sonarrMissingTotal + $radarrMissingTotal, 'tone' => ($sonarrMissingTotal + $radarrMissingTotal) > 0 ? 'amber' : 'green'],
-                    ['key' => 'health', 'value' => $healthIssueCount, 'tone' => $healthIssueCount > 0 ? 'amber' : 'green'],
-                ]);
+        $queueErrors = in_array('error', array_column($allQueue, 'severity'), true);
+        $queueWarnings = in_array('warning', array_column($allQueue, 'severity'), true);
+        $healthErrors = $errors !== [] || in_array('error', array_column($allHealth, 'type'), true);
+        $healthIssueCount = count($allHealth) + count($errors);
+        $missing = $sonarrMissingTotal + $radarrMissingTotal;
+        $metrics = [];
+        if ($activeTab !== 'overview') {
+            $sonarr = $activeTab === ArrConnection::SERVICE_SONARR;
+            $metrics[] = ['key' => $sonarr ? 'series' : 'movies', 'value' => $sonarrSeriesTotal + $radarrMoviesTotal, 'tone' => $sonarr ? 'blue' : 'amber'];
+        }
+        $metrics[] = ['key' => 'upcoming', 'value' => count($allCalendar), 'tone' => 'purple'];
+        $queueMetric = ['key' => 'queue', 'value' => $queueTotal, 'tone' => $queueErrors ? 'red' : ($queueWarnings || $queuePartial ? 'amber' : 'blue')];
+        $missingMetric = ['key' => 'missing', 'value' => $missing, 'tone' => $missing > 0 ? 'amber' : 'green'];
+        if ($activeTab === 'overview') {
+            $metrics[] = $queueMetric;
+            $metrics[] = $missingMetric;
+            $metrics[] = ['key' => 'health', 'value' => $healthIssueCount, 'tone' => $healthErrors ? 'red' : ($healthIssueCount > 0 ? 'amber' : 'green')];
+        } else {
+            $metrics[] = $missingMetric;
+            $metrics[] = $queueMetric;
+        }
+        foreach ($metrics as $index => $metric) {
+            $section = match ($metric['key']) {
+                'upcoming' => 'calendar',
+                'series', 'movies', 'missing' => 'summary',
+                default => $metric['key'],
+            };
+            if ($unavailable[$section]) {
+                $metrics[$index]['value'] = null;
+                $metrics[$index]['tone'] = 'red';
+            }
+        }
 
         $instanceOptions = $activeTab === 'overview'
             ? []
@@ -445,6 +500,11 @@ final class ArrOverviewService
 
         return [
             'configured' => true,
+            'today' => $now->format('Y-m-d'),
+            'timezone' => $now->getTimezone()->getName(),
+            'unavailable' => $unavailable,
+            'queueTotal' => $queueTotal,
+            'queuePartial' => $queuePartial,
             'generatedAtUtc' => $nowUtc->format('Y-m-d\TH:i:s\Z'),
             'tabs' => [
                 'showTabs' => $showTabs,
@@ -458,7 +518,6 @@ final class ArrOverviewService
                 'range' => $range,
                 'calendarFilter' => $calendarFilter,
                 'typeFilter' => $typeFilter,
-                'wantedPage' => $wantedPage,
             ],
             'metrics' => $metrics,
             'calendar' => $filteredCalendar,
@@ -481,25 +540,19 @@ final class ArrOverviewService
     private static function enrichCalendarItem(
         ArrConnection $connection,
         array $entry,
-        DateTimeImmutable $nowUtc,
+        DateTimeImmutable $now,
         array $queuedItemKeys,
+        bool $queueKnown,
     ): array {
         $isSonarr = $connection->serviceType === ArrConnection::SERVICE_SONARR;
         $itemId = (int) ($entry['id'] ?? 0);
         $dateUtc = (string) ($isSonarr ? ($entry['airDateUtc'] ?? '') : ($entry['releaseDateUtc'] ?? ''));
         $hasFile = (bool) ($entry['hasFile'] ?? false);
         $queued = $itemId > 0 && isset($queuedItemKeys[$connection->id . ':' . $itemId]);
-        $isPast = false;
-        $isTodayUtc = false;
-        if ($dateUtc !== '') {
-            try {
-                $dt = new DateTimeImmutable($dateUtc);
-                $isPast = $dt < $nowUtc;
-                $isTodayUtc = $dt->format('Y-m-d') === $nowUtc->format('Y-m-d');
-            } catch (\Throwable) {
-                $isPast = false;
-            }
-        }
+        $date = new DateTimeImmutable($dateUtc);
+        $day = ($isSonarr ? $date->setTimezone($now->getTimezone()) : $date)->format('Y-m-d');
+        $today = $now->format('Y-m-d');
+        $isPast = $isSonarr ? $date <= $now : $day <= $today;
 
         if ($hasFile) {
             $status = 'downloaded';
@@ -507,7 +560,7 @@ final class ArrOverviewService
             $status = 'queued';
         } elseif ($isPast && ($isSonarr || (bool) ($entry['isAvailable'] ?? false))) {
             $status = 'missing';
-        } elseif ($isTodayUtc) {
+        } elseif ($day === $today) {
             $status = 'airing';
         } else {
             $status = 'upcoming';
@@ -518,6 +571,8 @@ final class ArrOverviewService
 
         return [
             'id' => $itemId,
+            'day' => $day,
+            'revision' => $connection->configRevision,
             'connectionId' => $connection->id,
             'instanceName' => $connection->displayName,
             'serviceType' => $connection->serviceType,
@@ -529,7 +584,7 @@ final class ArrOverviewService
             'status' => $status,
             'hasFile' => $hasFile,
             'queued' => $queued,
-            'searchable' => !$hasFile && !$queued && $itemId > 0,
+            'searchable' => $queueKnown && $status === 'missing' && $itemId > 0 && ($entry['monitored'] ?? false),
             'posterUrl' => $posterPath !== null
                 ? '/api/arrs-poster.php?connection=' . rawurlencode($connection->id) . '&path=' . rawurlencode($posterPath)
                 : null,

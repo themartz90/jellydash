@@ -35,6 +35,57 @@ abstract class BaseArrClient
 
     abstract public function searchMissingItem(int $itemId): void;
 
+    /** @return array{totalRecords: int, records: list<array<string, mixed>>, complete: bool} */
+    public function queueSnapshot(): array
+    {
+        $snapshot = $this->queue(1, 100);
+        $seen = array_fill_keys(array_column($snapshot['records'], 'id'), true);
+        // Bound work on a dashboard refresh, even if a download client keeps adding items.
+        for ($page = 2; $page <= 10 && count($snapshot['records']) < $snapshot['totalRecords']; $page++) {
+            try {
+                $next = $this->queue($page, 100);
+            } catch (ArrApiException) {
+                break;
+            }
+            if ($next['records'] === [] || $next['totalRecords'] !== $snapshot['totalRecords']) {
+                break;
+            }
+            foreach ($next['records'] as $row) {
+                // A changing queue can repeat a row and skip another even if the total has not changed.
+                if (isset($seen[$row['id']])) {
+                    return $snapshot + ['complete' => false];
+                }
+                $seen[$row['id']] = true;
+                $snapshot['records'][] = $row;
+            }
+        }
+        $snapshot['complete'] = count($snapshot['records']) === $snapshot['totalRecords'];
+
+        return $snapshot;
+    }
+
+    public function assertMissing(int $itemId): void
+    {
+        $episode = $this->expectedServiceType() === ArrConnection::SERVICE_SONARR;
+        $item = $this->getJson(($episode ? '/api/v3/episode/' : '/api/v3/movie/') . $itemId);
+        if (!is_array($item) || ($item['id'] ?? null) !== $itemId || ($item['monitored'] ?? null) !== true
+            || ($item['hasFile'] ?? null) !== false || ($item[$episode ? 'episodeFileId' : 'movieFileId'] ?? 0) > 0) {
+            throw new ArrApiException(ArrApiException::REASON_CONFLICT);
+        }
+        $airDate = self::normalizeUtcDate($item['airDateUtc'] ?? null);
+        $released = $episode
+            ? $airDate !== null && new \DateTimeImmutable($airDate) <= new \DateTimeImmutable()
+            : ($item['isAvailable'] ?? false) === true;
+        if (!$released) {
+            throw new ArrApiException(ArrApiException::REASON_CONFLICT);
+        }
+
+        $queue = $this->queueSnapshot();
+        if (!$queue['complete'] || in_array($itemId, array_column($queue['records'], 'itemId'), true)) {
+            throw new ArrApiException(ArrApiException::REASON_CONFLICT);
+        }
+    }
+
     /** @return array{appName: string, version: string} */
     public function testConnection(): array
     {
@@ -60,8 +111,8 @@ abstract class BaseArrClient
     public function health(): array
     {
         $data = $this->getJson('/api/v3/health');
-        if (!is_array($data)) {
-            return [];
+        if (!is_array($data) || !array_is_list($data)) {
+            throw new ArrApiException();
         }
 
         $items = [];
@@ -96,8 +147,8 @@ abstract class BaseArrClient
     public function diskSpace(): array
     {
         $data = $this->getJson('/api/v3/diskspace');
-        if (!is_array($data)) {
-            return [];
+        if (!is_array($data) || !array_is_list($data)) {
+            throw new ArrApiException();
         }
 
         $items = [];
@@ -254,7 +305,7 @@ abstract class BaseArrClient
             return null;
         }
         try {
-            $dt = new \DateTimeImmutable(trim($raw));
+            $dt = new \DateTimeImmutable(trim($raw), new \DateTimeZone('UTC'));
 
             return $dt->setTimezone(new \DateTimeZone('UTC'))->format('Y-m-d\TH:i:s\Z');
         } catch (\Throwable) {
@@ -283,7 +334,7 @@ abstract class BaseArrClient
 
         $this->assertOk($response);
         if (trim($response->body) === '') {
-            return [];
+            throw new ArrApiException();
         }
 
         try {

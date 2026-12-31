@@ -68,6 +68,7 @@ if (!$allowed) {
 $connectionId = is_string($input['connection_id'] ?? null) ? trim($input['connection_id']) : '';
 $itemId = is_int($input['item_id'] ?? null) ? $input['item_id'] : (ctype_digit((string) ($input['item_id'] ?? '')) ? (int) $input['item_id'] : 0);
 
+$revision = is_int($input['revision'] ?? null) ? $input['revision'] : 0;
 if (!ArrConnectionRepository::isValidId($connectionId) || $itemId <= 0) {
     $respond(400, ['error' => $translator->textOr('arrs.search_failed', 'Invalid search request.')]);
 }
@@ -85,7 +86,16 @@ try {
 
     $cache = new ArrCache();
     $service = new ArrConnectionService($repo, $cache);
-    $service->clientFor($connection)->searchMissingItem($itemId);
+    if ($connection->configRevision !== $revision) {
+        throw new ArrApiException(ArrApiException::REASON_CONFLICT);
+    }
+    $client = $service->clientFor($connection);
+    $client->assertMissing($itemId);
+    if ($repo->find($connectionId)?->configRevision !== $revision
+        || !AppSettings::arrSearchControls(AuthMode::isEnabled())) {
+        throw new ArrApiException(ArrApiException::REASON_CONFLICT);
+    }
+    $client->searchMissingItem($itemId);
     $cache->invalidateQueueAndWanted($connection->id);
 
     Log::logInfoMessage(
@@ -93,7 +103,10 @@ try {
         'arrs-search',
     );
     $respond(200, ['started' => true, 'connection_id' => $connection->id, 'item_id' => $itemId]);
-} catch (ArrApiException) {
+} catch (ArrApiException $e) {
+    if ($e->reason === ArrApiException::REASON_CONFLICT) {
+        $respond(409, ['error' => $translator->textOr('arrs.search_changed', 'The item or connection changed. Refresh and try again.')]);
+    }
     $respond(502, ['error' => $translator->textOr('arrs.search_failed', 'Could not start search on that instance.')]);
 } catch (Throwable) {
     $respond(503, ['error' => $translator->textOr('arrs.search_failed', 'Could not start search.')]);

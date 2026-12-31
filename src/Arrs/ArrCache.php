@@ -90,11 +90,7 @@ final class ArrCache
 
     public function invalidateQueueAndWanted(string $connectionId): void
     {
-        $this->invalidateConnectionSlice($connectionId, 'queue');
-        if ($this->directory === '' || !is_dir($this->directory)) {
-            return;
-        }
-        // Wanted pages & calendars may carry page/range suffixes, so clear matching connection entries safely.
+        // Queue, summary and dated calendar and wanted pages can all change after a search.
         $this->invalidateConnection($connectionId);
     }
 

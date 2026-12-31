@@ -20,7 +20,7 @@
         range: 0,
         calendarFilter: 'all',
         typeFilter: 'all',
-        wantedPage: 1,
+        wantedPages: {},
         selectedDay: '',
         searchEnabled: root.dataset.searchEnabled === '1',
         lastPayload: null,
@@ -28,8 +28,8 @@
     };
 
     const i18n = (key, fallback, params = {}) => {
-        if (window.jellydashI18n && typeof window.jellydashI18n.t === 'function') {
-            const value = window.jellydashI18n.t(key, params);
+        if (window.JellydashI18n && typeof window.JellydashI18n.t === 'function') {
+            const value = window.JellydashI18n.t(key, params);
             if (value && value !== key) return value;
         }
         let out = fallback;
@@ -64,7 +64,7 @@
             v /= 1024;
             i++;
         }
-        return `${v >= 100 || i === 0 ? Math.round(v) : v.toFixed(1)} ${units[i]}`;
+        return `${v.toLocaleString(locale, { maximumFractionDigits: v >= 100 || i === 0 ? 0 : 1 })} ${units[i]}`;
     };
 
     const fmtNum = (n) => {
@@ -75,37 +75,27 @@
         }
     };
 
-    const localDayKey = (iso) => {
-        const dt = new Date(iso);
-        if (Number.isNaN(dt.getTime())) return '';
-        const y = dt.getFullYear();
-        const m = String(dt.getMonth() + 1).padStart(2, '0');
-        const d = String(dt.getDate()).padStart(2, '0');
-        return `${y}-${m}-${d}`;
-    };
-
     const todayKey = (offsetDays = 0) => {
-        const dt = new Date();
-        dt.setHours(0, 0, 0, 0);
-        dt.setDate(dt.getDate() + offsetDays);
-        return localDayKey(dt.toISOString());
+        const date = new Date(state.lastPayload.today + 'T00:00:00Z');
+        date.setUTCDate(date.getUTCDate() + offsetDays);
+        return date.toISOString().slice(0, 10);
     };
 
     const fmtTime = (iso) => {
         const dt = new Date(iso);
         if (Number.isNaN(dt.getTime())) return '';
         try {
-            return new Intl.DateTimeFormat(locale, { hour: '2-digit', minute: '2-digit' }).format(dt);
+            return new Intl.DateTimeFormat(locale, { timeZone: state.lastPayload.timezone, hour: '2-digit', minute: '2-digit' }).format(dt);
         } catch {
             return dt.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
         }
     };
 
-    const fmtShortDate = (iso) => {
+    const fmtShortDate = (iso, timeZone = 'UTC') => {
         const dt = new Date(iso);
         if (Number.isNaN(dt.getTime())) return '';
         try {
-            return new Intl.DateTimeFormat(locale, { weekday: 'short', month: 'short', day: 'numeric' }).format(dt);
+            return new Intl.DateTimeFormat(locale, { timeZone, weekday: 'short', month: 'short', day: 'numeric' }).format(dt);
         } catch {
             return dt.toDateString();
         }
@@ -113,7 +103,7 @@
 
     const fmtWeekday = (dateObj) => {
         try {
-            return new Intl.DateTimeFormat(locale, { weekday: 'short' }).format(dateObj);
+            return new Intl.DateTimeFormat(locale, { timeZone: 'UTC', weekday: 'short' }).format(dateObj);
         } catch {
             return dateObj.toDateString().slice(0, 3);
         }
@@ -165,6 +155,41 @@
         purple: 'dot-purple',
     }[tone] || 'dot-blue');
 
+    // Keep unchanged DOM (including open disclosures and keyboard focus) between polls.
+    const rendered = new WeakMap();
+    const updateHtml = (el, html) => {
+        if (rendered.get(el) === html) return;
+        const active = el.contains(document.activeElement) ? document.activeElement : null;
+        const selector = active && ['BUTTON', 'A', 'SUMMARY'].includes(active.tagName)
+            ? active.tagName + [...active.attributes]
+                .filter(({ name }) => name.startsWith('data-') || name === 'href')
+                .map(({ name, value }) => `[${name}="${CSS.escape(value)}"]`).join('')
+            : '';
+        const scope = active?.closest('[data-wanted-instance], section, details');
+        const open = el.querySelector('details')?.open;
+        el.innerHTML = html;
+        rendered.set(el, html);
+        const details = el.querySelector('details');
+        if (details && open !== undefined) details.open = open;
+        if (selector) {
+            const parent = scope?.dataset.wantedInstance
+                ? el.querySelector(`[data-wanted-instance="${CSS.escape(scope.dataset.wantedInstance)}"]`)
+                : scope?.id ? el.querySelector(`#${CSS.escape(scope.id)}`) : el;
+            const target = active.hasAttribute('data-arrs-wanted-page')
+                ? parent?.querySelector(`[data-direction="${active.dataset.direction}"]:enabled`)
+                    || parent?.querySelector('[data-arrs-wanted-page]:enabled')
+                : parent?.querySelector(selector);
+            target?.focus({ preventScroll: true });
+            if (active.hasAttribute('data-arrs-wanted-page')) {
+                target?.scrollIntoView({ block: 'nearest' });
+            }
+        }
+    };
+
+    const incomplete = () => `<p class="arrs-empty-inline arrs-incomplete">${esc(i18n('arrs.incomplete', 'Some data could not be loaded.'))}</p>`;
+    const instanceLabel = (row) => state.lastPayload.externalLinks.filter((link) => link.serviceType === row.serviceType).length > 1
+        ? row.instanceName : (row.serviceType === 'sonarr' ? 'Sonarr' : 'Radarr');
+
     const renderMetrics = (metrics) => {
         if (!metricsEl || !Array.isArray(metrics) || !metrics.length) return;
         const slots = metricsEl.querySelectorAll('[data-arrs-metric-slot]');
@@ -180,7 +205,11 @@
             const value = slot.querySelector('dd');
             if (dot) dot.className = dotClassForTone(m.tone);
             if (label) label.textContent = metricLabel(m.key);
-            if (value) value.textContent = fmtNum(m.value);
+            const jump = m.key === 'queue' || (m.key === 'health' && (state.lastPayload.health.length || state.lastPayload.errors.length));
+            const text = m.value === null ? '–' : fmtNum(m.value);
+            if (value) updateHtml(value, jump
+                ? `<a href="#arrs-${m.key}" aria-label="${esc(metricLabel(m.key))} ${text}">${text}<span aria-hidden="true"> ↓</span></a>`
+                : text);
         });
         metricsEl.hidden = false;
     };
@@ -217,33 +246,31 @@
         if (!instancesEl) return;
         if (!Array.isArray(instances) || instances.length <= 1) {
             instancesEl.hidden = true;
-            instancesEl.innerHTML = '';
+            updateHtml(instancesEl, '');
             if (topbarRightEl) topbarRightEl.hidden = true;
             return;
         }
-        const allBtn = `<button type="button" class="arrs-pill-btn${state.instance === '' ? ' is-active' : ''}" data-arrs-instance="">${esc(i18n('arrs.filter_all', 'All'))}</button>`;
+        const allBtn = `<button type="button" class="arrs-pill-btn${state.instance === '' ? ' is-active' : ''}" data-arrs-instance="" aria-pressed="${state.instance === ''}">${esc(i18n('arrs.filter_all', 'All'))}</button>`;
         const buttons = instances.map((inst) =>
-            `<button type="button" class="arrs-pill-btn${state.instance === inst.id ? ' is-active' : ''}" data-arrs-instance="${esc(inst.id)}">${esc(inst.displayName)}</button>`
+            `<button type="button" class="arrs-pill-btn${state.instance === inst.id ? ' is-active' : ''}" data-arrs-instance="${esc(inst.id)}" aria-pressed="${state.instance === inst.id}">${esc(inst.displayName)}</button>`
         ).join('');
-        instancesEl.innerHTML = allBtn + buttons;
+        updateHtml(instancesEl, allBtn + buttons);
         instancesEl.hidden = false;
         if (topbarRightEl) topbarRightEl.hidden = false;
     };
 
-    const renderExtLinks = (links, instances) => {
+    const renderExtLinks = (links) => {
         if (!extLinksEl) return;
         const safeLinks = (Array.isArray(links) ? links : []).filter((link) => Boolean(safeUrl(link.url)));
-        const hasMultiplePills = Array.isArray(instances) && instances.length > 1;
-        // Avoid repeating identical names beside multi-instance filter pills unless one specific instance is selected.
-        if (!safeLinks.length || (hasMultiplePills && state.instance === '')) {
+        if (!safeLinks.length) {
             extLinksEl.hidden = true;
-            extLinksEl.innerHTML = '';
+            updateHtml(extLinksEl, '');
             return;
         }
         if (safeLinks.length === 1) {
             const link = safeLinks[0];
             const href = safeUrl(link.url);
-            extLinksEl.innerHTML = `<a class="arrs-ext-link" href="${esc(href)}" target="_blank" rel="noopener noreferrer">${esc(link.displayName)} ${extIcon}</a>`;
+            updateHtml(extLinksEl, `<a class="arrs-ext-link" href="${esc(href)}" target="_blank" rel="noopener noreferrer" title="${esc(link.displayName)}"><span>${esc(link.displayName)}</span> ${extIcon}</a>`);
             extLinksEl.hidden = false;
             return;
         }
@@ -252,12 +279,12 @@
             const href = safeUrl(link.url);
             return `<a class="arrs-open-menu-item" href="${esc(href)}" target="_blank" rel="noopener noreferrer"><span class="arrs-open-menu-item-left"><span class="arrs-tab-app-dot is-${esc(link.serviceType)}" aria-hidden="true"></span>${esc(link.displayName)}</span>${extIcon}</a>`;
         }).join('');
-        extLinksEl.innerHTML = `
+        updateHtml(extLinksEl, `
             <details class="arrs-open-menu" data-arrs-open-menu>
                 <summary>${esc(i18n('arrs.open_queue_full', 'Open in app'))} ${chevronIcon}</summary>
                 <div class="arrs-open-menu-list">${itemsHtml}</div>
             </details>
-        `;
+        `);
         extLinksEl.hidden = false;
     };
 
@@ -285,14 +312,14 @@
             `);
         }
 
-        for (const notice of healthList.slice(0, 5)) {
+        for (const notice of healthList) {
             const isErr = notice.type === 'error';
             const href = safeUrl(notice.externalUrl || notice.wikiUrl);
             rows.push(`
                 <article class="arrs-health-item${isErr ? ' is-error' : ''}" role="status">
                     <div class="arrs-health-top">
                         <div class="arrs-health-source">
-                            <span class="arrs-app-badge is-${esc(notice.serviceType)}">${notice.serviceType === 'sonarr' ? 'Sonarr' : 'Radarr'}</span>
+                            <span class="arrs-app-badge is-${esc(notice.serviceType)}">${esc(instanceLabel(notice))}</span>
                             <strong>${esc(notice.source || i18n('arrs.health_notice', 'Health'))}</strong>
                         </div>
                         ${href ? `<a class="arrs-icon-btn" href="${esc(href)}" target="_blank" rel="noopener noreferrer">${esc(i18n('arrs.open_app', 'Open'))} ${extIcon}</a>` : ''}
@@ -315,43 +342,40 @@
         `;
     };
 
-    const renderQueueSection = (queue) => {
-        const items = Array.isArray(queue) ? queue : [];
-        if (!items.length) {
-            return `
-                <section class="arrs-section" id="arrs-queue" aria-label="${esc(i18n('arrs.queue_heading', 'Activity & Queue'))}">
-                    <div class="arrs-section-head">
-                        <div class="arrs-section-title">
-                            <h2>${esc(i18n('arrs.queue_heading', 'Activity & Queue'))}</h2>
-                            <span class="arrs-count-pill">0</span>
-                        </div>
-                    </div>
-                    <div class="arrs-queue-calm">
-                        <span class="arrs-queue-calm-dot" aria-hidden="true"></span>
-                        <span>${esc(i18n('arrs.queue_clear', 'Queue is clear. No active downloads or import warnings.'))}</span>
-                    </div>
-                </section>
-            `;
+    const queueStatus = (status) => {
+        switch (String(status).toLowerCase()) {
+            case 'paused': return i18n('arrs.queue_paused', 'Paused');
+            case 'queued': return statusLabel('queued');
+            case 'completed': return statusLabel('downloaded');
+            case 'downloading': return i18n('arrs.queue_downloading', 'Downloading');
+            default: return status || statusLabel('queued');
         }
+    };
 
+    const renderQueueSection = ({ queue, queueTotal, queuePartial, unavailable }) => {
+        const items = Array.isArray(queue) ? queue : [];
+        const isPartial = unavailable.queue || queuePartial;
+        const clear = `<div class="arrs-queue-calm">
+            <span class="arrs-queue-calm-dot" aria-hidden="true"></span>
+            <span>${esc(i18n('arrs.queue_clear', 'Queue is clear. No active downloads or import warnings.'))}</span>
+        </div>`;
         const warnings = items.filter((q) => q.severity === 'error' || q.severity === 'warning').length;
         const pillClass = items.some((q) => q.severity === 'error')
             ? ' is-error'
             : (warnings > 0 ? ' is-warning' : '');
-        const countLabel = warnings > 0
-            ? i18n('arrs.queue_count_warnings', '{total} · {warnings} issue(s)', { total: fmtNum(items.length), warnings: fmtNum(warnings) })
-            : fmtNum(items.length);
+        const countLabel = unavailable.queue ? '–' : warnings > 0
+            ? i18n('arrs.queue_count_warnings', '{total} · {warnings} issues', { total: queueTotal, warnings })
+            : fmtNum(queueTotal);
 
-        const queueLink = safeUrl(items[0]?.externalQueueUrl || '');
         const rows = items.map((q) => {
             const sevClass = q.severity === 'error' ? ' is-error' : (q.severity === 'warning' ? ' is-warning' : '');
-            const appBadge = `<span class="arrs-app-badge is-${esc(q.serviceType)}">${q.serviceType === 'sonarr' ? 'Sonarr' : 'Radarr'}</span>`;
+            const appBadge = `<span class="arrs-app-badge is-${esc(q.serviceType)}">${esc(instanceLabel(q))}</span>`;
             const epBadge = q.episodeLabel ? `<span class="arrs-mono-tag">${esc(q.episodeLabel)}</span>` : '';
             const statusPill = q.severity === 'error'
                 ? `<span class="arrs-status-pill is-error">${esc(i18n('arrs.queue_failed', 'Error'))}</span>`
                 : (q.severity === 'warning'
                     ? `<span class="arrs-status-pill is-warning">${esc(i18n('arrs.queue_blocked', 'Needs attention'))}</span>`
-                    : `<span class="arrs-status-pill is-queued">${esc(q.status || i18n('arrs.queue_downloading', 'Downloading'))}</span>`);
+                    : `<span class="arrs-status-pill is-queued">${esc(queueStatus(q.status))}</span>`);
 
             const msgs = Array.isArray(q.statusMessages) && q.statusMessages.length
                 ? `<div class="arrs-queue-messages">${q.statusMessages.map((m) => `<div>${esc(m)}</div>`).join('')}</div>`
@@ -383,7 +407,7 @@
                                 <strong>${esc(q.mediaTitle || q.title)}</strong>
                                 ${statusPill}
                             </div>
-                            ${q.mediaTitle && q.title ? `<span class="arrs-queue-release">${esc(q.title)}</span>` : ''}
+                            ${q.mediaTitle && q.title ? `<span class="arrs-queue-release" title="${esc(q.title)}">${esc(q.title)}</span>` : ''}
                         </div>
                         ${openHref ? `<a class="arrs-icon-btn" href="${esc(openHref)}" target="_blank" rel="noopener noreferrer">${esc(i18n('arrs.open_queue', 'Queue'))} ${extIcon}</a>` : ''}
                     </div>
@@ -401,9 +425,9 @@
                         <h2>${esc(i18n('arrs.queue_heading', 'Activity & Queue'))}</h2>
                         <span class="arrs-count-pill${pillClass}">${esc(countLabel)}</span>
                     </div>
-                    ${queueLink ? `<a class="arrs-ext-link" href="${esc(queueLink)}" target="_blank" rel="noopener noreferrer">${esc(i18n('arrs.open_queue_full', 'Open in app'))} ${extIcon}</a>` : ''}
                 </div>
-                <div class="arrs-queue-list">${rows}</div>
+                ${isPartial ? incomplete() : ''}
+                <div class="arrs-queue-list">${rows || (isPartial ? '' : clear)}</div>
             </section>
         `;
     };
@@ -411,7 +435,7 @@
     const renderDayStrip = (calendar) => {
         const countsByDay = new Map();
         for (const item of calendar) {
-            const key = localDayKey(item.dateUtc);
+            const key = item.day;
             if (!key) continue;
             const entry = countsByDay.get(key) || { sonarr: false, radarr: false, missing: false };
             if (item.serviceType === 'sonarr') entry.sonarr = true;
@@ -422,10 +446,8 @@
 
         const chips = [];
         for (let i = 0; i < 7; i++) {
-            const dt = new Date();
-            dt.setHours(0, 0, 0, 0);
-            dt.setDate(dt.getDate() + i);
-            const key = localDayKey(dt.toISOString());
+            const key = todayKey(i);
+            const dt = new Date(key + 'T00:00:00Z');
             const info = countsByDay.get(key);
             const classes = ['arrs-day-chip'];
             if (i === 0) classes.push('is-today');
@@ -437,7 +459,7 @@
             chips.push(`
                 <button type="button" class="${classes.join(' ')}" data-arrs-day="${esc(key)}" aria-pressed="${state.selectedDay === key ? 'true' : 'false'}">
                     <small>${i === 0 ? esc(i18n('arrs.day_today_short', 'Today')) : esc(fmtWeekday(dt))}</small>
-                    <strong>${dt.getDate()}</strong>
+                    <strong>${dt.getUTCDate()}</strong>
                     <span class="arrs-day-dots" aria-hidden="true">${dots.join('')}</span>
                 </button>
             `);
@@ -454,7 +476,9 @@
             : `<span class="arrs-poster-fallback" aria-hidden="true">${fallbackLabel}</span>`;
         const itemHref = safeUrl(item.externalItemUrl || '');
         const timeStr = item.serviceType === 'sonarr' ? fmtTime(item.dateUtc) : '';
-        const dateLabel = fmtShortDate(item.dateUtc) + (timeStr ? ` · ${timeStr}` : '');
+        const dateLabel = timeStr && item.day <= todayKey(1)
+            ? timeStr
+            : fmtShortDate(item.day) + (timeStr ? ` · ${timeStr}` : '');
 
         const releaseTag = item.serviceType === 'radarr' && item.releaseType
             ? `<span class="arrs-release-tag">${esc(releaseTypeLabel(item.releaseType))}</span>`
@@ -465,18 +489,17 @@
 
         const canSearch = state.searchEnabled && item.searchable;
         const searchBtn = canSearch
-            ? `<button type="button" class="arrs-icon-btn" data-arrs-search data-connection-id="${esc(item.connectionId)}" data-item-id="${esc(item.id)}" aria-label="${esc(i18n('arrs.search_missing', 'Search missing'))}">${searchIcon}<span>${esc(i18n('arrs.search_btn', 'Search'))}</span></button>`
+            ? `<button type="button" class="arrs-icon-btn" data-arrs-search data-revision="${esc(item.revision)}" data-connection-id="${esc(item.connectionId)}" data-item-id="${esc(item.id)}" aria-label="${esc(i18n('arrs.search_missing', 'Search missing'))}">${searchIcon}<span>${esc(i18n('arrs.search_btn', 'Search'))}</span></button>`
             : '';
 
         return `
             <article class="arrs-cal-card is-${esc(item.status)}">
                 <div class="arrs-cal-poster">
                     ${posterHtml}
-                    <span class="arrs-poster-corner is-${esc(item.status)}">${esc(statusLabel(item.status))}</span>
                 </div>
                 <div class="arrs-cal-body">
                     <div class="arrs-cal-meta">
-                        <span class="arrs-app-badge is-${esc(item.serviceType)}">${item.serviceType === 'sonarr' ? 'Sonarr' : 'Radarr'}</span>
+                        <span class="arrs-app-badge is-${esc(item.serviceType)}">${esc(instanceLabel(item))}</span>
                         <span class="arrs-cal-time">${esc(dateLabel)}</span>
                     </div>
                     <h4 class="arrs-cal-title" title="${esc(item.title)}">${esc(item.title)}</h4>
@@ -485,6 +508,7 @@
                         <div class="arrs-cal-tags">
                             ${epTag}
                             ${releaseTag}
+                            <span class="arrs-card-status is-${esc(item.status)}">${esc(statusLabel(item.status))}</span>
                         </div>
                         <div class="arrs-card-actions">
                             ${searchBtn}
@@ -504,23 +528,23 @@
         const showTypeFilter = data.tabs?.activeTab === 'overview';
 
         const visibleItems = state.selectedDay
-            ? allItems.filter((item) => localDayKey(item.dateUtc) === state.selectedDay)
+            ? allItems.filter((item) => item.day === state.selectedDay)
             : allItems;
 
         const today = todayKey(0);
         const tomorrow = todayKey(1);
-        const weekEnd = todayKey(7);
+        const weekEnd = todayKey(6);
 
         const groups = [
             { key: 'today', label: i18n('arrs.group_today', 'Today'), items: [] },
             { key: 'tomorrow', label: i18n('arrs.group_tomorrow', 'Tomorrow'), items: [] },
-            { key: 'week', label: i18n('arrs.group_this_week', 'This week'), items: [] },
+            { key: 'week', label: i18n('arrs.day_strip_label', 'Next 7 days'), items: [] },
             { key: 'later', label: i18n('arrs.group_later', 'Later'), items: [] },
         ];
 
         for (const item of visibleItems) {
-            const dk = localDayKey(item.dateUtc);
-            if (dk <= today) groups[0].items.push(item);
+            const dk = item.day;
+            if (dk === today) groups[0].items.push(item);
             else if (dk === tomorrow) groups[1].items.push(item);
             else if (dk <= weekEnd) groups[2].items.push(item);
             else groups[3].items.push(item);
@@ -541,34 +565,36 @@
 
         const typeSeg = showTypeFilter ? `
             <div class="arrs-seg" role="group" aria-label="${esc(i18n('arrs.filter_type', 'Media type'))}">
-                <button type="button" class="${typeFilter === 'all' ? 'is-active' : ''}" data-arrs-type-filter="all">${esc(i18n('arrs.filter_all', 'All'))}</button>
-                <button type="button" class="${typeFilter === 'sonarr' ? 'is-active' : ''}" data-arrs-type-filter="sonarr">${esc(i18n('arrs.filter_tv', 'TV'))}</button>
-                <button type="button" class="${typeFilter === 'radarr' ? 'is-active' : ''}" data-arrs-type-filter="radarr">${esc(i18n('arrs.filter_movies', 'Movies'))}</button>
+                <button type="button" class="${typeFilter === 'all' ? 'is-active' : ''}" data-arrs-type-filter="all" aria-pressed="${typeFilter === 'all'}">${esc(i18n('arrs.filter_all', 'All'))}</button>
+                <button type="button" class="${typeFilter === 'sonarr' ? 'is-active' : ''}" data-arrs-type-filter="sonarr" aria-pressed="${typeFilter === 'sonarr'}">${esc(i18n('arrs.filter_tv', 'TV'))}</button>
+                <button type="button" class="${typeFilter === 'radarr' ? 'is-active' : ''}" data-arrs-type-filter="radarr" aria-pressed="${typeFilter === 'radarr'}">${esc(i18n('arrs.filter_movies', 'Movies'))}</button>
             </div>
         ` : '';
 
         return `
-            <section class="arrs-section arrs-calendar-section" aria-label="${esc(i18n('arrs.calendar_heading', 'Upcoming Calendar'))}">
+            <section id="arrs-calendar" class="arrs-section arrs-calendar-section" aria-label="${esc(i18n('arrs.calendar_heading', 'Calendar'))}">
                 <div class="arrs-section-head">
                     <div class="arrs-section-title">
-                        <h2>${esc(i18n('arrs.calendar_heading', 'Upcoming Calendar'))}</h2>
-                        <span class="arrs-count-pill">${fmtNum(visibleItems.length)}</span>
+                        <h2>${esc(i18n('arrs.calendar_heading', 'Calendar'))}</h2>
+                        <span class="arrs-count-pill">${data.unavailable.calendar ? '–' : fmtNum(visibleItems.length)}</span>
                         ${state.selectedDay ? `<button type="button" class="arrs-pill-btn is-active" data-arrs-clear-day>${esc(i18n('arrs.clear_day', 'Show all days'))} ×</button>` : ''}
                     </div>
                     <div class="arrs-calendar-filters">
-                        ${typeSeg}
-                        <div class="arrs-seg" role="group" aria-label="${esc(i18n('arrs.filter_status', 'Status'))}">
-                            <button type="button" class="${calFilter === 'all' ? 'is-active' : ''}" data-arrs-cal-filter="all">${esc(i18n('arrs.filter_all', 'All'))}</button>
-                            <button type="button" class="${calFilter === 'waiting' ? 'is-active' : ''}" data-arrs-cal-filter="waiting">${esc(i18n('arrs.filter_waiting', 'Waiting'))}</button>
-                            <button type="button" class="${calFilter === 'downloaded' ? 'is-active' : ''}" data-arrs-cal-filter="downloaded">${esc(i18n('arrs.filter_downloaded', 'Downloaded'))}</button>
+                        <div class="arrs-filter-pair">
+                            ${typeSeg}
+                            <div class="arrs-seg" role="group" aria-label="${esc(i18n('arrs.filter_status', 'Status'))}">
+                                <button type="button" class="${calFilter === 'all' ? 'is-active' : ''}" data-arrs-cal-filter="all" aria-pressed="${calFilter === 'all'}">${esc(i18n('arrs.filter_all', 'All'))}</button>
+                                <button type="button" class="${calFilter === 'waiting' ? 'is-active' : ''}" data-arrs-cal-filter="waiting" aria-pressed="${calFilter === 'waiting'}">${esc(i18n('arrs.filter_waiting', 'Waiting'))}</button>
+                                <button type="button" class="${calFilter === 'downloaded' ? 'is-active' : ''}" data-arrs-cal-filter="downloaded" aria-pressed="${calFilter === 'downloaded'}">${esc(i18n('arrs.filter_downloaded', 'Downloaded'))}</button>
+                            </div>
                         </div>
                         <div class="arrs-seg" role="group" aria-label="${esc(i18n('arrs.filter_range', 'Time range'))}">
-                            ${[7, 14, 30].map((d) => `<button type="button" class="${range === d ? 'is-active' : ''}" data-arrs-range="${d}">${d}d</button>`).join('')}
+                            ${[7, 14, 30].map((d) => `<button type="button" class="${range === d ? 'is-active' : ''}" data-arrs-range="${d}" aria-pressed="${range === d}">${esc(i18n('arrs.range_days', '{days}d', { days: d }))}</button>`).join('')}
                         </div>
                     </div>
                 </div>
                 ${renderDayStrip(allItems)}
-                <div class="arrs-agenda-groups">${groupsHtml || emptyHtml}</div>
+                <div class="arrs-agenda-groups">${data.unavailable.calendar ? incomplete() + groupsHtml : groupsHtml || emptyHtml}</div>
             </section>
         `;
     };
@@ -578,7 +604,7 @@
         const isMobile = window.matchMedia('(max-width: 720px)').matches;
 
         let summaryHtml = '';
-        if (summary && !summary.unavailable) {
+        if (summary && !summary.unavailable && !state.lastPayload.unavailable.summary) {
             if (summary.serviceType === 'sonarr') {
                 const total = Math.max(1, Number(summary.total || 0));
                 const completePct = (Number(summary.complete || 0) / total) * 100;
@@ -626,19 +652,19 @@
                     </div>
                 `;
             }
-        } else if (summary && summary.unavailable) {
+        } else if (summary) {
             summaryHtml = `<p class="arrs-empty-inline">${esc(i18n('arrs.summary_unavailable', 'Library summary is temporarily unavailable.'))}</p>`;
         }
 
         let diskHtml = '';
         if (Array.isArray(diskSpace) && diskSpace.length) {
-            const rows = diskSpace.slice(0, 4).map((d) => {
+            const rows = diskSpace.map((d) => {
                 const usedPct = Math.max(0, Math.min(100, Number(d.usedPct || 0)));
                 const barCls = usedPct >= 92 ? ' is-error' : (usedPct >= 82 ? ' is-warning' : '');
                 return `
                     <div class="arrs-disk-row">
                         <div class="arrs-disk-head">
-                            <strong title="${esc(d.path)}">${esc(d.label || d.path)}</strong>
+                            <strong title="${esc(d.path)}">${state.lastPayload.externalLinks.length > 1 ? esc(d.instanceName) + ' · ' : ''}${esc(d.label || d.path)}</strong>
                             <span>${esc(i18n('arrs.disk_free', '{free} free', { free: fmtBytes(d.freeSpace) }))}</span>
                         </div>
                         <div class="arrs-disk-bar"><span class="${barCls}" style="width:${usedPct}%"></span></div>
@@ -661,17 +687,17 @@
                     </div>
                     <span class="arrs-pill-btn">${esc(i18n('arrs.toggle_details', 'Details'))}</span>
                 </summary>
-                <div class="arrs-summary-grid" style="margin-top:12px">${summaryHtml}${diskHtml}</div>
+                <div class="arrs-summary-grid" style="margin-top:12px">${summaryHtml}${state.lastPayload.unavailable.diskSpace ? incomplete() : ''}${diskHtml}</div>
             </details>
         `;
     };
 
-    const renderWantedSection = (wanted) => {
-        if (!wanted) return '';
+    const renderWantedGroup = (wanted, multiple) => {
+        const heading = multiple ? `<h3>${esc(wanted.instanceName)} · ${wanted.unavailable ? '–' : fmtNum(wanted.totalRecords)}</h3>` : '';
+        if (wanted.unavailable) return heading + incomplete();
         const records = Array.isArray(wanted.records) ? wanted.records : [];
         const page = Number(wanted.page || 1);
         const totalPages = Math.max(1, Number(wanted.totalPages || 1));
-        const totalRecords = Number(wanted.totalRecords || 0);
 
         const bodyHtml = records.length
             ? `<div class="arrs-wanted-list">${records.map((r) => {
@@ -680,8 +706,8 @@
                     ? `<img src="${esc(posterUrl)}" alt="" loading="lazy">`
                     : `<span class="arrs-poster-fallback" aria-hidden="true">${r.serviceType === 'sonarr' ? 'TV' : 'FILM'}</span>`;
                 const itemHref = safeUrl(r.externalItemUrl || '');
-                const dateText = r.dateUtc ? fmtShortDate(r.dateUtc) : '';
-                const canSearch = state.searchEnabled && !r.queued && r.id > 0;
+                const dateText = r.dateUtc ? fmtShortDate(r.dateUtc, r.serviceType === 'sonarr' ? state.lastPayload.timezone : 'UTC') : '';
+                const canSearch = state.searchEnabled && r.searchable;
                 return `
                     <article class="arrs-wanted-row">
                         <div class="arrs-wanted-thumb">${thumb}</div>
@@ -691,7 +717,7 @@
                             ${dateText ? `<small>${esc(dateText)}${r.queued ? ' · ' + esc(i18n('arrs.status_queued', 'Queued')) : ''}</small>` : ''}
                         </div>
                         <div class="arrs-card-actions">
-                            ${canSearch ? `<button type="button" class="arrs-icon-btn" data-arrs-search data-connection-id="${esc(r.connectionId)}" data-item-id="${esc(r.id)}">${searchIcon}<span>${esc(i18n('arrs.search_btn', 'Search'))}</span></button>` : ''}
+                            ${canSearch ? `<button type="button" class="arrs-icon-btn" data-arrs-search data-revision="${esc(r.revision)}" data-connection-id="${esc(r.connectionId)}" data-item-id="${esc(r.id)}">${searchIcon}<span>${esc(i18n('arrs.search_btn', 'Search'))}</span></button>` : ''}
                             ${itemHref ? `<a class="arrs-icon-btn" href="${esc(itemHref)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(i18n('arrs.open_app', 'Open'))}">${extIcon}</a>` : ''}
                         </div>
                     </article>
@@ -699,30 +725,53 @@
             }).join('')}</div>`
             : `<p class="arrs-empty-inline">${esc(i18n('arrs.wanted_empty', 'Nothing missing right now.'))}</p>`;
 
-        const pagerHtml = totalPages > 1 ? `
-            <nav class="history-pager" style="margin-top:12px" aria-label="${esc(i18n('arrs.wanted_pages', 'Wanted pages'))}">
-                <button type="button" class="history-pager-btn${page <= 1 ? ' is-disabled' : ''}" data-arrs-wanted-page="${page - 1}"${page <= 1 ? ' disabled' : ''}>${esc(i18n('arrs.previous', 'Previous'))}</button>
+        const pagerHtml = totalPages > 1 || page > 1 ? `
+            <nav class="history-pager" style="margin-top:12px" aria-label="${esc(i18n('arrs.wanted_pages', 'Wanted pages'))} · ${esc(wanted.instanceName)}">
+                <button type="button" data-direction="previous" class="history-pager-btn${page <= 1 ? ' is-disabled' : ''}" data-arrs-wanted-page="${page - 1}"${page <= 1 ? ' disabled' : ''}>${esc(i18n('arrs.previous', 'Previous'))}</button>
                 <span class="history-pager-status">${esc(i18n('arrs.page_of', 'Page {page} of {pages}', { page, pages: totalPages }))}</span>
-                <button type="button" class="history-pager-btn${page >= totalPages ? ' is-disabled' : ''}" data-arrs-wanted-page="${page + 1}"${page >= totalPages ? ' disabled' : ''}>${esc(i18n('arrs.next', 'Next'))}</button>
+                <button type="button" data-direction="next" class="history-pager-btn${page >= totalPages ? ' is-disabled' : ''}" data-arrs-wanted-page="${page + 1}"${page >= totalPages ? ' disabled' : ''}>${esc(i18n('arrs.next', 'Next'))}</button>
             </nav>
         ` : '';
 
+        return `
+            <div class="arrs-wanted-group" data-wanted-instance="${esc(wanted.connectionId)}">
+                ${heading}
+                ${bodyHtml}
+                ${pagerHtml}
+            </div>
+        `;
+    };
+
+    const renderWantedSection = (wanted) => {
+        if (!wanted) return '';
+        const { groups, totalRecords } = wanted;
+        const partial = state.lastPayload.unavailable.wanted;
         return `
             <section class="arrs-section" id="arrs-wanted" aria-label="${esc(i18n('arrs.wanted_heading', 'Wanted / Missing'))}">
                 <div class="arrs-section-head">
                     <div class="arrs-section-title">
                         <h2>${esc(i18n('arrs.wanted_heading', 'Wanted / Missing'))}</h2>
-                        <span class="arrs-count-pill${totalRecords > 0 ? ' is-warning' : ''}">${fmtNum(totalRecords)}</span>
+                        <span class="arrs-count-pill${totalRecords > 0 ? ' is-warning' : ''}">${partial ? '–' : fmtNum(totalRecords)}</span>
                     </div>
                 </div>
-                ${bodyHtml}
-                ${pagerHtml}
+                ${groups.map((group) => renderWantedGroup(group, groups.length > 1)).join('')}
             </section>
         `;
     };
 
     const render = (data) => {
+        if (!data.configured || Boolean(tabsNav) !== data.tabs.showTabs) {
+            window.location.reload();
+            return;
+        }
+        for (const group of data.wanted?.groups || []) {
+            if (group.page) state.wantedPages[group.connectionId] = group.page;
+        }
         state.lastPayload = data;
+        state.instance = data.activeInstance || '';
+        if (state.selectedDay && (state.selectedDay < data.today || state.selectedDay > todayKey(6))) {
+            state.selectedDay = '';
+        }
         state.searchEnabled = Boolean(data.searchControlsEnabled);
         if (data.tabs?.activeTab) {
             state.tab = data.tabs.activeTab;
@@ -731,92 +780,51 @@
         renderTabBadges(data.tabs?.badges);
         renderMetrics(data.metrics);
         renderInstances(data.instances);
-        renderExtLinks(data.externalLinks, data.instances);
+        renderExtLinks(data.externalLinks);
 
         if (subtitleEl) {
             const count = Array.isArray(data.externalLinks) ? data.externalLinks.length : 0;
             subtitleEl.textContent = state.tab === 'overview'
-                ? i18n('arrs.subtitle_overview', 'Upcoming releases, queue health, and missing items across {count} instances.', { count: fmtNum(count) })
+                ? i18n('arrs.subtitle_overview', 'Upcoming releases and downloads from {count} servers.', { count })
                 : (state.tab === 'sonarr'
                     ? i18n('arrs.subtitle_sonarr', 'Upcoming episodes, active queue, and missing TV releases.')
                     : i18n('arrs.subtitle_radarr', 'Upcoming movies, release dates, active queue, and missing films.'));
         }
 
-        const queueHtml = renderQueueSection(data.queue);
-        const healthHtml = renderHealthSection(data.errors, data.health);
-        const calHtml = renderCalendarSection(data);
-        const summaryHtml = state.tab === 'overview' ? '' : renderSummarySection(data.summary, data.diskSpace);
-        const wantedHtml = state.tab === 'overview' ? '' : renderWantedSection(data.wanted);
-
-        const queueList = Array.isArray(data.queue) ? data.queue : [];
-        const queueWarnings = queueList.filter((q) => q.severity === 'error' || q.severity === 'warning').length;
-        const queueHasErr = queueList.some((q) => q.severity === 'error');
-        const errList = Array.isArray(data.errors) ? data.errors : [];
-        const healthList = Array.isArray(data.health) ? data.health : [];
-        const healthCount = errList.length + healthList.length;
-        const healthHasErr = errList.length > 0 || healthList.some((h) => h.type === 'error');
-
-        let jumpBarHtml = '';
-        if (queueList.length > 0 || healthCount > 0) {
-            const pills = [];
-            if (queueList.length > 0) {
-                const qTone = queueHasErr ? ' is-error' : (queueWarnings > 0 ? ' is-warning' : '');
-                const qDot = queueWarnings === 0 ? ' is-blue' : '';
-                const qCount = queueWarnings > 0
-                    ? `${fmtNum(queueList.length)} · ${fmtNum(queueWarnings)}!`
-                    : fmtNum(queueList.length);
-                pills.push(`
-                    <a class="arrs-jump-pill${qTone}" href="#arrs-queue" data-arrs-jump="#arrs-queue">
-                        <span class="arrs-jump-pill-left">
-                            <span class="arrs-jump-pill-dot${qDot}" aria-hidden="true"></span>
-                            <span>${esc(i18n('arrs.queue_heading', 'Activity & Queue'))}</span>
-                        </span>
-                        <span class="arrs-jump-pill-right">
-                            <span class="arrs-count-pill${qTone}">${esc(qCount)}</span>
-                            <span class="arrs-jump-pill-arrow" aria-hidden="true">↓</span>
-                        </span>
-                    </a>
-                `);
-            }
-            if (healthCount > 0) {
-                const hTone = healthHasErr ? ' is-error' : ' is-warning';
-                pills.push(`
-                    <a class="arrs-jump-pill${hTone}" href="#arrs-health" data-arrs-jump="#arrs-health">
-                        <span class="arrs-jump-pill-left">
-                            <span class="arrs-jump-pill-dot" aria-hidden="true"></span>
-                            <span>${esc(i18n('arrs.health_heading', 'System Health'))}</span>
-                        </span>
-                        <span class="arrs-jump-pill-right">
-                            <span class="arrs-count-pill${hTone}">${fmtNum(healthCount)}</span>
-                            <span class="arrs-jump-pill-arrow" aria-hidden="true">↓</span>
-                        </span>
-                    </a>
-                `);
-            }
-            jumpBarHtml = `<nav class="arrs-quick-jumps" aria-label="${esc(i18n('arrs.tabs_label', 'Arr views'))}">${pills.join('')}</nav>`;
-        }
-
-        contentEl.innerHTML = `
-            ${jumpBarHtml}
+        // A queue progress tick should leave calendar cards and the library disclosure alone.
+        updateHtml(contentEl, `
+            <div data-arrs-part="jump"></div>
             <div class="arrs-layout">
                 <div class="arrs-main-col">
-                    ${calHtml}
-                    ${summaryHtml}
-                    ${wantedHtml}
+                    <div data-arrs-part="calendar"></div>
+                    <div data-arrs-part="summary"></div>
+                    <div data-arrs-part="wanted"></div>
                 </div>
                 <aside class="arrs-rail-col" aria-label="${esc(i18n('arrs.queue_heading', 'Activity & Queue'))}">
-                    ${queueHtml}
-                    ${healthHtml}
+                    <div data-arrs-part="queue"></div>
+                    <div data-arrs-part="health"></div>
                 </aside>
             </div>
-        `;
+        `);
+        const part = (name, html) => updateHtml(contentEl.querySelector(`[data-arrs-part="${name}"]`), html);
+        const health = renderHealthSection(data.errors, data.health);
+        const dedicated = state.tab !== 'overview';
+        part('jump', dedicated && health ? `
+            <a class="arrs-quick-jumps" href="#arrs-health">
+                ${esc(i18n('arrs.health_heading', 'System Health'))} ↓
+            </a>` : '');
+        part('calendar', renderCalendarSection(data));
+        part('summary', dedicated ? renderSummarySection(data.summary, data.diskSpace) : '');
+        part('wanted', dedicated ? renderWantedSection(data.wanted) : '');
+        part('queue', renderQueueSection(data));
+        part('health', health);
         contentEl.setAttribute('aria-busy', 'false');
     };
 
     let activeController = null;
     let requestSeq = 0;
 
-    const load = async ({ refresh = false } = {}) => {
+    const load = async ({ refresh = false, background = false } = {}) => {
         if (activeController) {
             activeController.abort();
         }
@@ -825,7 +833,7 @@
         const seq = ++requestSeq;
         state.loading = true;
         contentEl.setAttribute('aria-busy', 'true');
-        if (refreshBtn) {
+        if (refreshBtn && refresh) {
             refreshBtn.disabled = true;
             refreshBtn.classList.add('is-spinning');
         }
@@ -836,12 +844,14 @@
         if (state.range > 0) params.set('range', String(state.range));
         if (state.calendarFilter !== 'all') params.set('calendar_filter', state.calendarFilter);
         if (state.typeFilter !== 'all') params.set('type_filter', state.typeFilter);
-        if (state.wantedPage > 1) params.set('wanted_page', String(state.wantedPage));
+        for (const [id, page] of Object.entries(state.wantedPages)) {
+            if (page > 1) params.set(`wanted_pages[${id}]`, String(page));
+        }
         if (refresh) params.set('refresh', '1');
 
         try {
             const res = await fetch(`/api/arrs.php?${params.toString()}`, {
-                headers: { Accept: 'application/json' },
+                headers: { Accept: 'application/json', 'X-Jellydash-Locale': locale },
                 signal: controller.signal,
             });
             const data = await res.json();
@@ -851,7 +861,12 @@
         } catch (err) {
             if (err && err.name === 'AbortError') return;
             if (seq !== requestSeq) return;
-            contentEl.innerHTML = `<div class="arrs-banner is-error" role="alert"><div class="arrs-banner-body"><strong>${esc(i18n('arrs.load_error', 'Could not load Arr data right now.'))}</strong><span>${esc(err.message)}</span></div></div>`;
+            if (background && state.lastPayload) {
+                showToast(i18n('arrs.load_error', 'Could not load Arr data right now.'), true);
+                contentEl.setAttribute('aria-busy', 'false');
+                return;
+            }
+            updateHtml(contentEl, `<div class="arrs-banner is-error" role="alert"><div class="arrs-banner-body"><strong>${esc(i18n('arrs.load_error', 'Could not load Arr data right now.'))}</strong><span>${esc(err.message)}</span></div></div>`);
             contentEl.setAttribute('aria-busy', 'false');
         } finally {
             if (seq === requestSeq) {
@@ -875,7 +890,7 @@
             state.instance = '';
             state.range = 0;
             state.typeFilter = 'all';
-            state.wantedPage = 1;
+            state.wantedPages = {};
             state.selectedDay = '';
             const url = new URL(window.location.href);
             url.searchParams.set('tab', nextTab);
@@ -889,21 +904,10 @@
     }
 
     root.addEventListener('click', async (event) => {
-        const jumpLink = event.target.closest('[data-arrs-jump]');
-        if (jumpLink) {
-            const targetSel = jumpLink.dataset.arrsJump || '';
-            const target = targetSel ? document.querySelector(targetSel) : null;
-            if (target) {
-                event.preventDefault();
-                target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-            }
-            return;
-        }
-
         const instBtn = event.target.closest('[data-arrs-instance]');
         if (instBtn) {
             state.instance = instBtn.dataset.arrsInstance || '';
-            state.wantedPage = 1;
+            state.wantedPages = {};
             load();
             return;
         }
@@ -946,7 +950,7 @@
 
         const pageBtn = event.target.closest('[data-arrs-wanted-page]');
         if (pageBtn && !pageBtn.disabled) {
-            state.wantedPage = Math.max(1, Number(pageBtn.dataset.arrsWantedPage || 1));
+            state.wantedPages[pageBtn.closest('[data-wanted-instance]').dataset.wantedInstance] = Math.max(1, Number(pageBtn.dataset.arrsWantedPage || 1));
             load();
             return;
         }
@@ -960,9 +964,11 @@
                     headers: {
                         'Content-Type': 'application/json',
                         'X-CSRF-Token': csrf,
+                        'X-Jellydash-Locale': locale,
                     },
                     body: JSON.stringify({
                         connection_id: searchBtn.dataset.connectionId,
+                        revision: Number(searchBtn.dataset.revision),
                         item_id: Number(searchBtn.dataset.itemId || 0),
                     }),
                 });
@@ -996,7 +1002,7 @@
     // Gentle auto-refresh while visible so queue status stays fresh.
     setInterval(() => {
         if (!document.hidden && !state.loading) {
-            load();
+            load({ background: true });
         }
     }, 25000);
 

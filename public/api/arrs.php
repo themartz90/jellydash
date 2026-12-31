@@ -43,6 +43,7 @@ try {
         'range' => (int) ($_GET['range'] ?? 0),
         'calendar_filter' => is_string($_GET['calendar_filter'] ?? null) ? $_GET['calendar_filter'] : 'all',
         'type_filter' => is_string($_GET['type_filter'] ?? null) ? $_GET['type_filter'] : 'all',
+        'wanted_pages' => is_array($_GET['wanted_pages'] ?? null) ? $_GET['wanted_pages'] : [],
         'wanted_page' => max(1, (int) ($_GET['wanted_page'] ?? 1)),
         'refresh' => ($_GET['refresh'] ?? '') === '1',
     ]);

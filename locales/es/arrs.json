@@ -14,8 +14,8 @@
     {
         "key": "arrs.subtitle_overview",
         "status": "draft",
-        "text": "Próximos estrenos, estado de la cola y elementos faltantes en {count} instancias.",
-        "source": "sha256:8860baa1a8cf3be3ffa851890fd49e6def8ad9d1cbac675c938d3a9d9d5819f7"
+        "text": "Estrenos y descargas de {count} servidores.",
+        "source": "sha256:815f27de88b54b0e35a1e7962d16f5b29587f360f2f27ac6052c50e385ce3092"
     },
     {
         "key": "arrs.subtitle_sonarr",
@@ -128,8 +128,8 @@
     {
         "key": "arrs.calendar_heading",
         "status": "draft",
-        "text": "Próximo calendario",
-        "source": "sha256:ede591a80ecf3046ee0d9d306ed61b20be09b021a8fa46df398685e53f676b33"
+        "text": "Calendario",
+        "source": "sha256:ce6726b6cefea9d0c7750a53bf9feb02a53d259f9e1c479cb6ada63b524280f0"
     },
     {
         "key": "arrs.day_strip_label",
@@ -296,8 +296,12 @@
     {
         "key": "arrs.queue_count_warnings",
         "status": "draft",
-        "text": "{total} · {warnings} problema(s)",
-        "source": "sha256:530de0b6b2cfa9bebfaae7b7e22b499f485980a6777e881031f9193a9727acfe"
+        "source": "sha256:8d82a6a5e793e6047a7cd728023249ea33b71b38ebb72811bc5633e1e673ff1b",
+        "forms": {
+            "one": "{total} · {warnings} problema",
+            "many": "{total} · {warnings} problemas",
+            "other": "{total} · {warnings} problemas"
+        }
     },
     {
         "key": "arrs.queue_failed",
@@ -352,36 +356,6 @@
         "status": "draft",
         "text": "Estado del sistema",
         "source": "sha256:f035d7676f0399c2cdead347a517292a55c70930d90e97d6a05d750cad6ae926"
-    },
-    {
-        "key": "arrs.jump_issues",
-        "status": "draft",
-        "text": "{count} problema(s) de cola o estado requieren atención",
-        "source": "sha256:893c4e7d6ecb5cd3df964a9afbc6d1938616170dcd6a6b536e3537ac309ed2df"
-    },
-    {
-        "key": "arrs.anchor_queue_issues",
-        "status": "draft",
-        "text": "{count} problema(s) en cola",
-        "source": "sha256:b8192c4ef50c5204bbf306050cb9ecef94cbd6a382ad21718df6c11fc17385e8"
-    },
-    {
-        "key": "arrs.anchor_active_queue",
-        "status": "draft",
-        "text": "{count} activo(s) en cola",
-        "source": "sha256:a5b898f6e60edc36b85afc35a2059c725117e7b9484532b1d62cedfd3c7b6fab"
-    },
-    {
-        "key": "arrs.anchor_health_alerts",
-        "status": "draft",
-        "text": "{count} alerta(s) de estado",
-        "source": "sha256:4c43a876f5de76d8245ccd4f1b350d990c8cebb2beb5ea36a1ff3007d6c25b75"
-    },
-    {
-        "key": "arrs.jump_view",
-        "status": "draft",
-        "text": "Ver",
-        "source": "sha256:4b8d14c0b64994f62917eb323dd53fc4853e928568ea49b56902409b94e3cff6"
     },
     {
         "key": "arrs.instance_unreachable",
@@ -674,8 +648,8 @@
     {
         "key": "arrs.settings_api_key_edit_help",
         "status": "draft",
-        "text": "Deja en blanco para conservar la clave API guardada.",
-        "source": "sha256:9e783c3fc6fd8ed4c852df8076823817f86a88beb66713ba9c26fbcaa409343d"
+        "text": "Deja el campo en blanco para conservar la clave. Vuelve a introducirla si cambias la URL del servidor o desactivas la verificación HTTPS.",
+        "source": "sha256:384580237b80906c419edc9232bacc656e9583189791f4e7a03e629fc2644fdd"
     },
     {
         "key": "arrs.settings_verify_tls",
@@ -844,5 +818,29 @@
         "status": "draft",
         "text": "No tienes permiso para gestionar conexiones Arr.",
         "source": "sha256:d035a9de4b0e3a7e431e9f1da75c36f698cf4c1755dc5b355f1d842ef941c911"
+    },
+    {
+        "key": "arrs.incomplete",
+        "status": "draft",
+        "text": "No se han podido cargar algunos datos.",
+        "source": "sha256:1dc29d231f7fa00ba13d3285b6aaf7223b292e230771a1163532953d9789f074"
+    },
+    {
+        "key": "arrs.queue_paused",
+        "status": "draft",
+        "text": "En pausa",
+        "source": "sha256:2d7c40b7a7321412be882803ef7a98c39dc3e6e0116f0927109d0b6f4b7b4071"
+    },
+    {
+        "key": "arrs.search_changed",
+        "status": "draft",
+        "text": "El elemento o la conexión ha cambiado. Actualiza la página y vuelve a intentarlo.",
+        "source": "sha256:2a77b3d0e46589dd271cb6a66c6864d905c65b75d58582fc5a1125be5ae2ec25"
+    },
+    {
+        "key": "arrs.range_days",
+        "status": "draft",
+        "text": "{days} d",
+        "source": "sha256:dc9344c638b4d5e80296777ccc98370cf00f15a7133bfebdfc3369533207a24e"
     }
 ]

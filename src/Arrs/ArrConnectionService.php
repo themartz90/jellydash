@@ -69,18 +69,6 @@ final class ArrConnectionService
         ?string $existingId = null,
         ?int $expectedRevision = null,
     ): array {
-        $resolvedKey = trim($apiKey);
-        if ($resolvedKey === '' && $existingId !== null && $existingId !== '') {
-            $existing = $this->repository->find($existingId);
-            if ($existing === null) {
-                throw new ArrApiException(ArrApiException::REASON_NOT_FOUND);
-            }
-            if ($expectedRevision !== null && $existing->configRevision !== $expectedRevision) {
-                throw new ArrApiException(ArrApiException::REASON_CONFLICT);
-            }
-            $resolvedKey = $this->repository->decodeApiKey($existing);
-        }
-
         $input = ArrConnectionInput::validate(
             $serviceType,
             'Test',
@@ -88,9 +76,21 @@ final class ArrConnectionService
             '',
             $verifyTls,
             true,
-            $resolvedKey,
-            requireSecret: true,
+            $apiKey,
+            requireSecret: $existingId === null || $existingId === '',
         );
+        $resolvedKey = $input->apiKey;
+        if ($resolvedKey === '' && $existingId !== null) {
+            $existing = $this->repository->find($existingId);
+            if ($existing === null) {
+                throw new ArrApiException(ArrApiException::REASON_NOT_FOUND);
+            }
+            if ($expectedRevision !== null && $existing->configRevision !== $expectedRevision) {
+                throw new ArrApiException(ArrApiException::REASON_CONFLICT);
+            }
+            $existing->assertSecretReusable($input);
+            $resolvedKey = $this->repository->decodeApiKey($existing);
+        }
 
         $tempConnection = new ArrConnection(
             'arr-0000000000000000',
@@ -107,7 +107,7 @@ final class ArrConnectionService
             0,
         );
 
-        return ($this->clientFactory)($tempConnection, $input->apiKey)->testConnection();
+        return ($this->clientFactory)($tempConnection, $resolvedKey)->testConnection();
     }
 
     public function testSaved(string $id, int $expectedRevision): array

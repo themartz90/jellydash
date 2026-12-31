@@ -6,6 +6,7 @@ use Mk\Framework\Arrs\ArrApiException;
 use Mk\Framework\Arrs\ArrConnection;
 use Mk\Framework\Arrs\ArrConnectionInput;
 use Mk\Framework\Arrs\ArrConnectionRepository;
+use Mk\Framework\Arrs\ArrConnectionService;
 use Mk\Framework\Database;
 use Mk\Framework\DatabaseSchemaInitializer;
 use PHPUnit\Framework\TestCase;
@@ -62,6 +63,29 @@ final class ArrConnectionRepositoryTest extends TestCase
 
         $this->repository->delete($disabled->id, 3);
         self::assertNull($this->repository->find($disabled->id));
+    }
+
+    public function testStoredKeyStaysWithVerifiedEndpoint(): void
+    {
+        $url = 'https://sonarr:8989/tv';
+        $original = $this->repository->create(ArrConnectionInput::validate('sonarr', 'TV', $url, '', true, true, 'old'));
+        $service = new ArrConnectionService($this->repository, clientFactory: static fn () => self::fail('Unexpected request'));
+        foreach ([[$url . '2', true], [$url, false]] as [$endpoint, $verify]) {
+            $input = ArrConnectionInput::validate('sonarr', 'TV', $endpoint, '', $verify, true, '', false);
+            foreach ([
+                fn () => $service->test('sonarr', $endpoint, '', $verify, $original->id, 1),
+                fn () => $this->repository->update($original->id, 1, $input),
+            ] as $action) {
+                try {
+                    $action();
+                    self::fail('A new key is required.');
+                } catch (ArrApiException $e) {
+                    self::assertSame(ArrApiException::REASON_SECRET_REQUIRED, $e->reason);
+                }
+            }
+        }
+        $input = ArrConnectionInput::validate('sonarr', 'TV', $url . '2', '', true, true, 'new');
+        self::assertSame('new', $this->repository->decodeApiKey($this->repository->update($original->id, 1, $input)));
     }
 
     public function testRejectsDuplicatesAndStaleRevisions(): void

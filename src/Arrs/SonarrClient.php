@@ -24,8 +24,8 @@ final class SonarrClient extends BaseArrClient
             'unmonitored' => 'false',
             'includeSeries' => 'true',
         ]);
-        if (!is_array($data)) {
-            return [];
+        if (!is_array($data) || !array_is_list($data)) {
+            throw new ArrApiException();
         }
 
         $items = [];
@@ -73,12 +73,12 @@ final class SonarrClient extends BaseArrClient
             'includeSeries' => 'true',
             'includeEpisode' => 'true',
         ]);
-        if (!is_array($data)) {
-            return ['totalRecords' => 0, 'records' => []];
+        if (!is_array($data['records'] ?? null) || !array_is_list($data['records']) || !is_int($data['totalRecords'] ?? null)) {
+            throw new ArrApiException();
         }
 
         $records = [];
-        $rows = is_array($data['records'] ?? null) ? $data['records'] : [];
+        $rows = $data['records'];
         foreach ($rows as $row) {
             if (!is_array($row)) {
                 continue;
@@ -144,12 +144,12 @@ final class SonarrClient extends BaseArrClient
             'sortDirection' => 'descending',
             'includeSeries' => 'true',
         ]);
-        if (!is_array($data)) {
-            return ['page' => $page, 'pageSize' => $pageSize, 'totalRecords' => 0, 'records' => []];
+        if (!is_array($data['records'] ?? null) || !array_is_list($data['records']) || !is_int($data['totalRecords'] ?? null)) {
+            throw new ArrApiException();
         }
 
         $records = [];
-        $rows = is_array($data['records'] ?? null) ? $data['records'] : [];
+        $rows = $data['records'];
         foreach ($rows as $row) {
             if (!is_array($row)) {
                 continue;
@@ -188,7 +188,7 @@ final class SonarrClient extends BaseArrClient
             }
             throw $e;
         }
-        if (!is_array($data)) {
+        if (!is_array($data) || !array_is_list($data)) {
             return ['unavailable' => true];
         }
 

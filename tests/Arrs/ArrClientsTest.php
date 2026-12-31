@@ -13,6 +13,63 @@ use PHPUnit\Framework\TestCase;
 
 final class ArrClientsTest extends TestCase
 {
+    public function testSearchChecksCurrentItemAndQueueBeforeSendingAnyCommand(): void
+    {
+        $transport = new class () implements ArrTransport {
+            public array $item = [];
+            public array $rows = [];
+
+            public function request(ArrHttpRequest $request): ArrHttpResponse
+            {
+                $data = match (parse_url($request->url, PHP_URL_PATH)) {
+                    '/api/v3/episode/7', '/api/v3/movie/7' => $this->item,
+                    '/api/v3/queue' => ['totalRecords' => count($this->rows), 'records' => $this->rows],
+                    default => throw new LogicException('Unexpected command'),
+                };
+
+                return new ArrHttpResponse(200, json_encode($data, JSON_THROW_ON_ERROR));
+            }
+        };
+        $sonarr = new SonarrClient('http://tv', 'k', true, $transport);
+        $radarr = new RadarrClient('http://movies', 'k', true, $transport);
+        $base = ['id' => 7, 'hasFile' => false, 'monitored' => true, 'airDateUtc' => '2020-05-04T20:00:00Z'];
+        foreach ([
+            [$sonarr, ['airDateUtc' => '2099-05-04T20:00:00Z'], []],
+            [$sonarr, ['hasFile' => true], []],
+            [$sonarr, ['monitored' => false], []],
+            [$sonarr, [], [['id' => 10, 'episodeId' => 7]]],
+            [$radarr, ['isAvailable' => false], []],
+            [$radarr, ['isAvailable' => true], [['id' => 10, 'movieId' => 7]]],
+        ] as [$client, $changes, $queue]) {
+            $transport->item = $changes + $base;
+            $transport->rows = $queue;
+            try {
+                $client->assertMissing(7);
+                self::fail('Search should have been rejected.');
+            } catch (ArrApiException $error) {
+                self::assertSame(ArrApiException::REASON_CONFLICT, $error->reason);
+            }
+        }
+        $transport->rows = [];
+        $sonarr->assertMissing(7);
+        $radarr->assertMissing(7);
+    }
+
+    public function testOverlappingQueuePagesAreIncomplete(): void
+    {
+        $transport = new class () implements ArrTransport {
+            public function request(ArrHttpRequest $request): ArrHttpResponse
+            {
+                $data = ['totalRecords' => 2, 'records' => [['id' => 44, 'movieId' => 3]]];
+
+                return new ArrHttpResponse(200, json_encode($data, JSON_THROW_ON_ERROR));
+            }
+        };
+        $snapshot = (new RadarrClient('http://movies', 'k', true, $transport))->queueSnapshot();
+        self::assertFalse($snapshot['complete']);
+        self::assertCount(1, $snapshot['records']);
+    }
+
     public function testSonarrTestConnectionRejectsRadarrMismatch(): void
     {
         $transport = new class () implements ArrTransport {

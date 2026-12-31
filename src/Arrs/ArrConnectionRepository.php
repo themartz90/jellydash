@@ -240,6 +240,9 @@ final class ArrConnectionRepository
                 throw new ArrApiException(ArrApiException::REASON_DUPLICATE);
             }
 
+            if ($input->apiKey === '') {
+                $this->hydrate($row)->assertSecretReusable($input);
+            }
             $envelope = is_string($row['credential_envelope'] ?? null) ? $row['credential_envelope'] : null;
             if ($input->apiKey !== '') {
                 $envelope = $this->store->encode($input->apiKey, self::credentialContext($id));

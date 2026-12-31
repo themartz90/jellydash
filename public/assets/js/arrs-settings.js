@@ -20,11 +20,11 @@
     const typeSelect = root.querySelector('[data-arrs-field-type]');
 
     const t = (key, fallback, params = {}) => {
-        if (window.jellydashI18n && typeof window.jellydashI18n.t === 'function') {
-            const val = window.jellydashI18n.t(key, params);
+        if (window.JellydashI18n && typeof window.JellydashI18n.t === 'function') {
+            const val = window.JellydashI18n.t(key, params);
             if (val && val !== key) return val;
         }
-        return fallback;
+        return fallback.replace(/\{(\w+)\}/g, (token, name) => params[name] ?? token);
     };
 
     const setStatus = (el, message, tone = 'info') => {
@@ -41,6 +41,7 @@
             headers: {
                 'Content-Type': 'application/json',
                 'X-CSRF-Token': csrf,
+                'X-Jellydash-Locale': window.JellydashI18n?.locale || document.documentElement.lang,
             },
             body: JSON.stringify(payload),
         });
@@ -63,17 +64,6 @@
     const renderList = (connections, enabledCount) => {
         if (permWrap) permWrap.hidden = enabledCount <= 0;
         if (openLink) openLink.hidden = enabledCount <= 0;
-        else if (enabledCount > 0) {
-            const actions = root.querySelector('.arrs-settings-actions');
-            if (actions) {
-                const a = document.createElement('a');
-                a.className = 'settings-secondary-btn arrs-open-link-btn';
-                a.href = '/arrs';
-                a.setAttribute('data-arrs-open-link', '');
-                a.innerHTML = `${esc(t('arrs.settings_open_page', 'Open Arrs'))} <span aria-hidden="true">→</span>`;
-                actions.appendChild(a);
-            }
-        }
 
         if (!connections.length) {
             listEl.innerHTML = `<p class="arrs-instance-empty" data-arrs-empty>${esc(t('arrs.settings_empty', 'No Sonarr or Radarr instances added yet.'))}</p>`;
@@ -132,7 +122,7 @@
             form.elements.api_key.placeholder = t('arrs.settings_api_key_keep', 'Leave blank to keep saved key');
             form.elements.verify_tls.checked = row.dataset.verifyTls !== '0';
             form.elements.enabled.checked = row.dataset.enabled !== '0';
-            if (keyHelp) keyHelp.textContent = t('arrs.settings_api_key_edit_help', 'Leave blank to keep the currently saved API key.');
+            if (keyHelp) keyHelp.textContent = t('arrs.settings_api_key_edit_help', 'Leave blank to keep the saved key. Enter it again if you change the server URL or turn off HTTPS verification.');
         } else {
             dialogTitle.textContent = t('arrs.settings_add', 'Add instance');
             form.reset();
@@ -142,6 +132,7 @@
             form.elements.service_type.disabled = false;
             form.elements.display_name.placeholder = 'Sonarr';
             form.elements.endpoint.placeholder = 'http://sonarr:8989';
+            form.elements.external_url.placeholder = 'https://sonarr.example.com';
             form.elements.api_key.placeholder = t('arrs.settings_api_key_placeholder', 'Paste API key');
             form.elements.verify_tls.checked = true;
             form.elements.enabled.checked = true;
@@ -184,7 +175,7 @@
                 const msg = t('arrs.settings_test_ok', 'Connected to {app} {version}.', {
                     app: data.appName || form.elements.service_type.value,
                     version: data.version || '',
-                }).replace('{app}', data.appName || '').replace('{version}', data.version || '').trim();
+                }).trim();
                 setStatus(dialogStatus, msg, 'ok');
             } catch (err) {
                 setStatus(dialogStatus, err.message, 'error');
@@ -273,7 +264,7 @@
 
             if (btn.hasAttribute('data-arrs-delete-row')) {
                 const name = row.dataset.displayName || id;
-                if (!window.confirm(t('arrs.settings_delete_confirm', 'Remove {name} from Jellydash?').replace('{name}', name))) {
+                if (!window.confirm(t('arrs.settings_delete_confirm', 'Remove {name} from Jellydash?', { name }))) {
                     return;
                 }
                 btn.disabled = true;

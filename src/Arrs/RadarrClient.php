@@ -25,8 +25,8 @@ final class RadarrClient extends BaseArrClient
             'end' => $end->format('Y-m-d\TH:i:s\Z'),
             'unmonitored' => 'false',
         ]);
-        if (!is_array($data)) {
-            return [];
+        if (!is_array($data) || !array_is_list($data)) {
+            throw new ArrApiException();
         }
 
         $items = [];
@@ -80,12 +80,12 @@ final class RadarrClient extends BaseArrClient
             'includeUnknownMovieItems' => 'true',
             'includeMovie' => 'true',
         ]);
-        if (!is_array($data)) {
-            return ['totalRecords' => 0, 'records' => []];
+        if (!is_array($data['records'] ?? null) || !array_is_list($data['records']) || !is_int($data['totalRecords'] ?? null)) {
+            throw new ArrApiException();
         }
 
         $records = [];
-        $rows = is_array($data['records'] ?? null) ? $data['records'] : [];
+        $rows = $data['records'];
         foreach ($rows as $row) {
             if (!is_array($row)) {
                 continue;
@@ -157,12 +157,12 @@ final class RadarrClient extends BaseArrClient
                 throw $e;
             }
         }
-        if (!is_array($data)) {
-            return ['page' => $page, 'pageSize' => $pageSize, 'totalRecords' => 0, 'records' => []];
+        if (!is_array($data['records'] ?? null) || !array_is_list($data['records']) || !is_int($data['totalRecords'] ?? null)) {
+            throw new ArrApiException();
         }
 
         $records = [];
-        $rows = is_array($data['records'] ?? null) ? $data['records'] : [];
+        $rows = $data['records'];
         foreach ($rows as $row) {
             if (!is_array($row)) {
                 continue;
@@ -200,7 +200,7 @@ final class RadarrClient extends BaseArrClient
             }
             throw $e;
         }
-        if (!is_array($data)) {
+        if (!is_array($data) || !array_is_list($data)) {
             return ['unavailable' => true];
         }
 

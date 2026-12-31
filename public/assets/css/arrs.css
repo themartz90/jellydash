@@ -1,5 +1,30 @@
 /* Jellydash Arrs companion (Sonarr & Radarr) + Settings card */
 
+[data-arrs-root] [hidden],
+.arrs-header-right [hidden],
+#settings-arrs [hidden] {
+    display: none;
+}
+
+.arrs-header-right .now-playing-metric:has(a) {
+    position: relative;
+}
+
+.arrs-header-right dd a::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+}
+
+.arrs-header-right dd a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.arrs-header-right dd a span {
+    color: var(--color-purple-soft);
+}
+
 .arrs-header-right {
     display: flex;
     align-items: center;
@@ -142,6 +167,8 @@
 
 .arrs-instance-pills {
     display: flex;
+    min-width: 0;
+    max-width: 100%;
     align-items: center;
     gap: 6px;
     flex-wrap: wrap;
@@ -163,6 +190,14 @@
     cursor: pointer;
     white-space: nowrap;
     transition: border-color .15s ease, background .15s ease, color .15s ease;
+}
+
+.arrs-instance-pills .arrs-pill-btn,
+.arrs-section-title [data-arrs-clear-day] {
+    max-width: 100%;
+    padding-block: 5px;
+    white-space: normal;
+    overflow-wrap: anywhere;
 }
 
 .arrs-pill-btn:hover {
@@ -233,7 +268,11 @@
     z-index: 40;
     display: flex;
     flex-direction: column;
+    width: max-content;
     min-width: 180px;
+    max-width: min(320px, 60vw);
+    max-height: 60vh;
+    overflow-y: auto;
     padding: 5px;
     border: 1px solid rgba(255, 255, 255, .12);
     border-radius: 12px;
@@ -252,7 +291,7 @@
     font-size: 12.5px;
     font-weight: 600;
     text-decoration: none;
-    white-space: nowrap;
+    overflow-wrap: anywhere;
     transition: background .12s ease;
 }
 
@@ -267,6 +306,7 @@
 }
 
 .arrs-open-menu-item svg {
+    flex-shrink: 0;
     width: 13px;
     height: 13px;
     color: var(--color-muted);
@@ -294,6 +334,13 @@
     transition: color .15s ease, border-color .15s ease, background .15s ease;
 }
 
+.arrs-ext-link span {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 22ch;
+}
+
 .arrs-ext-link:hover {
     color: var(--color-text);
     border-color: rgba(255, 255, 255, .2);
@@ -301,6 +348,7 @@
 }
 
 .arrs-ext-link svg {
+    flex-shrink: 0;
     width: 13px;
     height: 13px;
     fill: none;
@@ -308,6 +356,10 @@
     stroke-width: 1.9;
     stroke-linecap: round;
     stroke-linejoin: round;
+}
+
+[data-arrs-part] {
+    display: contents;
 }
 
 /* Main responsive 2-column layout */
@@ -336,7 +388,7 @@
 
 @media (min-width: 1180px) {
     .arrs-layout {
-        grid-template-columns: minmax(0, 1fr) minmax(350px, 430px);
+        grid-template-columns: minmax(0, 1fr) clamp(350px, calc(50vw - 290px), 430px);
         gap: 20px;
     }
 
@@ -345,94 +397,32 @@
         top: 16px;
     }
 
-    .arrs-jump-bar {
-        display: none;
+    .arrs-rail-col .arrs-queue-item {
+        padding: 11px 12px;
     }
 }
 
-/* Conditional quick-jump cards: side-by-side on tablet (721px-1179px),
-   full-width stacked on mobile (<= 720px), hidden on desktop (>= 1180px). */
 .arrs-quick-jumps {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 10px;
+    display: none;
 }
 
-@media (min-width: 1180px) {
+@media (max-width: 1179px) {
     .arrs-quick-jumps {
-        display: none;
+        display: inline-flex;
+        padding: 8px 0;
+        color: var(--color-purple-soft);
+        font-size: 13px;
     }
 }
 
-.arrs-jump-pill {
-    display: inline-flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    min-height: 38px;
-    padding: 0 12px;
-    border: 1px solid rgba(59, 158, 255, .28);
-    border-radius: 12px;
-    background: rgba(59, 158, 255, .055);
-    color: #8ccaff;
-    font-size: 13px;
-    font-weight: 600;
-    text-decoration: none;
-    white-space: nowrap;
-    transition: background .15s ease, border-color .15s ease;
+.arrs-wanted-group h3 {
+    font-size: 14px;
+    margin: 18px 0 10px;
+    overflow-wrap: anywhere;
 }
 
-.arrs-jump-pill:hover {
-    background: rgba(59, 158, 255, .1);
-    border-color: rgba(59, 158, 255, .42);
-}
-
-.arrs-jump-pill.is-warning {
-    border-color: rgba(247, 185, 85, .28);
-    background: rgba(247, 185, 85, .055);
+.arrs-empty-inline.arrs-incomplete {
     color: var(--color-amber);
-}
-
-.arrs-jump-pill.is-warning:hover {
-    background: rgba(247, 185, 85, .1);
-    border-color: rgba(247, 185, 85, .4);
-}
-
-.arrs-jump-pill.is-error {
-    border-color: rgba(255, 107, 107, .32);
-    background: rgba(255, 107, 107, .065);
-    color: var(--color-red);
-}
-
-.arrs-jump-pill.is-error:hover {
-    background: rgba(255, 107, 107, .11);
-    border-color: rgba(255, 107, 107, .44);
-}
-
-.arrs-jump-pill-left,
-.arrs-jump-pill-right {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    min-width: 0;
-}
-
-.arrs-jump-pill-dot {
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    flex-shrink: 0;
-    background: currentColor;
-}
-
-.arrs-jump-pill-dot.is-blue {
-    background: var(--color-blue);
-}
-
-.arrs-jump-pill-arrow {
-    font-size: 12px;
-    color: var(--color-muted);
 }
 
 #arrs-queue,
@@ -475,7 +465,7 @@
     background: var(--color-card);
     border: 1px solid var(--color-border);
     border-radius: 18px;
-    padding: 20px 22px;
+    padding: 18px;
     min-width: 0;
 }
 
@@ -659,17 +649,20 @@
 }
 
 .arrs-queue-heading strong {
-    font-size: 13.5px;
+    font-size: 14px;
     font-weight: 700;
     color: var(--color-text);
     overflow-wrap: anywhere;
 }
 
 .arrs-queue-release {
+    display: block;
     font-family: var(--font-mono);
     font-size: 10.5px;
-    color: var(--color-low);
-    overflow-wrap: anywhere;
+    color: var(--color-muted);
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
     line-height: 1.35;
 }
 
@@ -741,7 +734,8 @@
     font-weight: 700;
     letter-spacing: .02em;
     text-transform: uppercase;
-    white-space: nowrap;
+    max-width: 100%;
+    overflow-wrap: anywhere;
 }
 
 .arrs-app-badge.is-sonarr {
@@ -833,6 +827,7 @@
 }
 
 /* Upcoming Calendar (matches Jellydash card surface & Seerr poster treatment) */
+.arrs-filter-pair,
 .arrs-calendar-filters {
     display: flex;
     align-items: center;
@@ -851,7 +846,7 @@
 
 .arrs-seg button {
     min-height: 28px;
-    padding: 0 10px;
+    padding: 0 8px;
     border: 0;
     border-radius: 8px;
     background: transparent;
@@ -872,45 +867,11 @@
     color: var(--color-purple-soft);
 }
 
-/* 7-day quick-jump strip with Jellydash Statistics custom scrollbar */
 .arrs-day-strip {
     display: grid;
-    grid-template-columns: repeat(7, minmax(72px, 1fr));
-    gap: 8px;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 7px;
     margin-bottom: 18px;
-    overflow-x: auto;
-    padding-bottom: 10px;
-    scrollbar-width: thin;
-    scrollbar-color: rgba(195, 178, 255, .3) transparent;
-}
-
-@supports selector(::-webkit-scrollbar) {
-    .arrs-day-strip,
-    .arrs-seg {
-        scrollbar-width: auto;
-        scrollbar-color: auto;
-    }
-
-    .arrs-day-strip::-webkit-scrollbar,
-    .arrs-seg::-webkit-scrollbar {
-        height: 6px;
-    }
-
-    .arrs-day-strip::-webkit-scrollbar-track,
-    .arrs-seg::-webkit-scrollbar-track {
-        background: transparent;
-    }
-
-    .arrs-day-strip::-webkit-scrollbar-thumb,
-    .arrs-seg::-webkit-scrollbar-thumb {
-        border-radius: 999px;
-        background: rgba(195, 178, 255, .3);
-    }
-
-    .arrs-day-strip::-webkit-scrollbar-thumb:hover,
-    .arrs-seg::-webkit-scrollbar-thumb:hover {
-        background: rgba(195, 178, 255, .5);
-    }
 }
 
 .arrs-day-chip {
@@ -1009,15 +970,15 @@
 
 .arrs-agenda-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-    gap: 12px;
+    grid-template-columns: repeat(auto-fill, minmax(268px, 1fr));
+    gap: 10px;
 }
 
 .arrs-cal-card {
     display: grid;
-    grid-template-columns: 76px minmax(0, 1fr);
-    gap: 12px;
-    padding: 10px;
+    grid-template-columns: 68px minmax(0, 1fr);
+    gap: 10px;
+    padding: 9px;
     border: 1px solid var(--color-border);
     border-radius: 14px;
     background: rgba(255, 255, 255, .02);
@@ -1057,20 +1018,6 @@
     display: block;
 }
 
-.arrs-cal-poster::after {
-    content: "";
-    position: absolute;
-    inset: auto 0 0;
-    height: 46%;
-    background: linear-gradient(
-        to top,
-        rgba(8, 7, 12, .92) 0%,
-        rgba(8, 7, 12, .52) 38%,
-        transparent 100%
-    );
-    pointer-events: none;
-}
-
 .arrs-poster-fallback {
     display: grid;
     width: 100%;
@@ -1082,50 +1029,35 @@
     font-weight: 700;
 }
 
-/* Frosted glass status badge matching .seerr-status */
-.arrs-poster-corner {
-    position: absolute;
-    z-index: 1;
-    left: 4px;
-    right: 4px;
-    bottom: 4px;
-    padding: 3px 3px;
-    border: 1px solid rgba(255, 255, 255, .12);
-    border-radius: 8px;
-    font-family: var(--font-mono);
-    font-size: 8px;
-    font-weight: 800;
-    line-height: 1.15;
-    text-align: center;
-    text-transform: uppercase;
-    letter-spacing: 0;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-    color: #fff;
-    background: rgba(8, 7, 12, .74);
-    backdrop-filter: blur(6px);
+.arrs-card-status {
+    padding: 2px 6px;
+    border: 1px solid var(--color-border);
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--color-muted);
+    background: rgba(255, 255, 255, .04);
 }
 
-.arrs-poster-corner.is-downloaded {
+.arrs-card-status.is-downloaded {
     color: var(--color-green-text);
     border-color: rgba(52, 216, 166, .5);
     background: rgba(52, 216, 166, .24);
 }
 
-.arrs-poster-corner.is-missing {
+.arrs-card-status.is-missing {
     color: #ffe3b0;
     border-color: rgba(247, 185, 85, .5);
     background: rgba(247, 185, 85, .24);
 }
 
-.arrs-poster-corner.is-queued {
+.arrs-card-status.is-queued {
     color: #dbeeff;
     border-color: rgba(59, 158, 255, .5);
     background: rgba(59, 158, 255, .26);
 }
 
-.arrs-poster-corner.is-airing {
+.arrs-card-status.is-airing {
     color: #efe9ff;
     border-color: rgba(124, 92, 255, .52);
     background: rgba(124, 92, 255, .3);
@@ -1134,7 +1066,7 @@
 .arrs-cal-body {
     display: flex;
     flex-direction: column;
-    gap: 5px;
+    gap: 4px;
     min-width: 0;
 }
 
@@ -1154,7 +1086,7 @@
 
 .arrs-cal-title {
     margin: 0;
-    font-size: 13.5px;
+    font-size: 14px;
     font-weight: 700;
     color: var(--color-text);
     line-height: 1.25;
@@ -1179,7 +1111,11 @@
     justify-content: space-between;
     gap: 6px;
     flex-wrap: wrap;
-    padding-top: 4px;
+}
+
+.arrs-cal-card .arrs-icon-btn {
+    min-height: 32px;
+    min-width: 32px;
 }
 
 .arrs-cal-tags {
@@ -1522,8 +1458,7 @@
     .arrs-wanted-thumb,
     .arrs-day-chip,
     .arrs-queue-item,
-    .arrs-health-item,
-    .arrs-jump-pill {
+    .arrs-health-item {
         transition: none;
     }
 
@@ -1687,24 +1622,72 @@
     gap: 12px;
 }
 
-/* Responsive compaction for phones & tablets */
+.arrs-dialog-form select {
+    width: 100%;
+    min-height: 41px;
+    padding: 0 10px;
+    color: var(--color-text);
+    font: inherit;
+    font-size: 14px;
+    border: 1px solid rgba(255, 255, 255, .14);
+    border-radius: 10px;
+    background: rgba(13, 11, 24, .78);
+}
+
+.arrs-calendar-section .arrs-section-title {
+    flex-wrap: wrap;
+}
+
 @media (max-width: 720px) {
+    .dashboard-header:has(.arrs-header-right) {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 12px;
+        align-items: center;
+        padding-block: 12px 14px;
+    }
+
+    .arrs-header-copy {
+        min-width: 0;
+    }
+
+    .arrs-header-copy p {
+        display: none;
+    }
+
     .arrs-header-right {
-        width: 100%;
-        justify-content: space-between;
+        display: contents;
     }
 
     .arrs-header-right .now-playing-telemetry {
+        grid-area: 2 / 1 / 3 / -1;
         width: 100%;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-columns: repeat(4, minmax(0, 1fr));
     }
 
-    .arrs-header-right .now-playing-metric:nth-child(odd) {
-        border-left: 0;
+    .arrs-header-right .now-playing-metric:nth-child(n) {
+        padding: 7px;
+        gap: 7px;
+        border-top: 0;
     }
 
-    .arrs-header-right .now-playing-metric:nth-child(n + 3) {
-        border-top: 1px solid rgba(255, 255, 255, .07);
+    .arrs-header-right .now-playing-metric dt {
+        color: #acaaba;
+        letter-spacing: .15px;
+        gap: 4px;
+        overflow-wrap: anywhere;
+    }
+
+    .arrs-header-right .now-playing-metric dt span {
+        white-space: normal;
+    }
+
+    .dashboard-content:has(.arrs-workspace) {
+        padding-top: 10px;
+    }
+
+    .arrs-workspace {
+        gap: 13px;
     }
 
     .arrs-topbar-right {
@@ -1714,13 +1697,18 @@
     }
 
     .arrs-header-actions {
-        width: 100%;
-        justify-content: flex-start;
+        grid-area: 1 / 2;
+        justify-content: flex-end;
+        gap: 6px;
+    }
+
+    .arrs-ext-link {
+        max-width: 35vw;
     }
 
     .arrs-open-menu-list {
-        left: 0;
-        right: auto;
+        left: auto;
+        right: 0;
     }
 
     .arrs-section {
@@ -1728,25 +1716,48 @@
         border-radius: 14px;
     }
 
-    .arrs-quick-jumps {
-        flex-direction: column;
-        align-items: stretch;
-        gap: 8px;
+    .arrs-calendar-section .arrs-section-head {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 9px;
+        margin-bottom: 12px;
     }
 
-    .arrs-jump-pill {
-        width: 100%;
-        min-height: 40px;
-        padding: 0 13px;
+    .arrs-calendar-filters {
+        display: contents;
     }
 
-    .arrs-day-strip {
-        grid-template-columns: repeat(7, minmax(60px, 1fr));
+    .arrs-filter-pair {
+        grid-column: 1 / -1;
         gap: 6px;
     }
 
+    .arrs-calendar-filters > .arrs-seg:last-child {
+        grid-area: 1 / 2;
+    }
+
+    .arrs-seg {
+        min-width: 0;
+        max-width: 100%;
+        justify-self: start;
+    }
+
+    .arrs-seg button {
+        min-height: 31px;
+    }
+
+    .arrs-day-strip {
+        gap: 4px;
+        margin-bottom: 16px;
+    }
+
     .arrs-day-chip {
-        padding: 7px 4px;
+        padding: 7px 1px;
+    }
+
+    .arrs-day-chip small {
+        font-size: 10px;
+        letter-spacing: 0;
     }
 
     .arrs-agenda-grid,
@@ -1754,10 +1765,13 @@
         grid-template-columns: 1fr;
     }
 
+    .arrs-agenda-grid {
+        gap: 9px;
+    }
+
     .arrs-cal-card {
         grid-template-columns: 64px minmax(0, 1fr);
-        gap: 10px;
-        padding: 9px;
+        padding: 8px;
     }
 
     .arrs-wanted-row {
@@ -1777,26 +1791,34 @@
 }
 
 @media (max-width: 420px) {
-    .arrs-calendar-filters {
-        width: 100%;
-    }
-
-    .arrs-seg {
-        max-width: 100%;
-        overflow-x: auto;
-        scrollbar-width: thin;
-        scrollbar-color: rgba(195, 178, 255, .3) transparent;
-    }
-
-    .arrs-seg button {
-        padding: 0 8px;
-        font-size: 11px;
-    }
-
     .arrs-toast {
         left: 12px;
         right: 12px;
         bottom: 12px;
         text-align: center;
     }
+}
+
+@media (max-width: 374px) {
+    .arrs-refresh-btn span { display: none; }
+
+    .arrs-header-right .now-playing-telemetry {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .arrs-header-right .now-playing-metric:nth-child(n) {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        align-items: center;
+        gap: 3px;
+    }
+
+    .arrs-header-right .now-playing-metric:nth-child(odd) { border-left: 0; }
+    .arrs-header-right .now-playing-metric:nth-child(n + 3) { border-top: 1px solid var(--color-border); }
+    .arrs-section { padding: 11px; }
+    .arrs-section-title h2 { font-size: 14px; }
+    .arrs-seg button { padding: 0 5px; font-size: 11px; }
+    .arrs-day-strip { gap: 3px; }
+    .arrs-day-chip small { font-size: 9px; }
+    .arrs-cal-time { font-size: 10px; }
 }

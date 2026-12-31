@@ -28,6 +28,14 @@ final readonly class ArrConnection
     ) {
     }
 
+    public function assertSecretReusable(ArrConnectionInput $input): void
+    {
+        if ($input->serviceType !== $this->serviceType || $input->endpoint !== $this->endpoint
+            || ($this->verifyTls && !$input->verifyTls && str_starts_with($this->endpoint, 'https://'))) {
+            throw new ArrApiException(ArrApiException::REASON_SECRET_REQUIRED);
+        }
+    }
+
     public function hasSecret(): bool
     {
         return $this->credentialEnvelope !== null && $this->credentialEnvelope !== '';
