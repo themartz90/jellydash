@@ -1,0 +1,22 @@
+{
+  "version": "2.9.0",
+  "auto_show": true,
+  "title": "Plays or watch time?",
+  "summary": "You can now switch between plays and watch time in Statistics and Libraries. Both pages remember the same choice in this browser.",
+  "highlights": [
+    "Most Watched ranks movies and series separately. Trending still puts titles with more distinct viewers first.",
+    "Renamed a library? Plays that Jellydash can no longer match still count toward the totals. Open Unmatched plays in Libraries to find them in History.",
+    "Once history collection resumes, you can dismiss the warning. Short gaps get a footnote. To change the five-minute threshold, go to Settings > Tracking & Exclusions.",
+    "If you skipped 2.8, connect Sonarr or Radarr under Settings > Connections. The Arrs page shows upcoming releases, download queues and missing items."
+  ],
+  "links": [
+    {
+      "label": "Full release notes",
+      "url": "https://github.com/themartz90/jellydash/releases/tag/v2.9.0"
+    },
+    {
+      "label": "Help with translations",
+      "url": "https://github.com/themartz90/jellydash/blob/main/docs/TRANSLATIONS.md"
+    }
+  ]
+}

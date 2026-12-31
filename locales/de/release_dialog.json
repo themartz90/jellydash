@@ -526,5 +526,53 @@
         "text": "Bei Übersetzungen helfen",
         "status": "draft",
         "source": "sha256:d3cac85cb57f147411982e8416a3456eba5379d30fad849f4bad2ea51a7fc385"
+    },
+    {
+        "key": "release_dialog.v2_9_0_title",
+        "text": "Wiedergaben oder Wiedergabezeit?",
+        "status": "draft",
+        "source": "sha256:392ecfc21bf0842da892c26be88d3c36f8866474ffe2fafd3b87c360119475d0"
+    },
+    {
+        "key": "release_dialog.v2_9_0_summary",
+        "text": "In den Statistiken und Bibliotheken kannst du jetzt zwischen der Anzahl der Wiedergaben und der Wiedergabezeit wechseln. Dein Browser merkt sich die Auswahl für beide Seiten.",
+        "status": "draft",
+        "source": "sha256:458d20e55731eab15a4507100319e805a6f61614bc9804a70a1c2b3e46c1f8c3"
+    },
+    {
+        "key": "release_dialog.v2_9_0_highlight_1",
+        "text": "Unter „Meistgesehen“ werden Filme und Serien getrennt sortiert. Unter „Im Trend“ stehen weiterhin Titel mit mehr unterschiedlichen Zuschauern vorn.",
+        "status": "draft",
+        "source": "sha256:bb21a323dc3608e5e2c6811fe493ab5e2d0adc38705e1f96c4cec34951fd1752"
+    },
+    {
+        "key": "release_dialog.v2_9_0_highlight_2",
+        "text": "Du hast eine Bibliothek umbenannt? Wiedergaben, die Jellydash nicht mehr zuordnen kann, zählen weiter zur Gesamtsumme. Über „Nicht zugeordnete Wiedergaben“ in den Bibliotheken findest du die Einträge im Verlauf.",
+        "status": "draft",
+        "source": "sha256:b33a914a88a56b6a7db3a9183227364147c4f3e1715454b8e918d84c2d7af94c"
+    },
+    {
+        "key": "release_dialog.v2_9_0_highlight_3",
+        "text": "Sobald der Verlauf wieder erfasst wird, kannst du die Warnung ausblenden. Bei kurzen Lücken erscheint eine Fußnote. Den Schwellenwert von fünf Minuten kannst du unter Einstellungen > Erfassung & Ausschlüsse ändern.",
+        "status": "draft",
+        "source": "sha256:2ef6fca2d8bdd83026f0da3e58efcd61de922ec11f0be4027aded8dce962f2e1"
+    },
+    {
+        "key": "release_dialog.v2_9_0_highlight_4",
+        "text": "Falls du 2.8 übersprungen hast, kannst du unter Einstellungen > Verbindungen Sonarr oder Radarr hinzufügen. Auf der Arrs-Seite siehst du anstehende Veröffentlichungen, Download-Warteschlangen und fehlende Titel.",
+        "status": "draft",
+        "source": "sha256:e27496f941c46b2c26c28edf4451842bf9f831630bcedebdb09133d2bae838f1"
+    },
+    {
+        "key": "release_dialog.v2_9_0_link_1",
+        "text": "Vollständige Versionshinweise",
+        "status": "draft",
+        "source": "sha256:3eb81357ea4a81de70300e45b5b8f4bf58dc7a12340b5381064ab8a2fd2f1ddf"
+    },
+    {
+        "key": "release_dialog.v2_9_0_link_2",
+        "text": "Bei Übersetzungen helfen",
+        "status": "draft",
+        "source": "sha256:8a08ace126289f00d4045a4af4292bc437195c5dbb73c1d343828eea2f88d887"
     }
 ]

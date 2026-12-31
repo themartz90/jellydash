@@ -526,5 +526,53 @@
         "text": "Ayudá con las traducciones",
         "status": "draft",
         "source": "sha256:d3cac85cb57f147411982e8416a3456eba5379d30fad849f4bad2ea51a7fc385"
+    },
+    {
+        "key": "release_dialog.v2_9_0_title",
+        "text": "¿Reproducciones o tiempo de reproducción?",
+        "status": "draft",
+        "source": "sha256:392ecfc21bf0842da892c26be88d3c36f8866474ffe2fafd3b87c360119475d0"
+    },
+    {
+        "key": "release_dialog.v2_9_0_summary",
+        "text": "Ahora podés elegir entre la cantidad de reproducciones y el tiempo de reproducción en Estadísticas y Bibliotecas. El navegador recuerda tu elección para ambas páginas.",
+        "status": "draft",
+        "source": "sha256:458d20e55731eab15a4507100319e805a6f61614bc9804a70a1c2b3e46c1f8c3"
+    },
+    {
+        "key": "release_dialog.v2_9_0_highlight_1",
+        "text": "Más reproducido ordena las películas y las series por separado. En tendencia sigue dando prioridad a los títulos con más espectadores distintos.",
+        "status": "draft",
+        "source": "sha256:bb21a323dc3608e5e2c6811fe493ab5e2d0adc38705e1f96c4cec34951fd1752"
+    },
+    {
+        "key": "release_dialog.v2_9_0_highlight_2",
+        "text": "¿Le cambiaste el nombre a una biblioteca? Las reproducciones que Jellydash ya no puede asignar siguen contando en los totales. Abrí Reproducciones sin asignar en Bibliotecas para verlas en el historial.",
+        "status": "draft",
+        "source": "sha256:b33a914a88a56b6a7db3a9183227364147c4f3e1715454b8e918d84c2d7af94c"
+    },
+    {
+        "key": "release_dialog.v2_9_0_highlight_3",
+        "text": "Cuando se reanude el registro del historial, vas a poder ocultar el aviso. Las interrupciones breves se indican con una nota al pie. Podés cambiar el umbral de cinco minutos en Configuración > Seguimiento y exclusiones.",
+        "status": "draft",
+        "source": "sha256:2ef6fca2d8bdd83026f0da3e58efcd61de922ec11f0be4027aded8dce962f2e1"
+    },
+    {
+        "key": "release_dialog.v2_9_0_highlight_4",
+        "text": "Si te salteaste la versión 2.8, podés conectar Sonarr o Radarr en Configuración > Conexiones. En Arrs vas a ver los próximos estrenos, las colas de descarga y los títulos que faltan.",
+        "status": "draft",
+        "source": "sha256:e27496f941c46b2c26c28edf4451842bf9f831630bcedebdb09133d2bae838f1"
+    },
+    {
+        "key": "release_dialog.v2_9_0_link_1",
+        "text": "Notas completas de la versión",
+        "status": "draft",
+        "source": "sha256:3eb81357ea4a81de70300e45b5b8f4bf58dc7a12340b5381064ab8a2fd2f1ddf"
+    },
+    {
+        "key": "release_dialog.v2_9_0_link_2",
+        "text": "Ayudá con las traducciones",
+        "status": "draft",
+        "source": "sha256:8a08ace126289f00d4045a4af4292bc437195c5dbb73c1d343828eea2f88d887"
     }
 ]

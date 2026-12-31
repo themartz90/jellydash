@@ -526,5 +526,53 @@
         "params": {},
         "text": "Help with translations",
         "note": "Link to the translation contributor guide for Jellydash 2.8.1."
+    },
+    {
+        "key": "release_dialog.v2_9_0_title",
+        "params": {},
+        "text": "Plays or watch time?",
+        "note": "Title of the Jellydash 2.9.0 update dialog."
+    },
+    {
+        "key": "release_dialog.v2_9_0_summary",
+        "params": {},
+        "text": "You can now switch between plays and watch time in Statistics and Libraries. Both pages remember the same choice in this browser.",
+        "note": "Summary of the shared browser preference in Jellydash 2.9.0."
+    },
+    {
+        "key": "release_dialog.v2_9_0_highlight_1",
+        "params": {},
+        "text": "Most Watched ranks movies and series separately. Trending still puts titles with more distinct viewers first.",
+        "note": "How the two rankings use the selected metric in 2.9.0."
+    },
+    {
+        "key": "release_dialog.v2_9_0_highlight_2",
+        "params": {},
+        "text": "Renamed a library? Plays that Jellydash can no longer match still count toward the totals. Open Unmatched plays in Libraries to find them in History.",
+        "note": "How to find plays without a matching library in 2.9.0."
+    },
+    {
+        "key": "release_dialog.v2_9_0_highlight_3",
+        "params": {},
+        "text": "Once history collection resumes, you can dismiss the warning. Short gaps get a footnote. To change the five-minute threshold, go to Settings > Tracking & Exclusions.",
+        "note": "When the collection warning can be dismissed and how to set its threshold in 2.9.0."
+    },
+    {
+        "key": "release_dialog.v2_9_0_highlight_4",
+        "params": {},
+        "text": "If you skipped 2.8, connect Sonarr or Radarr under Settings > Connections. The Arrs page shows upcoming releases, download queues and missing items.",
+        "note": "Reminder about the optional Arrs page introduced in 2.8, shown in 2.9.0."
+    },
+    {
+        "key": "release_dialog.v2_9_0_link_1",
+        "params": {},
+        "text": "Full release notes",
+        "note": "Link to the GitHub release for Jellydash 2.9.0."
+    },
+    {
+        "key": "release_dialog.v2_9_0_link_2",
+        "params": {},
+        "text": "Help with translations",
+        "note": "Link to the translation guide in Jellydash 2.9.0."
     }
 ]
