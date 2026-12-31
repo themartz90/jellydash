@@ -92,6 +92,28 @@ final class StatisticsTemplateTest extends TestCase
         self::assertSame(1, $xpath->query('//*[@data-most-watched]//*[@data-deferred-poster]')->length);
     }
 
+    public function testMetricSwitchKeepsSeparateTitleRowsAndDoesNotPreloadHiddenPosters(): void
+    {
+        $title = [
+            'title' => 'Short film', 'poster' => 'none', 'meta' => '12 plays · 1 viewer',
+            'metaLines' => ['12 plays', '1 viewer'], 'multi' => false, 'users' => 1,
+        ];
+        $long = array_replace($title, [
+            'title' => 'Long film', 'metaLines' => ['2h 10m', '1 viewer'], 'watchTimeEstimated' => true,
+        ]);
+        $xpath = $this->render(array_replace($this->emptyStats(), [
+            'hasTrending' => true, 'trending' => [$title], 'trendingByTime' => [$long],
+            'hasMostWatched' => true, 'mostWatched' => ['series' => [], 'movies' => [$title]],
+            'mostWatchedByTime' => ['series' => [], 'movies' => [$long]],
+        ]));
+        self::assertCount(2, $xpath->query('//*[@data-playback-metric]//button[@aria-pressed]'));
+        self::assertCount(2, $xpath->query('//div[@data-playback-view="time" and @hidden]//*[@data-deferred-poster]'));
+        self::assertCount(1, $xpath->query('//div[@data-playback-view="plays" and not(@hidden)]//*[@data-deferred-poster]'));
+        self::assertCount(2, $xpath->query('//div[@data-playback-view="time"]//*[contains(@class, "trending-meta")]/span[contains(., "2h 10m")]'));
+        self::assertCount(2, $xpath->query('//div[@data-playback-view="time"]//*[contains(., "Estimated watch time") and @class="visually-hidden"]'));
+        self::assertCount(4, $xpath->query('//*[@class="trending-meta"]/span[text()="1 viewer"]'));
+    }
+
     public function testCzechOverviewKeepsClientNameAndHistoryLink(): void
     {
         $client = [

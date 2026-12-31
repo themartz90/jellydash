@@ -77,6 +77,42 @@ final class ArtworkManagerTest extends TestCase
         }
     }
 
+    public function testStatusKeepsListTotalsSeparateFromSavedImagesOnEveryPage(): void
+    {
+        $database = Container::db();
+        $base = 'https://manager-pages-' . bin2hex(random_bytes(8)) . '.invalid';
+        $repository = new ArtworkRepository($database, ThemePlaybackExclusions::serverKey($base));
+        $repository->anchor('server-pages');
+        $manager = new ArtworkManager($database, new JellyfinClient($base, 'synthetic', true), $repository);
+        try {
+            for ($i = 1; $i <= 12; ++$i) {
+                $item = [
+                    'item_id' => 'review-' . $i, 'item_type' => 'Movie', 'title' => 'Title ' . $i,
+                    'series_name' => '', 'library' => 'Movies', 'poster_id' => null, 'observed_at' => 0,
+                    'evidence' => 'legacy', 'status' => 'review', 'next_attempt' => 0,
+                ];
+                $repository->remember($item);
+                if ($i < 12) {
+                    $repository->rememberWithPoster(array_replace($item, [
+                        'item_id' => 'item-' . $i, 'poster_id' => 'poster-' . $i, 'status' => 'resolved', 'evidence' => 'live',
+                    ]));
+                }
+            }
+            foreach ([1, 2] as $page) {
+                $status = $manager->status($page);
+                self::assertSame(11, $status['posterCount']);
+                self::assertSame(12, $status['groupCount']);
+                self::assertSame(0, $status['summary']['saved']);
+                self::assertCount($page === 1 ? 10 : 1, $status['posters']);
+                self::assertCount($page === 1 ? 10 : 2, $status['groups']);
+            }
+        } finally {
+            foreach (['artwork_images', 'artwork_posters', 'artwork_items', 'artwork_sources'] as $table) {
+                $database->getDibi()->delete($table)->where('source_key = %s', $repository->scope)->execute();
+            }
+        }
+    }
+
     public function testStatusGroupsCaseSensitivelyUnderOnlyFullGroupBy(): void
     {
         $database = Container::db();

@@ -56,27 +56,31 @@
     {% include '_poster_review_notice.twig' %}
     <div class="stats-page">
         {% include 'statistics/_collection_notice.twig' %}
-        <p class="stats-history-hint">
-            <svg viewBox="0 0 24 24" role="img" focusable="false" aria-hidden="true">
-                <path d="M3 12a9 9 0 1 0 3 -6.7l-3 2.7"></path>
-                <path d="M3 3v5h5"></path>
-                <path d="M12 7v5l3 2"></path>
-            </svg>
-            <span>{{ t('statistics.drilldown_help') }}</span>
-        </p>
+        <div class="stats-title-toolbar">
+            <p class="stats-history-hint">
+                <svg viewBox="0 0 24 24" role="img" focusable="false" aria-hidden="true">
+                    <path d="M3 12a9 9 0 1 0 3 -6.7l-3 2.7"></path>
+                    <path d="M3 3v5h5"></path>
+                    <path d="M12 7v5l3 2"></path>
+                </svg>
+                <span>{{ t('statistics.drilldown_help') }}</span>
+            </p>
+            {% if stats.hasTrending or stats.hasMostWatched %}
+                {% include '_playback_metric.twig' with { label: t('statistics.title_rankings') } only %}
+            {% endif %}
+        </div>
 
         {% if stats.hasTrending %}
             <section class="trending-section" aria-label="{{ t('statistics.trending_media') }}">
                 <header class="stats-section-header">
                     <h2>{{ t('statistics.trending') }}</h2>
-                    <span>{{ t('statistics.most_viewers') }}</span>
+                    <span data-playback-view="plays">{{ t('statistics.most_viewers') }}</span>
+                    <span data-playback-view="time" hidden>{{ t('statistics.most_viewers_time') }}</span>
                     <i></i>
                 </header>
-                <div class="trending-row">
-                    {% for item in stats.trending %}
-                        {% include "statistics/_title_card.twig" with { item: item, rank: loop.index } only %}
-                    {% endfor %}
-                </div>
+                {% include "statistics/_title_strip.twig" with {
+                    plays: stats.trending, time: stats.trendingByTime|default([]), defer_poster: false
+                } only %}
             </section>
         {% endif %}
 
@@ -94,7 +98,8 @@
                     </span>
                     <span class="most-watched-copy">
                         <strong>{{ t('statistics.most_watched') }}</strong>
-                        <small>{{ t('statistics.ranked_plays') }}</small>
+                        <small data-playback-view="plays">{{ t('statistics.ranked_plays') }}</small>
+                        <small data-playback-view="time" hidden>{{ t('statistics.ranked_time') }}</small>
                     </span>
                     <span class="most-watched-context" aria-hidden="true">
                         {% if stats.mostWatched.series is not empty %}<span>{{ t('statistics.tv_shows') }}</span>{% endif %}
@@ -105,22 +110,14 @@
                     </span>
                 </summary>
                 <div class="most-watched-content">
-                    {% if stats.mostWatched.series is not empty %}
-                        <span class="trending-strip-label">{{ t('statistics.tv_shows') }}</span>
-                        <div class="trending-row">
-                            {% for item in stats.mostWatched.series %}
-                                {% include "statistics/_title_card.twig" with { item: item, rank: loop.index, defer_poster: true } only %}
-                            {% endfor %}
-                        </div>
-                    {% endif %}
-                    {% if stats.mostWatched.movies is not empty %}
-                        <span class="trending-strip-label">{{ t('statistics.movies') }}</span>
-                        <div class="trending-row">
-                            {% for item in stats.mostWatched.movies %}
-                                {% include "statistics/_title_card.twig" with { item: item, rank: loop.index, defer_poster: true } only %}
-                            {% endfor %}
-                        </div>
-                    {% endif %}
+                    {% for type in ['series', 'movies'] %}
+                        {% if stats.mostWatched[type] is not empty %}
+                            <span class="trending-strip-label">{{ type == 'series' ? t('statistics.tv_shows') : t('statistics.movies') }}</span>
+                            {% include "statistics/_title_strip.twig" with {
+                                plays: stats.mostWatched[type], time: stats.mostWatchedByTime[type]|default([]), defer_poster: true
+                            } only %}
+                        {% endif %}
+                    {% endfor %}
                 </div>
             </details>
         {% endif %}
@@ -471,7 +468,7 @@
                     <p><strong data-device-known>0</strong><span>{{ t('statistics.registered_clients') }}</span></p>
                     <p><strong data-device-seen>0</strong><span data-device-range-copy>{{ t('statistics.seen_period') }}</span></p>
                     <p><strong data-device-active>0</strong><span>{{ t('statistics.active_now') }}</span></p>
-                    <small><i></i> {{ t('statistics.live_playback') }}</small>
+                    <small data-device-live hidden><i></i> {{ t('statistics.live_playback') }}</small>
                 </div>
                 <div class="stats-device-grid" data-device-list></div>
                 <p class="stats-device-note" data-device-note hidden>{{ t('statistics.recent_six') }}</p>
@@ -515,11 +512,13 @@
                 </article>
             {% endfor %}
         </section>
+        {% include 'statistics/_collection_footnote.twig' %}
     </div>
 {% endblock %}
 
 {% block page_scripts %}
     <script src="/assets/js/statistics-trend.js?v={{ asset_revision }}"></script>
+    <script src="/assets/js/playback-metric.js?v={{ asset_revision }}"></script>
     <script src="/assets/js/statistics-most-watched.js?v={{ asset_revision }}"></script>
     <script src="/assets/js/statistics-devices.js?v={{ asset_revision }}"></script>
 {% endblock %}

@@ -103,7 +103,23 @@
         return formattedDate(timestamp, { year: 'numeric', month: '2-digit', day: '2-digit' }, 'en-CA');
     }
 
-    function readableType(value) { return String(value || t('other_event', 'Other event')).replace(/([a-z])([A-Z])/g, '$1 $2').replace(/[_:.-]+/g, ' '); }
+    const eventTypes = new Map([
+        ['SessionStarted', 'session_started'],
+        ['SessionEnded', 'session_ended'],
+        ['VideoPlaybackStarted', 'video_started'],
+        ['VideoPlaybackStopped', 'video_stopped'],
+        ['AudioPlaybackStarted', 'audio_started'],
+        ['AudioPlaybackStopped', 'audio_stopped'],
+        ['TaskCompleted', 'task_completed'],
+        ['PluginUpdated', 'plugin_updated'],
+    ]);
+
+    function readableType(value) {
+        if (!value) return t('other_event', 'Other event');
+        const fallback = String(value).replace(/([a-z])([A-Z])/g, '$1 $2').replace(/[_:.-]+/g, ' ');
+        const key = eventTypes.get(value);
+        return key ? t(key, fallback) : fallback;
+    }
     function duration(seconds) {
         if (!Number.isFinite(seconds)) return '';
         if (seconds < 60) return t('duration_s', `${seconds}s`, { seconds });

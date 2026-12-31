@@ -805,5 +805,53 @@
         "text": "Das Starten geplanter Aufgaben ist in den Einstellungen deaktiviert.",
         "status": "draft",
         "source": "sha256:2dfcdbb0d3c0b50da5685793e0fd3f9e8c2109adfc6fe42df375c4d3258c5735"
+    },
+    {
+        "key": "server_activity.session_started",
+        "status": "draft",
+        "text": "Sitzung gestartet",
+        "source": "sha256:65a2a7245368ba439abd91cd40ed54ac264eb28b8953c4346b318530f6ff482d"
+    },
+    {
+        "key": "server_activity.session_ended",
+        "status": "draft",
+        "text": "Sitzung beendet",
+        "source": "sha256:f59ceeebcf35e542187fdb3692c65204aa0604720d00cf76c852738c7f3ba09d"
+    },
+    {
+        "key": "server_activity.video_started",
+        "status": "draft",
+        "text": "Wiedergabe gestartet",
+        "source": "sha256:b7b9206ad96ce86e6808064d8310384c748ba26e13f5fa1f4ed617ef9c824248"
+    },
+    {
+        "key": "server_activity.video_stopped",
+        "status": "draft",
+        "text": "Wiedergabe beendet",
+        "source": "sha256:e9c3e78be6036ca07c3968c6303dc52518d81cda5276b03b4e22fe15fa77f8ce"
+    },
+    {
+        "key": "server_activity.audio_started",
+        "status": "draft",
+        "text": "Audiowiedergabe gestartet",
+        "source": "sha256:d0f82368ca6e6d3800e0246b3c2b272210a27736dac6f13b791409d237f13145"
+    },
+    {
+        "key": "server_activity.audio_stopped",
+        "status": "draft",
+        "text": "Audiowiedergabe beendet",
+        "source": "sha256:524b3ee2c23524a644a63ee02d2b924ed64d945cd68151249569d396c1df3dec"
+    },
+    {
+        "key": "server_activity.task_completed",
+        "status": "draft",
+        "text": "Aufgabe abgeschlossen",
+        "source": "sha256:b871e8aebdf5065a33f2b3824df76e747c4588a4a97f347bbaf1a83b4c26727d"
+    },
+    {
+        "key": "server_activity.plugin_updated",
+        "status": "draft",
+        "text": "Plugin aktualisiert",
+        "source": "sha256:0cf22f143b061ffa787783ef1f53b2bb7146ba1396532c0073e785963f0aa6f4"
     }
 ]

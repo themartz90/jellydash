@@ -38,11 +38,13 @@ class FakeNode {
     }
 }
 
-async function testStatisticsDevicesLinks() {
+async function testStatisticsDevicesLinks(activeCount) {
     const list = new FakeNode('div');
     const known = new FakeNode('strong');
     const seen = new FakeNode('strong');
     const active = new FakeNode('strong');
+    const live = new FakeNode('small');
+    live.hidden = true;
     const rangeCopy = new FakeNode('span');
     const note = new FakeNode('p');
     const manage = new FakeNode('a');
@@ -54,6 +56,7 @@ async function testStatisticsDevicesLinks() {
         '[data-device-known]': known,
         '[data-device-seen]': seen,
         '[data-device-active]': active,
+        '[data-device-live]': live,
         '[data-device-range-copy]': rangeCopy,
         '[data-device-note]': note,
         '[data-device-manage]': manage,
@@ -79,7 +82,7 @@ async function testStatisticsDevicesLinks() {
             json: async () => ({
                 known: 4,
                 seen: 4,
-                active: 1,
+                active: activeCount,
                 rangeLabel: 'seen in the last 7 days',
                 hasMore: false,
                 items: [
@@ -133,6 +136,8 @@ async function testStatisticsDevicesLinks() {
     await new Promise((resolve) => setImmediate(resolve));
     assert.equal(requestedUrl, '/api/client-activity.php?range=week&server=0123456789abcdef0123456789abcdef');
     assert.equal(section.hidden, false);
+    assert.equal(active.textContent, String(activeCount));
+    assert.equal(live.hidden, activeCount === 0);
     assert.equal(list.children.length, 4);
 
     assert.equal(list.children[0].tagName, 'A');
@@ -153,4 +158,4 @@ async function testStatisticsDevicesLinks() {
     console.log('Statistics device drilldown frontend tests passed.');
 }
 
-testStatisticsDevicesLinks();
+Promise.all([testStatisticsDevicesLinks(0), testStatisticsDevicesLinks(1)]);

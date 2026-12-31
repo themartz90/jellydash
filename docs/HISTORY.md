@@ -11,8 +11,8 @@ History tracks both viewing time and furthest playback position.
 - **Progress bar** shows the furthest playback position Jellydash observed as a
   percentage of the runtime.
 - **Completion check** appears once playback reaches the configured completion
-  threshold (90% by default, editable under **Settings > Tracking > Short
-  plays**). If a user resumes near the end of an item, a short viewing can reach
+  threshold (90% by default, editable under **Settings > Tracking & Exclusions >
+  Playback tracking**). If a user resumes near the end of an item, a short viewing can reach
   100% and show the check without claiming the full runtime was watched in that
   session.
 - **Estimated time** only appears on older entries saved before measured
@@ -43,7 +43,30 @@ can seek backwards, so the last position can be earlier than the furthest
 point on the progress bar. Older plays may have no first position. A missing
 sample stays blank. Live TV has no playback timeline.
 
+## Library totals
+
+The totals on **Libraries** include every visible play in History for the
+selected server. Each bar shows a library's share of those plays. Switch to
+**Watch time** to see how much of the total viewing time it accounts for.
+The ≈ sign means the calculation includes estimated time.
+
+Jellydash matches the library name saved with each play to the current
+libraries on that server. **Unmatched plays** lists names that have no
+match or more than one match, along with plays that have no library name.
+For example, if you split Anime into two libraries, the old plays stay
+under Anime. Use **View History** beside a name to check those plays.
+
+Until Jellyfin confirms a library, History can show a name based on the
+media type, such as Movies or TV Shows. If you have a library with that
+name, the card includes those plays and marks the name as unconfirmed.
+
 ## Statistics and recaps
+
+**Most Watched** ranks shows and movies separately across all recorded
+history. Choose **Plays** or **Watch time** to change the order. **Trending**
+counts distinct viewers in the selected period and uses your choice to
+break ties. The switch starts on **Plays**. Your browser remembers the
+same choice for Statistics and Libraries.
 
 Use **Previous period** and **Next period** in Statistics to step through
 7 days, 30 days or 12 calendar months. For a transcoding reason, open the

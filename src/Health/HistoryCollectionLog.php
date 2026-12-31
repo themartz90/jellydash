@@ -118,15 +118,51 @@ final class HistoryCollectionLog
         return array_reverse($view->entries);
     }
 
-    /** Half-open report boundaries, with no guesses about future activity. */
     public function overlaps(int $from, int $until, int $now, int $interval, bool $monitoring = true): bool
     {
-        foreach ($this->entries($now, $interval, $monitoring) as $entry) {
-            if ($entry['start'] < $until && ($entry['end'] ?? ($now + 1)) > $from) {
-                return true;
+        return $this->coverage($from, $until, $now, $interval, $monitoring, 0)->interrupted;
+    }
+
+    /** A change of cause can split an uninterrupted gap into several journal entries. */
+    public function coverage(
+        int $from,
+        int $until,
+        int $now,
+        int $interval,
+        bool $monitoring,
+        int $minimumMinutes,
+    ): HistoryCoverage {
+        $gaps = [];
+        foreach (array_reverse($this->entries($now, $interval, $monitoring)) as $entry) {
+            $last = array_key_last($gaps);
+            if ($last !== null && $gaps[$last]['end'] === $entry['start']) {
+                $gaps[$last]['end'] = $entry['end'];
+            } else {
+                $gaps[] = $entry;
             }
         }
-        return false;
+
+        $interrupted = false;
+        $ongoing = false;
+        $completed = [];
+        foreach ($gaps as $gap) {
+            $start = $gap['start'];
+            $end = $gap['end'];
+            // Test overlap with the report, but measure the whole gap even across midnight.
+            if ($start >= $until || ($end ?? ($now + 1)) <= $from) {
+                continue;
+            }
+            $interrupted = true;
+            if (($end ?? $now) - $start < $minimumMinutes * 60) {
+                continue;
+            }
+            if ($end === null) {
+                $ongoing = true;
+            } else {
+                $completed[] = substr(hash('sha256', $this->scope . ':' . $start . ':' . $end), 0, 24);
+            }
+        }
+        return new HistoryCoverage($interrupted, $ongoing, $completed, $this->scope);
     }
 
     private function markSilence(int $now, int $interval): void

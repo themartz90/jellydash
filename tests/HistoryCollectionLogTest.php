@@ -2,7 +2,9 @@
 
 declare(strict_types=1);
 
+use Mk\Framework\AppSettings;
 use Mk\Framework\Health\HistoryCollectionLog;
+use Mk\Framework\Health\HistoryCoverage;
 use Mk\Framework\Jellyfin\JellyfinConnection;
 use PHPUnit\Framework\TestCase;
 
@@ -11,6 +13,75 @@ final class HistoryCollectionLogTest extends TestCase
     private function server(string $scope = 'library-a', string $id = JellyfinConnection::PRIMARY_ID): JellyfinConnection
     {
         return new JellyfinConnection('database', 'https://example.invalid', 'test', true, 1, $scope, id: $id);
+    }
+
+    public function testReportsOnlyWarnForOneContinuousGapAtOrAboveTheThreshold(): void
+    {
+        foreach ([59, 120, 299, 300, 301] as $duration) {
+            $log = HistoryCollectionLog::restore($this->server(), null);
+            for ($offset = 0; $offset < $duration; $offset += 30) {
+                $log->record(1000 + $offset, 'unavailable', 30, 600);
+            }
+            $log->record(1000 + $duration, null, 30, 600);
+            $coverage = $log->coverage(900, 2000, 1000 + $duration, 30, true, 5);
+            self::assertTrue($coverage->interrupted, 'Even a short gap affects the exported report.');
+            self::assertFalse($coverage->ongoing);
+            self::assertCount($duration >= 300 ? 1 : 0, $coverage->completed);
+            self::assertCount(1, $log->coverage(900, 2000, 1000 + $duration, 30, true, 0)->completed);
+            self::assertFalse($log->coverage(1000 + $duration, 2000, 1000 + $duration, 30, true, 0)->interrupted);
+        }
+    }
+
+    public function testReportJoinsCauseChangesButKeepsSeparateRestartsAndServersDistinct(): void
+    {
+        $log = HistoryCollectionLog::restore($this->server(), null);
+        $log->record(1000, 'unavailable', 60, 300);
+        $log->record(1150, 'busy', 60, 300);
+        $log->record(1300, null, 60, 300);
+        $log->record(1360, 'failed', 60, 300);
+        $log->record(1520, null, 60, 300);
+        $log->record(1580, 'failed', 60, 300);
+        $log->record(1740, null, 60, 300);
+
+        $report = $log->coverage(900, 2000, 1740, 60, true, 5);
+        self::assertCount(1, $report->completed);
+        self::assertSame($report->completed, $log->coverage(1299, 1300, 1740, 60, true, 5)->completed);
+        self::assertSame([], $log->coverage(1300, 2000, 1740, 60, true, 5)->completed);
+        self::assertCount(3, array_unique($log->coverage(900, 2000, 1740, 60, true, 0)->completed));
+        self::assertCount(4, $log->entries(1740, 60), 'The original journal still contains all four entries.');
+        self::assertNotSame($report->dismissalScope(null), HistoryCollectionLog::restore($this->server('other'), null)
+            ->coverage(900, 2000, 1740, 60, true, 5)->dismissalScope(null));
+        self::assertNotSame($report->dismissalScope(['id' => 1]), $report->dismissalScope(['id' => 2]));
+    }
+
+    public function testNoticeThresholdIsIndependentOfAvailabilityAlerts(): void
+    {
+        $previous = AppSettings::get('collection_notice_minutes');
+        try {
+            AppSettings::set('collection_notice_minutes', null);
+            self::assertSame(5, HistoryCoverage::noticeMinutes());
+            AppSettings::set('collection_notice_minutes', '0');
+            self::assertSame(0, HistoryCoverage::noticeMinutes());
+            AppSettings::set('collection_notice_minutes', '15');
+            self::assertSame(15, HistoryCoverage::noticeMinutes());
+            foreach ([null, '01', '-1', '3', '2.5', ['1']] as $invalid) {
+                self::assertNull(HistoryCoverage::parseMinutes($invalid));
+            }
+        } finally {
+            AppSettings::set('collection_notice_minutes', $previous);
+        }
+    }
+
+    public function testAnOngoingGapCannotBeDismissedAndDoesNotExtendBeyondNow(): void
+    {
+        $log = HistoryCollectionLog::restore($this->server(), null);
+        $log->record(1000, null, 30, 600);
+        self::assertFalse($log->coverage(900, 2000, 1329, 30, true, 5)->ongoing);
+        $report = $log->coverage(900, 2000, 1330, 30, true, 5);
+        self::assertTrue($report->ongoing);
+        self::assertSame([], $report->completed);
+        self::assertFalse($log->coverage(1331, 2000, 1330, 30, true, 5)->interrupted);
+        self::assertFalse($log->coverage(900, 2000, 1330, 30, false, 5)->interrupted);
     }
 
     public function testTheFirstCheckMakesNoClaimsAboutThePastAndBriefFailuresDoNotAlert(): void

@@ -705,11 +705,6 @@
     "text": "No current downloads are available to display with the selected filters."
   },
   {
-    "key": "downloads.no_current_downloads_are_available_to_display_772",
-    "params": {},
-    "text": "No current downloads are available to display."
-  },
-  {
     "key": "downloads.the_latest_download_update_could_not_be",
     "params": {},
     "text": "The latest download update could not be loaded."

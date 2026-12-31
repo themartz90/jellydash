@@ -1,0 +1,8 @@
+{% if history_coverage.interrupted|default(false) and not history_coverage.ongoing and not history_coverage.completed %}
+    <p class="collection-footnote">
+        {{ t('statistics.collection_incomplete') }}
+        {% if layout.can_manage_global|default(false) %}
+            <a href="/settings?section=system#history-interruptions">{{ t('settings.system_status') }}</a>
+        {% endif %}
+    </p>
+{% endif %}

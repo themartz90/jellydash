@@ -1388,6 +1388,29 @@ final class PlayHistoryRepositoryTest extends TestCase
         }
     }
 
+    public function testMovedItemKeepsTheExactLibraryOfEachPlay(): void
+    {
+        $this->insertPlay(['library' => 'Anime', 'watch_duration_sec' => 90]);
+        $latestId = $this->insertPlay(['library' => 'Anime', 'watch_duration_sec' => 70, 'item_name' => 'Later', 'library_resolved_at' => '2099-06-19 12:00:00']);
+        $this->insertPlay(['library' => 'ANIME', 'watch_duration_sec' => 10]);
+        $this->insertPlay(['library' => 'Films', 'watched_sec' => 600, 'watch_duration_sec' => null]);
+
+        $byName = [];
+        foreach ($this->repository->itemPlaySummaries() as $row) {
+            if ($row['item_id'] === 'phpunit-item') {
+                if ($row['library'] === 'Anime') {
+                    self::assertSame($latestId, (int) $row['id']);
+                    self::assertSame(1, (int) $row['unresolved_plays']);
+                }
+                $byName[$row['library']] = [(int) $row['plays'], (int) $row['watch_sec'], (int) $row['estimated_plays'], $row['item_name']];
+            }
+        }
+        self::assertCount(3, $byName);
+        self::assertSame([2, 160, 0, 'Later'], $byName['Anime']);
+        self::assertSame([1, 10, 0, 'Arrival'], $byName['ANIME']);
+        self::assertSame([1, 600, 1, 'Arrival'], $byName['Films']);
+    }
+
     public function testItemPlaySummariesGroupsPlaysByItemAndKeepsLatest(): void
     {
         $parser = new PlaybackReportingParser();

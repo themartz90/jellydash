@@ -1385,6 +1385,7 @@
     margin-top: 16px;
 }
 
+.collection-notice-field select,
 .notify-delays select {
     min-height: 40px;
     padding: 8px 10px;
@@ -1397,6 +1398,7 @@
     background-color: rgba(255, 255, 255, .04);
 }
 
+.collection-notice-field select:focus-visible,
 .notify-delays select:focus-visible,
 .notify-destinations input:focus-visible {
     outline: 2px solid var(--color-purple-soft);
@@ -1648,6 +1650,10 @@
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
     gap: 12px;
+}
+
+.account-form-grid .settings-field {
+    margin-top: 0;
 }
 
 .account-form-grid select {

@@ -1242,5 +1242,17 @@
         "status": "draft",
         "text": "Remoto",
         "source": "sha256:8e122b129ab2f4b2aa3ed9dd6f500ff633e48ca7e3de64c10f77aefc44686746"
+    },
+    {
+        "key": "playback.unit_mbps",
+        "status": "draft",
+        "text": "Mbit/s",
+        "source": "sha256:717c592e24b65a8d3780806251d7d8e8a5f126713ea82de8f5728c727a793b9b"
+    },
+    {
+        "key": "playback.unit_kbps",
+        "status": "draft",
+        "text": "kbit/s",
+        "source": "sha256:82c6c22479fad8527d6ec3904bf6e7d0c16c1eed28d69138ffac754c88ebb2e2"
     }
 ]

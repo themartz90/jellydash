@@ -254,6 +254,17 @@
                                 <input type="number" name="completion_threshold_pct" min="50" max="100" step="1" required value="{{ completion_threshold_pct }}" aria-describedby="completion-threshold-help">
                                 <small id="completion-threshold-help">{{ t('settings.completion_threshold_help') }}</small>
                             </label>
+                            <label class="settings-field collection-notice-field">
+                                <span>{{ t('settings.collection_notice_minimum') }}</span>
+                                <select name="collection_notice_minutes" aria-describedby="collection-notice-help">
+                                    {% for minutes in collection_notice_options %}
+                                        <option value="{{ minutes }}"{{ minutes == collection_notice_minutes ? ' selected' : '' }}>
+                                            {{- minutes == 0 ? t('settings.collection_notice_all') : t('settings.notify_minutes', {count: minutes}) -}}
+                                        </option>
+                                    {% endfor %}
+                                </select>
+                                <small id="collection-notice-help">{{ t('settings.collection_notice_help') }}</small>
+                            </label>
                             <div class="settings-card-actions">
                                 <button type="submit" class="settings-save-btn">{{ t('settings.save') }}</button>
                             </div>

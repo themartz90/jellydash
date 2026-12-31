@@ -18,5 +18,9 @@
         {% endif %}
     </div>
     <strong class="trending-title">{{ item.title }}</strong>
-    <span class="trending-meta">{{ item.meta }}</span>
+    <span class="trending-meta">
+        {% for line in item.metaLines|default([item.meta]) %}
+            <span>{% if loop.first and by_time|default(false) and item.watchTimeEstimated|default(false) %}<span aria-hidden="true">≈ </span><span class="visually-hidden">{{ t('history.estimated_watch_time') }} </span>{% endif %}{{ line }}</span>
+        {% endfor %}
+    </span>
 {% if item.href is defined %}</a>{% else %}</article>{% endif %}

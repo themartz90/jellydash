@@ -15,7 +15,8 @@ final class StatisticsMostWatchedFrontendTest extends TestCase
         $this->assertStringContainsString('<summary class="most-watched-summary">', $template);
         $this->assertStringNotContainsString('data-most-watched open', $template);
         $this->assertStringContainsString("<strong>{{ t('statistics.most_watched') }}</strong>", $template);
-        $this->assertStringContainsString("<small>{{ t('statistics.ranked_plays') }}</small>", $template);
+        $this->assertStringContainsString("{{ t('statistics.ranked_plays') }}", $template);
+        $this->assertStringContainsString("{{ t('statistics.ranked_time') }}", $template);
         $this->assertStringContainsString("<span>{{ t('statistics.tv_shows') }}</span>", $template);
         $this->assertStringContainsString("<span>{{ t('statistics.movies') }}</span>", $template);
     }
@@ -29,11 +30,12 @@ final class StatisticsMostWatchedFrontendTest extends TestCase
         $this->assertIsString($template);
         $this->assertIsString($card);
         $this->assertIsString($script);
-        $this->assertSame(2, substr_count($template, 'defer_poster: true'));
+        $this->assertStringContainsString('defer_poster: true', $template);
         $this->assertStringContainsString('data-deferred-poster="{{ item.poster }}"', $card);
         $this->assertStringContainsString('style="background-image: {{ item.poster }}"', $card);
         $this->assertStringContainsString("disclosure.addEventListener('toggle', loadPosters)", $script);
-        $this->assertStringContainsString('if (postersLoaded || !disclosure.open)', $script);
+        $this->assertStringContainsString("poster.closest('[data-most-watched]') && !disclosure?.open", $script);
+        $this->assertStringContainsString('[data-playback-view]:not([hidden]) [data-deferred-poster]', $script);
         $this->assertStringContainsString('poster.style.backgroundImage = background', $script);
         $this->assertStringContainsString("poster.removeAttribute('data-deferred-poster')", $script);
     }

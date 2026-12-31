@@ -113,33 +113,37 @@
             {% if seerr_management is not null %}
                 <input type="hidden" name="seerr_management_mode" value="{{ seerr_auth_enabled ? 'authenticated' : 'open' }}">
             {% endif %}
-            <label class="settings-check settings-check-toggle">
-                <input type="checkbox" name="seerr_management_enabled" value="1" aria-describedby="seerr-management-help"
-                    {{ seerr_management ? 'checked' : '' }} {{ seerr_management is null ? 'disabled' : '' }}>
-                <span>{{ seerr_auth_enabled ? t('settings.seerr_manage_auth') : t('settings.seerr_manage_open') }}</span>
-            </label>
-            <p class="settings-note" id="seerr-management-help">
-                {% if seerr_management is null %}
-                    {{ t('settings.seerr_load_unavailable') }}
-                {% elseif seerr_auth_enabled %}
-                    {{ t('settings.seerr_view_only') }}
-                {% else %}
-                    {{ t('settings.seerr_open_help') }}
-                {% endif %}
-            </p>
+            <div class="settings-toggle-option">
+                <label class="settings-check settings-check-toggle">
+                    <input type="checkbox" name="seerr_management_enabled" value="1" aria-describedby="seerr-management-help"
+                        {{ seerr_management ? 'checked' : '' }} {{ seerr_management is null ? 'disabled' : '' }}>
+                    <span>{{ seerr_auth_enabled ? t('settings.seerr_manage_auth') : t('settings.seerr_manage_open') }}</span>
+                </label>
+                <p class="settings-note" id="seerr-management-help">
+                    {% if seerr_management is null %}
+                        {{ t('settings.seerr_load_unavailable') }}
+                    {% elseif seerr_auth_enabled %}
+                        {{ t('settings.seerr_view_only') }}
+                    {% else %}
+                        {{ t('settings.seerr_open_help') }}
+                    {% endif %}
+                </p>
+            </div>
             {% if seerr_management is not null and seerr_file_removal is not null %}
                 <input type="hidden" name="seerr_file_removal_present" value="1">
             {% endif %}
-            <label class="settings-check settings-check-toggle">
-                <input type="checkbox" name="seerr_file_removal_enabled" value="1" aria-describedby="seerr-file-removal-help"
-                    {{ seerr_file_removal ? 'checked' : '' }} {{ seerr_management is null or seerr_file_removal is null ? 'disabled' : '' }}>
-                <span>{{ t('settings.seerr_files') }}</span>
-            </label>
-            <p class="settings-note" id="seerr-file-removal-help">
-                {% if seerr_auth_enabled %}{{ t('settings.seerr_files_auth') }}
-                {% else %}{{ t('settings.seerr_files_open') }}{% endif %}
-                {{ t('settings.seerr_files_scope') }}
-            </p>
+            <div class="settings-toggle-option">
+                <label class="settings-check settings-check-toggle">
+                    <input type="checkbox" name="seerr_file_removal_enabled" value="1" aria-describedby="seerr-file-removal-help"
+                        {{ seerr_file_removal ? 'checked' : '' }} {{ seerr_management is null or seerr_file_removal is null ? 'disabled' : '' }}>
+                    <span>{{ t('settings.seerr_files') }}</span>
+                </label>
+                <p class="settings-note" id="seerr-file-removal-help">
+                    {% if seerr_auth_enabled %}{{ t('settings.seerr_files_auth') }}
+                    {% else %}{{ t('settings.seerr_files_open') }}{% endif %}
+                    {{ t('settings.seerr_files_scope') }}
+                </p>
+            </div>
             <div class="settings-card-actions">
                 <button type="submit" class="settings-save-btn">{{ t('settings.save') }}</button>
             </div>

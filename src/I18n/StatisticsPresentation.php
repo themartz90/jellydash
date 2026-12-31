@@ -134,11 +134,13 @@ final class StatisticsPresentation
             }
             unset($client);
         }
-        $stats['trending'] = array_map($this->title(...), $stats['trending']);
-        foreach ($stats['mostWatched'] as &$cards) {
-            $cards = array_map($this->title(...), $cards);
+        foreach (['' => false, 'ByTime' => true] as $suffix => $byTime) {
+            $present = fn (array $item): array => $this->title($item, $byTime);
+            $stats['trending' . $suffix] = array_map($present, $stats['trending' . $suffix] ?? []);
+            foreach ($stats['mostWatched' . $suffix] ?? [] as $type => $cards) {
+                $stats['mostWatched' . $suffix][$type] = array_map($present, $cards);
+            }
         }
-        unset($cards);
 
         if (is_array($stats['activityHeatmap'] ?? null)) {
             $stats['activityHeatmap'] = $this->heatmap($stats['activityHeatmap']);
@@ -295,10 +297,12 @@ final class StatisticsPresentation
         if (!empty($item['missingTitle'])) {
             $item['title'] = $this->translator->text('playback.unknown_title');
         }
-        $item['meta'] = $this->text('viewer_title_meta', [
+        $parts = [
             'plays' => $this->translator->text('history.play_count', ['count' => (int) ($item['plays'] ?? 0)]),
             'duration' => $this->translator->duration((int) ($item['watchedSeconds'] ?? 0)),
-        ]);
+        ];
+        $item['meta'] = $this->text('viewer_title_meta', $parts);
+        $item['metaLines'] = array_values($parts);
 
         return $item;
     }
@@ -386,16 +390,16 @@ final class StatisticsPresentation
     }
 
     /** @param array<string, mixed> $item @return array<string, mixed> */
-    private function title(array $item): array
+    private function title(array $item, bool $byTime): array
     {
         $item['poster'] = LocalizedImageUrl::pinBackground($item['poster'], $this->translator->locale);
         if ($item['missingTitle']) {
             $item['title'] = $this->translator->text('playback.unknown_title');
         }
-        $item['meta'] = $this->text('rank_counts', [
-            'plays' => $this->translator->text('history.play_count', ['count' => $item['plays']]),
-            'viewers' => $this->text('viewer_count', ['count' => $item['users']]),
-        ]);
+        $plays = $this->translator->text('history.play_count', ['count' => $item['plays']]);
+        $viewers = $this->text('viewer_count', ['count' => $item['users']]);
+        $item['meta'] = $this->text('rank_counts', ['plays' => $plays, 'viewers' => $viewers]);
+        $item['metaLines'] = [$byTime ? $this->translator->duration($item['watchedSeconds']) : $plays, $viewers];
 
         return $item;
     }

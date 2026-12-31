@@ -83,11 +83,11 @@ The viewing activity is fictional. Movie and TV artwork comes from [TMDB](https:
 
 - **Saved posters.** Keep Jellyfin's selected posters, including custom artwork, with recorded History after media is deleted. Online recovery fills missing posters using verified TMDB IDs, with manager review for uncertain matches. It can also help older entries whose images were already lost. See [Saved posters](docs/ARTWORK.md).
 
-- **Statistics.** Step through previous periods and open a chart in History to see the plays behind it. The Transcoding insights section separates video conversions, audio-only conversions and remuxes. You can see which client came up most often for each reason. There is a Trending strip for what is hot right now, and all-time Most Watched charts for both shows and movies.
+- **Statistics.** Step through previous periods and open a chart in History to see the plays behind it. Rank your most watched shows and movies by plays or watch time. Trending shows what reached the most viewers in the selected period. The Transcoding insights section separates video conversions, audio-only conversions and remuxes. You can see which client came up most often for each reason.
 
 - **Monthly recap and Year in Review.** Open Statistics to look back at a completed month or any year in History, for the whole server or one viewer. Pick a day on the yearly calendar to open those plays in History. You can hide names, profile pictures and titles before saving a recap image.
 
-- **Libraries.** An overview of all your libraries with item counts and type breakdowns. New libraries are picked up automatically.
+- **Libraries.** See item counts and each library's share of plays or watch time. Jellydash picks up new libraries automatically. If you rename or split a library, plays under the old name still count towards the totals. You can find them under [Unmatched plays](docs/HISTORY.md#library-totals).
 
 - **Server Activity.** A dedicated page for Jellyfin maintenance tasks, recent task results and activity events, with date, type, severity and user/system filters. With Jellydash login enabled, it is available to owners and admins. See [Server Activity](docs/SERVER_ACTIVITY.md) for access and activity log limits.
 
@@ -443,7 +443,7 @@ Confirmed background theme songs and videos are excluded automatically. The hist
 To silence music alerts without hiding music activity, select the library under **Settings > Tracking & Exclusions** (Notifications). Library names match exactly, ignoring letter case. If Jellydash cannot identify a new play's library, it waits for that information before sending an alert. An unresolved play expires without an alert after 10 minutes.
 For manually entered names or `PUSH_IGNORE_LIBRARIES`, put a library name containing a comma in double quotes.
 
-Under **Settings > Tracking & Exclusions > Short plays**, set **Minimum viewing time** to hide brief playback checks from History, Statistics, Trending, Most Watched, library activity and CSV exports across all connected servers. The value is in seconds; 0 keeps every play visible. Try 60 or 120 seconds for encoding or HDR checks. The filter applies to all media, including music.
+Under **Settings > Tracking & Exclusions > Playback tracking**, set **Minimum viewing time** to hide brief playback checks from History, Statistics, Trending, Most Watched, library activity and CSV exports across all connected servers. The value is in seconds. Set it to 0 to keep every play visible. Try 60 or 120 seconds for encoding or HDR checks. The filter applies to all media, including music.
 
 Plays stay in the database, so lowering the value makes them visible again. The cutoff uses sampled viewing time rather than playback position; paused time and skipped portions do not count as time watched. Older plays without measured viewing time remain visible. Live sessions and playback-start notifications are unchanged. Set the value to 0 before exporting if you want to include short plays in a backup.
 

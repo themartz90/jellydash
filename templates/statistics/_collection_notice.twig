@@ -1,8 +1,16 @@
-{% if history_interrupted|default(false) %}
-    <aside class="collection-notice" role="note">
+{% if history_coverage.ongoing|default(false) or history_coverage.completed|default([]) %}
+    {% set dismissible = not history_coverage.ongoing %}
+    <aside class="collection-notice" role="note"{% if dismissible %}
+        data-collection-notice="{{ history_coverage.dismissalScope(layout.user|default(null)) }}"
+        data-interruptions="{{ history_coverage.completed|join(' ') }}" tabindex="-1"{% endif %}>
         <span>{{ t('statistics.collection_interrupted') }}</span>
+        {% if dismissible %}<span class="collection-note-short">{{ t('statistics.collection_incomplete') }}</span>{% endif %}
         {% if layout.can_manage_global|default(false) %}
-            <a href="/settings?section=system#history-interruptions">{{ t('settings.collection_title') }}</a>
+            <a href="/settings?section=system#history-interruptions">{{ t('settings.system_status') }}</a>
+        {% endif %}
+        {% if dismissible %}
+            <button type="button" data-collection-dismiss hidden>{{ t('statistics.collection_dismiss') }}</button>
         {% endif %}
     </aside>
+    {% if dismissible %}<script src="/assets/js/collection-notice.js?v={{ asset_revision }}"></script>{% endif %}
 {% endif %}

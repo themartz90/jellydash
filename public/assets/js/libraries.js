@@ -179,31 +179,75 @@
     }
 
     function historyUrl(libraryName) {
-        const name = String(libraryName ?? '').trim();
-        if (!name) return '';
+        const name = String(libraryName ?? '');
+        if (!name || name !== name.trim()) return '';
         const base = String(root.dataset.historyUrl || '/history').trim() || '/history';
         const separator = base.includes('?') ? '&' : '?';
         return base + separator + 'library=' + encodeURIComponent(name) + '&range=all';
     }
 
-    function renderLibrary(library, generatedAt, totalServerPlays = 0) {
+    function historyLink(name) {
+        const url = historyUrl(name);
+        if (!url) return '';
+        return `<a class="library-history-link" href="${escapeAttr(url)}" aria-label="${escapeAttr(t('view_history_for', 'View History for ' + name, { library: name }))}">
+            <span>${escapeHtml(t('view_history', 'View History'))}</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6l-6 6"></path></svg>
+        </a>`;
+    }
+
+    function renderOtherLibraries(groups) {
+        const section = document.querySelector('[data-other-libraries]');
+        if (!section || !Array.isArray(groups) || !groups.length) return;
+        section.querySelector('ul').innerHTML = groups.map(group => {
+            const count = group.totalPlaysRaw;
+            const name = group.name?.trim() ? group.name : translate('artwork.unknown_library', 'Unknown library');
+            const plays = translate('history.play_count', number(count) + (count === 1 ? ' play' : ' plays'), { count });
+            const label = group.playbackEstimated
+                ? translate('history.estimated_watch_time', 'Estimated watch time')
+                : translate('history.watch_time', 'Watch time');
+            const seconds = group.playbackRaw;
+            const time = duration(seconds, seconds > 0 && seconds < 60 ? '<1m' : Math.floor(seconds / 60) + 'm');
+            return `<li>
+                <div>
+                    <strong>${escapeHtml(name)}</strong>
+                    <span>${escapeHtml(plays)} · ${escapeHtml(label)} ${escapeHtml(time)}</span>
+                </div>
+                ${historyLink(group.name)}
+            </li>`;
+        }).join('');
+        section.hidden = false;
+    }
+
+    function renderShare(value, total, byTime, estimated) {
+        if (!Number.isFinite(value) || total <= 0) return '';
+        const percent = Math.min(100, 100 * value / total);
+        const tiny = percent > 0 && percent < 1;
+        const rounded = tiny ? 1 : Math.round(percent);
+        const formatted = (tiny ? '<' : '') + (i18n?.percent?.(rounded) ?? rounded + '%');
+        const label = byTime
+            ? t('share_of_time', formatted + ' of server watch time', { percent: formatted })
+            : t('share_of_plays', formatted + ' of server plays', { percent: formatted });
+        const estimate = byTime && estimated
+            ? `<span aria-hidden="true">≈ </span><span class="visually-hidden">${escapeHtml(translate('history.estimated_watch_time', 'Estimated watch time'))} </span>`
+            : '';
+        return `<div class="library-share-insight">
+            <div class="library-share-head">${estimate}${escapeHtml(label)}</div>
+            <span class="library-share-track" aria-hidden="true"><i style="width: ${percent}%"></i></span>
+        </div>`;
+    }
+
+    function renderLibrary(library, generatedAt, totals, byTime) {
         const breakdown = Array.isArray(library.breakdown) ? library.breakdown : [];
         const unavailable = library.available === false;
         const playbackUnavailable = library.playbackAvailable === false;
         const playsCount = rawCount(library.totalPlaysRaw, library.totalPlays) ?? 0;
         const idle = playsCount === 0;
-        const sharePct = (!playbackUnavailable && totalServerPlays > 0 && playsCount > 0)
-            ? Math.max(1, Math.round((playsCount / totalServerPlays) * 100))
-            : 0;
-        const displayName = String(library.originalName ?? library.name ?? '').trim();
-        const drilldownUrl = !playbackUnavailable && !idle ? historyUrl(displayName) : '';
+        const active = !playbackUnavailable && !idle;
+        const link = active ? historyLink(library.originalName ?? library.name) : '';
         const type = { tv: 'tv', anime: 'anime', movies: 'movies', music: 'music', videos: 'videos', standup: 'standup', events: 'events', mixed: 'library' }[library.kind];
         const unavailableValue = t('unavailable', 'Unavailable');
-        const lastTitle = playbackUnavailable ? t('history_read_error', 'Playback history could not be read')
-            : (idle ? t('no_recorded_playback', 'No playback recorded')
-                : (library.lastTitleDefault ? translate('playback.unknown_title', 'Unknown title') : library.lastPlayed));
-        const lastUser = playbackUnavailable ? unavailableValue
-            : (idle || library.lastUserDefault ? t('unknown_user', 'Unknown user') : library.lastUser);
+        const lastTitle = library.lastTitleDefault ? translate('playback.unknown_title', 'Unknown title') : library.lastPlayed;
+        const lastUser = library.lastUserDefault ? t('unknown_user', 'Unknown user') : library.lastUser;
 
         return `
             <article class="library-card${unavailable ? ' is-unavailable' : ''}${playbackUnavailable ? ' is-playback-unavailable' : ''}" style="--library-accent: ${escapeAttr(library.accent)}; --library-chip-bg: ${escapeAttr(library.chipBg)}; --library-chip-border: ${escapeAttr(library.chipBorder)};">
@@ -235,32 +279,23 @@
                         ${stat(t('last_activity', 'Last Activity'), lastActivity(library, generatedAt))}
                     </dl>
 
-                    <div class="library-last-played">
+                    ${active ? `<div class="library-last-played">
                         <span>${escapeHtml(t('last_played', 'Last Played'))}</span>
                         <strong>${escapeHtml(lastTitle)}</strong>
                         <small>${escapeHtml(lastUser)}</small>
-                    </div>
+                    </div>` : ''}
 
-                    ${!playbackUnavailable ? (sharePct > 0
-                        ? `<div class="library-share-insight">
-                            <div class="library-share-head">
-                                <span>${escapeHtml(t('share_of_plays', sharePct + '% of server plays', { percent: sharePct + '%' }))}</span>
-                            </div>
-                            <span class="library-share-track"><i style="width: ${sharePct}%"></i></span>
-                        </div>`
-                        : `<p class="library-idle-insight">${escapeHtml(t('never_played_insight', 'No recorded plays yet'))}</p>`
-                    ) : ''}
+                    ${active ? renderShare(byTime ? library.playbackRaw : playsCount, byTime ? totals.time : totals.plays, byTime, totals.estimated) : ''}
+
+                    ${active && library.hasUnconfirmedLibrary
+                        ? `<p class="library-name-note">${escapeHtml(t('unconfirmed_name', 'Some plays use an unconfirmed library name from History.'))}</p>`
+                        : ''}
 
                     ${breakdown.length ? `<div class="library-breakdown">
                         ${breakdown.map(renderBreakdown).join('')}
                     </div>` : ''}
 
-                    ${drilldownUrl ? `<div class="library-card-actions">
-                        <a class="library-history-link" href="${escapeAttr(drilldownUrl)}" aria-label="${escapeAttr(t('view_history_for', 'View History for ' + displayName, { library: displayName }))}">
-                            <span>${escapeHtml(t('view_history', 'View History'))}</span>
-                            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6l-6 6"></path></svg>
-                        </a>
-                    </div>` : ''}
+                    ${link ? `<div class="library-card-actions">${link}</div>` : ''}
                 </div>
             </article>
         `;
@@ -276,7 +311,7 @@
         return `<span><strong style="color: ${safeColor}">${escapeHtml(countValue(item.raw, item.value))}</strong>${escapeHtml(label)}</span>`;
     }
 
-    function renderLibraries(libraries, generatedAt) {
+    function renderLibraries(libraries, generatedAt, summary) {
         gridRoot.classList.remove('is-loading');
 
         if (!Array.isArray(libraries) || libraries.length === 0) {
@@ -289,11 +324,24 @@
             return;
         }
 
-        const totalServerPlays = libraries.reduce((sum, lib) => {
-            if (lib.playbackAvailable === false) return sum;
-            return sum + (rawCount(lib.totalPlaysRaw, lib.totalPlays) ?? 0);
-        }, 0);
-        gridRoot.innerHTML = libraries.map(library => renderLibrary(library, generatedAt, totalServerPlays)).join('');
+        const items = Array.isArray(summary) ? summary : [];
+        const plays = items.find(item => item.key === 'total_plays');
+        const time = items.find(item => item.key === 'total_playback' || item.key === 'estimated_playback');
+        const totals = {
+            plays: plays ? (plays.raw ?? 0) : libraries.reduce((sum, lib) =>
+                sum + (lib.playbackAvailable === false ? 0 : rawCount(lib.totalPlaysRaw, lib.totalPlays) ?? 0), 0),
+            time: time?.raw ?? 0,
+            estimated: time?.key === 'estimated_playback',
+        };
+        function render(metric) {
+            gridRoot.innerHTML = libraries.map(library => renderLibrary(library, generatedAt, totals, metric === 'time')).join('');
+        }
+        if (window.JellydashPlaybackMetric && totals.time > 0 && totals.plays > 0
+            && libraries.some(lib => lib.playbackAvailable !== false && lib.totalPlaysRaw > 0)) {
+            window.JellydashPlaybackMetric.init(render);
+        } else {
+            render('plays');
+        }
     }
 
     function setStatus(text, state = 'ok') {
@@ -313,7 +361,8 @@
 
         const payload = await response.json();
         renderSummary(payload.summary);
-        renderLibraries(payload.libraries, payload.generated_at);
+        renderLibraries(payload.libraries, payload.generated_at, payload.summary);
+        renderOtherLibraries(payload.otherLibraries);
         const state = payload.partial || payload.stale ? 'warning' : 'ok';
         const fallback = payload.refreshedLabel || (payload.cached ? 'Cached library stats' : 'Live from Jellyfin');
         const legacyStatus = {

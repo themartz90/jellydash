@@ -33,7 +33,7 @@
         }
         if (cpu) {
             cpu.textContent = Number.isFinite(data.cpu_pct)
-                ? (i18n ? i18n.number(data.cpu_pct, 0) + '%' : data.cpu_label)
+                ? (i18n?.percent?.(data.cpu_pct) ?? data.cpu_label)
                 : t('server_na', 'N/A');
         }
         if (cpuBar) {

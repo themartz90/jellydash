@@ -16,6 +16,7 @@ use Mk\Framework\Container;
 use Mk\Framework\Controller;
 use Mk\Framework\Downloads\Feature;
 use Mk\Framework\ExclusionList;
+use Mk\Framework\Health\HistoryCoverage;
 use Mk\Framework\Jellyfin\JellyfinClient;
 use Mk\Framework\Jellyfin\JellyfinConnection;
 use Mk\Framework\Jellyfin\JellyfinReadContext;
@@ -328,6 +329,8 @@ final class SettingsController extends Controller
             'task_controls_enabled' => AppSettings::taskControls($authEnabled) === true,
             'task_controls_auth_enabled' => $authEnabled,
             'minimum_viewing_seconds' => MinimumViewingTime::seconds(),
+            'collection_notice_options' => HistoryCoverage::NOTICE_MINUTES,
+            'collection_notice_minutes' => HistoryCoverage::noticeMinutes(),
             'completion_threshold_pct' => CompletionThreshold::percent(),
             'downloads_enabled' => Feature::enabled(),
             'seerr_connection' => $seerrConnection,

@@ -49,6 +49,14 @@ for (const locale of ['en', 'cs']) {
     });
 }
 
+test('formats whole percentages in the active page locale', () => {
+    const de = runtime('de', { formats: { de: 'de-DE', en: 'en-US' } });
+    assert.equal(de.percent(4), '4\u00a0%');
+    assert.equal(de.percent(27.4), '27\u00a0%');
+    assert.equal(runtime('en').percent(4), '4%');
+    assert.equal(runtime('cs').percent(0), '0\u00a0%');
+});
+
 test('allows unrelated scripts to run when the payload or browser locale support is unavailable', () => {
     assert.equal(runtime('cs', { payload: '{"entries":{}}' }), undefined);
     assert.equal(runtime('cs', { payload: '<img>' }), undefined);

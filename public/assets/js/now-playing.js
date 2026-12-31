@@ -635,7 +635,7 @@
 
         if (activeStreams > 0) {
             if (bandwidthBlock) {
-                bandwidthBlock.innerHTML = `<span>${escapeHtml(stats.display?.bandwidth ?? (stats.bandwidth_mbps || '0.0'))}</span><small>Mbps</small>`;
+                bandwidthBlock.innerHTML = `<span>${escapeHtml(stats.display?.bandwidth ?? (stats.bandwidth_mbps || '0.0'))}</span><small>${escapeHtml(t('unit_mbps', 'Mbps'))}</small>`;
             }
             if (transcodeBlock) {
                 transcodeBlock.innerHTML = `<span>${escapeHtml(number(Number(stats.transcodes || 0)))}</span><small>/ ${escapeHtml(number(activeStreams))}</small>`;

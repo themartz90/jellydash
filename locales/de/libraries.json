@@ -222,12 +222,6 @@
         "source": "sha256:f39dba0e35ff119a89a241b24efd28939b0bb6bdaf5d8ea4c3af6582b1e863e4"
     },
     {
-        "key": "libraries.no_recorded_playback",
-        "status": "draft",
-        "text": "Keine Wiedergabe aufgezeichnet",
-        "source": "sha256:7a047d589169778a98139eebf572b505926cf389284fe218abfddc33cbbd2936"
-    },
-    {
         "key": "libraries.history_read_error",
         "status": "draft",
         "text": "Der Wiedergabeverlauf konnte nicht gelesen werden",
@@ -543,9 +537,33 @@
         "source": "sha256:4ba45fb740f67087632af792a777c10b899b14cdc171edc1d0593d466990e50c"
     },
     {
-        "key": "libraries.never_played_insight",
-        "text": "Noch keine Wiedergaben aufgezeichnet",
+        "key": "libraries.share_by",
         "status": "draft",
-        "source": "sha256:0b80c04b9450921988f71c6c91345332c9404e37acd8e92382bebc0810e2f118"
+        "text": "Anteil der Bibliothek",
+        "source": "sha256:57f344fb0082188ad859392655b058715ba4350fa860912095f926816f768f3b"
+    },
+    {
+        "key": "libraries.share_of_time",
+        "status": "draft",
+        "text": "{percent} der Wiedergabezeit auf dem Server",
+        "source": "sha256:2e12e5d73dbf7526b053f643c568697cb8810b6a8ef3f588199b36b8124b734a"
+    },
+    {
+        "key": "libraries.unmatched_title",
+        "status": "draft",
+        "text": "Nicht zugeordnete Wiedergaben",
+        "source": "sha256:0e78d8724c0589191a2820cadfb1ab3b5c9d8be494b908a22c29551085a10b27"
+    },
+    {
+        "key": "libraries.unmatched_help",
+        "status": "draft",
+        "text": "Diese Wiedergaben sind in den Summen enthalten. Der Bibliotheksname fehlt im Verlauf oder lässt sich keiner aktuellen Bibliothek eindeutig zuordnen.",
+        "source": "sha256:610fe1e82af657dd5fcd3740c9e76a9b11bc3cc820606ba46adda868ad96b5b8"
+    },
+    {
+        "key": "libraries.unconfirmed_name",
+        "status": "draft",
+        "text": "Bei einigen Wiedergaben ist der Bibliotheksname im Verlauf unbestätigt.",
+        "source": "sha256:81eced84da8498f5284c593521ba0e892057fb191c631b09cec786df8945ad6f"
     }
 ]

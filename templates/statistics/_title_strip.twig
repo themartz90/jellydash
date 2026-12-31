@@ -1,0 +1,12 @@
+{% for metric, cards in {plays: plays, time: time} %}
+    {% if cards is not empty %}
+        <div class="trending-row" data-playback-view="{{ metric }}"{% if metric == 'time' %} hidden{% endif %}>
+            {% for item in cards %}
+                {% include "statistics/_title_card.twig" with {
+                    item: item, rank: loop.index, by_time: metric == 'time',
+                    defer_poster: defer_poster or metric == 'time'
+                } only %}
+            {% endfor %}
+        </div>
+    {% endif %}
+{% endfor %}

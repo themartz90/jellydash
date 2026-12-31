@@ -312,8 +312,20 @@ final class MonthlyRecapServiceTest extends TestCase
         self::assertSame('', $empty['recap']['rankingNote']);
         self::assertStringContainsString('No viewing history for this month', $twig->render('statistics/recap.twig', $empty));
 
-        $empty['history_interrupted'] = true;
+        $empty['history_coverage'] = new \Mk\Framework\Health\HistoryCoverage(true);
+        $short = $twig->render('statistics/recap.twig', $empty);
+        self::assertStringNotContainsString('collection-notice', $short);
+        self::assertStringContainsString('class="collection-footnote"', $short);
+        self::assertStringNotContainsString('data-collection-dismiss', $short);
+        self::assertStringNotContainsString('#history-interruptions', $short);
+        $empty['history_coverage'] = new \Mk\Framework\Health\HistoryCoverage(true, true);
+        $ongoing = $twig->render('statistics/recap.twig', $empty);
+        self::assertStringContainsString('Some plays may be missing', $ongoing);
+        self::assertStringNotContainsString('collection-footnote', $ongoing);
+        self::assertStringNotContainsString('data-collection-dismiss', $ongoing);
+        $empty['history_coverage'] = new \Mk\Framework\Health\HistoryCoverage(true, false, ['abc']);
         $partial = $twig->render('statistics/recap.twig', $empty);
+        self::assertStringContainsString('data-collection-dismiss', $partial);
         self::assertStringContainsString('Some plays may be missing', $partial);
         self::assertStringNotContainsString('#history-interruptions', $partial);
         $empty['layout'] = ['can_manage_global' => true];

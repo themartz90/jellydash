@@ -10,6 +10,62 @@ use PHPUnit\Framework\TestCase;
 
 final class LibraryOverviewServiceTest extends TestCase
 {
+    public function testAllRecordedPlaysContributeToTheTotalsEvenAfterSplittingALibrary(): void
+    {
+        $client = new FakeLibraryOverviewClient([
+            ['Id' => 'a', 'Name' => 'A', 'CollectionType' => 'movies'],
+            ['Id' => 'b', 'Name' => 'B', 'CollectionType' => 'movies'],
+        ], ['a|Movie' => 10, 'b|Movie' => 15]);
+        $history = new FakeLibraryHistorySource([
+            ['A', 171, 230000], ['B', 143, 209200], ['Anime', 50, 48000],
+            ['Anime', 3, 1000], ['TV Shows', 4, 4820, 1],
+        ]);
+        $cache = tempnam(sys_get_temp_dir(), 'library-split-');
+        self::assertIsString($cache);
+        $service = new LibraryOverviewService($client, $history, $cache);
+        try {
+            foreach ([$service->refreshCache(), $service->cachedPayload()] as $payload) {
+                self::assertSame([2, 25, 493020, 371], array_column($payload['summary'], 'raw'));
+                self::assertSame('estimated_playback', $payload['summary'][2]['key']);
+                self::assertSame([171, 143], array_column($payload['libraries'], 'totalPlaysRaw'));
+                $other = array_column($payload['otherLibraries'], null, 'name');
+                self::assertCount(2, $other);
+                self::assertSame(53, $other['Anime']['totalPlaysRaw']);
+                self::assertSame(49000, $other['Anime']['playbackRaw']);
+                self::assertSame(4, $other['TV Shows']['totalPlaysRaw']);
+                self::assertTrue($other['TV Shows']['playbackEstimated']);
+            }
+            self::assertSame(1, $client->folderCalls);
+        } finally {
+            @unlink($cache);
+            @unlink($cache . '.lock');
+        }
+    }
+
+    public function testNoCardsStillReportsHistoricalPlaysAndUnresolvedNames(): void
+    {
+        $history = new FakeLibraryHistorySource([['', 3, 400], ['0', 1, 0], ['Old name', 1, 60]]);
+        $data = (new LibraryOverviewService(new FakeLibraryOverviewClient([], []), $history))->data();
+        self::assertSame([0, 0, 460, 5], array_column($data['summary'], 'raw'));
+        self::assertSame([], $data['libraries']);
+        self::assertEqualsCanonicalizing(['', '0', 'Old name'], array_column($data['otherLibraries'], 'name'));
+    }
+
+    public function testAmbiguousNamesAndDisplayAliasesCannotDoubleCountAPlay(): void
+    {
+        $client = new FakeLibraryOverviewClient([
+            ['Id' => 'first', 'Name' => 'Movies', 'CollectionType' => 'movies'],
+            ['Id' => 'second', 'Name' => 'Movies', 'CollectionType' => 'movies'],
+            ['Id' => 'standup', 'Name' => 'Stand-Up Comedy', 'CollectionType' => 'movies'],
+            ['Id' => 'custom', 'Name' => 'Stand-Up', 'CollectionType' => 'movies'],
+        ], []);
+        $history = new FakeLibraryHistorySource([['Movies', 1, 60], ['Stand-Up', 2, 80], ['Stand-Up Comedy', 3, 45]]);
+        $data = (new LibraryOverviewService($client, $history))->data();
+        self::assertSame([0, 0, 3, 2], array_column($data['libraries'], 'totalPlaysRaw'));
+        self::assertSame(['Movies'], array_column($data['otherLibraries'], 'name'));
+        self::assertSame(6, $data['summary'][3]['raw']);
+    }
+
     public function testMinimumViewingTimeChangeInvalidatesFreshLibraryCacheAndFailureBackoff(): void
     {
         $previous = \Mk\Framework\AppSettings::get('minimum_viewing_seconds');
@@ -198,8 +254,12 @@ final class LibraryOverviewServiceTest extends TestCase
         );
 
         try {
-            $payload = (new LibraryOverviewService($client, new FakeLibraryHistorySource(), $cachePath))->cachedPayload();
+            $history = new FakeLibraryHistorySource([['Movies', 7, 620], ['Removed', 2, 60]]);
+            $payload = (new LibraryOverviewService($client, $history, $cachePath))->cachedPayload();
 
+            $this->assertSame(9, $payload['summary'][3]['raw']);
+            $this->assertSame(7, $payload['libraries'][0]['totalPlaysRaw']);
+            $this->assertSame(['Removed'], array_column($payload['otherLibraries'], 'name'));
             $this->assertTrue($payload['cached']);
             $this->assertTrue($payload['stale']);
             $this->assertSame('Showing cached stats after an incomplete refresh', $payload['refreshedLabel']);
@@ -211,54 +271,37 @@ final class LibraryOverviewServiceTest extends TestCase
         }
     }
 
-    public function testLibraryHistoryUsesStoredRealLibraryNames(): void
+    public function testCardsKeepTheLatestTitleAndSumAllItemsInTheExactLibrary(): void
     {
-        $service = new LibraryOverviewService();
-        $rows = [
-            $this->play('aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa', 'Anime', 300, '2024-01-02 12:00:00', 'Naruto', 'Pilot'),
-            $this->play('bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb', 'TV Shows', 120, '2024-01-01 12:00:00', 'The Expanse', 'Dulcinea'),
-        ];
-
-        $anime = $this->libraryHistory($service, $rows, 'Anime', 'Anime');
-        $tv = $this->libraryHistory($service, $rows, 'TV Shows', 'TV Shows');
-
-        $this->assertSame(1, $anime['plays']);
-        $this->assertSame(300, $anime['watch_sec']);
-        $this->assertSame('Naruto - S1 E1 - Pilot', $anime['last_played']);
-        $this->assertSame(1, $tv['plays']);
-        $this->assertSame(120, $tv['watch_sec']);
-        $this->assertSame('The Expanse - S1 E1 - Dulcinea', $tv['last_played']);
-    }
-
-    public function testLibraryHistoryFallsBackToStoredNameWhenItemIsGone(): void
-    {
-        $service = new LibraryOverviewService();
-        $rows = [
-            $this->play('cccccccccccccccccccccccccccccccc', 'Movies', 90, '2024-01-03 12:00:00', null, 'Deleted Film'),
-        ];
-
-        $movies = $this->libraryHistory($service, $rows, 'Movies', 'Movies');
-        $this->assertSame(1, $movies['plays']);
-        $this->assertSame('Deleted Film', $movies['last_played']);
-    }
-
-    public function testLibraryHistoryCountsSummaryPlaysPerItem(): void
-    {
-        $service = new LibraryOverviewService();
-        $rows = [[
-            'item_id' => 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa',
-            'library' => 'Anime',
-            'plays' => 4,
-            'watch_sec' => 800,
-            'started_at' => '2024-01-02 12:00:00',
-            'series_name' => 'Naruto',
-            'item_name' => 'Pilot',
-            'season_ep' => 'S1 E1',
-            'user_name' => 'Maya',
-        ]];
-        $anime = $this->libraryHistory($service, $rows, 'Anime', 'Anime');
-        $this->assertSame(4, $anime['plays']);
-        $this->assertSame(800, $anime['watch_sec']);
+        $client = new FakeLibraryOverviewClient([
+            ['Id' => 'anime', 'Name' => 'Anime', 'CollectionType' => 'tvshows'],
+            ['Id' => 'tv', 'Name' => 'TV Shows', 'CollectionType' => 'tvshows'],
+            ['Id' => 'movies', 'Name' => 'Movies', 'CollectionType' => 'movies'],
+        ], []);
+        $source = new class () implements LibraryHistorySource {
+            public function itemPlaySummaries(): array
+            {
+                return [
+                    new \Dibi\Row(['library' => 'Anime', 'plays' => 4, 'watch_sec' => 800,
+                        'started_at' => '2024-01-02 12:00:00', 'series_name' => 'Naruto', 'season_ep' => 'S1 E1', 'item_name' => 'Pilot']),
+                    new \Dibi\Row(['library' => 'Anime', 'plays' => 1, 'watch_sec' => 60,
+                        'started_at' => '2024-01-01 12:00:00', 'item_name' => 'Older item']),
+                    new \Dibi\Row(['library' => 'TV Shows', 'plays' => 1, 'watch_sec' => 120,
+                        'started_at' => '2024-01-01 12:00:00', 'series_name' => 'The Expanse', 'season_ep' => 'S1 E1', 'item_name' => 'Dulcinea']),
+                    new \Dibi\Row(['id' => 5, 'library' => 'Movies', 'plays' => 1, 'watch_sec' => 90, 'unresolved_plays' => 1,
+                        'started_at' => '2024-01-03 12:00:00', 'item_name' => 'Deleted Film']),
+                    new \Dibi\Row(['id' => 6, 'library' => 'Movies', 'plays' => 1, 'watch_sec' => 15,
+                        'started_at' => '2024-01-03 12:00:00', 'item_name' => 'Same second', 'user_name' => 'Alex']),
+                ];
+            }
+        };
+        $cards = (new LibraryOverviewService($client, $source))->data()['libraries'];
+        self::assertSame([5, 1, 2], array_column($cards, 'totalPlaysRaw'));
+        self::assertSame([860, 120, 105], array_column($cards, 'playbackRaw'));
+        self::assertSame(['Naruto - S1 E1 - Pilot', 'The Expanse - S1 E1 - Dulcinea', 'Same second'], array_column($cards, 'lastPlayed'));
+        self::assertSame('Alex', $cards[2]['lastUser']);
+        self::assertSame([false, false, true], array_column($cards, 'hasUnconfirmedLibrary'));
+        self::assertSame(0, $client->itemCalls);
     }
 
     public function testPartialFirstLoadShowsUnavailableLibraryWithoutWritingCache(): void
@@ -420,40 +463,6 @@ final class LibraryOverviewServiceTest extends TestCase
         }
     }
 
-    /**
-     * @param array<int, array<string, mixed>> $rows
-     * @return array{plays: int, watch_sec: int, last_activity: string, last_played: string, last_user: string}
-     */
-    private function libraryHistory(
-        LibraryOverviewService $service,
-        array $rows,
-        string $displayName,
-        string $actualName,
-    ): array {
-        $method = new \ReflectionMethod($service, 'libraryHistory');
-
-        /** @var array{plays: int, watch_sec: int, last_activity: string, last_played: string, last_user: string} $result */
-        $result = $method->invoke($service, $rows, $displayName, $actualName);
-
-        return $result;
-    }
-
-    /**
-     * @return array<string, mixed>
-     */
-    private function play(string $itemId, string $library, int $watchedSec, string $startedAt, ?string $series, string $itemName): array
-    {
-        return [
-            'item_id' => $itemId,
-            'library' => $library,
-            'watched_sec' => $watchedSec,
-            'started_at' => $startedAt,
-            'series_name' => $series,
-            'item_name' => $itemName,
-            'season_ep' => $series !== null ? 'S1 E1' : null,
-            'user_name' => 'Maya',
-        ];
-    }
 }
 
 final class FakeLibraryOverviewClient implements LibraryOverviewClient
@@ -510,8 +519,16 @@ final class FakeLibraryOverviewClient implements LibraryOverviewClient
 
 final class FakeLibraryHistorySource implements LibraryHistorySource
 {
+    public function __construct(private array $groups = [])
+    {
+    }
+
     public function itemPlaySummaries(): array
     {
-        return [];
+        return array_map(static fn (array $group): \Dibi\Row => new \Dibi\Row([
+            'library' => $group[0], 'plays' => $group[1], 'watch_sec' => $group[2],
+            'estimated_plays' => $group[3] ?? 0, 'started_at' => '2026-12-01 10:00:00',
+            'item_name' => 'Film', 'user_name' => 'Alex',
+        ]), $this->groups);
     }
 }

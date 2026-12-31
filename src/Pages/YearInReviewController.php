@@ -29,12 +29,12 @@ final class YearInReviewController extends Controller
         );
         $translator = $this->view->translator();
         $data = (new YearInReviewPresentation($translator, $server->source))->page($data);
-        $data['history_interrupted'] = HistoryCoverage::interrupted(
+        $data['history_coverage'] = HistoryCoverage::report(
             $server->source,
             new \DateTimeImmutable($data['recap']['year'] . '-01-01'),
             (new \DateTimeImmutable($data['recap']['through']))->modify('+1 day'),
         );
-        $data['recap']['export']['interrupted'] = $data['history_interrupted'];
+        $data['recap']['export']['interrupted'] = $data['history_coverage']->interrupted;
         $this->render('statistics/recap', $data + [
             'annual' => true,
             'layout' => $this->layout([

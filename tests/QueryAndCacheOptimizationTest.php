@@ -110,6 +110,84 @@ final class QueryAndCacheOptimizationTest extends TestCase
         self::assertCount(1, $queries);
     }
 
+    public function testTitleRankingsChooseFromAllEligibleTitlesBeforeTakingSix(): void
+    {
+        $db = Database::sqlite(':memory:');
+        Container::set('db', $db);
+        $repo = new PlayHistoryRepository($db);
+        $cache = new StatisticsPayloadCache($this->tempDir . '/stats', 120);
+        $service = new PlaybackStatisticsService($repo, null, $cache);
+        $now = new DateTimeImmutable('2026-12-10 12:00:00');
+        $id = 0;
+        $add = static function (string $title, int $seconds, string $user = 'Alice', bool $estimate = false, bool $oldEpisode = false) use ($db, &$id): void {
+            $date = $oldEpisode ? '2025-01-10 10:00:00' : '2026-12-09 10:00:00';
+            $db->getDibi()->insert('play_history', [
+                'server_id' => 'jellyfin-primary',
+                'session_key' => 'rank-' . ++$id,
+                'item_id' => $oldEpisode ? 'episode-' . $id : $title,
+                'item_type' => $oldEpisode ? 'Episode' : 'Movie',
+                'item_name' => $title,
+                'series_name' => $oldEpisode ? $title : null,
+                'library' => $oldEpisode ? 'Shows' : 'Movies',
+                'library_resolved_at' => $date,
+                'play_method' => 'DirectPlay',
+                'user_name' => $user,
+                'watched_sec' => $estimate ? $seconds : 9000,
+                'watch_duration_sec' => $estimate ? null : $seconds,
+                'runtime_sec' => 10000,
+                'started_at' => $date,
+                'updated_at' => $date,
+                'notified' => 1,
+            ])->execute();
+        };
+        for ($i = 1; $i <= 6; ++$i) {
+            $add('Short ' . $i, 60);
+            $add('Short ' . $i, 60);
+        }
+        $add('Popular', 30);
+        $add('Popular', 30, 'Bob');
+        $add('Long', 7200, estimate: true);
+        $add('Old show', 60, oldEpisode: true);
+        $add('Old show', 60, oldEpisode: true);
+        $add('Old special', 3000, oldEpisode: true);
+
+        $stats = $service->cachedData('week', $now);
+        self::assertCount(6, $stats['mostWatched']['movies']);
+        self::assertNotContains('Long', array_column($stats['mostWatched']['movies'], 'title'));
+        self::assertNotContains('Long', array_column($stats['trending'], 'title'));
+        self::assertSame('Popular', $stats['trending'][0]['title']);
+        self::assertSame('Popular', $stats['trendingByTime'][0]['title']);
+        self::assertSame(60, $stats['trendingByTime'][0]['watchedSeconds']);
+        self::assertFalse($stats['trendingByTime'][0]['watchTimeEstimated']);
+        self::assertSame('Long', $stats['trendingByTime'][1]['title']);
+        self::assertStringContainsString('range=custom', $stats['trendingByTime'][1]['href']);
+        self::assertCount(6, $stats['mostWatchedByTime']['movies']);
+        $winner = $stats['mostWatchedByTime']['movies'][0];
+        self::assertSame('Long', $winner['title']);
+        self::assertSame(7200, $winner['watchedSeconds']);
+        self::assertTrue($winner['watchTimeEstimated']);
+        self::assertStringContainsString('range=all', $winner['href']);
+        self::assertArrayNotHasKey('_library', $winner);
+        self::assertSame('Old show', $stats['mostWatched']['series'][0]['title']);
+        self::assertSame('Old special', $stats['mostWatchedByTime']['series'][0]['title']);
+        self::assertSame(120, $stats['mostWatchedByTime']['series'][1]['watchedSeconds']);
+
+        $translator = new \Mk\Framework\I18n\Translator(new \Mk\Framework\I18n\Catalog(ROOT_DIR . '/locales'), 'de', 'UTC');
+        $localized = (new \Mk\Framework\I18n\StatisticsPresentation($translator))->overview($stats);
+        $viewer = $translator->text('statistics.viewer_count', ['count' => 1]);
+        self::assertSame([$translator->duration(7200), $viewer], $localized['trendingByTime'][1]['metaLines']);
+        self::assertSame([$translator->duration(7200), $viewer], $localized['mostWatchedByTime']['movies'][0]['metaLines']);
+        self::assertSame('2 Wiedergaben', $localized['trending'][0]['metaLines'][0]);
+
+        $hit = $service->cachedData('week', $now);
+        self::assertSame($stats['trendingByTime'], $hit['trendingByTime']);
+        $all = $service->cachedData('all', $now);
+        self::assertSame($stats['mostWatchedByTime'], $all['mostWatchedByTime']);
+        $past = $service->historicalData('week', $now->modify('-2 weeks'), $now);
+        self::assertSame([], $past['trendingByTime']);
+        self::assertSame($stats['mostWatchedByTime'], $past['mostWatchedByTime']);
+    }
+
     public function testStatisticsWeekCacheMissReusesCachedMostWatched(): void
     {
         $db = Database::sqlite(':memory:');
@@ -152,6 +230,7 @@ final class QueryAndCacheOptimizationTest extends TestCase
 
         $second = $service->cachedData('week', $t0->modify('+180 seconds'));
         self::assertSame('Old Favorite', $second['mostWatched']['movies'][0]['title'] ?? null);
+        self::assertSame(5400, $second['mostWatchedByTime']['movies'][0]['watchedSeconds']);
         self::assertSame(0, $allTimeScans);
     }
 

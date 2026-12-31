@@ -154,6 +154,7 @@
     </dialog>
     {% endif %}
     <footer class="recap-footnote"><p>{{ t('recap.dates_timezone', {timezone: recap.timezone}) }}</p>{% if recap.rankingNote %}<p>{{ recap.rankingNote }}</p>{% endif %}</footer>
+    {% include 'statistics/_collection_footnote.twig' %}
 </div>
 {% endblock %}
 {% block browser_i18n %}

@@ -336,6 +336,7 @@ function testCardsNeverRepeatClientSpeedAndTelemetryUsesBinaryUnits() {
     const hooks = {};
     function element(tag) {
         const result = { tag, className: '', children: [], attributes: {}, style: {}, dataset: {}, _text: '',
+            get lastChild() { return this.children.at(-1); },
             classList: { add() {} }, addEventListener() {}, querySelector() { return null; }, querySelectorAll() { return []; },
             append(...children) { this.children.push(...children); },
             prepend(...children) { this.children.unshift(...children); },
@@ -413,6 +414,14 @@ function testCardsNeverRepeatClientSpeedAndTelemetryUsesBinaryUnits() {
     assert.ok(find(czech, 'downloads-transfer-counts').textContent.includes(czechNumber(1000)));
     const sampling = { ...data, feature_enabled: true, configured: true,
         items: [{ ...job, state: 'unknown' }], history: [] };
+    const empty = { ...sampling, items: [], connections: [{ ...connection, speed: 0 }] };
+    hooks.renderOverview(empty);
+    assert.match(find(root, 'downloads-idle').textContent, /No downloads to show/);
+    assert.doesNotMatch(find(root, 'downloads-idle').textContent, /No current downloads/);
+    hooks.renderOverview({ ...empty, connections: [{ ...connection, filter_mode: 'selected' }] });
+    assert.match(find(root, 'downloads-idle').textContent, /with the selected filters/);
+    hooks.renderOverview({ ...empty, connections: [{ ...connection, status: 'disabled', enabled: false }] });
+    assert.match(find(root, 'downloads-idle').textContent, /Enable a client/);
     hooks.renderOverview(sampling);
     assert.equal(find(root, 'downloads-idle-note').textContent, 'Checking download activity.');
     assert.equal(find(root, 'downloads-card'), undefined, 'unknown jobs remain in the waiting list');

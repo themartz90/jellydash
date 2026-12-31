@@ -1234,8 +1234,8 @@ final class PlayHistoryRepository implements LibraryHistorySource
     }
 
     /**
-     * One summary row per item_id: play count, watch time, and the latest play.
-     * Used by the Libraries overview so it does not load every play_history row.
+     * Keep each play in the library recorded at the time, even if an item moved.
+     * Use the same exact library names as the History filter on both databases.
      *
      * @return array<int, \Dibi\Row>
      */
@@ -1246,19 +1246,22 @@ final class PlayHistoryRepository implements LibraryHistorySource
         if ($excluded !== []) {
             $conditions[] = $this->exactUserExclusionSql($excluded);
         }
-        $where = ' WHERE ' . implode(' AND ', $conditions);
+        $where = implode(' AND ', $conditions);
+        $library = $this->platform->isSqlite() ? 'library COLLATE BINARY' : 'BINARY library';
+        $partition = "PARTITION BY item_id, {$library}";
 
         return $this->db->query(
-            'SELECT item_id, library, plays, watch_sec, estimated_plays, started_at, series_name, item_name, season_ep, user_name
+            "SELECT id, item_id, library, plays, watch_sec, estimated_plays, unresolved_plays, started_at, series_name, item_name, season_ep, user_name
             FROM (
-                SELECT item_id, library, started_at, series_name, item_name, season_ep, user_name,
-                    COUNT(*) OVER (PARTITION BY item_id) AS plays,
-                    SUM(COALESCE(watch_duration_sec, watched_sec)) OVER (PARTITION BY item_id) AS watch_sec,
-                    SUM(CASE WHEN watch_duration_sec IS NULL THEN 1 ELSE 0 END) OVER (PARTITION BY item_id) AS estimated_plays,
-                    ROW_NUMBER() OVER (PARTITION BY item_id ORDER BY started_at DESC, id DESC) AS rn
-                FROM play_history' . $where . '
+                SELECT id, item_id, library, started_at, series_name, item_name, season_ep, user_name,
+                    COUNT(*) OVER ({$partition}) AS plays,
+                    SUM(COALESCE(watch_duration_sec, watched_sec)) OVER ({$partition}) AS watch_sec,
+                    SUM(CASE WHEN watch_duration_sec IS NULL THEN 1 ELSE 0 END) OVER ({$partition}) AS estimated_plays,
+                    SUM(CASE WHEN library_resolved_at IS NULL THEN 1 ELSE 0 END) OVER ({$partition}) AS unresolved_plays,
+                    ROW_NUMBER() OVER ({$partition} ORDER BY started_at DESC, id DESC) AS rn
+                FROM play_history WHERE {$where}
             ) AS ranked
-            WHERE rn = 1'
+            WHERE rn = 1"
         )->fetchAll();
     }
 

@@ -220,4 +220,39 @@
     font-size: 13px;
     line-height: 1.5;
 }
-.collection-notice a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.collection-notice > span:first-child { flex: 1 1 360px; }
+.collection-notice a,
+.collection-footnote a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.collection-footnote {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 12px;
+    margin: 12px 0;
+    color: var(--color-muted);
+    font-size: 12px;
+    line-height: 1.5;
+}
+.collection-notice button {
+    min-height: 34px;
+    padding: 4px 12px;
+    border: 1px solid rgba(247,185,85,.4);
+    border-radius: 8px;
+    color: inherit;
+    background: transparent;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+.collection-notice button:hover { background: rgba(247,185,85,.12); }
+.collection-notice :is(button, a):focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.collection-notice.is-dismissed {
+    justify-content: flex-start;
+    margin-bottom: 12px;
+    padding: 0;
+    border: 0;
+    color: var(--color-muted);
+    background: transparent;
+    font-size: 12px;
+}
+.collection-notice:not(.is-dismissed) .collection-note-short,
+.collection-notice.is-dismissed > span:first-child { display: none; }

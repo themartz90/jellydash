@@ -11,10 +11,13 @@ use Mk\Framework\Cache\AtomicJsonFile;
  *
  * The current request supplies the clock so a cache entry cannot survive a
  * calendar boundary merely because its TTL has not elapsed yet.
+ *
+ * @phpstan-type TitleStrips array{series: array<int, array<string, mixed>>, movies: array<int, array<string, mixed>>}
+ * @phpstan-type MostWatchedRankings array{plays: TitleStrips, time: TitleStrips}
  */
 final class StatisticsPayloadCache
 {
-    private const CACHE_SCHEMA_VERSION = 6;
+    private const CACHE_SCHEMA_VERSION = 7;
     private const DEFAULT_TTL = 120;
     private const MOST_WATCHED_TTL = 600;
 
@@ -98,8 +101,8 @@ final class StatisticsPayloadCache
      * range refreshes (week/month/year) do not scan the full play_history
      * table on every cache miss.
      *
-     * @param callable(): array{series: array<int, array<string, mixed>>, movies: array<int, array<string, mixed>>} $builder
-     * @return array{series: array<int, array<string, mixed>>, movies: array<int, array<string, mixed>>}
+     * @param callable(): MostWatchedRankings $builder
+     * @return MostWatchedRankings
      */
     public function rememberMostWatched(
         \DateTimeImmutable $now,
@@ -110,7 +113,7 @@ final class StatisticsPayloadCache
         $effectiveTtl = max(1, $ttl ?? max($this->ttl, self::MOST_WATCHED_TTL));
         $cached = $this->freshEntry('most-watched', $now, $contextFingerprint, $effectiveTtl);
         if ($cached !== null) {
-            /** @var array{series: array<int, array<string, mixed>>, movies: array<int, array<string, mixed>>} $cached */
+            /** @var MostWatchedRankings $cached */
             return $cached;
         }
 
@@ -126,7 +129,7 @@ final class StatisticsPayloadCache
 
             $cached = $this->freshEntry('most-watched', $now, $contextFingerprint, $effectiveTtl);
             if ($cached !== null) {
-                /** @var array{series: array<int, array<string, mixed>>, movies: array<int, array<string, mixed>>} $cached */
+                /** @var MostWatchedRankings $cached */
                 return $cached;
             }
 
@@ -138,7 +141,7 @@ final class StatisticsPayloadCache
     }
 
     /**
-     * @param array{series: array<int, array<string, mixed>>, movies: array<int, array<string, mixed>>} $mostWatched
+     * @param MostWatchedRankings $mostWatched
      */
     public function storeMostWatched(
         \DateTimeImmutable $now,
@@ -156,8 +159,8 @@ final class StatisticsPayloadCache
     }
 
     /**
-     * @param callable(): array{series: array<int, array<string, mixed>>, movies: array<int, array<string, mixed>>} $builder
-     * @return array{series: array<int, array<string, mixed>>, movies: array<int, array<string, mixed>>}
+     * @param callable(): MostWatchedRankings $builder
+     * @return MostWatchedRankings
      */
     private function rebuildMostWatched(
         \DateTimeImmutable $now,

@@ -230,11 +230,11 @@ final class NowPlayingPresentation
             return '';
         }
         if ($bitrate < 1000000) {
-            return $this->translator->number(max(1, (int) round($bitrate / 1000)), 0) . ' Kbps';
+            return $this->translator->number(max(1, (int) round($bitrate / 1000)), 0) . ' ' . $this->translator->text('playback.unit_kbps');
         }
         $value = $bitrate / 1000000;
         $precision = $value < 10 || fmod($value, 1.0) !== 0.0 ? 1 : 0;
-        return $this->translator->number($value, $precision) . ' Mbps';
+        return $this->translator->number($value, $precision) . ' ' . $this->translator->text('playback.unit_mbps');
     }
 
     /** @param list<string> $parts */

@@ -48,7 +48,7 @@ final class StatisticsController extends Controller
         }
         $this->render('statistics/index', [
             'past' => $past,
-            'history_interrupted' => HistoryCoverage::interrupted(
+            'history_coverage' => HistoryCoverage::report(
                 $server->source,
                 $stats['periodStart'] === null ? null : new \DateTimeImmutable($stats['periodStart']),
                 (new \DateTimeImmutable($stats['periodLastDay']))->modify('+1 day'),

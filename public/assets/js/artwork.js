@@ -172,12 +172,12 @@
             : t("poster_status_updated", 'Poster status updated.');
     }
 
-    function renderGroups(groups, source) {
+    function renderGroups(groups, source, total) {
         var container = find('groups');
         var nextViews = new Map();
         groupsByKey.clear();
         container.replaceChildren();
-        find('groups-count').textContent = '(' + number(groups.length) + ')';
+        find('groups-count').textContent = '(' + number(total ?? groups.length) + ')';
         find('groups-wrap').hidden = groups.length === 0;
         groups.forEach(function (group) {
             var identity = JSON.stringify([source.identity, source.blocked, source.configured,
@@ -271,10 +271,10 @@
         });
     }
 
-    function renderPosters(posters) {
+    function renderPosters(posters, total) {
         var container = find('posters');
         container.replaceChildren();
-        find('posters-count').textContent = '(' + number(posters.length) + ')';
+        find('posters-count').textContent = '(' + number(total ?? posters.length) + ')';
         if (posters.length === 0) {
             container.appendChild(node('p', t("no_posters_are_listed_on_this_page", 'No posters are listed on this page.'), 'artwork-status'));
             return;
@@ -328,8 +328,8 @@
         currentStatus = data;
         renderSummary(data);
         renderNotices(data.source);
-        renderGroups(data.groups, data.source);
-        renderPosters(data.posters);
+        renderGroups(data.groups, data.source, data.groupCount);
+        renderPosters(data.posters, data.posterCount);
         page = data.page;
         pages = Math.max(1, data.pages);
         var pager = find('pager');
@@ -337,8 +337,6 @@
         find('page').textContent = t('page', 'Page ' + page + ' of ' + pages, { page, pages });
         find('prev').disabled = page <= 1;
         find('next').disabled = page >= pages;
-        find('prev').dataset.artworkPage = String(Math.max(1, page - 1));
-        find('next').dataset.artworkPage = String(Math.min(pages, page + 1));
         find('error').hidden = true;
     }
 
@@ -470,9 +468,9 @@
             mutate('unlink', { ids: ids, fingerprint: control.dataset.artworkFingerprint }, focusKey, control);
         } else if (action === 'backfill' || action === 'retry') {
             mutate(action, {}, focusKey, control);
-        } else if (control.dataset.artworkPage) {
-            var requestedPage = Number(control.dataset.artworkPage);
-            if (!Number.isInteger(requestedPage) || requestedPage < 1 || requestedPage > pages) return;
+        } else if (action === 'previous' || action === 'next') {
+            var requestedPage = page + (action === 'previous' ? -1 : 1);
+            if (requestedPage < 1 || requestedPage > pages) return;
             loadStatus({ page: requestedPage, focusKey: focusKey }).catch(function (error) {
                 if (error.name !== 'AbortError') setError(error);
             });
@@ -489,9 +487,9 @@
     find('retry').dataset.artworkFocusKey = 'retry';
     find('refresh').dataset.artworkAction = 'refresh';
     find('refresh').dataset.artworkFocusKey = 'refresh';
-    find('prev').dataset.artworkPage = String(Math.max(1, page - 1));
+    find('prev').dataset.artworkAction = 'previous';
     find('prev').dataset.artworkFocusKey = 'previous';
-    find('next').dataset.artworkPage = String(page + 1);
+    find('next').dataset.artworkAction = 'next';
     find('next').dataset.artworkFocusKey = 'next';
 
     document.addEventListener('visibilitychange', function () {

@@ -86,6 +86,7 @@ final class ArtworkManager
                     + (int) $db->select('COUNT(*)')->from('artwork_items')->where('source_key = %s AND status = %s', $scope, 'pending')->fetchSingle(),
                 'review' => (int) $db->select('COUNT(*)')->from('artwork_items')->where('source_key = %s AND status = %s', $scope, 'review')->fetchSingle(),
                 'bytes' => (int) $source['used_bytes'], 'limitBytes' => ArtworkRepository::budget()],
+            'groupCount' => $groupCount, 'posterCount' => $posterCount,
             'groups' => $groups, 'posters' => $posters, 'page' => $page, 'pages' => $pages];
     }
 

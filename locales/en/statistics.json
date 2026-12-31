@@ -42,7 +42,8 @@
     {
         "key": "statistics.most_viewers",
         "params": {},
-        "text": "Most viewers this period"
+        "text": "Viewers this period, then plays",
+        "note": "Trending ranks by distinct viewers in the selected period. Plays break ties."
     },
     {
         "key": "statistics.most_watched",
@@ -52,7 +53,8 @@
     {
         "key": "statistics.ranked_plays",
         "params": {},
-        "text": "Ranked by total plays"
+        "text": "All time, ranked by plays",
+        "note": "Most Watched always covers all recorded history, regardless of the period selected above."
     },
     {
         "key": "statistics.tv_shows",
@@ -1220,5 +1222,35 @@
             "one": "{count} active day",
             "other": "{count} active days"
         }
+    },
+    {
+        "key": "statistics.collection_dismiss",
+        "params": {},
+        "text": "Dismiss",
+        "note": "Collapse the warning for these past interruptions in this browser. A new qualifying gap will show the warning again."
+    },
+    {
+        "key": "statistics.collection_incomplete",
+        "params": {},
+        "text": "Some plays may be missing.",
+        "note": "Quiet note after dismissing the history collection warning, or at the end of a report with only short interruptions."
+    },
+    {
+        "key": "statistics.title_rankings",
+        "params": {},
+        "text": "Title rankings",
+        "note": "Label for the metric shared by Trending and Most Watched. The other charts on this page are unaffected."
+    },
+    {
+        "key": "statistics.most_viewers_time",
+        "params": {},
+        "text": "Viewers this period, then watch time",
+        "note": "Trending ranks by distinct viewers in the selected period. Watch time breaks ties."
+    },
+    {
+        "key": "statistics.ranked_time",
+        "params": {},
+        "text": "All time, ranked by watch time",
+        "note": "Most Watched always covers all recorded history, regardless of the period selected above."
     }
 ]

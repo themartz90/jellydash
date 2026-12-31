@@ -8,6 +8,7 @@ use Mk\Framework\AppSettings;
 use Mk\Framework\Config;
 use Mk\Framework\ExclusionList;
 
+/** @phpstan-import-type MostWatchedRankings from StatisticsPayloadCache */
 final class PlaybackStatisticsService
 {
     private const RANGES = [
@@ -190,10 +191,12 @@ final class PlaybackStatisticsService
             'subLabel' => ($periodStart === null
                 ? self::RANGES[$range]['sub']
                 : $periodStart->format('j M Y') . ' to ' . $now->format('j M Y')) . ' - all libraries',
-            'trending' => $trending,
-            'hasTrending' => $trending !== [],
-            'mostWatched' => $mostWatched,
-            'hasMostWatched' => $mostWatched['series'] !== [] || $mostWatched['movies'] !== [],
+            'trending' => $trending['plays'],
+            'trendingByTime' => $trending['time'],
+            'hasTrending' => $trending['plays'] !== [],
+            'mostWatched' => $mostWatched['plays'],
+            'mostWatchedByTime' => $mostWatched['time'],
+            'hasMostWatched' => $mostWatched['plays']['series'] !== [] || $mostWatched['plays']['movies'] !== [],
             'kpis' => [
                 $this->kpi(
                     $watchTimeEstimated ? 'Estimated Watch Time' : 'Total Watch Time',
@@ -251,13 +254,12 @@ final class PlaybackStatisticsService
     }
 
     /**
-     * Most-watched titles in the period, grouped by series (episodes) or title
-     * (movies) and ranked by distinct viewers then play count. Episodes carry
-     * their series poster.
+     * Trending always prioritizes distinct viewers in the selected period.
+     * The selected metric breaks ties between titles with the same audience.
      *
      * @param array<int, \Dibi\Row> $rows
      * @param array<string, array<string, mixed>>|null $preparedGroups
-     * @return array<int, array<string, mixed>>
+     * @return array{plays: array<int, array<string, mixed>>, time: array<int, array<string, mixed>>}
      */
     private function trending(
         array $rows,
@@ -273,20 +275,18 @@ final class PlaybackStatisticsService
             $periodEnd,
         );
 
-        usort($items, static fn (array $a, array $b): int => [$b['users'], $b['plays']] <=> [$a['users'], $a['plays']]);
-
-        return $this->visibleTitleCards(array_slice($items, 0, 6));
+        return [
+            'plays' => $this->rankedTitles($items, 'users', 'plays'),
+            'time' => $this->rankedTitles($items, 'users', 'watchedSeconds'),
+        ];
     }
 
     /**
-     * All-time favourites: Trending's lifetime complement. Ranked by play
-     * count (viewers as tiebreak, the reverse of Trending's ordering) and split
-     * into series and movies, so both media kinds get their own podium. Always
-     * computed over all recorded history regardless of the selected range.
+     * Most Watched ranks movies and series separately across all recorded history.
      *
      * @param array<int, \Dibi\Row> $rangeRows rows already fetched for the page's range
      * @param array<string, array<string, mixed>>|null $preparedAllTimeGroups
-     * @return array{series: array<int, array<string, mixed>>, movies: array<int, array<string, mixed>>}
+     * @return MostWatchedRankings
      */
     private function mostWatched(
         PlayHistoryRepository $repository,
@@ -314,13 +314,15 @@ final class PlaybackStatisticsService
             'all',
         );
 
-        $byPlays = static fn (array $a, array $b): int => [$b['plays'], $b['users']] <=> [$a['plays'], $a['users']];
-        usort($series, $byPlays);
-        usort($movies, $byPlays);
-
         return [
-            'series' => $this->visibleTitleCards(array_slice($series, 0, 6)),
-            'movies' => $this->visibleTitleCards(array_slice($movies, 0, 6)),
+            'plays' => [
+                'series' => $this->rankedTitles($series, 'plays', 'users'),
+                'movies' => $this->rankedTitles($movies, 'plays', 'users'),
+            ],
+            'time' => [
+                'series' => $this->rankedTitles($series, 'watchedSeconds', 'users'),
+                'movies' => $this->rankedTitles($movies, 'watchedSeconds', 'users'),
+            ],
         ];
     }
 
@@ -401,6 +403,7 @@ final class PlaybackStatisticsService
                     'plays' => 0,
                     'users' => [],
                     'watched' => 0,
+                    'estimated' => false,
                     'latest' => '',
                     'itemId' => '',
                     'library' => '',
@@ -413,6 +416,9 @@ final class PlaybackStatisticsService
 
             $groups[$key]['plays']++;
             $groups[$key]['watched'] += $this->viewingSeconds($row);
+            if (($row['watch_duration_sec'] ?? null) === null) {
+                $groups[$key]['estimated'] = true;
+            }
 
             $user = (string) ($row['user_name'] ?? '');
             if ($user !== '') {
@@ -458,6 +464,8 @@ final class PlaybackStatisticsService
                 'missingTitle' => (bool) $group['missingTitle'],
                 'itemId' => (string) $group['itemId'],
                 'plays' => $plays,
+                'watchedSeconds' => (int) $group['watched'],
+                'watchTimeEstimated' => (bool) $group['estimated'],
                 'users' => $userCount,
                 'multi' => $userCount > 1,
                 'meta' => $plays . ($plays === 1 ? ' play' : ' plays')
@@ -607,9 +615,12 @@ final class PlaybackStatisticsService
      * @param array<int, array<string, mixed>> $items
      * @return array<int, array<string, mixed>>
      */
-    private function visibleTitleCards(array $items): array
+    private function rankedTitles(array $items, string $first, string $second): array
     {
-        return array_map($this->visibleTitleCard(...), $items);
+        usort($items, static fn (array $a, array $b): int =>
+            $b[$first] <=> $a[$first] ?: $b[$second] <=> $a[$second] ?: $b['plays'] <=> $a['plays']);
+
+        return array_map($this->visibleTitleCard(...), array_slice($items, 0, 6));
     }
 
     /**

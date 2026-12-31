@@ -192,7 +192,8 @@
     {
         "key": "settings.short_plays",
         "params": {},
-        "text": "Short plays"
+        "text": "Playback tracking",
+        "note": "Settings card for minimum viewing time, completion and the history interruption banner."
     },
     {
         "key": "settings.minimum_viewing",
@@ -1069,9 +1070,9 @@
     },
     {
         "key": "settings.short_plays_help",
-        "note": "Subtitle on the Short plays card in Tracking & Exclusions clarifying it applies globally across all servers",
         "params": {},
-        "text": "Applies to History, Statistics, and Monthly Recap across all connected servers."
+        "text": "These settings apply to all connected servers.",
+        "note": "Scope of the playback tracking settings."
     },
     {
         "key": "settings.seerr_intro",
@@ -2462,5 +2463,33 @@
         "key": "settings.arrs_search_invalid",
         "params": {},
         "text": "Invalid Arrs search setting."
+    },
+    {
+        "key": "settings.collection_notice_minimum",
+        "params": {},
+        "text": "Minimum interruption for a history warning",
+        "note": "Minimum duration of a single interruption for the warning in Statistics, viewer profiles and recaps. The menu includes all interruptions and durations in minutes."
+    },
+    {
+        "key": "settings.collection_notice_all",
+        "params": {},
+        "text": "Any interruption",
+        "note": "Menu option that shows the warning even for short gaps."
+    },
+    {
+        "key": "settings.collection_notice_help",
+        "params": {},
+        "text": "Only affects the warning in Statistics, viewer profiles and recaps. System status still lists shorter interruptions. Notifications stay the same."
+    },
+    {
+        "key": "settings.collection_notice_invalid",
+        "params": {},
+        "text": "Select a minimum interruption length from the list."
+    },
+    {
+        "key": "settings.poster_list",
+        "params": {},
+        "text": "Poster list",
+        "note": "The count covers all entries across pages, including posters that have no saved image yet. The summary above counts the saved images separately."
     }
 ]

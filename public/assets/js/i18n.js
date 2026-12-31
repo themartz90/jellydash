@@ -40,6 +40,7 @@
     if (!Object.values(data.entries).every(validEntry)) return;
 
     const numbers = new Map();
+    const percentages = new Intl.NumberFormat(formatLocale, { style: 'percent', maximumFractionDigits: 0 });
     const plurals = new Map();
     const dates = new Map();
     const fraction = { minimumFractionDigits: 0, maximumFractionDigits: 3 };
@@ -118,6 +119,7 @@
             return text === key ? fallback : text;
         },
         number: (value, digits) => formatNumber(data.locale, value, digits),
+        percent: value => percentages.format(value / 100),
         date(epochSeconds, serverText = null) {
             if (!Number.isSafeInteger(epochSeconds)) throw new RangeError('Expected an epoch timestamp in seconds.');
             return formatDate(epochSeconds * 1000, data.timezone, serverText);

@@ -90,16 +90,20 @@ function harness(onFetch) {
         status: 'p', error: 'p', notices: 'div', summary: 'dl', saved: 'dd', pending: 'dd', review: 'dd', storage: 'dd',
         refresh: 'button', retry: 'button', legacy: 'div', backfill: 'button', 'groups-wrap': 'details',
         'groups-count': 'span', groups: 'div', 'posters-wrap': 'details', 'posters-count': 'span', posters: 'div',
-        pager: 'nav', page: 'span', prev: 'button', next: 'button',
+        pager: 'nav', prev: 'button', page: 'span', next: 'button',
     };
     Object.keys(tags).forEach((name) => {
         const element = new Element(tags[name]);
         element.dataset['artwork' + name.split('-').map((part) => part[0].toUpperCase() + part.slice(1)).join('')] = 'true';
         nodes.set(name, panel.appendChild(element));
     });
+    nodes.get('prev').textContent = 'Previous';
     panel.querySelector = (selector) => {
         const match = selector.match(/^\[data-artwork-([a-z-]+)\]$/);
-        if (match) return nodes.get(match[1]) || null;
+        if (match) {
+            const key = 'artwork' + match[1].split('-').map((part) => part[0].toUpperCase() + part.slice(1)).join('');
+            return panel.children.find((child) => child.dataset[key] !== undefined) || null;
+        }
         const resultsMatch = selector.match(/^\[data-artwork-results="([^"]+)"\]$/);
         if (resultsMatch) return panel.querySelectorAll('[data-artwork-results]').find((element) => element.dataset.artworkResults === resultsMatch[1]) || null;
         return null;
@@ -145,6 +149,30 @@ function harness(onFetch) {
 
 async function settle() {
     for (let index = 0; index < 8; index += 1) await new Promise((resolve) => setImmediate(resolve));
+}
+
+async function headingCountsUseTheWholeList() {
+    const ui = harness(() => Promise.resolve(response(status({
+        summary: { saved: 71, pending: 1, review: 20, bytes: 4096, limitBytes: 1048576 },
+        groupCount: 13, posterCount: 72, page: 2, pages: 8,
+    }))));
+    await settle();
+    assert.equal(ui.nodes.get('posters-count').textContent, '(72)');
+    assert.equal(ui.nodes.get('groups-count').textContent, '(13)');
+    assert.equal(ui.nodes.get('saved').textContent, '71');
+    assert.equal(ui.nodes.get('page').textContent, 'Page 2 of 8');
+    assert.equal(ui.nodes.get('prev').textContent, 'Previous');
+    ui.click(ui.nodes.get('next'));
+    await settle();
+    assert.match(ui.requests.at(-1).url, /[?&]page=3\b/);
+    ui.click(ui.nodes.get('prev'));
+    await settle();
+    assert.match(ui.requests.at(-1).url, /[?&]page=1\b/);
+
+    const legacy = harness(() => Promise.resolve(response(status())));
+    await settle();
+    assert.equal(legacy.nodes.get('posters-count').textContent, '(1)');
+    assert.equal(legacy.nodes.get('groups-count').textContent, '(1)');
 }
 
 async function searchAndLinkSendScopedPayloadWithCsrf() {
@@ -338,6 +366,7 @@ async function inFlightSearchSurvivesARefreshAndCannotCrossSourceChanges() {
 }
 
 (async () => {
+    await headingCountsUseTheWholeList();
     await searchAndLinkSendScopedPayloadWithCsrf();
     await staleSearchRepliesCannotReplaceTheCurrentCandidates();
     await actionErrorsAreShownAndControlsRecover();

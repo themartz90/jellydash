@@ -50,7 +50,7 @@ final class LibraryOverviewService
     }
 
     /**
-     * @return array{summary: array<int, array<string, mixed>>, libraries: array<int, array<string, mixed>>, refreshedLabel: string, refreshStatus: string, complete: bool, historyAvailable: bool}
+     * @return array{summary: array<int, array<string, mixed>>, libraries: array<int, array<string, mixed>>, otherLibraries: list<array<string, mixed>>, refreshedLabel: string, refreshStatus: string, complete: bool, historyAvailable: bool}
      */
     public function data(): array
     {
@@ -62,7 +62,8 @@ final class LibraryOverviewService
             $folders = $this->targetFolders($client->mediaFolders());
         } catch (\Throwable) {
             return [
-                'summary' => $this->summary([]),
+                'summary' => $this->summary([], [], false),
+                'otherLibraries' => [],
                 'libraries' => [],
                 'refreshedLabel' => 'Jellyfin unavailable',
                 'refreshStatus' => 'jellyfin_unavailable',
@@ -71,19 +72,15 @@ final class LibraryOverviewService
             ];
         }
 
-        $history = $this->historySnapshot();
-        $historyRows = $history['rows'];
-        $historyAvailable = $history['available'];
         $libraries = [];
-        $complete = $historyAvailable;
-
+        $complete = true;
         foreach ($folders as $folder) {
             try {
                 $meta = is_array($folder['DashboardMeta'] ?? null) ? $folder['DashboardMeta'] : [];
                 $id = (string) ($folder['Id'] ?? '');
                 $kind = (string) ($meta['kind'] ?? 'mixed');
                 $counts = $this->countSnapshot($client, $id, $kind, (string) ($meta['accent'] ?? '#7c5cff'));
-                $libraries[] = $this->libraryCard($folder, $counts, $historyRows, $historyAvailable);
+                $libraries[] = $this->libraryCard($folder, $counts);
             } catch (\Throwable $e) {
                 $complete = false;
                 $name = (string) ($folder['DashboardName'] ?? $folder['Name'] ?? 'Unknown library');
@@ -91,22 +88,18 @@ final class LibraryOverviewService
                     'Could not load Jellyfin library "' . $name . '": ' . $e->getMessage(),
                     previous: $e,
                 ));
-                $libraries[] = $this->unavailableLibraryCard($folder, $historyRows, $historyAvailable);
+                $libraries[] = $this->libraryCard($folder, null);
             }
         }
 
+        $result = $this->withHistory($libraries);
+        $historyAvailable = $result['historyAvailable'];
         $refreshedLabel = $complete ? 'Live from Jellyfin' : 'Some library details unavailable';
-        if (!$historyAvailable) {
-            $refreshedLabel = 'Playback history unavailable';
-        }
 
-        return [
-            'summary' => $this->summary($libraries),
-            'libraries' => $libraries,
-            'refreshedLabel' => $refreshedLabel,
+        return $result + [
+            'refreshedLabel' => $historyAvailable ? $refreshedLabel : 'Playback history unavailable',
             'refreshStatus' => !$historyAvailable ? 'history_unavailable_short' : ($complete ? 'live' : 'partial'),
-            'complete' => $complete,
-            'historyAvailable' => $historyAvailable,
+            'complete' => $historyAvailable && $complete,
         ];
     }
 
@@ -127,7 +120,7 @@ final class LibraryOverviewService
             throw new \RuntimeException('Jellyfin unavailable; no library cache is available.');
         }
 
-        if ($cached !== null && ($this->now() - (int) ($cached['generated_at'] ?? 0)) < $this->ttl()) {
+        if ($this->isFresh($cached)) {
             $cached['cached'] = true;
 
             return $cached;
@@ -141,7 +134,7 @@ final class LibraryOverviewService
         try {
             return $this->cache()->withExclusiveLock(function (): array {
                 $cached = $this->readCache();
-                if ($cached !== null && ($this->now() - (int) ($cached['generated_at'] ?? 0)) < $this->ttl()) {
+                if ($this->isFresh($cached)) {
                     $cached['cached'] = true;
 
                     return $cached;
@@ -161,6 +154,12 @@ final class LibraryOverviewService
 
             throw $e;
         }
+    }
+
+    /** @param array<string, mixed>|null $cached */
+    private function isFresh(?array $cached): bool
+    {
+        return isset($cached['otherLibraries']) && $this->now() - (int) ($cached['generated_at'] ?? 0) < $this->ttl();
     }
 
     /** @param array<string, mixed>|null $cached @return array<string, mixed> */
@@ -228,7 +227,7 @@ final class LibraryOverviewService
     }
 
     /**
-     * @param array{summary: array<int, array<string, mixed>>, libraries: array<int, array<string, mixed>>, refreshedLabel: string, refreshStatus: string, complete: bool} $data
+     * @param array{summary: array<int, array<string, mixed>>, libraries: array<int, array<string, mixed>>, otherLibraries: list<array<string, mixed>>, refreshedLabel: string, refreshStatus: string, complete: bool} $data
      * @return array<string, mixed>
      */
     private function payload(array $data): array
@@ -236,6 +235,7 @@ final class LibraryOverviewService
         return [
             'summary' => $data['summary'],
             'libraries' => $data['libraries'],
+            'otherLibraries' => $data['otherLibraries'],
             'refreshedLabel' => $data['refreshedLabel'],
             'refreshStatus' => $data['refreshStatus'],
             'generated_at' => $this->now(),
@@ -253,6 +253,11 @@ final class LibraryOverviewService
      */
     private function stalePayload(array $cached, string $status = 'showing_cached'): array
     {
+        // Older files only counted plays that matched a card. Keep their catalog
+        // during an outage, but rebuild the playback fields from local History.
+        if (!isset($cached['otherLibraries'])) {
+            $cached = array_replace($cached, $this->withHistory($cached['libraries']));
+        }
         $cached['cached'] = true;
         $cached['stale'] = true;
         $cached['refreshedLabel'] = match ($status) {
@@ -316,7 +321,7 @@ final class LibraryOverviewService
     private function readFailure(): ?array
     {
         $failure = $this->failureCache()->read();
-        if ($failure === null) {
+        if ($failure === null || (isset($failure['payload']) && !isset($failure['payload']['otherLibraries']))) {
             return null;
         }
 
@@ -531,104 +536,100 @@ final class LibraryOverviewService
     }
 
     /**
-     * @param array<string, mixed> $folder
-     * @param array<int, \Dibi\Row> $historyRows
-     * @return array<string, mixed>
+     * The catalog describes today's folders. History also includes previous names,
+     * unassigned plays and libraries without a current card. Never infer a rename
+     * from a display alias or give the same plays to two identically named folders.
+     *
+     * @param array<int, array<string, mixed>> $libraries
+     * @return array{summary: array<int, array<string, mixed>>, libraries: array<int, array<string, mixed>>, otherLibraries: list<array<string, mixed>>, historyAvailable: bool}
      */
-    private function libraryCard(array $folder, array $counts, array $historyRows, bool $historyAvailable): array
+    private function withHistory(array $libraries): array
     {
-        /** @var array<string, string> $meta */
-        $meta = $folder['DashboardMeta'];
-        $id = (string) ($folder['Id'] ?? '');
-        $name = (string) $meta['display'];
-        $kind = (string) $meta['kind'];
-        $accent = (string) $meta['accent'];
-        $actualName = (string) ($folder['DashboardName'] ?? $name);
-        $libraryHistory = $historyAvailable
-            ? $this->libraryHistory($historyRows, $name, $actualName)
-            : $this->unavailableHistory();
-        $totalFiles = (int) ($counts['total'] ?? 0);
+        $snapshot = $this->historySnapshot();
+        $available = $snapshot['available'];
+        $groups = [];
+        foreach ($snapshot['rows'] as $row) {
+            $groups[(string) ($row['library'] ?? '')][] = $row;
+        }
 
-        return [
-            'name' => $name,
-            'originalName' => $actualName,
-            'type' => $this->typeLabel($kind),
-            'kind' => $kind,
-            'glyph' => (string) $meta['glyph'],
-            'accent' => $accent,
-            'chipBg' => $this->alpha($accent, .15),
-            'chipBorder' => $this->alpha($accent, .3),
-            'banner' => $this->banner($id, $kind),
-            'totalFiles' => $this->comma($totalFiles),
-            'totalFilesRaw' => $totalFiles,
-            'totalPlays' => $historyAvailable ? $this->comma((int) $libraryHistory['plays']) : 'Unavailable',
-            'totalPlaysRaw' => (int) $libraryHistory['plays'],
-            'playback' => $historyAvailable ? $this->longDuration((int) $libraryHistory['watch_sec']) : 'Unavailable',
-            'playbackRaw' => (int) $libraryHistory['watch_sec'],
-            'playbackEstimated' => $libraryHistory['estimated'],
-            'playbackAvailable' => $historyAvailable,
-            'lastActivity' => (string) $libraryHistory['last_activity'],
-            'lastPlayedAt' => $libraryHistory['last_played_at'],
-            'lastTitleDefault' => $libraryHistory['last_title_default'],
-            'lastUserDefault' => $libraryHistory['last_user_default'],
-            'lastPlayed' => (string) $libraryHistory['last_played'],
-            'lastUser' => (string) $libraryHistory['last_user'],
-            'breakdown' => $counts['breakdown'] ?? [],
-            'available' => true,
-            'isMovies' => $kind === 'movies' || $kind === 'standup' || $kind === 'events',
-            'isTv' => $kind === 'tv',
-            'isAnime' => $kind === 'anime',
-            'isEvent' => $kind === 'events',
-        ];
+        $byName = [];
+        foreach ($groups as $name => $rows) {
+            $byName[$name] = $this->libraryHistory($rows);
+        }
+        $summary = $this->summary($libraries, $byName, $available);
+        $names = array_map(static fn (array $card): string => (string) ($card['originalName'] ?? $card['name']), $libraries);
+        $counts = array_count_values($names);
+        foreach ($libraries as $index => $card) {
+            $name = $names[$index];
+            if (!$available) {
+                $history = $this->unavailableHistory();
+            } elseif ($name !== '' && $counts[$name] === 1 && isset($byName[$name])) {
+                $history = $byName[$name];
+                unset($byName[$name]);
+            } else {
+                $history = $this->libraryHistory([]);
+            }
+            $libraries[$index] = array_replace($card, [
+                'totalPlays' => $available ? $this->comma($history['plays']) : 'Unavailable',
+                'totalPlaysRaw' => $history['plays'],
+                'playback' => $available ? $this->longDuration($history['watch_sec']) : 'Unavailable',
+                'playbackRaw' => $history['watch_sec'],
+                'playbackEstimated' => $history['estimated'],
+                'playbackAvailable' => $available,
+                'hasUnconfirmedLibrary' => $history['unconfirmed'],
+                'lastActivity' => $history['last_activity'],
+                'lastPlayedAt' => $history['last_played_at'],
+                'lastTitleDefault' => $history['last_title_default'],
+                'lastUserDefault' => $history['last_user_default'],
+                'lastPlayed' => $history['last_played'],
+                'lastUser' => $history['last_user'],
+            ]);
+        }
+
+        $other = [];
+        foreach ($byName as $name => $history) {
+            $other[] = [
+                'name' => (string) $name,
+                'totalPlaysRaw' => $history['plays'],
+                'playbackRaw' => $history['watch_sec'],
+                'playbackEstimated' => $history['estimated'],
+            ];
+        }
+        usort($other, static fn (array $a, array $b): int => $b['totalPlaysRaw'] <=> $a['totalPlaysRaw']
+            ?: strcmp($a['name'], $b['name']));
+
+        return ['summary' => $summary, 'libraries' => $libraries, 'otherLibraries' => $other, 'historyAvailable' => $available];
     }
 
     /**
      * @param array<string, mixed> $folder
-     * @param array<int, \Dibi\Row> $historyRows
+     * @param array<string, mixed>|null $counts
      * @return array<string, mixed>
      */
-    private function unavailableLibraryCard(array $folder, array $historyRows, bool $historyAvailable): array
+    private function libraryCard(array $folder, ?array $counts): array
     {
         /** @var array<string, string> $meta */
-        $meta = is_array($folder['DashboardMeta'] ?? null) ? $folder['DashboardMeta'] : $this->metaFor(
-            (string) ($folder['Name'] ?? 'Library'),
-            strtolower((string) ($folder['CollectionType'] ?? '')),
-        );
+        $meta = $folder['DashboardMeta'];
         $id = (string) ($folder['Id'] ?? '');
-        $name = (string) ($meta['display'] ?? $folder['Name'] ?? 'Library');
-        $kind = (string) ($meta['kind'] ?? 'mixed');
-        $accent = (string) ($meta['accent'] ?? '#7c5cff');
-        $actualName = (string) ($folder['DashboardName'] ?? $folder['Name'] ?? $name);
-        $libraryHistory = $historyAvailable
-            ? $this->libraryHistory($historyRows, $name, $actualName)
-            : $this->unavailableHistory();
+        $name = $meta['display'];
+        $kind = $meta['kind'];
+        $accent = $meta['accent'];
+        $totalFiles = (int) ($counts['total'] ?? 0);
 
         return [
             'name' => $name,
-            'originalName' => $actualName,
+            'originalName' => (string) ($folder['DashboardName'] ?? $name),
             'type' => $this->typeLabel($kind),
             'kind' => $kind,
-            'glyph' => (string) ($meta['glyph'] ?? $this->glyphFor($name)),
+            'glyph' => $meta['glyph'],
             'accent' => $accent,
             'chipBg' => $this->alpha($accent, .15),
             'chipBorder' => $this->alpha($accent, .3),
             'banner' => $this->banner($id, $kind),
-            'totalFiles' => 'Unavailable',
-            'totalFilesRaw' => 0,
-            'totalPlays' => $historyAvailable ? $this->comma((int) $libraryHistory['plays']) : 'Unavailable',
-            'totalPlaysRaw' => (int) $libraryHistory['plays'],
-            'playback' => $historyAvailable ? $this->longDuration((int) $libraryHistory['watch_sec']) : 'Unavailable',
-            'playbackRaw' => (int) $libraryHistory['watch_sec'],
-            'playbackEstimated' => $libraryHistory['estimated'],
-            'playbackAvailable' => $historyAvailable,
-            'lastActivity' => (string) $libraryHistory['last_activity'],
-            'lastPlayedAt' => $libraryHistory['last_played_at'],
-            'lastTitleDefault' => $libraryHistory['last_title_default'],
-            'lastUserDefault' => $libraryHistory['last_user_default'],
-            'lastPlayed' => (string) $libraryHistory['last_played'],
-            'lastUser' => (string) $libraryHistory['last_user'],
-            'breakdown' => [],
-            'available' => false,
+            'totalFiles' => $counts === null ? 'Unavailable' : $this->comma($totalFiles),
+            'totalFilesRaw' => $totalFiles,
+            'breakdown' => $counts['breakdown'] ?? [],
+            'available' => $counts !== null,
             'isMovies' => $kind === 'movies' || $kind === 'standup' || $kind === 'events',
             'isTv' => $kind === 'tv',
             'isAnime' => $kind === 'anime',
@@ -738,33 +739,23 @@ final class LibraryOverviewService
     }
 
     /**
-     * Plays whose stored real library name matches this library.
-     * $rows are per-item summaries (plays / watch_sec) from itemPlaySummaries().
-     *
-     * @param array<int, \Dibi\Row|array<string, mixed>> $rows
-     * @return array{plays: int, watch_sec: int, estimated: bool, last_activity: string, last_played: string, last_user: string, last_played_at: int|null, last_title_default: bool, last_user_default: bool}
+     * @param array<int, \Dibi\Row> $rows Item summaries for one exact library name.
+     * @return array{plays: int, watch_sec: int, estimated: bool, unconfirmed: bool, last_activity: string, last_played: string, last_user: string, last_played_at: int|null, last_title_default: bool, last_user_default: bool}
      */
-    private function libraryHistory(array $rows, string $displayName, string $actualName): array
+    private function libraryHistory(array $rows): array
     {
         $plays = 0;
         $watchSec = 0;
         $estimated = false;
+        $unconfirmed = false;
         $last = null;
-        $wanted = array_map(
-            static fn (string $name): string => mb_strtolower($name),
-            array_values(array_filter([$displayName, $actualName], static fn (string $name): bool => $name !== ''))
-        );
-
         foreach ($rows as $row) {
-            $resolved = (string) ($row['library'] ?? '');
-            if (!in_array(mb_strtolower($resolved), $wanted, true)) {
-                continue;
-            }
-
             $plays += (int) ($row['plays'] ?? 1);
             $watchSec += (int) ($row['watch_sec'] ?? $row['watched_sec'] ?? 0);
             $estimated = $estimated || (int) ($row['estimated_plays'] ?? 1) > 0;
-            if ($last === null || (string) $row['started_at'] > (string) $last['started_at']) {
+            $unconfirmed = $unconfirmed || (int) ($row['unresolved_plays'] ?? 0) > 0;
+            if ($last === null || [(string) $row['started_at'], (int) ($row['id'] ?? 0)]
+                > [(string) $last['started_at'], (int) ($last['id'] ?? 0)]) {
                 $last = $row;
             }
         }
@@ -774,6 +765,7 @@ final class LibraryOverviewService
                 'plays' => 0,
                 'watch_sec' => 0,
                 'estimated' => false,
+                'unconfirmed' => false,
                 'last_activity' => 'No plays yet',
                 'last_played' => 'No playback recorded',
                 'last_user' => 'Unknown user',
@@ -794,22 +786,24 @@ final class LibraryOverviewService
             'plays' => $plays,
             'watch_sec' => $watchSec,
             'estimated' => $estimated,
+            'unconfirmed' => $unconfirmed,
             'last_activity' => $this->relativeTime($lastDate),
             'last_played' => $episode !== '' ? $title . ' - ' . $episode : $title,
             'last_user' => (string) ($last['user_name'] ?? 'Unknown user'),
             'last_played_at' => $lastDate->getTimestamp(),
             'last_title_default' => $series === '' && $item === '',
-            'last_user_default' => !isset($last['user_name']),
+            'last_user_default' => trim((string) ($last['user_name'] ?? '')) === '',
         ];
     }
 
-    /** @return array{plays: int, watch_sec: int, estimated: bool, last_activity: string, last_played: string, last_user: string, last_played_at: null, last_title_default: bool, last_user_default: bool} */
+    /** @return array{plays: int, watch_sec: int, estimated: bool, unconfirmed: bool, last_activity: string, last_played: string, last_user: string, last_played_at: null, last_title_default: bool, last_user_default: bool} */
     private function unavailableHistory(): array
     {
         return [
             'plays' => 0,
             'watch_sec' => 0,
             'estimated' => false,
+            'unconfirmed' => false,
             'last_activity' => 'History unavailable',
             'last_played' => 'Playback history could not be read',
             'last_user' => 'Unavailable',
@@ -821,25 +815,20 @@ final class LibraryOverviewService
 
     /**
      * @param array<int, array<string, mixed>> $libraries
+     * @param array<array-key, array<string, mixed>> $history
      * @return array<int, array<string, mixed>>
      */
-    private function summary(array $libraries): array
+    private function summary(array $libraries, array $history, bool $historyAvailable): array
     {
         $items = 0;
-        $plays = 0;
-        $playback = 0;
-        $estimated = false;
         $complete = true;
-        $historyAvailable = true;
-
         foreach ($libraries as $library) {
             $items += (int) ($library['totalFilesRaw'] ?? 0);
-            $plays += (int) ($library['totalPlaysRaw'] ?? 0);
-            $playback += (int) ($library['playbackRaw'] ?? 0);
-            $estimated = $estimated || ($library['playbackEstimated'] ?? false);
             $complete = $complete && ($library['available'] ?? true) === true;
-            $historyAvailable = $historyAvailable && ($library['playbackAvailable'] ?? true) === true;
         }
+        $plays = (int) array_sum(array_column($history, 'plays'));
+        $playback = (int) array_sum(array_column($history, 'watch_sec'));
+        $estimated = in_array(true, array_column($history, 'estimated'), true);
 
         return [
             ['key' => 'title', 'subKey' => 'selected_libraries', 'raw' => count($libraries),

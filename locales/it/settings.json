@@ -254,8 +254,8 @@
     {
         "key": "settings.short_plays",
         "status": "draft",
-        "text": "Riproduzioni brevi",
-        "source": "sha256:bd62403004001faa07f9ae86d98505469a9023395692d808b7177d8dcb58cf22"
+        "text": "Monitoraggio delle riproduzioni",
+        "source": "sha256:977550e405146aed66460a4b44360aafd2e2d10ac197c4df863683d9a2f4ff27"
     },
     {
         "key": "settings.minimum_viewing",
@@ -1250,8 +1250,8 @@
     {
         "key": "settings.short_plays_help",
         "status": "draft",
-        "text": "Si applica a Cronologia, Statistiche e Riepilogo mensile su tutti i server connessi.",
-        "source": "sha256:0e02ed17ce98bf41afa806dd135cef5ce93d86479178b7521b4d795588f12d86"
+        "text": "Queste impostazioni si applicano a tutti i server collegati.",
+        "source": "sha256:35fcfb5a96b294a31fa7f05c918627a33aafae990c6d9e3783ccb1ef0bb51192"
     },
     {
         "key": "settings.seerr_intro",
@@ -2736,5 +2736,35 @@
         "status": "draft",
         "text": "Impostazione di ricerca Arrs non valida.",
         "source": "sha256:add1ecf8f4bb0c06eeb86abb0199f37343e9eeb222ba38a671e6ff700926c358"
+    },
+    {
+        "key": "settings.collection_notice_minimum",
+        "status": "draft",
+        "text": "Durata minima dell’interruzione per un avviso nei resoconti",
+        "source": "sha256:7f592338b07430c6c31d9494f10b79801a7b95625ede5e805b1916a54627baa0"
+    },
+    {
+        "key": "settings.collection_notice_all",
+        "status": "draft",
+        "text": "Qualsiasi interruzione",
+        "source": "sha256:7b09e5752a9d27e679d0f4a337e8535e17595d874196e82dc95800c172e6e55e"
+    },
+    {
+        "key": "settings.collection_notice_help",
+        "status": "draft",
+        "text": "Riguarda solo l’avviso nelle statistiche, nei profili e nei riepiloghi. Le interruzioni più brevi restano visibili in Stato del sistema. Le notifiche non cambiano.",
+        "source": "sha256:39a7b2125715d41eed7002b110f5b85b6f1ce680f8a34a6bd0736ce33f0879fb"
+    },
+    {
+        "key": "settings.collection_notice_invalid",
+        "status": "draft",
+        "text": "Scegli dall’elenco la durata minima dell’interruzione.",
+        "source": "sha256:a004dbe59c6a5f2a55e1ac0085850a69746179527e1b87bee905153a624cc905"
+    },
+    {
+        "key": "settings.poster_list",
+        "status": "draft",
+        "text": "Elenco delle locandine",
+        "source": "sha256:731e0d7bed31f343255736000001a5d97c6b1520cfe13652b2a421492f23ba3a"
     }
 ]

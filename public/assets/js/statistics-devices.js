@@ -94,6 +94,8 @@
         setValue('known', payload.known);
         setValue('seen', payload.seen);
         setValue('active', payload.active);
+        const live = section.querySelector('[data-device-live]');
+        if (live) live.hidden = !(Number(payload.active) > 0);
 
         const rangeCopy = section.querySelector('[data-device-range-copy]');
         if (rangeCopy) {

@@ -16,19 +16,24 @@ final class PilotNowPlayingTest extends TestCase
     protected function setUp(): void
     {
         if (!LocaleRegistry::localizationAvailable()) {
-            self::markTestSkipped('Czech pilot needs native ICU.');
+            self::markTestSkipped('Localized playback needs native ICU.');
+        }
+    }
+
+    private function view(Translator $translator): View
+    {
+        $debug = getenv('APP_DEBUG');
+        putenv('APP_DEBUG=true');
+        try {
+            return new View($translator);
+        } finally {
+            putenv($debug === false ? 'APP_DEBUG' : 'APP_DEBUG=' . $debug);
         }
     }
 
     public function testCzechFirstPaintPreservesNamesAndUsesOneDictionary(): void
     {
-        $debug = getenv('APP_DEBUG');
-        putenv('APP_DEBUG=true');
-        try {
-            $view = new View($this->translator());
-        } finally {
-            putenv($debug === false ? 'APP_DEBUG' : 'APP_DEBUG=' . $debug);
-        }
+        $view = $this->view($this->translator());
         $stream = $this->pausedAudioTranscode();
         $html = $this->render($view, [
             'server_label' => null,
@@ -65,6 +70,29 @@ final class PilotNowPlayingTest extends TestCase
         self::assertStringContainsString('playback.downloads_open', $idle);
         self::assertStringNotContainsString('playback.recent_count', $idle);
         self::assertStringNotContainsString('data-recently-added aria-labelledby=', $idle);
+    }
+
+    public function testGermanBitratesUseTheSameUnitsOnFirstRenderAndInLiveCards(): void
+    {
+        $translator = new Translator(new Catalog(ROOT_DIR . '/locales'), 'de', 'Europe/Berlin');
+        $stream = $this->pausedAudioTranscode();
+        $html = $this->render($this->view($translator), [
+            'server_label' => null,
+            'downloads_configured' => false,
+            'show_recently_added' => false,
+            'streams' => [$stream],
+            'is_loading' => false,
+            'stats' => $this->stats(),
+        ]);
+        self::assertStringContainsString('<span>1,5</span><small>Mbit/s</small>', $html);
+        self::assertStringContainsString('playback.unit_mbps', $html);
+        self::assertStringContainsString('1,5 Mbit/s</strong>', $html);
+        $presentation = new NowPlayingPresentation($translator);
+        self::assertSame('1,5 Mbit/s', $presentation->stream($stream)['bitrateLabel']);
+        self::assertSame('450 kbit/s', $presentation->stream(array_replace($stream, ['bitrate' => 450000]))['bitrateLabel']);
+        unset($stream['bitrate']);
+        $stream['bitrateLabel'] = 'Legacy bitrate';
+        self::assertSame('Legacy bitrate', $presentation->stream($stream)['bitrateLabel']);
     }
 
     public function testPresentationLeavesMapperCodesAndStorageFieldsIntact(): void

@@ -846,12 +846,6 @@
         "source": "sha256:62319625da2f1d94e72f557e68b62dd712ddf83ac1c575f32e3af634d6c1b11b"
     },
     {
-        "key": "downloads.no_current_downloads_are_available_to_display_772",
-        "status": "draft",
-        "text": "Nessun download attuale da mostrare.",
-        "source": "sha256:fb6cff39b0482ece716ccdf71b631206444eb6642ed04666e289765724fba405"
-    },
-    {
         "key": "downloads.the_latest_download_update_could_not_be",
         "status": "draft",
         "text": "Impossibile caricare l’ultimo aggiornamento dei download.",

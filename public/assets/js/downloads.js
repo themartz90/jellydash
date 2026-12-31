@@ -794,9 +794,11 @@
             const disabled = connections.length && connections.every((item) => item.status === 'disabled');
             const filtered = connections.some((item) => item.filter_mode === 'selected');
             copy.append(node('h2', '', disabled ? t("monitoring_is_disabled", 'Monitoring is disabled') : t("no_downloads_to_show", 'No downloads to show')));
-            copy.append(node('p', '', disabled
-                ? t("enable_a_client_in_manage_clients_to", 'Enable a client in Manage clients to resume monitoring.')
-                : filtered ? t("no_current_downloads_are_available_to_display", 'No current downloads are available to display with the selected filters.') : t("no_current_downloads_are_available_to_display_772", 'No current downloads are available to display.')));
+            if (disabled || filtered) {
+                copy.append(node('p', '', disabled
+                    ? t("enable_a_client_in_manage_clients_to", 'Enable a client in Manage clients to resume monitoring.')
+                    : t("no_current_downloads_are_available_to_display", 'No current downloads are available to display with the selected filters.')));
+            }
             idle.append(copy);
             panel.append(idle);
         }

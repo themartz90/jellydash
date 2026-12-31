@@ -50,8 +50,8 @@
     {
         "key": "statistics.most_viewers",
         "status": "draft",
-        "text": "Nejvíce diváků v tomto období",
-        "source": "sha256:9ae1dabe0312d017af85f24aa0801a70476afeaefb074378df3241d231c575c2"
+        "text": "Podle diváků za období, pak podle přehrání",
+        "source": "sha256:d43bf52dae9b362bfc7e685704b18128002f5fa4e4965c771cd9134afeb3bb0a"
     },
     {
         "key": "statistics.most_watched",
@@ -62,8 +62,8 @@
     {
         "key": "statistics.ranked_plays",
         "status": "draft",
-        "text": "Seřazeno podle počtu přehrání",
-        "source": "sha256:12f28bcafa53ec21a06f84415bb4d2412b520621ef9cddf67804e9626c621028"
+        "text": "Za celou dobu podle počtu přehrání",
+        "source": "sha256:916d144ca164952da909e3b2ceeabf24baa6cc0baae6cdf5ea0b27801c91cba3"
     },
     {
         "key": "statistics.tv_shows",
@@ -1233,5 +1233,35 @@
         },
         "status": "draft",
         "source": "sha256:7bd3a4103360c942a665aca5eeca92c6c642794000d909cdb7c347c974b9b7fa"
+    },
+    {
+        "key": "statistics.collection_dismiss",
+        "status": "draft",
+        "text": "Skrýt",
+        "source": "sha256:fad634ca89bd346fdb5dd4013eaa4b859dfaec1eede3495b5aa869f7fa3b4cff"
+    },
+    {
+        "key": "statistics.collection_incomplete",
+        "status": "draft",
+        "text": "Některá přehrání mohou chybět.",
+        "source": "sha256:9fa0cd87d16e1b001b2f77edd230fe966bcbe72d3e238f541eabe2e7866580fb"
+    },
+    {
+        "key": "statistics.title_rankings",
+        "status": "draft",
+        "text": "Žebříčky titulů",
+        "source": "sha256:d62da208be3f8e23a6b8de8c9623df3ba92b83ee6f78f45ecacf4cd5eee20c8e"
+    },
+    {
+        "key": "statistics.most_viewers_time",
+        "status": "draft",
+        "text": "Podle diváků za období, pak podle doby sledování",
+        "source": "sha256:c839438c1c25f0c9a2071486f3d3eb5f34ad8a3e5538078bb60793f5e0ba3e56"
+    },
+    {
+        "key": "statistics.ranked_time",
+        "status": "draft",
+        "text": "Za celou dobu podle doby sledování",
+        "source": "sha256:b90297a59cf2463326985455513e06a1607663e5f62e20384ad4af213a23944c"
     }
 ]

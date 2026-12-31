@@ -307,6 +307,22 @@ require __DIR__ . '/public/index.php';
         const soloCookie = (soloSettings.headers.get('set-cookie') ?? '').split(';')[0];
         const soloCsrf = (await soloSettings.text()).match(/name="csrf-token" content="([^"]+)"/)?.[1];
         assert.ok(soloCookie && soloCsrf);
+        const saveTracking = (minutes, section = 'short-plays') => fetch(app + '/settings?req=settings', {
+            method: 'POST', headers: {Cookie: soloCookie}, redirect: 'manual',
+            body: new URLSearchParams({csrf_token: soloCsrf, settings_section: section, collection_notice_minutes: minutes}),
+        });
+        const selectedThreshold = async () => {
+            const response = await fetch(app + '/settings?section=tracking', {headers: {Cookie: soloCookie}});
+            const menu = (await response.text()).match(/<select name="collection_notice_minutes"[^>]*>([\s\S]*?)<\/select>/);
+            return menu?.[1].match(/value="(\d+)" selected/)?.[1];
+        };
+        assert.equal(await selectedThreshold(), '5');
+        assert.equal((await saveTracking('3')).status, 400);
+        assert.equal((await saveTracking('0')).status, 302);
+        assert.equal(await selectedThreshold(), '0');
+        assert.equal((await saveTracking('10', 'downloads')).status, 302);
+        assert.equal(await selectedThreshold(), '0');
+        assert.equal((await saveTracking('5')).status, 302);
         // A new server has neither another year nor another viewer to select.
         const firstYear = await fetch(app + '/statistics/year');
         assert.equal(firstYear.status, 200);

@@ -63,9 +63,21 @@ without a check, with a minimum allowance of 90 seconds. It counts from
 the first expected check that didn't arrive. This can happen when the
 poller is stopped, including during maintenance.
 
-Statistics, Monthly recap and Year in Review warn anyone viewing an affected
-period that some plays may be missing. A gap can't tell you whether anyone
-was actually watching. Each server keeps up to 96 interruptions that were
+Statistics, viewer profiles and both recaps show a warning when a single
+interruption lasts at least five minutes. Change the minimum in **Settings >
+Tracking & Exclusions > Playback tracking**. Choose **Any interruption** to
+see the warning for short gaps too. When all the gaps are shorter than the
+minimum, there's just a note at the end of the report. System status still
+lists each interruption. This setting doesn't affect notifications.
+
+Once collection resumes, **Dismiss** turns the warning into a short note.
+Your browser remembers the interruptions in that report for your account
+and server. A new interruption that meets the minimum brings the warning
+back. Recap images still mention gaps of any length, even after you dismiss
+the warning.
+
+A gap can't tell you whether anyone was actually watching. Each server
+keeps up to 96 interruptions that were
 ongoing or ended within the last 400 days. The log starts with the first
 check after the feature is installed. It can't reconstruct earlier gaps.
 

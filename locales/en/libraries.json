@@ -160,11 +160,6 @@
         "text": "No plays yet"
     },
     {
-        "key": "libraries.no_recorded_playback",
-        "params": {},
-        "text": "No playback recorded"
-    },
-    {
         "key": "libraries.unknown_user",
         "params": {},
         "text": "Unknown user"
@@ -539,8 +534,33 @@
         "text": "{percent} of server plays"
     },
     {
-        "key": "libraries.never_played_insight",
+        "key": "libraries.share_by",
         "params": {},
-        "text": "No recorded plays yet"
+        "text": "Library share",
+        "note": "Label for the switch between each library’s share of plays and its share of watch time."
+    },
+    {
+        "key": "libraries.share_of_time",
+        "params": {
+            "percent": "text"
+        },
+        "text": "{percent} of server watch time",
+        "note": "The share of total watch time attributed to a library. The value includes the localized percent sign."
+    },
+    {
+        "key": "libraries.unmatched_title",
+        "params": {},
+        "text": "Unmatched plays"
+    },
+    {
+        "key": "libraries.unmatched_help",
+        "params": {},
+        "text": "These plays count towards the totals. The library name in History is missing or doesn’t match exactly one current library."
+    },
+    {
+        "key": "libraries.unconfirmed_name",
+        "params": {},
+        "text": "Some plays use an unconfirmed library name from History.",
+        "note": "The stored library filter matches these plays, but Jellyfin has not confirmed the library name for all of them. A media type label can match a current library name."
     }
 ]

@@ -102,7 +102,7 @@
             setStatBlock('[data-stat-block="bandwidth"]', '', '', unavailable);
             setStatBlock('[data-stat-block="transcoding"]', '', '', unavailable);
         } else if (streams > 0) {
-            setStatBlock('[data-stat-block="bandwidth"]', formatNumber(bandwidth, 1), 'Mbps', null);
+            setStatBlock('[data-stat-block="bandwidth"]', formatNumber(bandwidth, 1), text('unit_mbps', 'Mbps'), null);
             setStatBlock('[data-stat-block="transcoding"]', formatNumber(transcodes, 0), `/ ${formatNumber(streams, 0)}`, null);
         } else {
             setStatBlock('[data-stat-block="bandwidth"]', '', '', text('idle', 'Idle'));

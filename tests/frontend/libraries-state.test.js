@@ -32,16 +32,25 @@ function harness(fetchResult, i18n, rootDataset = {}) {
     const grid = element(['is-loading']);
     const status = element();
     const root = element();
+    const other = element();
+    const otherList = element();
+    const metric = {};
+    other.hidden = true;
+    other.querySelector = () => otherList;
     root.dataset = { ...rootDataset };
     const nodes = {
         '[data-libraries-root]': root,
         '[data-library-summary]': summary,
         '[data-library-grid]': grid,
+        '[data-other-libraries]': other,
         '[data-libraries-status]': status,
     };
     vm.runInNewContext(script, {
         document: { querySelector: (selector) => nodes[selector] || null },
-        window: { setTimeout: () => 1, clearTimeout() {}, JellydashI18n: i18n },
+        window: {
+            setTimeout: () => 1, clearTimeout() {}, JellydashI18n: i18n,
+            JellydashPlaybackMetric: { init(change) { metric.select = change; change('plays'); } },
+        },
         fetch: fetchResult,
         AbortController,
         String,
@@ -49,7 +58,7 @@ function harness(fetchResult, i18n, rootDataset = {}) {
         Error,
     }, { filename: 'public/assets/js/libraries.js' });
 
-    return { summary, grid, status, cards };
+    return { summary, grid, status, cards, other, otherList, metric };
 }
 
 async function settle() {
@@ -107,6 +116,10 @@ async function testMixedLibraryLabelsPlayableItems() {
     assert.match(page.grid.innerHTML, /9 playable items/);
     assert.match(page.grid.innerHTML, /<dt>Playable Items<\/dt>\s*<dd>9<\/dd>/);
     assert.match(page.grid.innerHTML, /6<\/strong>Episodes/);
+    assert.match(page.grid.innerHTML, /No plays yet/);
+    assert.doesNotMatch(page.grid.innerHTML, /Unknown user|Last Played|No recorded plays yet|No playback recorded/);
+    assert.equal(page.other.hidden, true);
+    assert.equal(page.metric.select, undefined);
     assert.doesNotMatch(page.grid.innerHTML, /library-history-link/, 'Libraries with zero recorded plays hide the History drilldown link');
 }
 
@@ -140,6 +153,65 @@ async function testLibraryHistoryDrilldownLinksPreserveServerAndSkipUnavailable(
     }), undefined, { historyUrl: '/history?server=cabin-42' });
     await settle();
     assert.match(scoped.grid.innerHTML, /href="\/history\?server=cabin-42&amp;library=Sci-Fi%20%26%204K&amp;range=all"/);
+}
+
+async function testSharesIncludePlaysOutsideTheCurrentLibraries() {
+    const page = harness(async () => ({
+        ok: true,
+        json: async () => ({
+            summary: [{key: 'total_plays', raw: 371}, {key: 'estimated_playback', raw: 10000, duration: true}],
+            libraries: [
+                {name: 'Series', totalPlaysRaw: 171, playbackRaw: 2100, lastUserDefault: true},
+                {name: 'Movies', totalPlaysRaw: 142, playbackRaw: 0, hasUnconfirmedLibrary: true},
+                {name: 'Music', totalPlaysRaw: 1, playbackRaw: 1},
+            ],
+            otherLibraries: [
+                {name: 'Anime & <old>', totalPlaysRaw: 53, playbackRaw: 7800, playbackEstimated: true},
+                {name: '', totalPlaysRaw: 2, playbackRaw: 59},
+                {name: '   ', totalPlaysRaw: 1, playbackRaw: 1},
+                {name: ' TV ', totalPlaysRaw: 1, playbackRaw: 39},
+            ],
+        }),
+    }), {
+        number: String, t: id => id, percent: value => value + '\u00a0%',
+    }, { historyUrl: '/history?server=cabin-42' });
+    await settle();
+    assert.match(page.grid.innerHTML, /46\u00a0% of server plays/);
+    assert.match(page.grid.innerHTML, /&lt;1\u00a0% of server plays/);
+    assert.match(page.grid.innerHTML, /width: 0\.26\d+%/);
+    assert.match(page.grid.innerHTML, /Unknown user/);
+    assert.equal((page.grid.innerHTML.match(/unconfirmed library name/g) || []).length, 1);
+    assert.equal(page.other.hidden, false);
+    assert.match(page.otherList.innerHTML, /Anime &amp; &lt;old&gt;/);
+    assert.match(page.otherList.innerHTML, /53 plays/);
+    assert.match(page.otherList.innerHTML, /Estimated watch time/);
+    assert.equal((page.otherList.innerHTML.match(/Unknown library/g) || []).length, 2);
+    assert.match(page.otherList.innerHTML, /2 plays · Watch time &lt;1m/);
+    assert.equal((page.otherList.innerHTML.match(/href=/g) || []).length, 1);
+    assert.match(page.otherList.innerHTML, /href="\/history\?server=cabin-42&amp;library=Anime%20%26%20%3Cold%3E&amp;range=all"/);
+    page.metric.select('time');
+    assert.match(page.grid.innerHTML, /21\u00a0% of server watch time/);
+    assert.match(page.grid.innerHTML, /0\u00a0% of server watch time/);
+    assert.match(page.grid.innerHTML, /&lt;1\u00a0% of server watch time/);
+    assert.match(page.grid.innerHTML, /≈/);
+    assert.doesNotMatch(page.grid.innerHTML, /of server plays|No plays yet/);
+    page.metric.select('plays');
+    assert.match(page.grid.innerHTML, /46\u00a0% of server plays/);
+}
+
+async function testHistoricalNamesWithoutAnyCurrentLibrary() {
+    const page = harness(async () => ({
+        ok: true,
+        json: async () => ({
+            libraries: [], summary: [{key: 'total_plays', raw: 1}],
+            otherLibraries: [{name: 'Old', totalPlaysRaw: 1, playbackRaw: 0}],
+        }),
+    }));
+    await settle();
+    assert.match(page.grid.innerHTML, /No matching Jellyfin libraries/);
+    assert.equal(page.other.hidden, false);
+    assert.match(page.otherList.innerHTML, /1 play · Watch time 0m/);
+    assert.equal(page.metric.select, undefined);
 }
 
 async function testCzechFreshAndWarmCache() {
@@ -187,6 +259,8 @@ async function testCzechFreshAndWarmCache() {
     await testEmptyResultDoesNotNamePersonalLibraries();
     await testMixedLibraryLabelsPlayableItems();
     await testLibraryHistoryDrilldownLinksPreserveServerAndSkipUnavailable();
+    await testSharesIncludePlaysOutsideTheCurrentLibraries();
+    await testHistoricalNamesWithoutAnyCurrentLibrary();
     await testCzechFreshAndWarmCache();
     process.stdout.write('Libraries state tests passed.\n');
 })().catch((error) => {

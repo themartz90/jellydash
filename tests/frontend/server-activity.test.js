@@ -43,6 +43,26 @@ function harness({ locale, i18n, formats = Intl, serverId = '' } = {}) {
 }
 
 (async () => {
+    const catalog = require('../../locales/de/server_activity.json');
+    const labels = new Map(catalog.map(entry => [entry.key, entry.text]));
+    const german = harness({ locale: 'de', i18n: { formatTag: 'de-DE', tOr: (key, fallback) => labels.get(key) ?? fallback } });
+    const types = ['SessionStarted', 'SessionEnded', 'VideoPlaybackStopped', 'CustomPlugin.Event'];
+    const expectedTypes = ['Sitzung gestartet', 'Sitzung beendet', 'Wiedergabe beendet', 'Custom Plugin Event'];
+    german.requests[0].resolve(overview);
+    german.requests[1].resolve(events({ types, items: types.map(type => ({
+        timestamp: NOW / 1000, name: 'Original ' + type, type, severity: 'Information', has_user: false,
+    })) }));
+    await flush();
+    for (const [index, type] of types.entries()) {
+        assert.equal(german.nodes.type.options.find(option => option.value === type).textContent, expectedTypes[index]);
+        const row = german.nodes.events.children[index + 1].children[2];
+        assert.equal(row.children[0].textContent, 'Original ' + type);
+        assert.equal(row.children[1].children[0].textContent, expectedTypes[index]);
+    }
+    german.nodes.type.value = types[2];
+    german.nodes.filters.listeners.submit({ preventDefault() {} });
+    assert.match(german.requests.at(-1).url, /type=VideoPlaybackStopped/);
+
     const cached = harness();
     const previousUpdate = NOW / 1000 - 125;
     const lastSuccess = new Intl.DateTimeFormat(undefined, { timeZone: 'UTC', year: 'numeric', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit', second: '2-digit' }).format(new Date(previousUpdate * 1000));

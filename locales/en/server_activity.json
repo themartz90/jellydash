@@ -711,5 +711,45 @@
         "key": "server_activity.run_task_disabled",
         "params": {},
         "text": "Running scheduled tasks is disabled in Settings."
+    },
+    {
+        "key": "server_activity.session_started",
+        "params": {},
+        "text": "Session started"
+    },
+    {
+        "key": "server_activity.session_ended",
+        "params": {},
+        "text": "Session ended"
+    },
+    {
+        "key": "server_activity.video_started",
+        "params": {},
+        "text": "Video playback started"
+    },
+    {
+        "key": "server_activity.video_stopped",
+        "params": {},
+        "text": "Video playback stopped"
+    },
+    {
+        "key": "server_activity.audio_started",
+        "params": {},
+        "text": "Audio playback started"
+    },
+    {
+        "key": "server_activity.audio_stopped",
+        "params": {},
+        "text": "Audio playback stopped"
+    },
+    {
+        "key": "server_activity.task_completed",
+        "params": {},
+        "text": "Task completed"
+    },
+    {
+        "key": "server_activity.plugin_updated",
+        "params": {},
+        "text": "Plugin updated"
     }
 ]

@@ -57,7 +57,7 @@ final class ViewerProfileController extends Controller
 
         $this->render('statistics/viewer', [
             'past' => $past,
-            'history_interrupted' => HistoryCoverage::interrupted(
+            'history_coverage' => HistoryCoverage::report(
                 $server->source,
                 $profile['periodStart'] === null ? null : new \DateTimeImmutable((string) $profile['periodStart']),
                 (new \DateTimeImmutable((string) $profile['periodLastDay']))->modify('+1 day'),

@@ -1221,5 +1221,17 @@
         "key": "playback.network_remote",
         "params": {},
         "text": "Remote"
+    },
+    {
+        "key": "playback.unit_mbps",
+        "params": {},
+        "text": "Mbps",
+        "note": "Megabits per second. Used for total bandwidth and individual stream bitrates."
+    },
+    {
+        "key": "playback.unit_kbps",
+        "params": {},
+        "text": "Kbps",
+        "note": "Kilobits per second for an individual stream."
     }
 ]

@@ -414,6 +414,13 @@ use Mk\Framework\View;
                 $reject(400, 'settings.minimum_viewing_invalid', 'Minimum viewing time must be a whole number from 0 to 2147483647 seconds.');
             }
         }
+        $collectionNoticeMinutes = null;
+        if (($all || $section === 'short-plays') && array_key_exists('collection_notice_minutes', $_POST)) {
+            $collectionNoticeMinutes = \Mk\Framework\Health\HistoryCoverage::parseMinutes($_POST['collection_notice_minutes']);
+            if ($collectionNoticeMinutes === null) {
+                $reject(400, 'settings.collection_notice_invalid', 'Select a minimum interruption length from the list.');
+            }
+        }
         $completionThresholdPct = null;
         if (($all || $section === 'short-plays' || $section === 'exclusions') && array_key_exists('completion_threshold_pct', $_POST)) {
             $completionThresholdPct = \Mk\Framework\Jellyfin\CompletionThreshold::parse($_POST['completion_threshold_pct']);
@@ -527,6 +534,9 @@ use Mk\Framework\View;
         }
         if ($completionThresholdPct !== null) {
             \Mk\Framework\AppSettings::set('completion_threshold_pct', (string) $completionThresholdPct);
+        }
+        if ($collectionNoticeMinutes !== null) {
+            AppSettings::set('collection_notice_minutes', (string) $collectionNoticeMinutes);
         }
 
         $redirect = match ($section) {

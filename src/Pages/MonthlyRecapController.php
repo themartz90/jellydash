@@ -29,8 +29,8 @@ final class MonthlyRecapController extends Controller
         );
         $data = (new MonthlyRecapPresentation($this->view->translator()))->page($data);
         $start = new \DateTimeImmutable($data['recap']['month'] . '-01');
-        $data['history_interrupted'] = HistoryCoverage::interrupted($server->source, $start, $start->modify('+1 month'));
-        $data['recap']['export']['interrupted'] = $data['history_interrupted'];
+        $data['history_coverage'] = HistoryCoverage::report($server->source, $start, $start->modify('+1 month'));
+        $data['recap']['export']['interrupted'] = $data['history_coverage']->interrupted;
         $this->render('statistics/recap', array_merge($data, [
             'layout' => $this->layout([
                 'title' => 'Monthly recap',
