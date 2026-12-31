@@ -412,5 +412,59 @@
         "text": "Notes de version complètes",
         "status": "draft",
         "source": "sha256:3bb4acc395d80cdad28d7d5891789e1f7d468c6107956e14bf3ac86f31b1762e"
+    },
+    {
+        "key": "release_dialog.v2_8_0_title",
+        "text": "Intégration Arrs et italien",
+        "status": "draft",
+        "source": "sha256:4de877668ecc57ce5164e0d9e790465430676261a8713d3258546e034830f195"
+    },
+    {
+        "key": "release_dialog.v2_8_0_summary",
+        "text": "Connectez Sonarr et Radarr pour suivre les sorties à venir, les files actives, les alertes de santé et les éléments manquants dans Jellydash, et passez l'interface en italien.",
+        "status": "draft",
+        "source": "sha256:64dc3c84e3cc2d9dcc9c8f9da7b167549f58082c73082c20ec5fa5d0b7c1048b"
+    },
+    {
+        "key": "release_dialog.v2_8_0_highlight_1",
+        "text": "Connectez une ou plusieurs instances Sonarr et Radarr dans Paramètres > Connexions, avec des liens externes facultatifs pour le navigateur. La page Arrs reste masquée tant qu'aucune instance n'est ajoutée.",
+        "status": "draft",
+        "source": "sha256:10cd333627f1e8ccfe584a9222d5aa0b17d98223595c73004f12d54493add017"
+    },
+    {
+        "key": "release_dialog.v2_8_0_highlight_2",
+        "text": "Suivez les épisodes et films à venir dans un calendrier sur 7, 14 ou 30 jours avec affiches relayées par le serveur, ou passez de la vue d'ensemble combinée aux onglets de chaque service.",
+        "status": "draft",
+        "source": "sha256:7354996b5131f6941f710a84e4380bc8fb63617a5729adad90a1ff0a03dd7c5a"
+    },
+    {
+        "key": "release_dialog.v2_8_0_highlight_3",
+        "text": "Consultez la progression et les alertes d'importation dans Activité et file, les avis d'état du système, l'espace disque et la répartition de la bibliothèque.",
+        "status": "draft",
+        "source": "sha256:899791f114aa97ccef31e97108e1914ee6a1e2e13f2356edc6b06f2e0c6829c9"
+    },
+    {
+        "key": "release_dialog.v2_8_0_highlight_4",
+        "text": "Parcourez les éléments manquants par instance et activez en option la recherche d'un élément manquant dans Paramètres > Connexions (désactivée par défaut ; réservée au propriétaire et aux administrateurs lorsque la connexion est activée).",
+        "status": "draft",
+        "source": "sha256:235c85b2b87cdaefeaa676ee1560e7b521dd2b72ee21185714094d88847f0045"
+    },
+    {
+        "key": "release_dialog.v2_8_0_highlight_5",
+        "text": "L'italien (Italiano) est désormais disponible comme septième langue de Jellydash sur l'écran de connexion, dans Paramètres > Général et via APP_DEFAULT_LANGUAGE=it.",
+        "status": "draft",
+        "source": "sha256:a5f0822f38da459cad9346cb05568eb5f3294a711b1119a05b47f6d602126d54"
+    },
+    {
+        "key": "release_dialog.v2_8_0_link_1",
+        "text": "Notes de version complètes",
+        "status": "draft",
+        "source": "sha256:d84811e47aca0083c5f9ef3d34f16fddcaf3d04b95184163d3d01b4071f6d7ad"
+    },
+    {
+        "key": "release_dialog.v2_8_0_link_2",
+        "text": "Aider à traduire",
+        "status": "draft",
+        "source": "sha256:7e04e78c6cfb1cdee634067404f811ae391554844bc9f25a26af37e827b850e7"
     }
 ]

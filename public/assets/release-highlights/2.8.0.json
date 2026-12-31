@@ -1,0 +1,23 @@
+{
+  "version": "2.8.0",
+  "auto_show": true,
+  "title": "Arrs integration and Italian",
+  "summary": "Connect Sonarr and Radarr to track upcoming releases, active queues, health notices, and missing items in Jellydash, and switch the interface to Italian.",
+  "highlights": [
+    "Connect one or more Sonarr and Radarr instances under Settings > Connections, with optional external browser links. The Arrs page stays hidden until you add an instance.",
+    "Follow upcoming episodes and movies on a 7, 14, or 30 day calendar with proxied posters, or switch between the combined Overview and individual service tabs.",
+    "Review Activity & Queue progress and import warnings, System Health notices, disk space, and library status counts.",
+    "Page through Wanted / Missing items per instance, and optionally enable single-item missing search under Settings > Connections (off by default, owner and admin only when login is enabled).",
+    "Italian (Italiano) is now available as Jellydash's seventh language on the sign-in screen, under Settings > General, and via APP_DEFAULT_LANGUAGE=it."
+  ],
+  "links": [
+    {
+      "label": "Full release notes",
+      "url": "https://github.com/themartz90/jellydash/releases/tag/v2.8.0"
+    },
+    {
+      "label": "Help with translations",
+      "url": "https://github.com/themartz90/jellydash/blob/main/docs/TRANSLATIONS.md"
+    }
+  ]
+}

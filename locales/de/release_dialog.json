@@ -412,5 +412,59 @@
         "text": "Vollständige Versionshinweise",
         "status": "draft",
         "source": "sha256:3bb4acc395d80cdad28d7d5891789e1f7d468c6107956e14bf3ac86f31b1762e"
+    },
+    {
+        "key": "release_dialog.v2_8_0_title",
+        "text": "Arrs-Integration und Italienisch",
+        "status": "draft",
+        "source": "sha256:4de877668ecc57ce5164e0d9e790465430676261a8713d3258546e034830f195"
+    },
+    {
+        "key": "release_dialog.v2_8_0_summary",
+        "text": "Verbinde Sonarr und Radarr, um anstehende Veröffentlichungen, aktive Warteschlangen, Systemhinweise und fehlende Einträge in Jellydash zu verfolgen, und wechsle die Oberfläche auf Italienisch.",
+        "status": "draft",
+        "source": "sha256:64dc3c84e3cc2d9dcc9c8f9da7b167549f58082c73082c20ec5fa5d0b7c1048b"
+    },
+    {
+        "key": "release_dialog.v2_8_0_highlight_1",
+        "text": "Verbinde eine oder mehrere Sonarr- und Radarr-Instanzen unter Einstellungen > Verbindungen, mit optionalen externen Browser-Links. Die Arrs-Seite bleibt ausgeblendet, bis du eine Instanz hinzufügst.",
+        "status": "draft",
+        "source": "sha256:10cd333627f1e8ccfe584a9222d5aa0b17d98223595c73004f12d54493add017"
+    },
+    {
+        "key": "release_dialog.v2_8_0_highlight_2",
+        "text": "Verfolge anstehende Episoden und Filme im 7-, 14- oder 30-Tage-Kalender mit über den Server geladenen Postern oder wechsle zwischen der gemeinsamen Übersicht und den einzelnen Dienst-Tabs.",
+        "status": "draft",
+        "source": "sha256:7354996b5131f6941f710a84e4380bc8fb63617a5729adad90a1ff0a03dd7c5a"
+    },
+    {
+        "key": "release_dialog.v2_8_0_highlight_3",
+        "text": "Prüfe den Fortschritt und Importwarnungen in Aktivität & Warteschlange, Hinweise zum Systemzustand, freien Speicherplatz und Bibliotheksstatus.",
+        "status": "draft",
+        "source": "sha256:899791f114aa97ccef31e97108e1914ee6a1e2e13f2356edc6b06f2e0c6829c9"
+    },
+    {
+        "key": "release_dialog.v2_8_0_highlight_4",
+        "text": "Blättere pro Instanz durch Gesucht / Fehlend und aktiviere bei Bedarf die Einzel-Suche nach fehlenden Einträgen unter Einstellungen > Verbindungen (standardmäßig aus, bei aktivierter Anmeldung nur für Besitzer und Admins).",
+        "status": "draft",
+        "source": "sha256:235c85b2b87cdaefeaa676ee1560e7b521dd2b72ee21185714094d88847f0045"
+    },
+    {
+        "key": "release_dialog.v2_8_0_highlight_5",
+        "text": "Italienisch (Italiano) steht jetzt als siebte Sprache auf der Anmeldeseite, unter Einstellungen > Allgemein und über APP_DEFAULT_LANGUAGE=it zur Verfügung.",
+        "status": "draft",
+        "source": "sha256:a5f0822f38da459cad9346cb05568eb5f3294a711b1119a05b47f6d602126d54"
+    },
+    {
+        "key": "release_dialog.v2_8_0_link_1",
+        "text": "Vollständige Versionshinweise",
+        "status": "draft",
+        "source": "sha256:d84811e47aca0083c5f9ef3d34f16fddcaf3d04b95184163d3d01b4071f6d7ad"
+    },
+    {
+        "key": "release_dialog.v2_8_0_link_2",
+        "text": "Bei Übersetzungen helfen",
+        "status": "draft",
+        "source": "sha256:7e04e78c6cfb1cdee634067404f811ae391554844bc9f25a26af37e827b850e7"
     }
 ]
