@@ -472,7 +472,7 @@
         const posterUrl = safeUrl(item.posterUrl || '');
         const fallbackLabel = item.serviceType === 'sonarr' ? 'TV' : 'FILM';
         const posterHtml = posterUrl
-            ? `<img src="${esc(posterUrl)}" alt="" loading="lazy">`
+            ? `<img src="${esc(posterUrl)}" alt="" loading="lazy" data-poster-fallback="${fallbackLabel}">`
             : `<span class="arrs-poster-fallback" aria-hidden="true">${fallbackLabel}</span>`;
         const itemHref = safeUrl(item.externalItemUrl || '');
         const timeStr = item.serviceType === 'sonarr' ? fmtTime(item.dateUtc) : '';
@@ -656,6 +656,14 @@
             summaryHtml = `<p class="arrs-empty-inline">${esc(i18n('arrs.summary_unavailable', 'Library summary is temporarily unavailable.'))}</p>`;
         }
 
+        const diskLabel = (d) => {
+            const label = String(d.label || '').trim();
+            if (label && !/^(?:UUID=|PARTUUID=|LABEL=|\/dev\/|\/\/)/i.test(label)) {
+                return label;
+            }
+            return String(d.path || label);
+        };
+
         let diskHtml = '';
         if (Array.isArray(diskSpace) && diskSpace.length) {
             const rows = diskSpace.map((d) => {
@@ -664,7 +672,7 @@
                 return `
                     <div class="arrs-disk-row">
                         <div class="arrs-disk-head">
-                            <strong title="${esc(d.path)}">${state.lastPayload.externalLinks.length > 1 ? esc(d.instanceName) + ' · ' : ''}${esc(d.label || d.path)}</strong>
+                            <strong title="${esc(d.path)}">${state.lastPayload.externalLinks.length > 1 ? esc(d.instanceName) + ' · ' : ''}${esc(diskLabel(d))}</strong>
                             <span>${esc(i18n('arrs.disk_free', '{free} free', { free: fmtBytes(d.freeSpace) }))}</span>
                         </div>
                         <div class="arrs-disk-bar"><span class="${barCls}" style="width:${usedPct}%"></span></div>
@@ -702,9 +710,10 @@
         const bodyHtml = records.length
             ? `<div class="arrs-wanted-list">${records.map((r) => {
                 const posterUrl = safeUrl(r.posterUrl || '');
+                const fallbackLabel = r.serviceType === 'sonarr' ? 'TV' : 'FILM';
                 const thumb = posterUrl
-                    ? `<img src="${esc(posterUrl)}" alt="" loading="lazy">`
-                    : `<span class="arrs-poster-fallback" aria-hidden="true">${r.serviceType === 'sonarr' ? 'TV' : 'FILM'}</span>`;
+                    ? `<img src="${esc(posterUrl)}" alt="" loading="lazy" data-poster-fallback="${fallbackLabel}">`
+                    : `<span class="arrs-poster-fallback" aria-hidden="true">${fallbackLabel}</span>`;
                 const itemHref = safeUrl(r.externalItemUrl || '');
                 const dateText = r.dateUtc ? fmtShortDate(r.dateUtc, r.serviceType === 'sonarr' ? state.lastPayload.timezone : 'UTC') : '';
                 const canSearch = state.searchEnabled && r.searchable;
@@ -902,6 +911,17 @@
     if (refreshBtn) {
         refreshBtn.addEventListener('click', () => load({ refresh: true }));
     }
+
+    // Replace broken poster images with the TV/FILM fallback without inline handlers (CSP-safe).
+    root.addEventListener('error', (event) => {
+        const target = event.target;
+        if (!target || target.tagName !== 'IMG' || !target.dataset || !target.dataset.posterFallback) return;
+        const fallback = document.createElement('span');
+        fallback.className = 'arrs-poster-fallback';
+        fallback.setAttribute('aria-hidden', 'true');
+        fallback.textContent = target.dataset.posterFallback;
+        target.replaceWith(fallback);
+    }, true);
 
     root.addEventListener('click', async (event) => {
         const instBtn = event.target.closest('[data-arrs-instance]');

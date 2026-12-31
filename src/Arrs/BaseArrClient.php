@@ -9,7 +9,8 @@ abstract class BaseArrClient
     public const DEFAULT_MAX_BYTES = 2097152;
     public const SUMMARY_MAX_BYTES = 16777216;
     public const POSTER_MAX_BYTES = 4194304;
-    private const POSTER_PATH_REGEX = '#\A/MediaCover/[A-Za-z0-9/_.-]+\.(?:jpg|jpeg|png|webp)\z#i';
+    private const POSTER_SUBPATH_REGEX = '#\A[A-Za-z0-9_.-]+(?:/[A-Za-z0-9_.-]+)*\.(?:jpg|jpeg|png|webp)\z#i';
+    private const POSTER_PATH_REGEX = '#(?:^|/)(api/v3/mediacover|MediaCover)/([A-Za-z0-9/_.-]+\.(?:jpg|jpeg|png|webp))\z#i';
 
     public function __construct(
         protected readonly string $endpoint,
@@ -184,31 +185,35 @@ abstract class BaseArrClient
             return null;
         }
 
-        $response = $this->transport->request(new ArrHttpRequest(
-            'GET',
-            $this->buildUrl($clean),
-            [
-                'X-Api-Key: ' . $this->apiKey,
-                'Accept: image/jpeg, image/png, image/webp',
-            ],
-            verifyTls: $this->verifyTls,
-            timeoutMs: 6000,
-            maxResponseBytes: self::POSTER_MAX_BYTES,
-        ));
+        foreach (self::posterFetchCandidates($clean) as $candidate) {
+            $response = $this->transport->request(new ArrHttpRequest(
+                'GET',
+                $this->buildUrl($candidate),
+                [
+                    'X-Api-Key: ' . $this->apiKey,
+                    'Accept: image/jpeg, image/png, image/webp',
+                ],
+                verifyTls: $this->verifyTls,
+                timeoutMs: 6000,
+                maxResponseBytes: self::POSTER_MAX_BYTES,
+            ));
 
-        if ($response->statusCode !== 200 || $response->body === '') {
-            return null;
+            if ($response->statusCode === 200 && $response->body !== '') {
+                $contentType = self::resolveImageContentType($response->header('content-type') ?? '', $response->body);
+                if ($contentType !== null) {
+                    return [
+                        'body' => $response->body,
+                        'contentType' => $contentType,
+                    ];
+                }
+            }
+
+            if (str_starts_with(strtolower($candidate), '/api/v3/mediacover/') && in_array($response->statusCode, [401, 403], true)) {
+                return null;
+            }
         }
 
-        $contentType = strtolower(trim(explode(';', $response->header('content-type') ?? '')[0]));
-        if (!in_array($contentType, ['image/jpeg', 'image/png', 'image/webp'], true)) {
-            return null;
-        }
-
-        return [
-            'body' => $response->body,
-            'contentType' => $contentType,
-        ];
+        return null;
     }
 
     public static function sanitizePosterPath(string $raw): ?string
@@ -217,38 +222,103 @@ abstract class BaseArrClient
         if ($path === '') {
             return null;
         }
-        // Strip query strings like ?lastWrite=... or full localhost URLs pointing to /MediaCover/
+        // Strip query strings like ?lastWrite=... or ?apikey=...
         if (str_contains($path, '?')) {
             $path = explode('?', $path, 2)[0];
         }
-        if (preg_match('#\Ahttps?://[^/]+(/MediaCover/.+)\z#i', $path, $matches) === 1) {
+        if (str_contains($path, '..') || str_contains($path, '\\')) {
+            return null;
+        }
+        if (preg_match('#\Ahttps?://[^/]+(/.+)\z#i', $path, $matches) === 1) {
             $path = $matches[1];
         }
-        if (str_contains($path, '..') || str_contains($path, '\\') || preg_match(self::POSTER_PATH_REGEX, $path) !== 1) {
+        if (preg_match(self::POSTER_PATH_REGEX, $path, $matches) !== 1) {
             return null;
         }
 
-        return $path;
+        $subpath = $matches[2];
+        if (preg_match(self::POSTER_SUBPATH_REGEX, $subpath) !== 1) {
+            return null;
+        }
+
+        $prefix = strtolower($matches[1]) === 'api/v3/mediacover' ? '/api/v3/mediacover/' : '/MediaCover/';
+
+        return $prefix . $subpath;
     }
 
-    protected static function extractPosterPath(mixed $images): ?string
+    protected static function extractPosterPath(mixed $images, int $fallbackMediaId = 0): ?string
     {
-        if (!is_array($images)) {
-            return null;
+        $sawPoster = false;
+        if (is_array($images)) {
+            foreach ($images as $image) {
+                if (!is_array($image)) {
+                    continue;
+                }
+                if (strtolower((string) ($image['coverType'] ?? '')) !== 'poster') {
+                    continue;
+                }
+                $sawPoster = true;
+                if (is_string($image['url'] ?? null)) {
+                    $sanitized = self::sanitizePosterPath($image['url']);
+                    if ($sanitized !== null) {
+                        return $sanitized;
+                    }
+                } elseif (is_string($image['remoteUrl'] ?? null) && str_starts_with(trim($image['remoteUrl']), '/')) {
+                    $sanitized = self::sanitizePosterPath($image['remoteUrl']);
+                    if ($sanitized !== null) {
+                        return $sanitized;
+                    }
+                }
+            }
         }
 
-        foreach ($images as $image) {
-            if (!is_array($image)) {
-                continue;
-            }
-            if (strtolower((string) ($image['coverType'] ?? '')) !== 'poster') {
-                continue;
-            }
-            $candidate = is_string($image['url'] ?? null) ? $image['url'] : (is_string($image['remoteUrl'] ?? null) ? $image['remoteUrl'] : '');
-            $sanitized = self::sanitizePosterPath($candidate);
-            if ($sanitized !== null) {
-                return $sanitized;
-            }
+        if ($fallbackMediaId > 0 && ($sawPoster || !is_array($images) || $images === [])) {
+            return '/api/v3/mediacover/' . $fallbackMediaId . '/poster-500.jpg';
+        }
+
+        return null;
+    }
+
+    /** @return list<string> */
+    private static function posterFetchCandidates(string $clean): array
+    {
+        $subpath = str_starts_with(strtolower($clean), '/api/v3/mediacover/')
+            ? substr($clean, strlen('/api/v3/mediacover/'))
+            : substr($clean, strlen('/MediaCover/'));
+
+        $candidates = ['/api/v3/mediacover/' . $subpath];
+        if (preg_match('#\A(.+/poster)-(?:250|500)(\.(?:jpg|jpeg|png|webp))\z#i', $subpath, $matches) === 1) {
+            $full = $matches[1] . $matches[2];
+            $candidates[] = '/api/v3/mediacover/' . $full;
+            $candidates[] = '/MediaCover/' . $subpath;
+            $candidates[] = '/MediaCover/' . $full;
+        } else {
+            $candidates[] = '/MediaCover/' . $subpath;
+        }
+
+        return array_values(array_unique($candidates));
+    }
+
+    private static function resolveImageContentType(string $header, string $body): ?string
+    {
+        $mime = strtolower(trim(explode(';', $header)[0]));
+        if ($mime === 'image/jpg') {
+            $mime = 'image/jpeg';
+        }
+        if (in_array($mime, ['image/jpeg', 'image/png', 'image/webp'], true)) {
+            return $mime;
+        }
+        if ($mime !== '' && $mime !== 'application/octet-stream') {
+            return null;
+        }
+        if (str_starts_with($body, "\xFF\xD8\xFF")) {
+            return 'image/jpeg';
+        }
+        if (str_starts_with($body, "\x89PNG\r\n\x1A\n")) {
+            return 'image/png';
+        }
+        if (strlen($body) >= 12 && str_starts_with($body, 'RIFF') && substr($body, 8, 4) === 'WEBP') {
+            return 'image/webp';
         }
 
         return null;

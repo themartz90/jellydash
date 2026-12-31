@@ -286,7 +286,7 @@ final class ArrOverviewService
                 [$start, $end] = $connection->serviceType === ArrConnection::SERVICE_RADARR
                     ? [$movieStart, $movieEnd]
                     : [$windowStart, $windowEnd];
-                $calSlice = 'calendar-' . $start->getTimestamp() . '-' . $end->getTimestamp();
+                $calSlice = 'calendar-v2-' . $start->getTimestamp() . '-' . $end->getTimestamp();
                 /** @var list<array<string, mixed>> $calData */
                 $calData = $this->cache->remember(
                     $connection,
@@ -362,7 +362,7 @@ final class ArrOverviewService
                 try {
                     $fetchPage = fn (int $number): array => $this->cache->remember(
                         $connection,
-                        'wanted-p' . $number,
+                        'wanted-v2-p' . $number,
                         ArrCache::TTL_WANTED,
                         static fn (): array => $getClient()->wantedMissing($number, self::WANTED_PAGE_SIZE),
                         $forceRefresh,

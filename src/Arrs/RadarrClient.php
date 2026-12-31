@@ -49,10 +49,16 @@ final class RadarrClient extends BaseArrClient
             }
 
             $hasFile = (bool) ($row['hasFile'] ?? false);
+            $movieId = (int) ($row['id'] ?? 0);
+            $tmdbId = (int) ($row['tmdbId'] ?? 0);
+            $slug = trim((string) ($row['titleSlug'] ?? ''));
+            if ($slug === '' && $tmdbId > 0) {
+                $slug = (string) $tmdbId;
+            }
             $items[] = [
-                'id' => (int) ($row['id'] ?? 0),
+                'id' => $movieId,
                 'title' => $title,
-                'slug' => trim((string) ($row['titleSlug'] ?? '')),
+                'slug' => $slug,
                 'year' => (int) ($row['year'] ?? 0),
                 'inCinemas' => $inCinemas,
                 'digitalRelease' => $digitalRelease,
@@ -63,7 +69,7 @@ final class RadarrClient extends BaseArrClient
                 'monitored' => (bool) ($row['monitored'] ?? true),
                 'movieStatus' => strtolower(trim((string) ($row['status'] ?? ''))),
                 'isAvailable' => (bool) ($row['isAvailable'] ?? false),
-                'posterPath' => self::extractPosterPath($row['images'] ?? []),
+                'posterPath' => self::extractPosterPath($row['images'] ?? [], $movieId),
                 'status' => $hasFile ? 'downloaded' : 'waiting',
             ];
         }
@@ -107,12 +113,17 @@ final class RadarrClient extends BaseArrClient
                 : '';
 
             $year = (int) ($movie['year'] ?? 0);
+            $tmdbId = (int) ($movie['tmdbId'] ?? 0);
+            $slug = trim((string) ($movie['titleSlug'] ?? ''));
+            if ($slug === '' && $tmdbId > 0) {
+                $slug = (string) $tmdbId;
+            }
             $records[] = [
                 'id' => (int) ($row['id'] ?? 0),
                 'title' => trim((string) ($row['title'] ?? '')),
                 'mediaTitle' => trim((string) ($movie['title'] ?? '')),
                 'episodeLabel' => $year > 0 ? (string) $year : '',
-                'slug' => trim((string) ($movie['titleSlug'] ?? '')),
+                'slug' => $slug,
                 'itemId' => (int) ($row['movieId'] ?? ($movie['id'] ?? 0)),
                 'status' => $status,
                 'trackedDownloadState' => $trackedState,
@@ -169,14 +180,20 @@ final class RadarrClient extends BaseArrClient
             }
             $dateUtc = self::normalizeUtcDate($row['digitalRelease'] ?? $row['physicalRelease'] ?? $row['inCinemas'] ?? null);
             $year = (int) ($row['year'] ?? 0);
+            $movieId = (int) ($row['id'] ?? 0);
+            $tmdbId = (int) ($row['tmdbId'] ?? 0);
+            $slug = trim((string) ($row['titleSlug'] ?? ''));
+            if ($slug === '' && $tmdbId > 0) {
+                $slug = (string) $tmdbId;
+            }
             $records[] = [
-                'id' => (int) ($row['id'] ?? 0),
+                'id' => $movieId,
                 'title' => trim((string) ($row['title'] ?? '')),
                 'subtitle' => $year > 0 ? (string) $year : '',
                 'episodeLabel' => '',
-                'slug' => trim((string) ($row['titleSlug'] ?? '')),
+                'slug' => $slug,
                 'dateUtc' => $dateUtc,
-                'posterPath' => self::extractPosterPath($row['images'] ?? []),
+                'posterPath' => self::extractPosterPath($row['images'] ?? [], $movieId),
                 'monitored' => (bool) ($row['monitored'] ?? true),
             ];
         }

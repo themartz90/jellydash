@@ -43,9 +43,10 @@ final class SonarrClient extends BaseArrClient
                 continue;
             }
 
+            $seriesId = (int) ($row['seriesId'] ?? ($series['id'] ?? 0));
             $items[] = [
                 'id' => (int) ($row['id'] ?? 0),
-                'seriesId' => (int) ($row['seriesId'] ?? ($series['id'] ?? 0)),
+                'seriesId' => $seriesId,
                 'seriesTitle' => $seriesTitle,
                 'seriesSlug' => trim((string) ($series['titleSlug'] ?? '')),
                 'episodeTitle' => trim((string) ($row['title'] ?? '')),
@@ -55,7 +56,7 @@ final class SonarrClient extends BaseArrClient
                 'airDateUtc' => $airDateUtc,
                 'hasFile' => $hasFile,
                 'monitored' => (bool) ($row['monitored'] ?? true),
-                'posterPath' => self::extractPosterPath($series['images'] ?? []),
+                'posterPath' => self::extractPosterPath($series['images'] ?? [], $seriesId),
                 'status' => $hasFile ? 'downloaded' : 'waiting',
             ];
         }
@@ -157,6 +158,7 @@ final class SonarrClient extends BaseArrClient
             $series = is_array($row['series'] ?? null) ? $row['series'] : [];
             $season = max(0, (int) ($row['seasonNumber'] ?? 0));
             $episode = max(0, (int) ($row['episodeNumber'] ?? 0));
+            $seriesId = (int) ($row['seriesId'] ?? ($series['id'] ?? 0));
             $records[] = [
                 'id' => (int) ($row['id'] ?? 0),
                 'title' => trim((string) ($series['title'] ?? '')),
@@ -164,7 +166,7 @@ final class SonarrClient extends BaseArrClient
                 'episodeLabel' => sprintf('S%02dE%02d', $season, $episode),
                 'slug' => trim((string) ($series['titleSlug'] ?? '')),
                 'dateUtc' => self::normalizeUtcDate($row['airDateUtc'] ?? $row['airDate'] ?? null),
-                'posterPath' => self::extractPosterPath($series['images'] ?? []),
+                'posterPath' => self::extractPosterPath($series['images'] ?? [], $seriesId),
                 'monitored' => (bool) ($row['monitored'] ?? true),
             ];
         }
